@@ -21,12 +21,9 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -44,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -61,7 +59,7 @@ public class TmPersonnelDAO extends BaseDAO {
     private DateUtils dateUtils;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit, String rStatus) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -113,6 +111,11 @@ public class TmPersonnelDAO extends BaseDAO {
         if(qStr.contains("businessUnit")) {
             query.setParameterList("businessUnit", businessUnits);
         }
+
+        if(qStr.contains(":rStatus")) {
+            query.setParameter("rStatus", rStatus);
+        }
+
         if (limit > 0) {
             query.setMaxResults(limit);
         }
@@ -525,9 +528,9 @@ public class TmPersonnelDAO extends BaseDAO {
     
     public TmPersonnel getTmPersonnelRecordByPk(long tmPersonnelPk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnel.class);
-        cr.add(Restrictions.eq("tmPersonnelPk", tmPersonnelPk));  
-        TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "tmPersonnelPk", tmPersonnelPk));  
+        TmPersonnel tmPersonnel = querySingle(session, TmPersonnel.class, conditions);
         session.detach(tmPersonnel);
         return tmPersonnel;
     }
@@ -605,9 +608,9 @@ public class TmPersonnelDAO extends BaseDAO {
     
     public TmPersonnelBum getTmPersonnelBumRecordByPk(long tmPersonnelBumPk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelBum.class);
-        cr.add(Restrictions.eq("tmPersonnelBumPk", tmPersonnelBumPk));  
-        TmPersonnelBum tmPersonnelBum = (TmPersonnelBum) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "tmPersonnelBumPk", tmPersonnelBumPk));  
+        TmPersonnelBum tmPersonnelBum = querySingle(session, TmPersonnelBum.class, conditions);
         session.detach(tmPersonnelBum);
         return tmPersonnelBum;
     }
@@ -642,7 +645,7 @@ public class TmPersonnelDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" SELECT MAX(PISN) FROM TM_PERSONNEL ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         BigDecimal bigDecimal = (BigDecimal) query.uniqueResult();
         if (bigDecimal != null) {
             pisn = bigDecimal.longValue();
@@ -709,10 +712,19 @@ public class TmPersonnelDAO extends BaseDAO {
         return responseList;
     }
 
-    public TmPersonnel getTmPersonnelByPersonnelId(String personnelId) {
+    public TmPersonnel getTmPersonnelByPersonnelId(String personnelId, String loginid) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "personnelId", personnelId));
-        TmPersonnel tmPersonnel = querySingle(TmPersonnel.class, conditions);
-        return tmPersonnel;
+        List<TmPersonnel> tmPersonnelList = queryList(TmPersonnel.class, conditions);
+        if(isNull(tmPersonnelList) || tmPersonnelList.size() == 0) {
+            return null;
+        }
+        if(!isNullorEmpty(loginid)) {
+            return tmPersonnelList.stream()
+                    .filter(personnel -> personnel.getLoginid().equals(loginid))
+                    .findFirst()
+                    .orElse(null);
+        }
+        return tmPersonnelList.get(0);
     }
 }

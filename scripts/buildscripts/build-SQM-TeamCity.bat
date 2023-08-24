@@ -14,7 +14,7 @@ goto :EOF
 set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
-set CostpointViewCompatibleVersion=1.3
+set CostpointViewCompatibleVersion=1.4
 set OracleViewCompatibleVersion=1.1
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
@@ -27,13 +27,13 @@ copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWeb_obf.war
 copy TipQAWeb\target\obfuscateusage.txt ..\product\obfuscateusage.txt
 copy TipQAWeb\target\mappingfile.txt ..\product\mappingfile.txt
-copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 
 
 MKDIR ..\product\TipQAWeb\WEB-INF\database_scripts
 xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\database_scripts ..\product\TipQAWeb\WEB-INF\database_scripts
 MKDIR ..\product\TipQAWeb\WEB-INF\lib
-icacls ..\product\TipQAWeb\WEB-INF\lib Everyone:F
+icacls ..\product\TipQAWeb\WEB-INF\lib /grant Everyone:F
 xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\lib ..\product\TipQAWeb\WEB-INF\lib
 
 
@@ -59,7 +59,7 @@ call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpoint
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_installation_root\SQLViewUtility.jar
-copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV13.zip ..\product\TIPQAcpupdatesV13.zip
+copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV14.zip ..\product\TIPQAcpupdatesV14.zip
 
 cd ..
 zip -r -p tipqa-help.zip tipqa-help
@@ -68,7 +68,7 @@ copy /B tipqa-help.zip .\product\tipqa-help.zip
 del .\tipqa-help.zip
 
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.17Dev"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.17.1DEV"
 cd ..
 REM md .\product\DBscripts
 REM xcopy /s .\database_scripts\Done .\product\DBscripts

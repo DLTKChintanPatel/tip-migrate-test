@@ -18,10 +18,8 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -61,10 +59,10 @@ public class RiResultDAO extends BaseDAO {
     @Transactional
     public List<RiSrcResult> getRiSrcResultList(String businessUnit, long risn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiSrcResult.class);
-        cr.add(Restrictions.eq("srcsn", risn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<RiSrcResult> riResultList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srcsn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<RiSrcResult> riResultList = queryList(RiSrcResult.class, conditions, session);
         return riResultList;
 
     }
@@ -225,14 +223,15 @@ public class RiResultDAO extends BaseDAO {
     @Transactional
     public RiResult getRiResult(String businessUnit, long risn, String critCode, long critSn, String critType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( RiResult.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "risn", risn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        RiResult riResult = (RiResult) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critType", critType));
+
+        RiResult riResult = querySingle(session, RiResult.class, conditions);
         return riResult;
     }
 

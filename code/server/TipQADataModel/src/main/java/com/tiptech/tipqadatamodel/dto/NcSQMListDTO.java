@@ -132,6 +132,8 @@ public class NcSQMListDTO {
     private String ncProjectDesc;
     private String ncModelNumber;
     private String ncEndItemSn;
+
+    private String ncHold;
     public String getNcEndItemSn() { return ncEndItemSn; }
 
     public void setNcEndItemSn(String ncEndItemSn) { this.ncEndItemSn = ncEndItemSn; }
@@ -808,5 +810,13 @@ public class NcSQMListDTO {
 
     public void setNcProjectDesc(String ncProjectDesc) {
         this.ncProjectDesc = ncProjectDesc;
+    }
+
+    public String getNcHold() {
+        return ncHold;
+    }
+
+    public void setNcHold(String ncHold) {
+        this.ncHold = ncHold;
     }
 }

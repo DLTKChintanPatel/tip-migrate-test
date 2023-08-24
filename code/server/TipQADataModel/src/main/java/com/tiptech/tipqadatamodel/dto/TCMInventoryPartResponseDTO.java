@@ -32,6 +32,8 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     private Long lifeLimitDays;
     private String itemMasterUom;
 
+    private String shelfLifeCalcDateType;
+
     public TCMInventoryPartResponseDTO() {
     }
 
@@ -182,5 +184,13 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
 
     public void setItemMasterUom(String itemMasterUom) {
         this.itemMasterUom = itemMasterUom;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCaclDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCaclDateType;
     }
 }

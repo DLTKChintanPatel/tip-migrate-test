@@ -178,6 +178,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
@@ -252,6 +253,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprRejectListResponseDTO;
@@ -413,6 +415,7 @@ import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
 import com.tiptech.tipqaservices.dto.SampleAdjustSetupReponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGSkillLevelOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
@@ -437,14 +440,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.servlet.http.HttpSession;
 import java.util.Map;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -3842,7 +3843,7 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null) {
                     response = commonCodeMaintService.gtProcessData(req);
                 }
@@ -3870,7 +3871,7 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(!isNullorEmpty(req.getRadioChoice()) && StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = commonCodeMaintService.queryGtProcess(req);
                 }
@@ -5844,6 +5845,21 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GSkillLevelOverrideListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveGSkillLevelOverride", method = RequestMethod.PUT)
+    public BaseDTO saveGSkillLevelOverride(@RequestBody SaveGSkillLevelOverrideRequestDTO request) {
+        BaseDTO response = null;
+
+        try {
+            commonCodeMaintService.saveGSkillLevelOverride(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response =  new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

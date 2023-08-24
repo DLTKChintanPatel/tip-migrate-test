@@ -11,7 +11,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
 public class GUiRecordsToElements extends DomainBase {
-    
+
+    private GUiRecordsToElementsId gUiRecordsToElementsId;
     private long GUiCustomRecordsPk;
     private long GUiElementsPk;
     private String isRequired;
@@ -19,11 +20,14 @@ public class GUiRecordsToElements extends DomainBase {
     private String canFlowOver;
     private String screenName;
     private Long gUiElementsRevision;
-    
+    private String canPrint;
+
     public GUiRecordsToElements() {
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId();
     }
 
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName) {
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId(GUiCustomRecordsPk, GUiElementsPk, screenName);
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
@@ -33,6 +37,7 @@ public class GUiRecordsToElements extends DomainBase {
     }
     
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName, Long gUiElementsRevision) {
+        this.gUiRecordsToElementsId = new GUiRecordsToElementsId(GUiCustomRecordsPk, GUiElementsPk, screenName);
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
@@ -47,7 +52,9 @@ public class GUiRecordsToElements extends DomainBase {
     }
 
     public void setGUiCustomRecordsPk(long GUiCustomRecordsPk) {
+
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
+        this.gUiRecordsToElementsId.setGUiCustomRecordsPk(GUiCustomRecordsPk);
     }
 
     public long getGUiElementsPk() {
@@ -56,6 +63,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setGUiElementsPk(long GUiElementsPk) {
         this.GUiElementsPk = GUiElementsPk;
+        this.gUiRecordsToElementsId.setGUiElementsPk(GUiElementsPk);
     }
 
     public String getIsRequired() {
@@ -72,6 +80,7 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+        this.gUiRecordsToElementsId.setScreenName(screenName);
     }
 
     public Long getgUiElementsRevision() {
@@ -98,9 +107,28 @@ public class GUiRecordsToElements extends DomainBase {
         this.canFlowOver = canFlowOver;
     }
 
+    public String getCanPrint() {
+        return canPrint;
+    }
+
+    public void setCanPrint(String canPrint) {
+        this.canPrint = canPrint;
+    }
+
     @Override
     public String toString() {
         return "GUiRecordsToElements{" + "GUiCustomRecordsPk=" + GUiCustomRecordsPk + ", GUiElementsPk=" + GUiElementsPk + ", isRequired=" + isRequired + ", screenName=" + screenName + '}';
+    }
+
+    public GUiRecordsToElementsId getgUiRecordsToElementsId() {
+        return gUiRecordsToElementsId;
+    }
+
+    public void setgUiRecordsToElementsId(GUiRecordsToElementsId gUiRecordsToElementsId) {
+        this.gUiRecordsToElementsId = gUiRecordsToElementsId;
+        this.GUiCustomRecordsPk = this.gUiRecordsToElementsId.getGUiCustomRecordsPk();
+        this.GUiElementsPk = this.gUiRecordsToElementsId.getGUiElementsPk() ;
+        this.screenName = this.gUiRecordsToElementsId.getScreenName();
     }
     
 

@@ -9,19 +9,21 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -37,10 +39,10 @@ public class DMRepositoryDAO extends BaseDAO {
 
     public DMRepositoryResultDTO getDmRepository ( long dmrsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( DmRepository.class );
-        cr.add( Restrictions.eq( "dmrsn", dmrsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        DmRepository vendor = (DmRepository) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmrsn", dmrsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        DmRepository vendor = querySingle(session, DmRepository.class, conditions);
         DMRepositoryResultDTO result = new DMRepositoryResultDTO();
         BeanUtils.copyProperties( vendor, result );
 
@@ -51,17 +53,20 @@ public class DMRepositoryDAO extends BaseDAO {
     public DMRepositoryResultDTO getMaxDmRepository ( String businessUnit ) {
 
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmRepository> criteria = builder.createQuery(DmRepository.class);
+        Root<DmRepository> root = criteria.from(DmRepository.class);
 
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmRepository.class );
-        Projection proj = Projections.max( "dmrsn" );
-        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        maxRevisionQuery.setProjection( proj );
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<DmRepository> subRoot = subquery.from(DmRepository.class);
+        subquery.select(builder.max(subRoot.get("dmrsn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
 
-        Criteria cr = session.createCriteria( DmRepository.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Subqueries.propertyEq( "dmrsn", maxRevisionQuery ) );
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("dmrsn"), subquery));
 
-        DmRepository dmRepository = (DmRepository) cr.uniqueResult();
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        DmRepository dmRepository = session.createQuery(criteria).getSingleResult();
         DMRepositoryResultDTO result = new DMRepositoryResultDTO();
         BeanUtils.copyProperties( dmRepository, result );
 

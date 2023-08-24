@@ -238,7 +238,7 @@ public class DMDocumentController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"DMfrmDMSessionVars646", "SRfrmSupplier3"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(request.getUnAuthorizedDmViewer() || StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request.validate()) {
                     response = dmDocumentService.getDmType(request);
                 }
@@ -286,7 +286,7 @@ public class DMDocumentController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"DMtsEvaluation659", "DMfrmDmProcess646"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(req.getUnAuthorizedDmViewer() || StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = dmDocumentService.getDocumentFamilyView(req);
                 }
@@ -1532,6 +1532,25 @@ public class DMDocumentController {
             response = new RecordLockingResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dm/getDmNotificationList", method = RequestMethod.PUT)
+    public com.tiptech.tipqaservices.service.DmNotificationsListDTO getDMNotificationList(@RequestBody com.tiptech.tipqaservices.service.DmNotificationListRequestDTO req) throws Exception, Throwable {
+        com.tiptech.tipqaservices.service.DmNotificationsListDTO response = new com.tiptech.tipqaservices.service.DmNotificationsListDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = dmDocumentService.getDmNotificationList(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new com.tiptech.tipqaservices.service.DmNotificationsListDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

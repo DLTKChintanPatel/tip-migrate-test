@@ -693,7 +693,7 @@ public class ValidationService {
     public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) throws SQLException {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(aProgram, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(aProgram, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aProgram)) {
             resultPair.isSuccessful = false;
@@ -742,7 +742,7 @@ public class ValidationService {
     public ResultAndMessage validateProject(Session session, String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(aProject, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(aProject, aValidationType)) {
             resultPair.isSuccessful = true;
         } else if(StringUtils.isEmpty(aProject)) {
             resultPair.isSuccessful = false;
@@ -935,7 +935,7 @@ public class ValidationService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
         ulLlDupCheckResponseDTO.setAllowDupLlForAQty(isNull(gItemMaster) ? "F" : gItemMaster.getAllowDupLlForAQty());
-        ulLlDupCheckResponseDTO.setAllowDupLlForQty((isNull(gItemMaster) || "F".equals(gItemMaster.getAllowDupLlForAQty()))
+        ulLlDupCheckResponseDTO.setAllowDupLlForQty((isNull(gItemMaster) ||  "F".equals(gItemMaster.getAllowDupLlForAQty()) || isNull(gItemMaster.getAllowDupLlForQty()))
                 ? 1L : gItemMaster.getAllowDupLlForQty());
         
         List<SnUpperLevel> snUpperLevelList = itemDAO.getLevels(requestDTO.getBusinessUnit(), requestDTO.getSerialNumber(), requestDTO.getUlsn(), requestDTO.getPartNumber());
@@ -1099,7 +1099,7 @@ public class ValidationService {
     public ResultAndMessage validateSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GVendor aRecord;
@@ -1123,7 +1123,7 @@ public class ValidationService {
 
     public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
@@ -1183,7 +1183,7 @@ public class ValidationService {
     public ResultAndMessage validateContract(Session session, String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GProject aRecord;
@@ -1381,7 +1381,7 @@ public class ValidationService {
     public ResultAndMessage validateCustomer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if(commonValidate(value, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GCustomer aRecord = session == null
@@ -1577,6 +1577,39 @@ public class ValidationService {
         }
         return resultPair;
     }
+    public ResultAndMessage validatePOWithoutPOLineAndReleaseNum(String poNumber, String businessUnit,  ValidationType aValidationType, boolean isFromInterface) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if(commonValidateWithLookupFieldBlankAllowed(poNumber, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            RiPoLineItem aRecord;
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            aRecord = riPoLineItemDAO.getPORecordsWithoutPOLineAndReleaseNum(businessUnits, poNumber);
+            resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
+
+            if (resultPair.isSuccessful && !isFromInterface && userInfo.isSupplierLogin()) {
+                boolean hasAccessToPo = false;
+                Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
+                Set<String> supplierList = siteCodesBySupplierNum.keySet();
+                if(!isNullorEmpty(aRecord.getSupplier()) && supplierList.contains(aRecord.getSupplier())) {
+                    if(!userInfo.isActivateSupplierBySiteCode()) {
+                        hasAccessToPo = true;
+                    } else {
+                        Set<String> siteCodes = siteCodesBySupplierNum.get(aRecord.getSupplier());
+                        if(!isNullorEmpty(aRecord.getSiteCode()) && siteCodes.contains(aRecord.getSiteCode())) {
+                            hasAccessToPo = true;
+                        }
+                    }
+                }
+                resultPair.isSuccessful = hasAccessToPo;
+            }
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "PO Number", poNumber);
+            }
+        }
+        return resultPair;
+    }
+
 
     public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType, boolean isFromInterface) {
         return validatePO(null, poNumber, poLine, releaseNum, businessUnit, usePOLineForSI, aValidationType, isFromInterface);
@@ -1584,7 +1617,7 @@ public class ValidationService {
 
     public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType, boolean isFromInterface) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if(commonValidate(poNumber, aValidationType)) {
+        if(commonValidateWithLookupFieldBlankAllowed(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             if(isNullorEmpty(poNumber) || ("T".equals(usePOLineForSI) && poLine == null) || releaseNum == null) {

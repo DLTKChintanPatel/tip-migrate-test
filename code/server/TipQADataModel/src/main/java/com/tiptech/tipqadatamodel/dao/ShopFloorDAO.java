@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -65,14 +66,9 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -124,13 +120,13 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private InspectionDAO inspectionDao;
-    
+
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
-    
+
     @Autowired
     private ItemDAO itemDAO;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -305,10 +301,49 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
         sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
         sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n");
-        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n");
         if (loadAdditionalField) {
-            sb.append(" , gwoos.STEP_SN \n");
+            sb.append("  gwoos.STEP_SN, \n");
         }
+        // open Nc Count
+        sb.append("         (SELECT COUNT (*)\n");
+        sb.append("          FROM NONCONFORM\n");
+        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER\n");
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n");
+        sb.append("          AND (NONCONFORM.NCNUMBER IN\n");
+        sb.append("                (SELECT NCNUMBER\n");
+        sb.append("                 FROM SN_TRANS_HIST\n");
+        sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n");
+        sb.append(")\n");
+        sb.append("              OR (NONCONFORM.NCSN IN\n");
+        sb.append("                      (SELECT NCSN\n");
+        sb.append("                       FROM SN_TRANS_HIST\n");
+        sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = '')\n");
+        sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n");
+        sb.append("                   AND Nonconform.MOD_LINK_SN IN \n");
+        sb.append("                            (SELECT IPSN\n");
+        sb.append("                             FROM IP_RECORD\n");
+        sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        sb.append(")\n");
+        sb.append("             AS OPEN_NC_COUNT \n");
+
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
@@ -607,7 +642,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanRevision(isNull(item[index]) ? null : ((BigDecimal) item[index]).longValue());
             index++;
             dto.setAttachmentGrp(( (BigDecimal) item[index++] ).longValue());
-            
+
             if(item[index]!=null){
                 dto.setPlanApprovalStatus((String)item[index]);
             }
@@ -684,6 +719,8 @@ public class ShopFloorDAO extends BaseDAO {
                 dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
                 index++;
             }
+            dto.setOpenNcCount(( item[index] != null ) ? new BigDecimal( ( (Number) item[index]).toString() ) : BigDecimal.ZERO);
+            index++;
             response.add( dto );
         }
         return response;
@@ -850,7 +887,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setConcatenatedUid( (String) item[24] );
             dto.setItemType( (String) item[25] );
             dto.setProject( (String) item[26] );
-            dto.setOrderQty( item[27] != null ? ( new BigDecimal( ( (Number) item[27] ).toString() ) ).longValue() : new Long( "0" ) );
+            dto.setOrderQty( item[27] != null ? ( new BigDecimal( ( (Number) item[27] ).toString() ) ).longValue() : Long.parseLong( "0" ) );
             dto.setTemplateRouterCodeUsed( (String) item[28] );
             if ( item[29] != null ) {
                 dto.setTemplateRouteRevUsed( ( (BigDecimal) item[29] ).longValue() );
@@ -899,16 +936,16 @@ public class ShopFloorDAO extends BaseDAO {
 
     public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult ( SFEInstructionDataRequestDTO request, List<String> businessUnits ) {
         SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
         Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
-        
+
         List<Predicate> predicates = buildPredicatesForSpecInstQuery(builder, root, request, businessUnits);
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SnSpecInstructions> snSpecInstructionsList = session.createQuery(criteria).getResultList();
-        
+
         builder = session.getCriteriaBuilder();
         CriteriaQuery<SnSpecInstructionsExt> criteriaExt = builder.createQuery(SnSpecInstructionsExt.class);
         Root<SnSpecInstructionsExt> rootExt = criteriaExt.from(SnSpecInstructionsExt.class);
@@ -918,7 +955,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
         criteriaExt.select(rootExt).where(builder.and(predicatesExt.toArray(new Predicate[predicatesExt.size()])));
         List<SnSpecInstructionsExt> snSpecInstructionsExtList = session.createQuery(criteriaExt).getResultList();
-        
+
         List<SnSpecInstructions> specificInstructions = null;
         if ( request.getIncludeAllRevision() == false ) {
             specificInstructions = new ArrayList<SnSpecInstructions>();
@@ -980,7 +1017,7 @@ public class ShopFloorDAO extends BaseDAO {
                     break;
                 }
             }
-            
+
             for(GManufacturingPlan plan : manufacturingPlans) {
                 if(item.getPlanNumber() != null && plan.getPlanNumber() == item.getPlanNumber()
                         && item.getPlanRevision() != null && plan.getPlanRevision() == item.getPlanRevision()) {
@@ -1007,11 +1044,11 @@ public class ShopFloorDAO extends BaseDAO {
                 item.setLaunchExternalType(opLaunchExternalTypeMap.get(launchExternalTypeKey));
             }
         }
-        
+
         if(request.getPlanNumber() != null && request.getPlanNumber() > 0L) {
             specificInstructions = specificInstructions.stream()
                     .filter(item -> {
-                        if(item.getPlanNumber() == null || 
+                        if(item.getPlanNumber() == null ||
                                 (item.getPlanNumber() == 0L)){
                             return false;
                         } else {
@@ -1020,33 +1057,36 @@ public class ShopFloorDAO extends BaseDAO {
                     })
                     .collect(Collectors.toList());
         }
-        
+
         response.setSpecificInstructionList(specificInstructions);
         return response;
     }
 
-    private void updateCriteriaForSpecificInstructions(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits,
+    private void updateCriteriaForSpecificInstructions(List<QueryCondition> conditions,
+                                                       List<GroupQueryCondition> groupQueryConditionList,
+                                                       SFEInstructionDataRequestDTO req, List<String> businessUnits,
                                                        boolean activeOnly, SnSetupDTO snSetup) {
         if (!isNullorEmpty(req.getOperationCode())) {
-            cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperationCode()));
         }
+        int len  = 0;
         if (!isNullorEmpty(req.getPartNumber())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("partNumber", req.getPartNumber()))
-                    .add(Restrictions.eq("partNumber", snSetup.getSubstPartNumber()))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", snSetup.getSubstPartNumber()));
+            len++;
         }
         if (!isNullorEmpty(req.getPartRevision())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("partRevision", req.getPartRevision()))
-                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRevSpecInst()))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            len++;
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("workOrder", req.getWorkOrder()))
-                    .add(Restrictions.eq("workOrder", snSetup.getSubstWorkOrder()))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", snSetup.getSubstWorkOrder()));
+            len++;
         }
 
 //        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
@@ -1064,44 +1104,45 @@ public class ShopFloorDAO extends BaseDAO {
 //        }
 
         if (activeOnly) {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
         if (req.getStepOrder() != null) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("stepOrder", req.getStepOrder()))
-                    .add(Restrictions.isNull("stepOrder"))
-                    .add(Restrictions.eq("stepOrder", 0L))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", 0L));
+            len++;
         }
         if (req.getSubStepOrder() != null) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()))
-                    .add(Restrictions.isNull("stepOrderSub"))
-                    .add(Restrictions.eq("stepOrderSub", 0L))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", 0L));
+            len++;
         }
         if (req.getSpecInstSn() != null) {
-            cr.add(Restrictions.eq("specInstSn", req.getSpecInstSn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", req.getSpecInstSn()));
         }
         if (req.getSpecInstRev() != null) {
-            cr.add(Restrictions.eq("specInstRev", req.getSpecInstRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
         if (!isNullorEmpty(req.getMrpRouteRev())) {
-            cr.add(Restrictions.eq("mrpRouteRev", req.getMrpRouteRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getMrpRouteRev()));
         }
         if (!isNullorEmpty(req.getAlternate())) {
-            cr.add(Restrictions.eq("alterNate", req.getAlternate()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
         }
         if(!isNullorEmpty(req.getRouteCode())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("routeCode", req.getRouteCode()))
-                    .add(Restrictions.isNull("routeCode"))
-                    .add(Restrictions.eq("routeCode", "N/A"))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "routeCode", req.getRouteCode()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "routeCode", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "routeCode", "N/A"));
+            len++;
         }
     }
-    
+
     public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits,
                                                              SnSetupDTO snSetup) {
         return getSpecificInstructions(req, businessUnits, true, snSetup);
@@ -1112,48 +1153,53 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getSpecificInstructions(req, businessUnits, activeOnly, snSetup, session);
     }
-    
+
     public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits,
                                                              boolean activeOnly, SnSetupDTO snSetup, Session session ) {
         logger.error("TWJ-8760: Starting getSpecificInstructions  ");
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
-        
-        updateCriteriaForSpecificInstructions(cr, req, businessUnits, activeOnly, snSetup);
-        List<SnSpecInstructions> snSpecInstructionsList = cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+        updateCriteriaForSpecificInstructions(conditions, groupQueryConditionList, req, businessUnits, activeOnly, snSetup);
+        List<SnSpecInstructions> snSpecInstructionsList = queryList(SnSpecInstructions.class, conditions, session, null, groupQueryConditionList);
+
         logger.error("TWJ-8760: End of getSpecificInstructions " + snSpecInstructionsList);
         return snSpecInstructionsList;
     }
 
-    private void updateCriteriaForSpecificInstructionsRoute(Criteria cr, SFEInstructionDataRequestDTO req,
+    private void updateCriteriaForSpecificInstructionsRoute(List<QueryCondition> conditions,
+                                                            List<GroupQueryCondition> groupQueryConditionList,
+                                                            SFEInstructionDataRequestDTO req,
                                                             List<String> businessUnits, boolean activeOnly, SnSetupDTO snSetup) {
+        int len = 0;
         if (!isNullorEmpty(req.getOperationCode())) {
-            cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperationCode()));
         }
         if (!isNullorEmpty(req.getPartNumber())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("partNumber", req.getPartNumber()))
-                    .add(Restrictions.eq("partNumber", snSetup.getSubstPartNumber()))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partNumber", snSetup.getSubstPartNumber()));
+            len++;
         }
         if (!isNullorEmpty(req.getPartRevision())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("partRevision", req.getPartRevision()))
-                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRevSpecInst()))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            len++;
         } else {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.isNull("partRevision"))
-                    .add(Restrictions.eq("partRevision", snSetup.getSubstPartRevSpecInst()))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "partRevision", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "partRevision", snSetup.getSubstPartRevSpecInst()));
+            len++;
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("workOrder", req.getWorkOrder()))
-                    .add(Restrictions.eq("workOrder", snSetup.getSubstWorkOrder()))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "workOrder", snSetup.getSubstWorkOrder()));
+            len++;
         }
 
 //        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
@@ -1171,37 +1217,38 @@ public class ShopFloorDAO extends BaseDAO {
 //        }
 
         if (activeOnly) {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+
         if (req.getStepOrder() != null) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("stepOrder", req.getStepOrder()))
-                    .add(Restrictions.isNull("stepOrder"))
-                    .add(Restrictions.eq("stepOrder", 0L))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", 0L));
+            len++;
         }
         if (req.getSubStepOrder() != null) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()))
-                    .add(Restrictions.isNull("stepOrderSub"))
-                    .add(Restrictions.eq("stepOrderSub", 0L))
-            );
+            groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
+            groupQueryConditionList.get(len).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", 0L));
+            len++;
         }
         if (req.getSpecInstSn() != null) {
-            cr.add(Restrictions.eq("specInstSn", req.getSpecInstSn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", req.getSpecInstSn()));
         }
         if (req.getSpecInstRev() != null) {
-            cr.add(Restrictions.eq("specInstRev", req.getSpecInstRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
         if (!isNullorEmpty(req.getMrpRouteRev())) {
-            cr.add(Restrictions.eq("mrpRouteRev", req.getMrpRouteRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getMrpRouteRev()));
         }
         if (!isNullorEmpty(req.getAlternate())) {
-            cr.add(Restrictions.eq("alterNate", req.getAlternate()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
         }
         if(!isNullorEmpty(req.getRouteCode())) {
-            cr.add(Restrictions.eq("routeCode", req.getRouteCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", req.getRouteCode()));
         }
     }
 
@@ -1222,21 +1269,20 @@ public class ShopFloorDAO extends BaseDAO {
         if(session != null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
-
-        updateCriteriaForSpecificInstructionsRoute(cr, req, businessUnits, activeOnly, snSetup);
-        List<SnSpecInstructions> snSpecInstructionsList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+        updateCriteriaForSpecificInstructionsRoute(conditions, groupQueryConditionList, req, businessUnits, activeOnly, snSetup);
+        List<SnSpecInstructions> snSpecInstructionsList = queryList(SnSpecInstructions.class, conditions, session, null, groupQueryConditionList);
         logger.error("TWJ-8760: End of getSpecificInstructionsRoute " + snSpecInstructionsList);
         return snSpecInstructionsList;
     }
 
     public SnSpecInstructions getSpecificInstructionByPk ( long snSpecInstructionsPk ) {
         SnSpecInstructions specInstruction = null;
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
-        cr.add( Restrictions.eq( "snSpecInstructionsPk", snSpecInstructionsPk ) );
-        List<SnSpecInstructions> specInstructions = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snSpecInstructionsPk", snSpecInstructionsPk));
+        List<SnSpecInstructions> specInstructions = queryList(SnSpecInstructions.class, conditions, session);
         if ( !specInstructions.isEmpty() ) {
             specInstruction = specInstructions.get( 0 );
         }
@@ -1259,7 +1305,7 @@ public class ShopFloorDAO extends BaseDAO {
             } else {
                 session.update( specificInstruction );
             }
-            
+
             if(changeEvent != null) {
                 session.saveOrUpdate(changeEvent);
             }
@@ -1288,17 +1334,17 @@ public class ShopFloorDAO extends BaseDAO {
     public List<SnSpecInstructions> getSpecificInstructionsByWo (Session session, SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
 
         logger.error("TWJ-8760: Starting  getSpecificInstructionsByWo ");
-        
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
-        cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
-        cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
-        //cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
-        cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
-        cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
-        List<SnSpecInstructions> response = cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", req.getOperationCode()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+        // conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", req.getPartRevision()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
+        List<SnSpecInstructions> response = queryList(SnSpecInstructions.class, conditions, session);
         logger.error("TWJ-8760: End of getSpecificInstructionsByWo " + response);
         return response;
     }
@@ -1425,23 +1471,24 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SnTransHist> getSnIdentHist (Session session,  SFEInstructionDataRequestDTO req, List<String> buList ) {
         logger.error("TWJ-8760: Starting getSnIdentHist  ");
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        if (!isNullorEmpty(req.getPartNumber())) {
-            cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
-        } else {
-            cr.add(Restrictions.isNull("partNumber"));
-        }
-        cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
-        cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
-        cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
-        if (isNull(buList)) {
-            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-        } else {
-            cr.add(Restrictions.in("businessUnit", buList));
-        }
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        List<SnTransHist> response = cr.list();
+        if (!isNullorEmpty(req.getPartNumber())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "partNumber", null));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", req.getStepOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", req.getSubStepOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", req.getWorkOrder()));
+        if (isNull(buList)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<SnTransHist> response = queryList(SnTransHist.class, conditions, session);
         logger.error("TWJ-8760: End of getSnIdentHist " + response);
         return response;
     }
@@ -1476,19 +1523,22 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit ) {
-
+    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        return getSnIdentHist(partNumber, stepOrder, stepOrderSub, workOrder, businessUnit, session);
+    }
 
-        List<SnTransHist> response = cr.list();
+    public List<SnTransHist> getSnIdentHist ( String partNumber, Long stepOrder, Long stepOrderSub, String workOrder, String businessUnit, Session session ) {
+        List<QueryCondition> conditions = new ArrayList<>();
 
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<SnTransHist> response = queryList(SnTransHist.class, conditions, session);
         return response;
     }
 
@@ -1621,13 +1671,13 @@ public class ShopFloorDAO extends BaseDAO {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
-        
+
         if ( joins.isEmpty() ) {
             sb.append( "SELECT " );
         } else {
             sb.append( "SELECT DISTINCT " );
         }
-        
+
 //        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
 //            sb.append( " TOP 1000 " );
 //        }
@@ -1654,7 +1704,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
         sb.append( "G_WORK_ORDERS.ACCT_CLASS_CODE, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
-        
+
         sb.append( "G_WORK_ORDERS.CONTRACT, \n" );
         sb.append( "G_WORK_ORDERS.PRODUCT_GROUP, \n" );
         sb.append( "G_WORK_ORDERS.PRODUCT_SUBGROUP, \n" );
@@ -1696,7 +1746,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(isSupplierRestricted) {
             sb.append(utilDAO.joinWihPoLineOnPartNumber("G_WORK_ORDERS").toString());
         }
-        
+
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
 
@@ -1716,11 +1766,11 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        
+
         if(maxRecCnt > 0) {
             query.setMaxResults(maxRecCnt + 1);
         }
-        
+
         query.setParameter( "businessUnit", bu );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
@@ -1795,7 +1845,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
     }
-    
+
     public long getMinStepSn(String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getMinStepSn(session, workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
@@ -1811,7 +1861,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "AND STEP_ORDER       = :stepOrder\n"
                 + "AND STEP_ORDER_SUB   = :subStepOrder\n"
                 + "AND BUSINESS_UNIT    = :businessUnit" );
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         logger.error("TWJ-8760: SqlQuery " + sql);
         query.setParameter( "workOrder", workOrder );
         query.setParameter( "operationCode", operationCode );
@@ -1819,17 +1869,19 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter( "subStepOrder", subStepOrder );
         query.setParameter( "businessUnit", businessUnit );
 
-        long value = ( (Number) query.uniqueResult() ).longValue();
-        logger.error("TWJ-8760: End of getMinStepSn ");
+        Object result = query.uniqueResult();
+
+        long value = isNull(result) ? 0L : ((Number) query.uniqueResult()).longValue();
         return value;
     }
 
     public GWorkOrderOperationSteps getOperationSteps ( Session session, long stepSn, String businessUnit ) {
-        Criteria cr = session.createCriteria( GWorkOrderOperationSteps.class );
-        cr.add( Restrictions.eq( "stepSn", stepSn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        Object temp = cr.uniqueResult();
-        GWorkOrderOperationSteps sfeOperationSteps = (GWorkOrderOperationSteps) temp;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepSn", stepSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        // Object temp = cr.uniqueResult();
+        // GWorkOrderOperationSteps sfeOperationSteps = (GWorkOrderOperationSteps) temp;
+        GWorkOrderOperationSteps sfeOperationSteps = querySingle(session, GWorkOrderOperationSteps.class, conditions);
         return sfeOperationSteps;
     }
 
@@ -1837,8 +1889,8 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getOperationSteps(session, stepSn, businessUnit);
     }
-    
-    
+
+
     public void updateOperationStepsStepSN ( Long stepSn, long stepOrderSn, long attachmentGrp, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
@@ -1858,12 +1910,15 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<GWorkOrderOperationSteps> getToolList ( String operationCode, long stepOrder, long subStepOrder ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GWorkOrderOperationSteps.class );
-        cr.add( Restrictions.eq( "stepOrderSub", subStepOrder ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        Object temp = cr.list();
-        List<GWorkOrderOperationSteps> shopToolList = (List<GWorkOrderOperationSteps>) temp;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", subStepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+
+        // Object temp = cr.list();
+        // List<GWorkOrderOperationSteps> shopToolList = (List<GWorkOrderOperationSteps>) temp;
+        List<GWorkOrderOperationSteps> shopToolList = queryList(GWorkOrderOperationSteps.class, conditions, session);
         return shopToolList;
     }
 
@@ -2156,27 +2211,32 @@ public class ShopFloorDAO extends BaseDAO {
             return new ArrayList<>();
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransCurr.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        cr.add( Restrictions.in( "serialnum", serialNumbers ) );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        List<SnTransCurr> snList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serialNumbers));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+
+        List<SnTransCurr> snList = queryList(SnTransCurr.class, conditions, session);
         return snList;
     }
     
-     public List<SnTransCurrAudit> getSnTransCurrHistory (String businessUnit, List<String> serialNumbers, String workOrder ) {
+    public List<SnTransCurrAudit> getSnTransCurrHistory (String businessUnit, List<String> serialNumbers, String workOrder ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(SnTransCurrAudit.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("workOrder", workOrder));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         if(serialNumbers.size() > 0) {
-            ca.add(Restrictions.in("serialnum", serialNumbers));
+            conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serialNumbers));
         }
-        ca.addOrder(Order.desc("revision"));
-        List<SnTransCurrAudit> records = ca.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+
+        List<SnTransCurrAudit> records = queryList(SnTransCurrAudit.class, conditions, orders, session);
         return records;
     }
-    
+
     public List<GSkillLevelOverride> getOverriddedSkill( String businessUnitList, String modLinkFrom, long modLinkPk, String overriddenFor ) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(512);
@@ -2208,10 +2268,10 @@ public class ShopFloorDAO extends BaseDAO {
         if (!isNullorEmpty(overriddenFor)) {
             query.setParameter("overriddenFor", overriddenFor);
         }
-        
+
         List<Object[]> objects = query.list();
         List<GSkillLevelOverride> results = new ArrayList<>();
-        
+
         for(Object[] object : objects) {
             GSkillLevelOverride result = new GSkillLevelOverride();
             result.setModLinkFrom((String)object[0]);
@@ -2285,33 +2345,36 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SfeWitnessTrans> getWitnessOpStepTransListForWitness ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, List<String> serialNums, String whoWitnessed ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SfeWitnessTrans.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        if ( serialNums == null || serialNums.isEmpty() ) {
-            cr.add( Restrictions.eq( "serialNum", "N/A" ) );
-        } else {
-            cr.add( Restrictions.in( "serialNum", serialNums ) );
-        }
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add( Restrictions.eq( "whoWitnessed", whoWitnessed ) );
-        List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub, "sfeWitnessTransId"));
+        if ( serialNums == null || serialNums.isEmpty() ) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", "N/A", "sfeWitnessTransId"));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serialNums, "sfeWitnessTransId"));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "whoWitnessed", whoWitnessed, "sfeWitnessTransId"));
+
+        List<SfeWitnessTrans> sfeWitnessTransList = queryList(SfeWitnessTrans.class, conditions, session);
         return sfeWitnessTransList;
     }
 
     public List<SfeWitnessTrans> getOpStepWitnessTransList ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SfeWitnessTrans.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub, "sfeWitnessTransId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<SfeWitnessTrans> sfeWitnessTransList = queryList(SfeWitnessTrans.class, conditions, session);
         return sfeWitnessTransList;
     }
 
@@ -2377,17 +2440,30 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<String> getWitnessedSNForOperation ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
+        /**
+         * There is further scope of improving this code using CriteriaQuery
+         * needs R&D
+         */
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT(SERIALNUM) \n");
+        sql.append("FROM SFE_WITNESS_TRANS \n");
+        sql.append("WHERE (WORK_ORDER = :workOrder) \n");
+        sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND (OPERATION_CODE = :operationCode) \n");
+        sql.append(" AND (STEP_ORDER = :stepOrder) \n");
+        sql.append(" AND (STEP_ORDER_SUB = :stepOrderSub) \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
+        sql.append(" AND (SERIALNUM != 'N/A') \n");
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SfeWitnessTrans.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.ne( "serialNum", "N/A"));
-        cr.setProjection( Projections.distinct( Projections.property( "serialNum" ) ) );
-        List<String> results = cr.list();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        List<String> results = query.list();
         return results;
     }
 
@@ -2459,7 +2535,7 @@ public class ShopFloorDAO extends BaseDAO {
                                                              List<String> businessUnitList, String routeCode,
                                                              Long routeNumber, String substPartNumber, String substPartRev,
                                                              String substWorkOrder) {
-        return getWorkinstructionList(operationCode, partNumber, partRevision, workOrder, stepOrder, 
+        return getWorkinstructionList(operationCode, partNumber, partRevision, workOrder, stepOrder,
                 stepOrderSub, businessUnitList, routeCode, routeNumber, substPartNumber, substPartRev, substWorkOrder, null);
     }
 
@@ -2472,7 +2548,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        List<QueryCondition> conditions = new ArrayList<>();
 
         List<String> partRevList = new ArrayList<>();
         if (!isNullorEmpty(partRevision)) {
@@ -2489,21 +2565,22 @@ public class ShopFloorDAO extends BaseDAO {
         }
         pnList.add(substPartNumber);
 
-        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.in("partNumber", pnList));
-        cr.add( Restrictions.in("partRevision", partRevList));
-        cr.add( Restrictions.in("workOrder", woList));
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "partNumber", pnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "partRevision", partRevList));
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", woList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
         if(!isNullorEmpty(routeCode)) {
-            cr.add( Restrictions.eq( "routeCode", routeCode ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         }
         if(routeNumber != null) {
-            cr.add( Restrictions.eq( "routeNumber", routeNumber ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         }
-        List<SnSpecInstructions> RouteCodeList = cr.list();
+
+        List<SnSpecInstructions> RouteCodeList = queryList(SnSpecInstructions.class, conditions, session);
         logger.error("TWJ-8760: End of getWorkinstructionList " + RouteCodeList);
         return RouteCodeList;
     }
@@ -2517,7 +2594,7 @@ public class ShopFloorDAO extends BaseDAO {
 
     private List<Predicate> buildPredicatesForSpecInstQuery(CriteriaBuilder builder, Root root, SFEInstructionDataRequestDTO request, List<String> businessUnits) {
         final List<Predicate> predicates = new ArrayList<>();
-        
+
         if (!isNullorEmpty(request.getOperationCode())) {
             if (request.getOperationCode().contains("%")) {
                 predicates.add(builder.like(root.<String>get("operationCode"), request.getOperationCode()));
@@ -2525,7 +2602,7 @@ public class ShopFloorDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("operationCode"), request.getOperationCode()));
             }
         }
-        
+
         if (!isNullorEmpty(request.getPartNumber())) {
             if (request.getPartNumber().contains("%")) {
                 predicates.add(builder.like(root.<String>get("partNumber"), request.getPartNumber()));
@@ -2533,7 +2610,7 @@ public class ShopFloorDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("partNumber"), request.getPartNumber()));
             }
         }
-        
+
         if (!isNullorEmpty(request.getPartRevision())) {
             if (request.getPartRevision().contains("%")) {
                 predicates.add(builder.like(root.<String>get("partRevision"), request.getPartRevision()));
@@ -2541,7 +2618,7 @@ public class ShopFloorDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("partRevision"), request.getPartRevision()));
             }
         }
-        
+
         if (!isNullorEmpty(request.getWorkOrder())) {
             if (request.getWorkOrder().contains("%")) {
                 predicates.add(builder.like(root.<String>get("workOrder"), request.getWorkOrder()));
@@ -2549,7 +2626,7 @@ public class ShopFloorDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("workOrder"), request.getWorkOrder()));
             }
         }
-        
+
         if (!isNullorEmpty(request.getRouteCode())) {
             if (request.getRouteCode().contains("%")) {
                 predicates.add(builder.like(root.<String>get("routeCode"), request.getRouteCode()));
@@ -2561,7 +2638,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (request.getStepOrder() != null && request.getStepOrder() != 0L) {
              predicates.add(builder.equal(root.get("stepOrder"), request.getStepOrder()));
         }
-        
+
         if (request.getSubStepOrder() != null && request.getSubStepOrder() != 0L) {
              predicates.add(builder.equal(root.get("stepOrderSub"), request.getSubStepOrder()));
         }
@@ -2573,11 +2650,11 @@ public class ShopFloorDAO extends BaseDAO {
         if (request.getSpecInstSn() != null && request.getSpecInstSn() != 0L) {
              predicates.add(builder.equal(root.get("specInstSn"), request.getSpecInstSn()));
         }
-        
+
         if (request.getSpecInstRev() != null && request.getSpecInstRev() != 0L) {
              predicates.add(builder.equal(root.get("specInstRev"), request.getSpecInstRev()));
         }
-        
+
         if (request.getRouteNumber()!= null) {
              predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
@@ -2589,7 +2666,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(!isNullorEmpty(request.getAlternate())){
             predicates.add(builder.equal(root.get("alternate"), request.getAlternate()));
         }
-        
+
         return predicates;
     }
 
@@ -2607,7 +2684,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void updateGHostTrans(Session session, UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums, String loginId, String personnelId) throws SQLException, Exception {
-        GWorkOrders workOrder = session != null ? 
+        GWorkOrders workOrder = session != null ?
                 workOrderDao.getGWorkOrder(session, operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit())
                 : workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
         GWorkOrderOperationSteps steps = session != null ?
@@ -2627,7 +2704,7 @@ public class ShopFloorDAO extends BaseDAO {
             if (workOrder != null && !isNullorEmpty(workOrder.getPartNumber())) {
                 List<String> businessUnitList = new ArrayList<>();
                 businessUnitList.add(operationStepsReq.getBusinessUnit());
-                GBusinessUnit gBusinessUnit = session != null ? 
+                GBusinessUnit gBusinessUnit = session != null ?
                         businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit(), session)
                         : businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit());
                 if (!isNullorEmpty(gBusinessUnit.getParentBu())) {
@@ -2727,16 +2804,16 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
     }
-    
+
     public List<TCMAllocationStatusDTO> getAllocRecordsByPreventMaterial(String businessUnit, String preventMaterialUsage) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( TCMAllocationStatus.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "active", "A" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "active", "A"));
         if (preventMaterialUsage != null) {
-            cr.add( Restrictions.eq( "preventMaterialUsage", preventMaterialUsage));
+            conditions.add(new QueryCondition(ConditionType.EQ, "preventMaterialUsage", preventMaterialUsage));
         }
-        List<TCMAllocationStatus> results = cr.list();
+        List<TCMAllocationStatus> results = queryList(TCMAllocationStatus.class, conditions, session);
         List<TCMAllocationStatusDTO> responseList = new ArrayList<>();
         for (TCMAllocationStatus result: results) {
             TCMAllocationStatusDTO record = new TCMAllocationStatusDTO(result);
@@ -2744,7 +2821,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
         return responseList;
     }
-    
+
     public List<GSnTransactions> getSnTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject,
                                                          String commonPlanningGroup, boolean isUsingDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
@@ -2805,7 +2882,7 @@ public class ShopFloorDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
             }
         }
-        
+
         conditions.add(andPred);
         predicates.add(builder.or(conditions.toArray(new Predicate[conditions.size()])));
 
@@ -2886,7 +2963,7 @@ public class ShopFloorDAO extends BaseDAO {
     public List<SnSpecInstructions> getWorkinstructionListForWorkOrder(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList) {
         return getWorkinstructionListForWorkOrderSpecific(workOrder, planNumber, planRevision, businessUnitList, null);
     }
-    
+
 
     public List<SnSpecInstructions> getWorkinstructionListForWorkOrderSpecific(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList, Long changeEventNum) {
         StringBuilder sql = new StringBuilder(1024);
@@ -2954,10 +3031,10 @@ public class ShopFloorDAO extends BaseDAO {
         if(changeEventNum != null && changeEventNum >= 0){
             query.setParameter("changeEventNum", changeEventNum);
         }
-        
+
         List<Object[]> queryResult = query.list();
         List<SnSpecInstructions> specificInstructions = new ArrayList<>();
-        
+
         for(Object[] item : queryResult) {
             SnSpecInstructions snSpecInstructions = new SnSpecInstructions();
             snSpecInstructions.setSnSpecInstructionsPk(((Number) item[0]).longValue());
@@ -2987,7 +3064,7 @@ public class ShopFloorDAO extends BaseDAO {
             snSpecInstructions.setMrpRouteRev((String) item[24]);
             snSpecInstructions.setAlternate((String) item[25]);
             snSpecInstructions.setChangeEventNum( item[26] == null ? null : ((Number) item[26]).longValue());
-            
+
             specificInstructions.add(snSpecInstructions);
         }
 
@@ -2998,22 +3075,21 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getSpecificInstructionExtByPlan(session, planNumber, planRevision, businessUnitList);
     }
-    
+
     public List<SnSpecInstructionsExt> getSpecificInstructionExtByPlan(Session session, long planNumber, long planRevision, List<String> businessUnitList) {
         logger.error("TWJ-8760: Starting  getSpecificInstructionExtByPlan ");
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        
-        Criteria cr = session.createCriteria( SnSpecInstructionsExt.class );
-        cr.add( Restrictions.eq( "planRevision", planRevision ) );
-        cr.add( Restrictions.eq( "planNumber", planNumber) );
-        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        List<SnSpecInstructionsExt> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SnSpecInstructionsExt> response = queryList(SnSpecInstructionsExt.class, conditions, session);
         logger.error("TWJ-8760: End of getSpecificInstructionExtByPlan ");
         return response;
     }
-    
+
     public List<SnSpecInstructionsExt> getSpecInstructionExtByInstSnAndPlan(long planNumber, long planRevision, List<Long> specInstSnList, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
@@ -3023,16 +3099,17 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnSpecInstructionsExt> response = queryList(SnSpecInstructionsExt.class, conditions);
         return response;
     }
-    
+
     public List<SnSpecInstructions> getWorkinstructionListWithWoNA ( String operationCode, String partNumber, String partRevision,
                                                                      String workOrder, Long stepOrder, Long stepOrderSub,
                                                                      List<String> businessUnitList, String routeCode,
                                                                      Long routeNumber, String substPartNumber, String substPartRev,
                                                                      String substWorkOrder) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
         List<String> partRevList = new ArrayList<>();
+
         if (!isNullorEmpty(partRevision)) {
             partRevList.add(partRevision);
         }
@@ -3050,43 +3127,46 @@ public class ShopFloorDAO extends BaseDAO {
         }
         pnList.add(substPartNumber);
 
-        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.in( "partNumber", pnList ) );
-        cr.add( Restrictions.in( "partRevision", partRevList ) );
-        cr.add( Restrictions.in( "workOrder", woList ) );
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.eq("stepOrder", stepOrder))
-                .add(Restrictions.isNull("stepOrder"))
-                .add(Restrictions.eq("stepOrder", 0L))
-        );
-        cr.add(Restrictions.disjunction()
-                .add(Restrictions.eq("stepOrderSub", stepOrderSub))
-                .add(Restrictions.isNull("stepOrderSub"))
-                .add(Restrictions.eq("stepOrderSub", 0L))
-        );
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "partNumber", pnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "partRevision", partRevList));
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", woList));
+
+        groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", 0L));
+
+        groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+        groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
+        groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", 0L));
+
         if(!isNullorEmpty(routeCode)) {
-            cr.add( Restrictions.eq( "routeCode", routeCode ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         }
         if(routeNumber != null) {
-            cr.add( Restrictions.eq( "routeNumber", routeNumber ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         }
-        List<SnSpecInstructions> RouteCodeList = cr.list();
+
+        List<SnSpecInstructions> RouteCodeList = queryList(SnSpecInstructions.class, conditions, session, null, groupQueryConditionList);
         return RouteCodeList;
     }
 
     public List<GWorkOrdersPickList> getGWorkOrdersPickListRecords(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.add(Restrictions.eq("component", request.getPartNumber()));
-            cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
-        cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "component", request.getPartNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", request.getWorkOrder()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llComponentBomConfigId", request.getLlComponentBomConfigId()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
         if(request.getExcludedLocationCodeList().size() > 0) {
-            cr.add(Restrictions.not(Restrictions.in("locatorId", request.getExcludedLocationCodeList())));
+            conditions.add(new QueryCondition(ConditionType.IN, "locatorId", request.getExcludedLocationCodeList()));
         }
 //        if(!isNull(request.getHostOrganization())) {
 //            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
@@ -3094,29 +3174,28 @@ public class ShopFloorDAO extends BaseDAO {
 //            cr.add(Restrictions.isNull("hostOrganization"));
 //        }
         if ("T".equals(request.getMatlAllocProjectValidate())&& request.getProjectId() != null) {
-            cr.add(Restrictions.eq("projectId", request.getProjectId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "projectId", request.getProjectId()));
         }
-
         if ("T".equals(request.getMatlAllocProjectValidate()) && request.getTaskId() != null) {
-            cr.add(Restrictions.eq("taskId", request.getTaskId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "taskId", request.getTaskId()));
         }
-
         if(request.getTransactionId() != null ) {
-            cr.add(Restrictions.eq("transactionId", request.getTransactionId()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "transactionId", request.getTransactionId()));
         }
         if (request.getWarehouse() != null) {
-            cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", request.getWarehouse()));
         }
         if (!isNullorEmpty(request.getPlanningGroup())) {
-            cr.add(Restrictions.eq("planningGroup", request.getPlanningGroup()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planningGroup", request.getPlanningGroup()));
         }
-        return (List<GWorkOrdersPickList>) cr.list();
+
+        return queryList(GWorkOrdersPickList.class, conditions, session);
     }
     public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions) {
         return saveOrUpdateSpecificInstructionList ( specificInstructions, null);
     }
 
-    
+
      public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions, Map<String, List<SnTransSpecInstRel>> snTransSpecListToUpdate) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -3138,7 +3217,7 @@ public class ShopFloorDAO extends BaseDAO {
                     }
                 }
             }
-            
+
             transaction.commit();
             session.close();
             isSuccess = false;
@@ -3157,7 +3236,7 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SfeBatchRecords> getBatchRecordsBySnsn(Session session, long snsn, List<String> businessUnitList) {
         logger.error("TWJ-8760: Starting  getBatchRecordsBySnsn ");
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         logger.error("TWJ-8760: End of getBatchRecordsBySnsn ");
@@ -3199,7 +3278,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public SfeBatchRecordsHist getMaxSfeBatchRecordsHistByRevision(Session session, long snsn, String businessUnit, String batchNumber) {
-        
+
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
@@ -3226,7 +3305,7 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SfeBatchToSerialNums> getSerialNumbersListPerBatch(Session session, long batchRecordPk) {
         logger.error("TWJ-8760: Starting  getSerialNumbersListPerBatch ");
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "sfeBatchRecordsPk", batchRecordPk));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         logger.error("TWJ-8760: End of getSerialNumbersListPerBatch ");
@@ -3240,7 +3319,7 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SfeBatchRecords> getBatchRecordsByPks(List<Long> batchPks) {
         Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "sfeBatchRecordsPk", batchPks));
         return queryList(SfeBatchRecords.class, conditions, session);
     }
@@ -3314,19 +3393,19 @@ public class ShopFloorDAO extends BaseDAO {
 
     public OpTimeLapseBatchRel getOpTimeLapseBatchRelByTimeLapseBatch(long operationTimeLapseDataPk, String batchNumber, long snsn) {
         Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "operationTimeLapseDataPk", operationTimeLapseDataPk));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         return querySingle(session, OpTimeLapseBatchRel.class, conditions);
     }
-    
+
     public List<SfeBatchWithSerialRelationDTO> getBatchRecordBySerialPkAndSnsn(List<Long> gSerialAssignPkList, long snsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getBatchRecordBySerialPkAndSnsn(session, gSerialAssignPkList, snsn, businessUnit);
     }
-    
+
     public List<SfeBatchWithSerialRelationDTO> getBatchRecordBySerialPkAndSnsn (Session session, List<Long> gSerialAssignPkList, long snsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("Select A.SFE_BATCH_RECORDS_PK," ); //0
@@ -3347,17 +3426,17 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("AND A.SNSN = :snsn\n");
         sql.append("AND A.BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND B.R_STATUS = 'A' \n");
-        
-        
+
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("gSerialAssignPkList", gSerialAssignPkList);
         query.setParameter("snsn", snsn);
         query.setParameter("businessUnit", businessUnit);
-        
+
         List<Object[]> queryResultList = query.list();
-        
+
         List<SfeBatchWithSerialRelationDTO> batchWithSerialRelationList = new ArrayList<>();
-        
+
         if(queryResultList != null) {
             for(Object[] queryResponse : queryResultList) {
                 SfeBatchWithSerialRelationDTO batchWithSerialRelationDto = new SfeBatchWithSerialRelationDTO();
@@ -3377,15 +3456,15 @@ public class ShopFloorDAO extends BaseDAO {
         }
         return batchWithSerialRelationList;
     }
-    
+
     public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn(String batchNumber, long snsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getBatchRecordByBatchNumberAndSnsn(session, batchNumber, snsn, businessUnit);
     }
-    
+
     public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn (Session session, String batchNumber, long snsn, String businessUnit) {
         
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -3469,14 +3548,14 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SfeWorkOrderGroups> getWorkOrderGroupBySnsnAndBu(long snsn, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(SfeWorkOrderGroups.class, conditions);
     }
 
     public List<SfeWorkOrderGroups> getGroupListBySerials(List<String> serials, String businessUnit, long stepSn) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serials));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", stepSn));
@@ -3484,7 +3563,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SfeWorkOrderGroups> getGroupListByGroupNumberAndBu(String groupNumber, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "groupNumber", groupNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(SfeWorkOrderGroups.class, conditions);
@@ -3584,7 +3663,7 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getSnAssetCustomDataBySnCustomDataPk(session, snCustomDataPk);
     }
-    
+
     public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPk(Session session, long snCustomDataPk) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
@@ -3653,7 +3732,7 @@ public class ShopFloorDAO extends BaseDAO {
                 "                       AND BUSINESS_UNIT    = :businessUnit)" +
                 "   AND BUSINESS_UNIT = :businessUnit" );
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "workOrder", workOrder );
         query.setParameter( "operationCode", operationCode );
         query.setParameter( "stepOrder", stepOrder );
@@ -3922,7 +4001,7 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(DataSegmentSupOverride.class, conditions);
     }
-    
+
     public List<SFEWorkOrderDTO> getAllActiveSFEWorkOrder(String sqlCondition, List<String> businessUnitList,
                                                           List<Long> visitedWorkOrders,
                                                           List<Long> visitedSteps,
@@ -3931,7 +4010,7 @@ public class ShopFloorDAO extends BaseDAO {
                                                           boolean hasAllocationConditions,
                                                           boolean customElementRequired,
                                                           boolean timeControlledRequired,
-                                                          boolean timeLapseRequired, 
+                                                          boolean timeLapseRequired,
                                                           QueryOptionsDTO qOptions) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
@@ -4004,7 +4083,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("AND " + sqlCondition);
         }
 
-        if(customElementRequired) { 
+        if(customElementRequired) {
             sql.append("AND G_OPERATION_HIST.G_OPERATION_PK IS NOT NULL \n");
             sql.append("AND ( \n");
             sql.append("        SELECT count(1) from G_UI_CUSTOM_RECORDS custom \n");
@@ -4104,7 +4183,7 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getItemMasterExtAssociatedWithInventory(session, inventoryItemNumber, businessUnitList);
     }
-    
+
     public GItemMasterExt getItemMasterExtAssociatedWithInventory(Session session, String inventoryItemNumber, List<String> businessUnitList) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();

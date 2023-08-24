@@ -1,4 +1,4 @@
-// LINT_TAG 6B01E384F3B3CCD1D6263C34E111ED7B2AC334FB4704807EB754DE3462CC7E7F
+// LINT_TAG 36FFCB98A18C0B91DD9BED48B97285C27FD97CAE7435764CDA74E4E3C6FD47BD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -221,8 +221,10 @@ public class WorkOrderCompleteService {
                     orderQtyIPScrap = orderQtyIPScrap.add(ipRecord.getQtyScrap());
                 }
                 String tempLaunchtType = gWorkOrderOperationSteps.getLaunchExternalType();
+
+                BigDecimal stepQty = isNull(gWorkOrderOperationSteps.getStepQty()) ? orderQty : gWorkOrderOperationSteps.getStepQty();
                 if(!"N".equals(tempLaunchtType) &&
-                        (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
+                        (orderQtySN.add(orderQtySNScrapped).add(orderQtyIP).add(orderQtyIPAccept).add(orderQtyIPScrap)).compareTo(stepQty) < 0) {
                     workOrderCompleteResponse.setCanClose("N");
                     workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                     break;

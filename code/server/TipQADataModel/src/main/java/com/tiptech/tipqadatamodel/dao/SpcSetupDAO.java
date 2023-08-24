@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SpcWecoSetup;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -70,49 +71,7 @@ public class SpcSetupDAO extends BaseDAO {
         wecoCriteria.select(wecoRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcWecoSetup> spcWecoSetups = session.createQuery(wecoCriteria).getResultList();
 
-        Map<Long, SpcWecoSetup> spcWecoSetupMap = new HashMap<>();
-
-        if(!isNull(spcWecoSetups)) {
-            for(SpcWecoSetup spcWecoSetup : spcWecoSetups) {
-                spcWecoSetupMap.put(spcWecoSetup.getSpcsetupSn(), spcWecoSetup);
-            }
-        }
-
-        List<SpcSetupDTO> spcSetupDTOs = new ArrayList<>();
-
-        if(!isNull(spcSetups)) {
-            for(SpcSetup spcSetup : spcSetups) {
-                SpcWecoSetup spcWecoSetup = spcWecoSetupMap.get(spcSetup.getSpcsetupSn());
-                SpcSetupDTO spcSetupDTO = new SpcSetupDTO();
-                copyProperties(spcSetup, spcSetupDTO);
-                if(!isNull(spcWecoSetup)) {
-                    String[] excluded = { "spcsetupSn", "businessUnit", "revisedBy", "revisionDate" };
-                    copyProperties(spcWecoSetup, spcSetupDTO, excluded);
-                } else {
-                    spcSetupDTO.setSpcWecoSetupPk(0);
-                    spcSetupDTO.setActivateControlRules("F");
-                    spcSetupDTO.setWeco1OutsideZoneA("F");
-                    spcSetupDTO.setWeco2Of3SuccInZoneA("F");
-                    spcSetupDTO.setWeco4Of5SuccInZoneB("F");
-                    spcSetupDTO.setWeco8SuccInZoneC("F");
-                    spcSetupDTO.setWeco9SuccInZoneC("F");
-                    spcSetupDTO.setWeco6ConsTrend("F");
-                    spcSetupDTO.setWeco14ConsAlt("F");
-                    spcSetupDTO.setWeco8ConsNotInZoneC("F");
-                    spcSetupDTO.setWeco15ConsInZoneC("F");
-                    spcSetupDTO.setSendRiViolationEmail("F");
-                    spcSetupDTO.setSendIpViolationEmail("F");
-                    spcSetupDTO.setSendShopViolationEmail("F");
-                    spcSetupDTO.setRiEmailRecipient(null);
-                    spcSetupDTO.setIpEmailRecipient(null);
-                    spcSetupDTO.setShopEmailRecipient(null);
-                }
-                spcSetupDTO.setCommentsText(null);
-                spcSetupDTO.setCommentsUpdated(false);
-                spcSetupDTOs.add(spcSetupDTO);
-            }
-        }
-
+        List<SpcSetupDTO> spcSetupDTOs = prepareSpcSetupDto(spcSetups, spcWecoSetups);
         return spcSetupDTOs;
     }
 
@@ -137,50 +96,8 @@ public class SpcSetupDAO extends BaseDAO {
         
         wecoCriteria.select(wecoRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcWecoSetup> spcWecoSetups = session.createQuery(wecoCriteria).setMaxResults(1).getResultList();
-        
-        Map<Long, SpcWecoSetup> spcWecoSetupMap = new HashMap<>();
-        
-        if(!isNull(spcWecoSetups)) {
-            for(SpcWecoSetup spcWecoSetup : spcWecoSetups) {
-                spcWecoSetupMap.put(spcWecoSetup.getSpcsetupSn(), spcWecoSetup);
-            }
-        }
-        
-        List<SpcSetupDTO> spcSetupDTOs = new ArrayList<>();
-        
-        if(!isNull(spcSetups)) {
-            for(SpcSetup spcSetup : spcSetups) {
-                SpcWecoSetup spcWecoSetup = spcWecoSetupMap.get(spcSetup.getSpcsetupSn());
-                SpcSetupDTO spcSetupDTO = new SpcSetupDTO();
-                copyProperties(spcSetup, spcSetupDTO);
-                if(!isNull(spcWecoSetup)) {
-                    String[] excluded = { "spcsetupSn", "businessUnit", "revisedBy", "revisionDate" };
-                    copyProperties(spcWecoSetup, spcSetupDTO, excluded);
-                } else {
-                    spcSetupDTO.setSpcWecoSetupPk(0);
-                    spcSetupDTO.setActivateControlRules("F");
-                    spcSetupDTO.setWeco1OutsideZoneA("F");
-                    spcSetupDTO.setWeco2Of3SuccInZoneA("F");
-                    spcSetupDTO.setWeco4Of5SuccInZoneB("F");
-                    spcSetupDTO.setWeco8SuccInZoneC("F");
-                    spcSetupDTO.setWeco9SuccInZoneC("F");
-                    spcSetupDTO.setWeco6ConsTrend("F");
-                    spcSetupDTO.setWeco14ConsAlt("F");
-                    spcSetupDTO.setWeco8ConsNotInZoneC("F");
-                    spcSetupDTO.setWeco15ConsInZoneC("F");
-                    spcSetupDTO.setSendRiViolationEmail("F");
-                    spcSetupDTO.setSendIpViolationEmail("F");
-                    spcSetupDTO.setSendShopViolationEmail("F");
-                    spcSetupDTO.setRiEmailRecipient(null);
-                    spcSetupDTO.setIpEmailRecipient(null);
-                    spcSetupDTO.setShopEmailRecipient(null);
-                }
-                spcSetupDTO.setCommentsText(null);
-                spcSetupDTO.setCommentsUpdated(false);
-                spcSetupDTOs.add(spcSetupDTO);
-            }
-        }
-        
+
+        List<SpcSetupDTO> spcSetupDTOs = prepareSpcSetupDto(spcSetups, spcWecoSetups);
         return spcSetupDTOs;
     }
     
@@ -211,5 +128,103 @@ public class SpcSetupDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+
+    public List<SpcSetupDTO> getSpcSetupForExport(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        List<SpcSetup> spcSetups = getLatestSpcSetupList(session, businessUnitList);
+        List<SpcWecoSetup> spcWecoSetups = getLatestSpcWecoSetupList(session, businessUnitList);
+        List<SpcSetupDTO> spcSetupDTOs = prepareSpcSetupDto(spcSetups, spcWecoSetups);
+
+        return spcSetupDTOs;
+    }
+
+
+    private List<SpcSetupDTO> prepareSpcSetupDto(List<SpcSetup> spcSetups, List<SpcWecoSetup> spcWecoSetups) {
+        Map<Long, SpcWecoSetup> spcWecoSetupMap = new HashMap<>();
+
+        if(!isNull(spcWecoSetups)) {
+            for(SpcWecoSetup spcWecoSetup : spcWecoSetups) {
+                spcWecoSetupMap.put(spcWecoSetup.getSpcsetupSn(), spcWecoSetup);
+            }
+        }
+
+        List<SpcSetupDTO> spcSetupDTOs = new ArrayList<>();
+
+        if(!isNull(spcSetups)) {
+            for(SpcSetup spcSetup : spcSetups) {
+                SpcWecoSetup spcWecoSetup = spcWecoSetupMap.get(spcSetup.getSpcsetupSn());
+                SpcSetupDTO spcSetupDTO = new SpcSetupDTO();
+                copyProperties(spcSetup, spcSetupDTO);
+                if(!isNull(spcWecoSetup)) {
+                    String[] excluded = { "spcsetupSn", "businessUnit", "revisedBy", "revisionDate" };
+                    copyProperties(spcWecoSetup, spcSetupDTO, excluded);
+                } else {
+                    spcSetupDTO.setSpcWecoSetupPk(0);
+                    spcSetupDTO.setActivateControlRules("F");
+                    spcSetupDTO.setWeco1OutsideZoneA("F");
+                    spcSetupDTO.setWeco2Of3SuccInZoneA("F");
+                    spcSetupDTO.setWeco4Of5SuccInZoneB("F");
+                    spcSetupDTO.setWeco8SuccInZoneC("F");
+                    spcSetupDTO.setWeco9SuccInZoneC("F");
+                    spcSetupDTO.setWeco6ConsTrend("F");
+                    spcSetupDTO.setWeco14ConsAlt("F");
+                    spcSetupDTO.setWeco8ConsNotInZoneC("F");
+                    spcSetupDTO.setWeco15ConsInZoneC("F");
+                    spcSetupDTO.setSendRiViolationEmail("F");
+                    spcSetupDTO.setSendIpViolationEmail("F");
+                    spcSetupDTO.setSendShopViolationEmail("F");
+                    spcSetupDTO.setRiEmailRecipient(null);
+                    spcSetupDTO.setIpEmailRecipient(null);
+                    spcSetupDTO.setShopEmailRecipient(null);
+                }
+                spcSetupDTO.setCommentsText(null);
+                spcSetupDTO.setCommentsUpdated(false);
+                spcSetupDTOs.add(spcSetupDTO);
+            }
+        }
+        return spcSetupDTOs;
+    }
+
+    public List<SpcSetup> getLatestSpcSetupList(Session session, List<String> businessUnitList) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM SPC_SETUP A" );
+        sb.append( " WHERE A.SPCSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.SPCSETUP_SN) " );
+        sb.append( "  FROM SPC_SETUP B" );
+        sb.append( "  WHERE (A.BUSINESS_UNIT = B.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT in ( :buList )" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( SpcSetup.class );
+        query.setParameterList( "buList", businessUnitList );
+
+        List<SpcSetup> spcSetupList = query.list();
+        return spcSetupList;
+    }
+
+    public List<SpcWecoSetup> getLatestSpcWecoSetupList(Session session, List<String> businessUnitList) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM SPC_WECO_SETUP A" );
+        sb.append( " WHERE A.SPCSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.SPCSETUP_SN) " );
+        sb.append( "  FROM SPC_WECO_SETUP B" );
+        sb.append( "  WHERE (A.BUSINESS_UNIT = B.BUSINESS_UNIT)) " );
+        sb.append( " and A.BUSINESS_UNIT in ( :buList )" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( SpcWecoSetup.class );
+        query.setParameterList( "buList", businessUnitList );
+
+        List<SpcWecoSetup> spcWecoSetupList = query.list();
+        return spcWecoSetupList;
     }
 }

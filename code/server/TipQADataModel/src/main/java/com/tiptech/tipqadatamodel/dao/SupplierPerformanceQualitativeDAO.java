@@ -15,10 +15,10 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,7 +34,7 @@ import java.util.List;
 
 @Repository(value = "SupplierPerformanceQualitativeDAO")
 @Transactional
-public class SupplierPerformanceQualitativeDAO {
+public class SupplierPerformanceQualitativeDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(SupplierPerformanceQualitativeDAO.class);
     
@@ -42,11 +42,10 @@ public class SupplierPerformanceQualitativeDAO {
     private SessionFactory sessionFactory;
     
     public List<SrQicRanks> getSupplierQualitativeRecords(String supplierNumber, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQicRanks.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<SrQicRanks> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber, "srQicRanksId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicRanksId"));
+        List<SrQicRanks> result = queryList(SrQicRanks.class, conditions);
         return result;
         
 //        List<SrQicRanks> results = cr.list();
@@ -74,13 +73,12 @@ public class SupplierPerformanceQualitativeDAO {
     }
     
     public List<SrVendorRateQic> getSupplierQualitativeRatingRecords(String supplierNumber, String businessUnit, String rYr, String rMnt) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateQic.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ratingYear", Long.parseLong(rYr)));
-        cr.add(Restrictions.eq("ratingMonth", Long.parseLong(rMnt)));
-        List<SrVendorRateQic> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"supplierNumber", supplierNumber , "srVendorRateQicId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit , "srVendorRateQicId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"ratingYear", Long.parseLong(rYr) , "srVendorRateQicId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"ratingMonth", Long.parseLong(rMnt) , "srVendorRateQicId"));
+        List<SrVendorRateQic> result = queryList(SrVendorRateQic.class, conditions);
         return result;        
     }
     
@@ -125,7 +123,7 @@ public class SupplierPerformanceQualitativeDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("businessUnit", request.getBusinessUnit());

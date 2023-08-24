@@ -102,6 +102,7 @@ import org.springframework.stereotype.Repository;
 
 import javax.servlet.ServletContext;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -359,7 +360,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         StgBomLower stgBomLower = new StgBomLower();
                         stgBomLower.generateDefaultValues(agentInfo);
                         stgBomLower.setBomUpperId(stgBomUpper.getBomUpperId());
-                        stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(queryResult[19]));
+                        stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(queryResult[26]));
 
 
                         Number llOrder = ((Number) queryResult[3]);
@@ -1014,6 +1015,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             }
                         }
                     }
+                    if(isNull(currentDate)) {
+                        currentDate = lastRan;
+                    }
                     response = true;
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
@@ -1069,7 +1073,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setLlComponentLnNumber(lowerQueryResult[12] == null ? null : Long.valueOf(String.valueOf(lowerQueryResult[12])));
             stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[13]));
             stgBomLower.setLlComponentReleaseDate((Date) lowerQueryResult[15]);
-            stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(lowerQueryResult[16]));
+            stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(lowerQueryResult[42]));
             stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(lowerQueryResult[17]));
             stgBomLower.setLlEffectStartDate((lowerQueryResult[18] != null) ? (Date) lowerQueryResult[18] : null);
             stgBomLower.setLlEffectEndDate((lowerQueryResult[19] != null) ? (Date) lowerQueryResult[19] : null);
@@ -1077,6 +1081,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
             stgBomLower.setEcpNumber((lowerQueryResult[30] != null) ? String.valueOf(lowerQueryResult[30]) : null);
             stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
+            stgBomLower.setLlHostLastModifiedDate((lowerQueryResult[43] != null) ? (Date) lowerQueryResult[43] : null);
 
             if("A".equalsIgnoreCase(stgBomLower.getLlQtyType()) &&
                     stgBomLower.getLlQuantity() != null && workOrderInSystem.getOrderQty() != null &&
@@ -1087,7 +1092,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                  *      R = 'Quantity As Required' - Always '0' by default, adjusted during manufacturing as component is needed.
                  *      O = 'Quantity Per Order' - A fixed number of components this assembly will require in total.
                  */
-                BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty());
+                BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty(), 4, RoundingMode.HALF_UP);
                 stgBomLower.setLlQuantity(correctLLQty);
             }
         }
@@ -1158,16 +1163,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
 
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
-        SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-        Session session = sessionFactoryDeltek.openSession();
         try {
             autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoSNAssign", interfaceAgentLogDTO);
-        } finally {
-            session.close();
         }
+
         return true;
     }
 
@@ -1463,6 +1465,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             Date lastRan = dateUtils.atStartOfDay();
+            lastRan = dateUtils.addOrSubtractMinutes(lastRan, -1);
             Date hostRecordDate = null;
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(agentInfo.getBusinessUnit());
@@ -3736,7 +3739,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             Date lastRan = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY", interfaceTimeZoneId);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY_TRANSACTION", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;

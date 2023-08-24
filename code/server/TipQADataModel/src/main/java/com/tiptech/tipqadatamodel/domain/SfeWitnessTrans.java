@@ -19,6 +19,7 @@ import java.util.Date;
  * @author aef
  */
 public class SfeWitnessTrans extends DomainBase{
+    private SfeWitnessTransId sfeWitnessTransId;
     private String workOrder;
     private String businessUnit;
     private String operationCode;
@@ -38,9 +39,11 @@ public class SfeWitnessTrans extends DomainBase{
 
     public SfeWitnessTrans() {
         super();
+        this.sfeWitnessTransId = new SfeWitnessTransId();
     }
 
     public SfeWitnessTrans(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, String serialNum, BigDecimal quantity, String whoWitnessed, Date dateWitnessed, Long witnessCommentMtsn, String rStatus, Long attachmentGrp) {
+        this.sfeWitnessTransId = new SfeWitnessTransId(businessUnit, dateWitnessed, operationCode, serialNum, stepOrder, stepOrderSub, whoWitnessed, workOrder);
         this.workOrder = workOrder;
         this.businessUnit = businessUnit;
         this.operationCode = operationCode;
@@ -55,12 +58,29 @@ public class SfeWitnessTrans extends DomainBase{
         this.attachmentGrp = attachmentGrp;
     }
 
+    public SfeWitnessTransId getSfeWitnessTransId() {
+        return sfeWitnessTransId;
+    }
+
+    public void setSfeWitnessTransId(SfeWitnessTransId sfeWitnessTransId) {
+        this.sfeWitnessTransId = sfeWitnessTransId;
+        this.setBusinessUnit(sfeWitnessTransId.getBusinessUnit());
+        this.setDateWitnessed(sfeWitnessTransId.getDateWitnessed());
+        this.setOperationCode(sfeWitnessTransId.getOperationCode());
+        this.setSerialNum(sfeWitnessTransId.getSerialNum());
+        this.setStepOrder(sfeWitnessTransId.getStepOrder());
+        this.setStepOrderSub(sfeWitnessTransId.getStepOrderSub());
+        this.setWhoWitnessed(sfeWitnessTransId.getWhoWitnessed());
+        this.setWorkOrder(sfeWitnessTransId.getWorkOrder());
+    }
+
     public String getWorkOrder() {
         return workOrder;
     }
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
+        this.sfeWitnessTransId.setWorkOrder(workOrder);
     }
 
     public String getBusinessUnit() {
@@ -69,6 +89,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.sfeWitnessTransId.setBusinessUnit(businessUnit);
     }
 
     public String getOperationCode() {
@@ -77,6 +98,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
+        this.sfeWitnessTransId.setOperationCode(operationCode);
     }
 
     public Long getStepOrder() {
@@ -85,6 +107,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
+        this.sfeWitnessTransId.setStepOrder(stepOrder);
     }
 
     public Long getStepOrderSub() {
@@ -93,6 +116,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+        this.sfeWitnessTransId.setStepOrderSub(stepOrderSub);
     }
 
     public String getSerialNum() {
@@ -101,6 +125,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setSerialNum(String serialNum) {
         this.serialNum = serialNum;
+        this.sfeWitnessTransId.setSerialNum(serialNum);
     }
 
     public BigDecimal getQuantity() {
@@ -117,6 +142,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setWhoWitnessed(String whoWitnessed) {
         this.whoWitnessed = whoWitnessed;
+        this.sfeWitnessTransId.setWhoWitnessed(whoWitnessed);
     }
 
     public Date getDateWitnessed() {
@@ -125,6 +151,7 @@ public class SfeWitnessTrans extends DomainBase{
 
     public void setDateWitnessed(Date dateWitnessed) {
         this.dateWitnessed = dateWitnessed;
+        this.sfeWitnessTransId.setDateWitnessed(dateWitnessed);
     }
 
     public Long getWitnessCommentMtsn() {

@@ -526,7 +526,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX CM_RECORD_HIST001 ON APQ_RECORD_HIST ( CMSN , REVISION, BUSINESS_UNIT )
+            CREATE INDEX "CM_RECORD_HIST001" ON "CM_RECORD_HIST" ( "CMSN" , "REVISION", "BUSINESS_UNIT" )
         </create>
         <drop></drop>
     </database-object>

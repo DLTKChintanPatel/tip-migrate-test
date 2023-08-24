@@ -288,7 +288,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         ArrayList<ApqClosureReportDTO> apqClosureData = new ArrayList<>();
         ArrayList<ApqAging> apqHistoryData = new ArrayList<>();
 
-        ApqProcessReport apqProcessReport = advProductQualityDAO.getApqProcessReportRecordData(request.getReportType(), request.getBusinessUnit());
+        ApqProcessReport apqProcessReport = advProductQualityDAO.getApqProcessReportRecordData(request.getReportType(), request.getReportBusinessUnit());
         fillHeaderContents(headerContents, apqRecord);
 
         //APQ Identification Data
@@ -441,6 +441,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         copyProperties(apqRecord, apqProcess);
 
         apqProcess.setProcessingText(getTextForApqReport(apqRecord.getProcessingMtsn(), apqRecord.getBusinessUnit(), true));
+        apqProcess.setRiskAssessmentText(getTextForApqReport(apqRecord.getRiskMtsn(), apqRecord.getBusinessUnit(), true));
 
         if(!isNull(apqRecord.getRiskAttachmentGrp())  && (apqRecord.getRiskAttachmentGrp() > 0)){
             attachmentList.add(apqRecord.getRiskAttachmentGrp());

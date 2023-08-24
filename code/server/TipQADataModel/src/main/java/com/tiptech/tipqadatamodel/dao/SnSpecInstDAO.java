@@ -8,12 +8,9 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
@@ -26,6 +23,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Repository(value = "SnSpecInstDAO")
@@ -40,17 +38,32 @@ public class SnSpecInstDAO extends BaseDAO {
                                                         String substPartRev, Long stepOrder, Long subStepOrder,
                                                         String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnSpecInstructions.class);
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.in("partNumber", new String[]{partNumber, substPartNumber}));
-        cr.add(Restrictions.in("workOrder", new String[]{workOrder, substWorkOrder}));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("partRevision", new String[]{partRev, substPartRev}));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.or(Restrictions.isNull("stepOrder"), Restrictions.eq("stepOrder", stepOrder)));
-        cr.add(Restrictions.or(Restrictions.isNull("stepOrderSub"), Restrictions.eq("stepOrderSub", subStepOrder)));
-        cr.addOrder(Order.asc("specInstOrder"));
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+        List<String> partNumbers = Arrays.asList(partNumber, substPartNumber);
+        List<String> partRevs = Arrays.asList(partRev, substPartRev);
+        List<String> workOrders = Arrays.asList(workOrder, substWorkOrder);
+
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "partNumber", partNumbers));
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", workOrders));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "partRevision", partRevs));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrder", null));
+        groupQueryConditionList.get(0).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+
+        groupQueryConditionList.add(new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>()));
+        groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.NULL, "stepOrderSub", null));
+        groupQueryConditionList.get(1).addConditionToTheGroup(new QueryCondition(ConditionType.EQ, "stepOrderSub", subStepOrder));
+
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "specInstOrder"));
+
+        return queryList(SnSpecInstructions.class, conditions, session, orders, groupQueryConditionList);
     }
 
     public List<SnSpecInstructions> getSnSpecInstructionsForSnTransHist(long snsn, String businessUnit, long revision) {

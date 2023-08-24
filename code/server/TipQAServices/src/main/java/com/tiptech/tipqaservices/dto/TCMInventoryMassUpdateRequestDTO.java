@@ -39,6 +39,10 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     private boolean commentUpdated;
     private String preReleaseNumber;
     private String clearPreReleaseNumber;
+    private String shelfLifeCalcDateType;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date manufactureDate;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -142,5 +146,21 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setClearPreReleaseNumber(String clearPreReleaseNumber) {
         this.clearPreReleaseNumber = clearPreReleaseNumber;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public Date getManufactureDate() {
+        return manufactureDate;
+    }
+
+    public void setManufactureDate(Date manufactureDate) {
+        this.manufactureDate = manufactureDate;
     }
 }

@@ -45,7 +45,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "G_PROGRAM_CODE_REL_AUDIT_PK" ON "G_PROGRAM_CODE_REL_AUDIT" ("G_PROGRAM_CODE_REL_AUDIT")
+            CREATE UNIQUE INDEX "G_PROGRAM_CODE_REL_AUDIT_PK" ON "G_PROGRAM_CODE_REL_AUDIT" ("G_PROGRAM_CODE_REL_AUDIT_PK")
         </create>
         <drop></drop>
     </database-object>

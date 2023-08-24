@@ -492,33 +492,24 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public NcTaskPlanTemplateNameResponseDTO getNcTaskPlanTemplateNameData(NcTaskPlanTemplateNameRequestDTO request) {
         NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
-        List<TaskPlanTemplateLowerDTO> res = new ArrayList();
-
-        List<String> businessUnits;
-        if(request.getQueryLbu()) {
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
-        } else {
-            businessUnits = businessUnitService.getBusinessUnitList(isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
-        }
-        List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerData = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
-
-        for (int i = 0; i < ncTaskPlanTemplateLowerData.size(); i++) {
+        List<TaskPlanTemplateLowerDTO> res = new ArrayList<>();
+        String businessUnit = isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit();
+        List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerData = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerData(request.getTemplateUlsn(), List.of(businessUnit));
+        for (NcTaskPlanTemplateLower ncTaskPlanTemplateLower : ncTaskPlanTemplateLowerData) {
             TaskPlanTemplateLowerDTO obj = new TaskPlanTemplateLowerDTO();
-            PropertyHelper.copyProperties(ncTaskPlanTemplateLowerData.get(i), obj);
-
-            if ((ncTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn()) != 0) {
+            PropertyHelper.copyProperties(ncTaskPlanTemplateLower, obj);
+            if (ncTaskPlanTemplateLower.getTaskPlanMtsn() != 0) {
                 MemoRequestDTO memoReq = new MemoRequestDTO();
                 memoReq.setModuleType("NC");
-                memoReq.setMtsn(ncTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn());
+                memoReq.setMtsn(ncTaskPlanTemplateLower.getTaskPlanMtsn());
                 memoReq.setrStatus("A");
                 memoReq.setBusinessUnit(userInfo.getBusinessUnit());
-                MemoResponseDTO memoText = memoService.getMemoText(memoReq, ncTaskPlanTemplateLowerData.get(i).getBusinessUnit());
+                MemoResponseDTO memoText = memoService.getMemoText(memoReq, ncTaskPlanTemplateLower.getBusinessUnit());
                 obj.setMemoText(memoText.getText());
             }
             res.add(obj);
         }
         response.setTaskPlanTemplateNameData(res);
-
         return response;
     }
 

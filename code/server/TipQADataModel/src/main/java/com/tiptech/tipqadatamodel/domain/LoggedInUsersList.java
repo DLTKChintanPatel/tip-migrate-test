@@ -20,6 +20,8 @@ public class LoggedInUsersList {
     private Date lastActive;
     private String firstName;
     private String lastName;
+    private String workflow;
+    private String readOnly;
 
     public LoggedInUsersList() {
     }
@@ -86,5 +88,21 @@ public class LoggedInUsersList {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    public String getWorkflow() {
+        return workflow;
+    }
+
+    public void setWorkflow(String workflow) {
+        this.workflow = workflow;
+    }
+
+    public String getReadOnly() {
+        return readOnly;
+    }
+
+    public void setReadOnly(String readOnly) {
+        this.readOnly = readOnly;
     }
 }

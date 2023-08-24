@@ -29,6 +29,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Properties;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+
 public final class PropertyUtil {
 
     final static Logger logger = LogManager.getLogger(PropertyUtil.class);
@@ -42,7 +44,7 @@ public final class PropertyUtil {
         if (languageProperties == null) {
             String languageFilesDir = getSystemLanguageDirectory(contextPath);
             String languageFilesUserDir = getUserLanguageDirectory(contextPath);
-
+            logger.error("languageFilesUserDir" + languageFilesUserDir);
             if(extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length()<=0) {
                 extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
             }
@@ -127,7 +129,8 @@ public final class PropertyUtil {
                 logger.error("We DO NOT have the permission to read the system property file OR it does NOT exist");
             }
             String propertyFilesDir2 = contextPath.split("TipQAWeb")[0];
-            File systemPropFileToLoad2 = new File(propertyFilesDir2 + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
+            String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+            File systemPropFileToLoad2 = new File(installDir + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
             FileInputStream fileInput2 = null;
             if (systemPropFileToLoad2.isFile() && systemPropFileToLoad2.exists() && systemPropFileToLoad2.canRead()) {
                 fileInput2 = new FileInputStream(systemPropFileToLoad2);
@@ -307,7 +310,9 @@ public final class PropertyUtil {
     }
 
     private static String getUserLanguageDirectory(String contextPath) {
-        return new File(contextPath).getParent() + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "lang" + File.separator;
+//        return new File(contextPath).getParent() + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "lang" + File.separator;
+        String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+        return installDir + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "lang" + File.separator;
     }
 
     private static File getSystemLanguageFile(String languageFilesDir, String extensionOfLanguageToUpload) {
@@ -365,6 +370,16 @@ public final class PropertyUtil {
             throw new Exception("Unable to create user language file");
         }
     }
-
+    
+    public static String[] addToIgnorePropertiesList(String[] ignoreProperties, String newIgnoreProperty) {
+        String[] lowerPropertiesToSkip = ignoreProperties;
+        String[] tempArray = lowerPropertiesToSkip;
+        lowerPropertiesToSkip = new String[tempArray.length + 1];
+        System.arraycopy(tempArray, 0, lowerPropertiesToSkip, 0 ,tempArray.length);
+        copyProperties(tempArray, lowerPropertiesToSkip);
+        lowerPropertiesToSkip[tempArray.length] = newIgnoreProperty;
+        
+        return lowerPropertiesToSkip;
+    }
 
 }

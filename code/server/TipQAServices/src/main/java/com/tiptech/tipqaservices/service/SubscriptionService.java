@@ -300,7 +300,7 @@ public class SubscriptionService {
         FmeSubscriptionInfoDTO fmeSubscriptionRelation = request.getFmeSubscriptionRelation();
         FmeSubscriptionRelation newFmeSubscriptionRelation = subscriptionDAO.getFmeSubscriptionRelationByFmeSnLoginId(fmeSubscriptionRelation.getLoginid(),
                 fmeSubscriptionRelation.getFmesn(), fmeSubscriptionRelation.getBusinessUnit());
-        if (request.isIsNew() && !Objects.isNull(newFmeSubscriptionRelation)) {
+        if (!Objects.isNull(newFmeSubscriptionRelation)) {
             response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
             return response;
         } else {

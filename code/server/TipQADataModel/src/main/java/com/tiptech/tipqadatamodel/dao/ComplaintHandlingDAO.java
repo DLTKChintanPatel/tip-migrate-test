@@ -80,14 +80,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -953,23 +947,23 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public ChSerialProduct getChSerialProduct(long chsn, String aLetter, String sn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSerialProduct.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("chLetter", aLetter));
-        cr.add(Restrictions.eq("sn", sn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        ChSerialProduct record = (ChSerialProduct) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", aLetter));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sn", sn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+        ChSerialProduct record = querySingle(session, ChSerialProduct.class, conditions);
         return record;
     }
 
     public ChSerialEvaluation getChSerialEvaluation(long chsn, String aLetter, String sn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSerialEvaluation.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("chLetter", aLetter));
-        cr.add(Restrictions.eq("sn", sn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        ChSerialEvaluation record = (ChSerialEvaluation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", aLetter));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sn", sn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aBusinessUnit));
+        ChSerialEvaluation record = querySingle(session, ChSerialEvaluation.class, conditions);
         return record;
     }
 
@@ -999,34 +993,45 @@ public class ComplaintHandlingDAO extends BaseDAO {
     public List<ChSerialMaster> getChSerialMasterFromChSerialProduct(long chsn, String aLetter, String businessUnit,
                                                                      boolean forAssigned) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSerialMaster.class);
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(ChSerialProduct.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
-        detachedCr.add(Restrictions.eq("chsn", chsn));
-        if (aLetter != null) {
-            detachedCr.add(Restrictions.eq("chLetter", aLetter));
-        }
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("sn")));
-        if (forAssigned) {
-            cr.add(Subqueries.propertyIn("sn", detachedCr));
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM CH_SERIAL_MASTER \n");
+        sql.append("WHERE \n");
+        if(forAssigned) {
+            sql.append("SN IN \n");
         } else {
-            cr.add(Subqueries.propertyNotIn("sn", detachedCr));
+            sql.append("SN NOT IN \n");
         }
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<ChSerialMaster> chSerialMasterList = cr.list();
+        sql.append("( \n");
+        sql.append("SELECT SN \n");
+        sql.append("FROM CH_SERIAL_PRODUCT \n");
+        sql.append("WHERE \n");
+        sql.append("BUSINESS_UNIT = :bu \n");
+        sql.append("AND CHSN = :chsn \n");
+        if (aLetter != null) {
+            sql.append("AND CH_LETTER = :chLetter \n");
+        }
+        sql.append(" GROUP BY SN ) \n");
+        sql.append("AND chsn = :chsn \n");
+        sql.append("AND BUSINESS_UNIT = :bu \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("bu", businessUnit);
+        query.setParameter("chsn", chsn);
+        query.setParameter("chLetter", aLetter);
+        query.addEntity(ChSerialMaster.class);
+        List<ChSerialMaster> chSerialMasterList = query.list();
         return chSerialMasterList;
     }
 
     public List<ChSerialEvaluation> getChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSerialEvaluation.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("chsn", chsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
         if (aLetter != null) {
-            cr.add(Restrictions.eq("chLetter", aLetter));
+            conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", aLetter));
         }
-        List<ChSerialEvaluation> chSerialEvaluationList = cr.list();
+        List<ChSerialEvaluation> chSerialEvaluationList = queryList(ChSerialEvaluation.class, conditions, session);
         return chSerialEvaluationList;
     }
 
@@ -1133,7 +1138,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public List<ChListDTO> queryChList(List<String> buList, String customer, List<String> chTypesViewable,
-                                       QueryOptionsDTO qOptions, int limit) {
+                                       QueryOptionsDTO qOptions, int limit, String businessUnit) {
         List<ChListDTO> response = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1250,7 +1255,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             }
         }
 
-        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT =  :businessUnit \n");
         sql.append("AND CH_IDENTIFICATION.CH_TYPE IN ( :typeList ) \n");
         if (!isNull(customer) && !customer.isEmpty()) {
             sql.append("AND CH_IDENTIFICATION.CUSTOMER_NUMBER = :customer \n");
@@ -1270,6 +1275,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         query.setParameterList("buList", buList);
         query.setParameterList("typeList", chTypesViewable);
+        query.setParameter("businessUnit", businessUnit);
         if (!isNull(customer) && !customer.isEmpty()) {
             query.setParameter("customer", customer);
         }
@@ -1506,41 +1512,42 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChApprovals> getChApprovalGroups(List<String> businessUnitList, String chType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChApprovals.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("chType", chType));
-        cr.addOrder(Order.asc("asmntOrder"));
-        List<ChApprovals> chApprovals = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        List<ChApprovals> chApprovals = queryList(ChApprovals.class, conditions, orderConditions, session);
         return chApprovals;
     }
 
     public ChEvaluation getChEvaluationLetter(long chsn, String businessUnit, String chLetter) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChEvaluation.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("chLetter", chLetter));
-        ChEvaluation chEval = (ChEvaluation) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", chLetter));
+        ChEvaluation chEval = querySingle(session, ChEvaluation.class, conditions);
         return chEval;
     }
 
     public ChCca getChCcaLetter(long chsn, String businessUnit, String chLetter) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChCca.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("chLetter", chLetter));
-        ChCca chCca = (ChCca) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", chLetter));
+        ChCca chCca = querySingle(session, ChCca.class, conditions);
         return chCca;
     }
 
     public ChClosure getChClosureLetter(long chsn, String businessUnit, String chLetter) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChClosure.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("chLetter", chLetter));
-        ChClosure chClosure = (ChClosure) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", chLetter));
+        ChClosure chClosure = querySingle(session, ChClosure.class, conditions);
         return chClosure;
     }
 
@@ -2555,13 +2562,13 @@ public class ComplaintHandlingDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(ChAppr.class);
-            cr.add(Restrictions.eq("chsn", chAppr.getChsn()));
-            cr.add(Restrictions.eq("businessUnit", chAppr.getBusinessUnit()));
-            cr.add(Restrictions.eq("presp", chAppr.getPresp()));
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chAppr.getChsn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", chAppr.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "presp", chAppr.getPresp()));
             //had to add pk because you can reject and have multiple if the same ncsn and presp now
-            cr.add(Restrictions.eq("chApprPk", chAppr.getChApprPk()));
-            ChAppr result = (ChAppr) cr.uniqueResult();
+            conditions.add(new QueryCondition(ConditionType.EQ, "chApprPk", chAppr.getChApprPk()));
+            ChAppr result = querySingle(session, ChAppr.class, conditions);
             if (result != null) {
                 session.flush();
                 session.clear();
@@ -2952,7 +2959,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("FROM CH_TYPE_RPT_TYPE_REL REL \n");
         sql.append("INNER JOIN CH_TYPE T ON REL.CH_TYPE = T.CH_TYPE AND REL.BUSINESS_UNIT = T.BUSINESS_UNIT ");
         sql.append("  AND T.TYPE_REV = (SELECT MAX(TYPE_REV) FROM CH_TYPE T2 WHERE T2.CH_TYPE = T.CH_TYPE AND T2.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");
-        sql.append("INNER JOIN CH_PROCESS_REPORT RPT ON RPT.CH_RPT_TYPE = REL.CH_RPT_TYPE AND RPT.BUSINESS_UNIT = REL.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN CH_PROCESS_REPORT RPT ON RPT.CH_RPT_TYPE = REL.CH_RPT_TYPE AND RPT.BUSINESS_UNIT = REL.ORIG_BUSINESS_UNIT \n");
         sql.append("WHERE T.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("ORDER BY T.CH_TYPE, RPT.CH_RPT_TYPE_ORDER, RPT.CH_RPT_TYPE \n");
 
@@ -3336,28 +3343,28 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChSerialMaster> getChSerialMasters(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSerialMaster.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<ChSerialMaster> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ChSerialMaster> result = queryList(ChSerialMaster.class, conditions, session);
         return result;
     }
 
     public List<ChSerialProduct> getChSerialProductListForValidation(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSerialProduct.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<ChSerialProduct> chSerialMasterList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ChSerialProduct> chSerialMasterList = queryList(ChSerialProduct.class, conditions, session);
         return chSerialMasterList;
 
     }
 
     public List<ChSerialEvaluation> getChSerialEvaluationPerNcsn(Session session, long ncsn, String businessUnit) {
-        Criteria cr = session.createCriteria(ChSerialEvaluation.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<ChSerialEvaluation> record = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ChSerialEvaluation> record = queryList(ChSerialEvaluation.class, conditions, session);
         return record;
     }
 

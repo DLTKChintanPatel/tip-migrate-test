@@ -22,6 +22,19 @@
 				<subreportExpression><![CDATA["caListingCaSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField textAdjust="StretchHeight">
+				<reportElement x="174" y="37" width="92" height="43" uuid="b9ebc208-210e-4b96-99f0-00a1abbfac0b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="0" y="37" width="70" height="43" uuid="af7304b8-e6af-4a23-916b-4a3605070240"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
@@ -40,19 +53,6 @@
 					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Part Number"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="180" y="37" width="80" height="43" uuid="24908c17-082c-495a-9306-7deeccbc4af3">
-					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
-					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="12" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
 				<reportElement x="270" y="37" width="100" height="43" uuid="fa0a3f30-8e38-48af-93cb-70915edb52f2"/>
@@ -108,7 +108,7 @@
 				<textFieldExpression><![CDATA["Date Response Due"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="500" y="37" width="50" height="43" uuid="2c51809e-130f-4ca3-8378-558b08c209db">
+				<reportElement x="500" y="37" width="54" height="43" uuid="2c51809e-130f-4ca3-8378-558b08c209db">
 					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
 					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 				</reportElement>

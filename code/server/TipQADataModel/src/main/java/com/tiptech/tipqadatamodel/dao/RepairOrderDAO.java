@@ -1,14 +1,10 @@
 // LINT_TAG BC36D467FCD7F2E37B8CACF39301DE23AE9B3A62FC9C01E1C009D08461FC404E
-
 package com.tiptech.tipqadatamodel.dao;
-
-
 
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
-
 
 /**
  *
@@ -17,10 +13,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository(value = "RepairOrderDAO")
 public class RepairOrderDAO extends BaseDAO {
-
-   public Boolean updateSaveRepairOrder(GRepairOrders repairOrder, Boolean isNewRecord) throws Exception{
+    public Boolean updateSaveRepairOrder(GRepairOrders repairOrder, Boolean isNewRecord) throws Exception{
         Boolean response = false;
-        Transaction tx = null;;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();

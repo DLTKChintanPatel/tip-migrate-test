@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
@@ -24,6 +25,8 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
@@ -167,6 +170,9 @@ public class UserService {
     @Autowired
     private ShopFloorService shopFloorService;
 
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -305,6 +311,17 @@ public class UserService {
         }
 
         defaultAcIdSupplierRel = isNull(defaultAcIdSupplierRel) ? alterDefaultAcIdSupplierRel : defaultAcIdSupplierRel;
+        if (defaultAcIdSupplierRel != null) {
+            GVendor gVendor = gVendorDAO.getActiveGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits);
+            GVendorSites gVendorSites = gVendorSitesDAO.getActiveVendorSite(defaultAcIdSupplierRel.getSupplierNumber(), defaultAcIdSupplierRel.getSiteCode(), businessUnits);
+            if (gVendor == null || gVendorSites == null) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+                logger.debug("Invalid login id or Password or Access");
+                businessUnitDAO.setLoginSuccess(loginId, false);
+                return userLoginResponseDTO;
+            }
+        }
 
         if(applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) {
             if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
@@ -329,7 +346,9 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to updateRelation table on successful login
-        } else {
+        } else if (userLoginRequestDTO.isSamlUser()) { // need to add saml auth to login otherwise login date never gets updated.
+            businessUnitDAO.setLoginSuccess(loginId, true);
+        }else {
             if(!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
                 if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
@@ -943,10 +962,10 @@ public class UserService {
     public UserChangePasswordResponseDTO changeOtherUserPassword(OtherUserChangePasswordRequestDTO request) throws SQLException {
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
         String strPwErrorMessage = null;
-        AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
+        AcIds acIds = businessUnitDAO.getAcIds(userInfo.getLoginId());
         if(request.getPassword() == null || request.getNewpassword() == null || request.getConfirmpassword() == null) {
             strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
-        } else if(!request.getSsoUser() && !validate(request.getLoginId(), request.getPassword(), acIds)) {
+        } else if(!request.getSsoUser() && !validate(userInfo.getLoginId(), request.getPassword(), acIds)) {
             strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
         }
 
@@ -972,7 +991,7 @@ public class UserService {
         }
 
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
-        final String loginId = userLoginRequestDTO.getLoginId();
+        final String loginId = changingOtherPassword ? userLoginRequestDTO.getLoginId() : userInfo.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
         final String confirmpassword = userLoginRequestDTO.getConfirmpassword();

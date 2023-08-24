@@ -652,6 +652,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ZGlobalId.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ZNextId.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TCMAllocationStatus.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TCMAllocationStatusReasonCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TCMInventoryStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventory.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventoryHist.hbm.xml"/>
@@ -1001,5 +1002,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GApprGrpSuppRelAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLog.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderCallBoard.hbm.xml" />
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GWoOpStepSerialRel.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

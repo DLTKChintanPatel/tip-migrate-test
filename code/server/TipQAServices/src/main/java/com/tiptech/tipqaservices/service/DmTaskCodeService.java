@@ -80,7 +80,8 @@ public class DmTaskCodeService {
                     request.getGTaskCode().getTaskCode(),
                     request.getBusinessUnit(),
                     request.isIsNew(),
-                    request.isIsReactivating());
+                    request.isIsReactivating(),
+                    "gTaskCodeId", true);
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage(duplicateCodeFoundMessage);
@@ -100,7 +101,7 @@ public class DmTaskCodeService {
             gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
-            GTaskCode dmTaskCode = codeMaintenanceUtilDAO.querySingleWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), request.getBusinessUnit());
+            GTaskCode dmTaskCode = codeMaintenanceUtilDAO.querySingleWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), request.getBusinessUnit(), "gTaskCodeId");
             response.setGTaskCode(dmTaskCode);
         }
         

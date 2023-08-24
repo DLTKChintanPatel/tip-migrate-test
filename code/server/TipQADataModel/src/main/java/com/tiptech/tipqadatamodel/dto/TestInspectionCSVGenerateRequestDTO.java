@@ -18,6 +18,10 @@ public class TestInspectionCSVGenerateRequestDTO extends BaseRequestDTO{
     public String getOperator() {
         return operator;
     }
+
+    public TestInspectionCSVGenerateRequestDTO () {
+
+    }
     
     public TestInspectionCSVGenerateRequestDTO(String operator, String operationCode, String serialNumber, String partNumber,
         String defectCode, String defectDesc, String retest, String comments) {

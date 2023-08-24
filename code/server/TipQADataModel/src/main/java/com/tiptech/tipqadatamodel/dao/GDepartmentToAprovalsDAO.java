@@ -10,11 +10,9 @@ import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt;
 import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -91,7 +89,7 @@ public class GDepartmentToAprovalsDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("deptNumber"), deptNumber));
         predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("businessUnit"), gDepartmentToAprovalsExtRoot.get("businessUnit")));
-        predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("gdepartmentToAprovalsPk"), gDepartmentToAprovalsExtRoot.get("gdepartmentToAprovalsPk")));
+        predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("gdepartmentToAprovalsPk"), gDepartmentToAprovalsExtRoot.get("gDepartmentToAprovalsExtId").get("gdepartmentToAprovalsPk")));
         predicates.add(builder.in(gDepartmentToAprovalsRoot.get("businessUnit")).value(buList));
         if(!StringHelper.isNullorEmpty(approvalGroup)) {
             predicates.add(builder.equal(gDepartmentToAprovalsRoot.get("approvalGroup"), approvalGroup));
@@ -104,9 +102,9 @@ public class GDepartmentToAprovalsDAO extends BaseDAO {
     
     public GDepartmentToAprovalsExt getSingleDepartmentToApprovalExt(long gdepartmentToAprovalsPk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GDepartmentToAprovalsExt.class);
-        ca.add(Restrictions.eq("gdepartmentToAprovalsPk", gdepartmentToAprovalsPk));
-        return (GDepartmentToAprovalsExt) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gdepartmentToAprovalsPk", gdepartmentToAprovalsPk, "gDepartmentToAprovalsExtId"));
+        return querySingle(session, GDepartmentToAprovalsExt.class, conditions);
     }
 
     public long getGdepartmentToAprovalsPk(String deptNumber, String approvalGroup, List<String> buList) {

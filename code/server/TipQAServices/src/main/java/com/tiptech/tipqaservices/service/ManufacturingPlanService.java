@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.PageHeaderInfoMfgPlanReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -1010,6 +1011,15 @@ public class ManufacturingPlanService {
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
+        if (gManufacturingPlan.getApprovalMtsn() == null) {
+            gManufacturingPlan.setApprovalMtsn(0L);
+        }
+        if (gManufacturingPlan.getAttachGrpAppr() == null) {
+            gManufacturingPlan.setAttachGrpAppr(0L);
+        }
+        if (gManufacturingPlan.getShopFloorHeaderMtsn() == null) {
+            gManufacturingPlan.setShopFloorHeaderMtsn(0L);
+        }
         manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
         response.setUpdatedPlan(new ManufacturingPlanDTO(gManufacturingPlan));
         logger.error("TEMP : After saving MfgPlan");
@@ -1253,7 +1263,10 @@ public class ManufacturingPlanService {
             } else {
                 newstep.setFromHost("F");
             }
-
+            
+            if ("F".equals(newstep.getFromHost())) {
+                clearNonHostCopyStepHostFields(newstep);
+            }
 
             if (newop != null) {
                 newstep.setOperationCode(newop.getOperationCode());
@@ -1304,6 +1317,20 @@ public class ManufacturingPlanService {
                 newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
         
         return response;
+    }
+    
+    private void clearNonHostCopyStepHostFields(GRouteOperationSteps newStep) {
+        newStep.setHostMrpType(null);
+        newStep.setHostLastImportDate(null);
+        newStep.setHostOrganization(null);
+        newStep.setHostItemid(0L);
+    }
+    
+    private void clearNonHostCopyStepHostFields(GWorkOrderOperationSteps newStep) {
+        newStep.setHostMrpType(null);
+        newStep.setHostLastImportDate(null);
+        newStep.setHostOrganization(null);
+        newStep.setHostItemid(0L);
     }
 
     public String getUniqueKeysForRouteOperationStep(GRouteOperationSteps step) {
@@ -2056,6 +2083,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                        workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -2093,7 +2121,7 @@ public class ManufacturingPlanService {
             for (GRouteOperationSteps step : resp.getOperationSteps()) {
                 SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
                         x.getOperationCode().equals(step.getOperationCode()) &&
-                                x.getStepOrder() == step.getStepOrder() &&
+                                x.getStepOrder() != null && x.getStepOrder() == step.getStepOrder() &&
                                 x.getStepOrderSub() == step.getStepOrderSub()).
                         findFirst().orElse(null);
 
@@ -2591,6 +2619,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                     workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                    workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -3762,6 +3791,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         workOrderOperationSteps.setMfgPercentageCmplt(0L);
+                        workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -4514,6 +4544,10 @@ public class ManufacturingPlanService {
             if(!doesSourceStepOverlapToAnyExistingStep && "T".equals(oldStep.getFromHost())) {
                 newStep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
             }
+            
+            if ("F".equals(newStep.getFromHost())) {
+                clearNonHostCopyStepHostFields(newStep);
+            }
 
             GOperation operation;
 
@@ -4563,6 +4597,9 @@ public class ManufacturingPlanService {
             }
             if(isNull(newStep.getMfgPercentageCmplt())) {
                 newStep.setMfgPercentageCmplt(0L);
+            }
+            if(isNull(newStep.getStepQty())) {
+                newStep.setStepQty(workOrder.getOrderQty());
             }
 
             Long stepOrder = 0L;
@@ -4622,11 +4659,33 @@ public class ManufacturingPlanService {
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 
+        if (req.getgSerialAssignPkList() != null && !req.getgSerialAssignPkList().isEmpty()) {
+            List < SerialOperationStepRelationRequestDTO > serialOperationStepRelationList = new ArrayList<>();
+
+            for (GWorkOrderOperationSteps step: stepListToCopy) {
+                serialOperationStepRelationList.add(setEachSerialOperationStepRelation(req, step));
+            }
+            workOrderSerive.saveMultipleSerialOperationStepRelation(serialOperationStepRelationList);
+        }
+
         List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(), businessUnitList, workOrder.getRouteRev());
         response.setWorkOrder(workOrder);
         response.setWoOperationStepsList(workOrderSerive.getWoOpStepRelText(WoOpStepRelList));
         return response;
+    }
+
+        public SerialOperationStepRelationRequestDTO setEachSerialOperationStepRelation(CopyStepsToWorkOrderRequestDTO req,
+                GWorkOrderOperationSteps routeOperationStep) {
+            SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
+
+            newList.setBusinessUnit(req.getBusinessUnit());
+            newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
+            newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
+        newList.setStepOrder(routeOperationStep.getStepOrder());
+        newList.setStepOrderSub(routeOperationStep.getStepOrderSub());
+        newList.setOperationCode(routeOperationStep.getOperationCode());
+        return newList;
     }
 
     public boolean isGenericSpecificInstruction(SnSpecInstructions instruction) {
@@ -4966,6 +5025,7 @@ public class ManufacturingPlanService {
                 //updatedChildOpStep.setFromHost("F"); TCS-2981 - Why are we setting it to F
                 updatedChildOpStep.setGWorkOrderOperStepsPk(0);
                 updatedChildOpStep.setStepSn(0);
+                updatedChildOpStep.setStepQty(isNull(updatedChildOpStep.getStepQty()) ? workOrder.getOrderQty() : updatedChildOpStep.getStepQty());
                 updatedChildOpStep.setGroupId(isNull(opStepExistsInChild) ? 0 : opStepExistsInChild.getGroupId());
                 if (parentOpStep.getStepOrderMtsn() != 0) {
                     MemoRequestDTO memReq = new MemoRequestDTO("G", "A", parentOpStep.getStepOrderMtsn(), parentOpStep.getBusinessUnit());
@@ -4996,6 +5056,8 @@ public class ManufacturingPlanService {
                 SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
                 BeanUtils.copyProperties(copiedInst, ext);
                 ext.setSnSpecInstructionsPk(copiedInst.getSnSpecInstructionsPk());
+                ext.setPlanNumber(childWO.getPlanNumber());
+                ext.setPlanRevision(childWO.getPlanRevision());
                 session.saveOrUpdate(ext);
             }
 

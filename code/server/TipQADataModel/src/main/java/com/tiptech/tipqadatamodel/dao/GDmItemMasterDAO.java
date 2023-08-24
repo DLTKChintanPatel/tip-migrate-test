@@ -12,12 +12,10 @@ import com.tiptech.tipqadatamodel.dto.GDmItemMasterRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,18 +26,18 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GDmItemMasterDAO")
 @Transactional
-public class GDmItemMasterDAO {
+public class GDmItemMasterDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
 
     public GDmItemMasterRel getGDmItemMasterRel(long dmsn, String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDmItemMasterRel.class);
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GDmItemMasterRel gDmItemMasterRel = (GDmItemMasterRel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GDmItemMasterRel gDmItemMasterRel = querySingle(session, GDmItemMasterRel.class, conditions);
 
         return gDmItemMasterRel;
     }
@@ -102,7 +100,7 @@ public class GDmItemMasterDAO {
                 + "ORDER BY R.PART_NUMBER ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         List<GDmItemMasterRelResponseDTO> result = new ArrayList<>();
         query.setParameter("DMSN", dmsn);
        // query.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
@@ -120,7 +118,7 @@ public class GDmItemMasterDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_DM_ITEM_MASTER_REL \n"
                 + "WHERE PART_NUMBER = :PART_NUMBER AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DMSN = :DMSN ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("PART_NUMBER", req.getPartNumber());
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
         query.setParameter("DMSN", req.getDmsn());
@@ -130,13 +128,13 @@ public class GDmItemMasterDAO {
      
      public GItemMaster getValidPartNumber(String partNumber, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GItemMaster.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(partNumber)) {
-            cr.add(Restrictions.eq("partNumber", partNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GItemMaster gContract = (GItemMaster) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GItemMaster gContract = querySingle(session, GItemMaster.class, conditions);
         return gContract;
 }
 }

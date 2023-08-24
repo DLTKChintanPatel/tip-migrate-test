@@ -7,15 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,20 +29,6 @@ public class GHostVendorPartStatusDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
-    
-    
-    public List<GHostVendorPartStatus> getHostVendorPartStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorPartStatus.class);
-        cr.add(Restrictions.eq("hostMrpType", mrpType.getValue()));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("transtat", "R"));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationAsl", ""));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationPart",""));
-        cr.add(Restrictions.neOrIsNotNull("hostOrganizationVendor", ""));
-        List<GHostVendorPartStatus> vendorPartStatuses = cr.list();
-        return vendorPartStatuses;
-    }
     public Boolean updateHostVendorPartStatus(GHostVendorPartStatus status,Transaction tx) throws Exception{
         
         Session session = sessionFactory.getCurrentSession();

@@ -19,9 +19,7 @@ import static java.util.Objects.isNull;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -172,10 +170,10 @@ public class PoLineItemDAO extends BaseDAO{
     
     public List<RiPoLineItem> getRiPoLineItemRecordsToProcess(String businessUnit, String transtat) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("transtat", transtat));
-        List<RiPoLineItem> poLineItemList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transtat", transtat));
+        List<RiPoLineItem> poLineItemList = queryList(RiPoLineItem.class, conditions, session);
         return poLineItemList;
     }
     

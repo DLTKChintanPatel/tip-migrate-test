@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
 import org.apache.commons.lang3.StringUtils;
 
@@ -24,6 +25,7 @@ public class SaveWorkOrderDataRequestDTO {
     private GWorkOrders workOrderRecord;
     private List<WoOpStepResultTextDTO> woOperationStepsList;
     private List<WoOpStepResultTextDTO> initWoOperationStepsList;
+    private List<SerialOperationStepRelationRequestDTO> serialOperationStepRelationList;
     private String priority;
     private boolean cloneInstructions;
 
@@ -91,6 +93,14 @@ public class SaveWorkOrderDataRequestDTO {
 
     public void setInitWoOperationStepsList(List<WoOpStepResultTextDTO> initWoOperationStepsList) {
         this.initWoOperationStepsList = initWoOperationStepsList;
+    }
+
+    public List<SerialOperationStepRelationRequestDTO> getSerialOperationStepRelationList() {
+        return serialOperationStepRelationList;
+    }
+
+    public void setSerialOperationStepRelationList(List<SerialOperationStepRelationRequestDTO> serialOperationStepRelationList) {
+        this.serialOperationStepRelationList = serialOperationStepRelationList;
     }
 
     public String getPriority() {

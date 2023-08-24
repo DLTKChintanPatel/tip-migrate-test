@@ -10,6 +10,8 @@ public class DocumentFamilyViewRequestDTO extends BaseRequestDTO{
     private Long dmsn;
     boolean showAll;
 
+    private Boolean unAuthorizedDmViewer;
+
     public Long getDmsn() {
         return dmsn;
     }
@@ -26,4 +28,11 @@ public class DocumentFamilyViewRequestDTO extends BaseRequestDTO{
         this.showAll = showAll;
     }
 
+    public Boolean getUnAuthorizedDmViewer() {
+        return unAuthorizedDmViewer;
+    }
+
+    public void setUnAuthorizedDmViewer(Boolean unAuthorizedDmViewer) {
+        this.unAuthorizedDmViewer = unAuthorizedDmViewer;
+    }
 }

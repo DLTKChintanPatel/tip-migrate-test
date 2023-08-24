@@ -122,6 +122,14 @@ public class DmType  extends DomainBase {
     // one-to-one
     private DmTypeExt dmTypeExt;
 
+    // Ext Fields - TWJ-2367
+    private String useEmailForDm;
+    private String notiTempltWarnUser;
+    private String notiTempltReassigned;
+    private String notiTempltEscalation;
+    private String requireCompleteCm;
+    private String programValidate;
+
     public DmType() {
     }
 
@@ -860,6 +868,58 @@ public class DmType  extends DomainBase {
 
     public void setDmTypeExt(DmTypeExt dmTypeExt) {
         this.dmTypeExt = dmTypeExt;
+    }
+
+    public String getUseEmailForDm() {
+        return useEmailForDm;
+    }
+
+    public void setUseEmailForDm(String useEmailForDm) {
+        this.useEmailForDm = useEmailForDm;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltReassigned() {
+        return notiTempltReassigned;
+    }
+
+    public void setNotiTempltReassigned(String notiTempltReassigned) {
+        this.notiTempltReassigned = notiTempltReassigned;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getRequireCompleteCm() {
+        return requireCompleteCm;
+    }
+
+    public void setRequireCompleteCm(String requireCompleteCm) {
+        this.requireCompleteCm = requireCompleteCm;
+    }
+
+    public String getProgramValidate() {
+        return programValidate;
+    }
+
+    public void setProgramValidate(String programValidate) {
+        this.programValidate = programValidate;
+    }
+
+    public String getRecordBusinessUnitKey() {
+        return dmTypeCode + '-' + businessUnit;
     }
 
     @Override

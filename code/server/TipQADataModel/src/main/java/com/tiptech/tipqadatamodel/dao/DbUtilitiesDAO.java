@@ -29,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "DbUtilitiesDAO")
 @Transactional
-public class DbUtilitiesDAO {
+public class DbUtilitiesDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     

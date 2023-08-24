@@ -157,7 +157,7 @@ public class MainMenuActionListeners implements ActionListener {
             @Override
             protected void process(List chunks) {
                 int i = (int) chunks.get(chunks.size()-1);
-                System.out.println(i);
+//                System.out.println(i);
                 MainMenu.progressBar.setValue(i);
             }
 
@@ -379,15 +379,17 @@ public class MainMenuActionListeners implements ActionListener {
                         Element element =
                                 (Element) manyToOnekeyPropertyList.item(i);
                         DatabaseColumnProperties keyProperty =
-                                getKeyPropertiesFromElement(element);
+                                    getKeyPropertiesFromElement(element);
                         if(keyProperty != null) {
                             keyProperty.setForeignKey(true);
+                            keyProperty.setIdColumn(true);
                             columnsList.add(keyProperty);
                         }
                         else{
-                            keyProperty = getPropertiesFromElement(element);
+                            keyProperty = getPropertiesFromElement(element, true);
                             if(keyProperty != null) {
                                 keyProperty.setForeignKey(true);
+                                keyProperty.setIdColumn(true);
                                 columnsList.add(keyProperty);
                             }
                         }
@@ -431,7 +433,7 @@ public class MainMenuActionListeners implements ActionListener {
                         }
                         String indexName = indexTableColumnName.get(0);
                         hbmIndexInfo.put(tableName + ":" + indexName, indexColumn);
-                        Boolean isIndexUnique = indexText.contains("UNIQUE");
+                        Boolean isIndexUnique = indexText.contains("UNIQUE ");
                         hbmIndexUnique.put(tableName + ":" + indexName, isIndexUnique);
                         hbmIndexList.add(indexName);
                     }
@@ -479,6 +481,7 @@ public class MainMenuActionListeners implements ActionListener {
                                     !sourceProperty.getColmunType().toLowerCase().contains("blob") &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("clob") &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("float") &&
+                                    !allowTimeStampForSpecialCases(tableName, sourceProperty) &&
                                     sourceProperty.getColumnSize() != 2147483647 ) {
                                 misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
                                 alReadyErrorFound = true;
@@ -538,7 +541,8 @@ public class MainMenuActionListeners implements ActionListener {
                                         dataTypeMismatch = true;
                                     }
                                 } else {
-                                    if (!sourceProperty.getColmunType().toLowerCase().contains("date")) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("date")
+                                        && !allowTimeStampForSpecialCases(tableName, sourceProperty)) {
                                         dataTypeMismatch = true;
                                     }
                                 }
@@ -613,12 +617,27 @@ public class MainMenuActionListeners implements ActionListener {
                         Boolean databaseTableIndexUniqueness = databaseIndexUniqueness.get(tableName + ":" + indexName);
                         Boolean hbmTableIndexUniqueness = hbmIndexUnique.get(tableName + ":" + indexName);
                         if(databaseTableIndexColumn == null || !databaseTableIndexColumn.equals(hbmTableIndexColumn) || databaseTableIndexUniqueness != hbmTableIndexUniqueness ) {
-                            misMatchIndexList.add(indexName);
+                            // Added this change to ignore the mismatch caused by created system index. It will be solved in later release
+                            if (!"mssql".equalsIgnoreCase(databaseType)) {
+                                String sysIndex = databaseIndexListTable.stream().filter(s -> s.startsWith("SYS")).findFirst().orElse(null);
+                                String uniqueIndex = databaseIndexListTable.stream().filter(s -> s.startsWith("UK")).findFirst().orElse(null);
+                                Set<String> sysIndexColumn = sysIndex == null ? null :  databaseIndexInfo.get(tableName + ":" + sysIndex);
+                                Set<String> uniqueIndexColumn = uniqueIndex == null ? null :  databaseIndexInfo.get(tableName + ":" + uniqueIndex);
+                                if((sysIndexColumn == null || !sysIndexColumn.equals(hbmTableIndexColumn)) &&
+                                        (uniqueIndexColumn == null || !uniqueIndexColumn.equals(hbmTableIndexColumn))) {
+                                    misMatchIndexList.add(indexName);
+                                }
+                            } else {
+                                misMatchIndexList.add(indexName);
+                            }
                         }
                         databaseIndexListTable.remove(indexName);
                     }
                     for(String indexName : databaseIndexListTable) {
-                        misMatchIndexList.add(indexName);
+                        // Added this change to ignore the mismatch caused by created system index. It will be solved in later release
+                        if (!indexName.startsWith("SYS") && !indexName.startsWith("PK") && !indexName.startsWith("UK")) {
+                            misMatchIndexList.add(indexName);
+                        }
                     }
                     if(!misMatchIndexList.isEmpty()) {
                         misMatchList.add("\n  Index mismatch!! Mismatch indices listed below: ");
@@ -769,9 +788,11 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
 
-
-
     private DatabaseColumnProperties getPropertiesFromElement(Element columnElement) {
+        return getPropertiesFromElement(columnElement, false);
+    }
+
+    private DatabaseColumnProperties getPropertiesFromElement(Element columnElement, boolean keyManyToOne) {
         try {
             String dataType = columnElement.getAttribute("type");
             Element c = (Element) columnElement.getElementsByTagName("column").item(0);
@@ -785,7 +806,8 @@ public class MainMenuActionListeners implements ActionListener {
                 dataType.toLowerCase().contains("decimal") ||
                 dataType.toLowerCase().contains("long") ||
                 dataType.toLowerCase().contains("short") ||
-                dataType.toLowerCase().contains("boolean") )
+                dataType.toLowerCase().contains("boolean") ||
+                keyManyToOne )
             {
                 columnSize = c.getAttribute("precision");
             } else {
@@ -796,7 +818,7 @@ public class MainMenuActionListeners implements ActionListener {
             if (columnSize.isEmpty()) {
                 columnSize = "0";
             }
-            boolean isForeignKey = ( gen != null && "foreign".equals(gen.getAttribute("class")) );
+            boolean isForeignKey = ( gen != null && "foreign".equals(gen.getAttribute("class")) ) || keyManyToOne;
             return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable, isForeignKey, defaultValue);
         } catch (Exception e) {
             e.printStackTrace();
@@ -913,6 +935,18 @@ public class MainMenuActionListeners implements ActionListener {
 
     private String updateLicenseContentForOracle(String sql){
         return "BEGIN " + sql + " END;";
+    }
+
+    // Added this method to allow timestamp data type for G_HOST_TABLE_DATES.DATE_MODIFIED
+    // The column type was updated to TIMESTAMP under TWJ-10064 to support millisecond.
+    private boolean allowTimeStampForSpecialCases(String tableName, DatabaseColumnProperties columnProperties) {
+        boolean allowForSpecialCases = false;
+        if(tableName.equalsIgnoreCase("G_HOST_TABLE_DATES")
+                && columnProperties.getColumnName().equalsIgnoreCase("DATE_MODIFIED")
+                && columnProperties.getColmunType().equalsIgnoreCase("timestamp(6)")) {
+            allowForSpecialCases = true;
+        }
+        return allowForSpecialCases;
     }
 
 }

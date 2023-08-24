@@ -18,6 +18,7 @@ import java.util.Date;
  * @author rs
  */
 public class GtStockRoomExt extends DomainBase {
+    private  GtStockRoomExtId gtStockRoomExtId;
     private String stockRoom;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -26,6 +27,7 @@ public class GtStockRoomExt extends DomainBase {
     private String businessUnit;
 
     public GtStockRoomExt() {
+        this.gtStockRoomExtId = new GtStockRoomExtId();
     }
 
     public GtStockRoomExt(String stockRoom, String revisedBy, Date dateRevised, String businessUnit) {
@@ -33,6 +35,7 @@ public class GtStockRoomExt extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.businessUnit = businessUnit;
+        this.gtStockRoomExtId = new GtStockRoomExtId(stockRoom, businessUnit);
     }
 
     public String getStockRoom() {
@@ -41,6 +44,7 @@ public class GtStockRoomExt extends DomainBase {
 
     public void setStockRoom(String stockRoom) {
         this.stockRoom = stockRoom;
+        this.gtStockRoomExtId.setStockRoom(stockRoom);
     }
 
     public String getRevisedBy() {
@@ -65,5 +69,16 @@ public class GtStockRoomExt extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.gtStockRoomExtId.setBusinessUnit(businessUnit);
+    }
+
+    public GtStockRoomExtId getGtStockRoomExtId() {
+        return gtStockRoomExtId;
+    }
+
+    public void setGtStockRoomExtId(GtStockRoomExtId gtStockRoomExtId) {
+        this.gtStockRoomExtId = gtStockRoomExtId;
+        this.businessUnit = gtStockRoomExtId.getBusinessUnit();
+        this.stockRoom = gtStockRoomExtId.getStockRoom();
     }
 }

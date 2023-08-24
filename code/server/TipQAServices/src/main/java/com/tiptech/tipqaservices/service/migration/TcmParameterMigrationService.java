@@ -1,6 +1,7 @@
 // LINT_TAG D9C3BDF5756A94353590C606D774F70C014DF97B1965099E5653A1EA6A8D1A10
 package com.tiptech.tipqaservices.service.migration;
 
+import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -17,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -54,6 +56,9 @@ public class TcmParameterMigrationService extends BaseMigrationService {
 
     @Autowired
     TemperatureControlledMaterialService temperatureControlledMaterialService;
+
+    @Autowired
+    TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
 
     public static String getKey(SaveImSetupRequestDTO dto) {
         return MigrationEnums.BU_MIGRATION_OBJECTS.TcmParameters.getFileName() + "_" + dto.getBusinessUnit();
@@ -151,5 +156,37 @@ public class TcmParameterMigrationService extends BaseMigrationService {
         tcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
         tcmSetupDTO.setImSetup(tcmSetup);
         temperatureControlledMaterialService.saveImSetup(tcmSetupDTO);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws SQLException {
+        String exportTcmParameters = exportTracker.getRequestParams().getExportTcmParameters();
+        if ("T".equals(exportTcmParameters)) {
+            try {
+                List<ImSetup> tcmSetupList = temperatureControlledMaterialDAO.getLatestImSetupList(businessUnitList);
+                if (isNull(tcmSetupList) || tcmSetupList.isEmpty()) {
+                    return;
+                }
+                List<SaveImSetupRequestDTO> resultantTcmParameterList = new ArrayList<>();
+                for (ImSetup tcmSetupLatest : tcmSetupList) {
+                    mapAndExportChildData(resultantMigrationDTO, exportTracker, tcmSetupLatest, businessUnitList);
+                    SaveImSetupRequestDTO tcmSetupDTO = new SaveImSetupRequestDTO();
+                    if (tcmSetupLatest.getCommentsMtsn() != null && tcmSetupLatest.getCommentsMtsn() > 0) {
+                        tcmSetupDTO.setCommentText(memoService.getMemoTextHtml(tcmSetupLatest.getCommentsMtsn(), "TCM", "A", tcmSetupLatest.getBusinessUnit()));
+                    }
+                    // Attachments
+                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, tcmSetupLatest.getCommentsAttachmentGrp(), "TCM", tcmSetupLatest.getBusinessUnit());
+
+                    tcmSetupLatest.setImSetupPk(0L);
+                    tcmSetupDTO.setImSetup(tcmSetupLatest);
+                    tcmSetupDTO.setBusinessUnit(tcmSetupLatest.getBusinessUnit());
+                    resultantTcmParameterList.add(tcmSetupDTO);
+                }
+                resultantMigrationDTO.setTcmParameterList(resultantTcmParameterList);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
+            }
+        }
     }
 }

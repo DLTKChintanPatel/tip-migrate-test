@@ -363,11 +363,4 @@ public class DMCategoryService {
         }
         return loginIdToNotify;
     }
-
-    public DMCategoryListResponseDTO getDmCategoryList() {
-        DMCategoryListResponseDTO response = new DMCategoryListResponseDTO();
-        List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList();
-        response.setDmCategoryList(dmCategoryList);
-        return response;
-    }
 }

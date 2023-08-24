@@ -194,7 +194,7 @@ public class SupplierPartCertificationsService {
                 boolean success = partCertificationsDAO.updatePartCertification(srPnCert, latestSupplierRevision);
                 if(success){
                     this.updateGHostVendorProcess(partCertification, req);
-                    if(req.getUseInSkipLot().equalsIgnoreCase("T") && req.getSkipLotUseSupplier().equalsIgnoreCase("T")){
+                    if("T".equalsIgnoreCase(req.getUseInSkipLot()) && "T".equalsIgnoreCase(req.getSkipLotUseSupplier())){
                         this.updateRiMaster(srPnCert, req);
                     }
                 }

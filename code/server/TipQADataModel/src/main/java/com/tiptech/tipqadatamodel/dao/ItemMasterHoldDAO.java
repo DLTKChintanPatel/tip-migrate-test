@@ -4,13 +4,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHoldAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,7 +28,7 @@ public class ItemMasterHoldDAO extends BaseDAO {
         sb.append("where (PART_NUMBER = :partNumber) and (BUSINESS_UNIT in :businessUnits)) ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GItemMasterHold.class);
         query.setParameter("partNumber", partNumber);        
         query.setParameterList("businessUnits", businessUnits);                
@@ -40,35 +39,31 @@ public class ItemMasterHoldDAO extends BaseDAO {
     
     public List<GItemMasterHold> getItemMasterHoldList(String partNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GItemMasterHold.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.addOrder(Order.desc("holdsn"));
-
-        List<GItemMasterHold> gAtlItem = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "holdsn"));
+        List<GItemMasterHold> gAtlItem = queryList(GItemMasterHold.class, conditions, orders, session);
         return gAtlItem;
     }
     
     public List<GItemMasterHoldAudit> getItemMasterHoldAuditList(long holdsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GItemMasterHoldAudit.class);
-        cr.add(Restrictions.eq("holdsn", holdsn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-
-        List<GItemMasterHoldAudit> gItemHoldAuditList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "holdsn", holdsn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GItemMasterHoldAudit> gItemHoldAuditList = queryList(GItemMasterHoldAudit.class, conditions, session);
         return gItemHoldAuditList;
     }
     
     public GItemMasterHold getItemMasterHoldRecord(long holdsn, String businessUnit, long GItemMasterHoldPk){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GItemMasterHold.class);
-        cr.add(Restrictions.eq("holdsn", holdsn));
-        cr.add(Restrictions.eq("gItemMasterHoldPk", GItemMasterHoldPk));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-
-        GItemMasterHold gItemHold = (GItemMasterHold) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "holdsn", holdsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gItemMasterHoldPk", GItemMasterHoldPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GItemMasterHold gItemHold = querySingle(session, GItemMasterHold.class, conditions);
         return gItemHold;
     }
     

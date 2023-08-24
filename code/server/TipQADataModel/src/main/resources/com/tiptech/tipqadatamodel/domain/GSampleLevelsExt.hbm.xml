@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GSampleLevelsExt" optimistic-lock="version" table="G_SAMPLE_LEVELS_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB SAMPLE LEVELS</comment>
-        <composite-id>
+        <composite-id name="gSampleLevelsExtId" class="com.tiptech.tipqadatamodel.domain.GSampleLevelsExtId">
           <key-property name="revisedBy" type="string">
             <column length="8" name="REVISED_BY" not-null="true">
               <comment>Revised By</comment>
@@ -29,7 +29,7 @@
     </class>
     <database-object>
         <create>
-            CREATE INDEX "G_SAMPLE_LEVELS_EXT001" ON "G_SAMPLE_LEVELS_EXT" ("BUSINESS_UNTI", "G_SAMPLE_LEVELS_PK")
+            CREATE INDEX "G_SAMPLE_LEVELS_EXT001" ON "G_SAMPLE_LEVELS_EXT" ("BUSINESS_UNIT", "G_SAMPLE_LEVELS_PK")
         </create>
         <drop></drop>
     </database-object>

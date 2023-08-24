@@ -388,7 +388,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
          sql.append("       G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
          sql.append("       G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
          sql.append("       G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
-         sql.append("       G_MANUFACTURING_PLAN.ROUTE_NUMBER \n");
+         sql.append("       G_MANUFACTURING_PLAN.ROUTE_NUMBER, \n");
+         sql.append("       G_MANUFACTURING_PLAN.ATTACH_GRP_APPR, \n");
+         sql.append("       G_MANUFACTURING_PLAN.APPROVAL_MTSN \n");
     }
      
     private void addManufacturingPlanQuerySelectString(StringBuilder sql) {
@@ -432,7 +434,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
         sql.append("        G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
         sql.append("        G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
-        sql.append("        G_MANUFACTURING_PLAN.ROUTE_NUMBER \n");
+        sql.append("        G_MANUFACTURING_PLAN.ROUTE_NUMBER, \n");
+        sql.append("        G_MANUFACTURING_PLAN.ATTACH_GRP_APPR, \n");
+        sql.append("        G_MANUFACTURING_PLAN.APPROVAL_MTSN \n");
     }
     
     private void addManufacturingPlanDTOAllRevJoinString(StringBuilder sql) {
@@ -1812,7 +1816,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN,");
         sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP,");
         sql.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE,");
-        sql.append(" G_MANUFACTURING_PLAN.ROUTE_NUMBER");
+        sql.append(" G_MANUFACTURING_PLAN.ROUTE_NUMBER,");
+        sql.append(" G_MANUFACTURING_PLAN.ATTACH_GRP_APPR,");
+        sql.append(" G_MANUFACTURING_PLAN.APPROVAL_MTSN ");
     }
     
    public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {

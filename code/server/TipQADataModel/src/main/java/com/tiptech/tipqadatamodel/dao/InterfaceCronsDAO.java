@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -510,7 +509,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     "   :BUSINESS_UNIT, :PO_NUMBER, :PO_LINE, :PO_LINE_STATUS, :ROUTE_CODE_SN, :PART_NUMBER, :PART_REVISION, :PART_GROUP, :INSP_REQUIRED  ) ");
 
 
-            SQLQuery query = sessionForInterface.createSQLQuery(sb.toString());
+            NativeQuery query = sessionForInterface.createNativeQuery(sb.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("PO_NUMBER", poNumber);
             query.setParameter("PO_LINE", poLine);
@@ -541,7 +540,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.getCurrentSession();
         }
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("TRANS_ID", transId);
         query.setParameter("R_STATUS", "D");
@@ -738,19 +737,30 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                         if (!isNull(gPnToOperation.getIpRecordPk()) && gPnToOperation.getIpRecordPk() > 0) {
                             appliesTo = "I";
                         }
+                        logger.error("Inserting DPM result: with part number: " + gPnToOperation.getPartNumber() + " operation code " + gPnToOperation.getOperationCode());
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Inserting DPM result: with part number: " + gPnToOperation.getPartNumber() + " operation code " + gPnToOperation.getOperationCode(), logs);
                         long dpmSn = insertIntoDpmResult(gPnToOperation.getPartNumber(), gPnToOperation.getOperationCode(), opportunityQty, currentSum, dpm1, dpm3, appliesTo, businessUnit.getBusinessUnit() );
+                        logger.error("DPM record inserted successfully with dpmSn: " + dpmSn);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "DPM record inserted successfully with dpmSn: " + dpmSn, logs);
                         if (!isNull(gPnToOperation.getIpRecordPk())) {
                             updateIpRecord(gPnToOperation.getIpRecordPk(), dpmSn);
+                            logger.error("Ip record Updated with Pk: " + gPnToOperation.getIpRecordPk());
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Ip record Updated with Pk: " + gPnToOperation.getIpRecordPk(), logs);
                         }
                         for (SnTransHistForCronDTO toBeProcessedRecord : toBeProcessedList) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing Transaction History record with PK: " + toBeProcessedRecord.getSnTransHistPk(), logs);
                             updateSnTransHistRecord(toBeProcessedRecord.getSnTransHistPk());
+                            logger.error("SN Trans Hist record Updated with Pk: " + toBeProcessedRecord.getSnTransHistPk());
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "SN Trans Hist record Updated with Pk: " + toBeProcessedRecord.getSnTransHistPk(), logs);
                         }
                         toBeProcessedList.clear();
                         currentSum = 0;
                     }
                 } catch (Exception e) {
+                    logger.error("TWJ-10825 " + e.getMessage());
                     pushExceptionLog(agentInfo, logs, logId, agentName, e);
+                    // Temporary Code change for debugging purpose
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Error occured while running DPM agent : " + e.getMessage(), logs);
                     toBeProcessedList.clear();
                     currentSum = 0;
                 }
@@ -836,7 +846,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         Session session = sessionFactory.getCurrentSession();
         long dpmSn = zNextId.getNextId();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("dpmSn", dpmSn);
         query.setParameter("partNumber", partNumber);
         query.setParameter("operationCode", OperationCode);
@@ -851,7 +861,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return dpmSn;
     }
 
-    private void updateIpRecord(long ipRecordsPk, long dpmSn) {
+    private void updateIpRecord(long ipRecordsPk, long dpmSn) throws SQLException {
         StringBuilder sb = new StringBuilder(2000);
         sb.append(" UPDATE IP_RECORD \n" +
                 "   SET DPM_SN = :dpmSn  \n" +
@@ -859,13 +869,13 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("dpmSn", dpmSn);
         query.setParameter("ipRecordPk", ipRecordsPk);
         query.executeUpdate();
     }
 
-    private void updateSnTransHistRecord(long snTransHistPk) {
+    private void updateSnTransHistRecord(long snTransHistPk) throws Exception {
         StringBuilder sb = new StringBuilder(2000);
         sb.append(" UPDATE SN_TRANS_HIST \n" +
                 "   SET DPM_COUNTED = \'T\'  \n" +
@@ -873,7 +883,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("snTransHistPk", snTransHistPk);
         query.executeUpdate();
     }

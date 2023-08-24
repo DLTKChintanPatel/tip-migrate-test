@@ -27,6 +27,7 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private boolean fromAPI;
     private List<CopyInventoryRecordDTO> copyInventoryRecordList;
     private Boolean updateQtySn;
+    private String reasonCode;
 
 
     public TCMInventorySaveOrUpdateRequestDTO() {
@@ -133,5 +134,13 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setUpdateQtySn(Boolean updateQtySn) {
         this.updateQtySn = updateQtySn;
+    }
+
+    public String getReasonCode() {
+        return reasonCode;
+    }
+
+    public void setReasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
     }
 }

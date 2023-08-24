@@ -55,7 +55,8 @@ public class CharManagementDAO extends BaseDAO {
                             .filter(element -> element.getgCharManagementPk() == partNumberRel.getgCharManagementPk()
                                     && element.getBusinessUnit().equals(partNumberRel.getBusinessUnit())
                                     && element.getPartNumber().equals(partNumberRel.getPartNumber())
-                                    && element.getPartRevision().equals(partNumberRel.getPartRevision())
+                                    && ((isNull(element.getPartRevision()) && isNull(partNumberRel.getPartRevision()))
+                                    || (!isNull(element.getPartRevision()) && element.getPartRevision().equals(partNumberRel.getPartRevision())))
                                     && "I".equals(element.getrStatus()))
                             .findFirst()
                             .orElse(null);

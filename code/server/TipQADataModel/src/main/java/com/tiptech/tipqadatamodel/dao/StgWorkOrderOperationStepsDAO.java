@@ -19,11 +19,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -31,13 +29,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgWorkOrderOperationStepsDAO")
 @Transactional
-public class StgWorkOrderOperationStepsDAO {
+public class StgWorkOrderOperationStepsDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
 
     @Autowired
@@ -120,11 +120,12 @@ public class StgWorkOrderOperationStepsDAO {
         if(routeRev != null) {
             sql.append(" AND gwoos2.ROUTE_REV <= :routeRev \n");
         }
-        sql.append(" GROUP BY GROUP_ID) \n");
-        sql.append(" ORDER BY STEP_SN DESC \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" AND ROWNUM = 1");
         }
+        sql.append(" GROUP BY GROUP_ID) \n");
+        sql.append(" ORDER BY STEP_SN DESC \n");
+
 
         NativeQuery query = session.createNativeQuery(sql.toString(), GWorkOrderOperationSteps.class);
         query.setParameter("workOrder", workOrder);
@@ -154,16 +155,13 @@ public class StgWorkOrderOperationStepsDAO {
 
     public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(StgWorkOrderOperationSteps.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        cr.add(Restrictions.eq("workOrderRouteHeaderId", routeHeaderId));
-
-        List<StgWorkOrderOperationSteps> response = (List<StgWorkOrderOperationSteps>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrderRouteHeaderId", routeHeaderId));
+        return queryList(StgWorkOrderOperationSteps.class, conditions, session);
     }
 
     private void validateWoOperationStep(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)

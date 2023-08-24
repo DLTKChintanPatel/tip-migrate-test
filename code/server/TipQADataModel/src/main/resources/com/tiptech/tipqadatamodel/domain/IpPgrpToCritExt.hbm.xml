@@ -3,7 +3,7 @@
 <!-- aef 7/24/2018-->
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.IpPgrpToCritExt" optimistic-lock="version" table="IP_PGRP_TO_CRIT_EXT">
-    <composite-id>
+    <composite-id name="ipPgrpToCritExtId" class="com.tiptech.tipqadatamodel.domain.IpPgrpToCritExtId">
         <key-property name="ipPgrpToCritPk" type="long">
             <column precision="10" scale="0" name="IP_PGRP_TO_CRIT_PK">
                 <comment>links to IP_OPERATION_TO_CRIT table</comment>

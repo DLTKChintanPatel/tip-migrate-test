@@ -1,12 +1,12 @@
 <project>
-    <shortName>TIPWEB</shortName>
+    <shortName>TIP</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIPWEB.16</version>
+    <version>10.0.0-TIP.17</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
-            <name>TIPWeb</name>
-            <description>TIPWeb</description>
+            <name>TIPWEB</name>
+            <description>TIPWEB</description>
             <canBeEdited>1</canBeEdited>
             <selected>1</selected>
             <show>1</show>
@@ -417,7 +417,7 @@
                             <origin>sm_installation_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPWEBInstallationGuide.pdf</origin>
+                            <origin>sm_installation_root/TIPInstallationGuide.pdf</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/system.properties.READ_ME.rtf</origin>
@@ -522,7 +522,7 @@
                             <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
-                        <changePermissions files="${installdir}/TipQAWeb/*" permissions="0777"/>
+                        <changePermissions files="${installdir}/TipQAWeb/*" permissions="0771"/>
                     </actionList>
                 </folder>
             </folderList>
@@ -553,7 +553,7 @@
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
-                    <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
+                    <text>Java is required to run TIP.  An existing installation of Java cannot be found on this system.
 The application supports Oracle Java Runtime Environment (JRE) / OpenJDK 16 or higher. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
@@ -736,6 +736,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <name>oracleOperator</name>
             <value>:</value>
         </setInstallerVariable>
+        <setInstallerVariable>
+            <name>defaultSecretKey</name>
+            <value>${defaultSecretKey}</value>
+        </setInstallerVariable>
     </readyToInstallActionList>
     <postInstallationActionList>
         <actionGroup>
@@ -810,10 +814,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <actionList>
                         <copyFile>
                             <destination>${installDir}\config_backup\</destination>
-                            <origin>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</origin>
+                            <origin>${installDir}\TipQAWebMisc\</origin>
                             <ruleList>
                                 <fileExists>
-                                    <path>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</path>
+                                    <path>${installDir}\TipQAWebMisc\</path>
                                 </fileExists>
                             </ruleList>
                         </copyFile>
@@ -876,11 +880,11 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </deleteFile>
             </actionList>
         </actionGroup>
-		<addEnvironmentVariable>
-			<name>TIPWEB_INSTALL_DIR</name>
-			<scope>system</scope>
-			<value>${installDir}</value>
-		</addEnvironmentVariable>
+        <addEnvironmentVariable>
+            <name>TIPWEB_INSTALL_DIR</name>
+            <scope>system</scope>
+            <value>${installDir}</value>
+        </addEnvironmentVariable>
         <addEnvironmentVariable>
             <name>JRE_HOME</name>
             <scope>system</scope>
@@ -1251,7 +1255,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} ${defaultSecretKey}</execArgs>
             <name>storePassword</name>
             <ruleList>
                 <isFalse>
@@ -1261,7 +1265,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} ${defaultSecretKey}</execArgs>
             <name>aliasPassword</name>
             <ruleList>
                 <isFalse>
@@ -1271,7 +1275,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <createDirectory>
             <explanation>Create TipQAWebMisc directory</explanation>
-            <path>${tomcatDir}\webapps\TipQAWebMisc</path>
+            <path>${installdir}\TipQAWebMisc</path>
             <ruleList>
                 <ruleGroup>
                     <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -1293,12 +1297,12 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </isFalse>
                 <fileExists>
                     <negate>1</negate>
-                    <path>${installdir}\webapps\TipQAWebMisc</path>
+                    <path>${installdir}\TipQAWebMisc</path>
                 </fileExists>
             </ruleList>
         </createDirectory>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1319,6 +1323,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1346,7 +1351,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1367,6 +1372,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1394,7 +1400,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1415,6 +1421,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1466,148 +1473,6 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </copyFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION = FALSE
-SAML_AUTHENTICATION = TRUE
-#Uncomment below line and enter URL if third party authentication is enabled
-#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>saml</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION = TRUE
-SAML_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>thirdparty</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = TRUE
-THIRD_PARTY_AUTHENTICATION = FALSE
-SAML_AUTHENTICATION = FALSE
-#THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tip</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
-        <writeFile>
             <path>${warFileAndInstructionDumpPath}\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
@@ -1625,6 +1490,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1686,6 +1552,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1744,6 +1611,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1805,6 +1673,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1849,6 +1718,7 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1893,6 +1763,8 @@ JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassages
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
 IP_OFFLINE_ENABLED = FALSE
+USER_KEYSTRING = ${defaultSecretKey}
+
 #Keystore details for SAML signature verification
 saml.keystore.filepath = ${storeFilePath}
 saml.keystore.password = ${storePassword}
@@ -1971,7 +1843,7 @@ saml.keystore.alias.password = ${aliasPassword}
         </deleteFile>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} ${defaultSecretKey}</execArgs>
             <name>dbPassword</name>
             <ruleList>
                 <isFalse>
@@ -2545,7 +2417,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <explanation>Restore configuration from backup</explanation>
             <actionList>
                 <copyFile>
-                    <destination>${installDir}\apache-tomcat\webapps\TipQAWebMisc\system.properties</destination>
+                    <destination>${installDir}\TipQAWebMisc\system.properties</destination>
                     <origin>${installDir}\config_backup\system.properties</origin>
                     <ruleList>
                         <fileExists>
@@ -2554,7 +2426,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     </ruleList>
                 </copyFile>
                 <copyFile>
-                    <destination>${installDir}\apache-tomcat\webapps\</destination>
+                    <destination>${installDir}\</destination>
                     <origin>${installDir}\config_backup\TipQAWebMisc</origin>
                     <ruleList>
                         <fileExists>
@@ -2784,7 +2656,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <serviceName>TIPWEBAppServer</serviceName>
             <onErrorActionList>
                 <showWarning>
-                    <text>The TIPWEB windows service could not start.   Please verify the Java installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+                    <text>The TIP windows service could not start.   Please verify the Java installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
 
 Environment Variable JRE_HOME = ${env(JRE_HOME)}
 Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
@@ -3076,8 +2948,8 @@ The installer found Java at = ${javaw_executable}</text>
     <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html or https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <progressText>How to Launch TIP</progressText>
+            <text>TIP has been installed.  To start TIP on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html or https://localhost:${sslPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -3095,8 +2967,8 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <progressText>How to Launch TIP</progressText>
+            <text>TIPQA Web has been installed.  To start TIP on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html or https://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -3113,8 +2985,8 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
+            <progressText>How to Launch TIP</progressText>
+            <text>TIP has been installed.  To start TIP on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html
 			or http://localhost/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery
 			</text>
             <title>Run TIPWEB</title>
@@ -3133,8 +3005,8 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
+            <progressText>How to Launch TIP</progressText>
+            <text>TIP has been installed.  To start TIP on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html or http://localhost:${tomcatPort}/TipQAWeb/views/index.spa.html#!/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -3171,15 +3043,19 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>Complete Installation(Includes Web Server)</text>
                     <value>complete</value>
                 </option>
-                <option>
+
+                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
+ <option>
                     <description></description>
                     <image></image>
                     <text>Save the war file to the filesystem</text>
                     <value>none</value>
-                </option>
+                </option> -->
+
             </optionList>
             <postShowPageActionList>
-                <showQuestion>
+                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
+ <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Click "Yes" to stop windows service if it is already running and continue with update. 
@@ -3213,7 +3089,13 @@ Click "No" to continue for new installation.
                             </ruleList>
                         </ruleGroup>
                     </ruleList>
-                </showQuestion>
+                </showQuestion> 
+ Setting this variable false for 17 release only. Users need to do a fresh install to provide default security key. -->
+
+                <setInstallerVariable>
+                    <name>preserveSettings</name>
+                    <value>No</value>
+                </setInstallerVariable>
                 <setInstallerVariable>
                     <name>uninstallPreviousVersion</name>
                     <value>${preserveSettings}</value>
@@ -3230,7 +3112,7 @@ Click "No" to continue for new installation.
                 <showQuestion>
                     <default>no</default>
                     <run>0</run>
-                    <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
+                    <text>A previous installation of TIP has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Yes to stop windows service if it is already running and continue with update. 
 No to continue for new installation. 
 </text>
@@ -3248,7 +3130,7 @@ No to continue for new installation.
                 </showQuestion>
                 <showQuestion>
                     <default>yes</default>
-                    <text>A previous installation of TIPWEB has been detected.  It will be uninstalled before installing this version of TIPWEB.  Do you wish to continue?  
+                    <text>A previous installation of TIP has been detected.  It will be uninstalled before installing this version of TIP.  Do you wish to continue?  
 No will abort this installation process.</text>
                     <variable>uninstallPreviousVersion</variable>
                     <ruleList>
@@ -3383,7 +3265,7 @@ No will abort this installation process.</text>
             <name>warFileAndInstructionDumpPath</name>
             <title>Select a folder</title>
             <description></description>
-            <explanation>Choose a folder to save the WAR file and TIPWEB installation instruction for existing web server</explanation>
+            <explanation>Choose a folder to save the WAR file and TIP installation instruction for existing web server</explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
             <allowEmptyValue>0</allowEmptyValue>
@@ -3444,7 +3326,7 @@ No will abort this installation process.</text>
             <description>Installer.Parameter.installdir.description</description>
             <explanation>Installer.Parameter.installdir.explanation</explanation>
             <value></value>
-            <default>${platform_install_prefix}/TIP Technologies, Inc/${product_shortname}</default>
+            <default>${platform_install_prefix}/TIP Technologies, Inc/TIPWEB</default>
             <allowEmptyValue>0</allowEmptyValue>
             <cliOptionName>prefix</cliOptionName>
             <insertAfter>autoInstall</insertAfter>
@@ -3959,6 +3841,16 @@ No will abort this installation process.</text>
                 </isFalse>
             </ruleList>
         </parameterGroup>
+        <stringParameter>
+            <name>defaultSecretKey</name>
+            <title>Default Secret Key</title>
+            <description></description>
+            <explanation>Enter Default Secret Key for use in Encryption-Decryption</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <width>40</width>
+        </stringParameter>
         <booleanParameter>
             <name>useHttps</name>
             <title>Use HTTPS Access?</title>
@@ -4047,7 +3939,7 @@ No will abort this installation process.</text>
                     <name>sslKeyStorePath</name>
                     <title>Certification Key Store</title>
                     <description>Location of the Certification Key Store</description>
-                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPWEB</explanation>
+                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIP</explanation>
                     <value></value>
                     <default></default>
                     <allowEmptyValue>0</allowEmptyValue>

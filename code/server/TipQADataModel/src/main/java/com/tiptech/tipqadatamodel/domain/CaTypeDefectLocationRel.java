@@ -64,6 +64,9 @@ public class CaTypeDefectLocationRel  extends DomainBase {
     }
 
 
+    public String getParentRecordBusinessUnitKey() {
+        return caType + '-' + businessUnit;
+    }
 
 
 }

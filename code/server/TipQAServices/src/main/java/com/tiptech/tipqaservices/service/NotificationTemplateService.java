@@ -73,6 +73,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -2434,7 +2436,7 @@ public class NotificationTemplateService {
                 Set<String> subscriberLogins = new HashSet<>();
                 Map<String, String> subscriberEmailByLogin = new HashMap<>();
                 Map<String, String> subscriberNameByLogin = new HashMap<>();
-                getNcSubscriptions(chRecord.getChsn(), chRecord.getBusinessUnit(), subscriberLogins,
+                getChSubscriptions(chRecord.getChsn(), chRecord.getBusinessUnit(), subscriberLogins,
                         subscriberEmailByLogin, subscriberNameByLogin);
                 subscriberLogins.removeAll(primaryLogins);
                 subscriberLogins.remove(userLogin);
@@ -2445,6 +2447,20 @@ public class NotificationTemplateService {
         }
         session.flush();
         return response;
+    }
+
+    private void getChSubscriptions(long chsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin, Map<String, String> nameByLogin) {
+        ChSubscriptionListRequestDTO req = new ChSubscriptionListRequestDTO();
+        req.setChsn(chsn);
+        req.setBusinessUnit(bu);
+        List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(null, req, true);
+        for (ChSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginId();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+            String fullName = StringHelper.getConcatenatedString(dto.getFirstName(), dto.getLastName());
+            nameByLogin.put(login, fullName);
+        }
     }
 
     public EmailResponseDTO writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments,
@@ -4526,7 +4542,7 @@ public class NotificationTemplateService {
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (fmeRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default Escalation Template" : "Default Notification Template";
+                templateDescription = escalation ? "Default FME Escalation Template" : "Default FME Notification Template";
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, fmeRecord.getBusinessUnit());
 
@@ -4702,7 +4718,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(fmeRecord.getBusinessUnit());
-            String templateDescription = "Default Reassignment Template";
+            String templateDescription = "Default FME Reassignment Template";
             GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "FME", businessUnitList);
@@ -4743,7 +4759,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(rskRecord.getBusinessUnit());
-            String templateDescription = "Default Reassignment Template";
+            String templateDescription = "Default RSK Reassignment Template";
             GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "RSK", businessUnitList);
@@ -4752,6 +4768,7 @@ public class NotificationTemplateService {
             }
 
             subscriberNotificationTemplate.setSubject("You have Subscribed to RSK Document " + rskRecord.getRsknumber() + " and the Status has Changed to " + changedToStatus);
+            subscriberNotificationTemplate.setContentText("You have Subscribed to RSK Document " + rskRecord.getRsknumber() + " and the Status has Changed to " + changedToStatus);
             Set<String> subscriberLogins = new HashSet<>();
             Map<String, String> subscriberEmailByLogin = new HashMap<>();
             getRskSubscriptions(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), subscriberLogins,

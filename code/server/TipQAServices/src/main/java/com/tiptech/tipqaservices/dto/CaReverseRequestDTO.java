@@ -15,6 +15,17 @@ public class CaReverseRequestDTO extends CaBaseDTO {
     private String newCaStatus;
     private String comments;
 
+    private String currentState;
+    private String caType;
+    private String locateCode;
+    private Boolean enableApprovalByLocateCode;
+    private Boolean isCreateApprovalGroup;
+    private String groupId;
+    private String caWhoResp;
+    Boolean isInternalUser;
+
+    private String reassignTo;
+
     public String getNewCaStatus() {
         return newCaStatus;
     }
@@ -29,5 +40,77 @@ public class CaReverseRequestDTO extends CaBaseDTO {
 
     public void setComments(String comments) {
         this.comments = comments;
+    }
+
+    public String getCurrentState() {
+        return currentState;
+    }
+
+    public void setCurrentState(String currentState) {
+        this.currentState = currentState;
+    }
+
+    public String getCaType() {
+        return caType;
+    }
+
+    public void setCaType(String caType) {
+        this.caType = caType;
+    }
+
+    public String getLocateCode() {
+        return locateCode;
+    }
+
+    public void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
+    }
+
+    public Boolean getEnableApprovalByLocateCode() {
+        return enableApprovalByLocateCode;
+    }
+
+    public void setEnableApprovalByLocateCode(Boolean enableApprovalByLocateCode) {
+        this.enableApprovalByLocateCode = enableApprovalByLocateCode;
+    }
+
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean createApprovalGroup) {
+        isCreateApprovalGroup = createApprovalGroup;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
+
+    public String getCaWhoResp() {
+        return caWhoResp;
+    }
+
+    public void setCaWhoResp(String caWhoResp) {
+        this.caWhoResp = caWhoResp;
+    }
+
+    public Boolean getIsInternalUser() {
+        return isInternalUser;
+    }
+
+    public void setIsInternalUser(Boolean internalUser) {
+        isInternalUser = internalUser;
+    }
+
+    public String getReassignTo() {
+        return reassignTo;
+    }
+
+    public void setReassignTo(String reassignTo) {
+        this.reassignTo = reassignTo;
     }
 }

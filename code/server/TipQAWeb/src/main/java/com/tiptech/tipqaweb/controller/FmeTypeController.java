@@ -79,7 +79,7 @@ public class FmeTypeController {
     public FmeTypeResponseDTO getFmeTypesToCreate(@RequestBody BaseRequestDTO request) {
         FmeTypeResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098", "FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098", "FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -101,7 +101,7 @@ public class FmeTypeController {
     public FmeTypeHistListResponseDTO getFmeTypeHistList(@RequestBody FmeTypeRequestDTO request) {
         FmeTypeHistListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -123,7 +123,7 @@ public class FmeTypeController {
     public FmeTypeSaveOrUpdateResponseDTO saveOrUpdateFmeType(@RequestBody FmeTypeSaveOrUpdateRequestDTO request) {
         FmeTypeSaveOrUpdateResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = fmeTypeService.saveOrUpdateFmeType(request);
@@ -143,7 +143,7 @@ public class FmeTypeController {
     public BaseDTO deleteFmeType(@RequestBody FmeTypeDeleteRequestDTO request) {
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -247,7 +247,7 @@ public class FmeTypeController {
     public FmeProcessReportTypeRelSaveUpdateResponseDTO updateSaveFmeReportTypeRelRecord(@RequestBody FmeProcessReportTypeRelSaveUpdateRequestDTO request){
         FmeProcessReportTypeRelSaveUpdateResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = fmeTypeService.updateSaveFmeReportTypeRelRecord(request);
@@ -267,7 +267,7 @@ public class FmeTypeController {
     public BaseDTO deleteFmeTypeReportTypeRelRecord(@RequestBody FmeProcessReportTypeRelSaveUpdateRequestDTO request){
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = fmeTypeService.deleteFmeTypeReportTypeRelRecord(request);
@@ -287,7 +287,7 @@ public class FmeTypeController {
     public FmeCaTypeRelListResponseDTO getFmeTypeCaTypeRelList(@RequestBody FmeCaTypeRelListRequestDTO request){
         FmeCaTypeRelListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = fmeTypeService.getFmeTypeCaTypeRelList(request);
@@ -307,7 +307,7 @@ public class FmeTypeController {
     public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(@RequestBody FmeCaTypeRelSaveUpdateRequestDTO request){
         FmeCaTypeRelSaveUpdateResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = fmeTypeService.updateSaveFmeCaTypeRelRecord(request);
@@ -327,7 +327,7 @@ public class FmeTypeController {
     public BaseDTO deleteFmeTypeCaTypeRelRecord(@RequestBody FmeCaTypeRelSaveUpdateRequestDTO request){
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = fmeTypeService.deleteFmeTypeCaTypeRelRecord(request);

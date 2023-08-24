@@ -52,7 +52,7 @@ public class TIPQAInternationalization {
         String spanish_i18N_file = rootFolderPath + "language.properties_Updated.es_ES";
         String french_i18N_file = rootFolderPath + "language.properties_Updated.fr_FR";
         
-        String chinese_i18N_file = rootFolderPath + "language.properties_Updated.zh-CN";
+        String chinese_i18N_file = rootFolderPath + "language.properties_Updated.zh__#Hans";
         String japanese_i18N_file = rootFolderPath + "language.properties_Updated.ja_JP";
         String korean_i18N_file = rootFolderPath + "language.properties_Updated.ko_KR";
         String german_i18N_file = rootFolderPath + "language.properties_Updated.de_DE";
@@ -123,7 +123,7 @@ public class TIPQAInternationalization {
                 Translation frenchTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("fr"), Translate.TranslateOption.model("base"));
                 frenchProperties.setProperty(pair.getKey(), frenchTranslation.getTranslatedText());
                 
-                Translation chineseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("zh-CN"), Translate.TranslateOption.model("base"));
+                Translation chineseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("zh__#Hans"), Translate.TranslateOption.model("base"));
                 chineseProperties.setProperty(pair.getKey(), chineseTranslation.getTranslatedText());
 
                 Translation japaneseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ja"), Translate.TranslateOption.model("base"));

@@ -61,10 +61,11 @@ public class CodeMaintenanceUtilService {
      * @return If duplicate found returns the message-code else null
      */
     public <T> String isDuplicateCodeFoundWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, String requestBusinessUnit,
-                                           Boolean isNewRecord, Boolean isReactivating) throws Exception {
+                                           Boolean isNewRecord, Boolean isReactivating, String compositeKeyFieldName, boolean isPropertyPartOfCompositeKey) throws Exception {
 
         List<String> businessUnits = getBusinessUnits(requestBusinessUnit);
-        List<T> items = codeMaintenanceUtilDAO.queryCodeWithCompositeKeyField(domain, propertyName, propertyValue, businessUnits);
+        List<T> items = codeMaintenanceUtilDAO.queryCodeWithCompositeKeyField(domain, propertyName, propertyValue, businessUnits, compositeKeyFieldName,
+                isPropertyPartOfCompositeKey);
 
         return checkIsDuplicate(domain, items, requestBusinessUnit, isNewRecord, isReactivating);
     }

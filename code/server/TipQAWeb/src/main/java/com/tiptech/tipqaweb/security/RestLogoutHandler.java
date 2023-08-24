@@ -24,7 +24,8 @@ public class RestLogoutHandler extends SimpleUrlLogoutSuccessHandler {
     @Override
     public void onLogoutSuccess(HttpServletRequest request, HttpServletResponse response,
         Authentication authentication) throws IOException, ServletException {
-        
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
         response.getWriter().append("\"Success\"");
         response.setStatus(HttpServletResponse.SC_OK);
 //        super.onLogoutSuccess(request, response, authentication);       

@@ -973,7 +973,7 @@ public class CorrectiveActionReportService {
          */
         String butTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
-        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
+        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCaReport(caRecord.getBusinessUnit(), caRecord.getCasn());
         for (CalineCaCo caLetter : calineCaCo) {
             caLetter.setRevisedDate(dateUtils.convertToBuTimeZone(caLetter.getRevisedDate(), butTimeZoneId));
             ProcessReportDTO letter = new ProcessReportDTO();
@@ -1332,7 +1332,7 @@ public class CorrectiveActionReportService {
 
     private void fillTaskPlanData(Session session, List<CaTaskPlanReportDTO> response, Correct caRecord,
                                   AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
-        List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(session, caRecord.getBusinessUnit(),
+        List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(caRecord.getBusinessUnit(),
                 caRecord.getCasn(), null);
         Collections.sort(getCaTaskPlans, new Comparator() {
             @Override

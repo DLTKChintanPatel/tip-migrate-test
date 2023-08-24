@@ -11,6 +11,7 @@ public class ElementSpecificDataDTO extends BaseDTO {
     private String isLocked;
     private String canFlowOver;
     private List<GUiAssetSpecData> recordAssetGroupsGrid;
+    private String canPrint;
 
     public long getElementId() {
         return elementId;
@@ -50,5 +51,13 @@ public class ElementSpecificDataDTO extends BaseDTO {
 
     public void setCanFlowOver(String canFlowOver) {
         this.canFlowOver = canFlowOver;
+    }
+
+    public String getCanPrint() {
+        return canPrint;
+    }
+
+    public void setCanPrint(String canPrint) {
+        this.canPrint = canPrint;
     }
 }

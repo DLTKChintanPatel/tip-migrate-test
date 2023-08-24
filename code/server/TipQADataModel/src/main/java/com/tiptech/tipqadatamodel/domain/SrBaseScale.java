@@ -50,6 +50,8 @@ public class SrBaseScale extends DomainBase {
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
     }
-    
-    
+
+    public String getParentRecordBusinessUnitKey() {
+        return srCategory + '-' + businessUnit;
+    }
 }

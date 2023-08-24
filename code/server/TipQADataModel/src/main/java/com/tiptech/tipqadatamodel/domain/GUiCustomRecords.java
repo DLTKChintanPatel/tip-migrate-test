@@ -27,6 +27,8 @@ public class GUiCustomRecords  extends DomainBase {
      private long moduleFk;
      private long moduleRev;
      private String enableCustomDataCapture;
+    private String printLabel;
+    private String labelHeader;
 
     public GUiCustomRecords() {
     }
@@ -125,6 +127,22 @@ public class GUiCustomRecords  extends DomainBase {
 
     public void setEnableCustomDataCapture(String enableCustomDataCapture) {
         this.enableCustomDataCapture = enableCustomDataCapture;
+    }
+
+    public String getPrintLabel() {
+        return printLabel;
+    }
+
+    public void setPrintLabel(String printLabel) {
+        this.printLabel = printLabel;
+    }
+
+    public String getLabelHeader() {
+        return labelHeader;
+    }
+
+    public void setLabelHeader(String labelHeader) {
+        this.labelHeader = labelHeader;
     }
 
     @Override

@@ -1319,8 +1319,9 @@ public class ReportService {
             }
 
             if (!isNull(batchRecord)) {
-                long sampleQty = batchRecord.getQuantity()*(StringUtils.isNumeric(spcDto.getSampleSize()) ? Long.parseLong(spcDto.getSampleSize()) : 0L);
-                spcDto.setSampleQty(Long.toString(sampleQty));
+                BigDecimal sampleQty = batchRecord.getQuantity().multiply(StringUtils.isNumeric(spcDto.getSampleSize()) ? 
+                        BigDecimal.valueOf(Long.parseLong(spcDto.getSampleSize())) : BigDecimal.valueOf(0L));
+                spcDto.setSampleQty(sampleQty.toString());
             }
 
             spcDtoList.add(spcDto);
@@ -1493,7 +1494,7 @@ public class ReportService {
         } else {
             switch (elementType) {
                 case "number":
-                    return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().toString();
+                    return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().stripTrailingZeros().toString();
                 case "date":
                     SimpleDateFormat dateFormat= new SimpleDateFormat("yyyy-MM-dd");
                     return isNull(snCustomData.getDateValue()) ? "" : dateFormat.format(snCustomData.getDateValue());
@@ -1677,5 +1678,13 @@ public class ReportService {
         labelValuePairDTO.setFieldLabel(label);
         labelValuePairDTO.setFieldValue(isNull(assetRecord) ? "" : assetRecord.getAssetValue());
         return labelValuePairDTO;
+    }
+
+    public void writeToOutputStream(String filePath, byte[] data) throws IOException {
+        OutputStream outputStream = new FileOutputStream(filePath);
+        if (!isNull(data)) {
+            outputStream.write(data);
+        }
+        outputStream.close();
     }
 }

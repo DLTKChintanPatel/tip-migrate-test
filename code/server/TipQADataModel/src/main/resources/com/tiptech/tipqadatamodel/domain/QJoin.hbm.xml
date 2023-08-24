@@ -40,10 +40,10 @@ made subject to such option by the copyright holder.
 Contributor(s):
 -->
 <hibernate-mapping>
-    <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QJoin" optimistic-lock="version" table="Q_JOIN">
-        <composite-id>
+    <class name="com.tiptech.tipqadatamodel.domain.QJoin" optimistic-lock="version" table="Q_JOIN">
+        <composite-id name="qJoinId" class="com.tiptech.tipqadatamodel.domain.QJoinId">
             <key-property name="joinTable" type="string">
-                <column length="128" name="JOIN_TABLE" not-null="true" />
+                <column length="128" name="JOIN_TABLE" not-null="true"/>
             </key-property>
             <key-property name="qType" type="string">
                 <column length="20" name="Q_TYPE" not-null="true">

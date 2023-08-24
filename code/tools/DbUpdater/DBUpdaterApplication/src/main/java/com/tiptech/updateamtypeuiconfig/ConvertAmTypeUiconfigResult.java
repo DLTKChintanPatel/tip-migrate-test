@@ -6,15 +6,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.tiptech.dbupdaterapplication.DatabaseConnection;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import org.hibernate.Criteria;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
-import org.hibernate.criterion.Restrictions;
 
 import org.hibernate.query.NativeQuery;
 
@@ -62,15 +61,13 @@ public class ConvertAmTypeUiconfigResult {
     }
 
     public List<GUiLayout> getGUiLayoutRecords() {
-        Criteria cr = session.createCriteria(GUiLayout.class);
         List<String> screenName = new ArrayList<>();
         screenName.add("auditIdentification");
         screenName.add("auditResult");
-        cr.add(Restrictions.in("screenName", screenName));
-
-        List<GUiLayout> results = cr.list();
-
-        return results;
+        BaseDAO baseDAO = new BaseDAO();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "screenName", screenName, "gUiLayoutId"));
+        return baseDAO.queryList(GUiLayout.class, conditions, session);
     }
 
     public boolean isReadyForUpdate(String fileName) {

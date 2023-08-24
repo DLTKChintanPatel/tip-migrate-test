@@ -62,6 +62,7 @@ public class CustomElementDTO extends BaseDTO{
     private String segmentStyleFormData;
     private String segmentStyleHours;
     private String segmentStyleUse;
+    private boolean canPrint;
 
     public long getElementId() {
         return elementId;
@@ -405,6 +406,14 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setSegmentStyleUse(String segmentStyleUse) {
         this.segmentStyleUse = segmentStyleUse;
+    }
+
+    public boolean isCanPrint() {
+        return canPrint;
+    }
+
+    public void setCanPrint(boolean canPrint) {
+        this.canPrint = canPrint;
     }
 
     @Override

@@ -15,6 +15,7 @@ import java.util.Date;
  * @author Anand
  */
 public class NcHoldRelHist  implements Serializable{
+    private NcHoldRelHistId ncHoldRelHistId;
     
     private long ncsn;
     private long revision;
@@ -26,7 +27,7 @@ public class NcHoldRelHist  implements Serializable{
     private Date dateModified;
     
     public NcHoldRelHist() {
-        super();
+        this.ncHoldRelHistId = new NcHoldRelHistId();
     }
      
     public long getNcsn() {
@@ -35,6 +36,7 @@ public class NcHoldRelHist  implements Serializable{
 
     public void setNcsn(long ncsn) {
         this.ncsn = ncsn;
+        this.ncHoldRelHistId.setNcsn(ncsn);
     }
 
     public long getRevision() {
@@ -43,6 +45,7 @@ public class NcHoldRelHist  implements Serializable{
 
     public void setRevision(long revision) {
         this.revision = revision;
+        this.ncHoldRelHistId.setRevision(revision);
     }
 
     public String getBusinessUnit() {
@@ -51,6 +54,7 @@ public class NcHoldRelHist  implements Serializable{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+        this.ncHoldRelHistId.setBusinessUnit(businessUnit);
     }
 
     public String getIsOnHold() {
@@ -77,5 +81,14 @@ public class NcHoldRelHist  implements Serializable{
         this.dateModified = dateModified;
     }
     
+    public NcHoldRelHistId getNcHoldRelHistId() {
+        return ncHoldRelHistId;
+    }
     
+    public void setNcHoldRelHistId(NcHoldRelHistId ncHoldRelHistId) {
+        this.ncHoldRelHistId = ncHoldRelHistId;
+        this.ncsn = ncHoldRelHistId.getNcsn();
+        this.revision = ncHoldRelHistId.getRevision();
+        this.businessUnit = ncHoldRelHistId.getBusinessUnit();
+    }
 }

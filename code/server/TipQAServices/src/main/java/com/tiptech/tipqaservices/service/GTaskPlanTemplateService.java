@@ -184,7 +184,8 @@ public class GTaskPlanTemplateService {
                     req.getTaskTemplate().getTemplateName(),
                     req.getBusinessUnit(),
                     req.isIsNew(),
-                    req.isIsReactivating());
+                    req.isIsReactivating(),
+                    "gTaskPlanTemplateUpperId", false);
 
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

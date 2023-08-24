@@ -2,6 +2,7 @@ package com.tiptech.updatedelaymin;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
 import com.tiptech.dbupdaterapplication.Log;
+import com.tiptech.dbupdaterapplication.MainMenu;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -79,17 +80,21 @@ public class UpdateDelayMin {
     }
 
 
-    public int getWorkingTimeBetweenTheDates(Date startDate, Date endDate, String businessUnit) {
+    public int getWorkingTimeBetweenTheDates(Date startDate, Date endDate, String businessUnit, String dbType, List<GBusinessUnitExt> gBusinessUnitExtList) {
         if(startDate == null || endDate == null || (endDate.compareTo(startDate) < 0)) {
 //            throw new IllegalArgumentException("Date parameters are incorrect");
             return 0;
         }
 
         //get the time zone for the business unit
-        GBusinessUnit gBusinessUnit = getGBusinessUnit(businessUnit, session);
         String buTimeZone = "";
-        if (gBusinessUnit != null) {
-            buTimeZone = getBuTimeZone(gBusinessUnit);
+        List<GBusinessUnitExt> businessUnitExts = gBusinessUnitExtList.stream().filter(b -> b.getBusinessUnit().equals(businessUnit)).collect(Collectors.toList());
+        if (businessUnitExts.size() > 0) {
+            buTimeZone = businessUnitExts.get(0).getTimeZoneId();
+        }
+
+        if (buTimeZone == null || buTimeZone.isEmpty()) {
+            buTimeZone = getDatabaseServerTimeZoneId(session, dbType);
         }
 
         //if we have a timezone, convert the date from UTC to the desired timezone
@@ -108,10 +113,8 @@ public class UpdateDelayMin {
         Calendar cal = Calendar.getInstance();
         cal.setTime(startDateWithoutTime);
         cal.add(Calendar.DATE, 1);
-        while((cal.getTime().compareTo(endDateWithoutTime)) < 0) {
-            workingTimeInMins += (
-                    checkWorkDayAndGetGAgeHoursForDate(cal.getTime(), cal.get(Calendar.DAY_OF_WEEK), businessUnit) * 60);
-            cal.add(Calendar.DATE, 1);
+        if ((cal.getTime().compareTo(endDateWithoutTime)) < 0) {
+            workingTimeInMins = checkWorkDayAndGetGAgeHoursForDate(cal.getTime(), endDateWithoutTime, businessUnit, dbType) * 60;
         }
 
         /**
@@ -227,25 +230,29 @@ public class UpdateDelayMin {
         return workingTimeInMins;
     }
 
-    public int checkWorkDayAndGetGAgeHoursForDate(Date dateWithoutTime, int dayOfWeek, String businessUnit) {
+    public int checkWorkDayAndGetGAgeHoursForDate(Date startDateWithoutTime, Date endDateWithoutTime, String businessUnit, String dbType) {
 //        Session session = this.sessionFactory.getCurrentSession();
-        return this.checkWorkDayAndGetGAgeHoursForDate(session, dateWithoutTime, dayOfWeek, businessUnit);
+        return this.checkWorkDayAndGetGAgeHoursForDate(session, startDateWithoutTime, endDateWithoutTime, businessUnit, dbType);
     }
 
-    public int checkWorkDayAndGetGAgeHoursForDate(Session session, Date dateWithoutTime, int dayOfWeek, String businessUnit) {
+    public int checkWorkDayAndGetGAgeHoursForDate(Session session, Date startDateWithoutTime, Date endDateWithoutTime, String businessUnit, String dbType) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT HRS ");
-        sb.append(" FROM G_AGE_HOURS GAH, G_WORK_DAYS GWD ");
+        sb.append(" SELECT SUM(GAH.HRS) ");
+        sb.append(" FROM G_WORK_DAYS GWD ");
+        if ("oracle".equalsIgnoreCase(dbType)) {
+            sb.append(" INNER JOIN G_AGE_HOURS GAH ON GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT And GAH.DOW = ((TRUNC(GWD.CALENDAR_DATE) - (TRUNC(GWD.CALENDAR_DATE, 'IW')-1)) + 1) ");
+        } else {
+            sb.append(" INNER JOIN G_AGE_HOURS GAH ON GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT And GAH.DOW = DATEPART(WEEKDAY, GWD.CALENDAR_DATE) ");
+        }
         sb.append(" WHERE ");
         sb.append(" GWD.WORK_DAY = 'T' ");
-        sb.append(" AND GWD.CALENDAR_DATE = :DATEVALUE ");
+        sb.append(" AND GWD.CALENDAR_DATE >= :STARTDATEVALUE ");
+        sb.append(" AND GWD.CALENDAR_DATE < :ENDDATEVALUE ");
         sb.append(" AND GWD.BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
-        sb.append(" AND GAH.DOW = :DAYOFWEEK ");
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("DATEVALUE", dateWithoutTime);
-        query.setParameter("DAYOFWEEK", dayOfWeek);
+        query.setParameter("STARTDATEVALUE", startDateWithoutTime);
+        query.setParameter("ENDDATEVALUE", endDateWithoutTime);
         Object result = query.uniqueResult();
         int totalWorkingHoursForTheDay = 0;
         if (result != null) {
@@ -326,38 +333,51 @@ public class UpdateDelayMin {
         return workingHours;
     }
 
-    String getSqlStringForCalculation (String tablename) {
+    String getSqlStringForCalculation (String tablename, String databaseType) {
         StringBuilder sql  = new StringBuilder();
         sql.append("SELECT * FROM ");
         sql.append(tablename);
-        sql.append("\n WHERE ACTION_DATE > '01/04/2023'");
+        if ("oracle".equalsIgnoreCase(databaseType)) {
+            sql.append("\n WHERE ACTION_DATE > to_date('04-Jan-2023','DD-MON-YYYY')");
+        } else {
+            sql.append("\n WHERE ACTION_DATE > '20230104'");
+        }
+
         return sql.toString();
     }
 
-    void updateApqAgingTable() {
+    void updateApqAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("APQ_AGING");
+        String sql = getSqlStringForCalculation("APQ_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(ApqAging.class);
         List<ApqAging> apqAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = apqAgingList.size();
         for(ApqAging item: apqAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
         }
     }
 
-    void updateCaAgingTable() {
+    void updateCaAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("CA_AGING");
+        String sql = getSqlStringForCalculation("CA_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(CaAging.class);
         List<CaAging> caAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = caAgingList.size();
         for(CaAging item: caAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
@@ -366,15 +386,19 @@ public class UpdateDelayMin {
 
     }
 
-    void updateChAgingTable() {
+    void updateChAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("CH_AGING");
+        String sql = getSqlStringForCalculation("CH_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(ChAging.class);
         List<ChAging> chAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = chAgingList.size();
         for(ChAging item: chAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
@@ -383,15 +407,19 @@ public class UpdateDelayMin {
 
     }
 
-    void updateCmAgingTable() {
+    void updateCmAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("CM_AGING");
+        String sql = getSqlStringForCalculation("CM_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(CmAging.class);
         List<CmAging> cmAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = cmAgingList.size();
         for(CmAging item: cmAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
@@ -400,15 +428,19 @@ public class UpdateDelayMin {
 
     }
 
-    void updateDmAgingTable() {
+    void updateDmAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("DM_AGING");
+        String sql = getSqlStringForCalculation("DM_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(DmAging.class);
         List<DmAging> dmAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = dmAgingList.size();
         for(DmAging item: dmAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
@@ -417,15 +449,19 @@ public class UpdateDelayMin {
 
     }
 
-    void updateFmeAgingTable() {
+    void updateFmeAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("FME_AGING");
+        String sql = getSqlStringForCalculation("FME_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(FmeAging.class);
         List<FmeAging> fmeAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = fmeAgingList.size();
         for(FmeAging item: fmeAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
@@ -434,15 +470,19 @@ public class UpdateDelayMin {
 
     }
 
-    void updateNcAgingTable() {
+    void updateNcAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("NC_AGING");
+        String sql = getSqlStringForCalculation("NC_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(NcAging.class);
         List<NcAging> ncAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = ncAgingList.size();
         for(NcAging item: ncAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
@@ -451,15 +491,19 @@ public class UpdateDelayMin {
 
     }
 
-    void updateRskAgingTable() {
+    void updateRskAgingTable(String databaseType, List<GBusinessUnitExt> gBusinessUnitExtList) {
 
-        String sql = getSqlStringForCalculation("RSK_AGING");
+        String sql = getSqlStringForCalculation("RSK_AGING", databaseType);
         NativeQuery query = session.createNativeQuery(sql);
         query.addEntity(RskAging.class);
         List<RskAging> rskAgingList = query.list();
+        long recordCount = 0L;
+        long totalRecords = rskAgingList.size();
         for(RskAging item: rskAgingList) {
+            recordCount = recordCount + 1;
+            MainMenu.initiateIndeterminateProgressBar("Updating record " + recordCount + " of " + totalRecords);
 
-            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit());
+            int delaymin = getWorkingTimeBetweenTheDates(item.getPrevActionDate(), item.getActionDate(), item.getBusinessUnit(), databaseType, gBusinessUnitExtList);
             item.setDelayMin(Long.valueOf(delaymin));
             session.update(item);
 
@@ -469,23 +513,46 @@ public class UpdateDelayMin {
     }
 
 
-    void updateDelayMinInAgingTable() {
+    void updateDelayMinInAgingTable(String databaseType) {
+        List<GBusinessUnitExt> businessUnitTimeZoneList = preloadBusinessUnitTimeZones();
         Log.appendLog("Updating Delaymin in APQ aging table.");
-        updateApqAgingTable();
+        updateApqAgingTable(databaseType, businessUnitTimeZoneList);
         Log.appendLog("Updating Delaymin in CA aging table.");
-        updateCaAgingTable();
+        updateCaAgingTable(databaseType, businessUnitTimeZoneList);
         Log.appendLog("Updating Delaymin in CH aging table.");
-        updateChAgingTable();
+        updateChAgingTable(databaseType, businessUnitTimeZoneList);
         Log.appendLog("Updating Delaymin in CM aging table.");
-        updateCmAgingTable();
+        updateCmAgingTable(databaseType, businessUnitTimeZoneList);
         Log.appendLog("Updating Delaymin in DM aging table.");
-        updateDmAgingTable();
+        updateDmAgingTable(databaseType, businessUnitTimeZoneList);
         Log.appendLog("Updating Delaymin in FME aging table.");
-        updateFmeAgingTable();
+        updateFmeAgingTable(databaseType, businessUnitTimeZoneList);
         Log.appendLog("Updating Delaymin in NC aging table.");
-        updateNcAgingTable();
+        updateNcAgingTable(databaseType, businessUnitTimeZoneList);
         Log.appendLog("Updating Delaymin in RSK aging table.");
-        updateRskAgingTable();
+        updateRskAgingTable(databaseType, businessUnitTimeZoneList);
+    }
+
+    public List<GBusinessUnitExt> preloadBusinessUnitTimeZones () {
+        StringBuilder sql  = new StringBuilder();
+        sql.append("SELECT GBUE.BUSINESS_UNIT, GBUE.TIME_ZONE_ID \n");
+        sql.append("FROM G_BUSINESS_UNIT GBU \n");
+        sql.append("LEFT JOIN G_BUSINESS_UNIT_EXT GBUE on GBU.G_BUSINESS_UNIT_PK = GBUE.G_BUSINESS_UNIT_PK \n");
+        sql.append("WHERE GBU.BUSINESS_UNIT_REV = \n");
+        sql.append("(Select MAX(GBU2.BUSINESS_UNIT_REV) \n");
+        sql.append("From G_BUSINESS_UNIT GBU2 \n");
+        sql.append("Where GBU2.BUSINESS_UNIT = GBU.BUSINESS_UNIT) \n");
+        sql.append("And GBUE.BUSINESS_UNIT IS NOT NULL \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        List<Object[]> queryResult = query.list();
+        List<GBusinessUnitExt> gBusinessUnitExtList = new ArrayList<>();
+        for (Object[] element : queryResult) {
+            GBusinessUnitExt record = new GBusinessUnitExt();
+            record.setBusinessUnit((String)element[0]);
+            record.setTimeZoneId((String)element[1]);
+            gBusinessUnitExtList.add(record);
+        }
+        return gBusinessUnitExtList;
     }
 
     public Date getDBCurrentDate() {
@@ -556,7 +623,7 @@ public class UpdateDelayMin {
             Transaction tx = null;
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            updateDelayMinInAgingTable();
+            updateDelayMinInAgingTable(connectionSettings.getDatabaseType());
             setUpdated(dbType);
             tx.commit();
 
@@ -609,30 +676,29 @@ public class UpdateDelayMin {
     }
 
     @Transactional
-    public String getBuTimeZone(GBusinessUnit gBusinessUnit) {
+    public String getBuTimeZone(GBusinessUnit gBusinessUnit, Session session, String dbType) {
         String buTimeZone = null;
         if (gBusinessUnit != null && gBusinessUnit.getgBusinessUnitExt() != null) {
             buTimeZone = gBusinessUnit.getgBusinessUnitExt().getTimeZoneId();
         } else {
-            buTimeZone = getDatabaseServerTimeZoneId();
+            buTimeZone = getDatabaseServerTimeZoneId(session, dbType);
         }
         return buTimeZone;
     }
 
-    public String getDatabaseServerTimeZoneId() {
-        String offset = getDatabaseTimeZoneOffset();
+    public String getDatabaseServerTimeZoneId(Session session, String dbType) {
+        String offset = getDatabaseTimeZoneOffset(session, dbType);
         List<TimeZoneInfo> allTimeZoneList = getAllTimeZoneList();
         List<TimeZoneInfo> timeZoneInfoListOfCurrentOffset = allTimeZoneList.stream().filter(timeZoneInfo -> timeZoneInfo.getOffset().equals(offset))
                 .collect(Collectors.toList());
         return timeZoneInfoListOfCurrentOffset.get(0).getZoneId();
     }
 
-    public String getDatabaseTimeZoneOffset() {
+    public String getDatabaseTimeZoneOffset(Session session, String dbType) {
         String offsetString = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            if ("oracle".equalsIgnoreCase(dbType)) {
                 sql.append("SELECT TO_CHAR(SYSTIMESTAMP, 'TZR') FROM dual");
             } else {
                 sql.append("SELECT  FORMAT(SYSDATETIMEOFFSET(), 'zzz')");

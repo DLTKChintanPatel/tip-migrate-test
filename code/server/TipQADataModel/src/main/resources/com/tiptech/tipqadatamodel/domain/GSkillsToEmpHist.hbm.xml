@@ -160,7 +160,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_SKILLS_TO_EMP02" ON "G_SKILLS_TO_EMP" ("BUSINESS_UNIT", "SKILL_LEVEL", "PISN")
+      CREATE INDEX "G_SKILLS_TO_EMP_HIST02" ON "G_SKILLS_TO_EMP_HIST" ("BUSINESS_UNIT", "SKILL_LEVEL", "PISN")
     </create>
     <drop></drop>
   </database-object>

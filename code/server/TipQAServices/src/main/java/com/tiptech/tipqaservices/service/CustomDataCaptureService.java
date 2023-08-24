@@ -723,6 +723,8 @@ public class CustomDataCaptureService {
             customRecordToSave.setModuleRev(request.getModuleRev());
             customRecordToSave.setRStatus("A");
             customRecordToSave.setEnableCustomDataCapture(request.isEnableDataCapture() ? "T" : "F");
+            customRecordToSave.setPrintLabel(request.getPrintLabel());
+            customRecordToSave.setLabelHeader(request.getLabelHeader());
             customRecordToSave.setWhoModified(request.getLoginId());
             customRecordToSave.setDateModified(currentDate);
             LOGGER.debug("The custom record to save is : "+ customRecordToSave);
@@ -762,6 +764,7 @@ public class CustomDataCaptureService {
                     long elmentId = specData.getElementId();
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), specData.getIsLocked(), specData.getCanFlowOver(), request.getScreenName(), maxRev);
+                    operationToCustomRecordRelation.setCanPrint(specData.getCanPrint());
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
 
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
@@ -956,6 +959,7 @@ public class CustomDataCaptureService {
                 customElement.setIsLocked(recordToElementRel.getIsLocked());
                 customElement.setCanFlowOver(recordToElementRel.getCanFlowOver());
                 customElement.setScreenName(recordToElementRel.getScreenName());
+                customElement.setCanPrint(!isNull(recordToElementRel.getCanPrint()) && recordToElementRel.getCanPrint().equals("T"));
                 customElementsDto.add(customElement);
             }
         }
@@ -1308,7 +1312,7 @@ public class CustomDataCaptureService {
         batchRecord.setSfeBatchRecordsPk(groupRecord.getSfeBatchRecordsPk());
         batchRecord.setBatchNumber(groupRecord.getBatchNumber() != null ? groupRecord.getBatchNumber() : "001");
         batchRecord.setBusinessUnit(groupRecord.getBusinessUnit());
-        batchRecord.setQuantity(groupRecord.getQuantity());
+        batchRecord.setQuantity(BigDecimal.valueOf(groupRecord.getQuantity()));
         batchRecord.setSnsn(groupRecord.getMinStepSn());
         batchRecord.setStatus(groupRecord.getStatus());
         batchRecord.setRevision(groupRecord.getBatchRevision());

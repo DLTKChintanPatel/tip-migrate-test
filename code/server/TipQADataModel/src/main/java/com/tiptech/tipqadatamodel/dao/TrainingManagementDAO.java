@@ -518,11 +518,10 @@ public class TrainingManagementDAO extends BaseDAO {
     }
 
     public TmCourseTemplates getTmCourseTemplate(String courseId, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmCourseTemplates.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("courseId", courseId));
-        TmCourseTemplates response = (TmCourseTemplates) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "courseId", courseId));
+        TmCourseTemplates response = querySingle(TmCourseTemplates.class, conditions);
         return response;
     }
 
@@ -853,11 +852,10 @@ public class TrainingManagementDAO extends BaseDAO {
     }
 
     public List<TmJobCodeToSkills> getTmJobCodeToSkillList(String jobCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmJobCodeToSkills.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("jobCode", jobCode));
-        List<TmJobCodeToSkills>  tmJobCodeToSkills = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "jobCode", jobCode));
+        List<TmJobCodeToSkills>  tmJobCodeToSkills = queryList(TmJobCodeToSkills.class, conditions);
         return tmJobCodeToSkills;
     }
 
@@ -1009,18 +1007,17 @@ public class TrainingManagementDAO extends BaseDAO {
     }
     
     public TmClassSchedule getTmClassSchedule (long classScheduleSn,long trainingClassSn, String personnelId, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmClassSchedule.class);
-        cr.add(Restrictions.eq("classScheduleSn", classScheduleSn));
-        cr.add(Restrictions.eq("trainingClassSn", trainingClassSn));
-        cr.add(Restrictions.eq("personnelId", personnelId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-
-        TmClassSchedule tmClassSchedule = (TmClassSchedule) cr.uniqueResult();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "classScheduleSn", classScheduleSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "trainingClassSn", trainingClassSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        TmClassSchedule tmClassSchedule = querySingle(TmClassSchedule.class, conditions);
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit) {
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active,
+                                                     List<String> addCrit, int limit, boolean skipBuFilter, String currentBu) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1074,7 +1071,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" \n");
         
         sql.append("FROM TM_PERSONNEL \n");
-        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) \n");
+        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN\n");
         sql.append("LEFT JOIN AC_IDS AC_IDSS ON AC_IDSS.LOGINID = TM_PERSONNEL_BUM.SUPERVISOR \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1091,8 +1088,9 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
-        
-        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList)");
+        if(!skipBuFilter) {
+            sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList)");
+        }
         String qStr = sql.toString();
         logger.debug(qStr);
                 
@@ -1195,25 +1193,31 @@ public class TrainingManagementDAO extends BaseDAO {
                 dto.setCommentsText((String) item[idx]);
             }
             idx++;
-            dto.setBusinessUnit((String) item[idx]);
-            idx++;
-            dto.setAllowBuAccess((String) item[idx]);
-            idx++;
-            dto.setSupervisor((String) item[idx]);
-            idx++;
-            dto.setDeptNum((String) item[idx]);
-            idx++;
-            dto.setJobCode((String) item[idx]);
-            idx++;
-            dto.setLocationCode((String) item[idx]);
-            idx++;
-            dto.setWorkShift((String) item[idx]);
-            idx++;
-            dto.setInstructor((String) item[idx]);
-            idx++;
-            dto.setInstructorType((String) item[idx]);
-            idx++;
-            dto.setSupplier((String) item[idx]);
+            String recordBu = (String) item[idx];
+            // TM_PERSONNEL_BUM fields
+                dto.setBusinessUnit((String) item[idx]);
+                idx++;
+            if (skipBuFilter && !currentBu.equals(recordBu)) {
+                idx = idx + 8;
+            } else {
+                dto.setAllowBuAccess((String) item[idx]);
+                idx++;
+                dto.setSupervisor((String) item[idx]);
+                idx++;
+                dto.setDeptNum((String) item[idx]);
+                idx++;
+                dto.setJobCode((String) item[idx]);
+                idx++;
+                dto.setLocationCode((String) item[idx]);
+                idx++;
+                dto.setWorkShift((String) item[idx]);
+                idx++;
+                dto.setInstructor((String) item[idx]);
+                idx++;
+                dto.setInstructorType((String) item[idx]);
+                idx++;
+                dto.setSupplier((String) item[idx]);
+            }
             List<String> nlist = new ArrayList<>();
             idx++;
             if(StringUtils.isNotEmpty((String)item[idx])) {
@@ -1364,10 +1368,9 @@ public class TrainingManagementDAO extends BaseDAO {
             return null;
         }
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInspSkillLevel.class);
-        cr.add(Restrictions.eq("skillLevel", skillLevel));
-        GInspSkillLevel gInspSkillLevel = (GInspSkillLevel)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        GInspSkillLevel gInspSkillLevel = querySingle(GInspSkillLevel.class, conditions);
 
         if (gInspSkillLevel == null) {
             return null;
@@ -1445,12 +1448,11 @@ public class TrainingManagementDAO extends BaseDAO {
     }
     
     public TmJobCode getTmJobCode (String jobCode, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmJobCode.class);
-        cr.add(Restrictions.eq("jobCode", jobCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "jobCode", jobCode));
 
-        TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();   
+        TmJobCode tmJobCode = querySingle(TmJobCode.class, conditions);
         return tmJobCode;        
     }
 
@@ -1513,19 +1515,17 @@ public class TrainingManagementDAO extends BaseDAO {
     }
     
     public List<TmPersonnelBumAudit> getTmPersonnelBumAuditList(long pisn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelBumAudit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("pisn", pisn));
-        List<TmPersonnelBumAudit> response = (List<TmPersonnelBumAudit>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        List<TmPersonnelBumAudit> response = queryList(TmPersonnelBumAudit.class, conditions);
         return response;
     }
 
     public List<TmPersonnelAudit> getTmPersonnelAuditList(long pisn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelAudit.class);
-        cr.add(Restrictions.eq("pisn", pisn));
-        List<TmPersonnelAudit> response = (List<TmPersonnelAudit>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        List<TmPersonnelAudit> response = queryList(TmPersonnelAudit.class, conditions);
         return response;
     }
 
@@ -1561,13 +1561,16 @@ public class TrainingManagementDAO extends BaseDAO {
     }
 
     public TmSetup getTmSetup (String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("tmsetupSn"));
-        cr.setMaxResults(1);
-        TmSetup tmSetup = (TmSetup) cr.uniqueResult();
-        return tmSetup;
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "tmsetupSn"));
+        List<TmSetup> tmSetupList = queryList(TmSetup.class, conditions, orders, 1);
+        if(tmSetupList != null && tmSetupList.size() > 0) {
+            return tmSetupList.get(0);
+        } else  {
+            return null;
+        }
     }
 
     public List<TmPersonnel> getTmPersonnelByPersonnelId(String personnelId) {

@@ -19,9 +19,11 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GMotd;
+import com.tiptech.tipqadatamodel.domain.GMotdExt;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
@@ -53,14 +55,9 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -68,6 +65,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Join;
+import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
@@ -91,6 +90,9 @@ public class AccessControlDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
 
     private final class IS_DEFAULT {
         public static final String TRUE = "T";
@@ -227,7 +229,8 @@ public class AccessControlDAO extends BaseDAO {
 
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if (!isNullorEmpty(request.getrStatus())) {
             query.setParameter("rStatus", request.getrStatus());
@@ -342,8 +345,8 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
 
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("businessUnitList", businessUnitList);
@@ -414,11 +417,11 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     private boolean isFirstSupplierAccess(String loginid, String businessUnit) {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcIdSupplierRel.class);
-        criteria.add(Restrictions.eq("loginid", loginid));
-        criteria.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
 
-        return criteria.list().size() == 0;
+        return queryList(AcIdSupplierRel.class, conditions).size() == 0;
     }
 
     public void deleteLoginIdSupplierAccess(Long acIdSupplierRelPk, String whoModified) throws Exception {
@@ -449,9 +452,9 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     private AcIdSupplierRel getAcIdSupplierRelByPk(Long acIdSupplierRelPk) {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcIdSupplierRel.class);
-        criteria.add(Restrictions.eq("aCIdSupplierRelPk", acIdSupplierRelPk));
-        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) criteria.list().get(0);
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"aCIdSupplierRelPk", acIdSupplierRelPk));
+        AcIdSupplierRel acIdSupplierRel =  queryList(AcIdSupplierRel.class, conditions).get(0);
         return acIdSupplierRel;
     }
 
@@ -469,8 +472,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginid", loginid);
         query.setParameterList("businessUnitList", businessUnitList);
 
@@ -502,7 +504,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
 //        query.setParameterList("businessUnitList", businessUnitList);
@@ -532,13 +534,15 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     private AcIdSupplierRel getDefaultAcIdSupplierRel(String loginid, String businessUnit, Session session) {
-        Criteria criteria = session.createCriteria(AcIdSupplierRel.class);
-        criteria
-                .add(Restrictions.eq("loginid", loginid))
-                .add(Restrictions.eq("businessUnit", businessUnit))
-                .add(Restrictions.eq("isDefault", IS_DEFAULT.TRUE));
-
-        return (AcIdSupplierRel) criteria.list().get(0);
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"isDefault", IS_DEFAULT.TRUE));
+        List<AcIdSupplierRel> response = queryList(AcIdSupplierRel.class, conditions, session);
+        if(response != null && response.size() > 0) {
+            return response.get(0);
+        }
+        return  null;
     }
 
     public void setDefaultLoginIdSupplierAccess
@@ -608,12 +612,51 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(AcIdSupplierRel.class);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
         query.setParameter("dmsn", dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = new java.util.ArrayList<>();
+        for(Object obj : query.list()) {
+            acIdSupplierRelList.add((AcIdSupplierRel)obj);
+        }
 
-        List<AcIdSupplierRel> acIdSupplierRelList = query.list();
+        return acIdSupplierRelList;
+    }
+
+    public List<AcIdSupplierRel> getAcidDmSupplierRelSupplierDetails(String loginId, String businessUnit, Boolean siteCodeEnabled, Long dmsn) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AC.SUPPLIER_NUMBER, AC.SITE_CODE \n");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AC \n");
+        if (siteCodeEnabled) {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.SITE_CODE = DM.SITE_CODE AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        } else {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        }
+        sql.append(" WHERE AC.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND AC.LOGINID = :loginId \n");
+        sql.append(" AND DM.DMSN = :dmsn \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
+        query.setParameter("dmsn", dmsn);
+        List<AcIdSupplierRel> acIdSupplierRelList = new java.util.ArrayList<>();
+        List<Object[]> records = query.list();
+        if(records != null && records.size() > 0){
+            for(Object[] obj : records) {
+                AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
+                acIdSupplierRel.setSupplierNumber((String) obj[0]);
+                acIdSupplierRel.setSiteCode((String) obj[1]);
+                acIdSupplierRelList.add(acIdSupplierRel);
+            }
+        }
+
 
         return acIdSupplierRelList;
     }
@@ -630,7 +673,7 @@ public class AccessControlDAO extends BaseDAO {
         sql.append(" AND BUM.LOGINID = :LOGINID ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("LOGINID", loginid);
         List<SecurityGroupAllBusinessUnitsDTO> allBusinessUnits = new ArrayList<SecurityGroupAllBusinessUnitsDTO>();
@@ -655,7 +698,7 @@ public class AccessControlDAO extends BaseDAO {
         sql.append(" ORDER BY a.DATE_MODIFIED ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("LOGINID", loginid);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -682,8 +725,7 @@ public class AccessControlDAO extends BaseDAO {
         sql.append(" ORDER BY a.DATE_MODIFIED ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("LOGINID", loginid);
         query.setParameter("BUSINESS_UNIT", businessUnit);
 
@@ -808,7 +850,7 @@ public class AccessControlDAO extends BaseDAO {
         sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)))");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
@@ -835,9 +877,9 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public AcIds getLoginId(Session session, String loginid) {
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        AcIds acIds = (AcIds) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        AcIds acIds =  querySingle(session, AcIds.class, conditions);
         return acIds;
     }
 
@@ -859,25 +901,32 @@ public class AccessControlDAO extends BaseDAO {
 
     public AcIds getLoginId(String loginid, String loginidAlias) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        Criterion rest1= null;
-        Criterion rest2= null;
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionsList = new ArrayList<>();
+        QueryCondition rest1= null;
+        QueryCondition rest2= null;
 
         if (loginid != null && loginid.trim().length() > 0) {
-            rest1 = Restrictions.eq("loginid", loginid);
+            rest1 =  new QueryCondition(ConditionType.EQ,"loginid", loginid);
         }
         if (loginidAlias != null && loginidAlias.trim().length() > 0) {
-            rest2 = Restrictions.eq("loginidAlias", loginidAlias);
+            rest2 =   new QueryCondition(ConditionType.EQ,"loginidAlias", loginidAlias);
         }
         if (rest1 != null && rest2 != null) {
-            cr.add(Restrictions.or(rest1, rest2));
+            List<QueryCondition> conditionList = new ArrayList<>();
+            conditionList.add(rest1);
+            conditionList.add(rest2);
+            GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR,conditionList);
+            groupQueryConditionsList.add(groupQueryCondition);
         } else if (rest1 != null) {
-            cr.add(rest1);
+
+            conditions.add( rest1);
         } else if (rest2 != null) {
-            cr.add(rest2);
+
+            conditions.add( rest2);
         }
 
-        AcIds acIds = (AcIds) cr.uniqueResult();
+        AcIds acIds = querySingle(AcIds.class, conditions, groupQueryConditionsList);
         return acIds;
     }
 
@@ -887,7 +936,7 @@ public class AccessControlDAO extends BaseDAO {
                 .append(" WHERE (GCC.COUNTRY_CODE = REL.COUNTRY_CODE) and (REL.LOGINID =  :loginid )");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginid", loginid);
         List<Object[]> queryResult = query.list();
         List<GCountryCode> response = new ArrayList();
@@ -909,15 +958,15 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(Session session, String loginid, String businessUnit) {
-        Criteria cr = session.createCriteria(AcIdsBum.class);
-        cr.add(Restrictions.in("loginid", loginid));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        AcIdsBum acIdsBum = querySingle(session, AcIdsBum.class, conditions);
+        conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid, "acIdsBumExtId"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit, "acIdsBumExtId"));
+        AcIdsBumExt acIdsBumExt = querySingle(session, AcIdsBumExt.class, conditions);
 
-        cr = session.createCriteria(AcIdsBumExt.class);
-        cr.add(Restrictions.in("loginid", loginid));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
         if (acIdsBumExt!= null) {
             acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
             acIdsBum.setTcmAccess(acIdsBumExt.getTcmAccess());
@@ -979,7 +1028,7 @@ public class AccessControlDAO extends BaseDAO {
     private void deleteLoginIdApprGrpRelatedInfo(Session session, String loginId){
         StringBuilder sql = new StringBuilder();
         sql.append(" DELETE FROM G_APPR_GROUPS_TO_LOGIN_REL WHERE LOGINID = :loginId");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         query.executeUpdate();
     }
@@ -1076,10 +1125,10 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
-        Criteria cr = session.createCriteria(AcIdsBumExt.class);
-        cr.add(Restrictions.eq("loginid", login.getLoginid()));
-        cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
-        AcIdsBumExt acIdsBumExt = (AcIdsBumExt) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", login.getLoginid(), "acIdsBumExtId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", login.getBusinessUnit(), "acIdsBumExtId"));
+        AcIdsBumExt acIdsBumExt = querySingle(session, AcIdsBumExt.class, conditions);
         if (acIdsBumExt != null) {
             acIdsBumExt.setMdAccess(login.getMdAccess());
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
@@ -1219,10 +1268,10 @@ public class AccessControlDAO extends BaseDAO {
         if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.eq("countryCode", countryCode));
-        AcIdCountryCodeRel acIdCountryCode = (AcIdCountryCodeRel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.EQ,"countryCode", countryCode));
+        AcIdCountryCodeRel acIdCountryCode = querySingle(session, AcIdCountryCodeRel.class, conditions);
         return acIdCountryCode;
     }
 
@@ -1235,7 +1284,8 @@ public class AccessControlDAO extends BaseDAO {
                 .append(" WHERE (AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID = :loginid)")
                 .append(" ORDER BY AC_ID_COUNTRY_CODE_REL_AUDIT.DATE_MODIFIED, AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginid", loginid);
 
         List<Object[]> queryResult = query.list();
@@ -1249,11 +1299,11 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public List<AcIdsDTO> getLoginIdAuditByLoginId(String loginid) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdsAudit.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.addOrder(Order.desc("revision"));
-        List<AcIdsAudit> acIdsAuditList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        List<AcIdsAudit> acIdsAuditList = queryList(AcIdsAudit.class, conditions, orderConditions);
         List<AcIdsDTO> response = new ArrayList();
         for(AcIdsAudit acIdsAudit: acIdsAuditList) {
             AcIdsDTO acIdsDTO = new AcIdsDTO();
@@ -1264,117 +1314,116 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public AcPersonnelTitle getPersonnelTitle(String personnelTitle, List<String> businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
-        cr.add(Restrictions.eq("personnelTitle", personnelTitle));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"personnelTitle", personnelTitle));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+
+        AcPersonnelTitle acPersonnelTitle = querySingle(AcPersonnelTitle.class, conditions);
         return acPersonnelTitle;
     }
 
     public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, String rStatus, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
         if(!isNullorEmpty(personnelTitle)) {
             if(personnelTitle.contains("%") || personnelTitle.contains("_")) {
-                cr.add(Restrictions.like("personnelTitle", personnelTitle));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"personnelTitle", personnelTitle));
             } else {
-                cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+                conditions.add(new QueryCondition(ConditionType.EQ,"personnelTitle", personnelTitle));
             }
         }
 
         if(!isNullorEmpty(personnelTitleDesc)) {
             if(personnelTitleDesc.contains("%") || personnelTitleDesc.contains("_")) {
-                cr.add(Restrictions.like("personnelTitleDesc", personnelTitleDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"personnelTitleDesc", personnelTitleDesc));
             } else {
-                cr.add(Restrictions.eq("personnelTitleDesc", personnelTitleDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ,"personnelTitleDesc", personnelTitleDesc));
             }
         }
 
         if(!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
         }
-        cr.addOrder(Order.asc("personnelTitle"));
-        List<AcPersonnelTitle> acPersonnelTitle = cr.list();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "personnelTitle"));
+        List<AcPersonnelTitle> acPersonnelTitle = queryList(AcPersonnelTitle.class, conditions, orderConditions);
         return acPersonnelTitle;
     }
 
     public GDepartments getDepartmentByDepartmentNumber(String deptNumber,  List<String> businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDepartments.class);
-        cr.add(Restrictions.eq("deptNumber", deptNumber));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GDepartments gDepartments = (GDepartments) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"deptNumber", deptNumber));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        GDepartments gDepartments = querySingle(GDepartments.class, conditions);
         return gDepartments;
     }
 
     public TmWorkShift getTmWorkShift(String workShift, List<String> businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmWorkShift.class);
-        cr.add(Restrictions.eq("workShift", workShift));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"workShift", workShift));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+        TmWorkShift tmWorkShift = querySingle(TmWorkShift.class, conditions);
         return tmWorkShift;
     }
 
     public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, String rStatus, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmWorkShift.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
         if(!isNullorEmpty(workShift)) {
             if(workShift.contains("%") || workShift.contains("_")) {
-                cr.add(Restrictions.like("workShift", workShift));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"workShift", workShift));
             } else {
-                cr.add(Restrictions.eq("workShift", workShift));
+                conditions.add(new QueryCondition(ConditionType.EQ,"workShift", workShift));
             }
         }
 
         if(!isNullorEmpty(workShiftDesc)) {
             if(workShiftDesc.contains("%") || workShiftDesc.contains("_")) {
-                cr.add(Restrictions.like("workShiftDesc", workShiftDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"workShiftDesc", workShiftDesc));
             } else {
-                cr.add(Restrictions.eq("workShiftDesc", workShiftDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ,"workShiftDesc", workShiftDesc));
             }
         }
 
         if(!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
         }
-        cr.addOrder(Order.asc("workShift"));
-        List<TmWorkShift> tmWorkShifts = cr.list();
+
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "workShift"));
+
+        List<TmWorkShift> tmWorkShifts = queryList(TmWorkShift.class, conditions, orderConditions);
         return tmWorkShifts;
     }
 
     public List<AcExportClassification> getExportClassifications(String exportClassification, String exportClassificationDesc, String rStatus, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcExportClassification.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList, "acExportClassificationId"));
         if(!isNullorEmpty(exportClassification)) {
             if(exportClassification.contains("%") || exportClassification.contains("_")) {
-                cr.add(Restrictions.like("exportClassification", exportClassification));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"exportClassification", exportClassification, "acExportClassificationId"));
             } else {
-                cr.add(Restrictions.eq("exportClassification", exportClassification));
+                conditions.add(new QueryCondition(ConditionType.EQ,"exportClassification", exportClassification, "acExportClassificationId"));
             }
         }
 
         if(!isNullorEmpty(exportClassificationDesc)) {
             if(exportClassificationDesc.contains("%") || exportClassificationDesc.contains("_")) {
-                cr.add(Restrictions.like("exportClassificationDesc", exportClassificationDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"exportClassificationDesc", exportClassificationDesc));
             } else {
-                cr.add(Restrictions.eq("exportClassificationDesc", exportClassificationDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ,"exportClassificationDesc", exportClassificationDesc));
             }
         }
 
         if(!isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rStatus));
         }
-        cr.addOrder(Order.asc("exportClassification"));
-        List<AcExportClassification> exportClassifications = cr.list();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "exportClassification", "acExportClassificationId"));
+        List<AcExportClassification> exportClassifications =  queryList(AcExportClassification.class, conditions, orderConditions);
         return exportClassifications;
     }
 
@@ -1403,19 +1452,19 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdsBumAudit.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("revision"));
-        List<AcIdsBumAudit> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        List<AcIdsBumAudit> response = queryList(AcIdsBumAudit.class, conditions, orderConditions);
         //TODO: We need to do audit trail by AuditTrailService
         for(AcIdsBumAudit acIdsBumAudit : response) {
-            cr = session.createCriteria(AcIdsBumAuditExt.class);
-            cr.add(Restrictions.eq("loginid", acIdsBumAudit.getLoginid()));
-            cr.add(Restrictions.eq("businessUnit", acIdsBumAudit.getBusinessUnit()));
-            cr.add(Restrictions.eq("revision", acIdsBumAudit.getRevision()));
-            AcIdsBumAuditExt acIdsBumAuditExt = (AcIdsBumAuditExt)cr.uniqueResult();
+             conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginid, "acIdsBumAuditExtId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", acIdsBumAudit.getBusinessUnit(), "acIdsBumAuditExtId"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"revision", acIdsBumAudit.getRevision(), "acIdsBumAuditExtId"));
+            AcIdsBumAuditExt acIdsBumAuditExt =  querySingle(AcIdsBumAuditExt.class, conditions);
             if(acIdsBumAuditExt != null) {
                 acIdsBumAudit.setMdAccess(acIdsBumAuditExt.getMdAccess());
                 acIdsBumAudit.setTcmAccess(acIdsBumAuditExt.getTcmAccess());
@@ -1443,7 +1492,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
@@ -1473,7 +1522,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
@@ -1505,7 +1554,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
 //        query.setParameterList("businessUnitList", businessUnitList);
@@ -1546,10 +1595,14 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     private GProjectIdRel getGProjectIdRelByPk(Long gProjectIdRelPk) {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GProjectIdRel.class);
-        criteria.add(Restrictions.eq("GProjectIdRelPk", gProjectIdRelPk));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"GProjectIdRelPk", gProjectIdRelPk));
+        List<GProjectIdRel> response = queryList(GProjectIdRel.class, conditions);
+        if(response.size() > 0) {
+            return response.get(0);
+        }
+        return  null;
 
-        return (GProjectIdRel) criteria.list().get(0);
     }
 
     public void saveLoginIdProjectAccess
@@ -1976,122 +2029,127 @@ public class AccessControlDAO extends BaseDAO {
             String appliesToFme,
             String appliesToRsk,
             String appliesToCm
-            ) {
+    ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GMotd.class, "GMotd");
-        cr.createAlias("GMotd.gMotdExt", "gMotdExt");
-        cr.add(Restrictions.eq("GMotd.businessUnit", businessUnit));
-
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GMotd> criteria = builder.createQuery(GMotd.class);
+        Root<GMotd> root = criteria.from(GMotd.class);
+//        root.alias("GMotd");
+        Join<GMotd, GMotdExt> extJoin = root.join("gMotdExt");
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         if (!isNullorEmpty(motdTitle)) {
-            cr.add(Restrictions.like("GMotd.motdTitle", motdTitle));
+            predicates.add(builder.like(root.get("motdTitle"), motdTitle));
         }
 
         if (expireDateFrom != null) {
-            cr.add(Restrictions.ge("GMotd.expireDate", expireDateFrom));
+            Comparable comparable = (Comparable) expireDateFrom;
+            predicates.add(builder.greaterThanOrEqualTo(root.get("expireDate"), comparable));
         }
 
         if (expireDateTo != null) {
-            cr.add(Restrictions.lt("GMotd.expireDate", expireDateTo));
+            Comparable comparable = (Comparable) expireDateTo;
+            predicates.add(builder.lessThan(root.get("expireDate"), comparable));
         }
 
         if (!isNullorEmpty(appliesToAc)) {
-            cr.add(Restrictions.eq("GMotd.appliesToAc", appliesToAc));
+            predicates.add(builder.equal(root.get("appliesToAc"), appliesToAc));
         }
 
         if (!isNullorEmpty(readEveryLogin)) {
-            cr.add(Restrictions.eq("GMotd.readEveryLogin", readEveryLogin));
+            predicates.add(builder.equal(root.get("readEveryLogin"), readEveryLogin));
         }
 
         if (!isNullorEmpty(appliesToCa)) {
-            cr.add(Restrictions.eq("GMotd.appliesToCa", appliesToCa));
+            predicates.add(builder.equal(root.get("appliesToCa"), appliesToCa));
         }
 
         if (!isNullorEmpty(appliesToGt)) {
-            cr.add(Restrictions.eq("GMotd.appliesToGt", appliesToGt));
+            predicates.add(builder.equal(root.get("appliesToGt"), appliesToGt));
         }
 
         if (!isNullorEmpty(appliesToIp)) {
-            cr.add(Restrictions.eq("GMotd.appliesToIp", appliesToIp));
+            predicates.add(builder.equal(root.get("appliesToIp"), appliesToIp));
         }
 
         if (!isNullorEmpty(appliesToNc)) {
-            cr.add(Restrictions.eq("GMotd.appliesToNc", appliesToNc));
+            predicates.add(builder.equal(root.get("appliesToNc"), appliesToNc));
         }
 
         if (!isNullorEmpty(appliesToRi)) {
-            cr.add(Restrictions.eq("GMotd.appliesToRi", appliesToRi));
+            predicates.add(builder.equal(root.get("appliesToRi"), appliesToRi));
         }
 
         if (!isNullorEmpty(appliesToSn)) {
-            cr.add(Restrictions.eq("GMotd.appliesToSn", appliesToSn));
+            predicates.add(builder.equal(root.get("appliesToGt"), appliesToGt));
         }
 
         if (!isNullorEmpty(appliesToSpc)) {
-            cr.add(Restrictions.eq("GMotd.appliesToSpc", appliesToSpc));
+            predicates.add(builder.equal(root.get("appliesToSpc"), appliesToSpc));
         }
 
         if (!isNullorEmpty(appliesToSr)) {
-            cr.add(Restrictions.eq("GMotd.appliesToSr", appliesToSr));
+            predicates.add(builder.equal(root.get("appliesToSr"), appliesToSr));
         }
 
         if (!isNullorEmpty(appliesToAm)) {
-            cr.add(Restrictions.eq("GMotd.appliesToAm", appliesToAm));
+            predicates.add(builder.equal(root.get("appliesToAm"), appliesToAm));
         }
 
         if (!isNullorEmpty(appliesToCh)) {
-            cr.add(Restrictions.eq("GMotd.appliesToCh", appliesToCh));
+            predicates.add(builder.equal(root.get("appliesToCh"), appliesToCh));
         }
 
         if (!isNullorEmpty(appliesToTm)) {
-            cr.add(Restrictions.eq("GMotd.appliesToTm", appliesToTm));
+            predicates.add(builder.equal(root.get("appliesToTm"), appliesToTm));
         }
 
         if (!isNullorEmpty(appliesToDm)) {
-            cr.add(Restrictions.eq("GMotd.appliesToDm", appliesToDm));
+            predicates.add(builder.equal(root.get("appliesToDm"), appliesToDm));
         }
 
         if (!isNullorEmpty(appliesToDmv)) {
-            cr.add(Restrictions.eq("GMotd.appliesToDmv", appliesToDmv));
+            predicates.add(builder.equal(root.get("appliesToDmv"), appliesToDmv));
         }
 
         if (!isNullorEmpty(appliesToSpr)) {
-            cr.add(Restrictions.eq("GMotd.appliesToSpr", appliesToSpr));
+            predicates.add(builder.equal(root.get("appliesToSpr"), appliesToSpr));
         }
 
         if (!isNullorEmpty(appliesToSfe)) {
-            cr.add(Restrictions.eq("GMotd.appliesToSfe", appliesToSfe));
+            predicates.add(builder.equal(root.get("appliesToSfe"), appliesToSfe));
         }
 
         if (!isNullorEmpty(dmvUnrestricted)) {
-            cr.add(Restrictions.eq("GMotd.dmvUnrestricted", dmvUnrestricted));
+            predicates.add(builder.equal(root.get("dmvUnrestricted"), dmvUnrestricted));
         }
 
         if (!isNullorEmpty(appliesToApq)) {
-            cr.add(Restrictions.eq("gMotdExt.appliesToApq", appliesToApq));
+            predicates.add(builder.equal(extJoin.get("appliesToApq"), appliesToApq));
         }
 
         if (!isNullorEmpty(appliesToFme)) {
-            cr.add(Restrictions.eq("gMotdExt.appliesToFme", appliesToFme));
+            predicates.add(builder.equal(extJoin.get("appliesToFme"), appliesToFme));
         }
 
         if (!isNullorEmpty(appliesToRsk)) {
-            cr.add(Restrictions.eq("gMotdExt.appliesToRsk", appliesToRsk));
+            predicates.add(builder.equal(extJoin.get("appliesToRsk"), appliesToRsk));
         }
 
         if (!isNullorEmpty(appliesToCm)) {
-            cr.add(Restrictions.eq("gMotdExt.appliesToCm", appliesToCm));
+            predicates.add(builder.equal(extJoin.get("appliesToCm"), appliesToCm));
         }
 
-        List<GMotd> response = cr.list();
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GMotd> response = session.createQuery(criteria).getResultList();
         return response;
     }
 
     public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GMotd.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.ge("expireDate", expireDate));
-        List<GMotd> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.GE,"expireDate", expireDate));
+        List<GMotd> response =  queryList(GMotd.class, conditions);
         return response;
     }
 
@@ -2136,20 +2194,18 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public GMotd getMotd(long sn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GMotd.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("motdSn", sn));
-        GMotd response = (GMotd) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"motdSn", sn));
+        GMotd response = querySingle(GMotd.class, conditions);
         return response;
     }
 
     public GMotd getMotdTitle(String motdTitle, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GMotd.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("motdTitle", motdTitle));
-        GMotd response = (GMotd) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"motdTitle", motdTitle));
+        GMotd response = querySingle(GMotd.class, conditions);
         return response;
     }
 
@@ -2238,13 +2294,18 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         Long topSN = 0L;
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GMotdLastRead.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("loginId", loginId));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GMotdLastRead> gMotdLastReadcriteria = builder.createQuery(GMotdLastRead.class);
+        Root<GMotdLastRead> root = gMotdLastReadcriteria.from(GMotdLastRead.class);
+        List<Predicate> gMotdLastReadpredicates = new ArrayList<>();
+        gMotdLastReadpredicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        gMotdLastReadpredicates.add(builder.equal(root.get("loginId"), loginId));
         if (!isNullorEmpty(lastModuleReadParam)) {
-            cr.add(Restrictions.gt(lastModuleReadParam, 0L));
-            GMotdLastRead motdLastRead = (GMotdLastRead) cr.uniqueResult();
+            gMotdLastReadpredicates.add(builder.greaterThan(root.get(lastModuleReadParam), 0L));
+            gMotdLastReadcriteria.select(root).where(builder.and(gMotdLastReadpredicates.toArray(new Predicate[gMotdLastReadpredicates.size()])));
+            GMotdLastRead motdLastRead = session.createQuery(gMotdLastReadcriteria).uniqueResult();
             if (!isNull(motdLastRead)) {
                 switch (moduleCode) {
                     case "AC":
@@ -2307,18 +2368,28 @@ public class AccessControlDAO extends BaseDAO {
             }
         }
 
-        cr = session.createCriteria(GMotd.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.ge("expireDate", dateUtils.getCurrentUTCDate()));
+
+        CriteriaQuery<GMotd> gMotdCriteria = builder.createQuery(GMotd.class);
+        Root<GMotd> gMotdRoot = gMotdCriteria.from(GMotd.class);
+        List<Predicate> gMotdPredicates = new ArrayList<>();
+        gMotdPredicates.add(builder.equal(gMotdRoot.get("businessUnit"), businessUnit));
+        gMotdPredicates.add(builder.greaterThan(gMotdRoot.get("expireDate"), dateUtils.getCurrentUTCDate()));
+        List<OrderCondition> orderConditions = new ArrayList<>();
 
         // and ((readEveryLogin = T) OR (motdSN > topSN))
-        cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
+        List<Predicate> nestedPredicates = new ArrayList<>();
+        nestedPredicates.add(builder.equal(gMotdRoot.get("readEveryLogin"), "T"));
+        nestedPredicates.add(builder.greaterThan(gMotdRoot.get("motdSn"), topSN));
+        gMotdPredicates.add(builder.or(nestedPredicates.toArray(new Predicate[nestedPredicates.size()])));
+       //cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
 
         if (!isNullorEmpty(moduleParam)) {
-            cr.add(Restrictions.eq(moduleParam, "T"));
-            cr.addOrder(Order.asc("motdSn"));
+            gMotdPredicates.add(builder.equal(gMotdRoot.get(moduleParam), "T"));
+            List<Order> sortBy = new ArrayList<>();
+            sortBy.add(builder.asc(gMotdRoot.get("motdSn")));
+            gMotdCriteria.select(gMotdRoot).where(builder.and(gMotdPredicates.toArray(new Predicate[gMotdPredicates.size()]))).orderBy(sortBy);
 
-            motdList = cr.list();
+            motdList = session.createQuery(gMotdCriteria).getResultList();
             if (!isNull(motdList) && !motdList.isEmpty()) {
                 response.setMotdList(motdList);
                 response.setLastMotdSn(topSN);
@@ -2381,16 +2452,16 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public AcModuleAccess getAcModuleAccessForCopyWizard(String securityGroup, long menuId, Long acGtsn, String moduleType, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcModuleAccess.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("menuId", menuId));
-        cr.add(Restrictions.eq("acGtsn", acGtsn));
-        cr.add(Restrictions.eq("moduleType", moduleType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-
-        AcModuleAccess response = (AcModuleAccess) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ,"menuId", menuId));
+        conditions.add(new QueryCondition(ConditionType.EQ,"acGtsn", acGtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"moduleType", moduleType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        AcModuleAccess response = querySingle(AcModuleAccess.class, conditions);
         return response;
+
+
     }
 
     public List<AcGtAccess> getAcGtAccessList(String secGroup, String busUnit) {
@@ -2432,10 +2503,9 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public List<AcIdAssociation> getLoginAssociations(String loginID) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdAssociation.class);
-        cr.add(Restrictions.eq("loginid", loginID));
-        List<AcIdAssociation> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginID));
+        List<AcIdAssociation> response =  queryList(AcIdAssociation.class, conditions);
         return response;
     }
 
@@ -2448,10 +2518,11 @@ public class AccessControlDAO extends BaseDAO {
         if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria(AcIdAssociation.class);
-        cr.add(Restrictions.eq("association", association));
-        cr.add(Restrictions.eq("associationType", associationType));
-        AcIdAssociation response = (AcIdAssociation) cr.uniqueResult();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"association", association));
+        conditions.add(new QueryCondition(ConditionType.EQ,"associationType", associationType));
+        AcIdAssociation response = querySingle(session, AcIdAssociation.class, conditions);
         return response;
     }
 
@@ -2498,10 +2569,9 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public List<AcIdAssociationAudit> getLoginAssociationsAudit(String loginID) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdAssociationAudit.class);
-        cr.add(Restrictions.eq("loginid", loginID));
-        List<AcIdAssociationAudit> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginID));
+        List<AcIdAssociationAudit> response =  queryList(AcIdAssociationAudit.class, conditions);
         return response;
     }
 
@@ -2604,13 +2674,20 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        if(gBusinessUnit == null) {
+            throw new IllegalArgumentException("The provided business unit : "+businessUnit +" does not exist in the system and is invalid.");
+        }
+
         CriteriaQuery<AcIdSupplierRel> criteria = builder.createQuery(AcIdSupplierRel.class);
         Root<AcIdSupplierRel> acIdSupplierRelRoot = criteria.from(AcIdSupplierRel.class);
 
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(acIdSupplierRelRoot.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(acIdSupplierRelRoot.get("supplierNumber"), supplierNumber));
-        predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())){
+            predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        }
 
         criteria.select(acIdSupplierRelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<AcIdSupplierRel> acIdSupplierRelList = session.createQuery(criteria).getResultList();

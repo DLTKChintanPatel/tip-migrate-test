@@ -440,6 +440,9 @@ public class SourceInspectionService {
             if ( siRecord.getIsSerialized() == null ) {
                 siRecord.setIsSerialized("F");
             }
+            if ("T".equals(siConfig.getIgnorePartRev())) {
+                siRecord.setPartRevision(siConfig.getSubstPartRev());
+            }
 
             boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
             if (isSuccess) {

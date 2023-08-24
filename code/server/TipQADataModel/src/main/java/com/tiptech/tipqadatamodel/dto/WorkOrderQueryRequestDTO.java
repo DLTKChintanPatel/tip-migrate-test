@@ -128,6 +128,8 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String commonStock;
     private String projAbbrev;
     private String currentSNAssignment;
+    private boolean printRelatedAttachments;
+    private boolean printRelatedAttachmentsAndLinkedDm;
 
     public WorkOrderQueryRequestDTO() {
     }
@@ -745,6 +747,22 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setWorkOrderList(List<String> workOrderList) {
         this.workOrderList = workOrderList;
+    }
+
+    public boolean isPrintRelatedAttachments() {
+        return printRelatedAttachments;
+    }
+
+    public void setPrintRelatedAttachments(boolean printRelatedAttachments) {
+        this.printRelatedAttachments = printRelatedAttachments;
+    }
+
+    public boolean isPrintRelatedAttachmentsAndLinkedDm() {
+        return printRelatedAttachmentsAndLinkedDm;
+    }
+
+    public void setPrintRelatedAttachmentsAndLinkedDm(boolean printRelatedAttachmentsAndLinkedDm) {
+        this.printRelatedAttachmentsAndLinkedDm = printRelatedAttachmentsAndLinkedDm;
     }
 
     @Override

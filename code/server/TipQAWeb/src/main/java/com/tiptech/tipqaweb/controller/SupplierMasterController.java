@@ -242,7 +242,7 @@ public class SupplierMasterController {
     SubtierSupplierListResponseDTO getSupplierSubtiersList ( @RequestBody SupplierListRequestDTO req ) {
         SubtierSupplierListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"tsSubtierlist7", "RIfrmRIInspect2"};
+        String[] menuAccessMapValues = {"SRtsSubtierlist7", "RIfrmRIInspect2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -264,7 +264,7 @@ public class SupplierMasterController {
     SubtierSupplierListResponseDTO addSubtierSupplier ( @RequestBody SubtierSupplierAddDTO req ) {
         SubtierSupplierListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"tsSubtierlist7"};
+        String[] menuAccessMapValues = {"SRtsSubtierlist7"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -286,7 +286,7 @@ public class SupplierMasterController {
     SubtierSupplierListResponseDTO delSubtierSupplier ( @RequestBody SubtierSupplierDeleteDTO req ) {
         SubtierSupplierListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"tsSubtierlist7"};
+        String[] menuAccessMapValues = {"SRtsSubtierlist7"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -375,7 +375,7 @@ public class SupplierMasterController {
     SupplierRecoveryList supplierRecoveryList ( @RequestBody SupplierRecoveryRequestDTO req ) {
         SupplierRecoveryList response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SRfrmSrSupplierRecovery3"};
+        String[] menuAccessMapValues = {StringHelper.isNullorEmpty(req.getMenuAccessKey()) ? "SRfrmSrSupplierRecovery3" : req.getMenuAccessKey()};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -731,7 +731,7 @@ public class SupplierMasterController {
     SupplierStatusListResponseDTO getSupplierStatusList ( @RequestBody BaseSupplierRequestDTO req ) {
         SupplierStatusListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SRfrmSupplier3", "SRtsStatusUpdates7","tsPartStatus7"};
+        String[] menuAccessMapValues = {"SRfrmSupplier3", "SRtsStatusUpdates7","SRtsPartStatus7"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

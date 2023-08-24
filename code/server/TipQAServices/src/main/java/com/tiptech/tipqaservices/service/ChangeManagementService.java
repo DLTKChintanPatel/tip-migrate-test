@@ -146,6 +146,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
 import static java.util.Objects.isNull;
 
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
 @Service(value = "ChangeManagementService")
 @Scope("singleton")
 public class ChangeManagementService {
@@ -268,6 +272,9 @@ public class ChangeManagementService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupDAO;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -1141,6 +1148,7 @@ public class ChangeManagementService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
+        CmType cmTypeWithoutRevision = cmTypeDAO.getCmType(cmRecord.getCmType(), businessUnitList);
         List<CmTaskPlanDTO> cmTaskPlans = req.getCmTaskPlans();
         List<CmTaskPlan> cmTaskPlansFromDB = cmTaskPlanDAO.getCmTaskPlanListByCmsn(cmRecord.getBusinessUnit(), cmRecord.getCmsn());
 
@@ -1175,45 +1183,71 @@ public class ChangeManagementService {
             boolean canSave = false;
             boolean taskComplete = false;
             boolean isAssignToUpdated = false;
+            boolean taskCanBeCompleted = false;
             CmTaskPlan taskPlanToSave = new CmTaskPlan();
 
             if (isNew) {
                 canSave = true;
                 isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
-                updateTaskPlan(taskPlanFromReq, taskPlanToSave, cmType, req.getLoginId(), priorTaskPlan);
+                updateTaskPlan(taskPlanFromReq, taskPlanToSave, cmType, req.getLoginId(), priorTaskPlan, taskCanBeCompleted);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
             } else {
+                if("T".equals(cmTypeWithoutRevision.getRestrictTaskCompletion()) && !StringHelper.isNullorEmpty(req.getLoginId()) && !StringHelper.isNullorEmpty(taskPlanFromReq.getAssignTo()))
+                {
+                    if(req.getLoginId().equals(taskPlanFromReq.getAssignTo())){
+                        taskCanBeCompleted = true;
+                    }else{
+                        List<GApprGroupsToLoginRel> apprGroupsToLoginRels = gApprovalGroupDAO.getApprovalGroupToLoginRelList(Arrays.asList(taskPlanFromReq.getAssignTo()), businessUnitList);
+                        if(apprGroupsToLoginRels != null){
+                            taskCanBeCompleted = apprGroupsToLoginRels.stream()
+                                    .anyMatch(apgRel -> apgRel.getLoginid().equals(req.getLoginId()));
+                        }
+                    }
+                }else if(StringHelper.isNullorEmpty(taskPlanFromReq.getAssignTo()) || "F".equals(cmTypeWithoutRevision.getRestrictTaskCompletion())){
+                    taskCanBeCompleted = true;
+                }
+
+
                 CmTaskPlan taskPlanOrig = cmTaskPlansFromDB.get(taskPlanFromReq.getIndex());
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
-                updateTaskPlan(taskPlanFromReq, taskPlanOrig, cmType, req.getLoginId(), priorTaskPlan);
+                updateTaskPlan(taskPlanFromReq, taskPlanOrig, cmType, req.getLoginId(), priorTaskPlan, taskCanBeCompleted);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
                 String[] excludedProperties = {"cmTaskPlanPk", "nextEscDate", "dateModified", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
+                
 
                 canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
                 isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
             }
 
-            taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
+            taskComplete = "T".equals(taskPlanFromReq.getTaskComplete());
 
             // Send email when previous task is completed
             if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
             }
 
-            if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100))) {
+            if("T".equals(taskPlanFromReq.getTaskCompleting()) && !taskCanBeCompleted){
+                responseTaskPlanList.add(taskPlanToSave);
+                response.setMessage("CM_TASK_PLAN_COMPLETION_FAILED_MSG");
+                continue;
+            }
+
+            if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100)) && taskCanBeCompleted) {
                 taskPlanToSave.setPercentComplete(BigDecimal.valueOf(100));
                 canSave = true;
             }
 
-            if (canSave) {
+            //(canSave && taskComplete && taskCanBeCompleted) || (canSave && isAssignToUpdated) || (canSave && isNew)
+
+            if(canSave){
                 taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
                 taskPlanToSave.setWhoModified(req.getLoginId());
                 taskPlanToSave.setDateModified(currentDate);
@@ -1227,13 +1261,15 @@ public class ChangeManagementService {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
+
+
         cmTaskPlanDAO.saveOrUpdateCmTaskPlanList(planListToSave);
 
         response.setCmTaskPlanList(responseTaskPlanList);
         return response;
     }
 
-    private void updateTaskPlan(CmTaskPlanDTO taskPlanFromReq, CmTaskPlan taskPlanOrig, CmTypeHist cmType, String loginId, CmTaskPlan priorTaskPlan) {
+    private void updateTaskPlan(CmTaskPlanDTO taskPlanFromReq, CmTaskPlan taskPlanOrig, CmTypeHist cmType, String loginId, CmTaskPlan priorTaskPlan, boolean taskCanBeCompleted) {
         Date dateToday = dateUtils.getCurrentUTCDate();
 
         // Clear escalation fields on clear of assignedTo field
@@ -1255,7 +1291,7 @@ public class ChangeManagementService {
         }
 
         // Clear last escalation fields on task completion
-        if ("T".equals(taskPlanFromReq.getTaskCompleting())) {
+        if ("T".equals(taskPlanFromReq.getTaskCompleting()) && taskCanBeCompleted) {
             taskPlanFromReq.setNextEscDate(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("T");
@@ -1570,8 +1606,8 @@ public class ChangeManagementService {
         CmListForEscResponseDTO response = new CmListForEscResponseDTO();
         List<String> buList = Arrays.asList(request.getBusinessUnit());
         String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
-        if (allowQueryLbuCodeMaint == "T") {
-            buList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        if ("T".equals(allowQueryLbuCodeMaint)) {
+            buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         }
         List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
@@ -1677,6 +1713,14 @@ public class ChangeManagementService {
         Session session = sessionFactory.getCurrentSession();
         try {
             CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
+            GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(cmRecord.getPlanNumber(), cmRecord.getPlanRevision(),businessUnitList, null);
+            if(!isNull(referenceMfgPlan)) {
+                referenceMfgPlan.setCmRecordPk(null);
+                referenceMfgPlan.setAuditRevision(referenceMfgPlan.getAuditRevision() + 1);
+                referenceMfgPlan.setWhoModified(userInfo.getLoginId());
+                referenceMfgPlan.setDateModified(dateUtils.getCurrentUTCDate());
+                manufacturingPlanDAO.saveOrUpdateManufacturingPlan(referenceMfgPlan, null);
+            }
             cmRecord.setCmStatus("VD");
             cmRecord.setWhoModified(userInfo.getLoginId());
             cmRecord.setDateModified(now);

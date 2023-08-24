@@ -93,6 +93,12 @@ public class AmType  extends DomainBase {
      // one-to-one
      private AmTypeExt amTypeExt;
 
+    // Ext fields - TWJ-2367
+    private String notiTempltWarnUser;
+    private String notiTempltAssigned;
+    private String notiTempltAudited;
+    private String notiTempltEscalation;
+
     public AmTypeExt getAmTypeExt() {
         return amTypeExt;
     }
@@ -713,13 +719,46 @@ public class AmType  extends DomainBase {
         this.amTypeKey = amTypeKey;
     }
 
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public String getNotiTempltAudited() {
+        return notiTempltAudited;
+    }
+
+    public void setNotiTempltAudited(String notiTempltAudited) {
+        this.notiTempltAudited = notiTempltAudited;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getRecordBusinessUnitKey() {
+        return auditTypeCode + '-' + businessUnit;
+    }
+
     @Override
     public String toString() {
         return "AmType{" + "amTypePk=" + amTypePk + ", auditTypeCode=" + auditTypeCode + ", typeRev=" + typeRev + ", typeDesc=" + typeDesc + ", typeOrder=" + typeOrder + ", typeAdmin=" + typeAdmin + ", revDate=" + revDate + ", whoModified=" + whoModified + ", freqType=" + freqType + ", freqNumber=" + freqNumber + ", pgrpGrpOrder=" + pgrpGrpOrder + ", commGrpOrder=" + commGrpOrder + ", specGrpOrder=" + specGrpOrder + ", auditGrpOrder=" + auditGrpOrder + ", RStatus=" + RStatus + ", procGrpOrder=" + procGrpOrder + ", locationValidate=" + locationValidate + ", supplierValidate=" + supplierValidate + ", projectValidate=" + projectValidate + ", processValidate=" + processValidate + ", factoryValidate=" + factoryValidate + ", commodityValidate=" + commodityValidate + ", partgroupValidate=" + partgroupValidate + ", pnValidate=" + pnValidate + ", assigneeDelay=" + assigneeDelay + ", auditedDelay=" + auditedDelay + ", escNotify=" + escNotify + ", escOverdue=" + escOverdue + ", schedDateRelTo=" + schedDateRelTo + ", alwDateInspEdit=" + alwDateInspEdit + ", statusRequired=" + statusRequired + ", pventClsWOpnCa=" + pventClsWOpnCa + ", businessUnit=" + businessUnit + ", VUpdateResults=" + VUpdateResults + ", VPercentage=" + VPercentage + ", VLowRating=" + VLowRating + ", VHiRating=" + VHiRating + ", lockFactoryFld=" + lockFactoryFld + ", lockProjectFld=" + lockProjectFld + ", resetEscIfReassign=" + resetEscIfReassign + ", allowCompleteWithoutCa=" + allowCompleteWithoutCa + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", typeCostPopup=" + typeCostPopup + ", popupComplete=" + popupComplete + ", lockDateCompleted=" + lockDateCompleted + ", passCritInstToCa=" + passCritInstToCa + ", reqPassFail=" + reqPassFail + ", clearSupplier=" + clearSupplier + ", clearProject=" + clearProject + ", clearLocation=" + clearLocation + ", clearFactory=" + clearFactory + ", programValidate=" + programValidate + ", customerValidate=" + customerValidate + ", lockSiteCode=" + lockSiteCode + ", clearSiteCode=" + clearSiteCode + ", reqSupSiteCode=" + reqSupSiteCode + ", useTypeToCaTypeRel=" + useTypeToCaTypeRel + ", forceSummary=" + forceSummary + ", alwDateCompleteEdit=" + alwDateCompleteEdit + ", showAuditScoring=" + showAuditScoring + ", activateScheduleComments=" + activateScheduleComments + ", reqApprovalBeforeComplete=" + reqApprovalBeforeComplete + ", fracasValidate=" + fracasValidate + ", siteCodeValidate=" + siteCodeValidate + ", showTabProcessCode=" + showTabProcessCode + ", showTabCommCode=" + showTabCommCode + ", showTabPartGroup=" + showTabPartGroup + ", showTabPartNumber=" + showTabPartNumber + '}';
     }
-
-
-   
 
 }
 

@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class InterfaceAgentLogDTO {
     private AgentInfoDTO agentInfo;
@@ -33,6 +34,7 @@ public class InterfaceAgentLogDTO {
         this.logId = logId;
         agentNotifications = notifications;
         processedStgRecordCountList = new ArrayList<>();
+        logs = new ArrayList<>();
     }
 
     public AgentInfoDTO getAgentInfo() {

@@ -15,10 +15,8 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,10 +49,10 @@ public class SnDevHistRptDAO extends BaseDAO{
     
     public SnDevHistRpt getSnProcessRptType(String snRptType, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnDevHistRpt.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("snRptType", snRptType));
-        SnDevHistRpt response = (SnDevHistRpt) cr.uniqueResult();  
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snRptType", snRptType));
+        SnDevHistRpt response = querySingle(session, SnDevHistRpt.class, conditions);
         return response;
     }
     

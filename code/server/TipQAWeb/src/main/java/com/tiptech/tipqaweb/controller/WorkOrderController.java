@@ -69,6 +69,7 @@ import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import java.io.IOException;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -554,10 +555,13 @@ public class WorkOrderController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            String message = org.apache.commons.lang3.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             HttpHeaders headers = new HttpHeaders();
+            headers.add("Warning", message);
+            headers.add("Access-Control-Expose-Headers", "Warning");
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
         }
         return response;

@@ -906,9 +906,10 @@ public class NonconformanceController {
     NcTypeListResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
         NcTypeListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"CHfrmChType506", "IPfrmIpInspect4", "NCfrmNcProcess65", "NCfrmNcParetoRpt119", "NCtsDisposition349", "NCfrmNcProcess65"};
+        String[] menuAccessMapValues = {"CHfrmChType506", "IPfrmIpInspect4", "NCfrmNcProcess65", "NCfrmNcParetoRpt119", "NCtsDisposition349", "RIfrmRIInspect2", "GTfrmGtRepair233",
+        "CHfrmChProcess502", "DMtsEvaluation659", "GTfrmGTCalibration231", "RIfrmRIInspect2", "SNfrmSnTransHist214"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = nonconformanceService.getNcTypesToCreate(req);
                 }
@@ -1123,7 +1124,7 @@ public class NonconformanceController {
     ValidatePartNumberResponseDTO validatePn(@RequestBody ValidatePartNumberRequestDTO req) {
         ValidatePartNumberResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"tsPartStatus7", "NCtsDisposition349", "NCfrmNcProcess65", "CHfrmChProcess502", "MDfrmItemMaster953"};
+        String[] menuAccessMapValues = {"SRtsPartStatus7", "NCtsDisposition349", "NCfrmNcProcess65", "CHfrmChProcess502", "MDfrmItemMaster953"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -2635,8 +2636,8 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/performSplitTraceability", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
-        BaseDTO response = null;
+    UpdateTraceSplitResponseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
+        UpdateTraceSplitResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
@@ -2648,7 +2649,7 @@ public class NonconformanceController {
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new UpdateTraceSplitResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -41,6 +41,7 @@ import java.io.StringReader;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashSet;
@@ -150,7 +151,12 @@ public class SchedulerService {
         LOGGER.debug("allowRecordHourlyCountScheduler: Start");
         List<String> businessUnitList = licenseDao.getBusinessUnitListForHourlyCount();
         LOGGER.debug("allowRecordHourlyCountScheduler: BU List: " + businessUnitList.toString());
-        return utilService.canRunScheduler(businessUnitList);
+        // BU list is sorted in descending order by latest ping time
+        List<String> listContainingLatestLoggedInUserBusinessUnit = Arrays.asList(businessUnitList.get(0));
+        LOGGER.debug("allowRecordHourlyCountScheduler: Latest logged in user BU List: "
+                             + listContainingLatestLoggedInUserBusinessUnit.toString());
+//        using listContainingLatestLoggedInUserBusinessUnit so that the top server name is for a recently logged in user.
+        return utilService.canRunScheduler(listContainingLatestLoggedInUserBusinessUnit);
     }
 
     //    @PostConstruct
@@ -387,8 +393,7 @@ public class SchedulerService {
                     .append(" WHERE 1=1 ")
                     .append(conditions);
             //check for businessUnit
-            query.append(" AND " + tableName + ".BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
-                    .append("\n");
+            query.append(" AND " + tableName + ".BUSINESS_UNIT = :executeBu \n");
         }
         return query.toString();
     }
@@ -501,7 +506,7 @@ public class SchedulerService {
                 String query = formatValueQuery(q, qOptions);
                 qOptions = dashboardService.addNecessaryFilterValues(qOptions, q, query);
                 LOGGER.debug("Value Query formed :: \n" + query);
-                value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
+                value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions, q.getExecuteBusinessUnit());
                 qOptions = processQueryForDrilldown(q,qOptions);
                 query = formatQuery(q, qOptions);
                 LOGGER.debug("Query formed :: \n" + query);

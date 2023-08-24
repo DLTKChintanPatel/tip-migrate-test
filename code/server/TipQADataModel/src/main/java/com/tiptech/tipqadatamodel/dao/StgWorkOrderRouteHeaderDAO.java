@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -48,12 +49,12 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
 
     public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeader(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgWorkOrderRouteHeader.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgWorkOrderRouteHeader> response = (List<StgWorkOrderRouteHeader>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        List<StgWorkOrderRouteHeader> response = queryList(StgWorkOrderRouteHeader.class, conditions, session);
         if(response != null && !response.isEmpty()) {
             for (StgWorkOrderRouteHeader sworh : response) {
                 session.detach(sworh);
@@ -110,16 +111,21 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
 
     public StgWorkOrderRouteHeader getStgRouteHeader(String hostOrganization, String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgWorkOrderRouteHeader.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.setMaxResults(1);
-        cr.addOrder(Order.desc("workOrderRouteHeaderId"));
-        StgWorkOrderRouteHeader response = (StgWorkOrderRouteHeader) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC,"workOrderRouteHeaderId"));
+        List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = queryList(StgWorkOrderRouteHeader.class, conditions,
+                orders, session, 1);
+        StgWorkOrderRouteHeader response = null;
+        if(!stgWorkOrderRouteHeaders.isEmpty()){
+            response = stgWorkOrderRouteHeaders.get(0);
+        }
         return response;
     }
 

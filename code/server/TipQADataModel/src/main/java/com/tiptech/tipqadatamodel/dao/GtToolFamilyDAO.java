@@ -36,95 +36,91 @@ public class GtToolFamilyDAO extends BaseDAO {
     
     public List<GtToolFamily> getGtToolFamily(List<String> businessUnits, GtToolFamilyRequestDTO req) {
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolFamily.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
          if (!StringHelper.isNullorEmpty(req.getToolFamily())) {
             if (req.getToolFamily().contains("%") || req.getToolFamily().contains("_")) {
-                cr.add(Restrictions.like("toolFamily", req.getToolFamily()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolFamily", req.getToolFamily()));
             } else {
-                cr.add(Restrictions.eq("toolFamily", req.getToolFamily()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", req.getToolFamily()));
             }
         }    
         if (!StringHelper.isNullorEmpty(req.getToolFamilyDesc())) {
             if (req.getToolFamilyDesc().contains("%") || req.getToolFamilyDesc().contains("_")) {
-                cr.add(Restrictions.like("toolFamilyDesc", req.getToolFamilyDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolFamilyDesc", req.getToolFamilyDesc()));
             } else {
-                cr.add(Restrictions.eq("toolFamilyDesc", req.getToolFamilyDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolFamilyDesc", req.getToolFamilyDesc()));
             }
         }        
         if (req.getRevision()!=0) {
-                cr.add(Restrictions.like("revision", req.getRevision()));
-            } 
+            conditions.add(new QueryCondition(ConditionType.LIKE, "revision", req.getRevision()));
+        }
         if (req.getGtGoodCal()!=null) {
-                cr.add(Restrictions.like("gtGoodCal", req.getGtGoodCal()));
-            } 
+            conditions.add(new QueryCondition(ConditionType.LIKE, "gtGoodCal", req.getGtGoodCal()));
+        }
         if (req.getGtBadCal()!=null) {
-                cr.add(Restrictions.like("gtBadCal", req.getGtBadCal()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE, "gtBadCal", req.getGtBadCal()));
+        }
         if (req.getPrcntGoodFreq()!=null) {
-                cr.add(Restrictions.like("prcntGoodFreq", req.getPrcntGoodFreq()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE, "prcntGoodFreq", req.getPrcntGoodFreq()));
+        }
         if (req.getPrcntBadFreq()!=null) {
-                cr.add(Restrictions.like("prcntBadFreq", req.getPrcntBadFreq()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE, "prcntBadFreq", req.getPrcntBadFreq()));
+        }
         if (req.getMinFreq()!=null) {
-                cr.add(Restrictions.like("minFreq", req.getMinFreq()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE, "minFreq", req.getMinFreq()));
+        }
         if (req.getMaxFreq()!=null) {
-                cr.add(Restrictions.like("maxFreq", req.getMaxFreq()));
-            }
-         if (req.getDateModified()!=null) {
-                cr.add(Restrictions.like("dateModified", req.getDateModified()));
-            }
-         if (!StringHelper.isNullorEmpty(req.getWhoModified())) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "maxFreq", req.getMaxFreq()));
+        }
+        if (req.getDateModified()!=null) {
+            conditions.add(new QueryCondition(ConditionType.LIKE, "dateModified", req.getDateModified()));
+        }
+        if (!StringHelper.isNullorEmpty(req.getWhoModified())) {
             if (req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
-                cr.add(Restrictions.like("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "whoModified", req.getWhoModified()));
             } else {
-                cr.add(Restrictions.eq("whoModified", req.getWhoModified()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "whoModified", req.getWhoModified()));
             }
         }   
-         if (!StringHelper.isNullorEmpty(req.getActivateFreqAdj())) {
+        if (!StringHelper.isNullorEmpty(req.getActivateFreqAdj())) {
             if (req.getActivateFreqAdj().contains("%") || req.getActivateFreqAdj().contains("_")) {
-                cr.add(Restrictions.like("activateFreqAdj", req.getActivateFreqAdj()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "activateFreqAdj", req.getActivateFreqAdj()));
             } else {
-                cr.add(Restrictions.eq("activateFreqAdj", req.getActivateFreqAdj()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "activateFreqAdj", req.getActivateFreqAdj()));
             }
         }   
-         if (!StringHelper.isNullorEmpty(req.getReqCalAdjustment())) {
+        if (!StringHelper.isNullorEmpty(req.getReqCalAdjustment())) {
             if (req.getReqCalAdjustment().contains("%") || req.getReqCalAdjustment().contains("_")) {
-                cr.add(Restrictions.like("reqCalAdjustment", req.getReqCalAdjustment()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "reqCalAdjustment", req.getReqCalAdjustment()));
             } else {
-                cr.add(Restrictions.eq("reqCalAdjustment", req.getReqCalAdjustment()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "reqCalAdjustment", req.getReqCalAdjustment()));
             }
         }   
-         if (req.getGtCronRunDate()!=null) {
-                cr.add(Restrictions.like("gtCronRunDate", req.getGtCronRunDate()));
-            }
+        if (req.getGtCronRunDate()!=null) {
+             conditions.add(new QueryCondition(ConditionType.LIKE, "gtCronRunDate", req.getGtCronRunDate()));
+        }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         
-         if(!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        if(!StringHelper.isNullorEmpty(req.getRStatus())) {
+             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getRStatus()));
         }
         // RStaus & priority   
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-        cr.addOrder(Order.asc("toolFamily"));
-        List<GtToolFamily> list = cr.list();
-        return list;
-
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolFamily"));
+        return queryList( GtToolFamily.class, conditions, orders);
     }
     
     
     public GtToolFamily getGtToolFamily(String toolFamily,String status, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolFamily.class);
-        cr.add(Restrictions.eq("toolFamily", toolFamily));
-        cr.add(Restrictions.eq("RStatus", status));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", "A"));
-        GtToolFamily response = (GtToolFamily) cr.uniqueResult();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", toolFamily));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", status));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle( GtToolFamily.class, conditions);
     }
 
     public void saveOrUpdateGtToolFamily(GtToolFamily gtToolFamily, boolean isNewRecord) throws Exception {

@@ -179,6 +179,8 @@ public class EmailSendingService implements Callable<Boolean> {
             emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
             response = false;
         } finally {
+            emailMsg.setrStatus("D");
+            emailMsg.setSentDate(today);
             insertEmailLog(session, emailMsg, updateEmailMsg);
         }
        

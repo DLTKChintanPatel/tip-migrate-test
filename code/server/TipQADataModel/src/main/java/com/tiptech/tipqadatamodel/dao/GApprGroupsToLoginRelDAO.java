@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Query;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
@@ -21,6 +22,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.PropertyProjection;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,14 +59,15 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
 
-        Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        cr.add( Restrictions.eq( "approvalGroup", approvalGroup ) );
-        cr.add( Restrictions.eq( "appliesToModule", appliesToModule ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToModule", appliesToModule));
+
         if ( StringUtils.isNotEmpty( appliesToApprovals ) ) {
-            cr.add( Restrictions.eq( "appliesToApprovals", appliesToApprovals ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToApprovals", appliesToApprovals));
         }
-        List<GApprGroupsToLoginRel> recordList = cr.list();
+        List<GApprGroupsToLoginRel> recordList = queryList(GApprGroupsToLoginRel.class, conditions, session);
         if ( isNull( recordList ) || recordList.isEmpty() ) {
             return null;
         }
@@ -102,21 +105,21 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
     public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelByLoginId ( String loginId, List<String> businessUnitList ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
-        cr.add( Restrictions.eq( "loginid", loginId ) );
-        List<GApprGroupsToLoginRel> recordList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        List<GApprGroupsToLoginRel> recordList = queryList(GApprGroupsToLoginRel.class, conditions, session);
         return recordList;
     }
 
     public List<GApprGroupsToLoginRel> getApprovalGroupModulePrimary ( String group, String businessUnit, String module ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "approvalGroup", group ) );
-        cr.add( Restrictions.eq( "appliesToModule", module ) );
-        cr.add( Restrictions.eq( "useAsPrimary", "T" ) );
-        List<GApprGroupsToLoginRel> recordList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", group));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToModule",module));
+        conditions.add(new QueryCondition(ConditionType.EQ, "useAsPrimary", "T"));
+        List<GApprGroupsToLoginRel> recordList = queryList(GApprGroupsToLoginRel.class, conditions, session);
         if ( recordList == null ) {
             recordList = new ArrayList<>();
         }
@@ -401,15 +404,19 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
     public List<String> getApprovalGrpListByLoginIdFromApprovalGrpRel(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
 
-        cr.setProjection( Projections.property( "approvalGroup" ) );
-        cr.add( Restrictions.eq( "loginid", loginId ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "appliesToModule", "SFE" ) );
-        cr.add( Restrictions.eq( "appliesToDashboard", "T" ) );
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("select APPROVAL_GROUP from G_APPR_GROUPS_TO_LOGIN_REL \n");
+        sql.append("where (LOGINID = :loginId) \n");
+        sql.append("and BUSINESS_UNIT = :businessUnit \n");
+        sql.append("and APPLIES_TO_MODULE = 'SFE' \n");
+        sql.append("and APPLIES_TO_DASHBOARD = 'T' \n");
 
-        List<String> approvalGroupList = cr.list();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<String> approvalGroupList = query.list();
 
         return approvalGroupList;
     }

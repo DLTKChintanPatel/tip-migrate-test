@@ -5,19 +5,27 @@ import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
+import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import com.tiptech.updatedelaymin.UpdateDelayMin;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
-
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -42,6 +50,7 @@ public class DatabaseConnection {
     public static final String TYPE_MSSQL = "mssql";
     public static final String CONVERT_RI_RESULT_JAR = "ConvertRiResult.jar";
     public static String severTimeZoneId = TimeZone.getDefault().getID();
+    private static boolean checkConnectionFromDeployedCredential = true;
 
     public static void runSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
@@ -50,6 +59,7 @@ public class DatabaseConnection {
 
     public static void saveConnection(ConnectionSettings connectionSettings) throws Exception {
 
+        checkConnectionFromDeployedCredential = false;
         String appDataFolder = Utils.getAppdataDirectory();
         String fileName ;
         if(Settings.os.contains("linux")) {
@@ -64,16 +74,13 @@ public class DatabaseConnection {
 
     public static ConnectionSettings generateConnection() {
         try {
-            String appDataFolder = Utils.getAppdataDirectory();
-            String fileName ;
-            if(Settings.os.contains("linux")) {
-                fileName = appDataFolder+"/connection.inf";
-            } else {
-                fileName = appDataFolder+"\\connection.inf";
+            ConnectionSettings connectionSettings = null;
+            if (checkConnectionFromDeployedCredential) {
+                connectionSettings = getConnectionSettingsFromDeployedDb();
             }
-            ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(fileName));
-            ConnectionSettings connectionSettings = (ConnectionSettings) objectInputStream.readObject();
-            objectInputStream.close();
+            if (connectionSettings == null) {
+                connectionSettings = getConnectionSettingsFromConnectionFile();
+            }
             return connectionSettings;
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -318,6 +325,7 @@ public class DatabaseConnection {
                 String getOmittedFileName = fileName.substring(0, fileName.length() - 4);
                 if(isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
                     Log.appendLog(file.getName() + " : Skipped");
+                    System.out.println(file.getName() + " : Skipped");
                     return;
                 }
             }
@@ -362,12 +370,16 @@ public class DatabaseConnection {
             }
 
             try {
+                String fullOutputString = fileName + ": ";
                 while ((s = stdInput.readLine()) != null) {
+                    fullOutputString = fullOutputString + s + " ";
                     if (s.toLowerCase().contains("skipped")) {
                         Log.appendLog(file.getName() + " : Skipped");
+                        System.out.println(file.getName() + " : Skipped");
                         break;
                     } else if (s.toLowerCase().contains("error")) {
                         Log.appendLog(file.getName() + "-" + s + ": INPUT Stream Error");
+                        System.out.println(file.getName() + "-" + s + ": INPUT Stream Error");
                         //throw new Exception("SQL Error at " + file.getName() + "-" + s);
                     } else if (s.toLowerCase().contains("execute")) {
                         String message = NotificationMessages.getMessageByFileName(file.getName());
@@ -375,8 +387,10 @@ public class DatabaseConnection {
                             Notifications.addNotification(message);
                         }
                         Log.appendLog(file.getName() + ": Executing");
+                        System.out.println(file.getName() + ": Executing");
                     }
                 }
+                System.out.println(fullOutputString);
             } catch (Throwable ex) {
                 Log.appendLog("Error in Input stream while executing sql file: "+ ex.getMessage(), ex);
                 ex.printStackTrace();
@@ -595,4 +609,66 @@ public class DatabaseConnection {
         }
     }
 
+    public static ConnectionSettings getConnectionSettingsFromConnectionFile() throws IOException, ClassNotFoundException {
+        String appDataFolder = Utils.getAppdataDirectory();
+        String fileName ;
+        if(Settings.os.contains("linux")) {
+            fileName = appDataFolder+"/connection.inf";
+        } else {
+            fileName = appDataFolder+"\\connection.inf";
+        }
+        ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(fileName));
+        ConnectionSettings connectionSettings = (ConnectionSettings) objectInputStream.readObject();
+        objectInputStream.close();
+        return connectionSettings;
+    }
+
+    public static ConnectionSettings getConnectionSettingsFromDeployedDb() {
+        ConnectionSettings connectionSettings = null;
+
+        try {
+            TipCryptoUtil cryptoUtil = new TipCryptoUtil();
+            String fileName = System.getenv("TIPWEB_INSTALL_DIR");
+            if (Settings.os.contains("linux")) {
+                fileName = fileName + "/apache-tomcat/conf/Catalina/localhost/TipQAWeb.xml";
+            } else {
+                fileName = fileName + "\\apache-tomcat\\conf\\Catalina\\localhost\\TipQAWeb.xml";
+            }
+
+            File xmlfile = new File(fileName);
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.parse(xmlfile);
+            doc.getDocumentElement().normalize();
+
+            NodeList nodeList = doc.getElementsByTagName("Resource");
+            for (int temp = 0; temp < nodeList.getLength(); temp++) {
+                Node nNode = nodeList.item(temp);
+                if (nNode.getNodeType() == Node.ELEMENT_NODE) {
+                    Element element = (Element) nNode;
+                    String username = element.getAttribute("username");
+                    String encryptedPassword = element.getAttribute("password");
+                    String password = cryptoUtil.decrypt(encryptedPassword);
+                    String fullConnectionUrl = element.getAttribute("url");
+                    String databaseName = StringUtils.substringAfter(fullConnectionUrl, "databaseName=");
+                    String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
+                    String connectionUrl = databaseType.equals("oracle") ? fullConnectionUrl : getSanitizedConnectionUrl(fullConnectionUrl);
+
+                    connectionSettings = new ConnectionSettings(connectionUrl, username, password, databaseName, databaseType);
+                }
+            }
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        }
+        return connectionSettings;
+    }
+
+    private static String getSanitizedConnectionUrl(String connectionUrl) {
+        // Remove Instance Name, Port Number, Database Name and return only the Database Server name as connection url.
+        if (connectionUrl.indexOf("//") != -1) {
+            connectionUrl = connectionUrl.substring(connectionUrl.indexOf("//"));
+            connectionUrl = connectionUrl.substring(2, connectionUrl.indexOf(":"));
+        }
+        return connectionUrl;
+    }
 }

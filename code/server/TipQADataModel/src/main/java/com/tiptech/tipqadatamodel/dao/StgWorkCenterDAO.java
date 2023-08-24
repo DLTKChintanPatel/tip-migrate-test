@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -21,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -28,7 +30,7 @@ import static java.util.Objects.isNull;
 
 @Repository(value = "StgWorkCenterDAO")
 @Transactional
-public class StgWorkCenterDAO {
+public class StgWorkCenterDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgWorkCenterDAO.class);
 
     @Autowired
@@ -42,26 +44,25 @@ public class StgWorkCenterDAO {
 
     public List<StgWorkCenter> getStgWorkCenterList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(StgWorkCenter.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgWorkCenter> workCenterList = (List<StgWorkCenter>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        List<StgWorkCenter> workCenterList = queryList(StgWorkCenter.class, conditions, session);
         return  workCenterList;
     }
 
     public GWorkCenter getGWorkCenter(String workCenter, String businessUnit, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GWorkCenter.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("workCenter", workCenter));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", workCenter));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        List<GWorkCenter> gWorkCenterList = cr.list();
+        List<GWorkCenter> gWorkCenterList = queryList(GWorkCenter.class, conditions, session);
         GWorkCenter gWorkCenter;
 
         if (isNull(gWorkCenterList) || gWorkCenterList.isEmpty()) {

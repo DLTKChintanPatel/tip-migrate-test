@@ -121,6 +121,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE INDEX "AM_COMM_CRIT002" ON "AM_COMM_CRIT" ("BUSINESS_UNIT", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>
