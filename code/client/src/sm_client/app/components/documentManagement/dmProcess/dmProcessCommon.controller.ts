@@ -93,7 +93,7 @@ export class DmProcessCommonController extends BaseComponentController {
         this.vari = this.angularDataService.returnLanguage();
 	if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    }
+        }    } 
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
@@ -1106,6 +1106,26 @@ export class DmProcessCommonController extends BaseComponentController {
             siteCode =  this.domain.dmData.suppliers[0].siteCode;
         }
         return getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+    }
+
+    recordLockCheck(): any {
+        return this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && this.domain.lockedByOther ) {
+                    this.domain.setScreenViewOnly(true);
+                    if (data.lockedBy != this.userData.loginId) {
+                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                    }
+                }
+            }
+        });
     }
 }
 
