@@ -17,7 +17,7 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import {getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -3974,7 +3974,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (currentRow && (clickedCell.data.ncLine !== currentRow.ncLine)) {
                 if (this.domain.isNcUpdating) {
                     this.focusId = null;
-                    this.displayErrorMessage(this.vari["PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"]);
+                    this.displayErrorMessage(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"));
                     return;
                 }
                 clickedCell.component.selectRows([clickedCell.key], false);
