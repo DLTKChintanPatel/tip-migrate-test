@@ -100,6 +100,20 @@ public class StgProject extends StgMasterBase {
     public void setUseProjMrbAppr(String useProjMrbAppr) {
         this.useProjMrbAppr = useProjMrbAppr;
     }
-    
- 
+
+    @Override
+    public String toString() {
+        return "StgProject{" +
+                "projectId=" + projectId +
+                ", project='" + project + '\'' +
+                ", projectDesc='" + projectDesc + '\'' +
+                ", hostProjectId=" + hostProjectId +
+                ", taskId=" + taskId +
+                ", taskNumber='" + taskNumber + '\'' +
+                ", taskName='" + taskName + '\'' +
+                ", contract='" + contract + '\'' +
+                ", priorityRating='" + priorityRating + '\'' +
+                ", useProjMrbAppr='" + useProjMrbAppr + '\'' +
+                '}';
+    }
 }

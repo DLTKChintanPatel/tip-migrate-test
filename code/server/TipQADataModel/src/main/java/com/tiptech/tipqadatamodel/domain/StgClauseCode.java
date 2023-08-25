@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.util.Arrays;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
@@ -109,4 +110,19 @@ public class StgClauseCode extends StgMasterBase {
             this.fileAttachmentBlob = fileAttachmentBlob;
         }
     }
+
+    @Override
+    public String toString() {
+        return "StgClauseCode{" +
+                "clauseCodeId=" + clauseCodeId +
+                ", clauseCode='" + clauseCode + '\'' +
+                ", clauseDesc='" + clauseDesc + '\'' +
+                ", attachmentFileName='" + attachmentFileName + '\'' +
+                ", fileAttachment=" + Arrays.toString(fileAttachment) +
+                ", fileAttachmentBlob=" + fileAttachmentBlob +
+                ", clauseTextClob=" + clauseTextClob +
+                ", clauseText='" + clauseText + '\'' +
+                '}';
+    }
 }
+

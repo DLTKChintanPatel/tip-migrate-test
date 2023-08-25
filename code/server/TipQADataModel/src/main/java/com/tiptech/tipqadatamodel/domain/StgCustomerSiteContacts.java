@@ -94,4 +94,19 @@ public class StgCustomerSiteContacts extends StgBase {
     public void setEmailAddress(String emailAddress) {
         this.emailAddress = emailAddress;
     }
+
+    @Override
+    public String toString() {
+        return "StgCustomerSiteContacts{" +
+                "customerSiteContactsId=" + customerSiteContactsId +
+                ", customerNumber='" + customerNumber + '\'' +
+                ", hostAddressId='" + hostAddressId + '\'' +
+                ", hostContactId='" + hostContactId + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", firstName='" + firstName + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
+                ", faxNumber='" + faxNumber + '\'' +
+                ", emailAddress='" + emailAddress + '\'' +
+                '}';
+    }
 }

@@ -231,4 +231,34 @@ public class StgWoPickList extends StgMasterBase {
     public void setTransactionId(Long transactionId) {
         this.transactionId = transactionId;
     }
+
+    @Override
+    public String toString() {
+        return "StgWoPickList{" +
+                "woPickListId=" + woPickListId +
+                ", workOrder='" + workOrder + '\'' +
+                ", picklistSeqNo=" + picklistSeqNo +
+                ", component='" + component + '\'' +
+                ", componentDesc='" + componentDesc + '\'' +
+                ", componentRev='" + componentRev + '\'' +
+                ", warehouse='" + warehouse + '\'' +
+                ", operation='" + operation + '\'' +
+                ", floorStockCode='" + floorStockCode + '\'' +
+                ", stockLocation='" + stockLocation + '\'' +
+                ", qtyRequired=" + qtyRequired +
+                ", qtyIssued=" + qtyIssued +
+                ", batchLotCode='" + batchLotCode + '\'' +
+                ", dateCode='" + dateCode + '\'' +
+                ", receiverNumber='" + receiverNumber + '\'' +
+                ", serialNumber='" + serialNumber + '\'' +
+                ", heatCode='" + heatCode + '\'' +
+                ", lowerWorkOrder='" + lowerWorkOrder + '\'' +
+                ", llComponentBomConfigId='" + llComponentBomConfigId + '\'' +
+                ", locatorId='" + locatorId + '\'' +
+                ", projectId=" + projectId +
+                ", taskId=" + taskId +
+                ", planningGroup='" + planningGroup + '\'' +
+                ", transactionId=" + transactionId +
+                '}';
+    }
 }

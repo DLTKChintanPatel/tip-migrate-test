@@ -69,5 +69,14 @@ public class StgMasterBase extends StgBase {
         super.generateDefaultValues(agentInfo);
         this.setHostMrpType(agentInfo.getMrpType());
     }
-    
+
+    @Override
+    public String toString() {
+        return "StgMasterBase{" +
+                "hostLastModifiedDate=" + hostLastModifiedDate +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                '}';
+    }
 }

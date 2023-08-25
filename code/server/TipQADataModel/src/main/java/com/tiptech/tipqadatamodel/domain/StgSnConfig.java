@@ -708,4 +708,88 @@ public class StgSnConfig extends StgMasterBase {
     public void setLlStepOrder(Long llStepOrder) {
         this.llStepOrder = llStepOrder;
     }
+
+    @Override
+    public String toString() {
+        return "StgSnConfig{" +
+                "stgSnConfigId=" + stgSnConfigId +
+                ", ecpNumber='" + ecpNumber + '\'' +
+                ", buildComment='" + buildComment + '\'' +
+                ", llComponentBomConfigId='" + llComponentBomConfigId + '\'' +
+                ", llComponentFindNumber='" + llComponentFindNumber + '\'' +
+                ", componentId=" + componentId +
+                ", llComponentLnNumber=" + llComponentLnNumber +
+                ", llComponentRelease='" + llComponentRelease + '\'' +
+                ", llComponentReleaseDate=" + llComponentReleaseDate +
+                ", componentRev=" + componentRev +
+                ", llComponentType='" + llComponentType + '\'' +
+                ", llCustCode='" + llCustCode + '\'' +
+                ", llCustMtsn=" + llCustMtsn +
+                ", llCustomerReportable='" + llCustomerReportable + '\'' +
+                ", dateCode='" + dateCode + '\'' +
+                ", llDrawingNumber='" + llDrawingNumber + '\'' +
+                ", llDrawingRev='" + llDrawingRev + '\'' +
+                ", llEffectEndDate=" + llEffectEndDate +
+                ", llEffectStartDate=" + llEffectStartDate +
+                ", heatCode='" + heatCode + '\'' +
+                ", itemType='" + itemType + '\'' +
+                ", lifeCycleDuration=" + lifeCycleDuration +
+                ", llLineReplaceableUnit='" + llLineReplaceableUnit + '\'' +
+                ", lotCode='" + lotCode + '\'' +
+                ", llMakeBuy='" + llMakeBuy + '\'' +
+                ", llOrder=" + llOrder +
+                ", phantomNextAssembly='" + phantomNextAssembly + '\'' +
+                ", llPartNumber='" + llPartNumber + '\'' +
+                ", llQtyType='" + llQtyType + '\'' +
+                ", llQuantity=" + llQuantity +
+                ", receiverNumber='" + receiverNumber + '\'' +
+                ", llRefDesignator='" + llRefDesignator + '\'' +
+                ", llRev='" + llRev + '\'' +
+                ", llSerialNumber='" + llSerialNumber + '\'' +
+                ", softwareCscName='" + softwareCscName + '\'' +
+                ", softwareRequired='" + softwareRequired + '\'' +
+                ", softwareType='" + softwareType + '\'' +
+                ", softwareVersion='" + softwareVersion + '\'' +
+                ", timeControlledItem='" + timeControlledItem + '\'' +
+                ", traceCode='" + traceCode + '\'' +
+                ", llWorkOrder='" + llWorkOrder + '\'' +
+                ", ulOperation='" + ulOperation + '\'' +
+                ", programCode='" + programCode + '\'' +
+                ", traceByHeatCode='" + traceByHeatCode + '\'' +
+                ", traceByDateCode='" + traceByDateCode + '\'' +
+                ", traceByLotCode='" + traceByLotCode + '\'' +
+                ", traceByTraceCode='" + traceByTraceCode + '\'' +
+                ", traceByReceiverNumber='" + traceByReceiverNumber + '\'' +
+                ", traceBySerialNumber='" + traceBySerialNumber + '\'' +
+                ", traceByShelfLife='" + traceByShelfLife + '\'' +
+                ", traceByUid='" + traceByUid + '\'' +
+                ", traceByWorkOrder='" + traceByWorkOrder + '\'' +
+                ", configEffDate=" + configEffDate +
+                ", ulConfigMtsn=" + ulConfigMtsn +
+                ", ulCustomerReportable='" + ulCustomerReportable + '\'' +
+                ", ulDateCode='" + ulDateCode + '\'' +
+                ", ulDrawingNumber='" + ulDrawingNumber + '\'' +
+                ", ulDrawingRev='" + ulDrawingRev + '\'' +
+                ", ulHeatCode='" + ulHeatCode + '\'' +
+                ", ulLineReplaceableUnit='" + ulLineReplaceableUnit + '\'' +
+                ", ulLotCode='" + ulLotCode + '\'' +
+                ", ulPartNumber='" + ulPartNumber + '\'' +
+                ", ulQuantity=" + ulQuantity +
+                ", ulReceiverNumber='" + ulReceiverNumber + '\'' +
+                ", ulRev=" + ulRev +
+                ", ulSerialNumber='" + ulSerialNumber + '\'' +
+                ", ulSystemRevision='" + ulSystemRevision + '\'' +
+                ", ulSystemVersion='" + ulSystemVersion + '\'' +
+                ", ulTraceCode='" + ulTraceCode + '\'' +
+                ", ulWorkOrder='" + ulWorkOrder + '\'' +
+                ", llSupplyType='" + llSupplyType + '\'' +
+                ", ulInventoryItemNumber='" + ulInventoryItemNumber + '\'' +
+                ", llInventoryItemNumber='" + llInventoryItemNumber + '\'' +
+                ", llContainer='" + llContainer + '\'' +
+                ", llShelfLifeExpiration=" + llShelfLifeExpiration +
+                ", llShelfLifeWipExpiration=" + llShelfLifeWipExpiration +
+                ", llIssuedQuantity=" + llIssuedQuantity +
+                ", llStepOrder=" + llStepOrder +
+                '}';
+    }
 }
