@@ -276,6 +276,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
         this.isFromUIConfiguration = this.stateName.includes('dmtypeuiconfig');
 
+        //super.recordLockCheck();
+
 	}
 
     ngAfterViewInit(): void {
@@ -330,6 +332,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             this.getNcPwadmin();
         }
+        this.recordLockCheck();
 
     }
 
