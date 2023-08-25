@@ -8420,8 +8420,8 @@ public class NonconformanceService {
         Date prevDate = null;
         if(actionList != null && actionList.size() > 0) {
             NcAging last = actionList.get(0);
-            prevDate = last.getPrevActionDate();
-            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+            prevDate = last.getActionDate();
+            delay = agingService.calcAgingDelay(prevDate, now, req.getBusinessUnit());
         }
 
         Transaction tx = null;
