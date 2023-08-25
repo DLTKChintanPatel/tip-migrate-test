@@ -523,37 +523,6 @@
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
                         <changePermissions files="${installdir}/TipQAWeb/*" permissions="0771"/>
-						<!--<setWindowsACL>
-                            <action>denied</action>
-                            <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-							<username>S-1-1-0</username>
-                        </setWindowsACL>-->
-						<!--<setWindowsACL>
-							<action>deny</action>
-							<users>S-1-1-0</users>  
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-						</setWindowsACL>-->
-						<!--<setWindowsACL> 
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>TrustedInstaller<users>
-						</setWindowsACL>-->
-						<!--<setWindowsACL> 
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>${serviceUsername}<users>
-						</setWindowsACL>-->
-						<!--<action>
-							<exec><![CDATA[
-								$user = ${serviceUsername}
-								$directory = ${installdir}+"/*"
-								
-								icacls $directory /grant "$user:(OI)(CI)F /T"
-							]]></exec>
-						</action>-->
                     </actionList>
                 </folder>
             </folderList>
@@ -845,10 +814,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <actionList>
                         <copyFile>
                             <destination>${installDir}\config_backup\</destination>
-                            <origin>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</origin>
+                            <origin>${installDir}\TipQAWebMisc\</origin>
                             <ruleList>
                                 <fileExists>
-                                    <path>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</path>
+                                    <path>${installDir}\TipQAWebMisc\</path>
                                 </fileExists>
                             </ruleList>
                         </copyFile>
@@ -1306,7 +1275,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <createDirectory>
             <explanation>Create TipQAWebMisc directory</explanation>
-            <path>${tomcatDir}\webapps\TipQAWebMisc</path>
+            <path>${installdir}\TipQAWebMisc</path>
             <ruleList>
                 <ruleGroup>
                     <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -1328,12 +1297,12 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </isFalse>
                 <fileExists>
                     <negate>1</negate>
-                    <path>${installdir}\webapps\TipQAWebMisc</path>
+                    <path>${installdir}\TipQAWebMisc</path>
                 </fileExists>
             </ruleList>
         </createDirectory>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1382,7 +1351,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1431,7 +1400,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1503,151 +1472,6 @@ saml.keystore.alias.password = ${aliasPassword}
                 </isFalse>
             </ruleList>
         </copyFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION = FALSE
-SAML_AUTHENTICATION = TRUE
-#Uncomment below line and enter URL if third party authentication is enabled
-#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-USER_KEYSTRING = ${defaultSecretKey}
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>saml</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION = TRUE
-SAML_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-USER_KEYSTRING = ${defaultSecretKey}
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>thirdparty</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = TRUE
-THIRD_PARTY_AUTHENTICATION = FALSE
-SAML_AUTHENTICATION = FALSE
-#THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-USER_KEYSTRING = ${defaultSecretKey}
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tip</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
         <writeFile>
             <path>${warFileAndInstructionDumpPath}\system.properties</path>
             <text>
@@ -2593,7 +2417,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <explanation>Restore configuration from backup</explanation>
             <actionList>
                 <copyFile>
-                    <destination>${installDir}\apache-tomcat\webapps\TipQAWebMisc\system.properties</destination>
+                    <destination>${installDir}\TipQAWebMisc\system.properties</destination>
                     <origin>${installDir}\config_backup\system.properties</origin>
                     <ruleList>
                         <fileExists>
@@ -2602,7 +2426,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     </ruleList>
                 </copyFile>
                 <copyFile>
-                    <destination>${installDir}\apache-tomcat\webapps\</destination>
+                    <destination>${installDir}\</destination>
                     <origin>${installDir}\config_backup\TipQAWebMisc</origin>
                     <ruleList>
                         <fileExists>

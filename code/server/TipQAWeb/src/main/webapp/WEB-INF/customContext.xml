@@ -36,7 +36,8 @@
         <property name="locations">
             <list>
                 <value>WEB-INF/system.properties</value>
-                <value type="com.tiptech.tipqaweb.config.RelativeResource">./webapps/TipQAWebMisc/system.properties</value>
+<!--                <value type="com.tiptech.tipqaweb.config.RelativeResource">./webapps/TipQAWebMisc/system.properties</value>-->
+                <value type="com.tiptech.tipqaweb.config.RelativeResource">${catalina.base}/TipQAWebMisc/system.properties</value>
             </list>
         </property>
         <property name="ignoreResourceNotFound" value="true"/>
