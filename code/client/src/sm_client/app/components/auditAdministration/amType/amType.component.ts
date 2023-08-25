@@ -219,6 +219,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
             this.domain.amTypeGridData = lodash.cloneDeep(this.domain.amTypeGridOriginalData);
+            this.domain.amTypeGridResults = lodash.cloneDeep(this.domain.amTypeGridData);
             this.domain.localizationService.cancelChanges();
             this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
         });
