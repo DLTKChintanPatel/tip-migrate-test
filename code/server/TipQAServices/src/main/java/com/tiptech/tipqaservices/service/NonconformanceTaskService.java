@@ -525,14 +525,15 @@ public class NonconformanceTaskService {
     
     public NcTaskPlanTemplatesDTO getTaskPlanTemplate(NcBaseDTO request)throws Exception{
         NcTaskPlanTemplatesDTO responseObj = new NcTaskPlanTemplatesDTO();
-        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(request.getNcType(), request.getDisposition(), request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(request.getNcType(), request.getDisposition(), businessUnits);
 //       should only bring task plans which have a mapped relation on type and disposition.
 //        if(ncTaskPlanTemplateList == null || ncTaskPlanTemplateList.size() == 0 ) {
 //            ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(request.getNcType(), request.getBusinessUnit());
 //            responseObj.setTypeTemplateRel(false);
 //        }
-        List<NcTaskPlanTemplateResponseDTO> response = new ArrayList();
-        if(ncTaskPlanTemplateList.size() > 0){    
+        List<NcTaskPlanTemplateResponseDTO> response = new ArrayList<>();
+        if(!ncTaskPlanTemplateList.isEmpty()){
             for(NcTypeTaskPlanTemplate ncTaskPlanTemplate : ncTaskPlanTemplateList){
                 List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(ncTaskPlanTemplate.getTemplateName(),ncTaskPlanTemplate.getBusinessUnit());
                 for(NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper : ncTaskPlanTemplateUpperList){
@@ -545,7 +546,7 @@ public class NonconformanceTaskService {
             }
         }
         else{
-            List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(null, request.getBusinessUnit());
+            List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(null, businessUnits);
             for (NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper : ncTaskPlanTemplateUpperList) {
                 NcTaskPlanTemplateResponseDTO temp = new NcTaskPlanTemplateResponseDTO();
                 List<NcTaskPlanTemplateLower> taskPlanLowerList = nonconformanceTaskDAO.getTaskPlanTemplateLower(ncTaskPlanTemplateUpper.getTemplateUlsn(), ncTaskPlanTemplateUpper.getBusinessUnit());
