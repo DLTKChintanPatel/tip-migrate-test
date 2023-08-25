@@ -83,6 +83,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+
+        super.recordLockCheck();
     }
 
     ngAfterViewInit(): void {

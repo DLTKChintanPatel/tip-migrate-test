@@ -154,47 +154,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.renderer = renderer;
         this.visibleAttachmentSettings = {};
         this.specificInstructionAttachmentSettings = {};
-        this.summernoteOptions = 
-            {
-                'fontNames': [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ],
-                'toolbar':   [
-                    [ 'headline', [ 'style' ] ],
-                    [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
-                    [ 'fontface', [ 'fontname' ] ],
-                    [ 'textsize', [ 'fontsize' ] ],
-                    [ 'color', [ 'color' ] ],
-                    [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
-                    [ 'height', [ 'height' ] ],
-                    //[ 'table', [ 'table' ] ],
-                    [ 'insert', [ 'link', 'picture', 'video', 'hr' ] ],
-                    [ 'view', [ 'fullscreen' ] ]
-                ],
-                'callbacks': {
-                    "onChange": function(contents, $editable) {
-                        if (self.domain.isDataModified == false && !self.firstLoad) {
-                            self.updateSpecificInstructionText();
-                        }
-                        self.firstLoad = false;
-                        if (contents.includes('font-family')) {
-                            let allSpans = $editable[0].querySelectorAll('span');
-                            allSpans.forEach(span => {
-                                let font = span.style.fontFamily;
-                                font = font ? font.replace("\"", "").replace("'", "") : null;
-                                if (font && !self.summerNoteFonts.includes(font)) {
-                                    span.style.fontFamily = "Open Sans";
-                                }
-                            });
-                        }
-                    },
-                },
-                'popover': {
-                    "image": [],
-                    "link":  [],
-                    "air":   []
-                },
-                'disableDragAndDrop': true,
-                'height': 450
-            };
 
         this.getSnSetUp ();
        
@@ -207,6 +166,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana"];
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
+        this.summernoteOptions = this.getSummerNoteConfig();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
 
         if (this.displaySpecInstHeader == null) {
@@ -321,7 +281,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             this.initializeVariables();
         }
-        // $('#summernote').summernote(this.summernoteOptions );
     }
 
     ngAfterViewChecked(): void {
@@ -349,14 +308,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 [ 'view', [ 'fullscreen' ] ]
             ],
             'callbacks': {
-                // "onKeyup": function(e) {
-                //     console.log('Key is released:', e.keyCode);
-                // },
                 "onChange": function(contents, $editable) {
-                    if (self.domain.isDataModified == false) {
+                    if (self.domain.isDataModified == false && !self.firstLoad) {
                         self.updateSpecificInstructionText();
-                        //$('#summernote').summernote('insertText', '');
                     }
+                    self.firstLoad = false;
                     if (contents.includes('font-family')) {
                         let allSpans = $editable[0].querySelectorAll('span');
                         allSpans.forEach(span => {
@@ -878,6 +834,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "invalidFileMessage":     this.getVariMessage("ONLY_FILES_WITH_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_WMF_TIFF_ALLOWED"),
             "insertFileOnly":         true
         };
         this.specificInstructionAttachmentSettings = {
@@ -1054,6 +1011,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
+                        this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
                     }
                 } );
@@ -1620,6 +1578,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         if (newElementToAdd.elementType === 'timeLapseEvent') {
             this.prepareTimeLapseEvent(newElementToAdd, true);
+            // For other data segments, this flag is turned on from creatHtml function
+            this.isSpecificInstructionCommentUpdated = true;    
         } else {
             this.prepareElementToDisplay(newElementToAdd);
             self.createHtml(newElementToAdd);
@@ -1703,7 +1663,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
             addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions");
-            
+            this.isSpecificInstructionCommentUpdated = true;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal("#specificInstructionDetailsWarningModal");

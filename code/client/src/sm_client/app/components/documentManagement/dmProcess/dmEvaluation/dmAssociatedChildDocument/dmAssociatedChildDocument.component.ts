@@ -99,6 +99,8 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this.subscribeToEventQueueService(this.domain, "DM_PROCESS_SAVE", () => {
             this.process();
         });
+
+        super.recordLockCheck();
     }
 
     ngAfterViewInit() {
