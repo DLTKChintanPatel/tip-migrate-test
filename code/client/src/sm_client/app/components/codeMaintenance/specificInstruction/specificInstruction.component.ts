@@ -1,6 +1,6 @@
 // // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
 'use strict';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
@@ -35,7 +35,7 @@ export interface StateInfoObjectType  {
 	selector: 'specific-instruction',
     templateUrl: './specificInstruction.html'
   })
-export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
+export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
   mdManufacturingPlanDomain: MdManufacturingPlanDomain;
   messageDialogBoxService: any;
   tipSharedService: TipSharedService;
@@ -88,7 +88,6 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
         this.operationStepsGridConfig = this.getOperationStepsGridConfig();        
-        this.domain.operationStepsGridComponent = this.operationStepsGridComponent;
     }
 
     ngOnDestroy(): void {
@@ -130,7 +129,11 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         });
       
     }
-
+    
+    ngAfterViewInit(): void {
+        this.domain.operationStepsGridComponent = this.operationStepsGridComponent;
+    }
+    
     refreshSpecificInstructionsList() {
       this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }

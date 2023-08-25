@@ -300,7 +300,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin);
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit

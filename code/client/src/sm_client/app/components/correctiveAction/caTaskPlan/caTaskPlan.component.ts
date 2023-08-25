@@ -475,6 +475,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					this.caTaskPlanGridData = data?.caTaskPlans;
+					this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 					this.resetRevisionFlag();
 					if (message && data?.messageType === 'INFO') {
 						this.warningMessage = this.vari[0][message];
@@ -596,6 +597,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.resetRevisionFlag();
 								let self = this;
 								setTimeout(() => {
+									self.caTaskPlanGrid.getGridInstance().selectRowsByIndexes([0]);
 									self.updateViews();
 									self.fillMemoText();
 								}, 400);
