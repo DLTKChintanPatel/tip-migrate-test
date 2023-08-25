@@ -11,6 +11,13 @@
                         {{vari[0].CA_TYPE_RELATION}}
                     </a>
                 </li>
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:15em">
+                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].PASS_OR_FAIL_CODE}}" class="inner_tab wrap-lablel" 
+                        uiSref="app.amtype.amtyperelations.passorfailcoderelation" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].PASS_OR_FAIL_CODE}}
+                    </a>
+                </li>
             </ul>
             <ui-view></ui-view>
         </div>
