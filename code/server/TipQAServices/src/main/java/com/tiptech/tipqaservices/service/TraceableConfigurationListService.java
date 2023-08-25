@@ -3780,12 +3780,14 @@ public class TraceableConfigurationListService {
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(lowerLevelList);
         parameters.put("ItemDataSource",itemsJRBean);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        String pdfName = request.getUpperLevelRecord().getUlPartNumber()
-                +"_"
-                +request.getUpperLevelRecord().getUlSerialNumber()
-                +"_"
-                +request.getUpperLevelRecord().getUlLotCode()
-                +".pdf";
+        String pdfName = request.getUpperLevelRecord().getUlPartNumber();
+        if (!isNullorEmpty(request.getUpperLevelRecord().getUlSerialNumber())) {
+            pdfName += "_" + request.getUpperLevelRecord().getUlSerialNumber();
+        }
+        if (!isNullorEmpty(request.getUpperLevelRecord().getUlLotCode())) {
+            pdfName += "_" + request.getUpperLevelRecord().getUlLotCode();
+        }
+        pdfName += ".pdf";
         pdfName = reportService.removeSpecialCharacters(pdfName);
         reportService.exportToPdf(jasperPrint, reportResponse, pdfName);
         return reportResponse;
@@ -3812,12 +3814,14 @@ public class TraceableConfigurationListService {
         List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
         if(request.getTraceableIndenturedTreeView() != null && request.getTraceableIndenturedTreeView().size() > 0) {
             List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(topLevelFolderPath, request, printableList);
-            String fileName = request.getUpperLevelRecord().getUlPartNumber()
-                +"_"
-                +request.getUpperLevelRecord().getUlSerialNumber()
-                +"_"
-                +request.getUpperLevelRecord().getUlLotCode()
-                +".csv";
+            String fileName = request.getUpperLevelRecord().getUlPartNumber();
+            if (!isNullorEmpty(request.getUpperLevelRecord().getUlSerialNumber())) {
+                fileName += "_" + request.getUpperLevelRecord().getUlSerialNumber();
+            }
+            if (!isNullorEmpty(request.getUpperLevelRecord().getUlLotCode())) {
+                fileName += "_" + request.getUpperLevelRecord().getUlLotCode();
+            }
+            fileName += ".csv";
             fileName = reportService.removeSpecialCharacters(fileName);
             reportResponse =  csvFileGenerateService.generateCSV(fileName, header, entries);
         }
@@ -4388,7 +4392,7 @@ public class TraceableConfigurationListService {
             if (request.isGenerateIP() && isTraceabilityAvailable) {
                 List<Long> ipList = itemDAO.getIp(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                 for (Long ipsn : ipList) {
-                    String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + "IP" + "_" + ipsn;
+                    String filePath = printableItem.getRight()  + File.separator + partNumber + "_" + "IP" + "_" + ipsn;
                     if (ipReportMap.containsKey(ipsn)) {
                         ReportResponseDTO reportResponse = ipReportMap.get(ipsn);
                         List<AttachmentRequestDTO> attachmentRequestList = ipAttachmentMap.get(ipsn);
