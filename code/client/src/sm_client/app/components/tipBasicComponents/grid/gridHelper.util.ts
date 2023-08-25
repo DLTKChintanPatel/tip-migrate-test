@@ -72,7 +72,7 @@ export class GridHelper extends TipDxListHelper{
             let field = "additionalFields[" + i + "].customValue";
             let display =  this && lang[addon[i].displayName] ? lang[addon[i].displayName] : lang[addon[i].displayName];
             let type: Column["dataType"] = "string";
-            if (addon[i].name.includes("DATE")) {
+            if (addon[i].name.includes("DATE") && addon[i].displayName !== "DATE_CODE") {
                 type = "datetime";
             } else if (addon[i].name.includes("NUMBER")) {
                 type = "number";
