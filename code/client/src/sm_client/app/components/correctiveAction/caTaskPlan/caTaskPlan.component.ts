@@ -14,7 +14,7 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { isNullOrEmpty } from "../../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../../utils/objectUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { CaTaskPlanTemplateResponseDTO } from "../../../common/dataservice/dto/CaTaskPlanTemplateResponseDTO.model";
@@ -155,16 +155,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.isFromCaUIConfig = false;
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.recordIsViewOnly = this.stateParams.screenReadOnly != null ? this.stateParams.screenReadOnly : true;//fromState Params
-		if (this.recordIsViewOnly == false &&
-			((this.caRecord.caStatus == 'CLS' || this.caRecord.caStatus == 'VD' || this.caRecord.caStatus == 'WA')
-				|| (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL")
-				|| (this.caPwadmin.allowTaskPlanWca === "F" && this.caRecord.caStatus === "WCA")
-			)) {
-			this.recordIsViewOnly = true;
-			this.canCompleteReopen = false;
-			this.canAddFollowupComments = false;
-			this.followUpAttachSettings.isViewOnly = true;
-		}
 		this.gridCanEdit = !this.recordIsViewOnly;
 		this.currentLetter = this.stateParams.currentLetter;
 		this.domain.setProcessEnabled(false);
@@ -202,6 +192,17 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             });
         }
 
+		if (this.recordIsViewOnly == false &&
+			((this.caRecord.caStatus == 'CLS' || this.caRecord.caStatus == 'VD' || this.caRecord.caStatus == 'WA')
+				|| (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL")
+				|| (this.caPwadmin.allowTaskPlanWca === "F" && this.caRecord.caStatus === "WCA")
+			)) {
+			this.recordIsViewOnly = true;
+			this.canCompleteReopen = false;
+			this.canAddFollowupComments = false;
+			this.followUpAttachSettings.isViewOnly = true;
+		}
+
         this.setEditorConfigForTaskPlan();
 		this.setEditorConfigForFollowUpText();
 	}
@@ -229,7 +230,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (this.caRecord && this.caRecord.casn > 0) {
 			//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
 			this.checkRecordLockStatus(this.caRecord.casn).then(data => {
-				if (!this.objectIsEmpty(data)) {
+				if (!objectIsEmpty(data)) {
 					if (data.message) {
 						this.warningMessage = this.getVariMessage(data.message);
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
