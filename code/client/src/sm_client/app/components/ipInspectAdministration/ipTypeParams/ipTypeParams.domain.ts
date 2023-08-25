@@ -118,7 +118,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
 
     setScreenAccess() {
         let isEditable = true;
-        if (!this.selectedListRow || this.accessType != 'E' || this.selectedListRow.rstatus != "A") {
+        if (!this.selectedListRow || this.accessType != 'E' || this.showIpTypeHistory || this.selectedListRow.rstatus != "A") {
             isEditable = false;
         }
         return isEditable;
