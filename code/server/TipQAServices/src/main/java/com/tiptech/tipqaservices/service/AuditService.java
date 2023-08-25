@@ -1485,7 +1485,9 @@ public class AuditService {
         //ToDo: Order List<AmResult> by Crit_Group_Order, Crit_Code_Order, crit_code, crit_sn.
         criteriaList = sortCriteria(new ArrayList<>(criteriaSet));
 
-        List<PassFailCodesDTO> pfCodes = this.getPassFailCodes(businessUnits);
+        AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), businessUnits);
+        List<PassFailCodesDTO> pfCodes = getPassOrFailCodesBasedOnAmType(amTypeRecord, businessUnits);
+
         List<GOperationStatus> gOperationStatus = auditDAO.getGOperationStatus(businessUnits);
         List<GOperationStatusDTO> operationStatus = new ArrayList<>();
         for(int i=0; i<gOperationStatus.size(); i++){
@@ -1497,7 +1499,6 @@ public class AuditService {
 
         Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit(), businessUnits);
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
-        AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), businessUnits);
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         Long amsn = amRecord.getAmsn();
         List<Correct> caRecordsList = correctiveActionDAO.getListOfGeneratedLinkedCAsBasedOnModule("AM", amsn, userInfo.getBusinessUnit());
@@ -2629,7 +2630,7 @@ public class AuditService {
             rStatus = "A";
         }
 
-        List<AmPfCodes> result = auditDAO.getAmPfCodes(req.getPfCode(), req.getPfCodeDesc(), req.getPfCodeStatus(), req.getrStatus(), buList);
+        List<AmPfCodes> result = auditDAO.getAmPfCodes(req.getPfCode(), req.getPfCodeDesc(), req.getPfCodeStatus(), rStatus, buList);
 
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {
@@ -4060,14 +4061,15 @@ public class AuditService {
 
     public AmTypeToPfCodeRelListResponseDTO getAmTypeToPfCodeRelList(AmTypeToPfCodeRelListRequestDTO req){
         AmTypeToPfCodeRelListResponseDTO response = new AmTypeToPfCodeRelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<AmTypeToPfCodeRel> relationData = auditDAO.getAmTypeToPfCodeRelList(req.getAmType(), businessUnitList);
         List<AmTypeToPfCodeRelDTO> pfCodeRelDTOS = new ArrayList<>();
         for (AmTypeToPfCodeRel temp : relationData ) {
             AmTypeToPfCodeRelDTO relation = new AmTypeToPfCodeRelDTO();
             BeanUtils.copyProperties(temp, relation);
             AmPfCodes amPfCodesFromDB = auditDAO.getAmPfCode(relation.getPfCode(), businessUnitList);
-            relation.setDescription(amPfCodesFromDB != null ? amPfCodesFromDB.getPfCodeDesc() : "");
+            relation.setDescription(amPfCodesFromDB != null ? amPfCodesFromDB.getPfCodeDesc() : null);
+            relation.setPfCodeStaus(amPfCodesFromDB != null ? amPfCodesFromDB.getPfCodeStatus() : null);
             pfCodeRelDTOS.add(relation);
         }
         response.setAmTypeToPfCodeRelList(pfCodeRelDTOS);
@@ -4076,7 +4078,7 @@ public class AuditService {
 
     public AmTypeToPfCodeRelListResponseDTO saveAmTypeToPfCodeRel(SaveAmTypeToPfCodeRelRequestDTO req) throws Exception {
         AmTypeToPfCodeRelListResponseDTO response = new AmTypeToPfCodeRelListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         AmTypeToPfCodeRel relation = new AmTypeToPfCodeRel();
         BeanUtils.copyProperties(req.getAmTypeToPfCodeRelDTO(), relation);
         if(req.isDeleting()) {
@@ -4096,9 +4098,32 @@ public class AuditService {
             auditDAO.saveOrUpdate(relation);
         }
 
-        response = getAmTypeToPfCodeRelList(new AmTypeToPfCodeRelListRequestDTO(req.getAuditType()));
+        AmTypeToPfCodeRelListRequestDTO requestDTO = new AmTypeToPfCodeRelListRequestDTO();
+        requestDTO.setAmType(req.getAuditType());
+        requestDTO.setBusinessUnit(req.getBusinessUnit());
+        response = getAmTypeToPfCodeRelList(requestDTO);
 
         return response;
+    }
+
+    public List<PassFailCodesDTO> getPassOrFailCodesBasedOnAmType(AmType amTypeRecord, List<String> businessUnits) {
+        List<PassFailCodesDTO> pfCodes = new ArrayList<>();
+        if (amTypeRecord.getAmTypeExt() != null &&  "T".equals(amTypeRecord.getAmTypeExt().getUseAmTypePassFailCodeRel())) {
+            AmTypeToPfCodeRelListRequestDTO requestDTO = new AmTypeToPfCodeRelListRequestDTO();
+            requestDTO.setAmType(amTypeRecord.getAuditTypeCode());
+            requestDTO.setBusinessUnit(amTypeRecord.getBusinessUnit());
+            AmTypeToPfCodeRelListResponseDTO responseDTO = this.getAmTypeToPfCodeRelList(requestDTO);
+            if (responseDTO != null && !responseDTO.getAmTypeToPfCodeRelList().isEmpty()) {
+                for (AmTypeToPfCodeRelDTO amTypeToPfCodeRelDTO : responseDTO.getAmTypeToPfCodeRelList()) {
+                    PassFailCodesDTO passFailCodesDTO = new PassFailCodesDTO();
+                    passFailCodesDTO.setPfCode(amTypeToPfCodeRelDTO.getPfCode());
+                    pfCodes.add(passFailCodesDTO);
+                }
+            }
+        } else {
+            pfCodes = this.getPassFailCodes(businessUnits);
+        }
+        return pfCodes;
     }
 }
 

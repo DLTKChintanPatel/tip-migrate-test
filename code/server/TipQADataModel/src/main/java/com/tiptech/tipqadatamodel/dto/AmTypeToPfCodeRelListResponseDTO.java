@@ -1,7 +1,5 @@
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.AmTypeToPfCodeRel;
-
 import java.util.List;
 
 public class AmTypeToPfCodeRelListResponseDTO extends BaseDTO {

@@ -3,8 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class AmTypeToPfCodeRelListRequestDTO extends BaseRequestDTO {
     private String amType;
 
-    public AmTypeToPfCodeRelListRequestDTO(String amType) {
-        this.amType = amType;
+    public AmTypeToPfCodeRelListRequestDTO() {
     }
 
     public String getAmType() {

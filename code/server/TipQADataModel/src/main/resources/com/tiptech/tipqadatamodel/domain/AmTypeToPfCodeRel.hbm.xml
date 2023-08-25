@@ -40,6 +40,13 @@
 
     <database-object>
         <create>
+            CREATE UNIQUE INDEX "AM_TYPE_TO_PF_CODE_REL001" ON "AM_TYPE_TO_PF_CODE_REL" ("AM_TYPE", "PF_CODE", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE SEQUENCE  "AM_TYPE_TO_PF_CODE_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
         </create>
         <drop></drop>
