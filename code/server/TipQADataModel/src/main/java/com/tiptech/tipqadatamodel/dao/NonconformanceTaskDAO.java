@@ -582,6 +582,17 @@ public class NonconformanceTaskDAO extends BaseDAO{
         List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = queryList(NcTypeTaskPlanTemplate.class, conditions, session);
         return ncTaskPlanTemplateList;
     }
+
+    public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, String disposition, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncType", ncType));
+        if(!StringHelper.isNullorEmpty(disposition)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "disposition", disposition));
+        }
+        return queryList(NcTypeTaskPlanTemplate.class, conditions, session);
+    }
     
     public List<NcTaskPlanTemplateUpper> getTaskPlanTemplateUpper(String templateName, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -592,6 +603,16 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }
         List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = queryList(NcTaskPlanTemplateUpper.class, conditions, session);
         return ncTaskPlanTemplateUpperList;
+    }
+
+    public List<NcTaskPlanTemplateUpper> getTaskPlanTemplateUpper(String templateName, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        if(!isNull(templateName)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
+        }
+        return queryList(NcTaskPlanTemplateUpper.class, conditions, session);
     }
     
     public List<NcTaskPlanTemplateLower> getTaskPlanTemplateLower(long templateUlsn, String businessUnit){
