@@ -79,7 +79,7 @@
         <div class="col-md-12 col-sm-12">
             <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
             <!-- <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote>  -->
-            <div #ngxSummerNote
+            <div #ngxSummerNote id="summernote"
                 [ngxSummernote]="summernoteOptions"
                 [ngxSummernoteDisabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit"
                 [ngxSummernoteView]="specificInstructionRecord.specificInstruction"
