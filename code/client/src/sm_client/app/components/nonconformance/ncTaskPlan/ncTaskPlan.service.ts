@@ -50,7 +50,7 @@ export class NcTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
-    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin): TipGridColumn[] {
+    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -94,6 +94,7 @@ export class NcTaskPlanService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     rowData.dateCompleted = (newValue == 'T') ? dateToFrmtDate(new Date()) : null;
+                    rowData.completedBy = (newValue == 'T') ? userId : null;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
@@ -109,6 +110,7 @@ export class NcTaskPlanService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     rowData.dateInspected = (newValue == 'T') ? dateToFrmtDate(new Date()) : null;
+                    rowData.inspectedBy = (newValue == 'T') ? userId : null;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },

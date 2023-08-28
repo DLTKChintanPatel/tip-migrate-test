@@ -646,7 +646,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.reassignFindFormSettings = {
                         fromModule:     "RSK",
                         parentType:     rskType,
-                        showCCLoginFld: this.domain.rskPwadmin.alwReassignEmailCc == 'T',
+                        showCCLoginFld: true,
                     }
                     this.reassignFindForm.loadComponent().then(element => {
                         element.openReassignModal(false, supplierRestObj);

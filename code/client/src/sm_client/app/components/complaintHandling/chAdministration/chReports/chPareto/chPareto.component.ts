@@ -290,7 +290,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
             "assignedTo": this.assignedTo,
             "department": this.department,
             "dateFrom":  this.fromDate ? dateToFrmtDate(this.fromDate) : null,
-            "dateTo": this.toDate ? dateToFrmtDate(this.toDate) : null ,
+            "dateTo": this.toDate ? dateToFrmtDate(this.toDate.getTime() + 24 * 60 * 60 * 1000) : null ,
             "businessUnit": this.userData.businessUnit,
             "statusList": this.status,
             "showSql": this.showSql,
