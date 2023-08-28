@@ -6883,7 +6883,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             && (x.llSerialNumber == null || x.llSerialNumber == ''));
         let totalIssuedQuantity = this.getTotalIssuedQuantityForLl(lowerRecord);
         let rowRemoved = false;
-        if (totalIssuedQuantity >= lowerRecord.llQuantity) {
+        if (totalIssuedQuantity >= this.totalQtyRequired) {
             similarBlankLowerRecords.forEach(itemToRemove => {
                 let indexToRemove = this.domain.tcLowerLevelList.indexOf(itemToRemove);
                 if (indexToRemove > -1) {
@@ -6949,7 +6949,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 deleteBlankRowIfExists();
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
             } else if (!this.hasBlankLowerRecord(lowerRecord)
-                && (this.getTotalIssuedQuantityForLl(lowerRecord) < lowerRecord.llQuantity)) {
+                && (this.getTotalIssuedQuantityForLl(lowerRecord) < this.totalQtyRequired)) {
                 let newRecord = lodash.cloneDeep(lowerRecord);
                 newRecord.isModified = false;
                 newRecord.isInserted = true;
@@ -6988,7 +6988,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         } else {
-            if (this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(lowerRecord) < lowerRecord.llQuantity) {
+            if (this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(lowerRecord) < this.totalQtyRequired) {
                 this.updateLowerRecordTransactionRelatedField(lowerRecord, true);
 
                 let newRecord = lodash.cloneDeep(lowerRecord);
@@ -7009,7 +7009,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 newRecord.id = this.getNextLowerLevelId();
                 this.unconfirmLowerLevel(newRecord);
                 this.domain.tcLowerLevelList.push(newRecord);
-            } else if (this.getTotalIssuedQuantityForLl(lowerRecord) >= lowerRecord.llQuantity) {
+            } else if (this.getTotalIssuedQuantityForLl(lowerRecord) >= this.totalQtyRequired) {
                 let newRecord = lodash.cloneDeep(lowerRecord);
                 newRecord.isModified = false;
                 newRecord.isInserted = true;
