@@ -7,13 +7,17 @@ import com.google.gson.Gson;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
+import com.tiptech.tipqadatamodel.dao.D365ConnectionProperties;
+
 
 import javax.ws.rs.core.MediaType;
 import java.io.IOException;
+import java.net.URI;
 
 public class D365RestService {
 
@@ -64,7 +68,8 @@ public class D365RestService {
     public boolean addAuthentication(String erpProperties, String url) throws IOException {
 
         Gson g = new Gson();
-        D365ConnectionProperties d365Properties = g.fromJson(erpProperties, D365ConnectionProperties.class);
+        D365ConnectionProperties d365Properties;
+        d365Properties = g.fromJson(erpProperties, D365ConnectionProperties.class);
 
         this.httpHeaders.remove("Authorization");
         String tokenRequestUrl = "https://login.microsoftonline.com/"+d365Properties.getTenantId()+"/oauth2/token";
@@ -85,6 +90,7 @@ public class D365RestService {
         JsonNode response = objectMapper.readTree(samlTokenResponseEntity.getBody());
         if(response.get("error") == null && response.get("access_token") != null) {
             String accessToken = response.get("access_token").asText();
+            getValue(accessToken);
             this.httpHeaders.add("Authorization", "Bearer " + accessToken);
             return true;
         } else if (response.get("error_description") != null) {
@@ -93,6 +99,51 @@ public class D365RestService {
         } else {
             error = response.toString();
             return false;
+        }
+    }
+
+    public void getValue(String token) {
+        try {
+            String url = "https://deltekdevf966d6a1c7c46b28devaos.axcloud.dynamics.com/data/TTProjectsEntity?cross-company=true";
+            String bearerToken = token;
+
+            // Create a RestTemplate instance
+            RestTemplate restTemplate = new RestTemplate();
+
+//            // Set up the headers with the Bearer token and Content-Type
+//            HttpHeaders headers = new HttpHeaders();
+            MultiValueMap<String, Object> req_payload = new LinkedMultiValueMap<>();
+            req_payload.add("resource", url);
+//            headers.set("Authorization", "Bearer " + bearerToken);
+//            headers.setContentType(org.springframework.http.MediaType.valueOf(MediaType.APPLICATION_JSON)); // Set Content-Type to JSON
+//
+//            // Create the request entity with headers and request body
+////            String requestBody = "{\"key\": \"value\"}"; // Replace with your JSON payload
+//
+//            HttpEntity<MultiValueMap<String, Object>> entity = new HttpEntity<>(req_payload, headers);
+//
+//            // Make the POST request
+//            ResponseEntity<String> response = restTemplate.postForEntity(url, entity, String.class);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setBearerAuth(token);
+            ResponseEntity<String> response=restTemplate.exchange(RequestEntity.get(new URI(url)).headers(headers).build(), String.class);
+
+            // Process the response
+            System.out.println("Response Code: " + response.getStatusCodeValue());
+            System.out.println("Response Body: " + response.getBody());
+//            // Set up the headers with the Bearer token
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.set("Authorization", "Bearer " + bearerToken);
+//            HttpEntity<String> entity = new HttpEntity<>(headers);
+//
+//            // Make the GET request
+//            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+//
+//            // Process the response
+//            System.out.println("Response Code: " + response.getStatusCodeValue());
+//            System.out.println("Response Body: " + response.getBody());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -108,34 +159,4 @@ public class D365RestService {
         return restTemplate.postForEntity(fullUrl, requestEntity, String.class);
     }
 
-    private class D365ConnectionProperties {
-
-        private String tenantId;
-        private String clientId;
-        private String clientSecret;
-
-        public String getTenantId() {
-            return tenantId;
-        }
-
-        public void setTenantId(String tenantId) {
-            this.tenantId = tenantId;
-        }
-
-        public String getClientId() {
-            return clientId;
-        }
-
-        public void setClientId(String clientId) {
-            this.clientId = clientId;
-        }
-
-        public String getClientSecret() {
-            return clientSecret;
-        }
-
-        public void setClientSecret(String clientSecret) {
-            this.clientSecret = clientSecret;
-        }
-    }
 }
