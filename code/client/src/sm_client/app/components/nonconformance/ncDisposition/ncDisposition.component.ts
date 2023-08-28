@@ -3971,18 +3971,20 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             var currentRow = clickedCell.component.getSelectedRowKeys()[0];
 
+            const column = clickedCell.column;
+            const dataField = column.dataField;
+            const data = clickedCell.data;
+
             if (currentRow && (clickedCell.data.ncLine !== currentRow.ncLine)) {
-                if (this.domain.isNcUpdating) {
+                if (this.domain.isNcUpdating && (dataField === 'actionCompleteBool' || dataField === 'inspectionCompleteBool')) {
                     this.focusId = null;
                     this.displayErrorMessage(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"));
+                    clickedCell.data.inspectionCompleteBool = clickedCell.data.inspectionCompleteOriginal == "T";
+                    clickedCell.data.actionCompleteBool = clickedCell.data.actionCompleteOriginal == "T";
                     return;
                 }
                 clickedCell.component.selectRows([clickedCell.key], false);
             }
-
-            const column = clickedCell.column;
-            const dataField = column.dataField;
-            const data = clickedCell.data;
             if (dataField !== 'actionCompleteBool' && dataField !== 'inspectionCompleteBool') {
                 return;
             }
