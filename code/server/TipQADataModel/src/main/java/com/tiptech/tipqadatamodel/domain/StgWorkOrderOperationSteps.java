@@ -223,4 +223,33 @@ public class StgWorkOrderOperationSteps extends StgBase {
     public void setOperationHours(BigDecimal operationHours) {
         this.operationHours = operationHours;
     }
+
+    @Override
+    public String toString() {
+        return "StgWorkOrderOperationSteps{" +
+                "workOrderOperationStepsId=" + workOrderOperationStepsId +
+                ", workOrderRouteHeaderId=" + workOrderRouteHeaderId +
+                ", stepOrder=" + stepOrder +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", operationCode='" + operationCode + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", deptCode='" + deptCode + '\'' +
+                ", reworkType='" + reworkType + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", toolNum='" + toolNum + '\'' +
+                ", priorityOverrideType='" + priorityOverrideType + '\'' +
+                ", skillLevel='" + skillLevel + '\'' +
+                ", launchExternalType='" + launchExternalType + '\'' +
+                ", operationRemarks='" + operationRemarks + '\'' +
+                ", altOperation='" + altOperation + '\'' +
+                ", operationDesc='" + operationDesc + '\'' +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", stepOrderSub=" + stepOrderSub +
+                ", operationHours=" + operationHours +
+                '}';
+    }
 }

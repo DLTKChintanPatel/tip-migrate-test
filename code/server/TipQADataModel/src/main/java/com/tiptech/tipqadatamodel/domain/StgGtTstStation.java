@@ -76,4 +76,18 @@ public class StgGtTstStation extends StgBase {
     public void setHostMrpType(String hostMrpType) {
         this.hostMrpType = hostMrpType;
     }
+
+    @Override
+    public String toString() {
+        return "StgGtTstStation{" +
+                "stgGtTstStationPk=" + stgGtTstStationPk +
+                ", toolNum='" + toolNum + '\'' +
+                ", subToolNum='" + subToolNum + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", reasonModified='" + reasonModified + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                '}';
+    }
 }

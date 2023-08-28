@@ -318,4 +318,39 @@ public class StgNcDetail extends StgBase {
         this.clsCommentsTextClob = clsCommentsTextClob;
         this.clsCommentsText = clobToString(clsCommentsTextClob);
     }
+
+    @Override
+    public String toString() {
+        return "StgNcDetail{" +
+                "detailId=" + detailId +
+                ", headerId=" + headerId +
+                ", detailType='" + detailType + '\'' +
+                ", ncLetter='" + ncLetter + '\'' +
+                ", lineNumber=" + lineNumber +
+                ", lineQty=" + lineQty +
+                ", causeCode='" + causeCode + '\'' +
+                ", disposition='" + disposition + '\'' +
+                ", defectCode='" + defectCode + '\'' +
+                ", loginid='" + loginid + '\'' +
+                ", ndate=" + ndate +
+                ", defectQty=" + defectQty +
+                ", physicalQty=" + physicalQty +
+                ", componentPn='" + componentPn + '\'' +
+                ", componentSn='" + componentSn + '\'' +
+                ", attachmentGrp=" + attachmentGrp +
+                ", processCode='" + processCode + '\'' +
+                ", referenceDesignator='" + referenceDesignator + '\'' +
+                ", corrCode='" + corrCode + '\'' +
+                ", ncDesc='" + ncDesc + '\'' +
+                ", correctiveActionDescription='" + correctiveActionDescription + '\'' +
+                ", causeDescription='" + causeDescription + '\'' +
+                ", dispDescription='" + dispDescription + '\'' +
+                ", clsCommentsText='" + clsCommentsText + '\'' +
+                ", ncDescClob=" + ncDescClob +
+                ", correctiveActionDescriptionClob=" + correctiveActionDescriptionClob +
+                ", causeDescriptionClob=" + causeDescriptionClob +
+                ", dispDescriptionClob=" + dispDescriptionClob +
+                ", clsCommentsTextClob=" + clsCommentsTextClob +
+                '}';
+    }
 }

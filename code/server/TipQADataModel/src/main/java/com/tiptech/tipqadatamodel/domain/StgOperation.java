@@ -94,4 +94,19 @@ public class StgOperation extends StgMasterBase {
     public void setOpControlOsp(String opControlOsp) {
         this.opControlOsp = opControlOsp;
     }
+
+    @Override
+    public String toString() {
+        return "StgOperation{" +
+                "operationId=" + operationId +
+                ", operationCode='" + operationCode + '\'' +
+                ", departmentCode='" + departmentCode + '\'' +
+                ", operationDesc='" + operationDesc + '\'' +
+                ", departmentId=" + departmentId +
+                ", standardOperationId=" + standardOperationId +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                '}';
+    }
 }

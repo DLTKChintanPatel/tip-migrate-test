@@ -374,4 +374,51 @@ public class StgNcHeader extends StgMasterBase {
     public void setNcEndItemSn(String ncEndItemSn) {
         this.ncEndItemSn = ncEndItemSn;
     }
+
+    @Override
+    public String toString() {
+        return "StgNcHeader{" +
+                "headerId=" + headerId +
+                ", ncPn='" + ncPn + '\'' +
+                ", ncType='" + ncType + '\'' +
+                ", ncSupplier='" + ncSupplier + '\'' +
+                ", modLinkSn=" + modLinkSn +
+                ", ncWhoResp='" + ncWhoResp + '\'' +
+                ", ncSummary='" + ncSummary + '\'' +
+                ", ncQtyNc=" + ncQtyNc +
+                ", ncLotQty=" + ncLotQty +
+                ", ncQtyInsp=" + ncQtyInsp +
+                ", ncDateCreat=" + ncDateCreat +
+                ", ncPo='" + ncPo + '\'' +
+                ", ncLn=" + ncLn +
+                ", ncRecNum='" + ncRecNum + '\'' +
+                ", ncInspector='" + ncInspector + '\'' +
+                ", ncSupPn='" + ncSupPn + '\'' +
+                ", ncDrawNum='" + ncDrawNum + '\'' +
+                ", ncDrawRev='" + ncDrawRev + '\'' +
+                ", ncBuyer='" + ncBuyer + '\'' +
+                ", ncContract='" + ncContract + '\'' +
+                ", ncProject='" + ncProject + '\'' +
+                ", ncPriority='" + ncPriority + '\'' +
+                ", modLinkFrom='" + modLinkFrom + '\'' +
+                ", ncProgramcode='" + ncProgramcode + '\'' +
+                ", ncLocation='" + ncLocation + '\'' +
+                ", ncFactoryCode='" + ncFactoryCode + '\'' +
+                ", ncPnRev='" + ncPnRev + '\'' +
+                ", ncReferenceDoc='" + ncReferenceDoc + '\'' +
+                ", operationCode='" + operationCode + '\'' +
+                ", manufacturer='" + manufacturer + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", workOrder='" + workOrder + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", workSupervisor='" + workSupervisor + '\'' +
+                ", customerNumber='" + customerNumber + '\'' +
+                ", ncEndItemSn='" + ncEndItemSn + '\'' +
+                ", ncPartCriticality='" + ncPartCriticality + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", partFamily='" + partFamily + '\'' +
+                ", ncToolNum='" + ncToolNum + '\'' +
+                ", binLocationCode='" + binLocationCode + '\'' +
+                '}';
+    }
 }

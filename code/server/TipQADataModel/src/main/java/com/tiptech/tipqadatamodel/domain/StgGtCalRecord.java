@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.Date;
 
 public class StgGtCalRecord extends StgMasterBase {
@@ -277,5 +278,38 @@ public class StgGtCalRecord extends StgMasterBase {
             this.fileAttachment = fileAttachmentBlob.getBytes(1, (int) fileAttachmentBlob.length());
             this.fileAttachmentBlob = fileAttachmentBlob;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "StgGtCalRecord{" +
+                "stgGtCalRecordId=" + stgGtCalRecordId +
+                ", toolNum='" + toolNum + '\'' +
+                ", startDate=" + startDate +
+                ", completeDate=" + completeDate +
+                ", calDueDate=" + calDueDate +
+                ", nextCalDate=" + nextCalDate +
+                ", endLoginid='" + endLoginid + '\'' +
+                ", calComplete='" + calComplete + '\'' +
+                ", certificateNum='" + certificateNum + '\'' +
+                ", ncsn=" + ncsn +
+                ", calPassFail='" + calPassFail + '\'' +
+                ", calRecordMemoText='" + calRecordMemoText + '\'' +
+                ", calAdjReq='" + calAdjReq + '\'' +
+                ", attachmentFileName='" + attachmentFileName + '\'' +
+                ", fileAttachment=" + Arrays.toString(fileAttachment) +
+                ", fileAttachmentBlob=" + fileAttachmentBlob +
+                ", vNumber='" + vNumber + '\'' +
+                ", startedBy='" + startedBy + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", pmType='" + pmType + '\'' +
+                ", temperature=" + temperature +
+                ", humidity=" + humidity +
+                ", calType='" + calType + '\'' +
+                ", pmComplete='" + pmComplete + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", calRecordMemoTextClob=" + calRecordMemoTextClob +
+                '}';
     }
 }
