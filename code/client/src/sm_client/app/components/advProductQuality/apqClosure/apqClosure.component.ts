@@ -526,7 +526,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.apqTypeDomain.isScreenReadOnly;
                     }
                 });
         }

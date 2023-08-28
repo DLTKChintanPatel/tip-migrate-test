@@ -2,7 +2,7 @@
 import lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { InventoryMasterCommonController } from "../inventoryMasterCommon.controller";
+import { InventoryMasterCommonController, keyValueType } from "../inventoryMasterCommon.controller";
 import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -13,7 +13,7 @@ import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySource
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -66,6 +66,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     inventoryMasterMassListGridHelper: GridHelper;
     preReleaseNumberUpdate: string;
     clearPreReleaseNumber: string;
+    shelfLifeCalcDateType: string;
+    shelfLifeCalcDateTypeOptions: keyValueType[];
+    dateOfInvManRecShi: string;
+    dateOfInvManRecShiUpdated: boolean;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -361,6 +365,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.decreaseRemRoomMins = true;
         this.preReleaseNumberUpdate = null;
         this.clearPreReleaseNumber = "F";
+        this.shelfLifeCalcDateTypeOptions = this.getShelfLifeCalcDateTypeOptions();
+        this.shelfLifeCalcDateType = 'I';
+        this.dateOfInvManRecShi = null;
+        this.dateOfInvManRecShiUpdated = false;
     }
 
     getInventoryMasterMassUpdateListGridConfig(self) {
@@ -425,6 +433,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         this.selectedRowsDataForMassUpdate = lodash.cloneDeep(rows);
+        this.shelfLifeCalcDateType = this.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
         if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate)) {
             let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
@@ -477,7 +486,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "massUpdateType": this.massUpdateType,
                     "commentUpdated": true,
                     "preReleaseNumber":      this.preReleaseNumberUpdate,
-                    "clearPreReleaseNumber": this.clearPreReleaseNumber
+                    "clearPreReleaseNumber": this.clearPreReleaseNumber,
+                    "shelfLifeCalcDateType": this.updateNewShelfLifeCalcDateType() ? this.shelfLifeCalcDateType : null,
+                    "manufactureDate": this.newShelfLifeExpirationDate ? null : dateToFrmtDate(this.dateOfInvManRecShi)
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
@@ -579,5 +590,44 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     formatConditionsUpdated($event: ConditionFormatEvent) {
         this.inventoryMasterListGridComponent.getGridInstance().refresh();
+    }
+
+    confirmShelfLifeExpirationRecalculation(): void {
+        this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_RECALCULATION_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.updateExpirationDatesForMassUpdateModal();
+            }
+        });
+    }
+
+    updateExpirationDatesForMassUpdateModal(): void {
+        this.newShelfLifeExpirationDate = null;
+        this.dateOfInvManRecShiUpdated = true;
+
+        this.selectedRowsDataForMassUpdate.forEach(row => {
+            row.manufactureDate = this.dateOfInvManRecShi;
+            row.shelfLifeCalcDateType = this.shelfLifeCalcDateType;
+
+            if (row.shelfLife != null && row.shelfLife != undefined) {
+                    let d = new Date(this.dateOfInvManRecShi);
+                    d.setDate((d.getDate() + row.shelfLife));
+                    row.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
+                
+            } else {
+                row.lifeLimitExpDate = null;
+            }
+
+            if (row.lifeLimitDays != null && row.lifeLimitDays != undefined) {
+                    let d = new Date(dateToFrmtDate(this.dateOfInvManRecShi));
+                    d.setDate((d.getDate() + row.lifeLimitDays));
+                    row.lifeLimitExpDate = dateToFrmtDateYyyyMmDd(d);
+            } else {
+                row.lifeLimitExpDate = null;
+            }
+        });
+    }
+
+    updateNewShelfLifeCalcDateType(): boolean {
+        return (!this.newShelfLifeExpirationDate && this.dateOfInvManRecShiUpdated);
     }
 }

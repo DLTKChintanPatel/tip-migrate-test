@@ -7,39 +7,39 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].CA_NUMBER}}</label>
-                        <input type="text" class="form-control" [ngModel]="record.canumber"
+                        <input id='caEscalationFormView1' type="text" class="form-control" [ngModel]="record.canumber"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:0')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
                         <label class="wrap-lablel">{{vari[0].STATUS}}</label>
-                        <input type="text" class="form-control" [ngModel]="record.caStatus"
+                        <input id='caEscalationFormView2' type="text" class="form-control" [ngModel]="record.caStatus"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:1')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_ACTION_DUE}}</label>
-                        <input type="date" class="form-control" [ngModel]="record.caFlwActionDue" readonly (focus)="helpModalListener(vari[0].DATE_ACTION_DUE, 'Date_Action_Due', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:2')" >
+                        <input id='caEscalationFormView3' type="date" class="form-control" [ngModel]="record.caFlwActionDue" readonly (focus)="helpModalListener(vari[0].DATE_ACTION_DUE, 'Date_Action_Due', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:2')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_RESPONSE_DUE}}</label>
-                        <input type="date" class="form-control" [ngModel]="record.caDateReq" readonly (focus)="helpModalListener(vari[0].DATE_RESPONSE_DUE, 'Date_Response', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:3')" >
+                        <input id='caEscalationFormView4' type="date" class="form-control" [ngModel]="record.caDateReq" readonly (focus)="helpModalListener(vari[0].DATE_RESPONSE_DUE, 'Date_Response', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:3')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_EXTENDED}}</label>
-                        <input type="date" class="form-control" [ngModel]="record.caExtension" readonly (focus)="helpModalListener(vari[0].DATE_EXTENDED, 'Date_Extension', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:4')" >
+                        <input id='caEscalationFormView5' type="date" class="form-control" [ngModel]="record.caExtension" readonly (focus)="helpModalListener(vari[0].DATE_EXTENDED, 'Date_Extension', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:4')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].CUSTOMER_DUE_DATE}}</label>
-                        <input type="date" class="form-control" [ngModel]="record.customerDueDate" readonly (focus)="helpModalListener(vari[0].CUSTOMER_DUE_DATE, 'Customer_Due_Date', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:5')" >
+                        <input id='caEscalationFormView6' type="date" class="form-control" [ngModel]="record.customerDueDate" readonly (focus)="helpModalListener(vari[0].CUSTOMER_DUE_DATE, 'Customer_Due_Date', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:5')" >
                     </div>
                 </div>
                 <div class="row">
@@ -61,7 +61,7 @@
                 <div class="row">
                         <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                             <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                            <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                            <input id='caEscalationFormView7' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:7')" >
                         </div>
                 </div>
@@ -69,7 +69,7 @@
                     <div class="col-xs-6 col-sm-6 col-lg-3 col-md-3">
                         <label class="wrap-lablel">{{vari[0].LAST_ESC_ID}}</label>
                         <div class="col-sm-12 input-group add-on has-feedback">
-                            <input type="text" class="form-control" [(ngModel)]="record.lastEscLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            <input id='caEscalationFormView8' type="text" class="form-control" [(ngModel)]="record.lastEscLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                                 [disabled]="readOnly" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].LAST_ESC_ID, 'Last_Escalation_ID', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:8')" >
                             <span (click)="openLoginIdFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"

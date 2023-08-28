@@ -25,6 +25,9 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Input() showDeleteButton: boolean = true;
     @Input() showSaveCancelButton: boolean = true;
     @Input() showReactivateButton: boolean = true; 
+    @Input() disableNavigation: boolean = false;
+    @Input() disableNewButton: boolean = false;
+    @Input() disableDeleteButton: boolean = false;
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
@@ -46,11 +49,11 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     isNewDisable() {
-        return this.domain.isRecordEdited() || this.domain.isViewOnly() || this.isDisabledForSampling();
+        return this.domain.isRecordEdited() || this.disableNewButton || this.domain.isViewOnly() || this.isDisabledForSampling();
     }
 
     isDeleteDisable() {
-        return this.domain.isRecordEdited() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+        return this.domain.isRecordEdited() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
             || this.checkBusinessUnit() || this.isDisabledForSampling();
     }
 
@@ -87,11 +90,11 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     allowPrev() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
+        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults()
+        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation && this.domain.getCurrentGridResults()
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 

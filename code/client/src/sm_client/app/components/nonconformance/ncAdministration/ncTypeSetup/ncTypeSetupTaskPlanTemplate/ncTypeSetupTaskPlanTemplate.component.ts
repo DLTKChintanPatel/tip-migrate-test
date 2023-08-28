@@ -179,7 +179,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
 
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
-            if ( e.dataField == 'disposition' ) {
+            if ( e.parentType == 'dataRow' && e.dataField == 'disposition' ) {
                 e.editorElement.classList.add("uppercase");
                 e.editorOptions.maxLength = 3;
                 e.editorOptions.onValueChanged = (args) => {

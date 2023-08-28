@@ -170,7 +170,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     setMemoAndAttachment() : void {
-        this.caCodeAttachmentSettings.isViewOnly = this.readOnly || this.domain.isRecordEdited();
+        this.caCodeAttachmentSettings.isViewOnly = this.readOnly || this.domain.isRecordEdited() || (this.selectedRelation == null) || (this.selectedRelation == undefined);
         this.caCodeAttachmentSettings.businessUnit = lodash.get(this.selectedRelation, 'businessUnit', '');
         this.caCodeAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0);
         this.memoText = lodash.get(this.selectedRelation, 'memoText', '');
@@ -475,11 +475,13 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
-                            this.loadData(lodash.get(data, 'taskPlanTemplateNameData', []));
                             this.relationDataEdited = false;
                             this.relationNewRecord = false;
                             this.templateTextUpdated = false;
                             this.multiSelectFormViewFindForm = false;
+                            this.caTaskPlanTemplateRelationGridData = lodash.cloneDeep(data.taskPlanTemplateNameData);
+                            this.currentCaTaskPlanTemplateRelationGridData = lodash.cloneDeep(data.taskPlanTemplateNameData);
+                            this.setRecordAndRefresh();
                         }
                     });
                 });
@@ -492,9 +494,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             return Promise.resolve(false);
         } else {
             let params: CaTaskPlanTemplateNameRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.record.businessUnit,
                 "templateUlsn": this.record.templateUlsn,
-                "queryLbu":     this.domain.queryData.usingChildren,
             };
             return firstValueFrom(this.caTaskPlanTemplateFormViewService.getCaTaskPlanTemplateNameData(params))
                 .then(data => {
@@ -625,7 +626,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             }
             this.caCodeFindForm.loadComponent()
                 .then( component => {
-                    component.showFindForm(this.multiSelectFormViewFindForm);
+                    component.showFindForm(this.multiSelectFormViewFindForm, "CA");
                 });
         }
     }

@@ -15,16 +15,19 @@ export class RiClauseIdListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'riClauseIdListGrid1',
             alignment: 'center',
             dataField: 'clauseCode',
             caption: lang["CLAUSE_ID"]
         }, 
         {
+				"id":	'riClauseIdListGrid2',
             alignment: 'center',
             dataField: 'clauseDesc',
             caption: lang["DESCRIPTION"]
         }, 
         {
+				"id":	'riClauseIdListGrid3',
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang["BUSINESS_UNIT"]

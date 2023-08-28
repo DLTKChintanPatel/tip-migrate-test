@@ -379,6 +379,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
 		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
+		// update attachment bars to match text area editability
+        if(this.lookUpUIElementById.get(element)?.attachmentSettings) {
+			this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = this.lookUpUIElementById.get(element).isReadOnly;
+		}
+
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
@@ -387,12 +392,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
 					alreadyHidden = true;
-					this.lookUpUIElementById[element].isVisible = true;
+					this.lookUpUIElementById.get(element).isVisible = true;
 				}
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.merge(this.lookUpUIElementById[element]);
+				let elmentToMove = lodash.merge(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element);
 				elmentToMove.isVisible = true;
 				this.generalView = this.generalView.filter((el) => {
@@ -683,7 +688,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 .forEach(element => {
                     if (element) {
 						element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -723,7 +728,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	setScreenViewOnly() {
 		this.setIsStatusViewOnly(true);
 		this.closureAttachSettings.isViewOnly = true;
-		this.effectivenessAttachSettings.isViewOnly = true;
+		//this.effectivenessAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#closureComment').attr('contenteditable', false);
 		//     $('#effectivenessText').attr('contenteditable', false);

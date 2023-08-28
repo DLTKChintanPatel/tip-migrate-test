@@ -184,7 +184,6 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
                         this.chTypeListActive.push(item);
                     }
                 });
-                this.inactiveChange();
                 this.setupReport();
             }
         });
@@ -204,6 +203,15 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
                 this.chType.splice(idx, 1);
             }
         }
+
+        this.setupCHTypeList();
+    }
+
+    setupCHTypeList(){
+        this.chType = [];
+        this.chTypes.forEach(item =>{
+            this.chType.push(item.chType);
+        });
     }
 
     setupReport() {
@@ -212,10 +220,6 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         this.fromDate = new Date(millis);
         this.includeInactive = false;
         this.inactiveChange();
-        this.chType = [];
-        this.chTypes.forEach(item =>{
-            this.chType.push(item.chType);
-        });
         this.groupBy = "partNumber";
         this.domain.chNumber = "";
         this.partNumber = "";
@@ -260,10 +264,13 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
             let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
             result.messages.push(warn);
         }
-        if (this.fromDate && this.toDate && this.fromDate > this.toDate) {
-            result.success = false;
-            let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
-            result.messages.push(warn);
+        if (this.fromDate && this.toDate) {
+            let dateDifference = this.validateDateRange(this.fromDate, this.toDate);
+            if (dateDifference < 0) {
+                result.success = false;
+                let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+                result.messages.push(warn);
+            }
         }
 
         return result;

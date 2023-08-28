@@ -63,6 +63,7 @@ export class NcTaskPlanTemplateFormViewService {
     getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string; name: any; }[]) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'ncTaskPlanTemplateFormViewGrid1',
                 "alignment":     'center',
                 "dataField":     'taskCode',
                 "caption":       lang['TASK_CODE'],
@@ -71,6 +72,7 @@ export class NcTaskPlanTemplateFormViewService {
                 "editCellTemplate": "ncTaskCodeEditTemplate",
             },
             {
+				"id":	'ncTaskPlanTemplateFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang['DESCRIPTION'],
@@ -78,6 +80,7 @@ export class NcTaskPlanTemplateFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'ncTaskPlanTemplateFormViewGrid3',
                 "alignment":    'center',
                 "dataField":    'taskSequence',
                 "dataType":     'number',
@@ -85,6 +88,7 @@ export class NcTaskPlanTemplateFormViewService {
                 "allowEditing": true
             },
             {
+				"id":	'ncTaskPlanTemplateFormViewGrid4',
                 "alignment":    'center',
                 "dataField":    'skillLevel',
                 "caption":      lang['SKILL_LEVEL'],
@@ -92,6 +96,7 @@ export class NcTaskPlanTemplateFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'ncTaskPlanTemplateFormViewGrid5',
                 "alignment":    'center',
                 "dataField":    'preventPriorTaskEditSeq',
                 "caption":      lang['PREVENT_PRIOR_TASK_EDIT_INCOM_AT_NC'],

@@ -68,16 +68,19 @@ export class TcmTransactionOutService {
     getTcmFilteredWorkOrderBomGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcmTransactionOutGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'tcmTransactionOutGrid2',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "caption":   lang["PART_DESCRIPTION"]
             },
             {
+				"id":	'tcmTransactionOutGrid3',
                 "alignment":          'center',
                 "dataField":          'traceByLotCode',
                 "caption":            lang["TRACE_BY_LOT_CODE"],
@@ -131,67 +134,80 @@ export class TcmTransactionOutService {
     getAvailableMaterialGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcmTransactionOutGrid4',
                 "alignment": 'center',
                 "dataField": 'wareHouse',
                 "caption":   lang["WAREHOUSE"]
             },
             {
+				"id":	'tcmTransactionOutGrid5',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'tcmTransactionOutGrid6',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "caption":   lang["PART_DESCRIPTION"]
             },
             {
+				"id":	'tcmTransactionOutGrid7',
                 "alignment": 'center',
                 "dataField": 'stockRoom',
                 "caption":   lang["STOCK_ROOM"]
             },
             {
+				"id":	'tcmTransactionOutGrid8',
                 "alignment": 'center',
                 "dataField": 'row',
                 "caption":   lang["ROW"]
             },
             {
+				"id":	'tcmTransactionOutGrid9',
                 "alignment": 'center',
                 "dataField": 'rack',
                 "caption":   lang["RACK"]
             },
             {
+				"id":	'tcmTransactionOutGrid10',
                 "alignment": 'center',
                 "dataField": 'bin',
                 "caption":   lang["BIN"]
             },
             {
+				"id":	'tcmTransactionOutGrid11',
                 "alignment": 'center',
                 "dataField": 'project',
                 "caption":   lang["PROJECT"]
             },
             {
+				"id":	'tcmTransactionOutGrid12',
                 "alignment": 'center',
                 "dataField": 'task',
                 "caption":   lang["TASK"]
             },
             {
+				"id":	'tcmTransactionOutGrid13',
                 "alignment": 'center',
                 "dataField": 'lotNumber',
                 "caption":   lang["LOT_CODE"]
             },
             {
+				"id":	'tcmTransactionOutGrid14',
                 "alignment": 'center',
                 "dataField": 'expiration',
                 "dataType":  'datetime',
                 "caption":   lang["EXPIRATION"]
             },
             {
+				"id":	'tcmTransactionOutGrid15',
                 "alignment": 'center',
                 "dataField": 'serialNumber',
                 "caption":   lang["SERIAL_NUMBER"]
             },
             {
+				"id":	'tcmTransactionOutGrid16',
                 "alignment": 'center',
                 "dataField": 'planningGroup',
                 "caption":   lang["PLANNING_GROUP"]
@@ -203,54 +219,64 @@ export class TcmTransactionOutService {
     getGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcmTransactionOutGrid17',
                 "alignment": 'center',
                 "dataField": 'parentWorkOrder',
                 "caption":   lang["WORK_ORDER"],
                 "visible":   false
             },
             {
+				"id":	'tcmTransactionOutGrid18',
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang["CHILD_WORK_ORDER"],
                 "visible":   false
             },
             {
+				"id":	'tcmTransactionOutGrid19',
                 "alignment": 'center',
                 "dataField": 'allocationStatus',
                 "caption":   lang["ALLOCATION_STATUS"],
                 "visible":   false
             },
             {
+				"id":	'tcmTransactionOutGrid20',
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
                 "caption":   lang["INVENTORY_ITEM_NUMBER"]
             },
             {
+				"id":	'tcmTransactionOutGrid21',
                 "alignment": 'center',
                 "dataField": 'inventoryStatus',
                 "caption":   lang["INVENTORY_STATUS"]
             },
             {
+				"id":	'tcmTransactionOutGrid22',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'tcmTransactionOutGrid23',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'tcmTransactionOutGrid24',
                 "alignment": 'center',
                 "dataField": 'lotCode',
                 "caption":   lang["LOT_CODE"]
             },
             {
+				"id":	'tcmTransactionOutGrid25',
                 "alignment": 'center',
                 "dataField": 'container',
                 "caption":   lang["CONTAINER"]
             },
             {
+				"id":	'tcmTransactionOutGrid26',
                 "alignment":    'center',
                 "dataField":    'shelfLifeExpirationDate',
                 "caption":      lang["SHELF_EXPIRATION_DATE"],
@@ -259,6 +285,7 @@ export class TcmTransactionOutService {
                 "dataType":     'date'
             },
             {
+				"id":	'tcmTransactionOutGrid27',
                 "alignment":    'center',
                 "dataField":    'lifeLimitExpDate',
                 "caption":      lang["LIFE_LIMIT_EXPIRATION_DATE"],
@@ -266,16 +293,19 @@ export class TcmTransactionOutService {
                 "dataType":     'date'
             },
             {
+				"id":	'tcmTransactionOutGrid28',
                 "alignment": 'center',
                 "dataField": 'remainingRoomMinutes',
                 "caption":   lang["REMAINING_ROOM_MINUTES"]
             },
             {
+				"id":	'tcmTransactionOutGrid29',
                 "alignment": 'center',
                 "dataField": 'preReleaseNumber',
                 "caption":   lang["PRE_RELEASE_NUMBER"]
             },
             {
+				"id":	'tcmTransactionOutGrid30',
                 "alignment":    'center',
                 "dataField":    'shelfLifeWipExpirationDate',
                 "dataType":     'date',

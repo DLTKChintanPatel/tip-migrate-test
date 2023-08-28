@@ -51,19 +51,19 @@
                 </a>
             </li>
         </ul>
-        <button class="btn btn-md btn-sm btn-default; pull-right" [disabled] = "disablePrintButton()" (click) = "printTraceableConfigReport()">{{vari[0].PRINT}}</button>
-        <button class="btn btn-md btn-sm btn-default; pull-right" (click)="clickOk()" >{{vari[0].OK}}</button>
+        <button id='tcManageIndentureButton1' class="btn btn-md btn-sm btn-default; pull-right" [disabled] = "disablePrintButton()" (click) = "printTraceableConfigReport()">{{vari[0].PRINT}}</button>
+        <button id='tcManageIndentureButton2' class="btn btn-md btn-sm btn-default; pull-right" (click)="clickOk()" >{{vari[0].OK}}</button>
         <div class="row margin-btn-rows">
             <div class="{{chartWidth}}">
                 <div class="white-bk">
                     <div>
-                        <button class="btn btn-md btn-sm btn-default" (click)="toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
+                        <button id='tcManageIndentureButton3' class="btn btn-md btn-sm btn-default" (click)="toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
                         <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="true" checked>
                         <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
                         <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="false">
                         <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
-                        <input type="checkbox" [(ngModel)]="traceableItemsOnly" (ngModelChange)="traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                        <input type="checkbox" [(ngModel)]="domain.showEventIntervalSegments" (ngModelChange)="showEventIntervalSegmentsChanged()"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input id='tcManageIndenture1' type="checkbox" [(ngModel)]="traceableItemsOnly" (ngModelChange)="traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                        <input id='tcManageIndenture2' type="checkbox" [(ngModel)]="domain.showEventIntervalSegments" (ngModelChange)="showEventIntervalSegmentsChanged()"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
                     <div id="showChart" [hidden]="showChartView == 'false'">
@@ -104,8 +104,8 @@
             <div class="modal-header">
                 <h5 class="col-md-6">{{vari[0].TRAVELER_REPORT_OPTIONS_FOR_GENEALOGY}}</h5>
                 <div class="pull-right">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="printTraceableConfigReport(true)">{{vari[0].OK}}</button>
+                    <button id='tcManageIndentureButton4' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='tcManageIndentureButton5' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="printTraceableConfigReport(true)">{{vari[0].OK}}</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -128,6 +128,18 @@
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">{{vari[0].INCLUDE_TIME_CHARGES}}</label>
+                        <br/>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                        <br/>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [(ngModel)]="printRelatedAttachmentsAndLinkedDm" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>
                     </div>
                 </div>
             </div>

@@ -2,21 +2,21 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.calStandard" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly "
+            <input id='gtMasterStandardToolNumberRelation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.calStandard" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly "
             (ngModelChange)="updateStdAssetToolNum()" (focus)="helpModalListener(vari[0].STANDARD_TOOL_NUMBER, 'Standard_Tool_Number', 'aa57c109b6664d13d0f9d4841f532b095acf1ddf8022025cc8b3f2fa7e2f6c87:0')" >
             <label>{{vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='gtMasterStandardToolNumberRelationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.recordEdited || domain.gtMaster.calStandard == 'F' || (relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn" title="New" [disabled]="domain.recordEdited || relationDataEdited == true || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+            <button id='gtMasterStandardToolNumberRelationButton2' class="btn" title="New" [disabled]="domain.gtMaster.calStandard == 'F' || domain.recordEdited || relationDataEdited == true || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
                 (click)="addStandardToolNum()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum || relationDataEdited == true"
+            <button id='gtMasterStandardToolNumberRelationButton3' class="btn" title="Delete" [disabled]=" domain.gtMaster.calStandard == 'F' || domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum || relationDataEdited == true"
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteStandardToolNumData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" [disabled]="!domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()" 
+            <button id='gtMasterStandardToolNumberRelationButton4' class="btn" title="Save" [disabled]="domain.gtMaster.calStandard == 'F' || !domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()" 
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="saveStandardToolNum()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()"
+            <button id='gtMasterStandardToolNumberRelationButton5' class="btn" title="Cancel" [disabled]="domain.gtMaster.calStandard == 'F' || !domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()"
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>

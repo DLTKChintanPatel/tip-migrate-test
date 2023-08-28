@@ -156,7 +156,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     canEditThisRecord(record: AmRecordAndDescriptionDTOModified) {
         let setup = this.domain.amPwadmin;
         let currentLoginId = this.userData.loginId;
-        return !(record && setup && currentLoginId && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.assignedTo);
+        return !(record && setup && currentLoginId && record.amsn && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.assignedTo);
     }
 
     loadAndPopulateCodesInDomain() {

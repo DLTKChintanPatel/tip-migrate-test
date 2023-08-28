@@ -49,8 +49,8 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
                 { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
                 { 'displayKey': 'CORRECT.DATE_RESPONSE_DUE', 'displayValue': 'Date Response Due' },
-                { 'displayKey': 'CORRECT.DATE_EXTENDED', 'displayValue': 'Date Extended' },
-                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_EXTENDED', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
                 { 'displayKey': 'CORRECT.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
                 { 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
                 { 'displayKey': 'CORRECT.CA_CONTRACT', 'displayValue': 'Contract' },
@@ -58,7 +58,13 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
                 { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
                 { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' },
-                { 'displayKey': 'CORRECT.DATE_EFFECTIVENESS_DUE', 'displayValue': 'Date Effectiveness Due' }
+                { 'displayKey': 'CORRECT.DATE_EFFECTIVENESS_DUE', 'displayValue': 'Date Effectiveness Due' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },
+                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' },
+                { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
+                { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' }
             ];
         }
         if (moduleType == 'NC') {

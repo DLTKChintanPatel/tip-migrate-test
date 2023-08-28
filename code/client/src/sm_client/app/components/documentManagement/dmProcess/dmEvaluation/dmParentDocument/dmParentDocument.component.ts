@@ -34,7 +34,6 @@ import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/d
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
-import { getRestrictSupplierParamInfoObj } from "src/sm_client/app/utils/tipUtils";
 import { DmDocumentToKeyword } from "src/sm_client/app/common/dataservice/domain/dmDocumentToKeyword.model";
 import { LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
@@ -77,6 +76,8 @@ import {
     TipLinkedNcCreationPromptComponent
 } from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { FileFormComponent, FileFormParamsType, FileFormSubmitEvent } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.component";
+import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 
 @Component({
     selector: 'dmParentDocument',
@@ -89,6 +90,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    angularDataService: AngularDataService;
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
     } 
@@ -204,10 +206,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     displayUndoCheckOutModalResolve:(value: boolean) => void;
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain,
-        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService) {
+        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService);
         this.domain = domain;
         this.notificationService = notificationService;
+        this.angularDataService = angularDataService;
     }
 
 	ngOnInit(): void {
@@ -273,6 +276,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
         this.isFromUIConfiguration = this.stateName.includes('dmtypeuiconfig');
 
+        //super.recordLockCheck();
+
 	}
 
     ngAfterViewInit(): void {
@@ -327,6 +332,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             this.getNcPwadmin();
         }
+        this.recordLockCheck();
 
     }
 
@@ -483,7 +489,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     openFactoryFindForm(): void {
-        this.factoryFindForm.loadComponent().then(element => element.showFindForm());
+        this.factoryFindForm.loadComponent().then(element => element.showFindForm('DM'));
     }
 
     factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
@@ -506,13 +512,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     openOwnerFind(): void {
-        let supplier = null;
-        let siteCode = null;
-        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
-            supplier =  this.domain.dmData.suppliers[0].supplier;
-            siteCode =  this.domain.dmData.suppliers[0].siteCode;
-        }
-        let supplierRestObj = getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+        let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
             fromModule: "DM_OWNER",
             parentType: null,
@@ -904,19 +904,33 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     clickDownload(includeReportHeader: boolean): void {
-        if (this.isFromUIConfiguration) {
-            return;
-        }
-        if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader || this.domain.getPwadmin().alwProcessRptPrint == "F") {
-            this.downloadFile(this.domain.dmData.dmRecord);
-            return;
-        }
         let params = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "pageHeader":   this.domain.dmData.dmType.rptHeader,
             "businessUnit": this.userData.businessUnit
         };
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(this.domain.dmData.dmRecord));
+        let paramsNotification: DmNotificationListRequestDTO = {
+            "dmsn":  this.domain.dmData.dmRecord.dmsn,
+            "docRev":  this.domain.dmData.dmRecord.docRev,
+            "businessUnit": this.userData.businessUnit
+        }
+        if (this.isFromUIConfiguration) {
+            return;
+        }
+        if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader || this.domain.getPwadmin().alwProcessRptPrint == "F") {
+           let promise1 =  this.downloadFile(this.domain.dmData.dmRecord);
+           Promise.all( [ promise1 ] ).then( () => {
+            this.refreshNotificationListAfterDownload(paramsNotification);
+          //  return Promise.resolve();
+           });
+          return;
+        }
+        
+        let promise2 = this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(this.domain.dmData.dmRecord));
+        Promise.all( [ promise2 ] ).then( () => {
+            this.refreshNotificationListAfterDownload(paramsNotification);
+        });
+        
     }
 
     downloadFile(data: DmDocument): Promise<boolean> {
@@ -933,6 +947,16 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             return this.tipDownloadFileComponent.downloadFileFromServer(
                 {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         }
+    }
+
+    refreshNotificationListAfterDownload(params: DmNotificationListRequestDTO) : void {
+        this.angularDataService.getDmNotificationList(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            }else{
+                this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+            } 
+        });
     }
 
     useSecuredFileSystemAccess(): boolean {
@@ -1137,6 +1161,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     return this.unableToWriteToFile();
                 });
             }
+            let params: DmNotificationListRequestDTO = {
+                "dmsn":  this.domain.dmData.dmRecord.dmsn,
+                "docRev":  this.domain.dmData.dmRecord.docRev,
+                "businessUnit": this.domain.dmData.dmRecord.businessUnit
+            }
+            this.refreshNotificationListAfterDownload(params);
         });
     }
 
@@ -1483,7 +1513,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     allowTaskPlanning(): boolean {
-        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T' && this.domain.dmData.dmRecord.dmStatus !== 'WA');
     }
 
     allowPrintReportHeader(): boolean {
@@ -1863,6 +1893,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                     }
                                 } else {
                                     this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                                    this.domain.viewOnlyMethod = this.setScreenViewOnly.bind(this);
                                 }
                             }
                         });
@@ -2188,7 +2219,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 return result.message == null;
             });
         } else {
-            return Promise.resolve(true);
+            return Promise.resolve(false);
         }
     }
 
@@ -2201,7 +2232,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 return result.message == null;
             });
         } else {
-            return Promise.resolve(true);
+            return Promise.resolve(false);
         }
     }
 
@@ -3057,7 +3088,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.dmTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && this.dmTypeDomain.isUIConfigLabelEditable;
                     }
                 });
         }
@@ -3157,7 +3188,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
                 break;
             case "unloadHandler": {
@@ -3190,8 +3221,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     getEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        setHtmlConfigToComponent(this.checkOutCommentsComponent, editorConfig);
-        setHtmlConfigToComponent(this.checkInCommentsComponent, editorConfig);
+        if(!lodash.isEmpty(this.checkOutCommentsComponent)) {
+            setHtmlConfigToComponent(this.checkOutCommentsComponent, editorConfig);
+        }
+        if(!lodash.isEmpty(this.checkInCommentsComponent)) {
+            setHtmlConfigToComponent(this.checkInCommentsComponent, editorConfig);
+        }
     }
 
     allowObsVdDocPrint(): boolean {

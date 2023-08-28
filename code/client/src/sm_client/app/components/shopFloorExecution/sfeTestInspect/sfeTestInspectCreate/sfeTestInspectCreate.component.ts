@@ -42,6 +42,7 @@ import { NcWorkFlowHoldStatusPromptComponent } from '../../../tipCommonComponent
 import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -155,6 +156,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
     @ViewChild('tiBOMPartRevGrid ') tiBOMPartRevGrid: GridComponent;
     @ViewChild('tiBOMGrid ') tiBOMGrid: GridComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
         this.ncWorkFlowStatus.componentSetter(element);
@@ -192,6 +194,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.disOkButton = false;
         this.hasCanceledAttachmentBars = false;
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
+        this.updateOperationStepRow();
     }
     
     ngOnDestroy(): void {
@@ -314,7 +317,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly = true;
         }
 
-        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if ((this.domain.currentOperationInfo.woOperationStepRecord.stepQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 
@@ -390,8 +393,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.setRetestReinspect(data.selectedSerials);
         }
         if (!this.dataObject.isTraceBySerialNumber) {
-            this.dataObject.inspQty = data.gWorkOrders.orderQty;
-            this.workOrderQty = data.gWorkOrders.orderQty;
+            this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+            this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.hideSerialBtn = true;
         }
         this.BOMulPartRev = data.snSetup.substPartRev;
@@ -433,6 +436,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.dataObject.loginId = this.userData.loginId;
         this.readOnlyPasswordField = true;
         if (this.dataObject.isTraceBySerialNumber) {
+            this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+            this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.hideSerialBtn = false;
         } else {
             this.hideSerialBtn = true;
@@ -540,7 +545,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     cellPrepared(e): void { //! TODO Migrate Latter
-        e.cellElement.mousemove(() => {
+        $(e.cellElement).on("mousemove", () => {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
                 let found = false;
                 let tooltip = "";
@@ -752,7 +757,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             return this.dataObject.component.some(item => item.failChainRequired);
         } else {
-            let tempCode = JSON.parse(this.dataObject.selectedDefectCode); 
+            let tempCode = this.dataObject.selectedDefectCode;
             return tempCode.forceFailChain === 'T';
         }
     }
@@ -763,7 +768,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             return this.dataObject.component.some(item => item.ncRequired);
         } else {
-            let tempCode = JSON.parse(this.dataObject.selectedDefectCode);
+            let tempCode = this.dataObject.selectedDefectCode;
             return tempCode.forceNcCreation === 'T';
         }
     }
@@ -827,7 +832,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         } else {
             let param = {
                 "serials":                  this.dataObject.selectedSerials,
-                "defectCode":               JSON.parse(this.dataObject.selectedDefectCode).defectCode,
+                "defectCode":               this.dataObject.selectedDefectCode.defectCode,
                 "defectQty":                this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
                 "resultRemarks":            this.dataObject.resultRemarks,
@@ -932,7 +937,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     setBaseParams() {
         let componentArr = this.dataObject.component;
         if (!this.isMultiple) {
-            this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
+            this.componentDetails.defectCode = this.dataObject.selectedDefectCode.defectCode;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
             if (this.componentDetails.partNumber) {
@@ -1303,10 +1308,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
         this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
     }
-
+    
     selectDefectCode(): void {
-        $log.info("selectDefectCode::dataObject.selectedDefectCode", JSON.parse(this.dataObject.selectedDefectCode));
-        let tempCode = JSON.parse(this.dataObject.selectedDefectCode);
+        // $log.info("selectDefectCode::dataObject.selectedDefectCode", JSON.parse(this.dataObject.selectedDefectCode));
+        let tempCode = this.dataObject.selectedDefectCode;
         this.dataObject.defectCodeDesc = tempCode.defLongDesc;
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
@@ -1327,35 +1332,66 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 let woOperationStepRecord: ShopFloorWorkOrderStep = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
                 this.takeConfirmationToCloseWO(woOperationStepRecord);
             }
-
+            let woCloseVerificationMsgPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.OK);
             if (!isNullOrEmpty(woCloseVerificationMsg)) {
-                this.messageDialogBoxService.show(woCloseVerificationMsg, MESSAGE_DIALOG_BOX.OK).then( () => {
-                        this.dataObject.ncsn = null; //Clear out any saved nonconformance.
-                        if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
-                            if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
-                                this.dataObject.isMultipleDefectFC = true;
-                                this.dataObject.multipleDefectFCList = lodash.cloneDeep(this.dataObject.component.filter(item => item.failChainRequired));
-                                this.dataObject.multipleDefectFailureParentSN = response.failureSn;
-                                this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
-                                this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
-                                this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
-                                this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
-                                this.dataObject.parentPartNumber = this.dataObject.partNumber;
-                                this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
-                                this.dataObject.selectedSerials.length = 0;
-                                this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
-                                this.dataObject.defectFCChildNum++;
-                            } else { //TI record is a single defect, thus only one FC child per parent.
-                                this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
-                                this.dataObject.parentPartNumber = this.dataObject.partNumber;
-                                this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
-                                this.dataObject.selectedSerials.length = 0;
-                                this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
-                                this.dataObject.failureParent = response.failureSn;
-                            }
+                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(woCloseVerificationMsg, MESSAGE_DIALOG_BOX.OK);
+            }
+            woCloseVerificationMsgPromise.then( () => {
+                    this.dataObject.ncsn = null; //Clear out any saved nonconformance.
+                    if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
+                        if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
+                            this.dataObject.isMultipleDefectFC = true;
+                            this.dataObject.multipleDefectFCList = lodash.cloneDeep(this.dataObject.component.filter(item => item.failChainRequired));
+                            this.dataObject.multipleDefectFailureParentSN = response.failureSn;
+                            this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+                            this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
+                            this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
+                            this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
+                            this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                            this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
+                            this.dataObject.selectedSerials.length = 0;
+                            this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                            this.dataObject.defectFCChildNum++;
+                        } else { //TI record is a single defect, thus only one FC child per parent.
+                            this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
+                            this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                            this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
+                            this.dataObject.selectedSerials.length = 0;
+                            this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
+                            this.dataObject.failureParent = response.failureSn;
+                        }
+                        this.dataObject.failureSn = response.failureSn;
+                        this.dataObject.failureGrouping = response.failureGrouping;
+    
+                        this.dataObject.isFailChain = true;
+                        this.dataObject.resultAttachmentGrp = 0;
+                        this.dataObject.resultRemarks = '';
+                        this.dataObject.orderNum = null;
+                        this.dataObject.inspPartRevision = '';
+                        this.dataObject.isPass = true;
+                        this.isMultiple = false;
+                        this.dataObject.isSingleOrMultipleDefect = "single";
+                        this.showSingleMultiple = false;
+                        this.resultToggle("Pass");
+                        this.clearComponents();
+                        this.clearPopups();
+                        this.setRetestReinspect(this.dataObject.selectedSerials);
+                        this.dataObject.toolUsageData = [];
+                        this.hidePartRevision = true;
+                        this.hideWorkOrderPartRev = true;
+                    //clear serial list used to select on the modal screen.
+                    } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
+                        if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length) {
+                            this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
+                            this.dataObject.parentPartNumber = this.dataObject.multipleDefectFailureParentPartNumber;
+                            this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
+                            this.dataObject.selectedSerials.length = 0;
+                            this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                            this.dataObject.defectFCChildNum++;
                             this.dataObject.failureSn = response.failureSn;
                             this.dataObject.failureGrouping = response.failureGrouping;
-        
+                            this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+    
                             this.dataObject.isFailChain = true;
                             this.dataObject.resultAttachmentGrp = 0;
                             this.dataObject.resultRemarks = '';
@@ -1372,43 +1408,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             this.dataObject.toolUsageData = [];
                             this.hidePartRevision = true;
                             this.hideWorkOrderPartRev = true;
-                        //clear serial list used to select on the modal screen.
-                        } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
-                            if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length) {
-                                this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
-                                this.dataObject.parentPartNumber = this.dataObject.multipleDefectFailureParentPartNumber;
-                                this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
-                                this.dataObject.selectedSerials.length = 0;
-                                this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
-                                this.dataObject.defectFCChildNum++;
-                                this.dataObject.failureSn = response.failureSn;
-                                this.dataObject.failureGrouping = response.failureGrouping;
-                                this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
-        
-                                this.dataObject.isFailChain = true;
-                                this.dataObject.resultAttachmentGrp = 0;
-                                this.dataObject.resultRemarks = '';
-                                this.dataObject.orderNum = null;
-                                this.dataObject.inspPartRevision = '';
-                                this.dataObject.isPass = true;
-                                this.isMultiple = false;
-                                this.dataObject.isSingleOrMultipleDefect = "single";
-                                this.showSingleMultiple = false;
-                                this.resultToggle("Pass");
-                                this.clearComponents();
-                                this.clearPopups();
-                                this.setRetestReinspect(this.dataObject.selectedSerials);
-                                this.dataObject.toolUsageData = [];
-                                this.hidePartRevision = true;
-                                this.hideWorkOrderPartRev = true;
-                            } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
-                                this.checkClockOff();
-                            }
-                            this.domain.dispatchEvent('UPDATED_INSPECTION_FOR_OPERATION');
+                        } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
+                            this.checkClockOff();
                         }
+                        this.tipSharedService.appDomain.dispatchEvent('UPDATED_INSPECTION_FOR_OPERATION');
+                    }
                 });
-            }
-        });
+            });
     }
 
     updateOperationStepRow(): void {
@@ -1694,7 +1700,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         }
 
         this.setRetestReinspect(this.dataObject.selectedSerials);
-        showModal("#serialCompletionModal");
+        hideModal("#serialCompletionModal");
     }
 
     clickSubmitSN(allowOpenNc: boolean = false) {
@@ -2324,8 +2330,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     printLabel() {
-        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.domain.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'sn/downloadCSV', fields: this.prepParamsForReport()}); 
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => { 
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+                name: 'sn/downloadCSV', 
+                fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
         });
     }
@@ -2337,8 +2345,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : "";
         params.serialNumber = this.dataObject.serialNumberList[0] ? this.dataObject.serialNumberList[0] : "";
         params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
-        params.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode ? JSON.parse(this.dataObject.selectedDefectCode).defectCode : "";
-        params.defectDesc = JSON.parse(this.dataObject.selectedDefectCode).defLongDesc ? JSON.parse(this.dataObject.selectedDefectCode).defLongDesc : "";
+        params.defectCode = this.dataObject.selectedDefectCode ? this.dataObject.selectedDefectCode.defectCode : "";
+        params.defectDesc = this.dataObject.selectedDefectCode ? this.dataObject.selectedDefectCode.defLongDesc : "";
         params.retest = this.isRetest ? "T" : "F";
         params.comments = this.dataObject.resultRemarks ? this.dataObject.resultRemarks : "";
 
@@ -2373,10 +2381,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         });
     }
 
-    checkSerialsForNcHoldStatusWorkflow(): Promise<void> {
-        return new Promise<void>(resolve => {
+    checkSerialsForNcHoldStatusWorkflow() {
             if (!this.domain.assignedSerialNumbers || this.domain.assignedSerialNumbers.length == 0) {
-                resolve();
+                return Promise.resolve([]);
             }
             let params: NcWorkflowHoldStatusRequestDTO = {
                 "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
@@ -2390,7 +2397,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             return this.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
             })
-        })
     }
 
     checkRemainingOpenQuantity(): boolean {

@@ -35,6 +35,7 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
     siteCodeList: string[];
     memoText: string;
     memoTextEdited: boolean;
+    processCodeMRUValues: string[];
 
     constructor () {
         super();
@@ -193,4 +194,5 @@ interface AmSpecificCriteriaQueryData {
     locationCode?: string;
     auditType?: string;
     orderBy?: string;
+    processCode?: string;
 }

@@ -10,7 +10,7 @@ import { RiWarningModule } from "./riReports/riWarning/riWarning.module";
 import {PartGroupToCommonRelationModule} from "./partGroupToCommonCrit/riPartGroupToCommonRelation.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartFamilyFindFormModule } from "../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
@@ -40,6 +40,7 @@ import { RIInventoryMasterModule } from "./receivingInspectionModals/RIInventory
 import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreate.module";
 import { InspectionLevelToLotQtyModule } from "./inspectionLevelToLotQty/inspectionLevelToLotQty.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
   imports: [
@@ -55,6 +56,7 @@ import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip
     GridModule,
     TipAttachmentBarModule,
     DxHtmlEditorModule,
+    DxTextBoxModule,
     PartNumberFindFormModule,
     ManufacturerFindFormModule,
     PartFamilyFindFormModule,
@@ -67,6 +69,7 @@ import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip
     DataSegmentFindFormModule,
     TraceableResultModule,
     TipEmailReportModule,
+    TipDownloadFileModule,
     UIRouterModule.forChild({
       states: [
         ReceivingInspectionState

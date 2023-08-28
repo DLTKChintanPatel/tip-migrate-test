@@ -45,6 +45,11 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
 
     ngOnInit(): void {
         super.onInit();
+        if ( this.userData.menuAccessMap.MDfrmProgramToProject953.accessType != "E" ) {
+            this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
+        }
     }
 
     ngOnDestroy(): void {

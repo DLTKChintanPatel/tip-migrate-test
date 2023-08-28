@@ -30,16 +30,16 @@ export class DmReleaseService {
         return this.angularDataService.saveOrUpdateDmNotifications(params).pipe(map(result => result.body));
     }
 
-    getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
+    getSerialAssignGridColumns(lang: Map<string, string>, readOnly: boolean): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
                 "dataField":    'approvalGroup',
                 "dataType":     'string',
                 "caption":      lang['APPROVAL_GROUP_LOGIN_ID'],
-                "allowEditing": true,
-                "cellTemplate": "approvalGroupLoginIdViewTemplate",
-                "editCellTemplate": "approvalGroupLoginIdEditTemplate"
+                "allowEditing": !readOnly,
+                "cellTemplate": readOnly? null: "approvalGroupLoginIdViewTemplate",
+                "editCellTemplate": readOnly? null: "approvalGroupLoginIdEditTemplate"
             },
             {
                 "alignment":    'center',
@@ -65,20 +65,20 @@ export class DmReleaseService {
             {
                 "alignment":    'center',
                 "dataField":    'docReviewDate',
-                "dataType":     'date',
+                "dataType":     'datetime',
                 "caption":      lang['DATE_DOCUMENT_VIEWED'],
                 "allowEditing": false
             },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'Status',
+            //     "dataType":     'string',
+            //     "caption":      lang['VIEWING_STATUS'],
+            //     "allowEditing": false
+            // },
             {
                 "alignment":    'center',
-                "dataField":    'Status',
-                "dataType":     'string',
-                "caption":      lang['VIEWING_STATUS'],
-                "allowEditing": false
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'revision',
+                "dataField":    'docRev',
                 "dataType":     'string',
                 "caption":      lang['DOCUMENT_REVISION'],
                 "allowEditing": false

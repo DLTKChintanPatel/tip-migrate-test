@@ -150,6 +150,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     externalScope: CharManagementFormView;
     expanded: boolean;
     isRequired: boolean;
+    dataLoading: boolean;
     @Output() onContentReady = new EventEmitter();
     constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
@@ -277,15 +278,18 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     setMemoAndAttachment() : void {
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.isViewOnly = this.readOnly;
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.isViewOnly = this.readOnly;
         this.visibleAttachmentSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpViewable', 0);
+        this.visibleAttachmentSettings.isViewOnly = this.readOnly;
         this.loadInstructionMemoText();
     }
 
     getAttachmentSettings() {
         this.visibleAttachmentSettings = {
-            isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A',
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
             moduleType:             "RI",
             canInsertAttachment:    false,
             maxAttachmentSize:      0,
@@ -299,8 +303,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             insertFileOnly:         true,
         };
         this.instructionAttachSettings = {
-            isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A',
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
             moduleType:             "RI",
             canInsertAttachment:    false,
             maxAttachmentSize:      0,
@@ -311,8 +315,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             viewingDoc:             false
         };
         this.dmTemplateAttachSettings = {
-            isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A',
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
             moduleType:             "RI",
             canInsertAttachment:    true,
             maxAttachmentSize:      0,
@@ -395,12 +399,18 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             }
             hideModal('#assetTypeModal');
         } else {
-            showModal('#assetTypeModal');
+            if(showOrHide == 'show') {
+                showModal("#assetTypeModal");
+            } else {
+                hideModal("#assetTypeModal");
+            }
         }
     }
 
     loadDataOnScreen (fromExternal?: boolean) {
         if ( this.domain.record ) {
+            let self = this;
+            this.dataLoading = true;
             this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
             this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
             this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
@@ -427,6 +437,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.readOnly = false;
                 }
             }
+            setTimeout(() => {
+                self.dataLoading = false;
+            }, 300);
         }
     }
 
@@ -456,8 +469,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.domain.record.dateExpires = null;
             this.domain.record.quantity = null;
             this.domain.record.quantityType = "";
-            this.domain.record.frequency = null;
-            this.domain.record.frequencyType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.frequency = null;
+                this.domain.record.frequencyType = "";
+            }
         } else if ( this.domain.record.periodType == "Q" ) {
             this.dateExpiresDisable = true;
             this.quantityDisable = false;
@@ -465,8 +480,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
             this.domain.record.dateExpires = null;
-            this.domain.record.quantity = null;
-            this.domain.record.quantityType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.quantity = null;
+                this.domain.record.quantityType = "";
+            }
             this.domain.record.frequency = null;
             this.domain.record.frequencyType = "";
         } else if ( this.domain.record.periodType == "E" ) {
@@ -475,9 +492,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.quantityTypeDisable = false;
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
-            this.domain.record.dateExpires = null;
-            this.domain.record.quantity = null;
-            this.domain.record.quantityType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.dateExpires = null;
+                this.domain.record.quantity = null;
+                this.domain.record.quantityType = "";
+            }
             this.domain.record.frequency = null;
             this.domain.record.frequencyType = "";
         }
@@ -502,14 +521,21 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     changeMeasurementReq () {
         if (this.domain.record.measurementReq == "T" || this.domain.record.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
+            if ( !this.dataLoading ) {
+                this.domain.record.minimumDecimalPrecision = null;
+                this.domain.record.gdtPrimary = null;
+                this.domain.record.units2 = null;
+            }
         } else {
             this.toleranceControlDisable = true;
-            this.domain.record.gdtPrimary = null;
-            this.domain.record.units2 = null;
-            this.domain.record.allowAttributeSpecs = 'F';
-            this.domain.record.minimumDecimalPrecision = null;
-            this.domain.record.machineCapable = 'F';
-            this.resetMachineData(this.domain.record);
+            if ( !this.dataLoading ) {
+                this.domain.record.gdtPrimary = null;
+                this.domain.record.units2 = null;
+                this.domain.record.allowAttributeSpecs = 'F';
+                this.domain.record.minimumDecimalPrecision = null;
+                this.domain.record.machineCapable = 'F';
+                this.resetMachineData(this.domain.record);
+            }
         }
     }
 
@@ -647,11 +673,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
         if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
         } else if ( this.domain.record.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -664,12 +688,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentQtyDisable = true;
         } else if ( this.domain.record.planCode == "1916" ) {
             if ( !this.domain.record.classification || !this.getFieldValue( "classCriticalityCode", this.domain.record.classification, "classification", this.classCodeList ) ) {
                 this.aqlDisable = true;
                 this.inspectionLevelDisable = true;
-                this.percentQtyDisable = true;
             } else {
                 let cls = this.domain.record.classification;
                 let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
@@ -678,24 +700,29 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     case 'Major':
                     case 'Critical':
                         this.aqlDisable = true;
-                        this.percentQtyDisable = true;
                         break;
                     default:
-                        this.aqlDisable = false;
-                        this.percentQtyDisable = false;
+                        this.aqlDisable = false
                         break;
                 }
             }
-        } else if ( this.domain.record.planCode == "AUTO") {
+        }
+
+        if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
+            this.percentQtyDisable = false;
+        } else {
             this.percentQtyDisable = true;
+            this.domain.record.percentQty = null;
         }
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( this.domain.record.measurementType == "A" ) {
-            this.domain.record.preloadQtyType = "1";
-        } else if ( this.domain.record.measurementType == "V" ) {
-            this.domain.record.preloadQtyType = "M";
+        if (!this.dataLoading) {
+            if ( this.domain.record.measurementType == "A" ) {
+                this.domain.record.preloadQtyType = "1";
+            } else if ( this.domain.record.measurementType == "V" ) {
+                this.domain.record.preloadQtyType = "M";
+            }
         }
     }
 
@@ -734,11 +761,13 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 .subscribe(data => {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.domain.memoText = data.memoHtml;
+                        this.dataLoading = true;
                         this.domain.record.instText = this.domain.memoText;
                     } else {
                         this.domain.memoText = "";
                         this.domain.record.instText = "";
                     }
+                    this.dataLoading = false;
                 });
         } else {
             this.domain.memoText = "";
@@ -941,7 +970,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     calculateToleranceFieldValues() {
-        if (this.domain.record) {
+        if (!this.dataLoading && this.domain.record) {
             switch ( this.domain.record.toleranceType ) {
                 case "B":
                     if (this.domain.record.target != null) {
@@ -1289,6 +1318,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             visible:     false,
             allowSearch: false
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
                 e.component.selectRowsByIndexes([ e.row.rowIndex ]);
@@ -1483,8 +1516,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     recordChanged(record: RiCriteria) {
         this.domain.record = record ?? {};
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || 
-            (!objectIsEmpty(record) && record.rstatus != 'A');
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+            || (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A')
+            || this.domain.record.businessUnit != this.userData.businessUnit;
         this.refreshDataOnFormView();
     }
 
@@ -1558,9 +1594,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     dataChanged() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
-        if (this.externalScope) {
-            this.externalScope.critRecordEdited = true;
+        if ( !this.dataLoading ) {
+            this.codeMaintenanceFormViewComponent.valueChanged();
+            if (this.externalScope) {
+                this.externalScope.critRecordEdited = true;
+            }
         }
     }
 }

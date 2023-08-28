@@ -4,5 +4,8 @@ import { AuditListComponent } from "./auditList.component";
 export const auditListState: Ng2StateDeclaration = {
     name: 'app.auditprocess.auditlist',
     url: '/auditlist',
-    component: AuditListComponent
+    component: AuditListComponent,
+    params: {
+        "data": null
+      }
 }

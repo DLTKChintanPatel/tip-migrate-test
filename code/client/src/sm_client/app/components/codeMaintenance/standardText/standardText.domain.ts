@@ -33,7 +33,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'MDfrmStandardText953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.standardtext", "STANDARD_TEXT");
         this.clear();

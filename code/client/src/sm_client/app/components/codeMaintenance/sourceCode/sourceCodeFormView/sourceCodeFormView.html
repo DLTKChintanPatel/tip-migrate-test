@@ -4,7 +4,7 @@
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].SOURCE_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.sourceCode" [disabled]='isSourceCodeFieldDisabled()'
+                <input id='sourceCodeFormView1' type="text" maxlength="10" class="form-control" [(ngModel)]="record.sourceCode" [disabled]='isSourceCodeFieldDisabled()'
                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].SOURCE_CODE, 'Source_Code', 'dfd7ce6f3740037a83b9461ecc4746b41ac257d849870a83430588f05aabe764:0')" />
             </div>
@@ -12,14 +12,14 @@
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.sourceDesc" [disabled]='isDescFieldDisabled()' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input id='sourceCodeFormView2' type="text" maxlength="40" class="form-control" [(ngModel)]="record.sourceDesc" [disabled]='isDescFieldDisabled()' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                        name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'dfd7ce6f3740037a83b9461ecc4746b41ac257d849870a83430588f05aabe764:1')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                <input id='sourceCodeFormView3' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'dfd7ce6f3740037a83b9461ecc4746b41ac257d849870a83430588f05aabe764:2')" />
             </div>
         </div>
@@ -27,7 +27,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none"
+                    <input id='sourceCodeFormView4' type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none"
                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'dfd7ce6f3740037a83b9461ecc4746b41ac257d849870a83430588f05aabe764:3')" />
                 </div>
             </div>
@@ -36,7 +36,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
+                    <input id='sourceCodeFormView5' type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'dfd7ce6f3740037a83b9461ecc4746b41ac257d849870a83430588f05aabe764:4')" />
                 </div>
             </div>

@@ -102,6 +102,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.isStatusViewOnly = true;
+        });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
@@ -166,6 +170,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 					} else if (data.isLocked && this.domain.lockedByOther) {
 						this.setIsStatusViewOnly(false);
 						if (data.lockedBy != this.userData.loginId) {
+                            this.isStatusViewOnly = true;
 							let warningMessage = generateRecordLockInfoMessage(this.vari, data);
 							this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						}
@@ -819,14 +824,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
                                     window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
                                     window.localStorage.setItem('approvalStatus', 'ACC');
-                                    window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk.toString());
-                                    window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder.toString());
+                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
+                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
                                     window.localStorage.setItem('revision', this.selectedRowData.revision);
                                     window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
                                     window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
                                     window.localStorage.setItem('userChanged', "true");
                                     window.localStorage.setItem('moduleName', 'NC');
-                                    window.localStorage.setItem('moduleSn', this.ncRecord.ncsn.toString());
+                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                     super.unlockNc(this.ncRecord.ncsn);
                                     window.open("../saml/login", '_blank');
@@ -1016,14 +1021,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
                                     window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
                                     window.localStorage.setItem('approvalStatus', 'REJ');
-                                    window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk.toString());
-                                    window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder.toString());
+                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
+                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
                                     window.localStorage.setItem('revision', this.selectedRowData.revision);
                                     window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
                                     window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
                                     window.localStorage.setItem('userChanged', "true");
                                     window.localStorage.setItem('moduleName', 'NC');
-                                    window.localStorage.setItem('moduleSn', this.ncRecord.ncsn.toString());
+                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
@@ -1166,6 +1171,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
+
+                    let goingToState = transitionInfo.goingToState;
+                    if(!this.checkBeforeGoingToTestInspection(goingToState)) {
+                        return false;
+                    }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";

@@ -27,10 +27,10 @@
             </div>
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowPrev()" title="First" (click)="moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowPrev()" title="Previous" (click)="movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-            <button class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowNext()" title="Next" (click)="moveNext()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-            <button class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowNext()" title="Last" (click)="moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='viewMonthlyResultsButton1' class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowPrev()" title="First" (click)="moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='viewMonthlyResultsButton2' class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowPrev()" title="Previous" (click)="movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+            <button id='viewMonthlyResultsButton3' class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowNext()" title="Next" (click)="moveNext()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+            <button id='viewMonthlyResultsButton4' class="btn btn-xs" [disabled]="!viewMonthlyResultsService.multipleSuppliers || !allowNext()" title="Last" (click)="moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
     </div>
     <div id="print-view-container">

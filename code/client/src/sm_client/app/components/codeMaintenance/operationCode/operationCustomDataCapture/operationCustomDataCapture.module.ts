@@ -14,24 +14,26 @@ import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/asset
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
+import {DxTextBoxModule} from "devextreme-angular";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      TipQaUiModule,
-      DataSegmentFindFormModule,
-      AssetNumberFindFormModule,
-      AssetFamilyFindFormModule,
-      TipUiSortableModule,
-      TipOperationUpdateFormModule,
-      UIRouterModule.forChild({
-        states: [
-            operationCustomDataCaptureState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        TipQaUiModule,
+        DataSegmentFindFormModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        TipUiSortableModule,
+        TipOperationUpdateFormModule,
+        UIRouterModule.forChild({
+            states: [
+                operationCustomDataCaptureState
+            ]
+        }),
+        DxTextBoxModule,
     ],
     declarations: [OperationCustomDataCaptureComponent]
   })

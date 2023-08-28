@@ -44,6 +44,7 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
 
         let columns: TipGridColumn[] = [
             {
+                "id":        'ncloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -51,18 +52,21 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'ncfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'nclastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'ncuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_NC_EMAIL_RECIPIENT,
@@ -78,6 +82,7 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'ncuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_NC_ESCALATION,
@@ -93,6 +98,7 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'ncappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -108,6 +114,7 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'ncwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -119,6 +126,7 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'ncdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -131,6 +139,7 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'ncbusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

@@ -26,18 +26,21 @@ export class InspectionlevellotqtyrelService {
     getLotQtyRelCurrentGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'inspectionlevellotqtyrelGrid1',
                 "alignment": 'center',
                 "dataField": 'codeLetter',
                 "caption":   lang.LOT_QUANTITY_CODE,
                 "dataType":  'string'
             },
             {
+				"id":	'inspectionlevellotqtyrelGrid2',
                 "alignment": 'center',
                 "dataField": 'lotSize',
                 "caption":   lang.LOT_QUANTITY,
                 "dataType":  'number',
             },
             {
+				"id":	'inspectionlevellotqtyrelGrid3',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

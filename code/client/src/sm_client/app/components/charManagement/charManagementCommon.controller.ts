@@ -428,7 +428,7 @@ export class CharManagementCommonController extends BaseComponentController {
             }
             this.selectGridRow(this.domain.currentRecordIndex);
         }
-        let dataGrid = this.domain.dataGrid.getGridInstance();
+        let dataGrid = this.domain.dataGrid ? this.domain.dataGrid.getGridInstance() : null;
         if (dataGrid) {
             dataGrid.refresh();
         }

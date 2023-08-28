@@ -104,7 +104,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     onInit() {
         super.onInit();
         this.currentStateName = this.stateInfoService.getCurrentState();
-        this.previousStateName = this.stateInfoService.getCurrentState();
+        this.previousStateName = this.stateInfoService.getPreviousState();
         this.domain.allAttachmentBarComponents = [];
         
         this.getPwadmin();
@@ -146,7 +146,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     setReassignButton(): void {
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false 
+        this.currentStateName = this.stateInfoService.getCurrentState();
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1 
+        && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly != true 
         && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
         && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }
@@ -478,7 +480,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     unlockCh(chsn: number, cleanup?: boolean): void {
         // if ( this.domain.lockedChsn != 0 ) {
-        if (chsn != 0) {
+        if (chsn != 0 && !this.domain.lockedByOther ) {
             let params: ChRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -739,6 +741,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(newChListRecord);
+            this.domain.selectedRows = [newChListRecord];
         }
     }
 
@@ -921,6 +924,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.isRequiredIconVisible = true;
 
         if (this.name == "chIdentification") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
@@ -929,6 +933,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
 
         if (this.domain.isFromChUIConfig) {
+            elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.domain.updateChType();
@@ -1208,6 +1213,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.lookUpUIElementById) {
             for (let value of this.lookUpUIElementById.values()) {
                 if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
                     if ( this.name == "chIdentification") {
                         if (value.orignalCanFlowOver != value.canFlowOver) {
                             value.orignalCanFlowOver = value.canFlowOver;
@@ -1462,6 +1471,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     reassignCh(event: ReassignFindFormReassignEvent): void {
+        this.domain.reassignFindFormComponent.unloadComponent();
         let chWhoResp: string = lodash.get(this, "chRecord.chWhoResp", null);
         let chsn: number = lodash.get(this, "chRecord.chsn", null);
         if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {

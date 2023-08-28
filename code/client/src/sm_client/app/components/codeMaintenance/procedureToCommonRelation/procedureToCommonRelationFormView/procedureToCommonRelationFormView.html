@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditCommCritRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='procedureToCommonRelationFormViewButton1' class="btn btn-md btn-sm btn-primary" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditCommCritRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                <button id='procedureToCommonRelationFormViewButton2' class="btn" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                     (click)="addCriteriaRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="relationDataEdited == true  || domain.viewOnly || disableDeleteButton || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.commDesc)"
+                <button id='procedureToCommonRelationFormViewButton3' class="btn" [disabled]="relationDataEdited == true  || domain.viewOnly || disableDeleteButton || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.commDesc)"
                     (click)="deleteCriteriaRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='procedureToCommonRelationFormViewButton4' class="btn" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="saveProcedureToCommonRelationClick()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='procedureToCommonRelationFormViewButton5' class="btn" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

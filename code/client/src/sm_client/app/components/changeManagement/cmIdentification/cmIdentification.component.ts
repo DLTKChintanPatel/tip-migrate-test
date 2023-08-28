@@ -37,6 +37,7 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 import { map } from "rxjs/operators";
+import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
@@ -666,6 +667,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.cmRecord.cmLn = selectedRow[0].poLine;
             this.cmRecord.releaseNum = selectedRow[0].releaseNum;
             this.cmRecord.cmPn = selectedRow[0].partNumber;
+            this.cmRecord.cmSupplier = selectedRow[0].supplier;
+            this.cmRecord.siteCode = selectedRow[0].siteCode;
+            this.updateSiteCode(false);
             this.loadPartNumberDetails(this.cmRecord.cmPn);
             this.dataModified();
             this.focusId = "cmPo";
@@ -784,6 +788,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.cmRecord.cmContract = selectedRow[0].contract;
             if (selectedRow[0].project) {
                 this.cmRecord.cmProject = selectedRow[0].project;
+                this.populateProjectRelatedFields(selectedRow[0]);
             }
             this.dataModified();
             this.focusId = "cmContract";
@@ -826,7 +831,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    populateProjectRelatedFields(projectRowData): void {
+    populateProjectRelatedFields(projectRowData: GProject): void {
         if (this.cmRecord) {
             this.cmRecord.cmPriority = projectRowData.priorityRating;
             this.cmRecord.cmProjectDesc =  projectRowData.projectDesc;
@@ -1782,7 +1787,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.cmTypeDomain.isScreenReadOnly;
                     }
                 });
         }

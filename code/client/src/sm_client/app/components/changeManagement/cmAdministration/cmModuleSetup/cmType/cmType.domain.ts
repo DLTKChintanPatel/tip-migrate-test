@@ -36,6 +36,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     isCommentsUpdated: boolean;
     comments: string;
     isStyleEngineering: boolean;
+    dmNumberReadOnly: boolean = false;
     localizationService: LocalizationService;
     allAttachmentBars: TipAttachmentBarComponent[];
 
@@ -197,7 +198,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "reqChangeDesc":             "T",
             "reqChangeEffectivity":      "T",
             "reqChangePriority":         "T",
-            "reqDmNumber":               "T",
+            "reqDmNumber":               "F",
             "reqReasonForChange":        "T",
             "alwVdFromNew":              "T",
             "alwVdFromWp":               "T",

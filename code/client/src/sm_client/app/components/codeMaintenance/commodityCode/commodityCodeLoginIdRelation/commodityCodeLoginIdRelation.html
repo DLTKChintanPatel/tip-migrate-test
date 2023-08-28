@@ -4,12 +4,12 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="this.relationDataEdit || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="this.relationDataEdit || screenIsViewOnly || !selectedRelationKey" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" 
+                <button id='commodityCodeLoginIdRelationButton1' class="btn" title="New" [disabled]="this.relationDataEdit || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='commodityCodeLoginIdRelationButton2' class="btn" title="Delete" [disabled]="this.relationDataEdit || screenIsViewOnly || !selectedRelationKey" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='commodityCodeLoginIdRelationButton3' class="btn" title="Save" 
                 [disabled]="!relationDataEdit || screenIsViewOnly"
                 (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" 
+                <button id='commodityCodeLoginIdRelationButton4' class="btn" title="Cancel" 
                 [disabled]="!relationDataEdit || screenIsViewOnly"
                 (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
@@ -36,7 +36,7 @@
 <ng-template #loginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.loginId}}
-        <i *ngIf="!screenIsViewONly"
+        <i *ngIf="!screenIsViewOnly"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openLoginIdFindForm(options.rowIndex)">
         </i>

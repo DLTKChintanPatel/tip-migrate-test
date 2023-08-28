@@ -36,6 +36,7 @@ import $log from 'hlog';
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -531,11 +532,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
+                if(data && data.rskData) {
+                    this.setDomainRskDataAndRecord(data.rskData);
+                }
                 this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
                     .then(() => {
+                        this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
                         if (rskRecordParams.isCreating) {
                             this.navigateToProcessing();
                         } else {
@@ -632,7 +636,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
-                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "}));
+                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
                 });
         }
     }
@@ -706,8 +710,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.doFocus();
     }
 
-    partInfoFromItemMaster(rec): void {
+    partInfoFromItemMaster(rec: GItemMaster): void {
         if (this.rskRecord && rec) {
+            if (this.rskRecord.rskDrawNum !== rec.drawingNumber) {
+                this.rskRecord.rskDrawRev = "";
+            }
             this.rskRecord.rskPn = rec.partNumber;
             this.rskRecord.partDescription = rec.partDesc;
             this.rskRecord.rskPnRev = rec.partRevision;
@@ -1463,7 +1470,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "drawRedBorder":           false,
                 "dataSource":              this.rskRecord,
                 "bindValue":               "rskDrawNum",
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngChangeEvent":           this.rskDrawNumModified.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1656,9 +1663,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly;
                     }
                 });
         }
+    }
+
+    rskDrawNumModified(): void {
+        this.rskRecord.rskDrawRev = "";
+        this.dataModified();
     }
 }

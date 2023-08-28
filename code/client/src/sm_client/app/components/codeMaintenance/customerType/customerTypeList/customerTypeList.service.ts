@@ -13,26 +13,31 @@ export class CustomerTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn>= [
             {
+				"id":	'customerTypeListGrid1',
                 alignment: 'center',
                 dataField: 'customerType',
                 caption:   lang['CUSTOMER_TYPE']
             },
             {
+				"id":	'customerTypeListGrid2',
                 alignment: 'center',
                 dataField: 'customerTypeDesc',
                 caption:   lang['DESCRIPTION']
             },
             {
+				"id":	'customerTypeListGrid3',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption:   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'customerTypeListGrid4',
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption:   lang['REVISED_BY']
             },
             {
+				"id":	'customerTypeListGrid5',
                 alignment: 'center',
                 dataType:  'date',
                 dataField: 'dateRevised',

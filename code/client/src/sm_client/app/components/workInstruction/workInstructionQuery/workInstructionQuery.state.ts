@@ -7,6 +7,7 @@ export const workInstructionQueryState: Ng2StateDeclaration = {
   url: "/workInstructionQuery",
   component: WorkInstructionQueryComponent,
   params: {
-    module: null
+    module: null,
+    data: null
   }
 };

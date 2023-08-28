@@ -18,8 +18,8 @@
             </div>
             <div class="pull-right">
                 <div class="col-md-8 col-sm-12">
-                    <dx-check-box [(value)]="record.printOneReportForEachSerial" text="{{vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix"></dx-check-box>
-                    <button class="btn btn-md  btn-primary" (click)="processReport()">{{ vari[0].OK }}</button>
+                    <dx-check-box id='workOrderTravellerCheckbox1' [(value)]="record.printOneReportForEachSerial" text="{{vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix"></dx-check-box>
+                    <button id='workOrderTravellerButton1' class="btn btn-md  btn-primary" (click)="processReport()">{{ vari[0].OK }}</button>
                 </div>
             </div>
         </div>
@@ -28,7 +28,7 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="serial">{{vari[0].SERIAL_NUMBER}}</label>
-                        <input class="form-control input-sm" [(ngModel)]="record.serialNmber" maxlength="50" capitalize="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:0')" >
+                        <input id='workOrderTraveller1' class="form-control input-sm" [(ngModel)]="record.serialNmber" maxlength="50" capitalize="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:0')" >
                     </div>
                     <div class="col-sm-6 text-right" style="color:red">
                         <label>{{vari[0].AT_LEAST_ONE_CRITERIA_ENTER_NEEDED}}</label>
@@ -56,7 +56,7 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="partrevision">{{vari[0].PART_REVISION}}</label>
-                        <input class="form-control input-sm" maxlength="20" [(ngModel)]="record.partRevision" capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:2')">
+                        <input id='workOrderTraveller2' class="form-control input-sm" maxlength="20" [(ngModel)]="record.partRevision" capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:2')">
                     </div>
                     <div class="col-sm-6">
                         <label style="margin-right: 8px;" class="switch">
@@ -69,7 +69,7 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="workorder">{{vari[0].WORK_ORDER}}</label>
-                        <input class="form-control input-sm" list="workOrderMRUList" maxlength="50" capitalize="true" [(ngModel)]="record.workOrder" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:3')">
+                        <input id='workOrderTraveller3' class="form-control input-sm" list="workOrderMRUList" maxlength="50" capitalize="true" [(ngModel)]="record.workOrder" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:3')">
                             <datalist id="workOrderMRUList">
                                 <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -86,24 +86,38 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="workcenter">{{vari[0].WORK_CENTER}}</label>
-                        <input class="form-control input-sm" list="workCenterMRUList" maxlength="50" capitalize="true" [(ngModel)]="record.workCenter" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:4')">
+                        <input id='workOrderTraveller4' class="form-control input-sm" list="workCenterMRUList" maxlength="50" capitalize="true" [(ngModel)]="record.workCenter" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:4')">
                         <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="workCenterMRUList">
                             <option *ngFor="let mruData of workCenterMRUValues" value="{{mruData}}"></option>
                         </datalist>
                     </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="project">{{vari[0].PROJECT}}</label>
-                        <input class="form-control input-sm" maxlength="50" capitalize="true" [(ngModel)]="record.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:5')">
+                        <input id='workOrderTraveller5' class="form-control input-sm" maxlength="50" capitalize="true" [(ngModel)]="record.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:5')">
                         <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [(ngModel)]="printRelatedAttachmentsAndLinkedDm" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="templateRouteCodeUsed">{{vari[0].ROUTING_TEMPLATE_USED}}</label>
-                        <input class="form-control input-sm" maxlength="50" capitalize="true" [(ngModel)]="record.templateRouteCodeUsed" >
+                        <input id='workOrderTraveller6' class="form-control input-sm" maxlength="50" capitalize="true" [(ngModel)]="record.templateRouteCodeUsed" >
                         <span (click)="openRouteCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

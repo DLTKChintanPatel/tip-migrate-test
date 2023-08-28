@@ -1,0 +1,127 @@
+
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-12">
+            <h4>{{ vari[0].SERIAL_NUMBER_ASSIGNMENTS }}</h4>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <div id="navBar">
+                <button id='serialNumAssignmentsButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton4' class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='serialNumAssignmentsButton5' class="btn" title="New" (click)="createNewRecord()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='serialNumAssignmentsButton6' class="btn" title="Delete" (click)="deleteWarning()"  [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='serialNumAssignmentsButton7' class="btn" title="Save" (click)="saveDataToDb(false)" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='serialNumAssignmentsButton8' class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button id='serialNumAssignmentsButton9' class="btn" title="Cancel" (click)="modifyKeyDataPrompt()" [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" >{{ vari[0].MODIFY_KEY_DATA }}</button>                      
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="serialNumAssignmentsList" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.serialnumassignments.serialnumassignmentsquery" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].QUERY}}
+            </a>
+        </li>
+         <li id="serialNumAssignmentsList" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_2" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.serialnumassignments.serialnumassignmentslist" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].LIST}}
+            </a>
+        </li>
+       <li id="serialNumAssignmentsFormView" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_3" attr.title="{{vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" uiSref="app.serialnumassignments.serialnumassignmentsformview" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].FORM_VIEW}}
+            </a>
+        </li>
+        <li id="serialNumAssignmentsTransList" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_3" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" uiSref="app.serialnumassignments.serialnumassignmentstransactions" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].TRANSACTIONS}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
+
+<!-- Modify Key Data -->
+<div class="modal" id="modifyKeyData" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].MODIFY_KEY_DATA}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4">
+                        <label>{{vari[0].SERIAL_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input id='serialNumAssignments1' type="text" class="form-control" [(ngModel)]="newSn" (ngModelChange)="recordChanged('S',newSn)" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:0')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4">
+                        <label>{{vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-8 has-feedback">
+                        <input id='serialNumAssignments2' type="text" list="partNumberMRUList" class="form-control" [(ngModel)]="newPn" (ngModelChange)="recordChanged('P',newPn)" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:1')" >
+                        <datalist id="partNumberMRUList">
+                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
+                        <span (click)="openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4">
+                        <label>{{vari[0].WORK_ORDER}}</label>
+                    </div>
+                    <div class="col-md-8 has-feedback">
+                        <input id='serialNumAssignments3' type="text" list="workOrderMRUList" class="form-control" [(ngModel)]="newWo" (ngModelChange)="recordChanged('W',newWo)" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:2')" >
+                        <datalist id="workOrderMRUList">
+                            <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                        </datalist>
+                        <span (click)="openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-12"> 
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}">{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}</legend>
+                            <dx-html-editor id='serialNumAssignmentsHTMLEditor1' #modifyCommentContainer
+                                [(value)]="modifyComment"
+                                [readOnly]="!valueChanged"
+                                [disabled]="false"
+                                [height]="300"
+                            >
+                            </dx-html-editor>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='serialNumAssignmentsButton10' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='serialNumAssignmentsButton11' type="button" class="btn btn-primary" [disabled]="!newSn || !newPn || !newWo || !valueChanged" (click)="performModifyKeyData()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-work-order-find-form
+    [lang]="vari[0]" (onOkClicked)="domain.selectWorkOrderFind($event)" *ngIf="domain.workOrderFindForm.componentLoaded">
+</tip-work-order-find-form>
+
+<tip-part-number-find-form
+    [lang]="vari[0]" (onOkClicked)="domain.partNumberFindFormGridClickOK($event)" *ngIf="domain.partNumberFindForm.componentLoaded">
+</tip-part-number-find-form>
+
+

@@ -11,6 +11,7 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { FindFormRouteCodeRequestDTO } from '../../../../common/dataservice/dto/findFormRouteCodeRequestDTO.model';
 import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';
 import { RouteCodeDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeDTO.model';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 
 @Component({
   selector: 'tip-route-code-find-form',
@@ -70,13 +71,14 @@ export class RouteCodeFindFormComponent implements OnInit {
         this.relationGridInfo = {
             "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridRelationColumns(), 
-                                            this.multiSelect, undefined),
+                                            this.multiSelect),
             "gridData":         []
         }
     }
 
     setRouteCodeRowData(data) {
         this.routeCodeRowData = data;
+        this.loadRouteCodeStepOperations();
     }
 
     getGridListColumns() {
@@ -411,6 +413,10 @@ export class RouteCodeFindFormComponent implements OnInit {
 
     isOkDisable() {
         return !(this.listGridInfo?.gridData?.length > 0);
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }
 

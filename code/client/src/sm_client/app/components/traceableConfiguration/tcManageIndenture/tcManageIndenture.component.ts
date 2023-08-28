@@ -62,6 +62,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     includeBatchData: boolean;
     includeInstructions: boolean;
     includeTimeCharges: boolean;
+    printRelatedAttachments: boolean;
+    printRelatedAttachmentsAndLinkedDm: boolean;
     snSetup: SnSetupDTO;
     traceableItemsOnly: boolean;
     tcManageIndentureTabUrlMap: Map<string, string>;
@@ -577,29 +579,31 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             return;
         }
         let params: TraceableConfigurationReportRequestDTO = {
-            "traceableIndenturedTreeView": this.tcIndenturedGridList,
-            "upperLevelRecord":            this.domain.tcSelectedRow,
-            "selectedIndenturedRecord":    this.domain.manageIndenturedSelectedRow,
-            "generateCH":                  this.printEvaluateFields.ch,
-            "generateCA":                  this.printEvaluateFields.ca,
-            "generateIP":                  this.printEvaluateFields.ip,
-            "generateNC":                  this.printEvaluateFields.nc,
-            "generateRI":                  this.printEvaluateFields.ri,
-            "businessUnit":                this.userData.businessUnit,
-            "includeBatchData":            this.includeBatchData,
-            "includeInstructions":         this.includeInstructions,
-            "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false,
-            "lowerLevelCustomElementIds":  this.domain.lowerLevelCustomElementIds,
-            "upperLevelCustomElementIds":  this.domain.upperLevelCustomElementIds,
-            "includeWoTravelerReport":     this.doesUserHaveSfeLicense()
+            "traceableIndenturedTreeView":        this.tcIndenturedGridList,
+            "upperLevelRecord":                   this.domain.tcSelectedRow,
+            "selectedIndenturedRecord":           this.domain.manageIndenturedSelectedRow,
+            "generateCH":                         this.printEvaluateFields.ch,
+            "generateCA":                         this.printEvaluateFields.ca,
+            "generateIP":                         this.printEvaluateFields.ip,
+            "generateNC":                         this.printEvaluateFields.nc,
+            "generateRI":                         this.printEvaluateFields.ri,
+            "businessUnit":                       this.userData.businessUnit,
+            "includeBatchData":                   this.includeBatchData,
+            "includeInstructions":                this.includeInstructions,
+            "includeTimeCharges":                 this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false,
+            "lowerLevelCustomElementIds":         this.domain.lowerLevelCustomElementIds,
+            "upperLevelCustomElementIds":         this.domain.upperLevelCustomElementIds,
+            "includeWoTravelerReport":            this.doesUserHaveSfeLicense(),
+            "printRelatedAttachments":            this.printRelatedAttachments,   
+            "printRelatedAttachmentsAndLinkedDm": this.printRelatedAttachmentsAndLinkedDm
         };
         this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'tc/traceableConfigurationPrintFunction', fields: params}, null, true);
     }
 
     updateLocalStorage(): void {
         window.localStorage.setItem('includeBatchData', this.includeBatchData == false ? "false" : "true");
-        window.localStorage.setItem('includeInstructions', this.includeInstructions== false ? "false" : "true");
-        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges== false ? "false" : "true");
+        window.localStorage.setItem('includeInstructions', this.includeInstructions == false ? "false" : "true");
+        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges == false ? "false" : "true");
     }
 
     disablePrintButton(): boolean {

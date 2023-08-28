@@ -13,7 +13,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTrackingReportRequestDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
@@ -30,6 +30,7 @@ import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/rea
 import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
 	selector: 'fme-tracking-report',
@@ -124,16 +125,6 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
 
     activate() {
         this.record = {};
-        this.resetFields();
-        this.fmeTypes = [];
-        this.getFmeTypes().then((success) => {
-            if(success) {
-                this.fmeTypes = lodash.cloneDeep(this.domain.activeFmeTypes);
-                this.record.fmeType = lodash.cloneDeep(this.fmeTypes);
-                this.includeExcludeInactiveFmeTypes();
-            }
-        });
-
         this.fmeStatuses = [
             { "value": 'NEW', "text": this.vari[0].FME_NEW_MULTI_SELECT },
             { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
@@ -142,9 +133,14 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
             { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
         ];
 
-        this.record.fmeStatus = [];
-        this.fmeStatuses.forEach((status) => {
-            this.record.fmeStatus.push(status.value);
+        this.resetFields();
+        this.fmeTypes = [];
+        this.getFmeTypes().then((success) => {
+            if(success) {
+                this.fmeTypes = lodash.cloneDeep(this.domain.activeFmeTypes);
+                this.record.fmeType = lodash.cloneDeep(this.fmeTypes);
+                this.includeExcludeInactiveFmeTypes();
+            }
         });
     }
 
@@ -445,6 +441,18 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
     productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
             this.record.productGroup = selectedRow[0].productGroup;
+        }
+    }
+
+    loadPartNumberDetails(partNumber: string): void {
+        if (lodash.size(partNumber)) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+           this.fmeTrackingReportService.getItemMaster(params).subscribe(data => {
+                this.record.partBuyer = data?.itemMaster?.partBuyer;
+            });
         }
     }
 }

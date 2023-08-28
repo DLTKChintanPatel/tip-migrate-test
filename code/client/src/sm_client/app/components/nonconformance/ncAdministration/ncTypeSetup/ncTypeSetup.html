@@ -5,14 +5,14 @@
                 <h4 class="col-xs-3">{{vari[0].NC_TYPE_SETUP}}</h4>
                 <div class="col-xs-9">
                     <div class="pull-right">
-                        <button class="btn" title="Beginning" [disabled]="!allowPrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" [disabled]="domain.createNewDisable || isLanguageEdited() || domain.screenIsViewOnly" (click)="createNewNcType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="domain.deleteDisable || isLanguageEdited() || domain.ncTypeListGridData.length == 0 || domain.screenIsViewOnly || !domain.ncType || !(domain.ncType.ncTypePk >0)" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                        <button id='ncTypeSetupButton1' class="btn" title="Beginning" [disabled]="!allowPrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='ncTypeSetupButton2' class="btn" title="Back" [disabled]="!allowPrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='ncTypeSetupButton3' class="btn" title="Forward" [disabled]="!allowNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='ncTypeSetupButton4' class="btn" title="End" [disabled]="!allowNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='ncTypeSetupButton5' class="btn" title="New" [disabled]="domain.createNewDisable || isLanguageEdited() || domain.screenIsViewOnly" (click)="createNewNcType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='ncTypeSetupButton6' class="btn" title="Delete" [disabled]="domain.deleteDisable || isLanguageEdited() || domain.ncTypeListGridData.length == 0 || domain.screenIsViewOnly || !domain.ncType || !(domain.ncType.ncTypePk >0)" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='ncTypeSetupButton7' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='ncTypeSetupButton8' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                     </div>
                 </div>
                 <div class="col-xs-12">
@@ -20,11 +20,11 @@
                         <label>{{vari[0].NC_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
-                        <input type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeCode" name="none" autocomplete="off"
+                        <input id='ncTypeSetup1' type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeCode" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:0')" />
                     </div>
                     <div class="col-xs-8">
-                        <input type="text" class="col-xs-6 form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="true" name="none" autocomplete="off"
+                        <input id='ncTypeSetup2' type="text" class="col-xs-6 form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:1')" />
                     </div>
                 </div>

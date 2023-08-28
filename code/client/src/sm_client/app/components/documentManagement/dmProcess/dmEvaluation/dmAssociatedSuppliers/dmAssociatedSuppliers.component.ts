@@ -76,6 +76,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+
+        super.recordLockCheck();
     }
 
     ngAfterViewInit(): void {
@@ -133,6 +135,16 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                     e.row.data.supplier = args.value;
                     this.domain.relationDataEdited = true;
                 };
+            }else if(e.dataField == 'notification'){
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    if(args.value == true){
+                        e.row.data.notification = 'T';
+                    }else{
+                        e.row.data.notification = 'F';
+                    }
+                    this.domain.relationDataEdited = true;
+                };
             }
         };
 
@@ -180,18 +192,39 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this.domain.relationDataEdited = false;
     }
 
+    isDuplicateAssociatedSupplier(selectedRelationIndex: number): boolean {
+        /**
+         ** this function was added here to handle the case when
+         ** user tries to modify an existing record into duplicate of another existing relation
+         */
+        let nRelation = this.gridData.length;
+        for(let idx=0; idx<nRelation; idx++){
+            if(idx==selectedRelationIndex){
+                continue;
+            }
+            if(this.gridData[idx].supplier==this.gridData[selectedRelationIndex].supplier && this.gridData[idx].siteCode==this.gridData[selectedRelationIndex].siteCode){
+                return true;
+            }
+        }
+        return false;
+    }
+
     saveRelationChanges(): void {
+        if(this.isDuplicateAssociatedSupplier(this.selectedRelationIndex)){
+            this.showWarningMessage("DUPLICATE_SUPPLIER");
+            return;
+        }
+
         let dataToSave = [];
         if (this.gridData.length > 0) {
-            let new_record_Index = this.gridData.length - 1;
             let param_A: GDmVendorRel = {
-                "GDmVendorRelPk":   this.gridData[new_record_Index].GDmVendorRelPk ? this.gridData[new_record_Index].GDmVendorRelPk : 0,
-                "dmsn":             this.gridData[new_record_Index].dmsn ? this.gridData[new_record_Index].dmsn : 0,
-                "supplier":         this.gridData[new_record_Index].supplier,
-                "siteCode":         this.gridData[new_record_Index].siteCode,
+                "GDmVendorRelPk":   this.gridData[this.selectedRelationIndex].GDmVendorRelPk ? this.gridData[this.selectedRelationIndex].GDmVendorRelPk : 0,
+                "dmsn":             this.gridData[this.selectedRelationIndex].dmsn ? this.gridData[this.selectedRelationIndex].dmsn : 0,
+                "supplier":         this.gridData[this.selectedRelationIndex].supplier,
+                "siteCode":         this.gridData[this.selectedRelationIndex].siteCode,
                 "businessUnit":     this.userData.businessUnit,
-                "dmsnBusinessUnit": this.gridData[new_record_Index].businessUnit,
-                "notification":     this.gridData[new_record_Index].notification
+                "dmsnBusinessUnit": this.gridData[this.selectedRelationIndex].businessUnit,
+                "notification":     this.gridData[this.selectedRelationIndex].notification
             };
             dataToSave.push(param_A);
         }
@@ -334,6 +367,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this.gridData[this.selectedRelationIndex].supplier = selectedRow[0].supplierNumber;
         this.gridData[this.selectedRelationIndex].siteCode = selectedRow[0].siteCode;
         this.gridData[this.selectedRelationIndex].srCategory = selectedRow[0].srCategory;
+        this.gridData[this.selectedRelationIndex].vname = selectedRow[0].vName;
+        this.gridData[this.selectedRelationIndex].vtype = selectedRow[0].vType;
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.refresh();
         this.domain.relationDataEdited = true;

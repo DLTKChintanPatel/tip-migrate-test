@@ -8,6 +8,7 @@ import { TmSetupCommentsModule } from "./tmSetupComments/tmSetupComments.module"
 import { TmSetupEscalationModule } from "./tmSetupEscalation/tmSetupEscalation.module";
 import { TmSetupListModule } from "./tmSetupList/tmSetupList.module";
 import { TmSetupValidationModule } from "./tmSetupValidation/tmSetupValidation.module";
+import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import { TmSetupValidationModule } from "./tmSetupValidation/tmSetupValidation.m
         TmSetupListModule,
         TmSetupEscalationModule,
         TmSetupCommentsModule,
+        DownloadModuleTypeSettingsModule,
         UIRouterModule.forChild({
             states: [
                 tmSetupState

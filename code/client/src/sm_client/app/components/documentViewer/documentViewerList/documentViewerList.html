@@ -3,7 +3,7 @@
     <div beforeGrid class="container-fluid white-bk">
         <div class="row">
             <div class="col-lg-3 col-md-4 col-sm-12">
-                <button type="button" class="btn btn-primary" (click)="viewDocFamily()" attr.title="{{vari[0].VIEW_DOC_FAMILY}}">
+                <button id='documentViewerListButton1' type="button" class="btn btn-primary" (click)="viewDocFamily()" attr.title="{{vari[0].VIEW_DOC_FAMILY}}">
                     <span class="fa fa-file-o"></span> {{vari[0].VIEW_DOC_FAMILY}}</button>
             </div>
             <div class="col-lg-6 col-md-6 col-sm-12">
@@ -11,7 +11,7 @@
             </div>
             <div class="col-lg-3 col-md-4 col-sm-12">
                 <div class="pull-right">
-                    <button class="btn" title="{{vari[0].DOWNLOAD}}" (click)="printReportHeader()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='documentViewerListButton2' class="btn" title="{{vari[0].DOWNLOAD}}" (click)="printReportHeader()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
         </div>
@@ -59,7 +59,7 @@
                     <div class="modal-footer">
                         <div class="row">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-primary" style="margin-right: 15px;" data-dismiss="modal"
+                                <button id='documentViewerListButton3' type="button" class="btn btn-primary" style="margin-right: 15px;" data-dismiss="modal"
                                     attr.title="{{vari[0].OK}}">
                                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                                 </button>

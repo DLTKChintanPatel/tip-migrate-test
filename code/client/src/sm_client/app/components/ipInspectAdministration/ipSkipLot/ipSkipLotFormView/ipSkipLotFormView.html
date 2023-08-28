@@ -19,14 +19,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" [attr.title]="vari[0].OPERATION_CODE">{{vari[0].OPERATION_CODE}}</label>
-                        <input type="text" class="form-control uppercase" [(ngModel)]="record.operationCode" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" [disabled]="!domain.newRecord" maxlength="15" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code')" />
+                        <input id='ipSkipLotFormView1' type="text" class="form-control uppercase" [(ngModel)]="record.operationCode" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" [disabled]="!domain.newRecord" maxlength="15" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code')" />
                         <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" [attr.title]="vari[0].PART_REVISION">{{vari[0].PART_REVISION}}</label>
-                        <input type="text" class="form-control uppercase" [disabled]="!domain.newRecord || domain.ipGlobalSetup.ignorePartRev == 'T'" [(ngModel)]="record.partRevision" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" maxlength="20" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')" />
+                        <input id='ipSkipLotFormView2' type="text" class="form-control uppercase" [disabled]="!domain.newRecord || domain.ipGlobalSetup.ignorePartRev == 'T'" [(ngModel)]="record.partRevision" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" maxlength="20" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')" />
                     </div>
                 </div>
                 <br>
@@ -59,25 +59,25 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].LOTS_SKIPPED">{{vari[0].LOTS_SKIPPED}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.currentSkipped" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOTS_SKIPPED, 'Lot_Skipped')" />
+                                <input id='ipSkipLotFormView3' type="number" class="form-control uppercase" [(ngModel)]="record.currentSkipped" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOTS_SKIPPED, 'Lot_Skipped')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].QUALIFICATION_LOTS">{{vari[0].QUALIFICATION_LOTS}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.qualLotsCompl" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUALIFICATION_LOTS, 'Qualification_Lots')" />
+                                <input id='ipSkipLotFormView4' type="number" class="form-control uppercase" [(ngModel)]="record.qualLotsCompl" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUALIFICATION_LOTS, 'Qualification_Lots')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_LAST_SKIPPED">{{vari[0].DATE_LAST_SKIPPED}}</label>
-                                <input type="date" class="form-control uppercase" [(ngModel)]="record.lastSkipDate"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped')" />
+                                <input id='ipSkipLotFormView5' type="text" class="form-control" [(ngModel)]="record.lastSkipDate"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_LAST_INSPECTED">{{vari[0].DATE_LAST_INSPECTED}}</label>
-                                <input type="date" class="form-control uppercase" [(ngModel)]="record.lastInspection" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')" />
+                                <input id='ipSkipLotFormView6' type="text" class="form-control" [(ngModel)]="record.lastInspection" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')" />
                             </div>
                         </div>
                     </fieldset>
@@ -88,19 +88,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].NUMBER_OF_LOTS_TO_SKIP">{{vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.lotsSkipped" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" />
+                                <input id='ipSkipLotFormView7' type="number" class="form-control uppercase" [(ngModel)]="record.lotsSkipped" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].QUALIFYING_LOTS_REQUESTED">{{vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.qualLotsReq" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
+                                <input id='ipSkipLotFormView8' type="number" class="form-control uppercase" [(ngModel)]="record.qualLotsReq" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].OVERRIDE_NUMBER_OF_DAYS">{{vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="number" class="form-control uppercase" [(ngModel)]="record.overrideDays" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
+                                <input id='ipSkipLotFormView9' type="number" class="form-control uppercase" [(ngModel)]="record.overrideDays" name="none" autocomplete="off" [disabled]="domain.isScreenReadOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
                             </div>
                         </div>
                     </fieldset>
@@ -118,22 +118,22 @@
                         <div class="row">
                             <div class="col-md-7">
                                 <label class="wrap-lablel" [attr.title]="vari[0].REVISION">{{vari[0].REVISION}}</label>
-                                <input type="number" class="form-control" [(ngModel)]="record.revision" (focus)="helpModalListener(vari[0].REVISION, 'Revision')" readonly name="none" autocomplete="off">
+                                <input id='ipSkipLotFormView10' type="number" class="form-control" [(ngModel)]="record.revision" (focus)="helpModalListener(vari[0].REVISION, 'Revision')" readonly name="none" autocomplete="off">
                             </div>
                             <div class="col-md-5">
-                                <button class="btn btn-md btn-primary" (click)="openAuditTrailModal()" [disabled]="disableAuditTrail()" style="margin-top:19px;">{{vari[0].AUDIT_TRAIL}}</button>
+                                <button id='ipSkipLotFormViewButton1' class="btn btn-md btn-primary" (click)="openAuditTrailModal()" [disabled]="disableAuditTrail()" style="margin-top:19px;">{{vari[0].AUDIT_TRAIL}}</button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                                <input type="datetime-local" class="form-control" [(ngModel)]="record.dateModified" (focus)="helpModalListener(vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised_Or_Date_Reviewed')" readonly name="none" autocomplete="off">
+                                <input id='ipSkipLotFormView11' type="text" class="form-control" [(ngModel)]="record.dateModified" (focus)="helpModalListener(vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised_Or_Date_Reviewed')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="record.whoModified" (focus)="helpModalListener(vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By_Or_Reviewed_By')" readonly name="none" autocomplete="off">
+                                <input id='ipSkipLotFormView12' type="text" class="form-control" [(ngModel)]="record.whoModified" (focus)="helpModalListener(vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By_Or_Reviewed_By')" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                     </fieldset>
@@ -165,7 +165,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ipSkipLotFormViewButton2' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

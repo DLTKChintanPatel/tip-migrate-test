@@ -169,7 +169,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
@@ -185,7 +185,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
@@ -211,9 +211,9 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     navigationToIpSpecificCriteriaTab() {
         if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' );
+            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' , {}, { "reload": 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist'  } );
         } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist');
+            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist', {}, { "reload": 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist' } );
         }
     }
 
@@ -272,27 +272,27 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     getWoStepRelation ( req ) {
-        let deferred = $.Deferred();
-        let params = {
-            "workOrder":    req.workOrder,
-            // "routeRev":     req.routeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
-            .subscribe( data => {
-                $log.info( 'operationList: ', data );
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
-                    deferred.reject(false);
-                } else {
-                    this.domain.workInstructions.opListGridData = data.woOpStepList;
-                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
-                    deferred.resolve(true);
-                }
-            } );
-        return deferred.promise;
+        return new Promise<boolean>((resolve, reject) => {
+            let params = {
+                "workOrder":    req.workOrder,
+                // "routeRev":     req.routeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+    
+            this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
+                .subscribe( data => {
+                    $log.info( 'operationList: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        showModal( '#generalWorkInstructionWarningModal' );
+                        reject(false);
+                    } else {
+                        this.domain.workInstructions.opListGridData = data.woOpStepList;
+                        this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                        resolve(true);
+                    }
+                } );
+        });
     }
 
     getWorkOrderSpecificInstructionList(selectedRecord) {
@@ -313,6 +313,37 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                     this.domain.workInstructions.specificInstructionList = data.specInstructionList;
                 }
             } );
+    }
+
+    
+
+    getRoutingStepRelation ( req ) {
+        return new Promise<void>((resolve, reject) => {
+            let params = {
+                "businessUnit":      this.userData.businessUnit,
+                "routeCode":         req.routeCode,
+                // "routeRev":             req.routeRev,
+                "routeNumber":       req.routeNumber,
+                "routingSequenceId": req.routingSequenceId,
+                "planNumber":        req.planNumber,
+                "planRevision":      req.planRevision,
+                "mrpRouteRev":       req.mrpRouteRev
+            };
+            this.angularDataService.getRoutingStepRelation(params)
+                .subscribe( data => {
+                    $log.info( 'routingStep: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        showModal( '#generalWorkInstructionWarningModal' );
+                        reject();
+                    } else {
+                        this.domain.workInstructions.opListGridData = data.operationSteps;
+                        this.domain.workInstructions.header.routingNumber = data.gRouteCode ? data.gRouteCode.routeNumber : null;
+                        resolve();
+                    }
+                } );
+
+        });
     }
 
     // loadUILayout(params : LoadLayoutRequestDTO){

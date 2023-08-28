@@ -5,19 +5,19 @@
             <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord(outTransactionDataGrid)"><i
+                    <button id='outTransactionButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord(outTransactionDataGrid)"><i
                             class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord(outTransactionDataGrid)"><i
+                    <button id='outTransactionButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord(outTransactionDataGrid)"><i
                             class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord(outTransactionDataGrid)"><i
+                    <button id='outTransactionButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord(outTransactionDataGrid)"><i
                             class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord(outTransactionDataGrid)"><i
+                    <button id='outTransactionButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord(outTransactionDataGrid)"><i
                             class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction(outTransactionDataGrid)"
+                    <button id='outTransactionButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction(outTransactionDataGrid)"
                         (click)="deleteTransaction(outTransactionDataGrid)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" [disabled]="!domain.recordEdited"
+                    <button id='outTransactionButton6' class="btn" title="Save" [disabled]="!domain.recordEdited"
                         (click)="saveChanges(outTransactionDataGrid)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!domain.recordEdited"
+                    <button id='outTransactionButton7' class="btn" title="Cancel" [disabled]="!domain.recordEdited"
                         (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
@@ -102,8 +102,19 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.info.dateTaken"
-                        [disabled]="domain.gtSetup?.allowModDtTaken == 'F'"  [ngClass]="{'required-field': true}" >
+                        <!-- <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.info.dateTaken"
+                        [disabled]="domain.gtSetup?.allowModDtTaken == 'F'"  [ngClass]="{'required-field': true}" > -->
+                        <tip-date-field
+                        type="date"
+                        inputId="datetime-local"
+                        className="form-control"
+                        [(value)]="domain.info.dateTaken"
+                        [readOnly]="domain.gtSetup?.allowModDtTaken == 'F'"
+                        max="2999-12-31"
+                        min="1753-01-01"
+                        [ngClass]="{'required-field': true}"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')">
+                    </tip-date-field>
                     </div>
                 </div>
             </div>
@@ -112,7 +123,7 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border">{{vari[0].COMMENTS_CHECK_OUT}}</legend>
-            <dx-html-editor #outCommentsHtmlEditor
+            <dx-html-editor id='outTransactionHTMLEditor1' #outCommentsHtmlEditor
                 [(value)]="domain.info.comments"
                 [readOnly]="!getEditAccess()"
             ></dx-html-editor>
@@ -123,15 +134,15 @@
             <label>{{vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN}}</label>
         </div>
         <div class="col-md-4">
-            <button type="button" class="btn btn-md btn-primary" (click)="checkOutTransactionData()" [disabled]="!allowCheck(outTransactionDataGrid)">
+            <button id='outTransactionButton8' type="button" class="btn btn-md btn-primary" (click)="checkOutTransactionData()" [disabled]="!allowCheck(outTransactionDataGrid)">
                 <i class="glyphicon glyphicon-ok noMargin"></i>{{vari[0].CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" (click)="cancelTransaction()" [disabled]="!allowCheck(outTransactionDataGrid)">
+            <button id='outTransactionButton9' type="button" class="btn btn-md btn-primary" (click)="cancelTransaction()" [disabled]="!allowCheck(outTransactionDataGrid)">
                 <i class="glyphicon glyphicon-remove noMargin"></i>{{vari[0].CANCEL_CHECK_OUT}}</button>
         </div>
     </div>
 </div>
 
 <tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindOkClicked($event)"></tip-work-order-find-form>
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" [moduleType]="'GT'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-contract-find-form [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
 <tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>

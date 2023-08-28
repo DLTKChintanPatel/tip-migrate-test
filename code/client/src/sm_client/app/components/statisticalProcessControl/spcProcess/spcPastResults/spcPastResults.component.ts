@@ -19,6 +19,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { SpcPastResultsDomain } from './spcPastResults.domain';
 import { SpcPastResultsService } from './spcPastResults.service';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 
 @Component({
@@ -174,7 +175,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     //angular.element('#caTypeModal').modal('show');
                     showModal("#caTypeModal");
                 } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0].type);
+                    this.createCaWithCaType(this.caTypeListGridData[0]);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -263,18 +264,20 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                             // mslLevel: itemMaster.mslLevel,
                             // partStdCost: itemMaster.partStdCost,
                             // partDescription: itemMaster.partDesc,
-                            "businessUnit":      this.userData.businessUnit,
-                            "typeRev":           caType.typeRev
+                            "businessUnit":        this.userData.businessUnit,
+                            "typeRev":             caType.typeRev,
+                            "caSupplier":          this.userData.restrictSupplier,
+                            "siteCode":            this.userData.restrictSupplierSite,
                         },
                         "followupText":         '',
                         "effectivenessText":    '',
                         "dateExtendedComments": ''
                     };
                     this.spcPastResultsService.saveCaIdentification(params).subscribe(data => {
-                        if (data.isSuccess) {
-                            this.handleCreatedCaRecord(data.caRecord, caType);
+                        if (!data.isSuccess && data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.handleCreatedCaRecord(data.caRecord, caType);
                         }
                     });
                 });

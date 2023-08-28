@@ -4,11 +4,15 @@ import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { CaTypeList } from "./caTypeList.component";
 import { caTypeListState } from "./caTypeList.state";
+import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+import { CommonModule } from "@angular/common";
 
 @NgModule({
   imports: [
+    CommonModule,
     GridModule,
     FormsModule,
+    DownloadModuleTypeSettingsModule,
     UIRouterModule.forChild({
       states: [
         caTypeListState

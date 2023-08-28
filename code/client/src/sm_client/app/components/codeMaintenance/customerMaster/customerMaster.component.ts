@@ -65,7 +65,7 @@ export class CustomerMaster extends CustomerMasterCommonController implements On
         };
         this.customerMasterService.inactivateOrActiveCustomer(params).
             subscribe(data => {
-            if (data.message) {
+            if (data && data.message) {
                 this.showWarningMessage(data.message);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

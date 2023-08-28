@@ -38,31 +38,49 @@ export class LoggedInUsersListService {
     getLoggedInUsersColumns(lang: Map<string, string>): Array<TipGridColumn>  {
         let columns:  Array<TipGridColumn> = [
             {
+                "id":        'loginId',
                 "alignment": "center",
                 "dataField": 'loginId',
                 "caption": lang["LOGIN_ID"]
             },
             {
+                "id":        'firstName',
                 "alignment": "center",
                 "dataField": 'firstName',
                 "caption": lang["FIRST_NAME"]
             },
             {
+                "id":        'lastName',
                 "alignment": "center",
                 "dataField": 'lastName',
                 "caption": lang["LAST_NAME"]
             },
             {
+                "id":        'machine',
                 "alignment": "center",
                 "dataField": 'machine',
                 "caption": lang["MACHINE"]
             },
             {
+                "id":        'workflow',
+                "alignment": "center",
+                "dataField": "workflow",
+                "caption": lang["WORKFLOW"]
+            },
+            {
+                "id":        'readOnly',
+                "alignment": "center",
+                "dataField": "readOnly",
+                "caption": lang["READ_ONLY"]
+            },
+            {
+                "id":        'businessUnit',
                 "alignment": "center",
                 "dataField": "businessUnit",
                 "caption": lang["BUSINESS_UNIT"]
             },
             {
+                "id":        'connectTime',
                 "alignment": "center",
                 "dataField": 'connectTime',
                 "dataType": "date",
@@ -70,6 +88,7 @@ export class LoggedInUsersListService {
                 "caption": lang["CONNECT_TIME"]
             },
             {
+                "id":        'lastActive',
                 "alignment": "center",
                 "dataField": "lastActive",
                 "dataType": "date",

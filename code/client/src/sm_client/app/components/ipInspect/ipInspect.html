@@ -12,45 +12,45 @@
                 <button id="offlineButton" (click)="clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" [disabled]="isOfflineDisabled()" *ngIf="vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
                     <i class="fa fa-dashboard"></i>
                 </button>
-                <button class="btn btn-md btn-primary" type="button" (click)="showModifyKeyData()"
+                <button id='ipInspectButton1' class="btn btn-md btn-primary" type="button" (click)="showModifyKeyData()"
                         [disabled]="!canEditIP() || domain.flagChange || !domain.inspectDetails.serialList || domain.inspectDetails.serialList.length == 0 || domain.ipPwadmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.inspectDetails.ipRec.serializedFrmHst == 'T'"
                         attr.title="{{vari[0].MODIFY_KEY_DATA}}">
                     {{vari[0].MODIFY_KEY_DATA}}
                 </button>
-                <button class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canEditIP() || !domain.ipSelectRow || domain.ipSelectRow.inspStatus != 'W' || domain.lockedByOther" (click)="initiateIPModal()">
+                <button id='ipInspectButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canEditIP() || !domain.ipSelectRow || domain.ipSelectRow.inspStatus != 'W' || domain.lockedByOther" (click)="initiateIPModal()">
                     {{ vari[0].INITIATE }}
                 </button>
-                <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" *ngIf="!(domain.lockedSn == 0 && !domain.lockedByOther)"><i class="fa fa-lock fa-lg"></i></button>
-                <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" *ngIf="!(domain.lockedSn != 0 || domain.lockedByOther)"><i class="fa fa-unlock fa-lg"></i></button>
-                <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="firstIP()">
+                <button id='ipInspectButton3' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" *ngIf="!(domain.lockedSn == 0 && !domain.lockedByOther)"><i class="fa fa-lock fa-lg"></i></button>
+                <button id='ipInspectButton4' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" *ngIf="!(domain.lockedSn != 0 || domain.lockedByOther)"><i class="fa fa-unlock fa-lg"></i></button>
+                <button id='ipInspectButton5' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="firstIP()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="prevIP()">
+                <button id='ipInspectButton6' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="prevIP()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="nextIP()">
+                <button id='ipInspectButton7' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="nextIP()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="lastIP()">
+                <button id='ipInspectButton8' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="lastIP()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" (click)="createIPInspect()">
+                <button id='ipInspectButton9' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" (click)="createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.ipPwadmin?.allowInspDelete != 'T' || domain.lockedByOther || !noSaveCancel() || !canEditIP()" (click)="deleteRecord()">
+                <button id='ipInspectButton10' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.ipPwadmin?.allowInspDelete != 'T' || domain.lockedByOther || !noSaveCancel() || !canEditIP()" (click)="deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="noSaveCancel()" (click)="saveIpChanges()">
+                <button id='ipInspectButton11' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="noSaveCancel()" (click)="saveIpChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="noSaveCancel()" (mousedown)="cancelIpChanges()">
+                <button id='ipInspectButton12' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="noSaveCancel()" (mousedown)="cancelIpChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].REVERSE}}" [disabled]="!noSaveCancel() || !canEditIP() || domain.lockedByOther || !domain.inspectDetails || !domain.inspectDetails.ipPwadmin || !domain.inspectDetails.ipRec || domain.inspectDetails.ipRec.inspStatus == 'W' || domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
+                <button id='ipInspectButton13' class="btn" attr.title="{{vari[0].REVERSE}}" [disabled]="!noSaveCancel() || !canEditIP() || domain.lockedByOther || !domain.inspectDetails || !domain.inspectDetails.ipPwadmin || !domain.inspectDetails.ipRec || domain.inspectDetails.ipRec.inspStatus == 'W' || domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
                     (click)="canEditIP() && reverseIP()">
                     {{ vari[0].REVERSE }}
                 </button>
-                <button class="btn" title="Report" (click)="openReportModal()">
+                <button id='ipInspectButton14' class="btn" title="Report" (click)="openReportModal()">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
             </div>
@@ -151,20 +151,20 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" [disabled]="false" (click)="openSerial()">{{vari[0].SERIAL_NUMBERS}}</button>
+                        <button id='ipInspectButton15' class="btn btn-md btn-sm btn-primary" [disabled]="false" (click)="openSerial()">{{vari[0].SERIAL_NUMBERS}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" [disabled]="!isTraceable()" (click)="traceability()">{{vari[0].TRACEABILITY}}</button>
+                        <button id='ipInspectButton16' class="btn btn-md btn-sm btn-primary" [disabled]="!isTraceable()" (click)="traceability()">{{vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" [disabled]="false" (click)="openInpspectionProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
+                        <button id='ipInspectButton17' class="btn btn-md btn-sm btn-primary" [disabled]="false" (click)="openInpspectionProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" cancel="createIpCancel()">{{vari[0].CANCEL}}</button>
+                        <button id='ipInspectButton18' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="createIpCancel()">{{vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="!newRec.lotQty || preventIpCreationForHoldItemMaster">{{vari[0].OK}}</button>
+                        <button id='ipInspectButton19' class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="!newRec.lotQty || preventIpCreationForHoldItemMaster">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -193,7 +193,7 @@
                     <div class="col-sm-7" *ngIf="!isSerialized()"></div>
                     <div class="col-sm-7" *ngIf="isSerialized()">
                         <div class="col-sm-3">
-                            <button class="btn btn-md btn-sm btn-primary" (click)="defaultTraceable()" [disabled]="!canEditIP()" >{{vari[0].DEFAULT_ALL}}</button>
+                            <button id='ipInspectButton20' class="btn btn-md btn-sm btn-primary" (click)="defaultTraceable()" [disabled]="!canEditIP()" >{{vari[0].DEFAULT_ALL}}</button>
                         </div>
                         <div class="col-sm-9">
                             <div class="row">
@@ -227,12 +227,12 @@
                     </div>
                     <div class="col-sm-5">
                         <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" (click)="saveTraceable()">{{vari[0].OK}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click) = "cancelTraceable()">{{vari[0].CANCEL}}</button>
-                            <button class="btn" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">
+                            <button id='ipInspectButton21' class="btn btn-md btn-sm btn-primary" (click)="saveTraceable()">{{vari[0].OK}}</button>
+                            <button id='ipInspectButton22' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click) = "cancelTraceable()">{{vari[0].CANCEL}}</button>
+                            <button id='ipInspectButton23' class="btn" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" attr.title="{{vari[0].DELETE}}" (click)="removeTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">
+                            <button id='ipInspectButton24' class="btn" attr.title="{{vari[0].DELETE}}" (click)="removeTraceRow()" *ngIf="!isSerialized()" [disabled]="!canEditIP()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
                         </div>
@@ -272,11 +272,11 @@
                         <label>{{vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
                     </div>
                     <div class="col-xs-3 col-md-3 col-lg-3">
-                        <button type="button" class="btn-sm btn-primary pull-right" (click)="getAllHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].ALL_HISTORY}}</button>
+                        <button id='ipInspectButton25' type="button" class="btn-sm btn-primary pull-right" (click)="getAllHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].ALL_HISTORY}}</button>
                     </div>
                 </div>
                 <div *ngIf="!showLimitedRecord" style="display: inline-block" class="pull-right">
-                    <button type="button" class="btn-sm btn-primary" (click)="getLimitedHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].LIMIT_HISTORY}}</button>
+                    <button id='ipInspectButton26' type="button" class="btn-sm btn-primary" (click)="getLimitedHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].LIMIT_HISTORY}}</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -292,7 +292,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" (click)="leaveHistoryModal()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
+                <button id='ipInspectButton27' type="button" class="btn-sm btn-primary" (click)="leaveHistoryModal()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -322,12 +322,12 @@
 
 <tip-warehouse-find-form [lang]="vari[0]" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
 
-<tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded" ></tip-step-order-find-form>
+<tip-step-order-find-form [lang]="vari[0]"  *ngIf="domain.stepOrderFindForm.componentLoaded" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>
 
 <!-- Process Code find Form -->
-<tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-process-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
 
-<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;"></tip-two-pane-form>
+<tip-two-pane-form [lang]="vari[0]" style="z-index: 1090;" (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
 
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 
@@ -349,7 +349,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='ipInspectButton28' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -365,16 +365,16 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <button class="btn"  attr.title="{{vari[0].NEW}}" (click)="openProcessCodeFindFormModal()">
+                        <button id='ipInspectButton29' class="btn"  attr.title="{{vari[0].NEW}}" (click)="openProcessCodeFindFormModal()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="disableProcessCodeDelete" (click)="removeProcessCode()">
+                        <button id='ipInspectButton30' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="disableProcessCodeDelete" (click)="removeProcessCode()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
-                        <!-- <button class="btn" attr.title="{{vari[0].SAVE}}"  >
+                        <!-- <button id='ipInspectButton31' class="btn" attr.title="{{vari[0].SAVE}}"  >
                             <i class="glyphicon glyphicon-ok noMargin"></i>
                         </button>
-                        <button class="btn" attr.title="{{vari[0].CANCEL}}"  >
+                        <button id='ipInspectButton32' class="btn" attr.title="{{vari[0].CANCEL}}"  >
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button> -->
                     </div>
@@ -390,7 +390,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
+                <button id='ipInspectButton33' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -411,7 +411,7 @@
                                 <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="partNumber" readonly name="none" autocomplete="off"
+                                <input id='ipInspect1' type="text" class="form-control input-width" [(ngModel)]="partNumber" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:10')" >
                             </div>
                         </div>
@@ -420,14 +420,14 @@
                                 <label attr.title="{{vari[0].LOT_QTY}}">{{vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly [(ngModel)]="newRec.lotQty" name="none" autocomplete="off"
+                                <input id='ipInspect2' type="text" class="form-control input-width" readonly [(ngModel)]="newRec.lotQty" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].LOT_QTY, 'Lot_Quantity', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:11')">
                             </div>
                             <div class="col-sm-3">
                                 <label attr.title="{{vari[0].TOTAL_SNS}}">{{vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly [(ngModel)]="numberOfSn" name="none" autocomplete="off"
+                                <input id='ipInspect3' type="text" class="form-control input-width" readonly [(ngModel)]="numberOfSn" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].TOTAL_SNS, 'TOTAL_SNS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:12')">
                             </div>
                         </div>
@@ -436,7 +436,7 @@
                                 <label attr.title="{{vari[0].SN_PATTERN_FORMAT}}">{{vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="serialPattern"
+                                <input id='ipInspect4' type="text" class="form-control input-width" [(ngModel)]="serialPattern"
                                     capitalize="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:13')">
                             </div>
@@ -446,7 +446,7 @@
                                 <label attr.title="{{vari[0].STARTING_SERIAL_NUMBER}}">{{vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="startSerialNum"
+                                <input id='ipInspect5' type="text" class="form-control input-width" [(ngModel)]="startSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:14')" >
                             </div>
@@ -456,7 +456,7 @@
                                 <label attr.title="{{vari[0].ENDING_SERIAL_NUMBER}}">{{vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" [(ngModel)]="endSerialNum"
+                                <input id='ipInspect6' type="text" class="form-control input-width" [(ngModel)]="endSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:15')" >
                             </div>
@@ -467,25 +467,25 @@
 
                         <div class="row">
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR }}"
+                                <button id='ipInspectButton34' type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR }}"
                                     (click)="clearTraceBySerialFields()">
                                     <div class="fixed-length" style="width: 40px;">{{ vari[0].CLEAR }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD }}"
+                                <button id='ipInspectButton35' type="button" class="btn btn-default" attr.title="{{vari[0].ADD }}"
                                     (click)="generateSerialNums()">
                                     <div class="fixed-length" style="width: 40px;">{{ vari[0].ADD }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn"
+                                <button id='ipInspectButton36' type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn"
                                     attr.title="{{vari[0].REMOVE }}" (click)="removeSerialNum()">{{ vari[0].REMOVE }} </button>
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                                <button id='ipInspectButton37' type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
                                     <div class="fixed-length" style="width: 160px;">{{vari[0].ADD_SERIALS_FROM_FILE}}</div>
                                 </button>
                                 <label class="smallText" attr.title="{{vari[0].TXT_FILES_ONLY}}">{{vari[0].TXT_FILES_ONLY}}</label>
@@ -493,16 +493,16 @@
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <tip-grid [gridContainer]="traceBySerialGridContainer" [gridConfig]="traceBySerialGridConfig"
+                        <tip-grid #traceBySerialGrid [gridContainer]="traceBySerialGridContainer" [gridConfig]="traceBySerialGridConfig"
                             [results]="traceBySerialGridData"></tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='ipInspectButton38' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" [disabled]="disOkRemoveSerialBtn" (click)="traceBySerialOk()">
+                <button id='ipInspectButton39' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" [disabled]="disOkRemoveSerialBtn" (click)="traceBySerialOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -518,10 +518,10 @@
                 {{warningMessForSerial}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" (click)="warningMessForSerialClickCancel()">
+                <button id='ipInspectButton40' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" (click)="warningMessForSerialClickCancel()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="warningMessForSerialClickOk()">
+                <button id='ipInspectButton41' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="warningMessForSerialClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -531,16 +531,16 @@
 
 <!-- IP Inspection Report Modal -->
 
-<div class="modal" #processReport id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #processReportModal id="processReportModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='ipInspectButton42' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].IP_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport('Report')"><i
+                    <button id='ipInspectButton43' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='ipInspectButton44' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='ipInspectButton45' type="button" class="btn-sm btn-primary" (click)="downloadReport('Report')"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -551,7 +551,7 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
+                                    <input id='ipInspect7' type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
                                          value="selectedCurIp"
                                         (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION, 'PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:16')" />
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION}}</label>
@@ -559,7 +559,7 @@
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
+                                    <input id='ipInspect8' type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
                                         (ngModelChange)="printAll()" value="listOfAllIp"
                                         (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:17')" />
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
@@ -567,14 +567,14 @@
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" value="allIpInCq" name="reportOption"
+                                    <input id='ipInspect9' type="radio" [(ngModel)]="processReport.reportOption" value="allIpInCq" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:18')" />
                                     <label>{{vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" value="selectedIp" name="reportOption"
+                                    <input id='ipInspect10' type="radio" [(ngModel)]="processReport.reportOption" value="selectedIp" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS, 'PRINT_SELECTED_IN_PROCESS_INSPECTIONS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:19')" />
                                     <label>{{vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS}}</label>
                                 </div>
@@ -588,7 +588,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria" name="includeInspectionCriteria"
+                                        <input id='ipInspect11' type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria" name="includeInspectionCriteria"
                                             [disabled]="processReport.reportOption == 'listOfAllIp' || processReport.reportLayout =='abbreviatedSummeryReport'"
                                             (ngModelChange)="criteriaCheckboxChnage()"
                                             (focus)="helpModalListener(vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:20')"/>
@@ -599,7 +599,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}</label>
-                                        <input type="checkbox" name="includeDetailedManagementResult"
+                                        <input id='ipInspect12' type="checkbox" name="includeDetailedManagementResult"
                                             [(ngModel)]="processReport.includeDetailedManagementResult"
                                             [disabled]="processReport.includeInspectionCriteria == false || processReport.reportOption == 'listOfAllIp'"
                                             (focus)="helpModalListener(vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:21')"/>
@@ -612,7 +612,7 @@
                                         <legend class="scheduler-border">{{vari[0].MEASUREMENTS}}</legend>
                                         <div class="row" style="margin-bottom:30px">
                                             <div class="col-sm-12">
-                                                <input type="radio" [(ngModel)]="processReport.measurements" name="measurements"
+                                                <input id='ipInspect13' type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                     (ngModelChange)="measurementOptionChange('criteria')" value="printWithCriteria"
                                                     [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:22')"/>
@@ -621,7 +621,7 @@
                                         </div>
                                         <div class="row" style="margin-bottom:30px">
                                             <div class="col-sm-12">
-                                                <input type="radio" [(ngModel)]="processReport.measurements" name="measurements"
+                                                <input id='ipInspect14' type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                     (ngModelChange)="measurementOptionChange('completeList')" value="printAsComplete"
                                                     [disabled]="processReport.includeDetailedManagementResult == false || processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:23')"/>
@@ -640,7 +640,7 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_LAYOUT}}</legend>
                             <div class="row" style="margin-bottom:30px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportLayout" name="reportLayout"
+                                    <input id='ipInspect15' type="radio" [(ngModel)]="processReport.reportLayout" name="reportLayout"
                                         (ngModelChange)="reportLayoutSet()" value="standardInspectionReport"
                                         [disabled]="processReport.reportOption == 'listOfAllIp'"
                                         (focus)="helpModalListener(vari[0].STANDARD_INSPECTION_REPORT, 'Standard_Inspection_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:24')" />
@@ -649,7 +649,7 @@
                             </div>
                             <div class="row" style="margin-bottom:30px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportLayout" name="reportLayout"
+                                    <input id='ipInspect16' type="radio" [(ngModel)]="processReport.reportLayout" name="reportLayout"
                                         (ngModelChange)="reportLayoutSet()" value="abbreviatedSummeryReport"
                                         [disabled]="processReport.reportOption == 'listOfAllIp'"
                                         (focus)="helpModalListener(vari[0].ABBREVIATED_SUMMARY_FOR_REPORT, 'ABBREVIATED_SUMMARY_FOR_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:25')" />
@@ -667,7 +667,7 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                                <input type="checkbox" name="printRelatedAttachments"
+                                                <input id='ipInspect17' type="checkbox" name="printRelatedAttachments"
                                                     [(ngModel)]="processReport.printRelatedAttachments"
                                                     [disabled]="processReport.reportOption == 'listOfAllIp'"
                                                     (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:26')" />
@@ -676,7 +676,7 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                                <input type="checkbox" name="includeGraphicImageOnHeader"
+                                                <input id='ipInspect18' type="checkbox" name="includeGraphicImageOnHeader"
                                                     [(ngModel)]="processReport.includeGraphicImageOnHeader"
                                                     (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:27')" />
                                             </div>
@@ -684,14 +684,14 @@
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].INCLUDE_TOOL_NUMBER_LIST}}</label>
-                                                <input type="checkbox" [(ngModel)]="processReport.includeToolNumberList" name="includeToolNumberList"
+                                                <input id='ipInspect19' type="checkbox" [(ngModel)]="processReport.includeToolNumberList" name="includeToolNumberList"
                                                     [disabled]="processReport.reportOption == 'listOfAllIp'"/>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                                                <input type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport" name="showSqlQueryOnReport"
+                                                <input id='ipInspect20' type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport" name="showSqlQueryOnReport"
                                                 (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')"
                                                 [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                             </div>
@@ -717,13 +717,13 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="pull-right">
-                        <button type="button" class="btn"attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowKeyDataPrev()" (click)="firstKeyData()"><i
+                        <button id='ipInspectButton46' type="button" class="btn"attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowKeyDataPrev()" (click)="firstKeyData()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button type="button" class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
+                        <button id='ipInspectButton47' type="button" class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button type="button" class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
+                        <button id='ipInspectButton48' type="button" class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button type="button" class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowKeyDataNext()" (click)="lastKeyData()"><i
+                        <button id='ipInspectButton49' type="button" class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowKeyDataNext()" (click)="lastKeyData()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
@@ -737,8 +737,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='ipInspectButton50' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
+                <button id='ipInspectButton51' type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -764,7 +764,7 @@
                         <label >{{ vari[0].PART_NUMBER }}</label>
                     </div>
                     <div class="col-sm-12 col-md-8">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.partNumber" readonly/>
+                        <input id='ipInspect21' type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.partNumber" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -772,7 +772,7 @@
                         <label >{{ vari[0].PART_REVISION }}</label>
                     </div>
                     <div class="col-sm-12 col-md-4">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.partRevision" readonly/>
+                        <input id='ipInspect22' type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.partRevision" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -780,7 +780,7 @@
                         <label >{{ vari[0].OPERATION_CODE }}</label>
                     </div>
                     <div class="col-sm-12 col-md-6">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.operationCode" readonly/>
+                        <input id='ipInspect23' type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.operationCode" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -788,7 +788,7 @@
                         <label >{{ vari[0].SKIP }}</label>
                     </div>
                     <div class="col-sm-12 col-md-4">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.lotsSkipped" readonly/>
+                        <input id='ipInspect24' type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.lotsSkipped" readonly/>
                     </div>
                     <div class="col-sm-12 col-md-4">
                         <label >{{ vari[0].LOTS }}</label>
@@ -799,7 +799,7 @@
                         <label >{{ vari[0].CURRENT_NUMBER_OF_LOTS_SKIPPED }}</label>
                     </div>
                     <div class="col-sm-12 col-md-4">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.currentSkipped" readonly/>
+                        <input id='ipInspect25' type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.currentSkipped" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -807,7 +807,7 @@
                         <label >{{ vari[0].DATE_LAST_SKIPPED }}</label>
                     </div>
                     <div class="col-sm-12 col-md-6">
-                        <input type="date" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.lastSkipDate" readonly/>
+                        <input id='ipInspect26' type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.lastSkipDate" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -815,13 +815,13 @@
                         <label >{{ vari[0].DATE_LAST_INSPECTED }}</label>
                     </div>
                     <div class="col-sm-12 col-md-6">
-                        <input type="date" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.lastInspection" readonly/>
+                        <input id='ipInspect27' type="text" class="form-control input-sm" [(ngModel)]="ipSkipLotRecord.lastInspection" readonly/>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="skipLotModalContinueClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vari[0].CONTINUE}}</button>
-                <button type="button" class="btn btn-primary" (click)="skipLotModalSkipClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vari[0].SKIP}}</button>
+                <button id='ipInspectButton52' type="button" class="btn btn-primary" (click)="skipLotModalContinueClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vari[0].CONTINUE}}</button>
+                <button id='ipInspectButton53' type="button" class="btn btn-primary" (click)="skipLotModalSkipClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vari[0].SKIP}}</button>
             </div>
         </div>
     </div>
@@ -833,4 +833,56 @@
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginid" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>
-<tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
+<tip-sfe-clock [lang]="vari"></tip-sfe-clock>
+
+<div class="modal" id="ipDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_REVERSALS}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{documentReversalWarning}}</div>
+                <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor id='ipInspectHTMLEditor1' 
+                            #documentReversalCommentsContainer
+                            [(value)]="documentReversalCommentModel"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='ipInspectButton54' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='ipInspectButton55' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='ipInspectButton56' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="ipDocumentEditClosedMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor id='ipInspectHTMLEditor2' 
+                            #documentEditClosedCommentsContainer
+                            [(value)]="documentEditClosedCommentModel"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='ipInspectButton57' type="button" class="btn btn-primary" (click)="documentEditClosedClickRestore()">{{vari[0].RESTORE}}</button>
+                <button id='ipInspectButton58' type="button" [disabled]="!isEditClosedCommentValid()" class="btn btn-default" (click)="documentEditClosedClickOk()">{{vari[0].OK}}</button>
+                <button id='ipInspectButton59' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

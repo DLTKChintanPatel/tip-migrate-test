@@ -64,6 +64,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     allOpenStatusSelected: boolean;
     toggleBtn: string;
     ncTypes: (NcTypeExtDTO) [];
+    processCodeFieldLevel: string;
 
     operationParams: { appliesTo: string; };
 
@@ -501,7 +502,9 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     receiverFindFormGridClickOK ( selectedRow ) {
-        this.record.ncRecNum = selectedRow ? selectedRow.receiverNum : "";
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.ncRecNum = selectedRow[0].receiverNum;
+        }
     }
 
     openDepartmentFindForm () {
@@ -534,7 +537,9 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
-        this.record.ncSupplier = selectedRow.supplierNumber;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.ncSupplier = selectedRow[0].supplierNumber;
+        }
     }
 
     openCustomerFindForm () {
@@ -557,7 +562,12 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         .then(component => {
             component.showFindForm();
         });
+    }
 
+    operationFindFormGridClickOK ( selectedRow ) {
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.operationCode = selectedRow[0].operationCode;
+        }
     }
 
     openWorkOrderFindForm () {
@@ -579,10 +589,13 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     workCenterFindFormGridClickOK ( selectedRow ) {
-        this.record.workCenter = selectedRow.workCenter;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.workCenter = selectedRow[0].workCenter;
+        }
     }
 
-    openProcessCodeFindForm () {
+    openProcessCodeFindForm (fieldLevel : string) {
+        this.processCodeFieldLevel = fieldLevel;
         this.processFindFormComponent.loadComponent()
         .then(component => {
             component.showFindForm();
@@ -590,13 +603,25 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     processCodeFindFormGridClickOK ( selectedRow ) {
-        this.record.processCode = selectedRow[0].processCode;
+        if (selectedRow && selectedRow.length > 0) {
+            if (this.processCodeFieldLevel) {
+                if (this.processCodeFieldLevel == 'mainLevel') {
+                    this.record.processCode = selectedRow[0].processCode;
+                } else {
+                    this.record.lineProcessCode = selectedRow[0].processCode;
+                }
+            }
+        }
+        
     }
 
     openDefectCodeFindForm () {
         this.defectCodeFindFormComponent.loadComponent()
         .then(component => {
-            component.showFindForm();
+            let findFormParams = {
+                moduleType: "NC"
+            };
+            component.showFindForm(false, findFormParams);
         });
     }
 
@@ -612,7 +637,9 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     defectLocationFindFormGridClickOK ( selectedRow ) {
-        this.record.lineDefectLocation = selectedRow.defectLocation;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.lineDefectLocation = selectedRow[0].defectLocation;
+        }
     }
 
     openDispositionCodeFindForm () {
@@ -623,7 +650,9 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     dispositionCodeFindFormGridClickOK ( selectedRow ) {
-        this.record.lineDispositionCode = selectedRow.disCode;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.lineDispositionCode = selectedRow[0].disCode;
+        }
     }
 
     openCauseCodeFindForm () {
@@ -634,7 +663,9 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     causeCodeFindFormGridClickOK ( selectedRow ) {
-        this.record.lineCauseCode = selectedRow.causeCode;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.lineCauseCode = selectedRow[0].causeCode;
+        }
     }
 
     openLoginIdForm() {
@@ -658,8 +689,8 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     complaintFindFormGridClickOK(selectedRow) {
-        if (selectedRow) {
-            this.record.lineComplaintCode = selectedRow.complaintCode;
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.lineComplaintCode = selectedRow[0].complaintCode;
         }
     }
 

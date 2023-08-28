@@ -1506,6 +1506,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         downloadFileParams.fileName = data.filename;
         downloadFileParams.businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
         downloadFileParams.useDmDocument = true;
+        downloadFileParams.checkForCustomerRelation = true;
         // downloadFileParams._csrf = this.xsrf;
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
     }

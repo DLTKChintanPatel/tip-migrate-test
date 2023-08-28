@@ -9,7 +9,7 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" class="form-control has-feedback" [(ngModel)]="domain.queryData.toolNum" name="none" capitalize="true" autocomplete="off"  
+                    <input id='gtEscalationQuery1' type="text" class="form-control has-feedback" [(ngModel)]="domain.queryData.toolNum" name="none" capitalize="true" autocomplete="off"  
                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')">
                     <span (click)="openAssetNumberFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback">
@@ -19,14 +19,14 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel">{{vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
-                    <input type="date" class="form-control" [(ngModel)]="domain.queryData.escCalibDate" name="none" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                    <input id='gtEscalationQuery2' type="date" class="form-control" [(ngModel)]="domain.queryData.escCalibDate" name="none" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
                 </div><br />
             </div>
 
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel">{{vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
-                    <input type="date" class="form-control" [(ngModel)]="domain.queryData.escTransDate" name="none">
+                    <input id='gtEscalationQuery3' type="date" class="form-control" [(ngModel)]="domain.queryData.escTransDate" name="none">
                 </div><br />
             </div>
         </div>

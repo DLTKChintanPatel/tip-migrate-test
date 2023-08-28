@@ -1,5 +1,5 @@
-import { DomainBase } from '../domain/domainBase.model';
-export interface RskTypeHist extends DomainBase {
+import { BaseInterface } from './baseInterface.model';
+export interface RskTypeHist extends BaseInterface { 
     rskTypePk?: number;
     type?: string;
     typeRev?: number;

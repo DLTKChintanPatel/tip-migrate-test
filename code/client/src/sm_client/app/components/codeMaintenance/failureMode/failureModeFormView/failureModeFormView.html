@@ -15,7 +15,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                    <input id='failureModeFormView1' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit')" >
                 </div>
             </div>
@@ -24,14 +24,14 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                    <input id='failureModeFormView2' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control"  [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
+                    <input id='failureModeFormView3' type="text" class="form-control"  [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                 </div>
             </div>

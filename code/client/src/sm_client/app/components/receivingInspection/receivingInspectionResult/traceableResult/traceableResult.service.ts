@@ -317,9 +317,9 @@ export  class TraceableResultService {
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "operationCode",
-                "ngClickEvent":     self.openOperationFind
+                "ngClickEvent":     self.openOperationFind.bind(self)
             },
             {
                 "id":               "tccWorkOrder",
@@ -329,7 +329,7 @@ export  class TraceableResultService {
                 "isReadOnly":       true,
                 "isRequired":       true,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "workOrder",
                 "ngClickEvent":     self.openTccWorkOrderFind,
             },
@@ -341,7 +341,7 @@ export  class TraceableResultService {
                 "isReadOnly":       true,
                 "isRequired":       true,
                 "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "partNumber",
                 "ngClickEvent":     self.openTccPartFind
             },
@@ -353,7 +353,7 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     true,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "partRevision"
             },
             {
@@ -364,14 +364,14 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "serialNumber"
             }
         ];
         return tccTopView;
     }
 
-    getTccMiddle (): TipQaUiElement[] {
+    getTccMiddle (self): TipQaUiElement[] {
         let tccMiddleView: TipQaUiElement[] = [
             {
                 "id":             "tccQuantity",
@@ -381,7 +381,7 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "quantity"
             },
             {
@@ -392,7 +392,7 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "lotCode"
             },
             {
@@ -403,7 +403,7 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "dateCode"
             },
             {
@@ -414,7 +414,7 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "heatCode"
             },
             {
@@ -425,7 +425,7 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "traceCode"
             },
             {
@@ -436,14 +436,14 @@ export  class TraceableResultService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "receiverNum"
             }
         ];
         return tccMiddleView;
     }
 
-    getTccBottom (): TipQaUiElement[] {
+    getTccBottom (self): TipQaUiElement[] {
         let tccBottomView: TipQaUiElement[] = [
             {
                 "id":             "useTraceBom",
@@ -453,7 +453,7 @@ export  class TraceableResultService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "useTraceBom"
             },
             {
@@ -464,7 +464,7 @@ export  class TraceableResultService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "usePickList"
             },
             {
@@ -475,7 +475,7 @@ export  class TraceableResultService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSource":     self.tccData,
                 "bindValue":      "ulComments"
             }
         ];

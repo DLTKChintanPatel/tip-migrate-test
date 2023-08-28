@@ -839,9 +839,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         let iter = this.ops.values();
         let arr: any[];
         while ( (arr = iter.next().value) ) {
-            let op = arr.find( o => {
-                return o.id === oid;
-            });
+            let op = arr.find( o => 
+                o.id === oid
+            );
             if (op) {
                 return op;
             }
@@ -1414,11 +1414,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.saveQueryReadOnly = this.currentQuery.ownerId != this.userData.loginId;
     }
 
-    criteriaChangeEvent(element: TipQaUiElement) {
-        this.onCriteriaChange(element.id as number);
+    criteriaChangeEvent(event, element: TipQaUiElement) {
+        this.onCriteriaChange(event,element.id as number);
     }
 
-    onCriteriaChange(id: number) {
+    onCriteriaChange(event,id: number) {
         let column = this.lookUpUIElementById.get(id - 2);
         let operation = this.lookUpUIElementById.get(id - 1);
         let criteriaField = this.lookUpUIElementById.get(id);
@@ -1426,11 +1426,18 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             let columnId = column.dataSource[column.bindValue];
             let columnField = this.getColumnById(columnId);
             let operationId = operation.dataSource[operation.bindValue];
+            operationId = +operationId;
             let operationField = this.getOpById(operationId);
             if (columnField && columnField.name === 'Work Order' && operationField && operationField.name === 'Contained in List') {
                 criteriaField.defaultValue = criteriaField.dataSource[criteriaField.bindValue] + ',';
                 criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+            } else if (event.code === 'Enter') {
+                this.criteriaEnterEvent();
             }
         }
+    }
+
+    criteriaEnterEvent() {
+        this.applyQuery();
     }
 }

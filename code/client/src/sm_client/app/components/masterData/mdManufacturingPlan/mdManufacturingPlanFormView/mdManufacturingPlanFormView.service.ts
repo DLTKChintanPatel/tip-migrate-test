@@ -40,66 +40,79 @@ export class MdManufacturingPlanFormViewService {
     getAuditTrailListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> =  [
             {
+				"id":	'mdManufacturingPlanFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'partRevision',
                 "caption":   lang["PART_REVISION"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid3',
                 "alignment": 'center',
                 "dataField": 'planNumber',
                 "caption":   lang["PLAN_NUMBER"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'planApprovalStatus',
                 "caption":   lang["PLAN_APPROVAL_STATUS"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid5',
                 "alignment": 'center',
                 "dataField": 'planningType',
                 "caption":   lang["PLANNING_TYPE"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid6',
                 "alignment": 'center',
                 "dataField": 'planningApprovalType',
                 "caption":   lang["PLANNING_APPROVAL_TYPE"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid7',
                 "alignment": 'center',
                 "dataField": 'planRevision',
                 "caption":   lang["PLAN_REVISION"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid8',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang["REVISED_BY"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid9',
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption":   lang["DATE_REVISED"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid10',
                 "alignment": 'center',
                 "dataField": 'priorPlanOnHold',
                 "caption":   lang["PRIOR_PLAN_ON_HOLD"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'auditRevision',
                 "caption":   lang["AUDIT_REVISION"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid12',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
             },
             {
+				"id":	'mdManufacturingPlanFormViewGrid13',
                 "alignment": 'center',
                 "dataField": 'routeNumber',
                 "caption":   lang["ROUTE_NUMBER"]

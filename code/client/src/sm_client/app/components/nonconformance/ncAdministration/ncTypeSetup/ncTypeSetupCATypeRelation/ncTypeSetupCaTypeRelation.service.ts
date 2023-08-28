@@ -32,6 +32,7 @@ export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInter
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupCaTypeRelationGrid1',
                 "alignment": 'center',
                 "dataField": 'type',
                 "caption":   lang.CA_TYPE,

@@ -6,4 +6,5 @@ export interface ElementSpecificDataDTO extends BaseDTO {
     isLocked?: string;
     canFlowOver?: string;
     recordAssetGroupsGrid?: GUiAssetSpecData[];
+    canPrint?: string;
 }

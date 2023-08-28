@@ -80,7 +80,6 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
-        this.currentSelectedRecord = {};
         this.currentSelectedRecordOriginalData = {};
         this.chTypeGridOriginalData = [];
         this.chTypeGridData = [];
@@ -97,12 +96,20 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         this.sourceCodes = [];
         this.customerTypesDetails = [];
         this.eventLocations = [];
-        this.ncTypes = null;
+        this.ncTypes = [];
         this.customerTypesMap = null;
         this.customerTypesMapByType = null;
         this.allAttachmentBarComponents = [];
         this.firstLoad = true;
         this.saveDataWarningModalActive = false;
+        this.currentSelectedRecord = {
+            "chTypeExt": {
+                "useEmailForCh": 'T',
+                "notiTempltWarnUser": 'Default CH Escalation Template',
+                "notiTempltEscalation": 'Default CH Escalation Template',
+                "notiTempltReassigned": 'Default CH Notification Template',
+            }
+        };
     }
 
     getChTypeGridOriginalData(): ChType[] {
@@ -217,6 +224,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         item.usingNcTraceValue = item.usingNcTrace == 'T' ? true : false;
         item.pventClsWOpnNcValue = item.pventClsWOpnNc == 'T' ? true : false;
         item.reqNcIfValidValue = item.reqNcIfValid == 'T' ? true : false;
+        item.chTypeExt.allowAssociationExistingCaValue = item.chTypeExt.allowAssociationExistingCa == 'T' ? true : false;
 
         //General Code Usage tab
         item.useCustomerToPartRelValue = item.useCustomerToPartRel == 'T' ? true : false;
@@ -277,6 +285,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         item.usingNcTrace =  item.usingNcTraceValue == true ? 'T' : 'F';
         item.pventClsWOpnNc =  item.pventClsWOpnNcValue == true ? 'T' : 'F';
         item.reqNcIfValid =  item.reqNcIfValidValue == true ? 'T' : 'F';
+        item.chTypeExt.allowAssociationExistingCa = item.chTypeExt.allowAssociationExistingCaValue == true ? 'T' : 'F';
 
         //General Code Usage tab
         item.useCustomerToPartRel = item.useCustomerToPartRelValue == true ? 'T' : 'F';

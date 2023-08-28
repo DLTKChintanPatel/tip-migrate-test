@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='tip-audit-trail.componentButton1' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>
             </div>
             <div class="modal-body">
@@ -26,13 +26,22 @@
                                         [lang]="vari[0]"
                                         [gridHelper]="auditTrailGridHelpers[i]"
                                     ></tip-grid>
+                                    <div class="row" [hidden]="auditTrailModule !== 'IP' || i != 0">
+                                        <div class="col-md-12">
+                                            <label class="wrap-lablel equal-margin" title="{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}">{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}</label>
+                                            <dx-html-editor id='tip-audit-trail.componentHTMLEditor1' #editReversalCommentMemoContainer
+                                                [(value)]="editReversalCommentMemoText"
+                                                [readOnly]="true"
+                                            ></dx-html-editor>
+                                        </div>
+                                    </div>
                                     <div class="col-md-12" *ngFor="let memo of auditTrailMemoAttach[i]">
                                         <div class="slimAttachmentBar">
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <label>{{vari[0][memo.caption]}}</label>
-                                                    <div id="{{memo.fieldName}}" name="none" [value]="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
-                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [innerHTML]="memo.memoText" 
+                                                        class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
                                                     <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"></tip-attachment-bar>
                                                 </div>
                                             </div>

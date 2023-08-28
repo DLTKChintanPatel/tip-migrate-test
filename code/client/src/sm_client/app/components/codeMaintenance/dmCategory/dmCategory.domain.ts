@@ -32,7 +32,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         this.menuAccessKey = 'DMfrmDmCategoryCode649';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.dmcategory", "DM_CATEGORY");

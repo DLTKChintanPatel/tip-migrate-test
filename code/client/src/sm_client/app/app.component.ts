@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef } from '@angular/core';
+import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef } from '@angular/core';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
 import BaseComponentController from './components/baseComponent.controller';
@@ -13,7 +13,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/t
 import { UIRouter } from '@uirouter/core';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
 import { TipSfeClockComponent } from './components/common/tipSfeClockAngular/tipSfeClock.component';
 import { AssetTypeStockRoomSelectComponent } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.component';
 import { LazyLoadedChildHelper } from './sharedTools/LazyLoadedChildHelper';
@@ -95,7 +95,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     isSNEnabled: boolean;
     isDMEnabled: boolean;
     isIPEnabled: boolean;
-    tabWorkFlow: boolean;
+    tabWorkFlow: string;
     updateGtFlag: boolean;
     selectedFavoriteMenu: any[];
     megaMenuItem: any;
@@ -172,6 +172,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.tipSfeMultiOpClockComponent.componentSetter(element);
     }
     @ViewChild('buHomeScreenEditor') buHomeScreenEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('businessUnitInfoModal', { static: false }) businessUnitInfoModal: ElementRef;
     @HostListener('document:keydown', ['$event'])
     handleKeyboardEvent(event: KeyboardEvent) {
         let isEscape = false;
@@ -341,6 +342,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             "idField":          'langLocale'
         };
           
+        $(document).on("shown.bs.modal", "#timeoutWarning", function () { 
+            context1.startSessionTimoutCountdown();
+        });
     }
 
     ngOnDestroy(): void {
@@ -374,19 +378,21 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     //Available to Admin only
     enableLanguage() {
-        this.allLanguages = [];
-        this.selectedLanguages = [];
+        let tempAllLanguage = [];
+        let tempSelectedLanguage = [];
         this.angularDataService.getLanguageListFromServer().pipe(map(response => response.body)).subscribe(result => {
             for (var i = 0; i < result.langList.length; i++) {
                 let language = {
                     "language": result.langList[i].language,
                     "langLocale": result.langList[i].langLocale
                 };
-                this.allLanguages.push(language);
+                tempAllLanguage.push(language);
                 if (result.langList[i].isEnabled) {
-                    this.selectedLanguages.push(this.allLanguages[i]);
+                    tempSelectedLanguage.push(tempAllLanguage[i]);
                 }
             }
+            this.allLanguages = tempAllLanguage;
+            this.selectedLanguages = tempSelectedLanguage;
             showModal('#enableLanguage');
         });
     }
@@ -444,7 +450,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.languageLocaleCode = "en_US";
                 }
                 this.angularDataService.setLanguage(result);
-                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
+                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode).pipe(map(response => response.body)).subscribe(result => {});
                 this.vari = this.angularDataService.returnLanguage();
                 hideModal("#selectLang");
                 super.updateLanguageListener();
@@ -617,7 +623,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     changePSW () {
         console.log("changePSW");
         let userInfo = {
-            "loginId":         this.userData.loginId, //this.loginId,
             "password":        this.password,
             "newpassword":     this.newpassword,
             "confirmpassword": this.confirmpassword
@@ -991,7 +996,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     launchNewTab() {
-        window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow? 'true' : 'false');
+        window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
         window.localStorage.setItem('isSamlUser', this.userData.samlUser);
         window.open("index.spa.html#!/app/transfer", '_blank');
     }
@@ -1100,6 +1105,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
                 self.updateAssetTypeStockRoom();
+                this.angularDataService.updateLoggedInUsers("ServiceCall", true);
                 this.uiRouter.stateService.go("app.transfer", {}, { "reload": 'app.transfer' });
             }
         });
@@ -1309,6 +1315,21 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.getFavoriteTreeView(this.selectedModule);
     }
 
+    prepareParamsAndNavigateToTransfer() {
+        let originalUrl = window.location.href;
+        //This is for redirecting to nonconformance identification from other app
+        if (this.userData.userParameters && this.userData.userParameters.urlParams) {
+            //if logged in using saml, need to get url parameters from relayState
+            originalUrl = originalUrl.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
+        }
+        let url = new URL(originalUrl);
+        if (!isNullOrEmptyString(url.searchParams.toString())) {
+            this.uiRouter.stateService.go("app.transfer", JSON.parse(url.searchParams.toString()));
+        } else {
+            this.uiRouter.stateService.go("app.transfer")
+        }
+    }
+
     waitForUserData() {
         if (typeof (this.angularDataService.getUser()) == 'object' || this.angularDataService.getUser() === null) {
             //variable exists, do what you want
@@ -1316,7 +1337,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.vari = this.angularDataService.returnLanguage();
             let languagePromise = this.vari ? Promise.resolve() : this.initLanguage();
             languagePromise.then(() => {
-                this.uiRouter.stateService.go("app.transfer");
+                this.prepareParamsAndNavigateToTransfer();
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
                 this.buHomeScreenAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
@@ -1559,7 +1580,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                         this.buHomeScreenComment = data.text;
                     }
                 });
-            showModal("#businessUnitInfo");
+            showModal(this.businessUnitInfoModal.nativeElement);
             ($('#businessUnitInfo .modal-content')as any).resizable({
                 "handles": 'e, w, n, s'
             });
@@ -4514,7 +4535,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcProLog199 ? this.userData.menuAccessMap.NCfrmNcProLog199.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.nctaskplantemplate.nctaskplantemplatequery",
                                         "parentName": "app.nctaskplantemplate",
@@ -5829,7 +5850,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CHfrmChEnvironment509'),
-                                        "name":       lang.ENVIRONMENT,
+                                        "name":       lang.ENVIRONMENT_HEADER,
                                         "url":        "app.codemaintenance.environment.environmentquery",
                                         "parentName": "app.codemaintenance.environment",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChEnvironment509 ? this.userData.menuAccessMap.CHfrmChEnvironment509.accessType : "N")
@@ -6194,6 +6215,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     updateOpenItems(clickedItem, accessType) {
         console.log('Clicked on ' + clickedItem.url);
+        this.domain.currentScreenName = clickedItem.name;
         this.angularDataService.initStartMs();
         let recentlyUsed = {
             "id":         clickedItem.url, //Unchangeable
@@ -6669,4 +6691,5 @@ export function getSFEMenuList(parentScope) {
     context1.userData = parentScope.userData;
     return context1.getShopFloorExecution(parentScope.vari[0]);
 }
+
 

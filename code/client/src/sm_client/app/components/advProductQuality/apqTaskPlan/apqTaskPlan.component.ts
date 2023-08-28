@@ -106,9 +106,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     riskMitigations: any;
     riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
-    taskDescText: string;
-    taskResultsText: string;
     rowIndexForTaskCodeFindForm: any;
+    zoomDataSource: any = {
+        "taskDescText": ""
+    };
+    zoomResultDataSource: any = {
+        "taskResultsText": ""
+    }
+
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -201,17 +206,17 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.taskDescriptionComment = {
             "id":            "taTask",
             "isReadOnly":    this.isScreenViewOnly,
-            "dataSource":    this,
+            "dataSource":    this.zoomDataSource,
             "bindValue":     "taskDescText",
-            "ngChangeEvent": this.updateTaskDescriptionText
+            "ngChangeEvent": this.updateTaskDescriptionText.bind(this)
         };
 
         this.taskResultsComment = {
             "id":            "taFollow",
             "isReadOnly":    this.isScreenViewOnly,
-            "dataSource":    this,
+            "dataSource":    this.zoomResultDataSource,
             "bindValue":     "taskResultsText",
-            "ngChangeEvent": this.updateTaskResultsText
+            "ngChangeEvent": this.updateTaskResultsText.bind(this)
         };
 
         this.selectedApqTaskPlanRowIndex = -1;
@@ -398,26 +403,27 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
             this.isModified = true;
-            let d = $.Deferred();
-            e.cancel = d.promise();
-            this.isTaskPlanGridCellUpdating = true;
-            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                this.loginInputValidityTest(d, e, "assignTo", this);
-            } else if ( e.key.dateCompleted && e.newData.completedBy != undefined
-                            && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
-                                && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
-                e.component.cancelEditData();
-                this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then((res) => {
-                        this.focusOnACell("completedBy");
-                    });
-                this.isTaskPlanGridCellUpdating = false;
-                d.reject();
-            } else if (e.newData.completedBy && (e.oldData.completedBy != e.newData.completedBy)) {
-                this.loginInputValidityTest(d, e, "completedBy", this);
-            } else {
-                d.resolve();
-            }
+            e.cancel = new Promise((resolve, reject) => {
+                this.isTaskPlanGridCellUpdating = true;
+                if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
+                    this.loginInputValidityTest(e, "assignTo", resolve, reject);
+                } else if ( e.key.dateCompleted && e.newData.completedBy != undefined
+                                && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
+                                    && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
+                    e.component.cancelEditData();
+                    this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then((res) => {
+                            this.focusOnACell("completedBy");
+                        });
+                    this.isTaskPlanGridCellUpdating = false;
+                    reject();
+                } else if (e.newData.completedBy && (e.oldData.completedBy != e.newData.completedBy)) {
+                    this.loginInputValidityTest( e, "completedBy", resolve, reject);
+                } else {
+                    resolve();
+                }
+
+            });
         };
 
         // Drop Down
@@ -472,25 +478,25 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    loginInputValidityTest(deferred, gridEvent, field, self) {
+    loginInputValidityTest(gridEvent, field, resolveFn, rejectFn) {
         let params = {
             "loginId":      gridEvent.newData[field],
-            "businessUnit": self.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
-        self.apqTaskPlanService.validateAssignToData( params ).then( data =>{
+        this.apqTaskPlanService.validateAssignToData( params ).subscribe( data =>{
             if ( data.message ) {
                 if ( data.message.includes( "INVALID" ) ) {
                     gridEvent.component.cancelEditData();
-                    self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then (() =>{
-                        self.focusOnACell(field, self);
+                    this.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK).then (() =>{
+                        this.focusOnACell(field);
                     });
                 }
-                self.isTaskPlanGridCellUpdating = false;
-                deferred.reject();
+                this.isTaskPlanGridCellUpdating = false;
+                rejectFn();
             } else {
                 gridEvent.key[field] = gridEvent.newData[field];
-                self.isModified = true;
-                deferred.resolve();
+                this.isModified = true;
+                resolveFn();
             }
         } );
     }
@@ -501,7 +507,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     allowEditDateCompleteAndCompleteBy() {
-        return this.loginIdApprGrpValidity() && lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F";
+        return this.loginIdApprGrpValidity() && (lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F" || this.domain.apqData.apqType.editTaskPlanDateComplete == 'T');
     }
 
     loginIdApprGrpValidity() {
@@ -537,8 +543,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let selectedRowIndex = this.apqTaskPlanGridData.indexOf(row);
             this.apqTaskPlanGridData.splice(selectedRowIndex, 1);
         });
-        if (this.selectedApqTaskPlanRowIndex >= this.apqTaskPlanGridData.length) {
-            this.selectedApqTaskPlanRowIndex = this.apqTaskPlanGridData.length - 1;
+        this.selectedApqTaskPlanRowIndex--;
+        if(this.apqTaskPlanGridData.length > 0 && this.selectedApqTaskPlanRowIndex <= 0) {
+            this.selectedApqTaskPlanRowIndex = 0;
+        }
+        if (this.selectedApqTaskPlanRowIndex != -1) {
+            dataGrid.selectRows([this.apqTaskPlanGridData[this.selectedApqTaskPlanRowIndex]], false);
         }
         this.saveTaskPlans();
     }
@@ -699,7 +709,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (row != null) {
             this.isModified = true;
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = this.taskDescText;
+            row.taskPlanText = this.zoomDataSource.taskDescText;
             if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
                 this.lockApq(this.apqRecord.apqsn);
             }
@@ -732,7 +742,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (row != null) {
             this.isModified = true;
             row.isResultTextRevised = 'T';
-            row.taskResultText = this.taskResultsText;
+            row.taskResultText = this.zoomResultDataSource.taskResultsText;
         }
     }
 
@@ -1294,15 +1304,15 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 return;
             }
         }
-        this.taskDescText = '';
-        this.taskResultsText = '';
+        this.zoomDataSource.taskDescText = '';
+        this.zoomResultDataSource.taskResultsText = '';
         this.taskDescriptionAttachSettings.attachmentGrp = 0;
         this.taskResultsAttachSettings.attachmentGrp = 0;
     }
 
     updateMemoText (row: ApqTaskPlanDTO) {
-        this.taskDescText = '';
-        this.taskResultsText = '';
+        this.zoomDataSource.taskDescText = '';
+        this.zoomResultDataSource.taskResultsText = '';
         if (row) {
             let taskDescReqDto = {
                 "moduleType": "APQ",
@@ -1311,9 +1321,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
-                return firstValueFrom(this.apqTaskPlanService.getMemoText(taskDescReqDto))
-                    .then(data => {
-                        this.taskDescText = data.text;
+                this.apqTaskPlanService.getMemoText(taskDescReqDto)
+                    .subscribe(data => {
+                        this.zoomDataSource.taskDescText = data.text;
                     });
             }
 
@@ -1324,9 +1334,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-                return firstValueFrom(this.apqTaskPlanService.getMemoText(resultTextReqDto))
-                    .then(data => {
-                        this.taskResultsText = data.text;
+                this.apqTaskPlanService.getMemoText(resultTextReqDto)
+                    .subscribe(data => {
+                        this.zoomResultDataSource.taskResultsText = data.text;
 
                     });
             }

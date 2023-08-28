@@ -261,7 +261,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     saveRecord () {
         let self = this;
-        if (self.record.ncRequired == 'T' && !self.record.ncsn) {
+        if (self.record.ncRequired == 'T' && !self.record.ncsn && self.record.repairEndDate) {
             let warningMessage = self.vari[0].NC_REQUIRED_FOR_ASSET_REPAIR;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
@@ -475,7 +475,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     }
 
     isDisabled() {
-        return this.domain.viewOnly || (!this.domain.currentSelectedRecord && !this.domain.newRecord);
+        return this.domain.viewOnly || (!this.domain.currentSelectedRecord && !this.domain.newRecord) || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rstatus != 'A');
     }
 
     validateAssetRepairServerSide(fails) {
@@ -483,6 +483,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         let preventList: any = [];
         this.fieldLabels = {
             "workOrder": this.vari[0].WORK_ORDER,
+            "poNumber" : this.vari[0].PO_NUMBER
         };
 
         for (let field in fails) {

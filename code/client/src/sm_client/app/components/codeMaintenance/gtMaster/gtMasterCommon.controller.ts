@@ -1229,8 +1229,14 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     updateDateFreqChanged() {
-        if (this.domain.gtMaster.frequency !== this.domain.currentSelectedRecord.frequency) {
+        if (this.domain.gtMaster?.frequency !== this.domain.currentSelectedRecord?.frequency) {
             this.domain.gtMaster.freqChangeDate = this.getCurrentDate();
         }
+    }
+
+    tabShouldDisplay(tabAccessKey) {
+        let shouldShow = lodash.get(this.userData.gtData.gtAccessMap[tabAccessKey], "accessType", null);
+        return (shouldShow == 'E' || shouldShow == 'V') ? true : false;
+
     }
 }

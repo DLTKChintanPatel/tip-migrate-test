@@ -15,21 +15,25 @@ export class FailureModeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'failureModeListGrid1',
             "alignment": 'center',
             "dataField": 'failureMode',
             "caption":   lang["FAILURE_MODE"]
         },
         {
+				"id":	'failureModeListGrid2',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
         },
         {
+				"id":	'failureModeListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang["REVISED_BY"]
         },
         {
+				"id":	'failureModeListGrid4',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

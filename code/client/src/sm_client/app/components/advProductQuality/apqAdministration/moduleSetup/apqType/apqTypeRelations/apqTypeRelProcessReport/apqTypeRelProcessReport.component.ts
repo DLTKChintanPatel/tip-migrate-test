@@ -78,7 +78,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     setEditingAccess() {
         if (this.userData?.menuAccessMap?.APQfrmApqType1080?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
             } else {
                 this.relationIsScreenReadOnly = true;
             }
@@ -127,6 +127,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     }
 
     getGridConfig() {
+        var self = this;
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.processReportList);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeRptTypeRel,
             ApqTypeDomain, ApqTypeRelProcessReportService>(this, gridColumns, this.domain);
@@ -154,7 +155,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.apqRptType = args.value;
-                    this.domain.relationDataEdited = true;
+                    self.domain.relationDataEdited = true;
                 };
             }
         };

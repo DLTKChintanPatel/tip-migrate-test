@@ -2,25 +2,25 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}" >{{vari[0].DATE_REVISED}}</label>
-            <input type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.dateModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:0')">
+            <input id='workInstructionSpecificInstructionsData1' type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.dateModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:0')">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}" >{{vari[0].REVISED_BY}}</label>
-            <input type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.whoModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:1')">
+            <input id='workInstructionSpecificInstructionsData2' type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.whoModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:1')">
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}" >{{vari[0].REVISION}}</label>
-            <input type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.specInstRev" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:2')">
+            <input id='workInstructionSpecificInstructionsData3' type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.specInstRev" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:2')">
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].DISPLAY_ORDER}}" >{{vari[0].DISPLAY_ORDER}}</label>
-            <input type="text" validate-number [disabled]="!canEditOrDeleteSpecificInstruction()" (change)="editRecord()" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control" (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:3')">
+            <input id='workInstructionSpecificInstructionsData4' type="text" validate-number [disabled]="!canEditOrDeleteSpecificInstruction()" (change)="editRecord()" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control" (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:3')">
         </div>
     </div>
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}" >{{vari[0].VISIBLE_ATTACHMENT}}</label>
-            <tip-attachment-bar 
+            <tip-attachment-bar #visibleAttachment
                 [vari]="vari"
                 [(settings)]="visibleAttachSettings"
                 (saveAttachmentGrp)="saveVisibleAttachments($event)"
@@ -29,20 +29,20 @@
         </div>
         <div class="col-md-8">
             <div class="pull-right" style="padding-top:10px">
-                <button class="btn btn-md btn-primary"  (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button> 
+                <button id='workInstructionSpecificInstructionsDataButton1' class="btn btn-md btn-primary"  (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button> 
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12 col-sm-12">
-            <button class="btn btn-md btn-primary" [disabled]="!canEditOrDeleteSpecificInstruction()" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <div id="summernote" #summernoteElementRef 
-                    [(ngModel)]="htmlElementTemp"
-                    [ngxSummernote]="summerNoteConfig"
-                    [ngxSummernoteDisabled]="summernoteDisabled"
-            >
-            </div>
-            <tip-attachment-bar 
+            <button id='workInstructionSpecificInstructionsDataButton2' class="btn btn-md btn-primary" [disabled]="!canEditOrDeleteSpecificInstruction()" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
+            <div #summernoteElementRef
+                [ngxSummernote]="summerNoteConfig"
+                [ngxSummernoteDisabled]="summernoteDisabled"
+                [ngxSummernoteView]="htmlElementTemp"
+                [(summernoteModel)]="htmlElementTemp"
+            ></div>
+            <tip-attachment-bar #specificAttachment
                     [vari]="vari"
                     [(settings)]="specificAttachSettings"
                     (saveAttachmentGrp)="savespecificAttachments($event)"
@@ -80,8 +80,8 @@
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <button type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{vari[0].OK}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='workInstructionSpecificInstructionsDataButton3' type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{vari[0].OK}}</button>
+                    <button id='workInstructionSpecificInstructionsDataButton4' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -96,7 +96,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='workInstructionSpecificInstructionsDataButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -151,7 +151,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='workInstructionSpecificInstructionsDataButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -200,7 +200,7 @@
                 <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
             </div>
             <div class = "col-md-3">
-                <input type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="element.isRequired" />
+                <input id='workInstructionSpecificInstructionsData5' type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="element.isRequired" />
                 <label>{{vari[0].REQUIRED}}</label>
             </div>
             <div class='col-xs-12' >
@@ -221,7 +221,7 @@
         <div class="row margin-btn-rows" [hidden]="false">
             <div class='col-xs-6 text-left'>
                 <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
-                <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
+                <div class="col-sm-8 col-xs-8"><input id='workInstructionSpecificInstructionsData6' type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
             </div>
             <div class='col-xs-12 margin-btn-rows'>
                 <tip-grid #timeLapseEventListGridComponent

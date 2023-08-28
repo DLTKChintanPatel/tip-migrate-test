@@ -13,7 +13,7 @@ import { ChAppr } from '../../common/dataservice/domain/chAppr.model';
 import { CaAppr } from '../../common/dataservice/domain/caAppr.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
-import { UIRouter } from '@uirouter/core';
+import { StateParams, UIRouter } from '@uirouter/core';
 import { isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { getSFEMenuList } from '../../app.component';
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
@@ -58,9 +58,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	chRecord: ChIdentification;
 	nextStatusAssignee: string;
 	frcPasswordChange: boolean;
+    stateParams: StateParams;
 
 	@ViewChild("skillLevelResultsAttachment") skillLevelResultsAttachment: TipAttachmentBarComponent;
 	@ViewChild(TipInfoDrilldownComponent) infoDrillDown: TipInfoDrilldownComponent;
+    
 
     constructor(public ncApprovalsService: NcApprovalsService, public uiRouter: UIRouter, public domain: TransferDomain, 
 		public tipSharedService: TipSharedService) {
@@ -211,7 +213,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "CHANGE_PASSWORD") {
                     if (this.userData.loginId == window.localStorage.getItem('loginIdModify')) {
                         let modifyPassword: any = {
-                            "loginId":                 localStorage.getItem('loginIdModify'),
                             "password":                localStorage.getItem('password'),
                             "newpassword":             localStorage.getItem('newpassword'),
                             "confirmpassword":         localStorage.getItem('confirmpassword'),
@@ -340,20 +341,21 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         //}
 
-        let originalUrl = window.location.href;
-        //This is for redirecting to nonconformance identification from other app
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+
+        //SAML SETUP
         if (this.userData.userParameters && this.userData.userParameters.urlParams) {
-            //if logged in using saml, need to get url parameters from relayState
-            originalUrl = originalUrl.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
+            this.setStateParamsForSaml();
         }
-        let url = new URL(originalUrl);
+
+        console.log("<<===== These are the stateParams ====>>"+this.stateParams.state);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
-            if (this.userData.menuAccessMap.NCfrmNcProcess65 && url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
+                let state = this.stateParams.state;
                 if (state && state.includes("app.nonconformance")) {
-                    let module = url.searchParams.get("module");
+                    let module = this.stateParams.module;
                     if (module == "TC") {
-                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             let paramsToNC = { "data": { "params": query } } ;
@@ -362,7 +364,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         }
                     } else {
                         let params = {
-                            "ncsn": url.searchParams.get("ncsn")
+                            "ncsn": this.stateParams.ncsn
                         };
                         if (state !== "" && params.ncsn !== "") {
                             //url.search = "";
@@ -377,12 +379,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 }
             }
 
-            if (this.userData.menuAccessMap.RIfrmRIInspect2 && url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.userData.menuAccessMap.RIfrmRIInspect2 && this.stateParams) {
+                let state = this.stateParams.state;
                 if (state && state.includes("app.receivinginspection")) {
-                    let module = url.searchParams.get("module");
+                    let module = this.stateParams.module;
                     if (module == "TC") {
-                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
@@ -393,12 +395,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 }
             }
 
-            if (this.userData.menuAccessMap.IPfrmIpInspect4 && url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.userData.menuAccessMap.IPfrmIpInspect4 && this.stateParams) {
+                let state = this.stateParams.state;
                 if (state && state.includes("app.ipinspect")) {
-                    let module = url.searchParams.get("module");
+                    let module = this.stateParams.module;
                     if (module == "TC") {
-                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].IN_PROCESS_INSPECTION;
                             let paramsToIP = { "data": { "params": query } } ;
@@ -418,11 +420,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
 
             //This is for redirecting to CA identification from other app
-            if (this.userData.menuAccessMap.CAfrmCaProcess1 && url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.userData.menuAccessMap.CAfrmCaProcess1 && this.stateParams) {
+                let state = this.stateParams.state;
                 if (state && state.includes("app.correctiveaction")) {
                     let params = {
-                        "casn": url.searchParams.get("casn")
+                        "casn": this.stateParams.casn
                     };
                     if (state !== "" && params.casn !== "") {
                         this.uiRouter.stateService.go(state, params, { "inherit": false });
@@ -431,11 +433,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 }
             }
             //This is for redirecting to CH identification from other app
-            if (this.userData.menuAccessMap.CHfrmChProcess502 && url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.userData.menuAccessMap.CHfrmChProcess502 && this.stateParams) {
+                let state = this.stateParams.state;
                 if (state && state.includes("app.complainthandling")) {
                     let params = {
-                        "chsn": url.searchParams.get("chsn")
+                        "chsn": this.stateParams.chsn
                     };
                     if (state !== "" && params.chsn !== "") {
                         this.uiRouter.stateService.go(state, params, { "inherit": false });
@@ -444,12 +446,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 }
             }
             //This is for redirecting to DM identification from other app
-            if (url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.stateParams) {
+                let state = this.stateParams.state;
                 if (state && state.includes("app.documentmanagement.dmprocess")) {
                     if (this.userData.menuAccessMap.DMfrmDmProcess646) {
                         let params = {
-                            "dmsn": url.searchParams.get("dmsn")
+                            "dmsn": this.stateParams.dmsn
                         };
                         if (state !== "" && params.dmsn !== "") {
                             this.uiRouter.stateService.go(state, params, { "inherit": false });
@@ -464,11 +466,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
 
             //This is for redirecting to AM identification from other app
-            if (this.userData.menuAccessMap.AMfrmAMAudit384 && url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
+                let state = this.stateParams.state;
+                console.log("Line 466 transfer audit process=======>"+state);
                 if (state && state.includes("app.auditprocess")) {
+                    console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
-                        "amsn": url.searchParams.get("amsn")
+                        "amsn": this.stateParams.amsn
                     };
                     if (state !== "" && params.amsn !== "") {
                         this.uiRouter.stateService.go(state, params, { "inherit": false });
@@ -478,11 +482,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
 
             //This is for redirecting to APQ identification from other app
-            if (this.userData.menuAccessMap.APQfrmApqProcess1075 && url && url.searchParams) {
-                let state = url.searchParams.get("state");
+            if (this.userData.menuAccessMap.APQfrmApqProcess1075 && this.stateParams) {
+                let state = this.stateParams.state;
                 if (state && state.includes("app.advproductquality")) {
                     let params = {
-                        "apqsn": url.searchParams.get("apqsn")
+                        "apqsn": this.stateParams.apqsn
                     };
                     if (state !== "" && params.apqsn !== "") {
                         this.uiRouter.stateService.go(state, params, { "inherit": false });
@@ -513,6 +517,37 @@ export class TransferComponent extends BaseComponentController implements OnInit
             sfeLoadUrl = this.getSFELoadURL();
         }
         this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+    }
+
+    setStateParamsForSaml() {
+        let originalUrl = window.location.href.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
+        let url = new URL(originalUrl);
+        this.stateParams.state = url.searchParams.get("state");
+        this.stateParams.module = url.searchParams.get("module");
+        if (this.stateParams.state && this.stateParams.state.includes("app.nonconformance")) {
+            this.stateParams.ncsn = url.searchParams.get("ncsn");
+        }
+        if(this.stateParams.state && this.stateParams.state.includes("app.receivinginspection")){
+            this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.ipinspect")) {
+            this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.correctiveaction")) {
+            this.stateParams.casn = url.searchParams.get("casn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.complainthandling")) {
+            this.stateParams.chsn = url.searchParams.get("chsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.documentmanagement.dmprocess")) {
+            this.stateParams.dmsn = url.searchParams.get("dmsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.auditprocess")) {
+            this.stateParams.amsn = url.searchParams.get("amsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.advproductquality")) {
+            this.stateParams.apqsn = url.searchParams.get("apqsn");
+        }
     }
 
 	performOverride() {
@@ -1161,7 +1196,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
 	forceChangePSW() {
         let params = {
-            "loginId":         this.userData.loginId, //this.loginId,
             "password":        this.password,
             "newpassword":     this.newpassword,
             "confirmpassword": this.confirmpassword

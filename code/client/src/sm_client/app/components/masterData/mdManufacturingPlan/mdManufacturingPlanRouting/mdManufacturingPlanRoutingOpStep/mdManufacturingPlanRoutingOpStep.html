@@ -3,18 +3,18 @@
     <div class="row">
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" attr.title="{{vari[0].APPLY_CHANGES_AS_REVISION}}" [disabled]="!allowUpdatingPlanRouting() || !opStepListGridData || !recordEdited" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || !opStepListGridData  || domain.routeScreenReadOnly ||!recordEdited" (click)="applyRequest()">{{vari[0].APPLY}}</button>
-                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowUpdatingPlanRouting() || !domain.routingData || opRecordedEdited == true  || domain.routeScreenReadOnly" (click)="addStepRelation()">
+                <button id='mdManufacturingPlanRoutingOpStepButton1' class="btn btn-md btn-primary" attr.title="{{vari[0].APPLY_CHANGES_AS_REVISION}}" [disabled]="!allowUpdatingPlanRouting() || !opStepListGridData || !recordEdited" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button id='mdManufacturingPlanRoutingOpStepButton2' class="btn btn-md btn-primary" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || !opStepListGridData  || domain.routeScreenReadOnly ||!recordEdited" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+                <button id='mdManufacturingPlanRoutingOpStepButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowUpdatingPlanRouting() || !domain.routingData || opRecordedEdited == true  || domain.routeScreenReadOnly" (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!allowUpdatingPlanRouting() || !selectedStep || (!domain.routingData) || opRecordedEdited == true  || domain.routeScreenReadOnly) || !canEditOpStep(domain.currentSelectedRoutingOperationStep)" (click)="deleteStepRelation()">
+                <button id='mdManufacturingPlanRoutingOpStepButton4' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!allowUpdatingPlanRouting() || !selectedStep || (!domain.routingData) || opRecordedEdited == true  || domain.routeScreenReadOnly) || !canEditOpStep(domain.currentSelectedRoutingOperationStep)" (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || opRecordedEdited == false  || domain.routeScreenReadOnly" (click)="saveStepRelation()">
+                <button id='mdManufacturingPlanRoutingOpStepButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || opRecordedEdited == false  || domain.routeScreenReadOnly" (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || opRecordedEdited == false  || domain.routeScreenReadOnly" (click)="rowCancelChanges()">
+                <button id='mdManufacturingPlanRoutingOpStepButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || opRecordedEdited == false  || domain.routeScreenReadOnly" (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -105,7 +105,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdManufacturingPlanRoutingOpStepButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -119,8 +119,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
+                <button id='mdManufacturingPlanRoutingOpStepButton8' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='mdManufacturingPlanRoutingOpStepButton9' type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>

@@ -3,10 +3,10 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="domain.recordEdited || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit) || !clauseCode" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit) || !clauseCode" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)" (mousedown)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='partGroupClauseCodeRelationButton1' class="btn" title="New" [disabled]="domain.recordEdited || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='partGroupClauseCodeRelationButton2' class="btn" title="Delete" [disabled]="domain.recordEdited || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit) || !clauseCode" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='partGroupClauseCodeRelationButton3' class="btn" title="Save" [disabled]="domain.saveDataDisable || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit) || !clauseCode" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='partGroupClauseCodeRelationButton4' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || !domain.currentSelectedRecord || !domain.currentSelectedRecord.partGroup || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)" (mousedown)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -32,7 +32,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <dx-html-editor #clauseCodeNotesContainer
+            <dx-html-editor id='partGroupClauseCodeRelationHTMLEditor1' #clauseCodeNotesContainer
                 [(value)]="clauseCodeCommentsModel"
                 [readOnly]="true"
                 (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"

@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showChildQueryCheckBox] = "true">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -10,12 +10,12 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin form-group">
                         <label class="wrap-lablel" [attr.title]="vari[0].TASK_CODE">{{vari[0].TASK_CODE}}</label>
-                        <input type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.taskCode"
+                        <input id='mdTaskCodeQuery1' type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.taskCode"
                             capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TASK_CODE, 'Task_Code', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:1')" >
                     </div>
                     <div class="equal-margin form-group">
                         <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.taskDesc" name="none" autocomplete="off"
+                        <input id='mdTaskCodeQuery2' type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.taskDesc" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:2')" >
                     </div>
                 </div>
@@ -47,7 +47,7 @@
             <div class="row">
                 <div class="col-md-4 col-sm-4">
                     <div class="equal-margin pl128">
-                        <fieldset class="scheduler-border">
+                        <fieldset class="scheduler-border" [disabled]="!domain.queryData.appliesToDM">
                             <legend class="scheduler-border" [attr.title]="vari[0].ORDER_BY">{{vari[0].TASK_COMPLETION}}</legend>
                             <div class="col-md-12 col-sm-12">
                                 <div class="row" id="radioset">

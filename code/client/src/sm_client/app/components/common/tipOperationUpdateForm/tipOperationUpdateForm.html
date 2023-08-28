@@ -30,9 +30,9 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-8">
-                        <button class="btn btn-md btn-default" (click)="routeCodeTemplateSelectAll()">{{ lang.SELECT_ALL}}</button>
-                        <button class="btn btn-md btn-default" (click)="routeCodeTemplateUnselectAll()">{{ lang.UNSELECT_ALL}}</button>
-                        <button class="btn btn-md btn-default" (click)="updateRouteCodeTemplateList()">{{ lang.APPLY_UPDATES}}</button>
+                        <button id='tipOperationUpdateFormButton1' class="btn btn-md btn-default" (click)="routeCodeTemplateSelectAll()">{{ lang.SELECT_ALL}}</button>
+                        <button id='tipOperationUpdateFormButton2' class="btn btn-md btn-default" (click)="routeCodeTemplateUnselectAll()">{{ lang.UNSELECT_ALL}}</button>
+                        <button id='tipOperationUpdateFormButton3' class="btn btn-md btn-default" (click)="updateRouteCodeTemplateList()">{{ lang.APPLY_UPDATES}}</button>
                     </div>
                 </div>
                 <h4>{{ lang.OPEN_WO_WITH_WAITING_OPERATION_ROUTING_RECORDS}}</h4>
@@ -51,14 +51,14 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-8">
-                            <button class="btn btn-md btn-default" (click)="openWOSelectAll()" >{{ lang.SELECT_ALL}}</button>
-                            <button class="btn btn-md btn-default" (click)="openWOUnselectAll()">{{ lang.UNSELECT_ALL}}</button>
-                            <button class="btn btn-md btn-default" (click)="updateOpenWOWithOperationRoutingRecords()" >{{ lang.APPLY_UPDATES}}</button>
+                            <button id='tipOperationUpdateFormButton4' class="btn btn-md btn-default" (click)="openWOSelectAll()" >{{ lang.SELECT_ALL}}</button>
+                            <button id='tipOperationUpdateFormButton5' class="btn btn-md btn-default" (click)="openWOUnselectAll()">{{ lang.UNSELECT_ALL}}</button>
+                            <button id='tipOperationUpdateFormButton6' class="btn btn-md btn-default" (click)="updateOpenWOWithOperationRoutingRecords()" >{{ lang.APPLY_UPDATES}}</button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{lang.DONE}}" (click)="clickOkUpdateOperationCodeModal()"><div class="fixed-length" style="width: 40px;">{{lang.DONE}}</div></button>
+                <button id='tipOperationUpdateFormButton7' type="button" class="btn btn-primary" attr.title="{{lang.DONE}}" (click)="clickOkUpdateOperationCodeModal()"><div class="fixed-length" style="width: 40px;">{{lang.DONE}}</div></button>
             </div>
         </div>
     </div>
@@ -73,7 +73,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+                <button id='tipOperationUpdateFormButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
             </div>
         </div>
     </div>
@@ -87,8 +87,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.YES}}"><div class="fixed-length" style="width: 30px;">{{lang.YES}}</div></button>
-                <button type="button" class="btn btn-default" attr.title="{{lang.NO}}" (click)="noChangesWarningModalClickNo()"><div class="fixed-length" style="width: 30px;">{{lang.NO}}</div></button>
+                <button id='tipOperationUpdateFormButton9' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.YES}}"><div class="fixed-length" style="width: 30px;">{{lang.YES}}</div></button>
+                <button id='tipOperationUpdateFormButton10' type="button" class="btn btn-default" attr.title="{{lang.NO}}" (click)="noChangesWarningModalClickNo()"><div class="fixed-length" style="width: 30px;">{{lang.NO}}</div></button>
             </div>
         </div>
     </div>

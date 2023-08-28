@@ -343,9 +343,13 @@ export class DataSegmentFindFormComponent implements OnInit {
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
-        this.findFormData.appliesToOperation = true;
-        this.forEventType = null;
-        this.forEventBusinessUnit = null;
+        if (this.forEventType) {
+            this.findFormData.appliesToOperation = undefined;
+        } else {
+            this.findFormData.appliesToOperation = true;
+            this.forEventType = null;
+            this.forEventBusinessUnit = null;
+        }
         if (!this.fromEmbeded) {
             this.findFormData.dataCaptureLevel = "";
         }
@@ -358,7 +362,7 @@ export class DataSegmentFindFormComponent implements OnInit {
         });
         this.findFormData.appliesToFleetManagement = this.fromModule.FleetManagement ? true : undefined;
         this.findFormData.appliesToOperation = this.checkAppliesTo(this.findFormData.appliesToFleetManagement) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
-        this.findFormData.appliesToFleetManagement = this.checkAppliesTo(this.findFormData.appliesToOperation) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
+        this.findFormData.appliesToFleetManagement = this.checkAppliesTo(this.findFormData.appliesToOperation) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToFleetManagement);
     }
 
     checkAppliesTo(param: boolean): boolean {

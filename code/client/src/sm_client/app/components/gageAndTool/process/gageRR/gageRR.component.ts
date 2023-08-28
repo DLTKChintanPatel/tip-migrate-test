@@ -353,5 +353,8 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         }
         return false;
     }
-       
+
+    isEditHeaderDisabled() {
+        return !this.domain.newRecord && this.domain.currentGridResults.length == 0;
+    }   
 }

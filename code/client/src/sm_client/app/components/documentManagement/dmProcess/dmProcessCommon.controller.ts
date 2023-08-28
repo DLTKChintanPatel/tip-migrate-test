@@ -40,6 +40,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { getRestrictSupplierParamInfoObj } from 'src/sm_client/app/utils/tipUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -91,13 +93,16 @@ export class DmProcessCommonController extends BaseComponentController {
         this.vari = this.angularDataService.returnLanguage();
 	if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    }
+        }    } 
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
     }
 
     disObsoleteBtn(disFlag: boolean) {
+        if(isNullOrUndefined(this.pwAdmin) && !isNullOrUndefined(this.domain.getPwadmin())){
+            this.pwAdmin = this.domain.getPwadmin();
+        }
         if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'F') || disFlag) {
             this.domain.obsoleteDis = true;
         } else if ( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'T') && !disFlag) {
@@ -106,6 +111,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(dmsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther)
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -138,6 +144,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 } else {
                     this.domain.recordLockStatusMessage = '';
                     this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                 }
                 return data;
             }
@@ -665,11 +674,47 @@ export class DmProcessCommonController extends BaseComponentController {
                         } else {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         }
+                        if(this.isDifferentBusinessUnit()) {
+                            this.domain.setScreenViewOnly(true);
+                        }
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
             this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
         }
+    }
+
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+
+        let request: DmRecordGetRequestDTO = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "rowBu":        this.domain.dmData.dmRecord.businessUnit,
+            "businessUnit": self.userData.businessUnit,
+            "loginId":      self.userData.loginId,
+            "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
+        };
+        this.dmProcessService.getDmRecord(request)
+            .subscribe(data => {
+                self.domain.clearDmData();
+                if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
+                    if (data.messageType === 'INFO') {
+                        this.domain.screenViewOnly = true;
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
+                    }
+                    self.domain.setDmData(data);
+
+                    this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+
+                    if(this.isDifferentBusinessUnit()) {
+                        this.domain.setScreenViewOnly(true);
+                    }
+                }
+            });
     }
 
     unlockDm(): void {
@@ -969,13 +1014,14 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    onNotificationArrived(data: RecordLockStatusDTO, setScreenViewOnlyMethod: Function): void {
+    onNotificationArrived(data: RecordLockStatusDTO): void {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.domain.screenViewOnly = true;
             this.screenIsViewOnly = true;
-            if (setScreenViewOnlyMethod) {
-                setScreenViewOnlyMethod();
+            if (this.domain.viewOnlyMethod) {
+                this.domain.viewOnlyMethod();
             }
+           
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -991,8 +1037,8 @@ export class DmProcessCommonController extends BaseComponentController {
                 "handleLockInOtherSession": () => {
                     this.domain.screenViewOnly = true;
                     this.screenIsViewOnly = true;
-                    if (setScreenViewOnlyMethod) {
-                        setScreenViewOnlyMethod(true);
+                    if (this.domain.viewOnlyMethod) {
+                        this.domain.viewOnlyMethod();
                     }
                     this.updateLockStatus(0, true);
                 },
@@ -1048,5 +1094,38 @@ export class DmProcessCommonController extends BaseComponentController {
         return columns;
     }
 
+    isDifferentBusinessUnit(): boolean {
+        return lodash.get(this.domain, 'dmData.dmRecord.businessUnit', this.userData.businessUnit) != this.userData.businessUnit;
+    }
+
+    getSupplieRestObj(): any {
+        let supplier: string = null;
+        let siteCode: string = null;
+        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
+            supplier =  this.domain.dmData.suppliers[0].supplier;
+            siteCode =  this.domain.dmData.suppliers[0].siteCode;
+        }
+        return getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+    }
+
+    recordLockCheck(): any {
+        return this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && this.domain.lockedByOther ) {
+                    this.domain.setScreenViewOnly(true);
+                    if (data.lockedBy != this.userData.loginId) {
+                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                    }
+                }
+            }
+        });
+    }
 }
 

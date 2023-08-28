@@ -37,6 +37,7 @@ export class NcTypeSetupDefectCodeRelationService implements RelationTabServiceI
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupDefectCodeRelationGrid1',
                 "alignment":    'center',
                 "dataField":    'defectCode',
                 "allowEditing": true,

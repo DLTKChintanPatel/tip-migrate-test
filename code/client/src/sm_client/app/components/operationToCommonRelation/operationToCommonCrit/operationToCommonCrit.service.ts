@@ -17,6 +17,7 @@ export class OperationToCommonCritService {
     getOperationToCommonCritListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn>  = [
             {
+				"id":	'operationToCommonCritGrid1',
                 "alignment":     'center',
                 "dataField":     'criteriaCode',
                 "caption":       lang["COMMON_CRITERIA_CODE"],
@@ -25,12 +26,14 @@ export class OperationToCommonCritService {
                 "editCellTemplate": "criteCodeEditTemplate",
             },
             {
+				"id":	'operationToCommonCritGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang["DESCRIPTION"],
                 "cssClass":  'readonly'
             },
             {
+				"id":	'operationToCommonCritGrid3',
                 "alignment":    'center',
                 "dataField":    'critCodeOrder',
                 "caption":      lang["DISPLAY_ORDER"],
@@ -38,6 +41,7 @@ export class OperationToCommonCritService {
                 "editCellTemplate": "criteCodeOrderEditTemplate",
             },
             {
+				"id":	'operationToCommonCritGrid4',
                 "alignment":    'center',
                 "dataField":    'warehouse',
                 "allowEditing": true,
@@ -46,12 +50,14 @@ export class OperationToCommonCritService {
                 "editCellTemplate": "warehouseEditTemplate",
             },
             {
+				"id":	'operationToCommonCritGrid5',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang["REVISED_BY"],
                 "cssClass":  'readonly'
             },
             {
+				"id":	'operationToCommonCritGrid6',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang["DATE_REVISED"],
@@ -60,12 +66,14 @@ export class OperationToCommonCritService {
                 "cssClass":  'readonly'
             },
             {
+				"id":	'operationToCommonCritGrid7',
                 "alignment": 'center',
                 "dataField": 'originatingBusinessUnit',
                 "caption":   lang["ORIGINATING_BUSINESS_UNIT"],
                 "cssClass":  'readonly'
             },
             {
+				"id":	'operationToCommonCritGrid8',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],

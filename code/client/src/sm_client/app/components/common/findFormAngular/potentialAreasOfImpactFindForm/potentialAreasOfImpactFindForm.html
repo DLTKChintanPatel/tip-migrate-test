@@ -11,7 +11,7 @@
                 <label for="PotentialAreasOfImpact">{{lang.POTENTIAL_AREA_OF_IMPACT}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" list="potentialAreasOfImpactMRUList" [(ngModel)]="findFormData.potentialAreasOfImpact"  name="none" autocomplete="off"/>
+                <input id='potentialAreasOfImpactFindForm1' type="text" class="form-control input-sm" list="potentialAreasOfImpactMRUList" [(ngModel)]="findFormData.potentialAreasOfImpact"  name="none" autocomplete="off"/>
                 <datalist id="potentialAreasOfImpactMRUList">
                     <option *ngFor="let potentialAreasOfImpactMRUData of potentialAreasOfImpactMRUValues" [value]="potentialAreasOfImpactMRUData"></option>
                 </datalist>

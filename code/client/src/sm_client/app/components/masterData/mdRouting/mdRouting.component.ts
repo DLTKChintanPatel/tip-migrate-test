@@ -62,31 +62,32 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.selectFirstRouteHistory = false;
-       
+        this.tipSharedService = tipSharedService;
+
         if(!this.domain.routingData){
             this.domain.routingData = {};
+            this.domain.routingData.routeCode = {};
         }
 
         if ( !this.vari ) {
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdrouting")){
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")){
             this.getSfeSetup();
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
-        var self = this;
+        //var self = this;
        
         this.validateUnAuthorizedAccess("MDfrmRouting953", "NOT_AUTHORIZED_ROUTING");
-
         this.getAccessTypeForCurrentModule();
         if ( this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdrouting")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")) {
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
         }
@@ -108,10 +109,8 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
 
     getAccessTypeForCurrentModule() {
         this.domain.screenIsViewOnly = false;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
-        if (stateParams && stateParams.accessType) {
-            this.domain.accessType = stateParams.accessType;
-        }
+       // let stateParams = this.tipSharedService.uiRouter.globals.params;
+         this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
     }
 
     getRouteCodeData(routeData, onClick?) {
@@ -242,6 +241,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         if (this.domain.accessType != "E"
             || this.domain.recordEdited == true
             || this.domain.active == false) {
+           
             result = false;
         }
         return result;
@@ -307,10 +307,10 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.newRouteCode = "";
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
-        this.mrpRouteRev = {};
+        this.mrpRouteRev = null;
         this.copyRoute = lodash.cloneDeep(this.domain.routingData.routeCode);
-        this.copyRoute.planNumber = {};
-        this.copyRoute.planRevision = {};
+        this.copyRoute.planNumber = null;
+        this.copyRoute.planRevision = null;
         showModal("#copyRouteCodeModal");
        // angular.element('#copyRouteCodeModal').modal('show');
     }
@@ -370,6 +370,8 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.domain.routingData = {};
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
+        this.domain.screenIsViewOnly = false;
+        this.domain.isRouteReadOnly = false;
         this.domain.routingData.routeCode = {
             "routeRev":           1,
             "whoModified":        this.userData.loginId,
@@ -496,6 +498,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.domain.newRecord = false;
         this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
+        hideModal("#copyRouteCodeModal");
     }
 
     openAuditHistory() {

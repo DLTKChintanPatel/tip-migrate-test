@@ -23,10 +23,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-
-interface EditablePlanningApprovalType extends Omit<GPlanningApprovalType, 'requireCompleteCm'> {
-	requireCompleteCm?: boolean | TipBooleanType
-}
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 interface DisabledState {
 	dateModified: boolean; approvalType: boolean; approvalDesc: boolean; businessUnit: boolean; revisedBy: boolean; dateRevised: boolean; 
@@ -39,7 +36,7 @@ interface DisabledState {
 export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 	readOnly: boolean;
-	record: EditablePlanningApprovalType;
+	record: GPlanningApprovalType;
 	disabledState: DisabledState;
 	gridData: GPlanApprTypeApprGrp[];
 	currentRecordIndex: number;
@@ -58,6 +55,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
 
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+	originalGridData: GPlanApprTypeApprGrp[];
 
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
@@ -112,7 +110,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"planningApprovalType": '',
 			"planningApprovalDesc": '',
 			"businessUnit": '',
-			"requireCompleteCm": false
+			"requireCompleteCm": "F"
 		};
 	}
 
@@ -158,7 +156,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			return;
 		}
 		this.record = angular.copy(this.domain.currentSelectedRecord);
-		this.record.requireCompleteCm = (this.record.requireCompleteCm == "T" || this.record.requireCompleteCm == true) ? true : false;
 		//Set enable/disable state
 		this.disabledState.approvalType = true;
 		this.disabledState.approvalDesc = this.readOnly
@@ -194,7 +191,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		this.record = {
 			"planningApprovalType": '',
 			"planningApprovalDesc": '',
-			"requireCompleteCm": false,
+			"requireCompleteCm": "F",
 			"rStatus": 'A',
 			"businessUnit": this.userData.businessUnit
 		};
@@ -222,8 +219,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			&& !this.validateNewRecord()) {
 			return;
 		}
-
-		saveParam.approvalType.requireCompleteCm = this.record.requireCompleteCm == true ? "T" : "F";
 
 		this.planningApprovalTypeFormViewService.saveUpdatePlanningApprovalType(saveParam)
 			.subscribe(data => {
@@ -431,6 +426,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	newRecord() {
 		this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
+		this.originalGridData = lodash.clone(this.gridData);
 		this.currentSelectedRecord = {
 			"approvalGroup": '',
 			"asmntOrder": null,
@@ -442,6 +438,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		}, 0);
 		let datagrid = this.getGridInstance();
 		datagrid.addRow();
+	
 	}
 
 	cancelChange() {
@@ -451,8 +448,10 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			this.currentSelectedRecord.asmntOrder
 				= this.oldDataForCancel.asmntOrder;
 		}
-		let datagrid = this.getGridInstance();
+		let datagrid:dxDataGrid = this.dataGrid.getGridInstance();
 		datagrid.cancelEditData();
+		this.gridData = lodash.clone(this.originalGridData);
+		datagrid.refresh();
 
 		this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 
@@ -642,7 +641,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			};
 		} else {
 			this.disableBtn = {
-				"New": this.isReadOnly(this.currentSelectedRecord) || (this.domain.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) || !this.currentSelectedRecord || !Boolean(this.currentSelectedRecord.planningApprovalType),
+				"New": this.isReadOnly(this.currentSelectedRecord) || (this.domain.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) || (this.currentSelectedRecord && !Boolean(this.currentSelectedRecord.planningApprovalType)),
 				"Delete": (this.visibleItems.length == 0)
 					|| (this.currentRecordIndex == -1)
 					|| this.isReadOnly(this.currentSelectedRecord),
@@ -733,7 +732,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	isValidForEditingApprovalGroup(index, isNewlyInsertedRow) {
-		return !this.readOnly && ((this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && isNewlyInsertedRow)
+		return !this.readOnly && ((this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && isNewlyInsertedRow == 0)
 			|| (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
 	}
 

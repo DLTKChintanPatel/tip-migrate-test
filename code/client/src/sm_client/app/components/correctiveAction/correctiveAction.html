@@ -38,62 +38,62 @@
         </div>
 
         <div class="hidden-xs" style="display: inline-block;" title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
-            <button [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i
+            <button id='correctiveActionButton1' [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i
                     class="glyphicon glyphicon-copy"></i></button>
             <!-- <a class="Copy" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
         </div>
 
 
         <div class="pull-right">
-            <button class="btn btn-primary" [disabled]="isEditingRecord()" title="{{domain.recordLockStatusMessage}}"
+            <button id='correctiveActionButton2' class="btn btn-primary" [disabled]="isEditingRecord()" title="{{domain.recordLockStatusMessage}}"
                  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i
                     class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+            <button id='correctiveActionButton3' class="btn" title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
                 [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+            <button id='correctiveActionButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                     class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+            <button id='correctiveActionButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                     class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+            <button id='correctiveActionButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                     class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+            <button id='correctiveActionButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" [disabled]="!canCreateCorrectiveAction()"
+            <button id='correctiveActionButton8' class="btn" title="New" [disabled]="!canCreateCorrectiveAction()"
                  (click)="createCorrectiveAction()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!-- <button class="btn" title="Delete" [disabled]="!canDeleteCA()" 
+            <!-- <button id='correctiveActionButton9' class="btn" title="Delete" [disabled]="!canDeleteCA()" 
                 ><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
-            <button class="btn" title="Save" [disabled]="!saveOrCancelData()"
+            <button id='correctiveActionButton10' class="btn" title="Save" [disabled]="!saveOrCancelData()"
                  (click)="saveChanges()"><i
                     class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()"
+            <button id='correctiveActionButton11' class="btn" title="Cancel" [disabled]="!saveOrCancelData()"
                  (mousedown)="cancelChanges()"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="{{vari[0].AUDIT_TRAIL}}"
+            <button id='correctiveActionButton12' class="btn" title="{{vari[0].AUDIT_TRAIL}}"
                 [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                 (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
-            <button class="btn" title="Download" (click)="toggleReport()"
+            <button id='correctiveActionButton13' class="btn" title="Download" (click)="toggleReport()"
                 [disabled]="domain.getCaPwadmin()?.alwProcessRptPrint != 'T' "><i
                     class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToModule()"
+            <button id='correctiveActionButton14' class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToModule()"
                 *ngIf="domain.allowPreviousModule">{{vari[0].DONE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignCaPrompt()"
+            <button id='correctiveActionButton15' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignCaPrompt()"
                 [disabled]="!canReassign() || !domain.relatedCaTypeAllowsEdit"
                 *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}"
+            <button id='correctiveActionButton16' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}"
                 [disabled]="!allowReverse() || !domain.relatedCaTypeAllowsEdit" (click)="reverseCa()"
                 *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}"
+            <button id='correctiveActionButton17' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}"
                 [disabled]="!domain.headerInfo?.caSubscriptionCasn || caStatus == 'VD'"
                 (click)="showCaSubscription()">{{vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="process()"
+            <button id='correctiveActionButton18' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()"
                 [disabled]="!isProcessEnabled() || !domain.relatedCaTypeAllowsEdit"
                 *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToParent()"
+            <button id='correctiveActionButton19' class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToParent()"
                 *ngIf="domain.getCaReturnState()">{{vari[0].DONE}}</button>
         </div>
     </div>
@@ -203,8 +203,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                    <button id='correctiveActionButton20' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='correctiveActionButton21' type="button" class="btn-sm btn-primary" data-dismiss="modal"
                         (click)="caTypeSelectOKClick(caTypeGrid)">{{vari[0].OK}}</button>
                 </div>
             </div>
@@ -223,7 +223,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" title="{{vari[0].OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='correctiveActionButton22' type="button" class="btn btn-primary" title="{{vari[0].OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -241,13 +241,13 @@
                 <div class="row"[hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
-                    <dx-html-editor #documentReversalCommentsContainer [(value)]="documentReversalCommentModel"></dx-html-editor>
+                    <dx-html-editor id='correctiveActionHTMLEditor1' #documentReversalCommentsContainer [(value)]="documentReversalCommentModel"></dx-html-editor>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].CLEAR}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='correctiveActionButton23' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].CLEAR}}</button>
+                <button id='correctiveActionButton24' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='correctiveActionButton25' type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -269,14 +269,14 @@
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
-                            <button class="btn" title="Beginning" [disabled]="!allowCaSubscriptionFirst()" (click)="firstCaSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" [disabled]="!allowCaSubscriptionPrev()" (click)="prevCaSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" [disabled]="!allowCaSubscriptionNext()" (click)="nextCaSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" [disabled]="!allowCaSubscriptionLast()" (click)="lastCaSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" [disabled]="!canCreateCaSubscription()" (click)="createCaSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" [disabled]="!canDeleteCaSubscription()" (click)="deleteCaSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" [disabled]="!canSaveCaSubscription()" (click)="saveCaSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" [disabled]="!canCancelCaSubscription()" (mousedown)="cancelCaSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button id='correctiveActionButton26' class="btn" title="Beginning" [disabled]="!allowCaSubscriptionFirst()" (click)="firstCaSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button id='correctiveActionButton27' class="btn" title="Back" [disabled]="!allowCaSubscriptionPrev()" (click)="prevCaSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button id='correctiveActionButton28' class="btn" title="Forward" [disabled]="!allowCaSubscriptionNext()" (click)="nextCaSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button id='correctiveActionButton29' class="btn" title="End" [disabled]="!allowCaSubscriptionLast()" (click)="lastCaSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button id='correctiveActionButton30' class="btn" title="New" [disabled]="!canCreateCaSubscription()" (click)="createCaSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='correctiveActionButton31' class="btn" title="Delete" [disabled]="!canDeleteCaSubscription()" (click)="deleteCaSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='correctiveActionButton32' class="btn" title="Save" [disabled]="!canSaveCaSubscription()" (click)="saveCaSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button id='correctiveActionButton33' class="btn" title="Cancel" [disabled]="!canCancelCaSubscription()" (mousedown)="cancelCaSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -293,7 +293,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="caSubscriptionClickOk()">{{vari[0].OK}}</button>
+                <button id='correctiveActionButton34' type="button" class="btn btn-default" (click)="caSubscriptionClickOk()">{{vari[0].OK}}</button>
                 <button id="caSubscriptionCloseButton" type="button" class="btn btn-primary" data-dismiss="modal" (click)="caSubscriptionClickCancel()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
@@ -320,12 +320,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 900px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='correctiveActionButton35' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].CA_PROCESS}}</h5>
                 <div class="modal-title text-right">    
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <!-- <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button> -->
-                    <button type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='correctiveActionButton36' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='correctiveActionButton37' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='correctiveActionButton38' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body">
@@ -335,28 +335,28 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
+                                    <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
                                     (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
+                                    <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
                                     (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
+                                    <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
                                     (focus)="helpModalListener(vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
                                     <label>{{vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
+                                    <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
                                     (focus)="helpModalListener(vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
                                     <label>{{vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
                                 </div>
@@ -370,7 +370,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-7">
-                                <select [disabled]="reportTypeDisable || processReport.reportOption == 'listOfAllCa'" class="form-control" [(ngModel)]="processReport.reportTypeObj" ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in reportTypeList"
+                                <select id='correctiveActionDropdown1' [disabled]="reportTypeDisable || processReport.reportOption == 'listOfAllCa'" class="form-control" [(ngModel)]="processReport.reportTypeObj" ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in reportTypeList"
                                     (change)="caProcessReportTypeChanged()"
                                     (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" >
                                     <option *ngFor="let type of reportTypeList" [ngValue]="type"> {{type.caRptType + ' - ' + type.businessUnit}} </option>
@@ -381,7 +381,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input [disabled]="includePopUpInfoDisable" type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
+                                        <input id='correctiveAction5' [disabled]="includePopUpInfoDisable" type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
                                     </div>
                                 </div>
                             </div> -->
@@ -389,7 +389,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
+                                        <input id='correctiveAction6' [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
                                         (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
                                     </div>
                                 </div>
@@ -398,7 +398,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input [disabled]="useSupEmailDisable()" type="checkbox" [(ngModel)]="processReport.useEmail"
+                                        <input id='correctiveAction7' [disabled]="useSupEmailDisable()" type="checkbox" [(ngModel)]="processReport.useEmail"
                                         (focus)="helpModalListener(vari[0].USE_SUPPLIER_EMAIL_DESTINATION, 'Show_SQL_Query', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:6')" />
                                     </div>
                                 </div>
@@ -407,7 +407,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"
+                                        <input id='correctiveAction8' type="checkbox" [(ngModel)]="processReport.headerImage"
                                         (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
                                     </div>
                                 </div>
@@ -423,6 +423,7 @@
 <tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
+<tip-email-report [vari]="vari"></tip-email-report>
 <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"

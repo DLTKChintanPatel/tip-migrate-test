@@ -32,6 +32,7 @@ export class ApqTypeRelTaskPlanTemplateService implements RelationTabServiceInte
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'apqTypeRelTaskPlanTemplateGrid1',
                 "alignment": 'center',
                 "dataField": 'templateName',
                 "caption":   lang.TASK_PLAN_TEMPLATE_NAME,
@@ -39,6 +40,7 @@ export class ApqTypeRelTaskPlanTemplateService implements RelationTabServiceInte
                 "editCellTemplate": "templateNameEditTemplate",
             },
             {
+				"id":	'apqTypeRelTaskPlanTemplateGrid2',
                 "alignment":    'center',
                 "dataField":    'templateDesc',
                 "caption":      lang.DESCRIPTION,
@@ -46,6 +48,7 @@ export class ApqTypeRelTaskPlanTemplateService implements RelationTabServiceInte
                 "cssClass":     'readonly'
             },
             {
+				"id":	'apqTypeRelTaskPlanTemplateGrid3',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
@@ -53,6 +56,7 @@ export class ApqTypeRelTaskPlanTemplateService implements RelationTabServiceInte
                 "cssClass":     'readonly'
             },
             {
+				"id":	'apqTypeRelTaskPlanTemplateGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

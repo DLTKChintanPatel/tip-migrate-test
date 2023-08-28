@@ -42,7 +42,7 @@ import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 
-interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordForTransactionOutResponseDTO {
+export interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordForTransactionOutResponseDTO {
     inventoryItemNumber?: string;
     partNumber?: string;
     continue?: boolean;
@@ -690,8 +690,9 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     openInventoryItemNumberFindForm() {
+        let findFormQueryInventoryActiveStatus = "A";
         this.inventoryItemNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true);
+            component.showFindForm(findFormQueryInventoryActiveStatus, true);
         });
     }
 

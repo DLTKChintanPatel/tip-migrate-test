@@ -95,7 +95,9 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
             if(params.revision || params.revision == 0) params.revision++;
             else params.revision = 0;
             params.whoModified = this.userData.loginId;
-    
+            if (!params.reqCalAdjustment) {
+                params.reqCalAdjustment = 'N';
+            }
             this.assetFamilyFormViewService.saveOrUpdateAssetFamily(params).subscribe(data => {
                 let self = this;
                 console.log(data);

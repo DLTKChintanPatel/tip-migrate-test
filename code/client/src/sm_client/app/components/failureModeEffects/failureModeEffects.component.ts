@@ -286,18 +286,19 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     getNewFmeRecord(fmeType: FmeType) {
         let newFmeRecord = {
-            "revision":     1,
-            "fmeStatus":    'NEW',
-            "whoModified":  '',
-            "fmeWhoResp":   this.userData.loginId,
-            "fmeSupplier":  this.userData.restrictSupplier,
-            "siteCode":     this.userData.restrictSupplierSite,
-            "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  '',
-            "fmenumber":    fmeType ? fmeType.type + '-NEW' : 'FME-NEW',
-            "fmeRev":       'A',
-            "fmeType":      fmeType ? fmeType.type : null,
-            "typeRev":      fmeType ? fmeType.typeRev : null
+            "revision":       1,
+            "fmeStatus":      'NEW',
+            "whoModified":    '',
+            "fmeWhoResp":     this.userData.loginId,
+            "fmeSupplier":    this.userData.restrictSupplier,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "businessUnit":   this.userData.businessUnit,
+            "modLinkFrom":    '',
+            "fmenumber":      fmeType ? fmeType.type + '-NEW' : 'FME-NEW',
+            "fmeRev":         'A',
+            "fmeType":        fmeType ? fmeType.type : null,
+            "typeRev":        fmeType ? fmeType.typeRev : null,
+            "customerNumber": this.userData.restrictCustomer
         };
         return newFmeRecord;
     }
@@ -697,7 +698,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.reassignFindFormSettings = {
                         fromModule: "FME",
                         parentType: fmeType,
-                        showCCLoginFld: false
+                        showCCLoginFld: this.domain.fmePwadmin.allowReassignEmailCc == 'T',
                     }
 
                     this.reassignFindForm.loadComponent()
@@ -710,6 +711,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     reassignFme(event: ReassignFindFormReassignEvent) {
+        this.reassignFindForm.unloadComponent();
         const { newWhoResp, reassignComntText, ccLoginId } = event;
         let fmeRecord = this.domain.getFmeRecord();
         if (!isNullOrEmpty(fmeRecord.fmeWhoResp) && fmeRecord.fmeWhoResp == newWhoResp) {
@@ -764,6 +766,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     cancelReassignModal() {
+        this.reassignFindForm.unloadComponent();
         this.unlockFme(this.domain.fmeData.fmeRecord.fmesn);
     }
 

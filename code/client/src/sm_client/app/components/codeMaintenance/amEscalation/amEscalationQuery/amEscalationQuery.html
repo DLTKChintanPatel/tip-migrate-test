@@ -10,16 +10,16 @@
             </div>
             <div class="col-md-3"></div>
             <div class="col-md-3">
-                <button class="btn btn-sm" attr.title={{vari[0].CLEAR}}
+                <button id='amEscalationQueryButton1' class="btn btn-sm" attr.title={{vari[0].CLEAR}}
                     (click)="domain.clearQueryData()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-sm" attr.title={{vari[0].QUERY}}
+                <button id='amEscalationQueryButton2' class="btn btn-sm" attr.title={{vari[0].QUERY}}
                     (click)="queryData()">{{vari[0].QUERY}}</button>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6">
                 <label>{{vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                <input type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.sequenceQuery" max="9999999999"
+                <input id='amEscalationQuery1' type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.sequenceQuery" max="9999999999"
                 (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:1')" >
             </div>
         </div>

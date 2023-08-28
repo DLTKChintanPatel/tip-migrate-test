@@ -546,12 +546,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             }
         } else {
             if (this.defaultContacts.length == 0) {
-                this.infoMessage = " ";  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
-                this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if(res == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        this.setDefaultTraceBySerial();
-                    }
-                })
+                this.infoMessage = this.getVariMessage('REASSIGN_NO_INTERNAL_CONTACT_WARN');  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
+                this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 showModal("#reassignModel");
             }
@@ -711,8 +707,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     updateSiteCode() {
         if (this.userData.restrictSupplier) {
-            this.siteCodeList = [];
-            this.defaultContacts = [];
+            this.siteCodeList = [];            
             for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
                 this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
             }
@@ -726,6 +721,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             if (this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0) {
                 this.siteCode = "";
             }
+
+            this.getDefaultContacts();
             this.invalidSupplier = false;
         } else {
             this.validateSupplierAndGetSiteCodes();
@@ -747,6 +744,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 if (this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0) {
                     this.siteCode = "";
                 }
+
+                this.getDefaultContacts();
             });
         }
     }

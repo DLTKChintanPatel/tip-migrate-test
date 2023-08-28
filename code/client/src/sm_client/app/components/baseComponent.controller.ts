@@ -15,7 +15,7 @@ import { Observable, Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
 import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
@@ -124,7 +124,7 @@ class BaseComponentController {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
                 if(environment.production) {
-                    this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                    //this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 }
             }
         };
@@ -167,8 +167,8 @@ class BaseComponentController {
         let stateTransitionInfo: StateTransitionInfo = {
             goingToState: transition.to().name,
             leavingState: transition.from().name,
-            goingToStateParams: transition.to().params,
-        }
+            goingToStateParams: transition.targetState().params(),
+        } 
         return this.cleanup("stateChange", stateTransitionInfo);
     }
 
@@ -268,20 +268,22 @@ class BaseComponentController {
         this.vari = this.angularDataService.returnLanguage();
     }
 
+    /**
+     * @deprecated
+     *
+     * Try to use the util method instead
+     */
     objectIsNullOrEmpty(obj) {
-        if(typeof obj === 'object' && obj != null && Object.keys(obj).length !== 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return isObjectNullOrEmpty(obj);
     }
 
+    /**
+     * @deprecated
+     *
+     * Try to use the util method instead
+     */
     objectIsEmpty(obj) {
-        if(typeof obj === 'object' && Object.keys(obj).length !== 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return objectIsEmpty(obj);
     }
 
     /**
@@ -1133,14 +1135,14 @@ class BaseComponentController {
     // Record Lock
 
 
-    fetchRecordLockStatus(sn, moduleCode) {
+    fetchRecordLockStatus(sn, moduleCode, hideLoadPanel?: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "lockSN":       sn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)));
+        return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => response.body)));
     }
 
     handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
@@ -1155,8 +1157,8 @@ class BaseComponentController {
         onClickOkInPrompt: null,
         handleLockInSameSession: null,
         messageDialogBoxService: null,
-    }) {
-        return this.fetchRecordLockStatus(data.lockSn, moduleCode)
+    }, hideLoadPanel?: boolean) {
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
             .then(data => {
                 if (data.message) {
                     if (messageDialogBoxService) {
@@ -1677,8 +1679,7 @@ class BaseComponentController {
     }
 
     setMegaColor(color) {
-        let root = document.querySelector(':root');
-        //root.style.setProperty('--mega-color', color);
+        $(':root').css('--mega-color', color);
     }
 
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {
@@ -1818,7 +1819,7 @@ class BaseComponentController {
         navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
             if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
                 document.title = "TIPQA";
-                this.uiRouter.stateService.go('app.dashboard');
+                this.uiRouter.stateService.go('app.dashboard', {}, { "reload": true});
                 return;
             }
             if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
@@ -1901,7 +1902,7 @@ class BaseComponentController {
             }
         }
 
-    canEditCommCritRelationRecordBasedOnBu(recordBu: string): boolean {
+    canEditRelationRecordBasedOnBu(recordBu: string): boolean {
         let canEdit: boolean = true;
         if(recordBu != this.userData.businessUnit) {
             canEdit = this.userData.masterBusinessUnit == recordBu;

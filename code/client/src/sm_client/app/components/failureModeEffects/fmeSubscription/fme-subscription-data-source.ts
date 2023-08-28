@@ -70,7 +70,7 @@ export class FmeSubscriptionDataSource implements TipProcessSubscriptionDataSour
     }
 
     areSameRecord(recordA: FmeSubscriptionInfoDTO, recordB: FmeSubscriptionInfoDTO): boolean {
-        return recordA.fmeSubscriptionRelationPk === recordB.fmeSubscriptionRelationPk;
+        return recordA?.fmeSubscriptionRelationPk === recordB?.fmeSubscriptionRelationPk;
     }
     
     setPrimaryKey(record: FmeSubscriptionInfoDTO, value: number): void {

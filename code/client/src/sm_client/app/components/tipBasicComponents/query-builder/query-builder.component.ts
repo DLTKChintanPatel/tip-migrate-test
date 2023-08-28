@@ -8,7 +8,7 @@ import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderR
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import lodash from 'lodash';
+import lodash, { forEach } from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -57,6 +57,7 @@ import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../co
 import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -544,7 +545,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.setup.quickFields = this.filterSetupFields(this.setup.quickFields);
         this.quickFields = this.prepareFields(this.setup.quickFields);
         this.columnSrc.quickFields = this.quickFields;
-        this.firstQuick = this.setup.quickFields[0].id;
+        if (this.setup.quickFields.length > 0) {
+            this.firstQuick = this.setup.quickFields[0].id;
+        }
     }
 
     prepareChoices(item: QueryOperationDTO): void {
@@ -561,11 +564,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     checkDefaultOperation(item: QueryOperationDTO): boolean {
+        let specialOpGroupNames = ["text", "date", "num", "mrp"];
         return (item.qOpGroupName.startsWith("text") && item.displayKey == "TEXT_WHICH_CONTAINS") 
             || (item.qOpGroupName.startsWith("date") && item.displayKey == "WHICH_IS_NOT_BLANK")
             || (item.qOpGroupName.startsWith("num") && item.displayKey == "EQUALS")
             || (item.qOpGroupName.startsWith("mrp") && item.displayKey == "EQUALS")
-            || (item.displayKey == "TEXT_CONTAINED_IN_LIST");
+            || (item.displayKey == "TEXT_CONTAINED_IN_LIST" && !specialOpGroupNames.some(opGroup => item.qOpGroupName.startsWith(opGroup)));
     }
 
     processOperations(): void {
@@ -843,9 +847,22 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
+    checkForSupplierNameColumnIds(conditions: (QueryDetailsType | QueryConditionType)[]): any {
+        let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
+        for(let conditionIndex = 0; conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
+            if(supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString())) && conditions[conditionIndex]["criteriaValue"]) {
+                for(let valueIndex = 0; valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
+                    conditions[conditionIndex]["criteriaValue"][valueIndex] = conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase()
+                }
+            }
+        }
+        return conditions;
+    }
+
     prepareQueryParamsForApply(): QueryBuilderQueryType {
         let params: QueryBuilderQueryType = { "queryType": this.queryBuilderConfig.queryType };
         let crit: QueryDetailsType = this.captureConditions();
+        crit.conditions = this.checkForSupplierNameColumnIds(crit.conditions);
         if ( this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
             params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
         }
@@ -877,6 +894,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     runQuery(query: QueryRecord, querySource: QuerySourceType): void {
+        query.details.conditions = this.checkForSupplierNameColumnIds(query.details.conditions);
         this.loadData(this.prepareQueryParamsForRun(query), querySource);
     }
 
@@ -1040,6 +1058,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 ["doubledate", "QBinputDoubledate"],
                 ["doublenumber", "QBinputDoublenumber"],
                 ["choicemulti", "QBchoicemulti"],
+                ["choice", "QBchoice"],
             ],
         );
         criteriaField.elementType = criteriaOpToElementTypeMap.has(operation.valueType) ? criteriaOpToElementTypeMap.get(operation.valueType) : "QBinput";
@@ -1269,7 +1288,20 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                             break;
                     }
                 }
+                this.setDefaultValues(id);
             }
+    }
+
+    setDefaultValues(id: number): void {
+        
+        let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id-1);
+        let opId: number = columnElement.dataSource[columnElement.bindValue];
+        if(opId == 1414) {
+            let valField: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
+            if(isNullOrEmpty(valField.dataSource[valField.bindValue])) {
+                valField.dataSource[valField.bindValue] = this.userData.businessUnit;
+            }
+        }
     }
 
     onOperationChangeEvent($event: Event, element: TipQaUiElement) {
@@ -1625,6 +1657,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return isValid;
     }
 
+    isNumberValid(number: number) {
+        if(number == 0)
+            return true;
+        if(!number)
+            return false;
+        if(number && typeof number === 'number') 
+            return true;
+        return false;
+    }
+
     validateCriteriaValueBasedOnValidationType(valType: string, criteriaValue: any, opName: string): boolean {
         let isValid: boolean = true;
         let dateRegExp: RegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
@@ -1644,11 +1686,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         && dateRegExp.test(criteriaValue[0]) && dateRegExp.test(criteriaValue[1]);
                     break;
                 case "number":
-                    isValid = criteriaValue[0] && typeof criteriaValue[0] === 'number' 
-                        && ((criteriaValue[0] == 0 && opName == "Is greater than") || isFinite(criteriaValue[0]));
-                    if ( !criteriaValue[0] ) {
-                        isValid = false;
-                    }
+                    isValid = this.isNumberValid(criteriaValue[0]) && isFinite(criteriaValue[0]);
                     break;
                 case "date":
                     isValid = criteriaValue[0] && typeof criteriaValue[0] === 'string' && dateRegExp.test(criteriaValue[0]);
@@ -1710,10 +1748,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     approvalGroupFindFormGridClickOK(rows: ReassignFindFormPersonApprovalEvent) {
         let res = rows.map(item => item.approver).join();
         this.setFindValue(res);
-    }
-
-    approvalGroupFindFormGridClickCancel() {
-        this.reassigneeFindFormComponent.assigneeModelClickCancel();
     }
 
     binLocationFindForm($event: Event, element: TipQaUiElement) {
@@ -2190,8 +2224,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     private moveToQueryBuilder(): void {
-        hideTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
-        showTab(this.queryBuilderTabElement.nativeElement, this.queryBuilderTabMenuElement.nativeElement);
+        if (this.quickFindTabElement) {
+            hideTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
+        }
+        if (this.queryBuilderTabElement) {
+            showTab(this.queryBuilderTabElement.nativeElement, this.queryBuilderTabMenuElement.nativeElement);
+        }
     }
 
     private moveToQuickFind(): void {

@@ -5,4 +5,6 @@ export interface IpTypeExt {
     typeRev?: number;
     typeCode?: string;
     invokeTraceabilityControlIp?: string;
+    promptUserForComInpRev?: string;
+    forceReversalComment?: string;
 }

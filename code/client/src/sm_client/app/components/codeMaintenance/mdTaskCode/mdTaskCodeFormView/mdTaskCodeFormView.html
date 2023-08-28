@@ -5,14 +5,14 @@
             <div class="col-md-4 col-sm-6">
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" [attr.title]="vari[0].TASK_CODE">{{vari[0].TASK_CODE}}</label>
-                    <input type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="record.taskCode" 
+                    <input id='mdTaskCodeFormView1' type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="record.taskCode" 
                     [disabled]="readOnly || domain.currentSelectedRecord?.RStatus == 'I' || !domain.newRecord" 
                     (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].TASK_CODE, 'Task_Code', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:0')">
                 </div>
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="record.taskDesc" [disabled]="readOnly"
+                    <input id='mdTaskCodeFormView2' type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="record.taskDesc" [disabled]="readOnly"
                     (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:1')">
                 </div>
@@ -20,7 +20,7 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" [attr.title]="vari[0].BUSINESS_UNIT">{{vari[0].BUSINESS_UNIT}}</label>
-                            <input type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                            <input id='mdTaskCodeFormView3' type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:2')" >
                         </div>
                     </div>
@@ -30,7 +30,7 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
-                            <input type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
+                            <input id='mdTaskCodeFormView4' type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:3')" >
                         </div>
                     </div>
@@ -39,7 +39,7 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                            <input type="text" maxlength="50" class="form-control input-sm" value="{{mdTaskCodeFormViewService.angularDataService.dateToFrmtDateDetailedWithoutAmPm(dateModified)}}" readonly name="none"
+                            <input id='mdTaskCodeFormView5' type="text" maxlength="50" class="form-control input-sm" value="{{mdTaskCodeFormViewService.angularDataService.dateToFrmtDateDetailedWithoutAmPm(dateModified)}}" readonly name="none"
                             autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:4')" >
                         </div>
                     </div>
@@ -50,21 +50,21 @@
         <div class="row">
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="readOnly" [(ngModel)]="record.appliesToDM" (ngModelChange)="checkBoxHelper"
+                    <input id='mdTaskCodeFormView6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="readOnly" [(ngModel)]="record.appliesToDM" (ngModelChange)="checkBoxHelper"
                     (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')" />
                     <label [attr.title]="vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT">{{vari[0].APPLIES_TO_DM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="record.appliesToCM" (ngModelChange)="checkBoxHelper()" 
+                    <input id='mdTaskCodeFormView7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="record.appliesToCM" (ngModelChange)="checkBoxHelper()" 
                         [disabled]="readOnly"/>
                     <label [attr.title]="vari[0].APPLIES_TO_CHANGE_MANAGEMENT">{{vari[0].APPLIES_TO_CM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="record.appliesToAPQ" (ngModelChange)="appliesToAPQChanged()" 
+                    <input id='mdTaskCodeFormView8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="record.appliesToAPQ" (ngModelChange)="appliesToAPQChanged()" 
                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')"/>
                     <label [attr.title]="vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY">{{vari[0].APPLIES_TO_APQ}}</label>
                 </div>
@@ -133,7 +133,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{vari[0].TASK_INSTRUCTIONS}}</label>
-                    <dx-html-editor #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly"></dx-html-editor>
+                    <dx-html-editor id='mdTaskCodeFormViewHTMLEditor1' #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly"></dx-html-editor>
                 </div>
             </div>
             <div class="row">

@@ -490,7 +490,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     prepParamsForReport() {
         let params: ApqReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit': this.userData.businessUnit,
+            'reportBusinessUnit': ((this.apqProcessReport && this.apqProcessReport.businessUnit) ?  this.apqProcessReport.businessUnit : this.userData.businessUnit)
         };
         if (this.processReport.reportOption == "selectedCurApq") {
             params.apqsnList = [];
@@ -797,6 +798,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     reassignApq(event: ReassignFindFormReassignEvent) {
+        this.reassignFindForm.unloadComponent();
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let apqRecord = this.domain.getApqRecord();
         if (!isNullOrEmpty(apqRecord?.apqWhoResp) && apqRecord?.apqWhoResp == newWhoResp) {
@@ -852,6 +854,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     cancelReassignModal() {
+        this.reassignFindForm.unloadComponent();
         this.unlockApq(this.domain.apqData.apqRecord.apqsn);
     }
 

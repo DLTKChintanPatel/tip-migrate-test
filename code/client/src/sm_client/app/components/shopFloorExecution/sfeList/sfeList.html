@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div *ngIf="!internalUserOrAdmin">
-    <tip-sfe-query-builder [lang]="vari[0]" (query)="executeQuery($event)" (saveSessionVars)="saveSessionVars()" (queryPopReady)="onQueryPopUpReady($event)"></tip-sfe-query-builder>
+    <tip-sfe-query-builder [lang]="vari[0]" (query)="executeFromQueryBuilder($event)" (saveSessionVars)="saveSessionVars()" (queryPopReady)="onQueryPopUpReady($event)"></tip-sfe-query-builder>
 </div>
 <div role="tabpanel" class="tab-pane active">
     <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_WO'">
@@ -43,7 +43,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='sfeListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

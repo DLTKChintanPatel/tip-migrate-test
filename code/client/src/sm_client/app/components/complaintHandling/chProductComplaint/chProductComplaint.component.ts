@@ -1515,7 +1515,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             {
                 "id":                      "environment",
                 "elementType":             "codeWithDescription",
-                "displayLabelID":          "ENVIRONMENT",
+                "displayLabelID":          "ENVIRONMENT_HEADER",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,
@@ -1600,7 +1600,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -2240,6 +2240,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             // this.checkModifyChProductComplaint();   //TODO - Need to implement
                             self.dataLoading = true;
                             this.chDataWasSaved();
+                            self.updateHeaderComplaintDate(self.chProductComplaint);
                             this.textLoadedSet.clear();
                             this.investTextLoadedSet.clear();
                             self.updateViews();
@@ -2466,9 +2467,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             super.navigateToPage( 'chcausecorrectiveaction' );
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
-            super.navigateToPage( 'chproductcomplaint', {}, true );
-        } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
@@ -2683,6 +2681,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if ( !confirm ) {
             this.warningMessage = this.vari[0].CH_DELETE_LETTER_CONFIRMATION;
             showModal("#warningMessYesNoDeleteLetter");
+            return;
         } else {
             hideModal("#warningMessYesNoDeleteLetter");
         }
@@ -3944,7 +3943,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     "businessUnit":  this.problemAttachSettings.businessUnit,
                     "attachmentGrp": this.problemAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else {
                 this.domain.standartTextAppliesToModule = "appliesToChProduct";
                 let copyToAttachmentDTO = {
@@ -3953,7 +3952,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     "businessUnit":  this.commentAttachSettings.businessUnit,
                     "attachmentGrp": this.commentAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             }
         })
     }

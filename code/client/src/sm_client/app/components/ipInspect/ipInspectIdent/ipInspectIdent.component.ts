@@ -1555,8 +1555,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
         }
 
-        let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout: Map<string, TipQaUiElement[]> = new Map<string, TipQaUiElement[]>();
+        uiLayout.set("criticalView", criticalView);
+        uiLayout.set("adminDrawerView", adminDrawerView);
+        let uiLayoutString = uiLayoutUtils.generateUiLayoutString(uiLayout);
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
         let params = {
@@ -1969,7 +1971,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         params.ipRec.orderDate = dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
         params.ipRec.dueDate = dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
         params.isFromIpMaintainance = false;
-
+        if(this.domain.editClosedComment) {
+            params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+            this.domain.editClosedComment = "";
+        }
         this.ipIdentService.saveIPInspectDTO( params ).subscribe( data => {
             $log.info( "saveIpIdent: ", data );
             if ( data.message ) {

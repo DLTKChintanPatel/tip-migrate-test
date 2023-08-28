@@ -15,16 +15,19 @@ export class ProgramCodeListService {
     getListGridColumns(lang : Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'programCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'programCode',
                 "caption":   lang['PROGRAM_CODE']
             },
             {
+				"id":	'programCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'programDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'programCodeListGrid3',
                 "alignment":          'center',
                 "dataField":          'appliesToFracas',
                 "caption":            lang['APPLIES_TO_FRACAS'],

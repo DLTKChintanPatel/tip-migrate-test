@@ -3,25 +3,25 @@
     <div class="row ">
         <div class="col-md-8">
             <label>{{vari[0].THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
-            <button class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" style="margin-top:25px">{{vari[0].AUDIT_TRAIL}}</button>
+            <button id='dmAssociatedChildDocumentButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" style="margin-top:25px">{{vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='dmAssociatedChildDocumentButton2' class="btn" attr.title="{{vari[0].NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly || parentDocument == 'F'" (click)="clickAddRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='dmAssociatedChildDocumentButton3' class="btn" attr.title="{{vari[0].DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='dmAssociatedChildDocumentButton4' class="btn" attr.title="{{vari[0].SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='dmAssociatedChildDocumentButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -32,7 +32,7 @@
     <div class="row">
         <div class="col-md-12">
             <label>{{vari[0].PARENT_DOCUMENT}}</label>
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="relationIsScreenReadOnly" (change)="dataUpdated()"
+            <input id='dmAssociatedChildDocument1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="relationIsScreenReadOnly" (change)="dataUpdated()"
             [(ngModel)]="domain.dmData.dmRecord.parentDocument" (focus)="helpModalListener(vari[0].PARENT_DOCUMENT, 'Parent_Document_CB', 'fb21d487cffe3569c71941c6bfd900c45fcbb1092ed54666c66f50f59c00e57d:0')" />
         </div>
     </div>

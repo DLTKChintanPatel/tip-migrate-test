@@ -3,31 +3,31 @@
     <div id="CHClosureId" class="white-bk">
         <div class="row">
             <div class="col-sm-3">
-                <button class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='chClosureButton1' class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()"  attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='chClosureButton2' class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()"  attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()"  attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='chClosureButton3' class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()"  attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()"  attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='chClosureButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()"  attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isStatusViewOnly" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
+                <button id='chClosureButton5' class="btn btn-default" [disabled]="isStatusViewOnly" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        <button id='chClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' 
                         || (domain.chTypeObject?.businessUnit != userData.businessUnit) || !userData.isWebAdmin" 
                         (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
-                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="isFromChUIConfig">{{vari[0].VIEW_LETTER_LIST}}</button>
+                        <button id='chClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
+                        <button id='chClosureButton8' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="isFromChUIConfig">{{vari[0].VIEW_LETTER_LIST}}</button>
                     </div>
                 </div>
             </div>
@@ -39,7 +39,7 @@
             [isVisible]="true"
             [lang]="vari[0]"
             *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsAdminDrawerView">
+            [sortableOptions]="sortableOptionsCHDrawer">
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
@@ -49,8 +49,8 @@
                 [options]="sortableOptionsGeneralView"
                 *ngIf="domain.isFromChUIConfig || (generalView && generalView.length > 0)">
                 <div *ngFor="let element of generalView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
+                class="tip-ui-sortable-item  {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -62,8 +62,8 @@
                 [options]="sortableOptionsStandardView"
                 *ngIf="domain.isFromChUIConfig || (standardView && standardView.length > 0)">
                 <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
+                class="tip-ui-sortable-item  {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -80,8 +80,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='chClosureButton9' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='chClosureButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -102,8 +102,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
+                <button id='chClosureButton11' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chClosureButton12' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
@@ -126,7 +126,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+                <button id='chClosureButton13' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CLOSE}}</button>
             </div>
         </div>
     </div>

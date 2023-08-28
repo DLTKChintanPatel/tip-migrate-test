@@ -55,6 +55,16 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         if(!this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord = {};
         }
+
+        // Added this to handle new record. In this screen, generic code maintance module used for header button so we need to use (record.) as ngModel 
+        // but we used this.domain.currentSelectedRecord in this screen.
+        if (this.domain.newRecord && (this.tipSharedService.stateInfoService.getPreviousState()?.includes("tmskilllevelquery") ||
+            this.tipSharedService.stateInfoService.getPreviousState()?.includes("tmskilllevellist") ||
+            this.tipSharedService.stateInfoService.getPreviousState()?.includes("tmskillleveltraining"))) {
+            this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.createNewRecord();
+        }
+
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadData();
         });
@@ -144,7 +154,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     }
 
     loadData(): void {
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord && !this.domain.newRecord) {
             this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.dateModified = this.domain.currentSelectedRecord.dateModified ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateModified) : null;
         }
@@ -204,6 +214,8 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.domain.currentSelectedRecord.commentText = "";
         this.domain.currentSelectedRecord.trainingText = "";
         this.domain.currentSelectedRecord.allowSupervisorOverride = "T";
+        this.commentsText = "";
+        this.initAttachmentBars();
     }
 
 

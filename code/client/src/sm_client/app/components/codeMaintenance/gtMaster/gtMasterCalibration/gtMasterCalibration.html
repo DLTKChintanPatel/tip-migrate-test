@@ -3,7 +3,7 @@
     <div id="GTMasterIdentificationParentId" class="white-bk">
         <div class="row">
             <div class="col-md-12 text-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gtTypeDomain || gtTypeDomain.screenIsViewOnly" [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                <button id='gtMasterCalibrationButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gtTypeDomain || gtTypeDomain.screenIsViewOnly" [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
         <tip-admin-ui-drawer 

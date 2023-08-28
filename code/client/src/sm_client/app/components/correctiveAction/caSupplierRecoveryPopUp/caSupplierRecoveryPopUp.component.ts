@@ -29,6 +29,7 @@ import { SupplierRecoveryDocTypeResponseDTO } from 'src/sm_client/app/common/dat
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import lodash from 'lodash';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 
 type DateType = "dateModified" | "dateCompleted";
 interface ExtdCaSuprecPopHeader extends Omit<CaSuprecPopHeader, DateType> {
@@ -88,6 +89,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     selectedRecordCopy: CaSuprecPopDetailDTO;
     gridDataCopyBeforeInserting: CaSuprecPopDetailDTO[];
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    caSupplierRecoveryGridHelper: GridHelper;
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
@@ -112,6 +114,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.caSupplierRecoveryGenericName = GRID_CONTAINERS_GENERIC_NAMES.POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME;
         this.headerAuditGridContainer = 'headerAuditGridContainer';
         this.detailAuditGridContainer = 'detailAuditGridContainer';
+        this.caSupplierRecoveryGridHelper = new GridHelper(this.angularDataService, this.caSupplierRecoveryContainer, this.caSupplierRecoveryGenericName, this.caSupplierRecoveryDataGrid.getGridInstance());
         this.caSupplierRecoveryPopupCodes = this.caSupplierRecoveryPopupCodes;
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
         this.caSupplierRecoveryDetailGridData = [];
@@ -415,7 +418,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.summaryRemarksAttachmentSettings.attachmentGrp = this.caSupplierRecoveryPopupData.summaryAttachmentGrp;
                     this.setupAttachBars(this.summaryRemarksAttachmentSettings);
                 }
-                this.caSupplierRecoveryPopupData.dateCompleted = frmtDateToDate(this.caSupplierRecoveryPopupData.dateCompleted);
+                // this.caSupplierRecoveryPopupData.dateCompleted = frmtDateToDate(this.caSupplierRecoveryPopupData.dateCompleted);
                 if (this.caSupplierRecoveryPopupCodes.length == 0) {
                     this.showWarningMessage("NO_DOCUMENT_TYPE_CODES_EXIST");
                     this.isRecordReadOnly = true;
@@ -541,6 +544,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 } else {
                     if (this.gridDataEdited == false) {
                         e.component.selectRowsByIndexes([this.newRec]);
+                        this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.newRec];
                     }
                 }
             } else {
@@ -739,6 +743,9 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 };
             }
         };
+        gridConfig.stateStoring = this.caSupplierRecoveryGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.caSupplierRecoveryGridHelper.getToolBarConfig(gridConfig.columns);
+
         return gridConfig;
     }
 
@@ -760,7 +767,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             .then(element => {
                 element.showAuditTrail("CA_SUPREC", this.caSupplierRecoveryPopupData.casn, this.caSupplierRecoveryPopupData.businessUnit)
             })
-        
     }
 
     getCaSupplierRecoveryPopUpGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -883,14 +889,14 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             },
             {
                 "alignment": 'center',
-                "dataField": 'processedBy',
-                "caption":   lang['PROCESSED_BY']
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'dateProcessed',
                 "dataType":  'date',
                 "caption":   lang['DATE_PROCESSED']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processedBy',
+                "caption":   lang['PROCESSED_BY']
             }
         ];
         return columns;
@@ -904,6 +910,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.isStatusViewOnly = param.isStatusViewOnly;
         this.caSupplierRecoveryPopupData = {};
         this.selectedRecord = {};
+        this.summaryRemarks = null;
         this.configure();
     }
 }

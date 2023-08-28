@@ -83,6 +83,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+
+        super.recordLockCheck();
     }
 
     ngAfterViewInit(): void {
@@ -145,6 +147,16 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                     this.getCustomerAndSite(customerNumber, siteId).then(customer => {
                         this.setAssociateFieldsFromCustomer(e.row.data, customer, !siteId);
                     });
+                };
+            }else if(e.dataField == 'notification'){
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    if(args.value == true){
+                        e.row.data.notification = 'T';
+                    }else{
+                        e.row.data.notification = 'F';
+                    }
+                    this.domain.relationDataEdited = true;
                 };
             }
         };

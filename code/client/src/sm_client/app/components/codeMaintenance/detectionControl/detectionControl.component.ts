@@ -76,7 +76,7 @@ export class DetectionControl extends BaseComponentController implements OnInit,
         this.detectionControlService.saveUpdateDetectionControl(params).subscribe(data => {
             $log.info("delete result: ", data);
             if (data?.message) {
-                let warningMessage = data.message;
+                const warningMessage = this.getVariMessage(data.message).replace("%1%", this.vari[0].DETECTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

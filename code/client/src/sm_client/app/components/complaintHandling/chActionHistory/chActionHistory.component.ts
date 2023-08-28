@@ -168,31 +168,20 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let params: MemoRequestDTO = {
-                    "mtsn":         e.data.agingMtsn,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.getActionHistoryComments( params );
+                this.getActionHistoryComments(e.data);
                 this.getActionHistoryAttachmentSetting(e.data);
             }
         };
 
-        gridConfig.stateStoring = this.genericHistoryComponent.gridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.genericHistoryComponent.gridHelper.getToolBarConfig(gridConfig.columns);
+        if (this.genericHistoryComponent) {
+            gridConfig.stateStoring = this.genericHistoryComponent.gridHelper.initGridStateStoring();
+            gridConfig.toolbar = this.genericHistoryComponent.gridHelper.getToolBarConfig(gridConfig.columns);
+        }
         return gridConfig;
     }
 
-    getActionHistoryComments ( params: MemoRequestDTO ): void {
-        this.currentActionHistoryComments = '';
-        this.chActionHistoryService.getComments( params ).subscribe( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
-                }
-                this.currentActionHistoryComments = data.text;
-                $log.info( 'RESULTS: ', this.currentActionHistoryComments );
-            }
-        );
+    getActionHistoryComments (record?: ChType): void {
+        this.genericHistoryComponent.loadHistoryData(record);        
     }
 
     getActionHistoryAttachmentSetting(record?: ChType): void {
@@ -240,7 +229,6 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 // this.saveData();
                 if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && !isNullOrUndefined(this.domain.selectedListRow) && !isNullOrUndefined(this.domain.selectedListRow.chsn) ) {
                     super.unlockCh( this.domain.selectedListRow.chsn );
-                    doLogout = false;
                 }
                 break;
             case "unloadHandler":

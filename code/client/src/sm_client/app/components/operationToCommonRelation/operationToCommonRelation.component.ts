@@ -2,7 +2,6 @@
 'use strict';
 import BaseComponentController from "../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit} from "@angular/core";
-import uiRouter from "@uirouter/angularjs";
 import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";

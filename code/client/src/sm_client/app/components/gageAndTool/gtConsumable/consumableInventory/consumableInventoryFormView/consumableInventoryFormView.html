@@ -15,7 +15,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <input type="text" class="form-control input-sm" [(ngModel)]="record.itemDesc" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" readonly />
+                    <input id='consumableInventoryFormView1' type="text" class="form-control input-sm" [(ngModel)]="record.itemDesc" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" readonly />
                 </div>
             </div>
         </div>
@@ -23,7 +23,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <select class="form-control" [(ngModel)]="record.location" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()">
+                    <select id='consumableInventoryFormViewDropdown1' class="form-control" [(ngModel)]="record.location" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()">
                         <option *ngFor="let temp of stockRoomLocationList" value="{{temp.id}}">{{temp.name}}</option>
                     </select>            
                 </div>
@@ -33,7 +33,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].REORDER_POINT}}</label>
-                    <input type="text" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" [(ngModel)]="record.reorder" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                    <input id='consumableInventoryFormView2' type="text" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" [(ngModel)]="record.reorder" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -41,7 +41,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].REORDER_QUANTITY}}</label>
-                    <input type="text" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" [(ngModel)]="record.reorderQty" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                    <input id='consumableInventoryFormView3' type="text" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" [(ngModel)]="record.reorderQty" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -57,7 +57,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].UNIT_OF_MEASURE}}</label>
-                    <input type="text" maxlength="4" class="form-control input-sm" [(ngModel)]="record.unitOfMeasure" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                    <input id='consumableInventoryFormView4' type="text" maxlength="4" class="form-control input-sm" [(ngModel)]="record.unitOfMeasure" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -65,7 +65,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].DATE_LAST_ACTIVE}}</label>
-                    <input type="date"  min="1900-01-01"  max="9999-12-31" class="form-control input-sm" [(ngModel)]="record.lastActivity" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                    <input id='consumableInventoryFormView5' type="date"  min="1900-01-01"  max="9999-12-31" class="form-control input-sm" [(ngModel)]="record.lastActivity" [disabled]="!canEdit()" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -73,7 +73,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].COST}}</label>
-                    <input type="text" validate-number class="form-control input-sm" [(ngModel)]="record.cost" readonly autocomplete="off" />
+                    <input id='consumableInventoryFormView6' type="text" validate-number class="form-control input-sm" [(ngModel)]="record.cost" readonly autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -81,7 +81,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].EXTENDED_COST}}</label>
-                    <input type="text" validate-number class="form-control input-sm" [(ngModel)]="record.extendedCost" readonly autocomplete="off" />
+                    <input id='consumableInventoryFormView7' type="text" validate-number class="form-control input-sm" [(ngModel)]="record.extendedCost" readonly autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -89,7 +89,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control input-sm" [(ngModel)]="record.dateModified" readonly autocomplete="off" />
+                    <input id='consumableInventoryFormView8' type="text" class="form-control input-sm" [(ngModel)]="record.dateModified" readonly autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -97,7 +97,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly autocomplete="off" />
+                    <input id='consumableInventoryFormView9' type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -105,7 +105,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].COMMENTS}}</label>
-                    <dx-html-editor #consumableHtmlEditor
+                    <dx-html-editor id='consumableInventoryFormViewHTMLEditor1' #consumableHtmlEditor
                         [(value)]="commentsText"
                         [readOnly]="!canEdit()"
                         (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')">

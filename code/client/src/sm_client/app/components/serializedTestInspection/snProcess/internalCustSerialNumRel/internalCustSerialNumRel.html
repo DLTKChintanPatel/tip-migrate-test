@@ -6,12 +6,12 @@
         </div>
         <div class="col-md-4 col-sm-12">
             <div id="navBar">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Save" (click)="saveDataToDb()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='internalCustSerialNumRelButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='internalCustSerialNumRelButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='internalCustSerialNumRelButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='internalCustSerialNumRelButton4' class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='internalCustSerialNumRelButton5' class="btn" title="Save" (click)="saveDataToDb()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='internalCustSerialNumRelButton6' class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

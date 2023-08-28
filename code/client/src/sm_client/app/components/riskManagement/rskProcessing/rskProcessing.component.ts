@@ -416,11 +416,16 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveDataCompleted(data?.rskData, data?.rskListRow, rskRecordParams.isCreating);
+                if(data && data.rskData) {
+                    this.setDomainRskDataAndRecord(data.rskData);
+                }
                 this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
-                    .then(() => this.initializeRskProcessingFields());
+                    .then(() => {
+                        this.saveDataCompleted(data?.rskData, data?.rskListRow, rskRecordParams.isCreating);
+                        this.initializeRskProcessingFields()
+                     });
             }
         });
     }
@@ -631,7 +636,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.rskTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -662,7 +667,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     disableTaskPlanButton(): boolean {
-        if (this.rskRecord == null || this.rskRecord.rskStatus == 'NEW') {
+        if (this.rskRecord == null || this.rskRecord.rskStatus == 'NEW' || this.rskRecord.rskStatus == 'WA') {
             return true;
         }
         return false;

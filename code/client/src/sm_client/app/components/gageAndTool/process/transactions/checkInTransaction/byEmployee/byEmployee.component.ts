@@ -17,6 +17,7 @@ import { AssetCriticalityFindFormComponent } from 'src/sm_client/app/components/
 import { StockRoomFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GtToolCriticalityRequestDTO } from '../../../../../../common/dataservice/dto/gtToolCriticalityRequestDTO.model';
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'check-in-transaction-by-employee',
@@ -46,6 +47,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
     ngOnInit(): void {
         super.onInit();
         this.domain.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER;
+        this.domain.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_IN_BY_EMPLOYEE_TREE_LIST_GENERIC_NAME;
         this.domain.originalTreeListData = [];
         this.domain.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
@@ -72,6 +74,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeHelper = new TipTreeListHelper(this.angularDataService, this.domain.treeListContainer, this.domain.treeListGenericName, this.treeListComponent.getTreeListInstance());
         this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.loadAssetStatus();

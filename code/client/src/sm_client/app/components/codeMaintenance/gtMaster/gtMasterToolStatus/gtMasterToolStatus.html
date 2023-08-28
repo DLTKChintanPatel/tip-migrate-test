@@ -3,7 +3,7 @@
     <div id="GTMasterIdentificationParentId" class="white-bk">
         <div class="row">
             <div class="col-md-12 text-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" 
+                <button id='gtMasterToolStatusButton1' class="btn btn-sm btn-primary" type="button" name="button" 
                     [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gtTypeDomain || gtTypeDomain.screenIsViewOnly" 
                     [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
@@ -24,8 +24,8 @@
                 [(list)]="criticalView"
                 [options]="sortableOptionsCriticalView">
                 <div *ngFor="let element of criticalView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    class="tip-ui-sortable-item  {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -37,8 +37,8 @@
                 [(list)]="calibrationDueView"
                 [options]="sortableOptionsCalibrationDueView">
                 <div *ngFor="let element of calibrationDueView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    class="tip-ui-sortable-item  {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -50,8 +50,8 @@
                 [(list)]="commentView"
                 [options]="sortableOptionsCommentView">
                 <div *ngFor="let element of commentView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    class="tip-ui-sortable-item  {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -62,9 +62,10 @@
                 className="tipitem margin-betn-divs"
                 [(list)]="sfeMaterialView"
                 [options]="sortableOptionsSfeMaterialView">
+                <label class="pull-left">{{vari[0].SFE_MATERIAL_EXPIRATION_AND_CURE}}</label>
                 <div *ngFor="let element of sfeMaterialView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    class="tip-ui-sortable-item  {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -80,7 +81,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='gtMasterToolStatusButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -98,10 +99,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
+                <button id='gtMasterToolStatusButton3' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
+                <button id='gtMasterToolStatusButton4' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>

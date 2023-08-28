@@ -31,6 +31,7 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
     localizationService: LocalizationService;
     generalUILayout: any;
     generalUILayoutChanged: boolean;
+    isFromSuppplierUiConfig: boolean;
     
     constructor() {
         super();
@@ -57,6 +58,7 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
         this.isSrSetupReadOnly = false;
         this.isCategoryCreating = false;
         this.resetDataModifiedFlags();
+        this.isFromSuppplierUiConfig = false;
     }
 
     dataModified(): void {
@@ -74,6 +76,7 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
         this.dataEdited = false;
         this.shouldUpdateCategoryList = false;
         this.lastCheckedSupplierCategory = '';
+        this.generalUILayoutChanged = false;
     }
 
     setOriginalSrCategorySpecificData(record: SrCategoryListResponseDTO): void {

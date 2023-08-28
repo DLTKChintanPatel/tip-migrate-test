@@ -23,7 +23,7 @@
                         <tip-gantt
                             [ganttContainer]="ganttContainer"
                             [ganttConfig]="ganttChartConfig"
-                            [theme]="enums.TIP_GANTT_THEME.BLACK_AND_BLUE"
+                            [theme]="TIP_GANTT_THEME.BLACK_AND_BLUE"
                             [readOnly]="true"
                         ></tip-gantt>
                     </div>
@@ -36,7 +36,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{lang.OK}}</button>
+                <button id='apq-risk-status-gantt-chart.componentButton1' type="button" class="btn btn-primary" data-dismiss="modal">{{lang.OK}}</button>
             </div>
         </div>
     </div>
@@ -75,8 +75,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" (click)="hideExportToPdfModal()" class="btn btn-sm">{{lang.CANCEL}}</button>
-                <button type="button" (click)="exportToPdfModalClickedOk()" class="btn btn-sm btn-primary" >{{lang.OK}}</button>
+                <button id='apq-risk-status-gantt-chart.componentButton2' type="button" (click)="hideExportToPdfModal()" class="btn btn-sm">{{lang.CANCEL}}</button>
+                <button id='apq-risk-status-gantt-chart.componentButton3' type="button" (click)="exportToPdfModalClickedOk()" class="btn btn-sm btn-primary" >{{lang.OK}}</button>
             </div>
         </div>
     </div>

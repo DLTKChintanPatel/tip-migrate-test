@@ -9,4 +9,5 @@ export interface SaveMaterialAllocationRequestDTO extends BaseRequestDTO {
     partNumber?: string;
     serialNumbers?: string[];
     matlAllocProjectValidate?: string;
+    reasonCode?: string;
 }

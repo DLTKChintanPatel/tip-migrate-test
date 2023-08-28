@@ -52,6 +52,11 @@ export class ValidationSetupComponent {
         this.iconChangeEvent();
     }
 
+    printIconCLicked() {
+        this.element.canPrint = this.element.isValidationIconDisabled ? this.element.canPrint : !this.element.canPrint;
+        this.iconChangeEvent();
+    }
+
     iconChangeEvent() {
         if (!this.element.isValidationIconDisabled && this.element.typeCodeChangeEvent) {
             this.element.typeCodeChangeEvent();

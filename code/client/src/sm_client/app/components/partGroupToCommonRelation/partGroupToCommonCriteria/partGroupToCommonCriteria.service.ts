@@ -41,6 +41,7 @@ export class PartGroupToCommonCriteriaService{
     getCriteriaGridColumns ( lang ) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'partGroupToCommonCriteriaGrid1',
                 "alignment": 'center',
                 "dataField": 'criteriaCode',
                 // "allowEditing": false,
@@ -53,6 +54,7 @@ export class PartGroupToCommonCriteriaService{
                 // },
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid2',
                 "alignment":    'center',
                 "dataField":    'description',
                 "caption":      lang["DESCRIPTION"],
@@ -60,11 +62,13 @@ export class PartGroupToCommonCriteriaService{
                 "allowEditing": false
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid3',
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
                 "caption":   lang["DISPLAY_ORDER"]
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid4',
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang["OPERATION_CODE"],
@@ -72,6 +76,7 @@ export class PartGroupToCommonCriteriaService{
                 "editCellTemplate": "operationCodeEditTemplate",
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid5',
                 "alignment":    'center',
                 "dataField":    'warehouse',
                 "allowEditing": true,
@@ -80,6 +85,7 @@ export class PartGroupToCommonCriteriaService{
                 "editCellTemplate": "warehouseEditTemplate",
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid6',
                 "alignment":    'center',
                 "dataField":    'revisedBy',
                 "caption":      lang["REVISED_BY"],
@@ -87,6 +93,7 @@ export class PartGroupToCommonCriteriaService{
                 "allowEditing": false
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid7',
                 "alignment":    'center',
                 "dataField":    'dateRevised',
                 "dataType":     'date',
@@ -95,6 +102,7 @@ export class PartGroupToCommonCriteriaService{
                 "allowEditing": false
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid8',
                 "alignment":    'center',
                 "dataField":    'originatingBusinessUnit',
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
@@ -102,6 +110,7 @@ export class PartGroupToCommonCriteriaService{
                 "allowEditing": false
             },
             {
+				"id":	'partGroupToCommonCriteriaGrid9',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],

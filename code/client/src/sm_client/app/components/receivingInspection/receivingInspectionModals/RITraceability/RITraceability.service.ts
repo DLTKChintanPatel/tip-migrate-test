@@ -19,12 +19,14 @@ export class RITraceabilityService {
     getAllColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'RITraceabilityGrid1',
                 "alignment":    "center",
                 "dataField":    "beginningSn",
                 "caption":      lang['SERIAL_NUMBER'],
                 "allowEditing": false
             },
             {
+				"id":	'RITraceabilityGrid2',
                 "alignment":     "center",
                 "dataField":     "lotCode",
                 "caption":       lang['LOT_CODE'],

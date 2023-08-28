@@ -14,6 +14,7 @@ import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { NotificationService } from '../../common/notification/notification.service';
+import { objectIsEmpty } from '../../utils/objectUtils';
 
 @Component({
 	selector: 'gt-process',
@@ -55,5 +56,9 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
 
     trackByFn(index, item) {
         return item.id;
+    }
+
+    isReverseEnabled() {
+        return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow.inspStatus != 'W' && !this.domain.viewOnlyUser;
     }
 }

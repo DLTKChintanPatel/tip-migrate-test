@@ -17,6 +17,7 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_cli
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { ChReportsService } from "../chReports.service";
 import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chListingReportRequestDTO.model";
+import { isNullOrEmpty } from "../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'ch-pareto',
@@ -183,7 +184,6 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
                         this.chTypeListActive.push(item);
                     }
                 });
-                this.inactiveChange();
                 this.setupReport();
             }
         });
@@ -203,6 +203,15 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
                 this.chType.splice(idx, 1);
             }
         }
+
+        this.setupCHList();
+    }
+
+    setupCHList() {
+        this.chType = [];
+        this.chTypes.forEach(item =>{
+            this.chType.push(item.chType);
+        });
     }
 
     setupReport() {
@@ -211,10 +220,6 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         this.fromDate = new Date(millis);
         this.includeInactive = false;
         this.inactiveChange();
-        this.chType = [];
-        this.chTypes.forEach(item =>{
-            this.chType.push(item.chType);
-        });
         this.groupBy = "partNumber";
         this.domain.chNumber = "";
         this.partNumber = "";
@@ -229,14 +234,19 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.validateChNumber()
-                .then(pass => {
-                    if (pass) {
-                        this.showChNumberRead = false;
-                        this.updateMRUs();
-                        this.doReportDownload();
-                    }
-                });
+            if(!isNullOrEmpty(this.domain.chNumber)) {
+                this.validateChNumber()
+                    .then(pass => {
+                        if (pass) {
+                            this.showChNumberRead = false;
+                            this.updateMRUs();
+                            this.doReportDownload();
+                        }
+                    });
+                } else {
+                    this.updateMRUs();
+                    this.doReportDownload();
+                }
         } else {
             let warningMessage = res.messages.join("\n");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -280,7 +290,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
             "assignedTo": this.assignedTo,
             "department": this.department,
             "dateFrom":  this.fromDate ? dateToFrmtDate(this.fromDate) : null,
-            "dateTo": this.toDate ? dateToFrmtDate(this.toDate) : null ,
+            "dateTo": this.toDate ? dateToFrmtDate(this.toDate.getTime() + 24 * 60 * 60 * 1000) : null ,
             "businessUnit": this.userData.businessUnit,
             "statusList": this.status,
             "showSql": this.showSql,

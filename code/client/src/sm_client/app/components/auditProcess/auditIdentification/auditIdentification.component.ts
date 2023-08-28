@@ -303,7 +303,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.auditParams) {
             this.domain.setAuditIdentificationParams(this.auditParams);
         }
-        if (this.domain.getAuditIdentificationParams().auditTypeCode) {
+        if (this.domain.getAuditIdentificationParams()?.auditTypeCode) {
             this.loadUILayoutIdentification(this.domain.getAuditIdentificationParams().auditTypeCode, this.domain.getAuditIdentificationParams().auditTypeRev);
         }
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -1439,7 +1439,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.amTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.amTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -1448,11 +1448,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     loadAuditIdentificationData(auditParams) {
         this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly) ? true : this.domain.isAuditReadOnly);
         let request: AuditIdentificationRequestDTO = {
-            "amSn":          auditParams.amsn,
-            "auditTypeRev":  auditParams.auditTypeRev,
+            "amSn":          auditParams?.amsn,
+            "auditTypeRev":  auditParams?.auditTypeRev,
             "loginId":       this.userData.loginId,
-            "businessUnit":  auditParams.businessUnit,
-            "auditTypeCode": auditParams.auditType,
+            "businessUnit":  auditParams?.businessUnit,
+            "auditTypeCode": auditParams?.auditType,
             "lockRecord":    !this.domain.isAuditReadOnly
         };
         if (request.amSn && request.loginId && request.businessUnit) {
@@ -1472,7 +1472,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         this.updateIsAmSchedulingDisabled();
                     }
                 });
-        } else if ((!auditParams.amsn || auditParams.amsn == 0) && auditParams.auditType) {
+        } else if ((!auditParams?.amsn || auditParams?.amsn == 0) && auditParams?.auditType) {
             let auditType = this.domain.getAmType();
             let data = {
                 "amAuditToCommCodeTabDTO": [],
@@ -1486,7 +1486,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     "businessUnit":   this.userData.businessUnit,
                     "supplier":       this.userData.restrictSupplier,
                     "siteCode":       this.userData.restrictedSupplierSite,
-                    "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null
+                    "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
+                    "assignedTo":     this.userData.loginId,
                 },
                 "objCommentText": ""
             };
@@ -2140,7 +2141,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "amSn":         Number.parseInt(this.amsn)
             };
             $log.info('params: ' + params);
-            this.auditProcessService.unlockAudit(params, cleanup);
+            this.auditProcessService.unlockAudit(params, cleanup).subscribe();
             this.domain.lockedSn = 0;
         }
     }
@@ -2320,7 +2321,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     memoTextFindFormGridClickOK(selectedRows: any) {
-        let text = (selectedRows && selectedRows.length > 0) ? selectedRows[0].text : "";
+        let text = (selectedRows.memoText) ? selectedRows.memoText : "";
         if (this.auditIdentificationData.objCommentText) {
             this.auditIdentificationData.objCommentText = text + this.auditIdentificationData.objCommentText;
         } else {
@@ -2417,6 +2418,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.auditIdentificationData.amRecord.supplier = supplierNumber;
         this.auditIdentificationData.amRecord.vname = vName;
         this.dataUpdated();
+        this.validateSupplierAndGetSiteCodes();
     }
 
     updatedObjComment() {

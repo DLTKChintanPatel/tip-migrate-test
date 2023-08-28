@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div class="btn-group">
-    <button #searchButton type="button" class="glyphicon glyphicon-search noMargin" title="List Attachments"
+    <button id='tip-attachment-bar-list.componentButton1' #searchButton type="button" class="glyphicon glyphicon-search noMargin" title="List Attachments"
         [disabled]="!attachments || attachments.length == 0"
         (click)="toggleListVisible()"
         [ngClass]="{'disabled': !attachments || attachments.length == 0, 'enabled': attachments && attachments.length > 0}">
@@ -32,7 +32,7 @@
     <div class="modal-body">
         <div class="row">
             <div class="col-sm-12">
-                <button type="button" class="btn btn-primary btn-md" style="float: right;"
+                <button id='tip-attachment-bar-list.componentButton2' type="button" class="btn btn-primary btn-md" style="float: right;"
                     (click)="modalRef.hide()">{{vari[0].OK}}</button>
             </div>
         </div>

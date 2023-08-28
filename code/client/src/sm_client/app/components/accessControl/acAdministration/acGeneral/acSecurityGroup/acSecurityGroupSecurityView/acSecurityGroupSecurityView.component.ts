@@ -65,10 +65,11 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
             }
         });
 
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if ( self.domain.recordEdited ) {
+        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
+            if ( self.domain.recordEdited && transition.from().name == 'app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview') {
                 let warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             }
         
         });

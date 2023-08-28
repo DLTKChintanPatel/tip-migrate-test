@@ -77,6 +77,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     orignalCalibRec: GtUpdateCaliResultsRequestObj;
     gtMaster: GtMaster;
     lookUpUIElementById: any[];
+    downloadOptions: DropDownType[];
+    reportType: DropDownType;
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     generalFields: TipQaUiElement[];
 
@@ -182,6 +184,11 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.calibResultDataModified = false;
         this.domain.recordEdited = false;
         this.completeLabel = this.domain.gtType.calScreenDesc ?  (this.domain.gtType.calScreenDesc + " " + this.getVariMessage('COMPLETE')) : this.getVariMessage('COMPLETE');
+        this.downloadOptions = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        this.reportType = this.downloadOptions[0];
         this.loadData();
         this.getStandardToolNumbers();
     }
@@ -684,7 +691,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
         };
         this.standardTextFindFormComponent.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO);
+            component.showFindForm(false, copyToAttachmentDTO, "appliesToGtResult");
         })
     }
 
@@ -1421,7 +1428,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                         showModal('#gtCalibResultsWarningModal');
                     } else {
                         if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete == "T") {
-                            this.downloadGtCertificate();
+                            showModal('#reportDownloadModal');
                         } else {
                             this.warningMessage = this.getVariMessage('ENTER_VALID_CLOSED_GTSN');
                             showModal('#gtCalibResultsWarningModal');
@@ -1478,6 +1485,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "gtsn":         this.domain.gtSelectRow.gtsn,
             "showImage":    true,
             "businessUnit": this.domain.gtSelectRow.businessUnit,
+            "isReportTypePDF": this.reportType.value == "EXCEL" ? false : true
         };
         return params;
     }
@@ -1698,4 +1706,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }
+}
+
+export type DropDownType = {
+    value?: string,
+    text?: string
 }

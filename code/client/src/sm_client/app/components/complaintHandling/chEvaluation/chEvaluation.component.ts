@@ -51,6 +51,7 @@ import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionRequestDTO.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 export type ChEvaluationDateTypes = "dateActualReturn";
 
@@ -802,7 +803,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -1233,7 +1234,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             let params = {
                 "chEvaluation": chEvaluationList,
                 "chsn":         this.chRecord.chsn,
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.chRecord.businessUnit,
                 "loginId":      this.userData.loginId
             };
             if ( cleanup ) {
@@ -1635,7 +1636,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.formatDate();
         this.populateCodes();
         this.commentAttachSettings.attachmentGrp = this.chEvaluation.attachmentGrp;
-        if (!this.isNullOrEmpty(this.chEvaluation)) {
+        if (!this.isNullOrEmpty(this.chEvaluation) && !this.domain.isChUpdating) {
             this.getCaDetails();
         }
         let promise1 = this.loadMemosForLine( this.currentNumber );
@@ -1685,7 +1686,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "moduleType":   "CH",
                 "rStatus":      "A",
                 "mtsn":         this.chData.chEvaluation[lineIndex].evaluationMtsn ? this.chData.chEvaluation[lineIndex].evaluationMtsn : 0,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.chData.chEvaluation[lineIndex].businessUnit
             };
             if (this.chData.chEvaluation[lineIndex].isTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
@@ -1716,7 +1717,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             }
         } else {
             if ( this.chData.chEvaluation[lineIndex].evaluationMtsn == 0 ) {
-                this.chData.chEvaluation[lineIndex].commentsText = '';
+                this.chData.chEvaluation[lineIndex].commentsText = this.chEvaluation.commentsText ? this.chEvaluation.commentsText : '';
             }
             return Promise.resolve([]);
         }
@@ -1936,7 +1937,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     showExternalNcLinkOnSerialAssignGrid(ncsn: number): boolean {
-        return !lodash.isEmpty(ncsn);
+        return !isNullOrUndefined(ncsn);
     }
 
     loadSerialAssignGridWithData (): void {
@@ -2195,14 +2196,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     openStandardTextFind(): void {
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            this.domain.standartTextAppliesToModule = "appliesToChEvaluation";
+            this.domain.standartTextAppliesToModule = "appliesToChEval";
             let copyToAttachmentDTO = {
                 "moduleType":    this.commentAttachSettings.moduleType,
                 "rStatus":       "A",
                 "businessUnit":  this.commentAttachSettings.businessUnit,
                 "attachmentGrp": this.commentAttachSettings.attachmentGrp
             };
-            standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+            standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
         })
     }
 
@@ -2248,7 +2249,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 if(data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else if (data.casn) {
-                    this.chEvaluation.casn = data.casn;
+                    this.chEvaluation.caStatus = data.caStatus;
                 }
             });
         }

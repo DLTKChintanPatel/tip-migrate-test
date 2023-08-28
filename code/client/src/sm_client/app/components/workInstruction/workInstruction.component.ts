@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { WorkInstructionDomain } from "./workInstruction.domain";
+import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
 import { workInstructionService } from "./workInstruction.service"
 import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { RouteCodeFindFormComponent } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
@@ -43,7 +43,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     pnData: GItemMaster;
     queryData: any;
     dataObject: DataObject;
-    changeEventMassUpdateData: any;
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
     approvalTypeChanged: boolean;
     opGridContainer: string;
     sfeOperationsGenericName: string;
@@ -237,58 +237,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
     }
 
-    getRoutingStepRelation ( req ) {
-        let deferred = $.Deferred();
-        let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         req.routeCode,
-            // "routeRev":             req.routeRev,
-            "routeNumber":       req.routeNumber,
-            "routingSequenceId": req.routingSequenceId,
-            "planNumber":        req.planNumber,
-            "planRevision":      req.planRevision,
-            "mrpRouteRev":       req.mrpRouteRev
-        };
-        this.workInstructionService.getRoutingStepRelation( params )
-            .subscribe( data => {
-                $log.info( 'routingStep: ', data );
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
-                    deferred.reject(false);
-                } else {
-                    this.domain.workInstructions.opListGridData = data.operationSteps;
-                    this.domain.workInstructions.header.routingNumber = data.gRouteCode ? data.gRouteCode.routeNumber : null;
-                    deferred.resolve(true);
-                }
-            } );
-        return deferred.promise;
-    }
-
-    getWoStepRelation ( req ) {
-        let deferred = $.Deferred();
-        let params = {
-            "workOrder":    req.workOrder,
-            // "routeRev":     req.routeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.angularDataService.getWoOpStepRel( params ).pipe(map(res => res.body))
-            .subscribe( data => {
-                $log.info( 'operationList: ', data );
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
-                    deferred.reject(false);
-                } else {
-                    this.domain.workInstructions.opListGridData = data.woOpStepList;
-                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
-                    deferred.resolve(true);
-                }
-            } );
-        return deferred.promise;
-    }
-
     clearSpecificInstructionDomain () {
         this.domain.workInstructions.recordEdited = false;
         this.domain.workInstructions.specificInstructionsIndex = 0;
@@ -337,7 +285,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.workInstructionService.getWorkInstructionList(params)
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
@@ -353,7 +301,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.workInstructionService.getWorkInstructionList(params)
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    this.domain.dispatchEvent("OP_STEP_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
                                         this.navigationToIpSpecificCriteriaTab();
                                     } else {
@@ -483,7 +431,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     // Mass Update
     massUpdate() {
         if (this.domain.workInstructions.queryType == 'workOrder') {
-            this.massUpdateWorkOrderComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader);
+            this.massUpdateWorkOrderComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader, this.changeEventMassUpdateData);
         } else if (this.domain.workInstructions.queryType == 'routing') {
             this.routeCodeFindFormComponent.showFindForm(false, true);
         }
@@ -750,6 +698,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        this.vari[0].OPERATION_STATUS,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
                         container.addClass('tip-purple-background');
                     } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
@@ -777,6 +726,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -790,6 +740,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].SUB_STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -802,6 +753,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].STEP_ORDER_DESC,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -814,6 +766,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_CODE,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -826,6 +779,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "caption":        self.vari[0].OPERATION_METHOD,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
+                    container = $(container);
                     if (options.data.rstatus == "I") {
                         container.addClass('strike');
                     }
@@ -863,7 +817,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "workOrder":    this.domain.workInstructions.selectedWo.workOrder
         };
         this.angularDataService.getWorkInstructionChangeEvents( params ).pipe(map(res => res.body)).subscribe( data => {
-            data = data.data;
             $log.info( 'workInstruction: ', data );
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -880,7 +833,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         let dataGrid = this.travelerReportGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
         } else {
             this.messageDialogBoxService.show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -892,14 +845,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     prepParamsForReport () {
-        let params: WorkOrderQueryRequestDTO;
+        let params: WorkOrderQueryRequestDTO = {};
         params.workOrder = this.domain.workInstructions.selectedWo.workOrder ? this.domain.workInstructions.selectedWo.workOrder : "";
         params.businessUnit = this.domain.workInstructions.selectedWo.businessUnit;
         params.partNumber = this.domain.workInstructions.selectedWo.partNumber ? this.domain.workInstructions.selectedWo.partNumber : "";
-        params.schCompleteDateTo = this.domain.workInstructions.selectedWo.schCompleteDate ? this.domain.workInstructions.selectedWo.schCompleteDate : "";
         params.partRevision = this.domain.workInstructions.selectedWo.partRevision ? this.domain.workInstructions.selectedWo.partRevision : "";
         params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
-        params.jobDate = this.domain.workInstructions.selectedWo.jobdate ? this.domain.workInstructions.selectedWo.jobdate : "";
         params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.workInstructions.selectedWo.woRoutingTemplate ? this.domain.workInstructions.selectedWo.woRoutingTemplate : "";
@@ -932,7 +883,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 .subscribe( data => {
                     data = data.data;
                     $log.info( 'workInstruction: ', data );
-                    if ( data.message ) {
+                    if ( data && data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
                     } else {

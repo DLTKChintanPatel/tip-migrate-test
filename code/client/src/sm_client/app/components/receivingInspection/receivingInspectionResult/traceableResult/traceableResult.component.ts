@@ -26,7 +26,7 @@ import { RITraceability } from '../../receivingInspectionModals/RITraceability/R
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
-import { RiAuditTrail } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
 import { UpperLowerPartRevRequestDTO } from 'src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model';
@@ -98,7 +98,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     tccTopView: TipQaUiElement[] = [];
     tccMiddleView: TipQaUiElement[] = [];
     tccBottomView: TipQaUiElement[] = [];
-    lookUpUIElementById: any;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
     createConfigRowsData: RiTransactDTO[];
     tccData: TcCreateRequestDTO;
     defaultOperationWarningMessage: string;
@@ -197,6 +197,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService);
+        this.name = "traceableResultRI";
     }
     
     ngOnInit(): void {
@@ -220,6 +221,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.getSelectedMrbSerials = this.getSelectedMrbSerialsLocal.bind(this);
         this.initUISortingOptions = this.initUISortingOptionsLocal.bind(this);
         this.setRIResultScreenViewOnly = this.setScreenViewOnly.bind(this);
+        this.clearQuantities = this.clearTraceableResultQuantities.bind(this);
         this.riFirstArticle = {};
         this.criticalView = [];
         this.quantityView = [];
@@ -237,7 +239,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.loadGridDataLocal();
         });
     
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             if (event.payload) {
                 this.saveConfiguration();
@@ -307,6 +309,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
     }
 
+    clearTraceableResultQuantities() {
+        // No Action Needed as per original impelmentation
+    }
+
 
     cancelChanges() {
         this.domain.currentRiTraceableResultRecord = {};
@@ -314,8 +320,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     loadGridDataLocal() {
-        this.domain.originalRiTraceableResultList = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
-        this.domain.originalRiTraceableResultList = this.domain.originalRiTraceableResultList ? this.domain.originalRiTraceableResultList : [];
+        this.domain.currentRITraceableResultList = this.domain.modifiedRiIdentRec ? this.domain.modifiedRiIdentRec.transactList : [];
+        this.domain.originalRiTraceableResultList = lodash.cloneDeep(this.domain.currentRITraceableResultList ? this.domain.currentRITraceableResultList : []);
         this.traceableResultDataGrid.getGridInstance().refresh();
     }
 
@@ -342,7 +348,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             return;
         }
 
-        showModal(this.riTraceableSplitModal.nativeElement);
+        hideModal(this.riTraceableSplitModal.nativeElement);
         if (!this.splitQty) {
             return;
         }
@@ -361,7 +367,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             } else {
                 this.domain.modifiedRiIdentRec.transactList = data.transactList;
                 this.domain.originalRiTraceableResultList = this.domain.modifiedRiIdentRec.transactList;
+                this.domain.currentRITraceableResultList = data.transactList;
                 this.traceableResultDataGrid.getGridInstance().deselectAll();
+                this.traceableResultDataGrid.getGridInstance().refresh();
             }
         });
     }
@@ -469,6 +477,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
             if (e.dataField == 'custom1' || e.dataField == 'custom2' || e.dataField == 'custom3') {
                 e.editorOptions.maxLength = 50;
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    e.row.data[e.dataField] = args.value;
+                    this.valueChanged();
+                };
             }
         };
         gridConfig.stateStoring = this.RITraceableResultGridHelper.initGridStateStoring();
@@ -627,7 +640,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "additionalChanges",
-            "ngChangeEvent":     this.valueChanged,
+            "ngChangeEvent":     this.valueChanged.bind(this),
         }, {
             "id":                "country",
             "elementType":       "input",
@@ -637,7 +650,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "country",
-            "ngChangeEvent":    this.valueChanged,
+            "ngChangeEvent":    this.valueChanged.bind(this),
         }, {
             "id":                "countryOfMelt",
             "elementType":       "input",
@@ -647,7 +660,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
-            "ngChangeEvent":    this.valueChanged,
+            "ngChangeEvent":    this.valueChanged.bind(this),
         },
         {
             "id":                "dateCompleted",
@@ -657,7 +670,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        true,
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateCompleted",
-            "ngChangeEvent":     this.valueChanged,
+            "ngChangeEvent":     this.valueChanged.bind(this),
         },
         {
             "id":                      "inspBy",
@@ -669,7 +682,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "bindValue":               "inspBy",
             "isDrilldown":             true,
             "drilldownClickEvent":      this.drilldownInspectedBy,
-            "ngChangeEvent":            this.valueChanged,
+            "ngChangeEvent":            this.valueChanged.bind(this),
         }, {
             "id":                "dateInsp",
             "elementType":       "date",
@@ -678,7 +691,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateInsp",
-            "ngChangeEvent":    this.valueChanged,
+            "ngChangeEvent":    this.valueChanged.bind(this),
         }, {
             "id":                  "acceptanceLocation",
             "elementType":         this.getInspStatus() == "C" ? "input" : "searchableinput",
@@ -688,8 +701,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
             "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
-            "ngChangeEvent":        this.valueChanged,
-            "ngClickEvent":    this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm,
+            "ngChangeEvent":       this.valueChanged.bind(this),
+            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
         },
         ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
@@ -886,6 +899,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 }
             });
             if (flag) {
+                trace.serialNum = serialNum;
                 this.traceGridData.push(lodash.cloneDeep(trace));
             }
         });
@@ -974,8 +988,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         // openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
     }
 
-    riTraceabilitySaveEvent(event: {riTraceGridData: RiTransact[], deleteMissing: boolean}) {
-        this.updateTransactList(event.riTraceGridData, event.deleteMissing);
+    riTraceabilitySaveEvent(event: {data: RiTransact[], deleteMissing: boolean}) {
+        this.updateTransactList(event.data, event.deleteMissing);
     }
 
     updateTransactList(data: RiTransactDTO[], deleteMissing?: boolean) {
@@ -983,8 +997,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.transactList.forEach(item => {
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
-        this.saveRITransactList(false, deleteMissing).then(res => {
-            this.domain.modifiedRiIdentRec.transactList = (res as any).transactList;
+        this.saveRITransactList(false, deleteMissing).then((res: any) => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.originalRiTraceableResultList = res.transactList;
+            this.domain.currentRITraceableResultList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             this.valueChanged();
             this.loadGridDataLocal();
@@ -994,10 +1010,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "isTraceControlled": this.isTraceControlled(),
+                "riSetup": this.domain.riSetup
             };
             this.riAuditTrailModal.loadComponent().then(element => {
                 element.openRiAuditTrailModal(params);
@@ -1122,11 +1140,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.traceableResultService.getTccTop(this);
-        this.tccMiddleView = this.traceableResultService.getTccMiddle();
-        this.tccBottomView = this.traceableResultService.getTccBottom();
+        this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
+        this.tccBottomView = this.traceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         let selectedRows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
         this.initCreateConfig(selectedRows);
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
@@ -1146,7 +1165,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     startCreateConfig() {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
@@ -1156,7 +1174,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (selectedRows.length == 1 && selectedRows[0].beginningSn) {
             this.tccData.serialNumber = selectedRows[0].beginningSn;
             this.tccData.serialNumberList.push(this.tccData.serialNumber);
-            this.lookUpUIElementById.tccSerialNumber.isVisible = true;
+            this.lookUpUIElementById.get("tccSerialNumber").isVisible = true;
             this.tccData.quantity = selectedRows[0].qtySn;
         } else if (selectedRows) {
             this.tccData.serialNumber = "";
@@ -1172,15 +1190,15 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.tccData.dateCode = lodash.toUpper(selectedRows[0].dateCode);
         this.tccData.heatCode = lodash.toUpper(selectedRows[0].heatCode);
         this.tccData.traceCode = lodash.toUpper(selectedRows[0].traceCode);
-        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
+        this.lookUpUIElementById.get("tccOperationCode").isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         if (this.snSetup && this.snSetup.activateTraceItemConfig == 'T') {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
         } else {
-            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
-            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
-            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
-            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+            this.lookUpUIElementById.get("tccLotCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccDateCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccHeatCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccTraceCode").isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'T';
@@ -1492,6 +1510,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     getEditorConfigForResult() {
+        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
@@ -1500,7 +1519,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    this.valueChanged();
+                    self.valueChanged();
                 }
             });
         };
@@ -1536,7 +1555,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getSelectedMrbSerialsLocal() {
         let serials = [];
-        let dataGrid = this.traceableResultDataGrid.getGridInstance();
+        let dataGrid = this.traceableResultDataGrid ? this.traceableResultDataGrid.getGridInstance() : null;
         if (dataGrid) {
             let selectedSerials = dataGrid.getSelectedRowsData();
             for (let serial of selectedSerials) {

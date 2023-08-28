@@ -247,7 +247,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
 
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                        element.runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                        element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                             this.domain.alreadyWarnedForClockOn = true;
                             $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
                             if (result.lessSerialValidationFailed) {
@@ -309,7 +309,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         gridConfig.height = 510;
 
         gridConfig.scrolling.mode = 'virtual';
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.columnRenderingMode = 'standard';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.scrolling.preloadEnabled = true;
         gridConfig.scrolling.renderAsync = true;

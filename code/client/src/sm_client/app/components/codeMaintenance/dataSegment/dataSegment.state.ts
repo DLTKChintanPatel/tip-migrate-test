@@ -5,5 +5,8 @@ export const dataSegmentState: Ng2StateDeclaration = {
     name: "app.datasegment",
     url: "/datasegment",
     component: DataSegment,
-    abstract: true
+    abstract: true,
+    params: {
+        "accessType": null,
+    },
 };

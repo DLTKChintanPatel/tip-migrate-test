@@ -68,7 +68,6 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	nextOrder: number;
 	ApprPassword: string;
 	thisContext: any;
-	curruntRevision: string;
 	apprRejectReasons: any[];
 	commentsReadOnly: boolean;
 	caRowData: CaAppr;
@@ -189,12 +188,13 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caData.descriptionText = "";
-		this.curruntRevision = "";
+		this.currentRevision = "";
 		this.getApprRejectReasons();
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 		this.ApprUserName = this.userData.loginId;
 		if (this.caRecord && this.caRecord.casn > 0) {
 			this.loadCAApprovalsGrid();
+			this.currentRevision = this.caRecord.caRev ? this.caRecord.caRev : "";
 			this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
 			this.checkRecordLockStatus(this.caRecord.casn).then(data => {
 				if (!this.objectIsEmpty(data)) {
@@ -285,7 +285,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		gridConfig.onSelectionChanged = (e) => {
 			$log.info('onSelectionChanged', e);
 			let selectedRow = e.component.getSelectedRowsData()[0];
-			this.commentsReadOnly = selectedRow.revision != this.curruntRevision;
+			this.commentsReadOnly = selectedRow.revision != this.currentRevision;
 			if (!this.commentsReadOnly) {
 				this.caData.currentDescriptionText = this.caData.descriptionText;
 				this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
@@ -377,20 +377,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					this.caApprovalsGridData = data.approvalsResponseDTO;
-					this.getCurruntRevision(this.caApprovalsGridData);
 					this.domain.setProcessEnabled(this.caRecord.caStatus == "WA" && this.checkAllApproved());
 				}
 			});
-	}
-
-	getCurruntRevision(data): void {
-		let revisions = [];
-		for (let i = 0; i < data.length; i++) {
-			revisions.push(data[i].revision);
-		}
-		revisions.sort();
-		let result = revisions[revisions.length - 1];
-		this.curruntRevision = result;
 	}
 
 	checkAllApproved() {

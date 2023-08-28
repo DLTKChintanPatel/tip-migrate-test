@@ -289,6 +289,14 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.setRelationEditedFlagValue(false);
     }
 
+    setDefaultValuesForOperationFindForm() {
+        this.operationFindForm.setAppliesToValue("APPLIES_TO_IP", undefined);
+        this.operationFindForm.setAppliesToValue("APPLIES_TO_ROUTING", undefined);
+        this.operationFindForm.setAppliesToValue("APPLIES_TO_TC", false);
+        this.operationFindForm.setAppliesToValue("APPLIES_TO_NC", true);
+        this.operationFindForm.setAppliesToValue("APPLIES_TO_MFG", undefined);
+    }
+
     openGridOperationFindForm(index) {
         this.dataGrid.getGridInstance();
         this.OperationGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
@@ -296,11 +304,13 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.oldRecord = this.OperationGridkey;
 
         this.multiSelectOperationFindForm = false;
+        this.setDefaultValuesForOperationFindForm();
         this.operationFindForm.showFindForm(this.multiSelectOperationFindForm);
     }
 
     openOperationFindForm() {
         this.multiSelectOperationFindForm = true;
+        this.setDefaultValuesForOperationFindForm();
         this.operationFindForm.showFindForm(this.multiSelectOperationFindForm);
     }
 

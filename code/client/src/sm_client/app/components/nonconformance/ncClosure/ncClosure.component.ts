@@ -127,6 +127,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     zoomElement: TipQaUiElement;
     savedDataWarningMsgs: string[][];
     headerMessage: string;
+    isDoneButtonClicked: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -196,6 +197,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            // sending true so that locked record does not get unlocked
+            this.setScreenViewOnly(true);
         });
 
         if (this.stateParams.reverse) {
@@ -475,7 +481,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "dataSource":        this.ncLineItem,
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
-                "ngChangeEvent":     this.dataModified.bind(this),
+                "ngChangeEvent":     this.convertToNumberAndCallDataModified.bind(this),
                 "ngBlurEvent":       this.isPhysicalQtyPositive.bind(this),
                 "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
@@ -707,8 +713,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             super.ncDataWasSaved();
                             this.dataLoading = true;
                             this.domain.lineItemUpdated = true;
-                            this.checkIfTaskPlanExist();
                             this.ncLineItem = this.getNCLineCls(this.currentLetterScope.currentNumber);
+                            this.checkIfTaskPlanExist();
                             this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
                             this.domain.setNcData(this.ncData);
                             this.updateWithNcRecord(this.ncData.ncRecord);
@@ -788,7 +794,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         };
         this.ncClosureService.processToNextNcStatus(params)
             .subscribe(data => {
-                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
+                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message) &&
+                    data.message != "OPERATION_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
@@ -802,13 +809,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (data.messageType == 'WARNING') {
                             this.showNcClosureWarningYesNo();
                         } else {
-                            this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                 } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
+                    } 
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
@@ -1024,8 +1031,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    setScreenViewOnly(): void {
-        this.setIsStatusViewOnly(true);
+    setScreenViewOnly(isStatusCanBeEdited?): void {
+        this.setIsStatusViewOnly(!isStatusCanBeEdited);
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
@@ -1694,6 +1701,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             switch (eventType) {
                 case "stateChange": {
                     if (transitionInfo) {
+
+                        let goingToState = transitionInfo.goingToState;
+                        if(!this.checkBeforeGoingToTestInspection(goingToState)) {
+                            return false;
+                        }
+
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
@@ -1850,7 +1863,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                this.showNcClosureWarningYesNo(true);
+                this.showNcClosureWarningOk(null, (this.ncRecord.modLinkFrom == "RI" && ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT"))
+                // this.showNcClosureWarningYesNo(true);
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (!listNullOrEmpty(this.savedDataWarningMsgs)) {
@@ -1925,6 +1939,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             }
         });
 	}
+
+    showNcClosureWarningOk(message?: string, processToNextStatus = false): void {
+        this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+        .then(response => {
+            if(processToNextStatus) {
+                this.processToNextStatus();
+            }
+        })
+    }
+
+    convertToNumberAndCallDataModified() {
+        if(!isNaN(this.ncLineItem.physicalQty)) {
+            this.ncLineItem.physicalQty = Number(this.ncLineItem.physicalQty);
+            this.ncData.nclinesCls[this.currentLetterScope.currentNumber].physicalQty = this.ncLineItem.physicalQty;
+        }
+        this.dataModified();
+    }
 	
 
     // addDataSegment(): void {

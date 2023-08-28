@@ -194,7 +194,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     screenIsReadOnly(): boolean {
         let isReadOnly = false;
-        if (!this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.lockedByOther) {
+        if (!this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.lockedByOther || this.domain.viewOnlyUser) {
             isReadOnly = true;
         }
         return isReadOnly;
@@ -229,7 +229,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     }
 
     getUserCanViewPage ( normalTab: any ): boolean {
-        return ( objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+        return ( !objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
     }
 
     getStandardToolNumbers(): void {

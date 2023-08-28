@@ -43,6 +43,7 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
     gridContainer: string;
     gridContainerGenericName: string;
     parentScope: ApqTypeRelApprovalGroup;
+    isAddingApprovalGroupRelation: boolean;
     @ViewChild("apqTypeRelApprovalGroupGrid") dataGrid: GridComponent;
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
@@ -65,6 +66,7 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.isAddingApprovalGroupRelation = true;
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "APQ_TYPE_RECORD_CHANGED", () => {

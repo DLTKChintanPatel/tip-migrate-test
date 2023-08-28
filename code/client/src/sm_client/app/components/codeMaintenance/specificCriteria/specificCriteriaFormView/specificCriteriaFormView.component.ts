@@ -42,6 +42,7 @@ import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriter
 import { StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CharManagementFormView } from '../../../charManagement/charManagementFormView/charManagementFormView.component';
+import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
 
 @Component({
     selector: 'specific-criteria-form-view',
@@ -152,7 +153,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     isRequired: boolean;
     @Output() onContentReady = new EventEmitter();
     
-    constructor(specificCriteriaFormViewService: SpecificCriteriaFormViewService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(specificCriteriaFormViewService: SpecificCriteriaFormViewService, specificCriteriaDomain: SpecificCriteriaDomain, 
+            tipSharedService: TipSharedService, private workInstructionDomain: WorkInstructionDomain) {
         super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService)
         this.specificCriteriaFormViewService = specificCriteriaFormViewService;
         this.domain = specificCriteriaDomain;
@@ -276,9 +278,16 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     setMemoAndAttachment() : void {
+        const isAttachmentReadOnly = 
+            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) 
+            || this.domain.record.businessUnit != this.userData.businessUnit;
+            
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.visibleAttachmentSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpViewable', 0);
+        this.visibleAttachmentSettings.isViewOnly = isAttachmentReadOnly;
         this.loadInstructionMemoText();
     }
 
@@ -622,11 +631,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
         if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
         } else if ( this.domain.record.planCode == "Z14" ) {
             if ( this.domain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -639,21 +646,27 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentQtyDisable = true;
         } else if ( this.domain.record.planCode == "1916" ) {
             this.aqlDisable = true;
-            let cls = this.domain.record.classification;
-            let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.percentQtyDisable = false;
-                    break;
-            }
+            // let cls = this.domain.record.classification;
+            // let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
+            // switch ( level ) {
+            //     case 'Minor':
+            //     case 'Major':
+            //     case 'Critical':
+            //         this.percentQtyDisable = true;
+            //         break;
+            //     default:
+            //         this.percentQtyDisable = false;
+            //         break;
+            // }
+        }
+
+        if ( this.domain.record.planCode == "%" || this.domain.record.planCode == "F" ) {
+            this.percentQtyDisable = false;
+        } else {
+            this.percentQtyDisable = true;
+            this.domain.record.percentQty = null;
         }
     }
 
@@ -1498,7 +1511,18 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     recordChanged(record: IpCriteria) {
         this.domain.record = record ?? {};
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            || this.domain.record.businessUnit !== this.userData.businessUnit;
+        if (this.domain.isNewRecord() && this.workInstructionDomain && this.workInstructionDomain.workInstructions) {
+            let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting  : this.workInstructionDomain.workInstructions.selectedWo;
+            let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
+            this.domain.record.operationCode = selectedOperationStep ? selectedOperationStep.operationCode : null;
+            this.domain.record.stepOrderSub = selectedOperationStep ? selectedOperationStep.stepOrderSub : null;
+            this.domain.record.stepOrder = selectedOperationStep ? selectedOperationStep.stepOrder : null;
+            this.domain.record.partNumber = currentRecord ? currentRecord.partNumber : "";
+        }
         this.refreshDataOnFormView();
     }
 

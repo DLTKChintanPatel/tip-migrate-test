@@ -135,19 +135,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.sfeOperation = {};
         }
 
-        // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
-            this.domain.externalDomain = shopfloorexecutiondomain;
-            if (this.domain.externalDomain) {
-                this.domain.externalDomain.tab = 'NC';
-                if (this.domain.externalDomain.sfeViewOnly) {
-                    this.domain.userHasEditAccess = false;
-                }
-            }
-        } else {
-            this.domain.externalDomain = null;
-        }
-
         this.loadPivotGrid = true;
         this.firstLoad = true;
         this.listViewType = 'summary';
@@ -181,6 +168,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+            this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
             $log.info("passedQuery: ", this.passedQuery);
         }
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -699,7 +687,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.selectedCheckedStatus = "";
             }
             //check type for visibility
-            let type = this.ncTypeKeyList[element.ncType];
+            let type = this.ncTypeKeyList.get(element.ncType);
             if (!type || !type.physicalAccountability || type.physicalAccountability != "T") {
                 this.hidePhysicalAccountability = true;
             }
@@ -855,17 +843,24 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.domain.sfeWorkOrder != workOrder) {
             this.domain.sfeWorkOrder = workOrder;
             let params: QueryBuilderQueryType = {};
-            let tempCondition: QueryConditionType = {};
-            let crit = [ tempCondition ];
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
 
             params.queryType = "NC";
-            tempCondition.columnValue = 121;
-            tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [this.domain.sfeWorkOrder.workOrder];
-            let q = {
-                "conditions": crit
-            };
-            params.conditions = JSON.stringify(q);
+            params.conditions = JSON.stringify(tempCondition);
             params.ignoreSupplierRestriction = true;
 
             this.domain.setNcList([]);

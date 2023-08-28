@@ -23,7 +23,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.modSpecificMotd'
+                                    <dx-check-box id='changeManagementModuleCheckbox1' (value)='true' [(ngModel)]='changeManagement.modSpecificMotd'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                                 </label>
@@ -32,7 +32,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowDocumentCreation'
+                                    <dx-check-box id='changeManagementModuleCheckbox2' (value)='true' [(ngModel)]='changeManagement.allowDocumentCreation'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_CREATION_OF_CM_DOCUMENTS}}
                                 </label>
@@ -41,7 +41,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowCaDocumentCreation'
+                                    <dx-check-box id='changeManagementModuleCheckbox3' (value)='true' [(ngModel)]='changeManagement.allowCaDocumentCreation'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_CREATION_OF_CA_DOCUMENTS}}
                                 </label>
@@ -55,7 +55,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowApprGroupAdd'
+                                    <dx-check-box id='changeManagementModuleCheckbox4' (value)='true' [(ngModel)]='changeManagement.allowApprGroupAdd'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
                                 </label>
@@ -64,7 +64,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.apprOverride'
+                                    <dx-check-box id='changeManagementModuleCheckbox5' (value)='true' [(ngModel)]='changeManagement.apprOverride'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
                                 </label>
@@ -78,7 +78,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.alwReassign'
+                                    <dx-check-box id='changeManagementModuleCheckbox6' (value)='true' [(ngModel)]='changeManagement.alwReassign'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REASSIGN}}
                                 </label>
@@ -87,7 +87,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.alwReverseRevisionOther'
+                                    <dx-check-box id='changeManagementModuleCheckbox7' (value)='true' [(ngModel)]='changeManagement.alwReverseRevisionOther'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                                 </label>
@@ -96,7 +96,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='changeManagement.alwReverseRevisionClose'
+                                    <dx-check-box id='changeManagementModuleCheckbox8' (value)='true' [(ngModel)]='changeManagement.alwReverseRevisionClose'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                                 </label>
@@ -109,7 +109,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowProcNew'
+                                <dx-check-box id='changeManagementModuleCheckbox9' (value)='true' [(ngModel)]='changeManagement.allowProcNew'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_NEW}}
                             </label>
@@ -118,7 +118,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowProcWp'
+                                <dx-check-box id='changeManagementModuleCheckbox10' (value)='true' [(ngModel)]='changeManagement.allowProcWp'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WP}}
                             </label>
@@ -127,7 +127,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowProcWcl'
+                                <dx-check-box id='changeManagementModuleCheckbox11' (value)='true' [(ngModel)]='changeManagement.allowProcWcl'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WCL}}
                             </label>
@@ -139,8 +139,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowSubscribeOwnLogin'
-                                    (change)='allowSubscribeOwnLoginUpdated()' [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box id='changeManagementModuleCheckbox12'
+                                    [(value)]='changeManagement.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
@@ -148,8 +151,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='changeManagement.allowSubscribeAllLogin'
-                                    (change)='allowSubscribeAllLoginUpdated()' [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box id='changeManagementModuleCheckbox13'
+                                    [(value)]='changeManagement.allowSubscribeAllLogin'
+                                    (onValueChanged)='allowSubscribeAllLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
@@ -161,7 +167,7 @@
                             (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                        <button id='changeManagementModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
                             attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
                     </div>
                 </div>

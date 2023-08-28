@@ -13,7 +13,7 @@
                     <label for="DefectLocation">{{lang.DEFECT_LOCATION}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " list="defectLocationMRUList" [(ngModel)]="findFormData.defectLocation"  name="none" autocomplete="off" capitalize="true"/>
+                    <input id='defectLocationFindForm1' type="text" class="form-control input-sm " list="defectLocationMRUList" [(ngModel)]="findFormData.defectLocation"  name="none" autocomplete="off" capitalize="true"/>
                     <datalist id="defectLocationMRUList">
                         <option *ngFor="let mruData of defectLocationMRUValues" [value]="mruData"></option>
                     </datalist>
@@ -24,7 +24,7 @@
                     <label for="DefectLocation">{{lang.DESCRIPTION}}</label>
                 </div>
                 <div class="col-sm-9">
-                    <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  autocomplete="off"  name="none"/>
+                    <input id='defectLocationFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  autocomplete="off"  name="none"/>
                 </div>
             </div>          
         </div>

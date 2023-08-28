@@ -343,18 +343,19 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getNewCmRecord(cmType): CmRecord {
         let newCmRecord = {
-            "revision":     1,
-            "cmStatus":     'NEW',
-            "whoModified":  '',
-            "cmWhoResp":    this.userData.loginId,
-            "cmSupplier":   this.userData.restrictSupplier,
-            "siteCode":     this.userData.restrictSupplierSite,
-            "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  '',
-            "cmnumber":     cmType ? cmType.type + '-NEW' : 'CM-NEW',
-            "cmRev":        'A',
-            "cmType":       cmType ? cmType.type : null,
-            "typeRev":      cmType ? cmType.typeRev : null
+            "revision":       1,
+            "cmStatus":       'NEW',
+            "whoModified":    '',
+            "cmWhoResp":      this.userData.loginId,
+            "cmSupplier":     this.userData.restrictSupplier,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "businessUnit":   this.userData.businessUnit,
+            "modLinkFrom":    '',
+            "cmnumber":       cmType ? cmType.type + '-NEW' : 'CM-NEW',
+            "cmRev":          'A',
+            "cmType":         cmType ? cmType.type : null,
+            "typeRev":        cmType ? cmType.typeRev : null,
+            "customerNumber": this.userData.restrictCustomer
         };
         return newCmRecord;
     }
@@ -615,7 +616,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.reassignFindFormSettings = {
                         fromModule: "CM",
                         parentType: cmType,
-                        showCCLoginFld: false
+                        showCCLoginFld: true
                     }
 
                     this.reassignFindForm.loadComponent()
@@ -628,6 +629,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     reassignCm(event: ReassignFindFormReassignEvent): void {
+        this.reassignFindForm.unloadComponent();
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let cmRecord = this.domain.getCmRecord();
         if (!isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
@@ -683,6 +685,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     cancelReassignModal(): void {
+        this.reassignFindForm.unloadComponent();
         this.unlockCm(this.domain.getCmRecord().cmsn);
     }
 
@@ -699,6 +702,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             "caContract":    "cmContract",
             "caProject":     "cmProject",
             "caProgramCode": "cmProgramcode",
+            "caPo":          "cmPo",
+            "caLn":           "cmLn",
+            "releaseNum":     "releaseNum",
+            "partDescription": "partDescription",
+            "caCommodity":      "cmCommodity",
         };
 
         let lines = this.prepareCaLines();

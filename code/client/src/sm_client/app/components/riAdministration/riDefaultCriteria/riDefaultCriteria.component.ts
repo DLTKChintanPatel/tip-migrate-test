@@ -584,11 +584,9 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     enableDisableBasedOnPlanCode() {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentageQtyDisable = false;
         if (this.critRecord.planCode == "%" || this.critRecord.planCode == "F") {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentageQtyDisable = false;
             this.aql = null;
         } else if (this.critRecord.planCode == "Z14") {
             if (this.domain.riSetup.lockoutZCritAql == "T") {
@@ -602,12 +600,10 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             } else {
                 this.inspectionLevelDisable = false;
             }
-            this.percentageQtyDisable = true;
         } else if (this.critRecord.planCode == "1916") {
             if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
                 this.aqlDisable = true;
                 this.inspectionLevelDisable = true;
-                this.percentQtyDisable = true;
             } else {
                 let cls = this.critRecord.classification;
                 let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
@@ -616,14 +612,19 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                     case 'Major':
                     case 'Critical':
                         this.aqlDisable = true;
-                        this.percentageQtyDisable = true;
                         break;
                     default:
                         this.aqlDisable = false;
-                        this.percentageQtyDisable = false;
                         break;
                 }
             }
+        }
+
+        if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
+            this.percentageQtyDisable = false;
+        } else {
+            this.percentageQtyDisable = true;
+            this.critRecord.percentQty = null;
         }
     }
 

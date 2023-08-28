@@ -57,7 +57,7 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
     constructor () {
         super();
         this.clear();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSRMonthlyLetter35';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.suppliermanagement.letterdistribution", "LETTER_DISTRIBUTION");
     }

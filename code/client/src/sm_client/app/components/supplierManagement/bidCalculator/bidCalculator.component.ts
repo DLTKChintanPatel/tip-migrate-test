@@ -73,27 +73,25 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.listGridConfig();
+
+        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
+                this.vari = this.angularDataService.returnLanguage();
+                this.gridConfig = this.listGridConfig();
+            });
+
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
+            this.vari = this.angularDataService.returnLanguage();
+            this.gridConfig = this.listGridConfig();
+        });
     }
+    
     ngOnInit(): void {
         super.onInit();
-
         this.activate();
         this.initializeVariables();
         this.applyMenuItemAccess();
         this.domain.onBusinessUnitUpdated(this.userData);
         
-        if (this.vari){
-            this.gridConfig = this.listGridConfig();
-        } else {
-            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-                this.vari = this.angularDataService.returnLanguage();
-                this.gridConfig = this.listGridConfig();
-            });
-        }
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
-            this.vari = this.angularDataService.returnLanguage();
-            this.gridConfig = this.listGridConfig();
-        });
     }
     ngOnDestroy(): void {
         super.onDestroy();

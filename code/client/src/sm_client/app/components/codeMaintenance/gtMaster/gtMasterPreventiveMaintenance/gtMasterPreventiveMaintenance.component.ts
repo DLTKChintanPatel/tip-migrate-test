@@ -378,24 +378,25 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             } else if (e.dataField == "intervalsQtyToDate") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.intervalsQtyToDate = args.value;
-                    e.row.data.pmIntervalsDue = args.value + e.row.data.pmIntervalFrequency;
+                  //  e.row.data.pmIntervalsDue = args.value + e.row.data.pmIntervalFrequency;
                     this.dataModified();
                 };
             } else if (e.dataField == "pmLastIntervalCompleted") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.pmLastIntervalCompleted = args.value;
+                   // e.row.data.pmIntervalsDue = args.value + e.row.data.pmIntervalFrequency;
                     this.dataModified();
                 };
             } else if (e.dataField == "pmIntervalFrequency") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.pmIntervalFrequency = args.value;
-                    e.row.data.pmIntervalsDue = args.value + e.row.data.intervalsQtyToDate;
+                  //  e.row.data.pmIntervalsDue = args.value + e.row.data.intervalsQtyToDate;
                     this.dataModified();
                 };
             } else if (e.dataField == "pmIntervalsDue") {
                 e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.pmIntervalsDue = e.row.data.pmIntervalFrequency;
-                    this.dataModified();
+                     e.row.data.pmIntervalsDue = e.row.data.pmIntervalFrequency + e.row.data.pmLastIntervalCompleted;
+                     this.dataModified();
                 };
             }
         };

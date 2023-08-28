@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="Commodity Find Form" >
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_COMMODITY}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findCommodities()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="commodityGridClickCancel()" 
@@ -12,7 +12,7 @@
                 <label >{{lang.COMMODITY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm uppercase" list="commodityCodeMRUList" [(ngModel)]="findFormData.commodity"  name="none" autocomplete="off"/>
+                <input id='commodityFindForm1' type="text" class="form-control input-sm uppercase" list="commodityCodeMRUList" [(ngModel)]="findFormData.commodity"  name="none" autocomplete="off"/>
                 <datalist id="commodityCodeMRUList">
                     <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
                 </datalist>
@@ -23,7 +23,7 @@
                 <label >{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+                <input id='commodityFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
             </div>
         </div>
 

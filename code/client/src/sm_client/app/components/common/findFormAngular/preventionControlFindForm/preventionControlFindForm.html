@@ -11,8 +11,8 @@
                 <label for="PreventionControl">{{lang.PREVENTION_CONTROL}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" list="preventionControlMRUList" [(ngModel)]="findFormData.preventionControl"  name="none" autocomplete="off"/>
-                <datalist id="detectionControlMRUList">
+                <input id='preventionControlFindForm1' type="text" class="form-control input-sm" list="preventionControlMRUList" [(ngModel)]="findFormData.preventionControl" name="none" autocomplete="off"/>
+                <datalist id="preventionControlMRUList">
                     <option *ngFor="let preventionControlMRUData of preventionControlMRUValues" [value]="preventionControlMRUData"></option>
                 </datalist>
             </div>

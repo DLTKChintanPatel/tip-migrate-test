@@ -17,6 +17,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChTypeListService } from './chTypeList.service';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'ch-type-list',
@@ -31,6 +32,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     chTypeListGridHelper: TipPivotGridHelper;
     chTypeListGridDataSource: TipGridDataSource<ChType>;
     @ViewChild(GridComponent) chTypeListDataGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     constructor(public chTypeListService: ChTypeListService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
         super("chTypeList", domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -103,9 +105,6 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         gridConfig.columns = this.chTypeListService.getChTypeListCurrentGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
@@ -161,5 +160,9 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
             this.domain.currentSelectedRecord = {};
         }
         this.domain.refreshMapSource();
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CH', businessUnit, selectedModuleType);
     }
 }

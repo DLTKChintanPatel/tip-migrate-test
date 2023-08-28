@@ -116,6 +116,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.domain.newRecord = true;
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
+        this.setIsReadOnlyValue();
         this.uiRouter.stateService.go('app.dmheaderpage.dmheaderpagegeneral');
     }
 
@@ -127,26 +128,26 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
             "dfltLinesHeader":     0,
             "dfltLinesBody":       0,
             "dfltLinesFooter":     0,
-            "showReportTitle":     false,
+            "showReportTitle":     'F',
             "reportTitle":         null,
-            "showAuthor":          false,
-            "showOwner":           false,
-            "showTitle":           false,
-            "showProject":         false,
-            "showType":            false,
-            "showCategory":        false,
-            "showDepartment":      false,
-            "showRevision":        false,
-            "showDateReleased":    false,
-            "addPageHeader":       false,
-            "addPageFooter":       false,
-            "showApprovals":       false,
+            "showAuthor":          'F',
+            "showOwner":           'F',
+            "showTitle":           'F',
+            "showProject":         'F',
+            "showType":            'F',
+            "showCategory":        'F',
+            "showDepartment":      'F',
+            "showRevision":        'F',
+            "showDateReleased":    'F',
+            "addPageHeader":       'F',
+            "addPageFooter":       'F',
+            "showApprovals":       'F',
             "businessUnit":        this.userData.businessUnit,
             "reportApprovalType":  'T',
             "pageHeaderMtsn":      0,
             "pageFooterMtsn":      0,
-            "showChkoutinDetails": false,
-            "showDmRevision":      false,
+            "showChkoutinDetails": 'F',
+            "showDmRevision":      'F',
             "pageHeaderText":      null,
             "pageFooterText":      null
         };
@@ -201,7 +202,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     }
 
     saveChanges() {
-        this.domain.convertDataForServer(this.domain.currentSelectedRecord);
+        // this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params: DmProcessReportRequestDTO = this.domain.currentSelectedRecord;
         if (!params.rptHeader) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -217,7 +218,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
                 } else {
                     if (data) {
                         this.domain.currentSelectedRecordOriginalData = data.dmProcessReport;
-                        this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        // this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                         this.domain.currentSelectedRecord = {...this.domain.currentSelectedRecordOriginalData};
                         this.domain.updateDmHeaderPageGridData();
                         this.domain.clearFlags();

@@ -125,7 +125,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     snControlView: TipQaUiElement[] = [];
     generalView: TipQaUiElement[] = [];
     adminDrawerView: TipQaUiElement[] = [];
-    controlTypeList: TipQaUiElement[] = [];
+    controlTypeList: any[] = [];
     fleetManagementView: TipQaUiElement[] = [];
 
     isFromUIConfiguration: boolean;
@@ -147,6 +147,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     cureTypeArray: keyValueType[];
     itemTypeArray: keyValueType[];
     softwareTypeArray: keyValueType[];
+    shelfLifeCalcDateTypeArray: keyValueType[];
     gridHelper: GridHelper;
     gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
     uiConfig: AcItemMasterUiConfig;
@@ -245,7 +246,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.isFromUIConfig = true;
         }
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_UI_CONFIG", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
         });
         this.subscribeToEventQueueService(this.domain, "UPDATE_DOMAIN_OBJ", () => {
@@ -265,22 +266,23 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.isDataModified = false;
             this.loadDataOnScreen();
         });
-        this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_INTERVAL_CONTROL", () => {
             this.saveIntervalControl();
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_CUSTOM_ELEMENT_DATA", (arg) => {
-            this.saveCustomElementsData(arg);
+            this.saveCustomElementsData(arg.payload);
         });
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
         this.cureTypeArray = this.getCureTypeArray();
         this.itemTypeArray = this.getItemTypeArray();
         this.softwareTypeArray = this.getSoftwareTypeArray();
+        this.shelfLifeCalcDateTypeArray = this.getShelfLifeCalcDateTypeArray();
 
         if (this.isFromUIConfig && this.userData.isWebAdmin) {
             this.domain.accessType = 'E';
@@ -323,6 +325,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.domain.setIntervalControlRecordIndex.bind(this.domain),
         );
         this.loadGridData();
+       // this.fleetManagementView[0].dataGrid = this.intervalControlListGridConfig;
+       this.fleetManagementView[0].gridConfig = this.intervalControlListGridConfig
     }
 
     loadGridData() : void {
@@ -346,7 +350,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode": 'cell',
+            "allowUpdating": !this.isScreenReadOnly,
         };
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
@@ -731,6 +736,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.businessUnit = this.userData.businessUnit;
         this.itemMasterRecord.gitemMasterPk = 0;
         this.itemMasterRecord.cureType = 'N/A';
+        this.itemMasterRecord.shelfLifeCalcDateType = 'I';
         this.itemMasterRecord.requalificationLimit = 0;
         this.itemMasterRecord.tcmOverConsumptionVld = "N";
         this.itemMasterRecord.sendBuyerMatOverConsNotif = "F";
@@ -750,6 +756,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() : void {
+        
         this.sortableOptionsAdminDrawer = {
             "receive": () => {
                 this.receiving = true;
@@ -759,10 +766,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             },
             "update": () => {
                 if (this.receiving) {
+                    let self = this;
                     this.adminDrawerView.map(function (i) {
                         if (i.isLocked) {
                             i.isLocked = false;
-                            this.updateUiConfig();
+                            self.updateUiConfig();
                         }
                     });
                     this.receiving = false;
@@ -1134,6 +1142,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
         this.setElementState("matHandlingLifeMinutes", "F", "O", "F");
         this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
+        this.setElementState("shelfLifeCalcDateType", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
     }
@@ -1210,7 +1219,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.uiConfig.lockSoftwareRequired = this.lookUpUIElementById.get("softwareRequired").isLocked ? "T" : "F";
         this.uiConfig.lockSoftwareType = this.lookUpUIElementById.get("softwareType").isLocked ? "T" : "F";
 
-        this.domain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
+        this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1222,7 +1231,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig.bind(this));
     }
 
     defaultUiFields() : void {
@@ -1894,6 +1903,24 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "REQUIRE_MANUFACTURE_DATE"
+            },
+            {
+                "id": "shelfLifeCalcDateType",
+                "elementType": "radiogroup",
+                "displayLabelID": "SHELF_LIFE_CALC_DATE_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "shelfLifeCalcDateType",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "radioGroupOptions": this.shelfLifeCalcDateTypeArray,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SHELF_LIFE_CALC_DATE_TYPE"
             },
             {
                 "id": "warnDaysPastManufacture",
@@ -2625,11 +2652,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     getIntervalControlListGridColumns(lang: Map<string, string>) {
+        this.controlTypeList = [
+            { "value": 'Use', "label": this.vari[0].USE},
+            { "value": 'Hours', "label": this.vari[0].HOURS}
+        ];
         let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'controlType',
                 "dataType": 'string',
+                "allowEditing": true,
                 "caption": lang['CONTROL_TYPE'],
                 "lookup": {
                     "dataSource": this.controlTypeList,
@@ -2640,24 +2672,28 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "alignment": 'center',
                 "dataField": 'interval',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['INTERVAL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'warnAt',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['WARN_AT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimited',
+                "allowEditing": true,
                 "dataType": 'boolean',
                 "caption": lang['LIFE_LIMITED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimit',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT'],
                 "cellTemplate": (container, options) => {
@@ -2670,6 +2706,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimitWarnAt',
+                "allowEditing": true,
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_WARN_AT'],
                 "cellTemplate": (container, options) => {
@@ -2881,7 +2918,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    this.domain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
+                    this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
                 }
             }
         }
@@ -2952,7 +2989,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 }
             }
         }
-        elementToView.dataSourceName = this.customElementData;
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.dataChanged.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
@@ -3110,31 +3148,31 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: CustomElementDataDTO = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = this.customElementData[data.elementId];
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = Number(this.customElementData[data.elementId]);
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+                            data.dateValue = this.customElementData[data.elementId] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[data.elementId], true) : null;
                             break;
                         default:
                             break;
@@ -3372,6 +3410,27 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "displayValue": this.getVariMessage('CSCI'),
                 "displayKey": 'I'
+            }
+        ];
+    }
+
+    getShelfLifeCalcDateTypeArray(): keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('DATE_OF_INVENTORY'),
+                "displayKey": 'I'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_MANUFACTURE'),
+                "displayKey": 'M'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_RECEIPT'),
+                "displayKey": 'R'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_SHIPPED'),
+                "displayKey": 'S'
             }
         ];
     }

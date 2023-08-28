@@ -5,14 +5,14 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].FINDING_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"
+                    <input id='findingCodeQuery1' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].FINDING_CODE, 'Finding_Code', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:0')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.findingCodeDesc" name="none" autocomplete="off"
+                    <input id='findingCodeQuery2' type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.findingCodeDesc" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:1')"/>
                 </div>
             </div>
@@ -34,13 +34,13 @@
         <div class="col-sm-6">
             <div class="pull-right">
                 <label style="margin-right: 10px;">
-                    <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.includeChild" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box id='findingCodeQueryCheckbox1' [(value)]="domain.queryData.includeChild" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
                 </label>
                 <label>
-                    <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}} class="dx-check-box-font-fix"></dx-check-box>
+                    <dx-check-box id='findingCodeQueryCheckbox2' [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}} class="dx-check-box-font-fix"></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='findingCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='findingCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

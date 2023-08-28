@@ -39,6 +39,7 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
 
     ngOnInit(): void {
         super.onInit();
+        this.validateUnAuthorizedAccess("SNfrmViewDPMResults5", "NOT_AUTHORIZED");
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 

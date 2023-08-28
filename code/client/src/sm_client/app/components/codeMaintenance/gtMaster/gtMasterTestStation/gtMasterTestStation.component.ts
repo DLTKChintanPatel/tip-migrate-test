@@ -122,6 +122,10 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.getStockRoomLocationsList();
             this.getMasterTestStation();
         });
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
     }
 
     ngOnDestroy(): void {
@@ -465,18 +469,20 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            e.editorOptions.onValueChanged = (args) => {
-                this.dataModified();
-                if (e.dataField == "location") {
-                    e.row.data.location = args.value;
+            if (e.row && e.row.rowType == 'data') {
+                e.editorOptions.onValueChanged = (args) => {
+                    this.dataModified();
+                    if (e.dataField == "location") {
+                        e.row.data.location = args.value;
+                    }
+                };
+                if (e.dataField == "subToolNum") {
+                    // e.editorOptions.onValueChanged = function (args) {
+                    //     $log.info('onValueChanged', args);
+                    //     e.row.data.subToolNum = args.value;
+                    //     this.dataModified();
+                    // };
                 }
-            };
-            if (e.dataField == "subToolNum") {
-                // e.editorOptions.onValueChanged = function (args) {
-                //     $log.info('onValueChanged', args);
-                //     e.row.data.subToolNum = args.value;
-                //     this.dataModified();
-                // };
             }
         };
 

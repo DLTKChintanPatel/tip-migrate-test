@@ -38,6 +38,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ChTypeRelApprovalGroupGrid1',
                 alignment: 'center',
                 dataField: 'groupId',
                 caption: lang['APPROVAL_GROUP'],
@@ -51,6 +52,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 ]
             },
             {
+				"id":	'ChTypeRelApprovalGroupGrid2',
                 alignment: 'center',
                 dataField: 'asmntOrder',
                 caption: lang['ASSIGNMENT_ORDER'],
@@ -59,6 +61,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 cssClass:     'readonly'
             },
             {
+				"id":	'ChTypeRelApprovalGroupGrid3',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -66,6 +69,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 cssClass: 'readonly'
             },
             {
+				"id":	'ChTypeRelApprovalGroupGrid4',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
@@ -73,6 +77,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 cssClass:     'readonly'
             },
             {
+				"id":	'ChTypeRelApprovalGroupGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],

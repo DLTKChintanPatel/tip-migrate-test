@@ -107,6 +107,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
         this.getAttachmentSettings();
         this.loadDescriptionListsData();
+        this.changeRecordTo(this.domain.currentSelectedRecord);
         this.setMemoAndAttachment();
     }
 
@@ -135,6 +136,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                 } else {
                     this.skillLevelList = data.skillLevelList;
                     this.skillLevelElementArrayList = this.skillLevelList.map(item => item.skillLevel);
+                    this.skillLevelElementArrayList.push("");
                     this.skillLevelElementArrayList.sort();
                     Promise.resolve(true);
                 }
@@ -154,9 +156,19 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     }
 
     setMemoAndAttachment() : void {
+        const isAttachmentReadOnly = 
+            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) 
+            || this.domain.currentSelectedRecord?.rstatus == 'I' 
+            || this.domain.record.businessUnit != this.userData.businessUnit;
+
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.instructionAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
+        this.instructionAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.dmTemplateAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
+        this.dmTemplateAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.auditTextHistAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.auditTextHistAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.getMemo();
     }
 
@@ -247,7 +259,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             });
             return true;
         }
-        if (!this.domain.record.auditType && !this.domain.record.partNumber && !this.domain.record.supplier && !this.domain.record.location) {
+        if (!this.domain.record.auditType && !this.domain.record.partNumber && !this.domain.record.supplier && !this.domain.record.location && !this.domain.record.processCode) {
             this.messageDialogBoxService.show(this.vari[0].INVALID_CRITERIA_HEADER, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -260,6 +272,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         }
         if (this.domain.record && this.domain.record.supplier) {
             this.angularDataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
+        }
+        if (this.domain.record && this.domain.record.processCode){
+            this.angularDataService.addMRUEntry('processCodeMRU', this.domain.record.processCode);
         }
         let recordCopy: AmCriteria = lodash.cloneDeep(this.domain.record);
         recordCopy.critDate = dateToFrmtDateDetailedWithoutAmPm( recordCopy.critDate);
@@ -432,6 +447,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     recordChanged(record: AmCriteria) {
         this.domain.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = 
+            this.domain.isViewOnly() 
+            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            || this.domain.record.businessUnit != this.userData.businessUnit;
     }
 }

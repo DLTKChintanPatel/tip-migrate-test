@@ -15,23 +15,27 @@ export class RepairListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'repairListGrid1',
             "alignment": 'center',
             "dataField": 'repairCode',
             "caption":   lang["REPAIR_CODE"]
         },
         {
+				"id":	'repairListGrid2',
             "alignment": 'center',
             "dataField": 'repairDesc',
             "caption":   lang["DESCRIPTION"]
 
         },
         {
+				"id":	'repairListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang["REVISED_BY"]
 
         },
         {
+				"id":	'repairListGrid4',
             "alignment": 'center',
             "dataType":  'date',
             "caption":   lang["DATE_REVISED"],
@@ -39,6 +43,7 @@ export class RepairListService {
             "format":    'MM/dd/yyyy HH:mm:ss',
         },
         {
+				"id":	'repairListGrid5',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]

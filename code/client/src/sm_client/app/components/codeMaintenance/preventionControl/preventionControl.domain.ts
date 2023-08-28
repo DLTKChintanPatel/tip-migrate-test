@@ -36,7 +36,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'FMEfrmFmePreventionControl1103';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.preventioncontrol", "PREVENTION_CONTROL");
         this.clear();

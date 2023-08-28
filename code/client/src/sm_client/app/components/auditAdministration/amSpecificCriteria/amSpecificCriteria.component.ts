@@ -18,6 +18,8 @@ import lodash from 'lodash';
 import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriteria.model';
 import { AmSpecificCriteriaCommonController } from './amSpecificCriteriaCommon.controller';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'am-specific-criteria',
@@ -28,6 +30,10 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     vari: any[];
     domain: AmSpecificCriteriaDomain;
     uiRouter: UIRouter;
+    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
+        this.processFindForm.componentSetter(e);
+    }
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 	@ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
@@ -148,4 +154,15 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     drilldownPartNumber (partNumber: string) {
         this.infoDrilldown.viewInfoDrilldown( partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
     }
+
+    openProcessFindForm() {
+        this.processFindForm.loadComponent().then(component => {
+            component.showFindForm({name: 'amspecificcriteriaquery'});
+        });  
+    }
+     
+    processFindFormGridClickOK(rows: ProcessFindFormEvent) {
+        this.domain.record.processCode = rows[0].processCode;
+    }
 }
+

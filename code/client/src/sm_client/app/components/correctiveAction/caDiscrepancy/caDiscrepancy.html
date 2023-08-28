@@ -3,35 +3,35 @@
     <div id="CADiscrepancyParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" [disabled]= "!allowFirst() || isFromCaUIConfig" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='caDiscrepancyButton1' class="btn btn-default" [disabled]= "!allowFirst() || isFromCaUIConfig" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]= "!allowPrevious() || isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='caDiscrepancyButton2' class="btn btn-default" [disabled]= "!allowPrevious() || isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]= "!allowNext() || isFromCaUIConfig" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='caDiscrepancyButton3' class="btn btn-default" [disabled]= "!allowNext() || isFromCaUIConfig" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]= "!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='caDiscrepancyButton4' class="btn btn-default" [disabled]= "!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                <button id='caDiscrepancyButton5' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                <button id='caDiscrepancyButton6' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{vari[0].CANCEL}}">
+                <button id='caDiscrepancyButton7' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showDispPopUp()" [ngClass]="{'required-field': caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup > 0 && caData?.caTypes?.frcCmpltDisPop == 'T'}" [disabled]="caData?.caTypes?.typeDisPopup == null || (caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly && caRecord?.caStatus == 'NEW'">{{vari[0].STANDARD_TEXT}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" *ngIf="!isStatusViewOnly && domain.getCaPwadmin()?.allowEarlyEditWclComments == 'T' && caRecord?.caStatus =='NEW'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || (caTypeDomain && caTypeDomain.isScreenReadOnly == true)"
+                        <button id='caDiscrepancyButton8' class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showDispPopUp()" [ngClass]="{'required-field': caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup > 0 && caData?.caTypes?.frcCmpltDisPop == 'T'}" [disabled]="caData?.caTypes?.typeDisPopup == null || (caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
+                        <button id='caDiscrepancyButton9' class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly && caRecord?.caStatus == 'NEW'">{{vari[0].STANDARD_TEXT}}</button>
+                        <button id='caDiscrepancyButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" *ngIf="!isStatusViewOnly && domain.getCaPwadmin()?.allowEarlyEditWclComments == 'T' && caRecord?.caStatus =='NEW'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button id='caDiscrepancyButton11' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || (caTypeDomain && caTypeDomain.isScreenReadOnly == true)"
                                 (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                     </div>
                 </div>
@@ -53,8 +53,8 @@
             *ngIf="isFromCaUIConfig || (generalView && generalView.length > 0)">
             <b>{{vari[0].GENERAL}}</b><br/><br/>
             <div *ngFor="let element of generalView"
-                class="tip-ui-sortable-item {{element.width}}"
-                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
+                class="tip-ui-sortable-item  {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
             <div style="clear: both;"></div>
@@ -68,8 +68,8 @@
             *ngIf="caData?.caTypes?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView && responseActionView.length > 0))">
             <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D0 </span>{{vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
             <div *ngFor="let element of responseActionView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
@@ -83,7 +83,7 @@
             <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
             <div *ngFor="let element of containmentActionView"
                 class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
@@ -96,15 +96,15 @@
             *ngIf="caData?.caTypes?.useRiskAssessment == 'T' && (isFromCaUIConfig || ( riskAssessmentView && riskAssessmentView.length > 0))">
             <b>{{vari[0].RISK_ASSESSMENT}}</b><br/><br/>
             <div *ngFor="let element of riskAssessmentView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
         <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()" >{{vari[0].SAVE_CONFIGURATION}}</button>
+                <button id='caDiscrepancyButton12' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()" >{{vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div> -->
 
@@ -115,8 +115,8 @@
         [options]="sortableOptionsPopupView"
         *ngIf="isFromCaUIConfig || ( popupView && popupView.length > 0)">
         <div *ngFor="let element of popupView"
-            class="tip-ui-sortable-item"
-            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+            class="tip-ui-sortable-item {{element.width}}"
+            [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}" >
             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
         </div>
     <div style="clear: both;"></div>
@@ -124,7 +124,7 @@
     <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
         <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig && userData.isWebAdmin && caTypeDomain && !caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
+                <button id='caDiscrepancyButton13' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div> -->
     </div>
@@ -139,8 +139,8 @@
                 <br/>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="contWithoutSave()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
+                <button id='caDiscrepancyButton14' class="btn btn-primary" type="button" data-dismiss="modal" (click)="contWithoutSave()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
+                <button id='caDiscrepancyButton15' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -157,8 +157,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
-                            <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
+                            <button id='caDiscrepancyButton16' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                            <button id='caDiscrepancyButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
                         </div>
                     </div>
                 </div>
@@ -187,7 +187,7 @@
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                     class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <dx-html-editor #standardTextComments
+                            <dx-html-editor id='caDiscrepancyHTMLEditor1' #standardTextComments
                                 [(value)]="standardTextModalValue"
                                 [readOnly]="true"
                                 [height]="250">
@@ -207,8 +207,8 @@
 
             </div>
             <!-- <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
+                <button id='caDiscrepancyButton18' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button id='caDiscrepancyButton19' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">OK</button>
             </div> -->
         </div>
     </div>
@@ -239,8 +239,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="changeDocumentType()">{{vari[0].OK}}</button>
+                <button id='caDiscrepancyButton20' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='caDiscrepancyButton21' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="changeDocumentType()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -266,8 +266,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caDiscrepancyButton22' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='caDiscrepancyButton23' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -282,7 +282,7 @@
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
-                    <dx-html-editor #closureComments
+                    <dx-html-editor id='caDiscrepancyHTMLEditor2' #closureComments
                         [(value)]="closureCommentsModel"
                         [readOnly]="false"
                     ></dx-html-editor>
@@ -294,8 +294,8 @@
                 ></tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="saveClosureComments()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="cancelClosureComments()">{{vari[0].CANCEL}}</button>
+                <button id='caDiscrepancyButton24' type="button" class="btn btn-default" (click)="saveClosureComments()">{{vari[0].OK}}</button>
+                <button id='caDiscrepancyButton25' type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="cancelClosureComments()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -313,9 +313,9 @@
                 {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISCREPANCY_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{vari[0].REPLACE}}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardText('A')">{{vari[0].APPEND }}</button>
-                <button type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{vari[0].CANCEL}}</button>
+                <button id='caDiscrepancyButton26' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{vari[0].REPLACE}}</button>
+                <button id='caDiscrepancyButton27' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardText('A')">{{vari[0].APPEND }}</button>
+                <button id='caDiscrepancyButton28' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

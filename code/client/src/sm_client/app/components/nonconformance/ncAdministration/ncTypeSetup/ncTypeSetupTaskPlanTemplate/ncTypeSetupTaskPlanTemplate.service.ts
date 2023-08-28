@@ -50,6 +50,7 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
         // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid1',
                 "alignment":    'center',
                 "dataField":    'disposition',
                 "allowEditing": true,
@@ -109,16 +110,19 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
     getTaskPlanGridTemplateUpperColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid2',
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateName',
                 "caption":   lang.TASK_PLAN_TEMPLATES_NAME
             },
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid3',
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateDesc',
                 "caption":   lang.TASK_PLAN_DESCRIPTION
             },
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid4',
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -130,31 +134,37 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
     getTaskPlanGridTemplateLowerColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid5',
                 "alignment": 'center',
                 "dataField": 'taskCode',
                 "caption":   lang.CORRECTIVE_ACTION_CODE
             },
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid6',
                 "alignment": 'center',
                 "dataField": 'taskDesc',
                 "caption":   lang.CORRECTIVE_ACTION_CODE_DESC
             },
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid7',
                 "alignment": 'center',
                 "dataField": 'taskSequence',
                 "caption":   lang.TASK_SEQUENCE
             },
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid8',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang.TASK_SEQUENCE
             },
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid9',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
                 "caption":   lang.TASK_SEQUENCE
             },
             {
+				"id":	'ncTypeSetupTaskPlanTemplateGrid10',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT

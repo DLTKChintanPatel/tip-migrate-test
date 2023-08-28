@@ -166,4 +166,9 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     saveChanges() {
         this.domain.dispatchEvent('SAVE_PLANNING_TYPE_CHANGES');
     }
+
+    isDeleteDisable() {
+        return !(this.userData.menuAccessMap && this.userData.menuAccessMap.MDfrmPlanningType953 && this.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E')
+             || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+    }
 }

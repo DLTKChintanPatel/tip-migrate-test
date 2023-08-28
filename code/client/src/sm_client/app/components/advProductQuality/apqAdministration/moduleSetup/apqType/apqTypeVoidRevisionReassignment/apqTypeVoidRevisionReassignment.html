@@ -7,7 +7,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].NEW_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        <input id='apqTypeVoidRevisionReassignment1' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                         tipTrueFalseValue trueValue="T" falseValue="F" 
                         (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromNew" 
                         (focus)="helpModalListener(vari[0].NEW_ONLY, 'Allow_Void_From_Status')" />
@@ -16,7 +16,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].WP_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        <input id='apqTypeVoidRevisionReassignment2' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                         tipTrueFalseValue trueValue="T" falseValue="F" 
                         (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWp" 
                         (focus)="helpModalListener(vari[0].WP_ONLY, 'Allow_Void_From_Status')" />
@@ -25,7 +25,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].WA_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        <input id='apqTypeVoidRevisionReassignment3' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                         tipTrueFalseValue trueValue="T" falseValue="F" 
                         (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWa" 
                         (focus)="helpModalListener(vari[0].WA_ONLY, 'Allow_Void_From_Status')" />
@@ -34,7 +34,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].WCL_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        <input id='apqTypeVoidRevisionReassignment4' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                         tipTrueFalseValue trueValue="T" falseValue="F" 
                         (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWcl" 
                         (focus)="helpModalListener(vari[0].WCL_ONLY, 'Allow_Void_From_Status')" />
@@ -43,7 +43,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].CLS_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                        <input id='apqTypeVoidRevisionReassignment5' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                         tipTrueFalseValue trueValue="T" falseValue="F" 
                         (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromCls" 
                         (focus)="helpModalListener(vari[0].CLS_ONLY, 'Allow_Void_From_Status')" />
@@ -59,7 +59,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                                <input id='apqTypeVoidRevisionReassignment6' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictCls" 
                                 (focus)="helpModalListener(vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing')" />
@@ -68,7 +68,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                                <input id='apqTypeVoidRevisionReassignment7' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwRvrsFromCls" 
                                 (focus)="helpModalListener(vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_From_Close')" />
@@ -77,16 +77,16 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                                <input id='apqTypeVoidRevisionReassignment8' type="checkbox" [disabled]="domain.isScreenReadOnly" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
-                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                (ngModelChange)="rvrsCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
                                 (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].FORCE_REVERSAL_COMMENT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                <input id='apqTypeVoidRevisionReassignment9' type="checkbox" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.rvrsCmntPrmpt == 'F'" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReverseComment" 
                                 (focus)="helpModalListener(vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment')" />
@@ -102,7 +102,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                <input id='apqTypeVoidRevisionReassignment10' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="reasCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmpt" 
                                 (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" />
                             </div>
@@ -110,7 +110,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmpt" 
+                                <input id='apqTypeVoidRevisionReassignment11'  type="checkbox" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.reasCmntPrmpt == 'F'" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReassignComment" 
                                 (focus)="helpModalListener(vari[0].FORCE_REVERSAL_REASSIGNMENT, 'Force_Reversal_Reassignment')" />
@@ -119,7 +119,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmpt" 
+                                <input id='apqTypeVoidRevisionReassignment12' type="checkbox" [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmpt" 
                                 tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.resetEscIfReassign" 
                                 (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_Reassinging_Doc_Reset_Escalation')" />
@@ -128,7 +128,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                <input id='apqTypeVoidRevisionReassignment13' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.limitReassignToAuthor" 
                                 (focus)="helpModalListener(vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign')" />
                             </div>

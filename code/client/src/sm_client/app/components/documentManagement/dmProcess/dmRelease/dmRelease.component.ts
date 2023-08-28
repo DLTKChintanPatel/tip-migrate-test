@@ -160,6 +160,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         }
                     } else {
                         this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                        this.domain.viewOnlyMethod = this.setScreenViewOnly.bind(this);
                     }
                 }
             });
@@ -176,9 +177,13 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         }
     }
 
+    readOnlyDmDocument() {
+        return this.isStatusViewOnly || this.isDifferentBusinessUnit();
+    }
+
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isStatusViewOnly || this.domain.selectedListRow.dmStatus === 'VD',
+            "isViewOnly":          this.readOnlyDmDocument() || this.domain.selectedListRow.dmStatus === 'VD',
             "moduleType":          "DM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -236,6 +241,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.domain.dmData.dmRecord.isVerified = null;
             this.domain.dmData.dmRecord.dateVerified = null;
         }
+        this.dataUpdated();
     }
 
     commentChanged(): void {
@@ -293,7 +299,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     getDmReleaseGridConfig(): TipGridConfig<DmNotifications> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.dmReleaseGridContainer);  //Load default config from Grid Component
         let isEditable: boolean = ((this.domain.selectedListRow && this.domain.selectedListRow.dmStatus === 'VD') ? false : true);
-        gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0], this.readOnlyDmDocument());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -308,7 +314,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 		}
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.isStatusViewOnly && isEditable,
+            "allowUpdating": !this.readOnlyDmDocument() && isEditable,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -510,7 +516,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 				this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.notificationSelectedData = data.dmNotifications;
+                this.notificationSelectedData = data.dmNotificationst;
                 this.dmReleaseGridData[this.notificationSelectedIndex] = this.notificationSelectedData;
                 this.domain.dmData.dmNotoficationsList = this.dmReleaseGridData;
                 //create domain backup
@@ -575,7 +581,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 
     allowTaskPlanning(): boolean {
-        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T' && this.domain.dmData.dmRecord.dmStatus !== 'WA');
     }
 
     saveCommentAttachments (attachmentGrp: number): void {

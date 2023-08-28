@@ -13,12 +13,13 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { SpecificCriteriaService } from './specificCriteria.service';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {
     domain: SpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     dateTypes: string[];
-    specificCriteriaService: any;
+    specificCriteriaService: SpecificCriteriaService;
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
     visibleAttachmentBar: TipAttachmentBarComponent;
@@ -49,12 +50,6 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     convertDataForServer(record: any) {
         for (let dateType of this.dateTypes) {
             record[dateType] = record[dateType] ? dateToFrmtDate(record[dateType]) : null;
-        }
-    }
-
-    convertDataForUI(record: any) {
-        for (let dateType of this.dateTypes) {
-            record[dateType] = record[dateType] ? new Date(dateToFrmtDateYyyyMmDd(record[dateType])) : null;
         }
     }
 
@@ -102,14 +97,18 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     } else {
                         warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                     }
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(() => {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage, true);
                     });
                     return;
                 } else if ( this.checkIfHeaderValuesEmpty() ) {
                     let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.handleFocus(warningMessage);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        } else {
+                            this.handleFocus(warningMessage);
+                        }
                     });
                     return;
                 }
@@ -291,12 +290,11 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         this.handleValidationErrors( data.message );
                     }
                 } else {
-                    this.convertDataForUI(data.critRecord);
                     this.domain.currentSelectedRecord = data.critRecord;
                     this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
-                    this.changeRecordTo(data.critRecord);
                     this.domain.clearFlags();
+                    this.changeRecordTo(data.critRecord);
                 }
             });
     }
@@ -391,8 +389,12 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.handleFocus(warningMessage);
+                    } else {
+                        this.domain.savedDataWarningMsgs.shift();
+                        this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                        this.showNextWarningMessage();
                     }
                 });
             return false;
@@ -415,7 +417,6 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 break;
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.domain.userAcceptedWarnings = [];
-                this.saveDataToDb();
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();
@@ -486,5 +487,15 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             this.domain.setCurrentRecordIndex(currentGridResults.length-1);
         }
         this.domain.setCurrentGridResults(currentGridResults);
+    }
+    
+    copyHeaderFromCurrentRecord(prevRecord: IpCriteria) {
+        this.domain.record.operationCode = prevRecord.operationCode;
+        this.domain.record.partNumber = prevRecord.partNumber;
+        this.domain.record.processCode = prevRecord.processCode;
+        this.domain.record.stepOrder = prevRecord.stepOrder;
+        this.domain.record.stepOrderSub = prevRecord.stepOrderSub;
+        this.domain.record.partRevision = prevRecord.partRevision;
+        this.domain.record.customerNumber = prevRecord.customerNumber;
     }
 }

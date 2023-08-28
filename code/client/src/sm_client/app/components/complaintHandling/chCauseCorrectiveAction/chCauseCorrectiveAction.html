@@ -3,29 +3,29 @@
     <div id="CHCauseParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='chCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{vari[0].FIRST_LETTER}}">
                 <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='chCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                 <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='chCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                 <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='chCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
                 <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly || hasDependency" attr.title="{{vari[0].CANCEL}}">
+                <button id='chCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly || hasDependency" attr.title="{{vari[0].CANCEL}}">
                 <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
 
             <div class="pull-right">
                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chTypeObject && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(true , false, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CAUSE_TEXT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , true, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CA_TEXT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , false, true)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_PA_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chTypeObject && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button id='chCauseCorrectiveActionButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(true , false, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CAUSE_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , true, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CA_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , false, true)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_PA_TEXT}}</button>
                 </div>
             </div>
         </div>
@@ -46,8 +46,8 @@
                 [options]="sortableOptionsGeneralView"
                 *ngIf="domain.isFromChUIConfig || (generalView && generalView.length > 0)">
                 <div *ngFor="let element of generalView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
+                    class="tip-ui-sortable-item  {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
@@ -64,7 +64,7 @@
         </div>
         <!-- <div class="fixed-footer-button" ng-show="domain.isFromChUIConfig && userData.isWebAdmin">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
+                <button id='chCauseCorrectiveActionButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div> -->
     </div>
@@ -78,7 +78,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='chCauseCorrectiveActionButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -107,8 +107,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='chCauseCorrectiveActionButton12' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chCauseCorrectiveActionButton13' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

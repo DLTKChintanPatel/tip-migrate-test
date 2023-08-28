@@ -19,7 +19,7 @@ import { CheckOutToTransScreenInfoObj } from 'src/sm_client/app/common/dataservi
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
-
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 const AP = new WeakMap();
 
 export type CheckOutTransactionDomainEventTypes =
@@ -97,6 +97,8 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     statusObjList: GtStatus[];
     employeeCheckedOutTempList: GtMaster[];
     checkOutCanceled: boolean;
+    treeHelper: TipTreeListHelper;
+    treeListGenericName : GRID_CONTAINERS_GENERIC_NAMES;
 
     constructor() {
         super();

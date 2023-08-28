@@ -2,15 +2,13 @@
 <div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
-            <div class="pull-right">
-                <!-- <span *ngIf="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' [(ngModel)]="domain.active"
-                (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:0')" ></div> -->
-                <label>    
-                    <dx-check-box [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
-                </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            <div class="pull-right">                
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box id='factoryCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                </span>
+                <dx-check-box id='factoryCodeQueryCheckbox2' [(value)]="domain.active" text="{{vari[0].ACTIVE}}"></dx-check-box> 
+                <button id='factoryCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='factoryCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -18,7 +16,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
-                <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.factoryCode"
+                <input id='factoryCodeQuery1' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.factoryCode"
                     capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:1')" >
             </div>
         </div>
@@ -27,7 +25,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.factoryDesc" name="none" autocomplete="off"
+                <input id='factoryCodeQuery2' type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.factoryDesc" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:2')" >
             </div>
         </div>
@@ -112,7 +110,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='factoryCodeQueryButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

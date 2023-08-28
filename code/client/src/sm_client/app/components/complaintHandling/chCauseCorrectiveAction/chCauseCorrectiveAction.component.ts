@@ -505,7 +505,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -1424,7 +1424,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     causeCodeModified(): void {
         for (var i = 0; i < this.chData.causeCodes.length; i++) {
             if (this.chData.causeCodes[i].causeCode == this.chLineItem.causeCode) {
-                this.chLineItem.causeDescription = ( this.chLineItem.causeDescription || '' ) + '\n' + ( this.chData.causeCodes[i].causeLongDesc || '' );
+                this.chLineItem.causeDescription = ( this.chLineItem.causeDescription || '' ) + '\n';
+                if(this.chData.chTypeObject?.chShowCcDesc == "T"){
+                    this.chLineItem.causeDescription += ( this.chData.causeCodes[i].causeLongDesc || '' );
+                }
             }
         }
         this.chLineItem.isCauseTextRevised = 'T';
@@ -1434,7 +1437,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     correctCodeModified(): void {
         for (var i = 0; i < this.chData.correctiveActionCodes.length; i++) {
             if (this.chData.correctiveActionCodes[i].correctCode == this.chLineItem.correctCode) {
-                this.chLineItem.correctiveActionDescription = ( this.chLineItem.correctiveActionDescription || '' ) + '\n' + ( this.chData.correctiveActionCodes[i].correctLongDesc || '' );
+                this.chLineItem.correctiveActionDescription = ( this.chLineItem.correctiveActionDescription || '' ) + '\n' ;
+                if(this.chData.chTypeObject?.chShowCaDesc == "T"){
+                    this.chLineItem.correctiveActionDescription += ( this.chData.correctiveActionCodes[i].correctLongDesc || '' );
+                }
             }
         }
         this.chLineItem.isCaTextRevised = 'T';
@@ -1454,7 +1460,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     "businessUnit":  this.causeAttachSettings.businessUnit,
                     "attachmentGrp": this.causeAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else if (inserCaText) {
                 let copyToAttachmentDTO = {
                     "moduleType":    this.correctiveActionAttachSettings.moduleType,
@@ -1462,7 +1468,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     "businessUnit":  this.correctiveActionAttachSettings.businessUnit,
                     "attachmentGrp": this.correctiveActionAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else {
                 let copyToAttachmentDTO = {
                     "moduleType":    this.preventiveActionAttachSettings.moduleType,
@@ -1470,7 +1476,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     "businessUnit":  this.preventiveActionAttachSettings.businessUnit,
                     "attachmentGrp": this.preventiveActionAttachSettings.attachmentGrp
                 };
-                standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+                standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             }
         })
     }

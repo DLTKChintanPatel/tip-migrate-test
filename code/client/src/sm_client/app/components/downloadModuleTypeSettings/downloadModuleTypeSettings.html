@@ -1,0 +1,24 @@
+<div class="modal" id="downloadModuleTypeSettingsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-content center-block" style="width: 30%; margin-top: 10%;">
+        <div class="modal-body">               
+            <fieldset class="scheduler-border">
+                <div class ="row">
+                    <div>
+                        <label class="formText">{{lang.SELECT_RECORDS_TO_ADD_TO_EXCEL_EXPORT}}:</label>
+                        <div class="form-group col-sm-6" *ngFor="let option of exportOptions">
+                            <input id='downloadModuleTypeSettings1' type="radio" [(ngModel)]="selectedExportOption" 
+                            [value]="option.displayKey" name="exportOption" />
+                            {{option.displayValue}}
+                        </div>
+                    </div>
+                </div> 
+            </fieldset>   
+        </div>
+        <div class="modal-footer">
+            <button id='downloadModuleTypeSettingsButton1' type="button" (click)="hidedownloadModuleTypeSettingsModal()" class="btn btn-primary" attr.title="{{lang.CANCEL}}"><div class="fixed-length" style="width: 50px;">{{lang.CANCEL}}</div></button>
+            <button id='downloadModuleTypeSettingsButton2' type="button" (click)="ModalOkClicked()" class="btn btn-primary" attr.title="{{lang.OK}}"><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+        </div>
+    </div>
+</div>
+
+<tip-download-file [vari]="lang"></tip-download-file>

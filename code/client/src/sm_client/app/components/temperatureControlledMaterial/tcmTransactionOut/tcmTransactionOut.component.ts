@@ -41,6 +41,7 @@ import { GetInventoryRecordListForTransactionRequestDTO } from 'src/sm_client/ap
 import { Subscription } from 'rxjs';
 import { TransactionInAndOutWarningComponent, TransactionInAndOutWarningEvent } from '../../common/transactionInAndOutWarning/transactionInAndOutWarning.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { InventoryRecordForTransactionOutResponse } from '../tcmTransactionIn/tcmTransactionIn.component';
 
 interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecordDTO {
     id?: number;
@@ -714,8 +715,9 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     }
 
     openInventoryItemNumberFindForm() {
+        let findFormQueryInventoryActiveStatus = "A";
         this.inventoryItemNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true);
+            component.showFindForm(findFormQueryInventoryActiveStatus, true);
         });
     }
 
@@ -1107,12 +1109,12 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         this.fetchTransactionList(params);
     }
 
-    prepareRecordsForWarningModal(invalidInventoryListFromServer: GetInventoryRecordForTransactionOutResponseDTO[]) {
+    prepareRecordsForWarningModal(invalidInventoryListFromServer: InventoryRecordForTransactionOutResponse[]) {
         let invalidInventoryList = [];
         invalidInventoryListFromServer.forEach((data) => {
-            /* data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
+            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
             data.partNumber = data.inventoryRecord.partNumber;
-            data.continue = false; */
+            data.continue = false;
             if (data.message === "THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN") {
                 data.message = this.getVariMessage(data.message);
                 data.message = data.message.replace("%1%", '(' + data.remainingRoomMinutes + ')');
@@ -1121,7 +1123,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             } else if (data.message == "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED" ||
             data.message == "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION") {
                 data.message = this.getVariMessage(data.message);
-                // data.isMaterialExpired = true;
+                data.isMaterialExpired = true;
                 if (this.userData.samlUser) {
                     this.tempInventoryGridData = [];
                     this.tempInventoryGridData.push(data.inventoryRecord);

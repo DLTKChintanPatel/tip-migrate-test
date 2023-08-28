@@ -148,7 +148,7 @@ export class DashboardComponent
     workOrderCallBoardGridHelper: GridHelper;
     trendGridHelper: GridHelper;
     allAvailableDashboardLayouts: any;
-    dashboardLayout: any;
+    dashboardLayout: any = [];
     currChartToBeRemoved: number;
     @ViewChild("addChartToDashboardModal") addChartToDashboardModal: ElementRef;
     @ViewChild("duplicateChartModal") duplicateChartModal: ElementRef;
@@ -214,15 +214,7 @@ export class DashboardComponent
         this.previousStateName =
             this.tipSharedService.stateInfoService.getPreviousState();
 
-        if (
-            this.previousStateName.includes("app.dashboarddataManager") ||
-            this.previousStateName.includes("app.dashboardchartWizard")
-        ) {
-            let element: HTMLElement = document.getElementById(
-                "dashboardChartingTab"
-            ) as HTMLElement;
-            element.click();
-        }
+       
 
         if (!this.vari) {
             this.initLanguage();
@@ -284,7 +276,7 @@ export class DashboardComponent
         });
 
         this.subscribeToEventQueueService(
-            this.domain,
+            this.tipSharedService.appDomain,
             "USER_DATA_CHANGED_DUE_TO_BU_CHANGE",
             () => {
                 this.userData = this.angularDataService.getUser().getUserData();
@@ -354,7 +346,17 @@ export class DashboardComponent
         );
 
         this.getAllCharts();
-        this.fetchDashboardPreferences(this.currentUserType);
+        this.fetchDashboardPreferences(this.currentUserType).then(() => {
+            if (
+                this.previousStateName.includes("app.dashboarddataManager") ||
+                this.previousStateName.includes("app.dashboardchartWizard")
+            ) {
+                let element: HTMLElement = document.getElementById(
+                    "dashboardChartingTab"
+                ) as HTMLElement;
+                element.click();
+            }
+        });
         if (this.userData.isSupplier) {
             this.loadSupplierPerformanceDashboard();
 
@@ -373,6 +375,7 @@ export class DashboardComponent
         this.refreshTrendData();
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
+        
 
         if (this.vari) {
             this.prepareGridConfigs();
@@ -512,7 +515,8 @@ export class DashboardComponent
         let newColumnList = [];
         columns.forEach((column) => {
             let fieldName = column.dataField;
-            if (fieldName == "loginid" || fieldName == "name") {
+            if (fieldName == "loginid" || fieldName == "name" 
+                || fieldName == "approvalGroup" || fieldName =="businessUnit") {
                 newColumnList.push(column);
             } else {
                 if (isNullOrUndefined(this.mappingValue.get(fieldName))) {
@@ -699,9 +703,8 @@ export class DashboardComponent
                             data.endYearDeliveryChart)
                     );
                 });
-
-                this.createSupplierDashboardChartConfigs();
             });
+            self.createSupplierDashboardChartConfigs();
         });
     }
 
@@ -710,8 +713,9 @@ export class DashboardComponent
             if(this.showQualityChart) {
                 let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);
                 this.qualityChartOptionsMap.set(item.chartId, barChartOptions);
-            } else if (this.showDeliveryChart) {
-                let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'quality', item);
+            } 
+            if(this.showDeliveryChart) {
+                let barChartOptions =  this.getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);
                 this.deliveryChartOptionsMap.set(item.chartId, barChartOptions);
             }
         })
@@ -743,17 +747,18 @@ export class DashboardComponent
         let fieldName =
             typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
         let barChartOptions = {
+            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]),
             bindingOptions: {
                 dataSource:
                     typeOfChart == "quality"
-                        ? "vm.supplierPerformanceQualityChartDataSource.chart" +
+                        ? "supplierPerformanceQualityChartDataSource.chart" +
                         chartId
-                        : "vm.supplierPerformanceDeliveryChartDataSource.chart" +
+                        : "supplierPerformanceDeliveryChartDataSource.chart" +
                         chartId,
             },
             commonSeriesSettings: {
                 argumentField: "label",
-                type: "bar",
+                type: "line",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
                 label: {
@@ -773,9 +778,13 @@ export class DashboardComponent
             export: {
                 enabled: false,
             },
+            valueAxis: {
+                showZero: true,
+            },
             onPointClick: function (e) {
                 e.target.select();
             },
+            
         };
         return barChartOptions;
     }
@@ -952,17 +961,18 @@ export class DashboardComponent
         return dashboardQueries;
     }
 
-    fetchDashboardPreferences(userType) {
+    fetchDashboardPreferences(userType): Promise<void> {
         //        let userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
 
         // if (this.domain.allowDashboardConfig) {
         //     userType = "WEB_ADMIN";
         // }
 
-        this.dashboardService
-            .getDashboardPreferences({ userType: userType })
-            .subscribe((data) => {
+        return firstValueFrom(this.dashboardService
+            .getDashboardPreferences({ userType: userType }))
+            .then((data) => {
                 this.initDashboardView(data);
+                return;
             });
     }
 
@@ -1012,7 +1022,7 @@ export class DashboardComponent
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach((item) => {
             // if (item.queryId === "TON") {
-            self.getDataForDashboardChart(item, true);
+            self.getDataForDashboardChart(item, false);
             // }
         });
     }
@@ -1026,7 +1036,9 @@ export class DashboardComponent
         // return;
         this.dashboardService
             .getDataForDashboardChart(params, hideLoadPanel)
-            .subscribe(this.refreshChart.bind(this, chartDetails));
+            .subscribe((data) => {
+                this.refreshChart(chartDetails, data);
+            });
     }
 
     formatTimeData(chartData) {

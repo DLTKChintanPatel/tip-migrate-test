@@ -16,6 +16,7 @@ import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassi
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
+import { DevExtremeModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdate
       FormsModule,
       TipAttributeDirectivesModule,
       GridModule,
+      DevExtremeModule,
       RouteCodeFindFormModule,
       AssetNumberFindFormModule,
       AssetFamilyFindFormModule,

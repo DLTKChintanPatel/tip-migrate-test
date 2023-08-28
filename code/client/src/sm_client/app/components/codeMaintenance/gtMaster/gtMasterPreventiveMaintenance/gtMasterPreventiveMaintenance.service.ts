@@ -220,7 +220,7 @@ export class GtMasterPreventiveMaintenanceService {
                 "dataType":     'number',
                 "caption":      lang.INTERVAL_DUE,
                 "cellTemplate": (container, options) => {
-                    $(container).append(options.data.pmIntervalsDue ? options.data.pmIntervalsDue : '');
+                    $(container).append(options.data.pmIntervalFrequency && options.data.pmLastIntervalCompleted ? options.data.pmIntervalFrequency + options.data.pmLastIntervalCompleted : '');
                     if (options.data.pmType != 'Interval') {
                         $(container).addClass('tip-light-gray-background');
                     }

@@ -31,6 +31,7 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelDefectLocationGrid1',
                 alignment: 'center',
                 dataField: 'defectLocation',
                 caption:   lang.DEFECT_LOCATION,
@@ -38,6 +39,7 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
                 editCellTemplate: "defectLocationEditTemplate",
             },
             {
+				"id":	'caTypeRelDefectLocationGrid2',
                 alignment:    'center',
                 dataField:    'defectLocDesc',
                 caption:      lang.DESCRIPTION,
@@ -45,6 +47,7 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
                 cssClass:     'readonly'
             },
             {
+				"id":	'caTypeRelDefectLocationGrid3',
                 alignment:    'center',
                 dataField:    'origBusinessUnit',
                 caption:      lang.ORIGINATING_BUSINESS_UNIT,
@@ -52,6 +55,7 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
                 cssClass:     'readonly'
             },
             {
+				"id":	'caTypeRelDefectLocationGrid4',
                 alignment:    'center',
                 dataField:    'businessUnit',
                 caption:      lang.BUSINESS_UNIT,

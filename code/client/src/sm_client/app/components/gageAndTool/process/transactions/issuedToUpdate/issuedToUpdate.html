@@ -24,22 +24,22 @@
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].FIRST_NAME}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.firstName"
+                            <input id='issuedToUpdate1' type="text" class="form-control" [(ngModel)]="domain.header.firstName"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].LAST_NAME}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.lastName"
+                            <input id='issuedToUpdate2' type="text" class="form-control" [(ngModel)]="domain.header.lastName"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.deptNum"
+                            <input id='issuedToUpdate3' type="text" class="form-control" [(ngModel)]="domain.header.deptNum"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label>{{vari[0].WORK_SHIFT}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.header.workShift"
+                            <input id='issuedToUpdate4' type="text" class="form-control" [(ngModel)]="domain.header.workShift"
                                    disabled="disabled" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                             <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
                             <div class="input-group">
                                 <div class="has-feedback">
-                                    <input type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.queryData.toolNum" name="none" autocomplete="off"
+                                    <input id='issuedToUpdate5' type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.queryData.toolNum" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:1')">
                                     <span 
                                     (click)="openAssetNumberFindForm()" [hidden]="viewOnly"
@@ -57,7 +57,7 @@
                                     </span> 
                                 </div>
                                  <span class="input-group-btn">
-                                <button class="btn btn-default" type="button" [disabled]="!allowCreate() || viewOnly" (click)="checkAssetNumberValidity()">
+                                <button id='issuedToUpdateButton1' class="btn btn-default" type="button" [disabled]="!allowCreate() || viewOnly" (click)="checkAssetNumberValidity()">
                                     <strong>+</strong>
                                 </button>
                               </span>
@@ -83,7 +83,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
-                                    <input type="text" class="form-control" capitalize="true"
+                                    <input id='issuedToUpdate6' type="text" class="form-control" capitalize="true"
                                            [(ngModel)]="domain.queryData.factoryCode" [disabled]="viewOnly" name="none" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:3')" >
                                     <span (click)="openFactoryFindForm()" [hidden]="viewOnly"
@@ -118,7 +118,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="wrap-lablel">{{vari[0].PROGRAM_CODE}}</label>
-                                    <input type="text" class="form-control" capitalize="true"
+                                    <input id='issuedToUpdate7' type="text" class="form-control" capitalize="true"
                                            [(ngModel)]="domain.queryData.programCode" [disabled]="viewOnly" name="none" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:6')" >
                                     <span (click)="openProgramCodeFindForm()" [hidden]="viewOnly"
@@ -131,7 +131,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <label class="wrap-lablel">{{vari[0].CUSTODIAN}}</label>
-                            <input type="text" class="form-control" capitalize="true"
+                            <input id='issuedToUpdate8' type="text" class="form-control" capitalize="true"
                                    [(ngModel)]="domain.queryData.custodian" readonly name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].CUSTODIAN, 'Custodian', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:7')" >
                         </div>
@@ -139,7 +139,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
-                            <dx-html-editor #commentsHtmlEditor
+                            <dx-html-editor id='issuedToUpdateHTMLEditor1' #commentsHtmlEditor
                             [(value)]="domain.queryData.commentsOutText"
                             [readOnly]="viewOnly"
                             (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:8')"
@@ -149,10 +149,10 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
                             <div class="col-md-6">
-                                <button class="btn" [disabled]="!selectTool || viewOnly" (click)="saveData()">
+                                <button id='issuedToUpdateButton2' class="btn" [disabled]="!selectTool || viewOnly" (click)="saveData()">
                                     <i class="glyphicon glyphicon-ok noMargin"></i> Update Issued To
                                 </button>
-                                <button class="btn" [disabled]="!selectTool || viewOnly" (click)="clearQuery()">
+                                <button id='issuedToUpdateButton3' class="btn" [disabled]="!selectTool || viewOnly" (click)="clearQuery()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                     Cancel Issued To
                                     Update
@@ -200,10 +200,10 @@
             </div>
             <div class="modal-footer">
                 <div style="margin-top:10px" align="center">
-                    <button class="btn btn-primary" type="button" (click)="validatePassword()">
+                    <button id='issuedToUpdateButton4' class="btn btn-primary" type="button" (click)="validatePassword()">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
+                    <button id='issuedToUpdateButton5' class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>
@@ -217,6 +217,6 @@
 <tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" [moduleType]="'GT'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 <tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>

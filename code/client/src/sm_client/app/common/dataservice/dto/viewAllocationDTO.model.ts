@@ -55,4 +55,7 @@ export interface ViewAllocationDTO {
     dateRevised?: string;
     commentMtsn?: number;
     attachmentGrp?: number;
+    issuedQuantity?: number;
+    location?: string;
+    initialContainerQty?: number;
 }
