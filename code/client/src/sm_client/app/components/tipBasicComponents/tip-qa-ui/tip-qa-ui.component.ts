@@ -8,6 +8,7 @@ import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-qa-ui',
@@ -85,5 +86,9 @@ export class TipQaUiComponent implements AfterViewInit {
                 this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
             }
         });
+    }
+
+    checkifFieldIsNullOrUndefined(field: Object) {
+        return isNullOrUndefined(field);
     }
 }

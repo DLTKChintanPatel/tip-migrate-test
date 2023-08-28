@@ -24,7 +24,7 @@
                     <label>{{vari[0].PART_GROUP}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" [value]="domain.currentSelectedPartGroupRecord?.partGroup" readonly name="partGroup" autocomplete="off"
+                    <input id='partGroupToCommonRelation1' type="text"  class="form-control" [value]="domain.currentSelectedPartGroupRecord?.partGroup" readonly name="partGroup" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '44a6d8e881e9af71ab67018c38b5dc5bdcbb90806d0c516dcd6b850b461c4837:0')" >
                 </div>
             </div>
@@ -35,7 +35,7 @@
                     <label>{{ vari[0].DESCRIPTION}}</label>
                 </div>    
                 <div class="col-md-7"><!--[(ngModel)]=""-->
-                    <input type="text" class="form-control" [value]="domain.currentSelectedPartGroupRecord?.partGroupDesc" readonly name="partGroupDesc" autocomplete="off"
+                    <input id='partGroupToCommonRelation2' type="text" class="form-control" [value]="domain.currentSelectedPartGroupRecord?.partGroupDesc" readonly name="partGroupDesc" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '44a6d8e881e9af71ab67018c38b5dc5bdcbb90806d0c516dcd6b850b461c4837:1')" >
                 </div >
             </div>

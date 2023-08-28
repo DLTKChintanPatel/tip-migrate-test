@@ -19,7 +19,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
                     <label attr.title="{{vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                        <input id='notification1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                             [(ngModel)]="domain.currentSelectedRecord.caTypeExt.useEmailForCa" [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataModified()"
                             (focus)="helpModalListener(vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS, 'Send_Email_with_CA_reassignments', '361e6d76da9775ac1b0eb131f173fa41497b9d128d97f76de73ba25a57c6bd45:1')" />

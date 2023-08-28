@@ -95,7 +95,7 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
     }
 
     filterBy(record, item) {
-         return item.gSamplePlansPk == record.gSamplePlansPk;
+         return item.gsamplePlansPk === record.gsamplePlansPk;
     }
 
 

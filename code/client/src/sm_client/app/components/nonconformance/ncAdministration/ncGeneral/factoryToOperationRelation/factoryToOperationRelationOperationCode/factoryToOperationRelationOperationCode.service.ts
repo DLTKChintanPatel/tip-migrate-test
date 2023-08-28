@@ -23,6 +23,7 @@ export class FactoryToOperationRelationOperationCodeService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'factoryToOperationRelationOperationCodeGrid1',
                 "alignment":    'center',
                 "dataField":    'operationCode',
                 "caption":      lang['OPERATION_CODE'],
@@ -32,6 +33,7 @@ export class FactoryToOperationRelationOperationCodeService {
                 "editCellTemplate": "defectCodeEditTemplate"
             },
             {
+				"id":	'factoryToOperationRelationOperationCodeGrid2',
                 "alignment":    'center',
                 "dataField":    'operationDesc' ? 'operationDesc' : null,
                 "caption":      lang['DESCRIPTION'],
@@ -39,6 +41,7 @@ export class FactoryToOperationRelationOperationCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToOperationRelationOperationCodeGrid3',
                 "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang['REVISED_BY'],
@@ -46,6 +49,7 @@ export class FactoryToOperationRelationOperationCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToOperationRelationOperationCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang['DATE_REVISED'],
@@ -53,6 +57,7 @@ export class FactoryToOperationRelationOperationCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToOperationRelationOperationCodeGrid5',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
@@ -60,6 +65,7 @@ export class FactoryToOperationRelationOperationCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'factoryToOperationRelationOperationCodeGrid6',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT'],

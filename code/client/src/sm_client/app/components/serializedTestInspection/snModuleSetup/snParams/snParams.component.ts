@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SnParamsDomain } from "./snParams.domain";
 import { SnParamsService } from "./snParams.service";
@@ -9,6 +9,7 @@ import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attac
 import { UpdateSnSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateSnSetupRequestDTO.model";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
+import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 
 @Component({
 	selector: 'sn-params',
@@ -16,6 +17,8 @@ import { LocalizationService } from "src/sm_client/app/common/localizationServic
   })
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
 
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService) {
         super("snParams", domain, tipSharedService, snParamsService);
 
@@ -151,7 +154,14 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                 };
                 this.snParamsService.updateSnSetup(params).subscribe(data =>{
                     if (data.message) {
-                        let warningMessage = this.getVariMessage(data.message);
+                        let messageList = data.message.split(',');
+                        let warningMessage = "";
+                        messageList.forEach(messageKey => {
+                            if(warningMessage.length > 0) {
+                                warningMessage += '\n';
+                            }
+                            warningMessage += this.getVariMessage(messageKey);
+                        });
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.snSetupRecord) {
@@ -168,7 +178,9 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.currentSnParamsRecordIndex = 0;
                         this.domain.selectedListRow = data.snSetupRecord;
                         this.domain.selectedListRow.isActive = "T";
-                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', true)
+                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', {
+                            payload : true
+                        });
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
@@ -213,4 +225,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
         }
     }
     
+    openDownloadModuleTypeSettingsModal(): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SN", this.domain.selectedListRow.businessUnit);
+    }
 }

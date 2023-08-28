@@ -35,6 +35,7 @@ export class LocationCodeBinLocationService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'locationCodeBinLocationGrid1',
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'binLocationCode',
@@ -43,6 +44,7 @@ export class LocationCodeBinLocationService {
                 "editCellTemplate": "binLocationEditTemplate"
             },
             {
+				"id":	'locationCodeBinLocationGrid2',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'description',
@@ -50,6 +52,7 @@ export class LocationCodeBinLocationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'locationCodeBinLocationGrid3',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
@@ -57,6 +60,7 @@ export class LocationCodeBinLocationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'locationCodeBinLocationGrid4',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',

@@ -9,14 +9,14 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].ACTION_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.actionCode" autocomplete="off" name="actionCode" capitalize="true"
+                    <input id='actionQuery1' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.actionCode" autocomplete="off" name="actionCode" capitalize="true"
                     (focus)="helpModalListener(vari[0].ACTION_CODE, 'Action_Code', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.actionCodeDesc" autocomplete="off"  name="actionCodeDesc"
+                    <input id='actionQuery2' type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.actionCodeDesc" autocomplete="off"  name="actionCodeDesc"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:1')" />
                 </div>
             </div>

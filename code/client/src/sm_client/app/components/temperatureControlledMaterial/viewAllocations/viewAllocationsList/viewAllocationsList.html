@@ -19,15 +19,15 @@
         </div>
         <div class="col-md-4 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                <button id='viewAllocationsListButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                <button id='viewAllocationsListButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                <button id='viewAllocationsListButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                <button id='viewAllocationsListButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!allowMassUpdate()" (click)="massUpdateOpen()" >{{vari[0].MASS_UPDATE}}</button>
+                <button id='viewAllocationsListButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!allowMassUpdate()" (click)="massUpdateOpen()" >{{vari[0].MASS_UPDATE}}</button>
             </div>
         </div>
     </div>
@@ -47,7 +47,7 @@
     <div class="row">
         <div class="col-xs-12">   
             <label>{{ vari[0].CHANGE_COMMENTS }}</label>
-            <dx-html-editor #changeCommentsEditor
+            <dx-html-editor id='viewAllocationsListHTMLEditor1' #changeCommentsEditor
                 [readOnly]="true"
                 [disabled]="false"
                 [(value)]="changeCommentsText">
@@ -87,7 +87,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='viewAllocationsListButton6' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -158,12 +158,12 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES}}</label>
-                        <input type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingRoomMinutes"
+                        <input id='viewAllocationsList1' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingRoomMinutes"
                             class="form-control" style="width:80%">
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vari[0].REMAINING_COOLER_MINUTES}}</label>
-                        <input type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
+                        <input id='viewAllocationsList2' type="text" validate-number min="0" max="9999999999" [(ngModel)]="newRemainingCoolerMinutes" 
                             class="form-control" style="width:80%"> <!-- vakudate bnynver-->
                     </div>
                 </div>
@@ -175,7 +175,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-4"> 
                         <label>{{ vari[0].COMMENTS }}</label>
-                        <dx-html-editor #massCommentsEditor
+                        <dx-html-editor id='viewAllocationsListHTMLEditor2' #massCommentsEditor
                             [(value)]="massCommentsText">
                         </dx-html-editor>
                         <tip-attachment-bar #viewAllocMassUpdateAttachement
@@ -200,10 +200,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">
+                <button id='viewAllocationsListButton7' type="button" class="btn btn-default" data-dismiss="modal">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" (click)="massUpdateClickOk()">
+                <button id='viewAllocationsListButton8' type="button" class="btn btn-primary" (click)="massUpdateClickOk()">
                     <div  class="fixed-length" style="width: 30px;">
                         {{vari[0].OK}}
                     </div>

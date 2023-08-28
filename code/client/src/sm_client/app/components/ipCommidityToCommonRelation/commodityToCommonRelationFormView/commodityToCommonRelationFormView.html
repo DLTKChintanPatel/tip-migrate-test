@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="( relationDataEdited || readOnly  || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit))" (click)="openCommonCriteriaFindForm(false)">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='commodityToCommonRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="( relationDataEdited || readOnly  || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit))" (click)="openCommonCriteriaFindForm(false)">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" attr.title={{vari[0].NEW}} [disabled]="relationDataEdited || readOnly || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit)"
+                <button id='commodityToCommonRelationFormViewButton2' class="btn" attr.title={{vari[0].NEW}} [disabled]="relationDataEdited || readOnly || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit)"
                     (click)="addCommodityCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title={{vari[0].DELETE}} [disabled]="isDeleteButtonDisable()"
+                <button id='commodityToCommonRelationFormViewButton3' class="btn" attr.title={{vari[0].DELETE}} [disabled]="isDeleteButtonDisable()"
                     (click)="openDeleteConfirmationModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title={{vari[0].SAVE}} [disabled]="!relationDataEdited || readOnly"
+                <button id='commodityToCommonRelationFormViewButton4' class="btn" attr.title={{vari[0].SAVE}} [disabled]="!relationDataEdited || readOnly"
                     (click)="saveCommodityToCommonCritData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title={{vari[0].CANCEL}} [disabled]="!relationDataEdited || readOnly"
+                <button id='commodityToCommonRelationFormViewButton5' class="btn" attr.title={{vari[0].CANCEL}} [disabled]="!relationDataEdited || readOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

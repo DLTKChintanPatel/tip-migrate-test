@@ -135,9 +135,6 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
      getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.chLetterTypeListService.getListGridColumns(this.vari[0]);
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

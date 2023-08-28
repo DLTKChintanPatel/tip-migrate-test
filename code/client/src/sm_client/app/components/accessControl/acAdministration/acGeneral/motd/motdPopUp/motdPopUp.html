@@ -10,19 +10,19 @@
                     <div class='col-sm-12'>
                         <div class="row">
                             <div class="col-md-10">
-                                <input type="text" maxlength="40" class="form-control input-sm"  [(ngModel)]="currMotd.motdTitle" readonly name="none" autocomplete="off"/>
+                                <input id='motdPopUp1' type="text" maxlength="40" class="form-control input-sm"  [(ngModel)]="currMotd.motdTitle" readonly name="none" autocomplete="off"/>
                             </div>
                             <div class="col-md-2">
                                 <div class="pull-right">
-                                    <button class="btn" title="Back" [disabled]="prevDisabled()" (click)="previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                    <button class="btn" title="Forward" [disabled]="nextDisabled()" (click)="next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                    <button id='motdPopUpButton1' class="btn" title="Back" [disabled]="prevDisabled()" (click)="previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                    <button id='motdPopUpButton2' class="btn" title="Forward" [disabled]="nextDisabled()" (click)="next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 col-md-12">
                                 <div style="margin-top:6px">
-                                    <dx-html-editor #popMotdMemoContainer
+                                    <dx-html-editor id='motdPopUpHTMLEditor1' #popMotdMemoContainer
                                         [(value)]="currMotdText"
                                         [readOnly]="true"
                                         [disabled]="false">
@@ -39,7 +39,7 @@
             </div>
             <div class="modal-footer text-center">
                 <div class="pull-right">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}">
+                    <button id='motdPopUpButton3' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}">
                         <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
                     </button>
                 </div>

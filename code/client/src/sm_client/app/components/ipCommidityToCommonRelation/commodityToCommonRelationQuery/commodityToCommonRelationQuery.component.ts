@@ -1,7 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild, ViewChildren} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,10 +10,10 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { CommodityToCommonRelationQueryService } from './commodityToCommonRelationQuery.service';
 import $log from 'hlog';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
-import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'commodity-to-common-relation-query',
@@ -30,7 +30,11 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent: CommonCriteriaFindFormComponent;
+
+    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
+        this.commodityFindForm.componentSetter(element);
+    }
 
     constructor(commodityToCommonRelationQueryService: CommodityToCommonRelationQueryService, angularDataService: AngularDataService, 
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -81,11 +85,14 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
             }
         });
     }
+
     insertCommodityCode() {
-        this.commonCriteriaFindFormComponent.showFindForm("IP", false);
+        this.commodityFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        })
     }
 
-    commonCriteriaFindFormGridClickOK(selectedRows: GCommCode) {
+    commodityCodeFindFormGridClickOK(selectedRows: GCommCode) {
         this.domain.queryData.commodityCode = selectedRows[0].commRefNum;
     }
 

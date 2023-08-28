@@ -71,7 +71,8 @@ export class WOOpStepRelService {
                 "cssClass":      planNumber != 0 ? 'readonly' : null,
                 "editorOptions": {
                     "max": 9999999999,
-                    "min": -9999999999
+                    "min": 0,
+                    "format": "#"
                 }
             },
             {
@@ -380,7 +381,14 @@ export class WOOpStepRelService {
                     "min": 0
                 },
                 "dataType": 'number'
-            }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepQty',
+                "caption":      lang.STEP_QUANTITY,
+                "allowEditing": false,
+                "dataType":     'number'
+            },
         ];
         return columns;
     }

@@ -17,8 +17,9 @@ import lodash from "lodash";
 import {AmProcessToCritSaveOrUpdateRequestDTO} from "../../../../common/dataservice/dto/amProcessToCritSaveOrUpdateRequestDTO.model";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import {GetAmProcessCodesToCommonCritListRequestDTO} from "../../../../common/dataservice/dto/getAmProcessCodesToCommonCritListRequestDTO.model";
-import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
+import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import BaseComponentController from "../../../baseComponent.controller";
+import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
@@ -191,7 +192,6 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 row.cancel = true;
             } else {
                 this.selectedRelation = row.data;
-                this.relationDataEdited = true;
                 this.oldRecord = lodash.cloneDeep(this.selectedRelation);
                 this.changeSelectedRow();
                 row.cancel = false;
@@ -374,7 +374,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || !this.canEditCommCritRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
+            || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {
@@ -402,8 +402,15 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         this.commonCriteriaFindFormComponent.showFindForm("AM", false);
     }
 
-    onCritCodeValueChanged(e: ValueChangedEvent) {
-        this.selectedRelation.critCode = lodash.toUpper(e.value);
+    onCritCodeValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        let value = lodash.toUpper(e.value);
+        let currentCritCodes = this.amProcessToCommonCritListGridData ? this.amProcessToCommonCritListGridData.map(crit => crit.critCode) : "";
+        if (currentCritCodes.includes(value) && !isNullOrEmptyZeroAsNotNull(value)) {
+            this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CRITERIA_EXISTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            options.data.critCode = value;
+            this.relationDataEdited = true;
+        }
     }
 
     cleanup(eventType, transitionInfo?) {

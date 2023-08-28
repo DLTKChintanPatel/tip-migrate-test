@@ -228,6 +228,9 @@ export class CheckInTransactionCommonController extends BaseComponentController 
                 }
             }
         };
+        treeListConfig.stateStoring = this.domain.treeHelper.initGridStateStoring();
+        treeListConfig.toolbar = this.domain.treeHelper.getToolBarConfig(treeListConfig.columns);
+        
         return treeListConfig;
     }
 
@@ -346,7 +349,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     allowMaintenanceDetails(): boolean {
-        return !isNullOrUndefined(this.domain.currentSelectedRecord) && !isNullOrUndefined(this.domain.currentSelectedRecord.toolNum) && !isNullOrUndefined(this.domain.currentSelectedRecord.intervalCount);
+        return !isNullOrUndefined(this.domain.currentSelectedRecord) && !isNullOrUndefined(this.domain.currentSelectedRecord.toolNum) && this.domain.currentSelectedRecord.intervalCount != 0;
     }
 
     maintenanceDetails(): void {

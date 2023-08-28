@@ -191,4 +191,19 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
             this.domain.queryData.siteCodeList = [];
         }
     }
+
+    updateInventryOption() {
+        if (this.domain.queryData.toolOptions == "E") {
+            this.domain.queryData.supplier = null;
+            this.domain.queryData.siteCode = null;
+            this.domain.queryData.stockRoomLocation = null;
+        } else if (this.domain.queryData.toolOptions == "S") {
+            this.domain.queryData.outEmployee = null;
+            this.domain.queryData.stockRoomLocation = null;
+        } else if (this.domain.queryData.toolOptions == "N") {
+            this.domain.queryData.outEmployee = null;
+            this.domain.queryData.supplier = null;
+            this.domain.queryData.siteCode = null;
+        }
+    } 
 }

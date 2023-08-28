@@ -414,6 +414,7 @@ import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.mod
 import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
 import { TCMInventoryListFindFormResponseDTO } from "./dto/tcmInventoryListFindFormResponseDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "./dto/TcmInventoryWorkOrderDataDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeResponseDTO } from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
@@ -2882,10 +2883,18 @@ import { environment } from '../../../../environments/environment';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
+import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
 
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
 import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
+import { SerialNumberAssignmentsQueryResultListResponseDTO } from './dto/serialNumberAssignmentsQueryResultListResponseDTO.model';
+import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssignmentsRequestDTO.model';
+import { DmNotificationListRequestDTO } from './service/dmNotificationListRequestDTO.model';
+import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
+import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
+import { SaveGSkillLevelOverrideRequestDTO } from './domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2928,10 +2937,12 @@ export class AngularDataService {
     listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
+    specificInstructionScopeForRenderingDS: any;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
         this.customElementIdCache = {};
+        HTTP.set(this, http);
         this.systemDelimiter = '';
         this.deleteOnUnload = true;
         this.API_BASE_URL = restService.getUrl();
@@ -3069,14 +3080,17 @@ export class AngularDataService {
         return queryJson;
     }
 
-    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
-            tap(
-                response => { 
+            tap((response: any) => {
                     if (preProcess) {
                         preProcess(response);
                     }
-                    this.updateResponses(hideLoadPanel);
+                    // Commented out condition in TWJ-9581 as this was stopping accessing AC > Logged In Users 
+                    // if (response?.url && !response.url.includes("/getLoggedInUsersList")) {
+                    if (response?.url && !fromLastActivityTime) {
+                        this.updateResponses(hideLoadPanel);
+                    }
                     this.updateSessionTimeout();
                     if (!this.getPollForLoggedInUsersTimeout()) {
                         this.pollForLoggedInUsers();
@@ -3152,7 +3166,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
-            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3167,7 +3181,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
-            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false,() => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3242,10 +3256,14 @@ export class AngularDataService {
             } else {
                 let loginId = this.getUser().getUserData().loginId;
                 let businessUnit = this.getUser().getUserData().businessUnit;
+                let workflow = this.getUser().getUserData().moduleId == "SFE"? "TIPSFE": "TIPQA";
+                let readOnly = "T" == this.getUser().getUserData().consolidatedSecurityGroup.viewOnlySecurityGroup ? "T": "F";
                 let params: LoggedInUsersRequestDTO = {
                     "loginId":      loginId,
                     "businessUnit": businessUnit,
-                    "api":          api
+                    "api":          api,
+                    "workflow":     workflow,
+                    "readOnly":     readOnly,
                 };
                 if (isNullOrEmptyString(this.API_BASE_URL)) {
                     this.API_BASE_URL = this.getBaseApiUrl();
@@ -3255,7 +3273,7 @@ export class AngularDataService {
                 this.lastUserActivityUpdated = this.lastUserActivity;
                 //$log.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
                 const putObservable = this.http.put<void>(queryUrl, queryParams);
-                return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response))).then(() => {
+                return firstValueFrom(this.processPutResponse(putObservable, false, false, () => {}).pipe(map(response => response))).then(() => {
                     }, response => {
                     $log.error('Server Request Error: ', response);
                     $log.info('response: ', response.statusText);
@@ -3311,7 +3329,7 @@ export class AngularDataService {
         }
     }
 
-    updateSessionTimeout(inactiveUserTime: number = null) {
+    updateSessionTimeout(inactiveUserTime: any = null) {
         clearTimeout(this.sessionTimeout);
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
             if (inactiveUserTime == null) {
@@ -3396,7 +3414,7 @@ export class AngularDataService {
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
-            return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response.body))).then(data => {
+            return firstValueFrom(this.processPutResponse(putObservable, false, true,() => {}).pipe(map(response => response.body))).then(data => {
                 let actualLastActive: number = this.lastUserActivity;
                 data.loggedInUsersList.forEach(item => {
                     if (item.loginId == this.getUser().getUserData().loginId) {
@@ -3660,13 +3678,16 @@ export class AngularDataService {
     /** End Date Services */
 
     doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
+        if(api.includes('http://localhost:8080/TipQAWeb/')){
+                api = api.replace('http://localhost:8080/TipQAWeb/', this.getBaseApiUrl());
+        }
         const url = api + '?' + $.param(queryData);
         $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return HTTP.get(this).get(url, queryJson).then(data => {
+        return firstValueFrom(HTTP.get(this).get(url, queryJson)).then(data => {
             this.updateResponses(hideLoadPanel);
-            return data.data;
+            return data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
@@ -4643,7 +4664,10 @@ export class AngularDataService {
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
+    }
 
+    findDataSegment(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('find/dataSegment', params).pipe(map(response => response.body));
     }
 
     getCustomElementByPk(params: CustomElementGetByPkDTO) {
@@ -4784,17 +4808,16 @@ export class AngularDataService {
                 "configName": configName
             };
 
-            this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
-                map(response => response.body),
-                map(data => {
+            return firstValueFrom(this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
+                map(response => response.body))).
+                then(data => {
                     if (data.ldata) return JSON.parse(data.ldata);
                     else return {};
-                })
-            );
+                });
         } else {
-            return of({});
+            return Promise.resolve({});
         }
-    }    
+    }     
 
     
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
@@ -4837,6 +4860,10 @@ export class AngularDataService {
 
     findInventoryItemNumberList(params: TCMInventoryFindFormQueryRequestDTO) {
         return this.doPut<TCMInventoryListFindFormResponseDTO>('tcm/TcmInventoryListFindForm', params).pipe(map(response => response.body));
+    }
+
+    checkWorkOrderAllocationStatus(params: TcmInventoryWorkOrderDataDTO) {
+        return this.doPut<BaseDTO>('tcm/checkWorkOrderAllocationStatus', params).pipe(map(response => response.body));
     }
 
     getInventoryStatusByStatusType(params: TcmInventoryStatusByStatusTypeRequestDTO) {
@@ -5566,14 +5593,14 @@ export class AngularDataService {
     }
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
+            return this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
         } else {
             return this.doPut<RecordLockingResponseDTO>('unLockRecord', qryParams);
         }
     }
 
-    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO) {
-        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto);
+    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto, hideLoadPanel);
     }
 
     deleteApq(params: ApqDeleteRequestDTO) {
@@ -6573,7 +6600,7 @@ export class AngularDataService {
     }
 
     performSplitTraceability(params: UpdateTraceSplitRequestDTO) {
-        return this.doPut<BaseDTO>("nc/performSplitTraceability", params);
+        return this.doPut<UpdateTraceSplitResponseDTO>("nc/performSplitTraceability", params);
     }
 
     saveNcSerialDispPerLetterPerTracebility(params: NcSerialDispListDTO) {
@@ -6854,11 +6881,11 @@ export class AngularDataService {
     }
 
     unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
-        if (cleanup) {
+        // if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        } else {
-            return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        }
+        // } else {
+        //     return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
+        // }
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
@@ -9422,7 +9449,7 @@ export class AngularDataService {
         if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         } else {
-            return this.doPut<RecordLockingResponseDTO>('ch/Unlock', params);
+            return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
         }
     }
 
@@ -13245,7 +13272,9 @@ saveOrUpdateAccessControlModule(params) {
     }
 
     getRoutingStepRelation(params: RoutingDataRequestDTO) {
-        return this.doPut<RoutingStepRelationResponseDTO>('getRoutingStepRelation', params);
+        return this.doPut<RoutingStepRelationResponseDTO>('getRoutingStepRelation', params).pipe(
+            map(res => res.body)
+        );
     }
 
     getWorkInstructionList(params: any) {
@@ -13292,7 +13321,56 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
     }
 
+
+    saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
+        return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
+
+     getSerialNumberAssignmentsQueryResult(params: InternalCustSerialNumRelQueryRequestDTO) {
+        return this.doPut<SerialNumberAssignmentsQueryResultListResponseDTO>('sn/getSerialNumberAssignmentsQueryResult', params);
+    }
+
+    modifyKeyDataSnAssignment(params: ModifyKeyDataSnAssignmentsRequestDTO) {
+        return this.doPut<ModifyKeyDataSnAssignmentsRequestDTO>('sn/modifyKeyDataSnAssignment', params);
+    }
+
+    setSpecificInstructionScopeForRenderingDs(scope: any) {
+        this.specificInstructionScopeForRenderingDS = scope;
+    }
+
+    getSpecificInstructionScopeForRenderingDs() {
+        return this.specificInstructionScopeForRenderingDS;
+    }
+
+    getDmNotificationList(params: DmNotificationListRequestDTO){
+        return this.doPut<DmNotificationsListDTO>('dm/getDmNotificationList', params).pipe(map(response => response.body));
+    }
+
+    saveQuery(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/saveQuery", params);
+    }
+
+    updateQuery(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/updateQuery", params);
+    }
+
+    nonconformanceCreateFromLinked(params: NonconformanceLinkedCreateRequestDTO) {
+        return this.doPut<NonconformanceDTO>('Nonconformances/CreateFromLinked', params);
+    }
+
+    getOpenWorkOrdersForWorkInstructionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForWorkInstructionMassUpdate', params);
+    }
+
+    massUpdateWorkInstructionForWorkOrder(params: MassUpdateWorkInstructionWorkOrderRequestDTO) {
+        return this.doPut<WorkOrderResponseDTO>('massUpdateWorkInstructionForWorkOrder', params);
+    }
+
+    saveGSkillOverride(params: SaveGSkillLevelOverrideRequestDTO) {
+        return this.doPut<BaseDTO>('cm/saveGSkillLevelOverride', params);
+    }
 }
+
 
 
 

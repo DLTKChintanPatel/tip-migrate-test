@@ -60,7 +60,7 @@ export function getUserDecisionOnFromHostValue(scope, operationStepsToBeCopiedFr
     copyStepsAsHostObj.nonMatchingStepsFromHost = nonMatchingStepsFromHost;
 
     if (!lodash.isEmpty(nonMatchingStepsFromHost)) {
-        messageDialogBoxService.show(scope.getVariMessage("YOU_HAVE_SELECTED_HOST_STEP_RECORDS_TO_COPY_DO_YOU_WANT_TO_COPY_THEM_AS_HOST_RECORDS"), scope.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        return messageDialogBoxService.show(scope.getVariMessage("YOU_HAVE_SELECTED_HOST_STEP_RECORDS_TO_COPY_DO_YOU_WANT_TO_COPY_THEM_AS_HOST_RECORDS"), scope.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == scope.enums.MESSAGE_DIALOG_BOX.YES) {
                 copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost = "T";
                 return Promise.resolve(copyStepsAsHostObj);

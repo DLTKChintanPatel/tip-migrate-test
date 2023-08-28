@@ -196,17 +196,25 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.domain.resetGTType();
             this.domain.localizationService.cancelChanges();
-            this.useHistory = false;
+            this.useHistory = null;
             this.domain.validNotificationTemplate = true;
             this.domain.dispatchEvent('CANCEL_DATA');
             this.domain.dispatchEvent('SELECTED_ROW_CHANGED');
         });
     }
 
+    isCreateNewDisable(){
+        return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.createNewDisable || this.domain.accessType!='E';
+    }
+
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
         this.uiRouter.stateService.go('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+    }
+
+    isDeleteDisable(){
+        return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.deleteDisable || this.domain.gtTypeListGridData.length == 0 || this.domain.screenIsViewOnly || !this.domain.gtType || !(this.domain.gtType.gtTypePk >0);
     }
 
     deleteRecord(): void {

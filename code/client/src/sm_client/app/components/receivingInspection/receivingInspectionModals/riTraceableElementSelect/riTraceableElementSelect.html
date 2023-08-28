@@ -18,24 +18,24 @@
                                     <label>{{vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-sm-3">
-                                    <input type="text" [disabled]="true" class="form-control input-sm uppercase" [(ngModel)]="lotCode" autocomplete="off"/>
+                                    <input id='riTraceableElementSelect1' type="text" [disabled]="true" class="form-control input-sm uppercase" [(ngModel)]="lotCode" autocomplete="off"/>
                                 </div>
                                 <div class="col-sm-2">
                                     <label>{{vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-sm-3">
-                                    <input type="text" [disabled]="true" class="form-control input-sm uppercase" [(ngModel)]="dateCode" autocomplete="off"/>
+                                    <input id='riTraceableElementSelect2' type="text" [disabled]="true" class="form-control input-sm uppercase" [(ngModel)]="dateCode" autocomplete="off"/>
                                 </div>
                                 <div class = "col-sm-2">
-                                    <button type="button" class="btn btn-md btn-sm btn-primary" (click)="openAddOrRemoveSerialModal()">{{vari[0].ADDREMOVE_SN}}</button>
+                                    <button id='riTraceableElementSelectButton1' type="button" class="btn btn-md btn-sm btn-primary" (click)="openAddOrRemoveSerialModal()">{{vari[0].ADDREMOVE_SN}}</button>
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-sm-2">
                         <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" (click)="clickOk()">{{vari[0].OK}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" (click)="clickCancel()">{{vari[0].CANCEL}}</button>
+                            <button id='riTraceableElementSelectButton2' class="btn btn-md btn-sm btn-primary" (click)="clickOk()">{{vari[0].OK}}</button>
+                            <button id='riTraceableElementSelectButton3' class="btn btn-md btn-sm btn-primary" (click)="clickCancel()">{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
                 </div>

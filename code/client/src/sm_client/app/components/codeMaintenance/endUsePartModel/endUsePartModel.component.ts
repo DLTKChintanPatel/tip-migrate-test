@@ -1,6 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
+import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { EndUsePartModelService } from './endUsePartModel.service'
 import { EndUsePartModelCommonController } from './endUsePartModelCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,7 +16,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 	selector: 'end-use-part-model',
     templateUrl: './endUsePartModel.html'
   })
-export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy {
+export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelService: EndUsePartModelService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,11 +36,6 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
-
-        this.domain.screenReadOnly = true;
-        if (this.userData.menuAccessMap["MDfrmGModelNumber953"].accessType == 'E') {
-            this.domain.screenReadOnly = false;
-        }
     }
 
     ngOnInit(): void {
@@ -51,6 +45,13 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.domain.screenReadOnly = true;
+        if (this.userData.menuAccessMap["MDfrmGModelNumber953"].accessType == 'E') {
+            this.domain.screenReadOnly = false;
+        }
     }
 
     prevRecord() {
@@ -161,6 +162,9 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
                 this.showWarningMessage(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
+                if (reactivate) {
+                    this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                }
             }
         });
     }

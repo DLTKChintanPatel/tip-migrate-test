@@ -91,7 +91,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
     setEditingAccess(): void {
         if (this.userData?.menuAccessMap?.RSKfrmRskType1124?.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+                this.relationIsScreenReadOnly = this.domain.showHistory || this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit;
             } else {
                 this.relationIsScreenReadOnly = true;
             }
@@ -115,7 +115,12 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
                 if (data.message) {
                     this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.caTypeList = data.caTypeList ?? [];
+                    if (this.userData.businessUnit == this.userData.masterBusinessUnit &&
+                        this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+                            this.caTypeList = data.caTypeList ? data.caTypeList.filter(item => item.businessUnit == this.userData.businessUnit) : [];
+                        } else {
+                            this.caTypeList = data.caTypeList ?? [];
+                        }
                 }
             });
         } else {
@@ -125,6 +130,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
 
     loadGridData(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+            this.loadCaTypeList();
             let params: RskCaTypeRelListRequestDTO = {
                 "rskType":      this.domain.currentSelectedRecord.type,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit

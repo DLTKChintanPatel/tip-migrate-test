@@ -458,9 +458,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
 
     validateEmployeeScreenInfo(): boolean {
-        if (!this.validateLoginIdFieldWhenCheckingOut()) {
-            return false;
-        } else if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outByEmployeeInfo.dateOfExpectedReturn) {
+        if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outByEmployeeInfo.dateOfExpectedReturn) {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_DATE_OF_EXPECTED_RETURN'));
             return false;
         }
@@ -518,7 +516,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             this.showWarningMessage(this.getVariMessage('PLEASE_SELECT_DIFFERENT_STOCK_ROOM'));
             return false;
         }
-        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToTransferInfo.dateTransferOut, true);
+        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDateDetailedWithoutAmPm(this.domain.transactionDate, true);
         return true;
     }
 
@@ -558,7 +556,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             "customer":            this.vari[0].CUSTOMER,
             "owningContract":      this.vari[0].OWNING_CONTRACT,
             "recalculate":         this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
-            "recalculateDate":     this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE
+            "recalculateDate":     this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE,
+            "requestingEmployee":  this.vari[0].REQUESTING_EMPLOYEE
         };
         for (let field in fails) {
             if (fails[field] == VALIDATION_TYPE.VALIDATION || fails[field] == VALIDATION_TYPE.NULL_ALLOW) {
@@ -668,7 +667,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         };
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, {
-                "statausList": [ ...statusList ]
+                "statusList": [ ...statusList ]
             });
         });
     }

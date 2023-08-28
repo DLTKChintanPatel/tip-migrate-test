@@ -59,6 +59,7 @@ import {AssigneeRecordDataDTO} from "../../../../common/dataservice/dto/assignee
 import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.model";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Component({
     selector: 'cm-tracking-report',
@@ -156,17 +157,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
 
     activate() {
         this.record = {};
-        this.resetFields();
         this.cmTypes = [];
-        this.getCmTypes().then((success) => {
-            if(success) {
-                this.cmTypes = lodash.cloneDeep(this.domain.activeCmTypes);
-                this.record.cmType = lodash.cloneDeep(this.cmTypes);
-                this.includeExcludeInactiveCmTypes();
-            }
-        });
-
-        this.getCmChangeInfoForReport();
         this.cmStatuses = [
             { "value": 'NEW', "text": this.vari[0].CM_NEW_MULTI_SELECT },
             { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
@@ -175,10 +166,15 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
             { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
         ];
 
-        this.record.cmStatus = [];
-        this.cmStatuses.forEach((status) => {
-            this.record.cmStatus.push(status.value);
+        this.resetFields();
+        this.getCmTypes().then((success) => {
+            if(success) {
+                this.cmTypes = lodash.cloneDeep(this.domain.activeCmTypes);
+                this.record.cmType = lodash.cloneDeep(this.cmTypes);
+                this.includeExcludeInactiveCmTypes();
+            }
         });
+        this.getCmChangeInfoForReport();
     }
 
     includeExcludeInactiveCmTypes() {
@@ -490,6 +486,18 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
     productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
             this.record.productGroup = selectedRow[0].productGroup;
+        }
+    }
+
+    loadPartNumberDetails(partNumber: string): void {
+        if (lodash.size(partNumber)) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+           this.cmTrackingReportService.getItemMaster(params).subscribe(data => {
+                this.record.partBuyer = data?.itemMaster?.partBuyer;
+            });
         }
     }
 }

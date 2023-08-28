@@ -404,6 +404,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain.dataObject.currentSNAssignment = undefined;
         this.domain.dataObject.routingReleased = undefined;
         this.domain.dataObject.fromHost = undefined;
+        this.domain.queryData.changeEventParent = undefined;
     }
 
     queryApply() {
@@ -452,7 +453,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         return {
             "loginId":                 this.userData.loginId ? this.userData.loginId : null,
             "businessUnit":            this.userData.businessUnit ? this.userData.businessUnit : null,
-            // "rStatus":                 this.domain.dataObject.mdActive ? "A" : "I",
+            "RStatus":                  "A",
             "workOrder":               this.domain.dataObject.mdWorkOrder ? this.domain.dataObject.mdWorkOrder.toUpperCase() : null,
             "workOrderStatus":         this.domain.dataObject.mdWOStatus ? Array(this.domain.dataObject.mdWOStatus) : [],
             "workOrderType":           this.domain.dataObject.mdWOType ? this.domain.dataObject.mdWOType : null,

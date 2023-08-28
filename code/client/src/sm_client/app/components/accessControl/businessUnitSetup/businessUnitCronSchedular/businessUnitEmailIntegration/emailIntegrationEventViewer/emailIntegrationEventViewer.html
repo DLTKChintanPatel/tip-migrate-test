@@ -7,15 +7,15 @@
 
         </div>
         <div class="col-md-6 col-sm-6">
-            <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
+            <button id='emailIntegrationEventViewerButton1' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
                 (click)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
                 {{vari[0].CANCEL}}
             </button>
-            <button type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
+            <button id='emailIntegrationEventViewerButton2' type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
                 (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
                 {{vari[0].SAVE}}
             </button>
-            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="getEmailMsg()" attr.title="{{vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
+            <button id='emailIntegrationEventViewerButton3' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="getEmailMsg()" attr.title="{{vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
         </div>
         <br>
       
@@ -28,7 +28,7 @@
                     attr.title="{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}">{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}:</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
+                <input id="emailPurgeSentRecords" type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
                 maxlength="3" (focus)="helpModalListener(vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS, 'PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS')"></div>
             </div>
         </div>
@@ -62,7 +62,7 @@
                             attr.title="{{vari[0].RECIPIENT_EMAIL_ADDR}}">{{vari[0].RECIPIENT_EMAIL_ADDR}}</label>
                     </div>
                     <div class="col-md-10">
-                        <input class="form-control" [disabled]="true"
+                        <input id='emailIntegrationEventViewer1' class="form-control" [disabled]="true"
                             [(ngModel)]="currentSelectedMsg.recipntEmailAddr" />
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                             attr.title="{{vari[0].CC_EMAIL_ADDR}}">{{vari[0].CC_EMAIL_ADDR}}</label>
                     </div>
                     <div class="col-md-10">
-                        <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedMsg.ccEmailAddr" />
+                        <input id='emailIntegrationEventViewer2' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedMsg.ccEmailAddr" />
                     </div>
                 </div>
                 <br>   
@@ -93,7 +93,7 @@
                             attr.title="{{vari[0].CREATED_DATE}}">{{vari[0].CREATED_DATE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input class="form-control" type="datetime" [disabled]="true"
+                        <input id='emailIntegrationEventViewer3' class="form-control" type="datetime" [disabled]="true"
                             [(ngModel)]="currentSelectedMsg.createdDate"
                             (focus)="helpModalListener(vari[0].CREATED_DATE, 'Date_Created', '0f4c1368dc302f3b41ec4e77188884829bcbfbb36935571eddf518227c086253:0')" />
                     </div>
@@ -102,7 +102,7 @@
                             attr.title="{{vari[0].SENT_DATE}}">{{vari[0].SENT_DATE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input class="form-control" type="datetime" [disabled]="true"
+                        <input id='emailIntegrationEventViewer4' class="form-control" type="datetime" [disabled]="true"
                             [(ngModel)]="currentSelectedMsg.sentMsgDate"
                             (focus)="helpModalListener(vari[0].SENT_DATE, 'Date_Sent', '0f4c1368dc302f3b41ec4e77188884829bcbfbb36935571eddf518227c086253:1')"/>
                     </div>
@@ -114,22 +114,22 @@
                             attr.title="{{vari[0].MSG_STATUS}}">{{vari[0].MSG_STATUS}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedMsg.rStatus" />
+                        <input id='emailIntegrationEventViewer5' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedMsg.rStatus" />
                     </div>
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].MSG_TYPE}}">{{vari[0].MSG_TYPE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedMsg.messageType" />
+                        <input id='emailIntegrationEventViewer6' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedMsg.messageType" />
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary"
+                <button id='emailIntegrationEventViewerButton4' type="button" class="btn btn-sm btn-primary"
                     [disabled]="screenIsViewOnly || currentSelectedMsg.rStatus != 'E'"
                     (click)="resendEmailMsg()">{{vari[0].RESEND}}</button>
-                <button type="button" class="btn btn-sm btn-primary"
+                <button id='emailIntegrationEventViewerButton5' type="button" class="btn btn-sm btn-primary"
                     (click)="emailModalHide()">{{vari[0].OK}}</button>
             </div>
         </div>

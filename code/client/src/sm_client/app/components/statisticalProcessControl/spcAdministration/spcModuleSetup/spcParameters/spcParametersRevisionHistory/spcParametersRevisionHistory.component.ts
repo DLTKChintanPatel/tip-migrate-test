@@ -139,6 +139,20 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        let latestSpcSetupSn = this.domain.currentGridResults.reduce(this.getMax, null);
+        this.domain.latestSpcSetupSn = latestSpcSetupSn && latestSpcSetupSn.spcsetupSn ? latestSpcSetupSn.spcsetupSn : -1;
+    }
+
+    getMax(prev: SpcSetupDTO, cur: SpcSetupDTO): SpcSetupDTO {
+        if(!prev && !cur && !prev.spcsetupSn && !cur.spcsetupSn) {
+            return null;
+        } else if(!prev || !prev.spcsetupSn) {
+            return cur;
+        } else if(!cur || !cur.spcsetupSn) {
+            return prev;
+        } else {
+            return prev.spcsetupSn > cur.spcsetupSn ? prev : cur;
+        }
     }
 
     loadData() {

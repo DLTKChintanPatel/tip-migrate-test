@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
@@ -39,7 +39,7 @@ import { map } from 'rxjs/operators';
     selector: 'ch-identification',
     templateUrl: '/chClosure.html'
 })
-export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy {
+export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     chPwAdmin: ChPwadmin;
     stateName: string;
     userAcceptedAllWarnings: boolean;
@@ -187,9 +187,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "bindValue":  "standardClosureModalValue"
         };
 
-        var displayAdminPane = false;
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("CHClosureId", displayAdminPane);
-
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
@@ -212,6 +209,16 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             let standartTextFindFormEvent: StandardTextFindFormOkClickEvent = payload.payload.event;
             this.standardTextFindFormGridClickOK(standartTextFindFormEvent.memoText, standartTextFindFormEvent.attachmentGrp, standartTextFindFormEvent.attachmentGrpUpdated);
         })
+
+        this.subscribeToEventQueueService(this.domain, "DATA_SEGMENT_ELEMENT_MODIFIED", () => {
+            this.dataModified();
+        });
+    }
+
+    ngAfterViewInit(): void {
+        if (this.isFromChUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("CHClosureId", false);
+        }
     }
 
     ngOnDestroy(): void {
@@ -489,7 +496,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -1129,7 +1136,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "attachmentGrp": this.clsAttachSettings.attachmentGrp
         };
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            standardTextFindForm.showFindForm(false, copyToAttachmentDTO);
+            standardTextFindForm.showFindForm(false, copyToAttachmentDTO, "appliesToChClose");
         });
     }
 

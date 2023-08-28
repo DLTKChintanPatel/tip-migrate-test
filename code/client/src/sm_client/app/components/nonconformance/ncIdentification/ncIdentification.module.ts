@@ -33,6 +33,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcIdentificationComponent } from "./ncIdentification.component";
 import { ncIdentificationState } from "./ncIdentification.state";
+import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 
 @NgModule({
     imports: [
@@ -65,13 +67,15 @@ import { ncIdentificationState } from "./ncIdentification.state";
         CommodityFindFormModule,
         ModelNumberFindFormModule,
         BinLocationFindFormModule,
+        OperationFindFormModule,
         TipZoomMemoFormModule,
         TipTwoPaneFormModule,
         UIRouterModule.forChild({
-          states: [
-            ncIdentificationState
-          ]
+            states: [
+                ncIdentificationState
+            ]
         }),
+        AssetNumberFindFormModule,
     ],
     declarations: [
         NcIdentificationComponent

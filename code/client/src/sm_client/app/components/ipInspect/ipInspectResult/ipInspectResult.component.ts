@@ -220,6 +220,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
     @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
     @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
+    @ViewChild("ncTypeGrid") ncTypeGrid: GridComponent;
     snSetup: any;
     inspByFlag: boolean;
     critListMessage: string;
@@ -393,11 +394,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     ngAfterViewInit(): void {
         this.setEditorConfigForInspRem();
         this.attachmentBarSetup();
-        this.getData();
-        this.initGrids();
-        this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
-        this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
-        
+        this.getData().then(() => {
+            this.initGrids();
+            this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
+            this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
+        });        
     }
 
     initGrids () {
@@ -412,7 +413,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
-            this.getInspectionData().then( data => {
+            return this.getInspectionData().then( data => {
                 $log.info( "getData: ", data );
                 this.traceableRecord = ( this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is traceable
                 if ( this.traceableRecord ) {
@@ -438,6 +439,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.checkNcWorkFlowValidation();
                 this.checkToDisableIpCompletionButtons();
             } );
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -1058,13 +1061,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     canSplitRecord () {
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
-        //        if(dataGrid) {
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
-        if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
-            return true;
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
+        if(dataGrid) {
+            let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
+            if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
+                return true;
+            }
         }
-        //        }
         return false;
     }
 
@@ -1969,8 +1972,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
                 if (data && data.allOpStepsCompleted && isNullOrEmpty(data.woCloseVerificationMsg)) {
-                    // this.tipSharedService.rootScope.$broadCast("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
-                    this.domain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
+                    this.tipSharedService.appDomain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
                 }
 
                 let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1998,10 +2000,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 });
                             }
                             if (data.operationStepComplete != true) {
-                                this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                this.domain.externalDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                             } else {
-                                // this.tipSharedService.rootScope.$broadCast("REFRESH_CURRENT_DATA");
-                                this.domain.dispatchEvent("REFRESH_CURRENT_DATA");
+                                this.tipSharedService.appDomain.dispatchEvent("REFRESH_CURRENT_DATA");
                             }
                         }
                     });
@@ -2308,6 +2309,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             params.faiReason = this.faiPartialReason;
         }
 
+        if(this.domain.editClosedComment) {
+            params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+            this.domain.editClosedComment = "";
+        }
+
         this.ipInspectResultService.ipInspectionSave( params ).subscribe( data => {
             console.log( "saveCompletion", data );
             if ( data.message ) {
@@ -2365,7 +2371,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     doDownload () {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'ip/downloadCSV', fields: JSON.stringify(this.prepParamsForReport())});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+            name: 'ip/downloadCSV', 
+            fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
         });
     }
 
@@ -2571,12 +2579,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.ncNumber = ncNumber;
         this.processMode = processMode;
         this.ncsn = ncsn;
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
         let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
-            return row.consumed === false && selectedSerialNumber.indexOf(row.serialNumber) != -1;
+            return row.consumed === false;
         } );
       
         this.criteriaSelectGridData = unUsed;
@@ -2830,7 +2838,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     onclickCreateNC () {
         if ( this.ncTypeListGridData.length > 0) {
-            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            let ncTypes = this.ncTypeGrid.getGridInstance().getSelectedRowKeys();
             if (ncTypes && ncTypes.length) {
                 this.selectedNcType = ncTypes[0];
             }
@@ -2840,7 +2848,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1 ) {
             selectedKeys = this.criteriaSelectGridData;
         } else {
-            selectedKeys = gridGetSelectedRowKeys( this.selectCriteriaGridContainer ); //Only gives the Key row.
+            selectedKeys = this.selectCriteriaGrid.getGridInstance().getSelectedRowKeys();
         }
 
         $log.info( 'Selected key row: ', selectedKeys );
@@ -2881,7 +2889,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     generateNC () {
         if ( this.ncTypeListGridData.length > 0) {
-            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            let ncTypes = this.ncTypeGrid.getGridInstance().getSelectedRowKeys();
             if (ncTypes && ncTypes.length) {
                 this.selectedNcType = ncTypes[0];
             }
@@ -2918,12 +2926,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
         $log.info( 'GenerateNC, unique Criteria selected: ', uniqueCriteriaList );
         if ( this.inspectionData.ipTypeObj.critInstToNc === 'T' ) {
-            //Get instructions for each unique criteria.
-            let insturctionsListRequest: {
-                "instructions": InspectionMemoRequestDTO[]
-            };
-
+            let insturctionsListRequest: any = {};
             insturctionsListRequest.instructions = [];
+
             //Build the request for each row.  Only one call to the server for all the Instruction memo text.
             uniqueCriteriaList.forEach( row =>{
                 if ( row.instructionsMTSN != null && row.instructionsMTSN > 0 ) {
@@ -3416,6 +3421,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     createTc () {
+        this.tccData = {};
         this.tccTopView = this.tcDetailService.getTccTop(this);
         this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
         this.tccBottomView = this.tcDetailService.getTccBottom(this);
@@ -3441,7 +3447,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     startCreateConfig () {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
@@ -3933,7 +3938,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let mp = new Map();
         for (let i = 0;i < this.specificCriteriaDTOList.length;i++) {
             let sn = this.specificCriteriaDTOList[i].spcCritSn;
-            if (!mp.has(sn)) {
+            if (!isObjectNullOrEmpty(sn) && !mp.has(sn)) {
                 mp.set(sn, 1);
                 critSn.push(sn);
             }

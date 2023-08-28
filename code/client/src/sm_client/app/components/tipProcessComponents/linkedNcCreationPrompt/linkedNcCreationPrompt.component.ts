@@ -192,6 +192,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     ngOnInit(): void {
         this.warningMessage = "";
         this.currentStateName = this.stateInfoService.getCurrentState();
+        this.letterDataGridConfig = this.getLetterDataGridConfig();
     }
 
     ngAfterViewInit(): void {

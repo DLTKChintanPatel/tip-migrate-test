@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/angular';
 
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -22,7 +22,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AmPgrpToCrit } from 'src/sm_client/app/common/dataservice/domain/amPgrpToCrit.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
-import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
+import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 
 
@@ -495,9 +495,14 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         }
     }
 
-    onCommCritValueChanged(e: ValueChangedEvent,options) {
-		options.data.critCode = lodash.toUpper(e.value);
-        this.currentSelectedRecord.critCode = lodash.cloneDeep(options.data.critCode);
-        this.relationDataEdited = true;
-	}
+    onCommCritValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        let value = lodash.toUpper(e.value);
+        let currentCritCodes = this.amPartGroupToCommonCritListGridData ? this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode) : "";
+        if (currentCritCodes.includes(value) && !isNullOrEmptyZeroAsNotNull(value)) {
+            this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_CRITERIA_EXISTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            options.data.critCode = value;
+            this.relationDataEdited = true;
+        }
+    }
 }

@@ -35,7 +35,7 @@ import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGro
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { RiAuditTrail } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -2264,6 +2264,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData[0].supplierNumber;
             this.domain.modifiedRiIdentRec.vname = supplierRowData[0].vName;
             this.domain.modifiedRiIdentRec.riRecord.siteCode = supplierRowData[0].siteCode;
+            this.updateSiteCode();
             this.valueChanged();
         }
     }
@@ -2303,7 +2304,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                     this.domain.modifiedRiIdentRec.riRecord.partBuyer = data.itemMaster.partBuyer;
                     this.domain.modifiedRiIdentRec.riRecord.partGroup = data.itemMaster.partGroup;
                     this.domain.modifiedRiIdentRec.riRecord.factoryCode = data.itemMaster.factoryCode;
-                    this.domain.modifiedRiIdentRec.riRecord.partRevision = data.itemMaster.partRevision;
+                    this.domain.modifiedRiIdentRec.riRecord.partRevision = lodash.get(this.domain.riSetup, "ignorePartRev", "F") == "F" ? 
+                        data.itemMaster.partRevision : null;
                     this.domain.modifiedRiIdentRec.riRecord.unitOfMeasure = data.itemMaster.unitOfMeasure;
                     this.domain.modifiedRiIdentRec.riRecord.partFamily = data.itemMaster.partFamily;
                     this.domain.modifiedRiIdentRec.riRecord.country = data.itemMaster.countryCode;
@@ -2549,8 +2551,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     workOrderFindFormGridClickOK(rowData) {
-       if (rowData && rowData[0].workOrder) {
-            this.domain.modifiedRiIdentRec.riRecord.workOrder = rowData[0].workOrder;
+       if (rowData && rowData.workOrder) {
+            this.domain.modifiedRiIdentRec.riRecord.workOrder = rowData.workOrder;
             this.valueChanged();
         }
     }
@@ -2786,7 +2788,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.recordNew) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit

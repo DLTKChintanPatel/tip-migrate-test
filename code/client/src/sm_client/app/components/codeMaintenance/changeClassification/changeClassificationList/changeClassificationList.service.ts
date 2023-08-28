@@ -14,26 +14,31 @@ export class ChangeClassificationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'changeClassificationListGrid1',
                 "alignment": 'center',
                 "dataField": 'changeClassification',
                 "caption":   lang['CHANGE_CLASSIFICATION']
             },
             {
+				"id":	'changeClassificationListGrid2',
                 "alignment": 'center',
                 "dataField": 'changeClassificationDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'changeClassificationListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'changeClassificationListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'changeClassificationListGrid5',
                 "alignment": 'center',
                 "dataType":  'date',
                 "caption":   lang['DATE_REVISED'],

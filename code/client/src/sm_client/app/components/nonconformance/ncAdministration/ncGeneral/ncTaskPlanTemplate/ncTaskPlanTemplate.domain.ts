@@ -18,6 +18,7 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
     currentRecordIndex: number;
     currentGridResults: (NcTaskPlanTemplateUpper) [];
     recordEdited: boolean;
+    relationDataEdited: boolean;
     currentSelectedRecord: NcTaskPlanTemplateUpper;
     originalGridData: (NcTaskPlanTemplateUpper) [];
     newRecord: boolean;
@@ -51,6 +52,7 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
     clear () {
         this.clearQueryData();
         this.recordEdited = false;
+        this.relationDataEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
@@ -113,6 +115,7 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
+        this.relationDataEdited = false;
     }
 
     getNewRecord(userData: any) {

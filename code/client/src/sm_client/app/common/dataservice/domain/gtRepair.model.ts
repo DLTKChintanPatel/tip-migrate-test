@@ -24,6 +24,6 @@ export class GtRepair implements BaseInterface {
     RStatus?: string;
     repairStartDate?: Date;
     repairEndDate?: Date;
-
+    rstatus?: string;
     gtRepairExt?: GtRepairExt;
 }

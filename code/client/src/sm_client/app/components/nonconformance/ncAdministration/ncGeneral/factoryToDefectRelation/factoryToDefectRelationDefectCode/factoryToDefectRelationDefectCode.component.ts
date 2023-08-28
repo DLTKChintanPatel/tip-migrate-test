@@ -333,6 +333,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     clearFlags() {
         this.domain.recordEdited = false;
         this.relationNewRecord = false;
+        this.relationDataEdited = false;
         this.multiSelectDefectCodeFindForm = false;
     }
 
@@ -343,7 +344,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
+            || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

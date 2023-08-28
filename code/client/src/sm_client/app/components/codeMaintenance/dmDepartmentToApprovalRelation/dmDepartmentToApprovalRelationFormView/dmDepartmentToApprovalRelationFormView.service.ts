@@ -39,6 +39,7 @@ export class DmDepartmentToApprovalRelationFormViewService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'dmDepartmentToApprovalRelationFormViewGrid1',
                 "alignment":    'center',
                 "dataField":    'approvalGroup',
                 "caption":      lang["PERSONAPPROVAL_GROUP"],
@@ -46,11 +47,13 @@ export class DmDepartmentToApprovalRelationFormViewService {
                 "editCellTemplate": "approvalGroupEditTemplate",
             },
             {
+				"id":	'dmDepartmentToApprovalRelationFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'asmntOrder',
                 "caption":      lang["ASSIGNMENT_ORDER"],
             },
 			{
+				"id":	'dmDepartmentToApprovalRelationFormViewGrid3',
                 "alignment":    'center',
                 "dataField":    'approvals',
                 "caption":      lang["APPROVAL"],

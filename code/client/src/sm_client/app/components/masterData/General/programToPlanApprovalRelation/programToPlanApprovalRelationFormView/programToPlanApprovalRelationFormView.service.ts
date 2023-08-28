@@ -38,6 +38,7 @@ export class ProgramToPlanApprovalRelationFormViewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'programToPlanApprovalRelationFormViewGrid1',
                 "alignment":    'center',
                 "dataField":    'loginid',
                 "caption":      lang['LOGIN_ID'],
@@ -46,6 +47,7 @@ export class ProgramToPlanApprovalRelationFormViewService {
                 "editCellTemplate": "loginIdEditTemplate"
             },
             {
+				"id":	'programToPlanApprovalRelationFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'firstname',
                 "caption":      lang['FIRST_NAME'],
@@ -53,6 +55,7 @@ export class ProgramToPlanApprovalRelationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToPlanApprovalRelationFormViewGrid3',
                 "alignment":    'center',
                 "dataField":    'lastname',
                 "caption":      lang['LAST_NAME'],
@@ -60,6 +63,7 @@ export class ProgramToPlanApprovalRelationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToPlanApprovalRelationFormViewGrid4',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang['REVISED_BY'],
@@ -67,6 +71,7 @@ export class ProgramToPlanApprovalRelationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToPlanApprovalRelationFormViewGrid5',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang['DATE_REVISED'],
@@ -74,6 +79,7 @@ export class ProgramToPlanApprovalRelationFormViewService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'programToPlanApprovalRelationFormViewGrid6',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT'],

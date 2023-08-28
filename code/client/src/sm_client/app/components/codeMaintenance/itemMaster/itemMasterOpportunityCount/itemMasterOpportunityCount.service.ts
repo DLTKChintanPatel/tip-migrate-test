@@ -43,6 +43,7 @@ export class ItemMasterOpportunityCountService {
         let trueFalseDropdownDataSource = this.getGridTrueFalseEmptyDataSource();
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'itemMasterOpportunityCountGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "allowEditing": false,
@@ -51,6 +52,7 @@ export class ItemMasterOpportunityCountService {
                 "editCellTemplate": "operationCodeEditTemplate"
             },
             {
+				"id":	'itemMasterOpportunityCountGrid2',
                 "alignment": 'center',
                 "dataField": 'processCode',
                 "allowEditing": false,
@@ -59,6 +61,7 @@ export class ItemMasterOpportunityCountService {
                 "editCellTemplate": "processCodeEditTemplate"
             },
             {
+				"id":	'itemMasterOpportunityCountGrid3',
                 "alignment": 'center',
                 "dataField": 'opportunityCount',
                 "allowEditing": true,
@@ -66,6 +69,7 @@ export class ItemMasterOpportunityCountService {
                 "dataType": 'number',
             },
             {
+				"id":	'itemMasterOpportunityCountGrid4',
                 "alignment": 'center',
                 "dataField": 'applyToDpm',
                 "allowEditing": true,

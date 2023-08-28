@@ -57,7 +57,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
             {
                 name: CODE_MAINTENANCE_TABS.LIST,
                 url: 'list',
-                title: 'LIST',
+                title: 'LICENSE_DETAILS',
             },
             {
                 name: CODE_MAINTENANCE_TABS.CHART,

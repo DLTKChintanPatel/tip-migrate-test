@@ -4,7 +4,7 @@
         <div class="col-md-1 col-sm-1"></div>
         <div class="col-md-11 col-sm-11">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <dx-check-box
+                <dx-check-box id='inventoryMasterListCheckbox1'
                     [(value)]="domain.containerOpened"
                     (onValueChanged)="checkBoxToggled($event)"
                     (focus)="helpModalListener(vari[0].CONTAINER_OPENED, 'Container_Opened')" ></dx-check-box>&nbsp;
@@ -25,7 +25,7 @@
     <div style="clear: both;"></div>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
         <div class="pull-right">
-            <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.isScreenReadOnly" 
+            <button id='inventoryMasterListButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.isScreenReadOnly" 
                 (click)="massUpdateOpen()" >{{vari[0].MASS_UPDATE}}</button>
         </div>
     </div>
@@ -57,11 +57,11 @@
                         <div class = "row">
                             <div class = "col-md-6">
                                 <label>{{vari[0].REQUALIFICATION}}</label>
-                                <input type="radio" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="requalification"/>
+                                <input id='inventoryMasterList1' type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="requalification"/>
                             </div>
                             <div class = "col-md-6">
                                 <label>{{vari[0].UPDATE}}</label>
-                                <input type="radio" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="update"/>
+                                <input id='inventoryMasterList2' type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="update"/>
                             </div>
                         </div>
                     </div>
@@ -84,7 +84,7 @@
                                 <label>{{vari[0].INVENTORY_STATUS}}</label>
                             </div>
                             <div class = "col-md-6">
-                                <select class="form-control" [(ngModel)]="newInvnStatus">
+                                <select id='inventoryMasterListDropdown1' class="form-control" [(ngModel)]="newInvnStatus">
                                     <option *ngFor="let option of domain.inventoryStatusListForChangeStatus" [value]="option">{{option}}</option>
                                 </select>
                             </div>
@@ -106,7 +106,7 @@
                             <div class ="row">
                                 <div class = "col-md-6">
                                     <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
-                                    <input type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
+                                    <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
                                             [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
                                 </div>
                                 <div class ="col-md-6">
@@ -129,18 +129,52 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="row">
+                        <div class = "col-md-6">
+                            <fieldset class="scheduler-border">
+                                <div class ="row">
+                                    <div class = "col-md-6">
+                                        <label class="formText">{{vari[0].INVETORY_MASTER_SHELF_LIFE_CALCULATION_DATE}}</label>
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of shelfLifeCalcDateTypeOptions">
+                                            <input id='inventoryMasterList4' type="radio" name="shelfLifeCalcDateType" [(ngModel)]="shelfLifeCalcDateType" 
+                                            [value]="option.displayKey || option" />
+                                            {{option.displayValue || option}}
+                                        </div>
+                                    </div>
+                                </div> 
+                            </fieldset>    
+                        </div>
+                        <div>
+                            <div class = "col-md-3">
+                                <label class="formText">{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
+                                <tip-date-field
+                                    [(value)]="dateOfInvManRecShi"
+                                    type="datetime"
+                                    showMessageInModal="true"
+                                    [cssClassMap]="{'form-control': true}">
+                                </tip-date-field>
+                            </div>                            
+                            <div>
+                                <button id='inventoryMasterListButton2' class="btn" style="margin-top: 25px;" attr.title="'Refresh'"
+                                        [disabled]="dateOfInvManRecShi == null" (click)="confirmShelfLifeExpirationRecalculation()">
+                                    <i class="fa fa-history"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="row">
                         <div class="col-md-6">
                             <div class="col-md-3">
                                 <label>{{vari[0].PRE_RELEASE_NUMBER}}</label>
                             </div>
                             <div class="col-md-9">
-                                <input type="text" [(ngModel)]="preReleaseNumberUpdate" [disabled]="clearPreReleaseNumber == 'T'" 
+                                <input id='inventoryMasterList5' type="text" [(ngModel)]="preReleaseNumberUpdate" [disabled]="clearPreReleaseNumber == 'T'" 
                                         capitalize="true" class="form-control" maxlength="50">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <label>
-                                <input type="checkbox" [(ngModel)]="clearPreReleaseNumber" (ngModelChange)="preReleaseNumberUpdate = ''"
+                                <input id='inventoryMasterList6' type="checkbox" [(ngModel)]="clearPreReleaseNumber" (ngModelChange)="preReleaseNumberUpdate = ''"
                                        tipTrueFalseValue trueValue="T" falseValue="F"
                                        (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')">
                                 {{vari[0].CLEAR_EXISTING}}
@@ -157,7 +191,7 @@
                     <div class = "col-md-4"> 
                         <label for="" >{{ vari[0].COMMENTS }}</label>
                         <div id="massCommentsContainer">
-                            <dx-html-editor #massCommentsEditor
+                            <dx-html-editor id='inventoryMasterListHTMLEditor1' #massCommentsEditor
                                 [(value)]="massCommentsText">
                             </dx-html-editor>
                         </div>
@@ -185,10 +219,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" (click)="resetMassUpdateData()">
+                <button id='inventoryMasterListButton3' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" (click)="resetMassUpdateData()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" 
+                <button id='inventoryMasterListButton4' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" 
                     (click)="massUpdateClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>

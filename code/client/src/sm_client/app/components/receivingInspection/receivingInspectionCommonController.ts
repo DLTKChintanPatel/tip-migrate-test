@@ -9,7 +9,7 @@ import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
-import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from '../../utils/observableUtils';
@@ -24,6 +24,8 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
+import { objectIsEmpty } from '../../utils/objectUtils';
+import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -72,6 +74,8 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
     poLineHeaderText: any;
     riSubTierAssociationsToSave:any;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
     
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -102,7 +106,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
+        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -115,13 +119,13 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         }
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
-        if (this.objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData) {
+        if (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData) {
                this.riSetupData();
         } else {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
 
-        if (this.objectIsEmpty(this.domain.riPwAdmin)) {
+        if (objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
@@ -129,6 +133,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 
         super.activate();
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
     
 
@@ -229,7 +234,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.domain.lookUpUIElementById[selectedElements[i].elementId];
+                let duplicateElement = this.domain.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -237,7 +242,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay(newElementToAdd, true);
                     this.RIDrawerView.push(newElementToAdd);
-                    this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.domain.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
                     this.domain.dispatchEvent("ADD_RI_DATA_SEGMENT");
@@ -248,15 +253,15 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 
     updateCustomElementValidations(self) {
         if (this.domain.lookUpUIElementById) {
-            for (var key in this.domain.lookUpUIElementById) {
-                if (this.domain.lookUpUIElementById[key].isCustomElement) {
+            for (let key of this.domain.lookUpUIElementById.keys()) {
+                if (this.domain.lookUpUIElementById.get(key).isCustomElement) {
                     if ( this.name == "receivingInspectionIdentification") {
-                        if (this.domain.lookUpUIElementById[key].orignalCanFlowOver != this.domain.lookUpUIElementById[key].canFlowOver) {
-                            this.domain.lookUpUIElementById[key].orignalCanFlowOver = this.domain.lookUpUIElementById[key].canFlowOver;
+                        if (this.domain.lookUpUIElementById.get(key).orignalCanFlowOver != this.domain.lookUpUIElementById.get(key).canFlowOver) {
+                            this.domain.lookUpUIElementById.get(key).orignalCanFlowOver = this.domain.lookUpUIElementById.get(key).canFlowOver;
                             this.isCustomElementUpdated = true;
                         }
-                        if (this.domain.lookUpUIElementById[key].originalIsLocked != this.domain.lookUpUIElementById[key].isLocked) {
-                            this.domain.lookUpUIElementById[key].originalIsLocked = this.domain.lookUpUIElementById[key].isLocked;
+                        if (this.domain.lookUpUIElementById.get(key).orignalIsLocked != this.domain.lookUpUIElementById.get(key).isLocked) {
+                            this.domain.lookUpUIElementById.get(key).orignalIsLocked = this.domain.lookUpUIElementById.get(key).isLocked;
                             this.isCustomElementUpdated = true;
                         }
                     }
@@ -310,7 +315,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (var key in lData) {
+            for (let key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
                         return element.trim().length > 0 ? element.trim() : element;
@@ -320,9 +325,9 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 }
             }
         }
-        elementToView.dataSourceName = 'domain.customElementData';
-        elementToView.ngChangeEventName = "valueChanged";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSource = this.domain.customElementData;
+        elementToView.ngChangeEvent = this.valueChanged.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -337,10 +342,13 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
-            elementToView.attachmentSaveEvent = () => {
-                this[elementToView.ngChangeEventName]();
-            };
+            elementToView.attachmentSaveEvent = this.valueChanged.bind(this);
         }
+    }
+
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
     }
 
     getAttachmentSettings(isFieldReadOnly) {
@@ -401,9 +409,9 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
     loadCustomElementsData () {
         let elementIdList = [];
         if ( this.domain.lookUpUIElementById ) {
-            for ( var key in this.domain.lookUpUIElementById ) {
-                if ( this.domain.lookUpUIElementById[key] && this.domain.lookUpUIElementById[key].isCustomElement ) {
-                    elementIdList.push( this.domain.lookUpUIElementById[key].elementId );
+            for ( let key of this.domain.lookUpUIElementById.keys() ) {
+                if ( this.domain.lookUpUIElementById.get(key) && this.domain.lookUpUIElementById.get(key).isCustomElement ) {
+                    elementIdList.push( this.domain.lookUpUIElementById.get(key).elementId );
                 }
             }
         }
@@ -433,6 +441,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( data.customElementsData );
+                        this.assignCustomDataToElement(data.customElementsData,null,null);
                     } else {
                         //no custom data has been collected, try to flow data to matching segments from item master record
                         if (!isNullOrEmpty(this.domain.currentSelectedRI.partNumber)) {
@@ -448,9 +457,9 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
     assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.domain.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.domain.lookUpUIElementById[key].elementId ) {
-                        switch ( this.domain.lookUpUIElementById[key].elementType ) {
+                for ( let key of this.domain.lookUpUIElementById.keys() ) {
+                    if ( dataFromDb[i].elementId == this.domain.lookUpUIElementById.get(key).elementId ) {
+                        switch ( this.domain.lookUpUIElementById.get(key).elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -464,7 +473,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                                     this.getMemoText( dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "RI" ).then( data => {
                                         let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.domain.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                        this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.domain.customElementData[ dataFromDb[i].elementId ] = "";
@@ -473,10 +482,10 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                                     if (isFromOtherModule) {
                                         this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                             "RI", this.userData.businessUnit).then(data => {
-                                            this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                            this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = data;
                                         });
                                     } else {
-                                        this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                     }
                                 }
                                 break;
@@ -558,11 +567,11 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById[key]) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(key)) {
                     let data: any = {};
                     data.elementId = key;
-                    data.guiElementsFk = this.domain.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.domain.lookUpUIElementById[key].elementType ) {
+                    data.guiElementsFk = this.domain.lookUpUIElementById.get(key).guiElementsPk;
+                    switch ( this.domain.lookUpUIElementById.get(key).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -575,11 +584,11 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.domain.customElementData[key];
-                            if (data.memoText != this.domain.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.domain.lookUpUIElementById.get(key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.domain.lookUpUIElementById[key].attachmentSettings && this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if ( this.domain.lookUpUIElementById.get(key).attachmentSettings && this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -639,13 +648,13 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 
     updateRecordsToElementsRelation() {
         let elementSpecData = [];
-        for (let element in this.domain.lookUpUIElementById) {
-            if (this.domain.lookUpUIElementById[element].isCustomElement) {
+        for (let element of this.domain.lookUpUIElementById.keys()) {
+            if (this.domain.lookUpUIElementById.get(element).isCustomElement) {
                 let spec: any = {};
-                spec.elementId = this.domain.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
-                spec.canFlowOver = this.domain.lookUpUIElementById[element].canFlowOver ? "T" : "F";
-                spec.isLocked = this.domain.lookUpUIElementById[element].isLocked ? "T" : "F";
+                spec.elementId = this.domain.lookUpUIElementById.get(element).elementId;
+                spec.isRequired = this.domain.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.canFlowOver = this.domain.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
+                spec.isLocked = this.domain.lookUpUIElementById.get(element).isLocked ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -732,6 +741,16 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         let tabs = [ "receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResultRI", "traceableResultRI" ];
         if (tabs.indexOf(this.name) > -1) {
             return this.domain.recordIsEdited;
+        }
+        return false;
+    }
+
+    checkGoingToStateToSaveModifiedData (goingToState: string) {
+        let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
+        for( let i = 0 ; i < tabs.length; i++ ) {
+            if(goingToState.includes(tabs[i])) {
+                return this.domain.recordIsEdited;;
+            }
         }
         return false;
     }
@@ -879,12 +898,12 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
+        let doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.checkNavigationValidity()) {
+                if (this.checkGoingToStateToSaveModifiedData(transitionInfo.goingToState)) {
                     doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -927,7 +946,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
     getSiteCode(supplier) {
         if (this.userData.restrictSupplier) {
             let siteCodeList = [];
-            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+            for (let i in this.userData.supplierSiteCodeMap[supplier]) {
                 siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
             return siteCodeList;
@@ -968,7 +987,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                     hostNumberByQty[shipment.hostOrderNumber] = hostNumberByQty[shipment.hostOrderNumber] + shipment.lotQty;
                 }
             }
-            if (!this.objectIsEmpty(hostNumberByQty)) {
+            if (!objectIsEmpty(hostNumberByQty)) {
                 transactList.forEach(element => {
                     let hostOrderNumber = this.getNextAvailableHostOrderNumber(hostNumberByQty, element.qtySn);
                     if (!element.hostOrderNumber) {
@@ -1097,7 +1116,7 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
     generateMessageUsingMultipleKeys(commaSeperatedKeys) {
         if (commaSeperatedKeys.includes(",")) {
             let str_array = commaSeperatedKeys.split(',');
-            for (var i = 0; i < str_array.length; i++) {
+            for (let i = 0; i < str_array.length; i++) {
                 str_array[i] = str_array[i].replace(" ", "");
                 str_array[i] = this.vari[0][str_array[i]] ? this.vari[0][str_array[i]] : str_array[i];
             }
@@ -1182,8 +1201,8 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 
     // constructDownloadForm(reportType) {
     //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
-    //     var url = this.API_BASE_URL + "ri/get" + reportType;
-    //     var form = document.createElement("form");
+    //     let url = this.API_BASE_URL + "ri/get" + reportType;
+    //     let form = document.createElement("form");
     //     form.method = "POST";
     //     form.action = url;
     //     form.encoding = "application/x-www-form-urlencoded";
@@ -1206,9 +1225,9 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
     //     let params = this.prepParamsForReport();
 
     //     Object.keys(params).forEach(function (key) {
-    //         var value = params[key];
+    //         let value = params[key];
 
-    //         var hiddenField = document.createElement("input");
+    //         let hiddenField = document.createElement("input");
     //         hiddenField.setAttribute("type", "hidden");
     //         hiddenField.setAttribute("name", key);
     //         hiddenField.setAttribute("value", value);
@@ -1486,7 +1505,14 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
     }
-
+    
+    showEditClosedCommentModalAndSaveChanges() {
+        if(this.getInspStatus() == 'C') {
+            this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
+        } else {
+            this.saveChanges();
+        }
+    }
     
     saveChanges() {
         let promise = new Promise<any>((resolve)=>{
@@ -1498,7 +1524,9 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
         promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+            // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
+            // Removed in response to TASK 1951501
+            if (this.domain.isIdentificationTabEdited) {
                 let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 this.domain.suffixFocusId = '';
                 this.saveFunction = this.saveChanges;
@@ -1506,6 +1534,10 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
                 params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
                 params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                if(this.domain.editClosedComment) {
+                    params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+                    this.domain.editClosedComment = "";
+                }
                 lodash.forEach(params.transactList, item => {
                     item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
                 });
@@ -1611,20 +1643,18 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
-            // angular.element('#riinspwarningmodal').modal('show');
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
-                    this.warningClickOk();
-                    this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
-                }
-                this.unlockRecord(this.domain.currentSelectedRI.risn);
-            });
-                
+                // angular.element('#riinspwarningmodal').modal('show');
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                    if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
+                        this.warningClickOk();
+                        //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
+                    }
+                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                });
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
                     //ngular.element('#riconfirmmodal').modal('show');
-
                     this.showNextWarningMessage();
                 }
             }
@@ -1649,11 +1679,29 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
             }
             createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
             this.confirmMessage = createWarningMessage;
+            this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    var self = this;
+                    let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
+                        return element[0] == self.domain.focusId;
+                    });
+            
+                    if (index > -1) {
+                        this.domain.savedDataConfirmMsgs.splice(index, 1);
+                        if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
+                            this.domain.modifiedRiIdentRec.userAcceptedWarnings.push(this.domain.focusId);
+                        }
+                    }
+                    this.showNextWarningMessage();
+                } else {
+                    this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                }
+            });
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
             if (this.performNextStep) {
-                if (this.objectIsEmpty(this.domain.performNextStepParams)) {
+                if (objectIsEmpty(this.domain.performNextStepParams)) {
                     this.domain.performNextStepParams = [];
                 }
                 this.performNextStep(...this.domain.performNextStepParams);

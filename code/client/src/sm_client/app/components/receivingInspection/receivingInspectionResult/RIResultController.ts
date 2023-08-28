@@ -22,7 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
-import { Component, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
@@ -72,15 +72,14 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
     failedInventory: ElementRef;
-    faiCompletionModal: ElementRef;
+    @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
     scopeMemoTextEditor: DxHtmlEditorComponent;
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
     inventoryGridData: AssociatedInventoryRecordDTO[];
-    failedCriteriaModal: ElementRef;
+    @ViewChild('failedCriteriaModal') failedCriteriaModal: ElementRef;
     selectedFailedCriteria: any;
     getSelectedMrbSerials: Function;
-    adjustQtysModal: ElementRef;
-    //
+    @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
     editAccessBasedOnModuleSetup: boolean;
     fieldReadOnly: boolean;
     inspectedQuantityView: TipQaUiElement[] = [];
@@ -97,7 +96,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     actualScopeMemoText: string;
     faiSave: boolean;
     failedCriteriaListGridHelper: GridHelper;
-    failedCriteriaListGrid: GridComponent;
+    @ViewChild('failedCriteriaListGrid') failedCriteriaListGrid: GridComponent;
     failedCriteriaQtyInsp: number;
     failedCriteriaQtyMrb: number;
     memoTextModuleType: string;
@@ -589,6 +588,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     //Validate required tools usage
     validateRequiredTools() {
+        let critCodeMap: Map<string, boolean> = new Map();
         let isValid = true;
         if (this.riCritRequiredToolsList == null) {
             this.riCritRequiredToolsList = [];
@@ -596,14 +596,37 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.reqToolSatisfied(this.riToolUsageList, this.riCritRequiredToolsList, this.riCriteriaRecordList);
         let unSatisfiedRequiredTools = this.riCritRequiredToolsList.filter(item => item.req_satisfied == false);
         if (unSatisfiedRequiredTools.length > 0) {
-            let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
+            unSatisfiedRequiredTools.forEach(item => {
+                if(!critCodeMap.has(item.critCode)) {
+                    critCodeMap.set(item.critCode, true);
+                }
+            })
+        }
+
+        //check for criterias which require tools but do not specify which ones.
+        if (this.riCriteriaRecordList.length > 0) {
+            this.riCriteriaRecordList.forEach(item => {
+                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
+                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
+                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                    });
+                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
+                        if(!critCodeMap.has(item.critCode)) {
+                            critCodeMap.set(item.critCode, true);
+                        }
+                    }
+                }
+            });
+        }
+
+        if (critCodeMap.size > 0) {
             if (this.domain.riSetup.toolNumbersEntered == 'P') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -612,37 +635,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     });
             }
             isValid = false;
-        }
-        //check for criterias which require tools but do not specify which ones.
-        if (this.riCriteriaRecordList.length > 0) {
-            let critCodes: string[] = [];
-            this.riCriteriaRecordList.forEach(item => {
-                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
-                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
-                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
-                    });
-                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
-                        critCodes.push(item.critCode);
-                    }
-                }
-            });
-            if (critCodes.length > 0) {
-                if (this.domain.riSetup.toolNumbersEntered == 'P') {
-                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                    warningMessage = warningMessage.replace("%1%", critCodes.join(","));
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
-                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                    warningMessage = warningMessage.replace("%1%", critCodes.join(","));
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.inspectionComplete(true);
-                            }
-                        });
-                }
-                isValid = false;
-            }
         }
 
         return isValid;
@@ -1061,7 +1053,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "businessUnit":         lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord.businessUnit),
             "riRecord":             lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         lodash.cloneDeep(this.convertDateForRiTransactRecord(this.domain.modifiedRiIdentRec.transactList)),
+            "transactList":         lodash.cloneDeep(this.convertDateForRiTransactRecord(this.domain.currentRITraceableResultList)),
             "userAcceptedWarnings": lodash.cloneDeep(this.resultAcceptedWarnings),
             "approvalToggle":       approvalToggle ? true : false
         };
@@ -1078,6 +1070,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
             params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
         }
+        if(this.domain.editClosedComment) {
+            params.editClosedComment = this.domain.editClosedComment;
+            this.domain.editClosedComment = "";
+        }
         params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
@@ -1085,6 +1081,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.inspectorMemoChanged = true;
         }
         if (fai) {
+            this.riFirstArticle.faiOrgCode = this.riFirstArticle.vnumber;
             params.riFirstArticle = this.riFirstArticle;
             params.faiScopeMemoChanged = false;
             if (this.actualScopeMemoText != this.scopeMemoText) {
@@ -1108,7 +1105,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 } else {
                     this.resultAcceptedWarnings = [];
                     // angular.element('#faiCompletionModal').modal('hide');
-                    //hideModal(this.faiCompletionModal.nativeElement);
+                    hideModal(this.faiCompletionModal.nativeElement);
                     this.domain.setFlagChange(false);
                     if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                         this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1430,7 +1427,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (this.failedCriteriaListGridData.length > 1) {
                     this.failedCriteriaListGrid.getGridInstance().selectRows(this.failedCriteriaListGridData, false);
                     this.failedCriteriaListGrid.getGridInstance().refresh();
-                    // angular.element('#failedCriteriaModal').modal('show');
                     showModal(this.failedCriteriaModal.nativeElement);
                 } else if (this.failedCriteriaListGridData.length == 1) {
                     this.selectedFailedCriteria = this.failedCriteriaListGridData;

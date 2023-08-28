@@ -79,6 +79,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+
+        super.recordLockCheck();
     }
 
     ngAfterViewInit() {
@@ -210,7 +212,6 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
             "businessUnit":        this.userData.businessUnit
         };
         this.gridData.push(newRelation);
-        this.modifiedList.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = this.dataGrid.getGridInstance();

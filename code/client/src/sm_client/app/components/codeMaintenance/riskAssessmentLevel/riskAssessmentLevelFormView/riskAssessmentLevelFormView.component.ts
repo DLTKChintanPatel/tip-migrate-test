@@ -72,7 +72,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
         });
         
         this.subscribeToEventQueueService(this.domain, "DELETE_RECORD", (event) => {
-            // self.deleteCustomElement();
+            this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         });
     }
 
@@ -127,6 +127,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return Promise.reject();
                 } else {
                     let updatedRecord = lodash.cloneDeep(data);
                     delete updatedRecord.message;

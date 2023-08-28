@@ -21,7 +21,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     currentSelectedRecord: GTaskCode;
     originalGridData: (GTaskCode) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +34,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     fromModule: string = 'DM';
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'MDfrmGTaskCodes953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.mdtaskcode", "TASK_CODE");
         this.clear();
@@ -50,7 +50,8 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     clear () {
         this.queryData = {
-            active: true
+            active: true,
+            usingChildren: false
         };
         // Hardcoding until App controller is migrated. check clearQueryData() below for more information.
         this.queryData.appliesToDM = true;
@@ -185,7 +186,6 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
         } else {
             this.queryData.appliesToAPQ = undefined;
             this.queryData.appliesToDM = undefined;
-
         }
     }
 

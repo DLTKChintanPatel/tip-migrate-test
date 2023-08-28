@@ -89,9 +89,14 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     clickCancel() {
         this.cancelfunction.emit();
     }
+
     openRIInventoryMasterModal() {
         ($(this.riinventorymastermodal.nativeElement) as any).modal('show');
         this.getAssociatedInventory();
+    }
+
+    closeRIInventoryMasterModal() {
+        ($(this.riinventorymastermodal.nativeElement) as any).modal('hide');
     }
 }
 

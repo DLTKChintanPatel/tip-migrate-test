@@ -5,12 +5,14 @@ import { UIRouterModule } from "@uirouter/angular";
 import { GtTypeList } from "./gtTypeList.component";
 import { gtTypeListState } from "./gtTypeList.state";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
       GridModule,
+      DownloadModuleTypeSettingsModule,
       UIRouterModule.forChild({
         states: [
             gtTypeListState

@@ -390,7 +390,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
                 this.handleFocus(warningMessage);
             });
         } else {
-            showModal("#copyCriteriaResultTab");
+            document.getElementById('copyCriteriaResultTab')?.click();
             if (this.domain.newHeaderObj.partNumber) {
                 this.angularDataService.addMRUEntry('partNumberMRU', this.domain.newHeaderObj.partNumber);
             }

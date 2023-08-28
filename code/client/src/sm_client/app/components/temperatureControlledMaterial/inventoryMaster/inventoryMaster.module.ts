@@ -12,6 +12,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { InventoryMasterListModule } from "./inventoryMasterList/inventoryMasterList.module";
 import { InventoryModule } from "./inventory/inventory.module";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import { InventoryModule } from "./inventory/inventory.module";
         TipAuditTrailModule,
         InventoryMasterListModule,
         InventoryModule,
+        TipDateFieldModule,
     ],
     declarations: [InventoryMasterComponent]
 })

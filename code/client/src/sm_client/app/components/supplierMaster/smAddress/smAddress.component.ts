@@ -57,6 +57,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    disableDelete: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(e);
     }
@@ -80,6 +81,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
+            this.supplierCategoryDomain.isFromSuppplierUiConfig = true;
             this.domain.clear();
             this.smRecord = {};
             this.domain.setSupplierReadOnly(true);
@@ -220,6 +222,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     activate(): void {
         super.activate();
+        this.disableDelete = false;
         this.smRecord = {};
         this.smAddressData = this.domain.getDomainData();
     }
@@ -800,7 +803,16 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                         if (this.addressList.length <= this.addressIdx) {
                             this.addressIdx--;
                         }
-                        this.gotoAddress();
+                        if (this.addressList.length == 0) {
+                            this.smRecord = {};
+                            this.setScreenViewOnly();
+                            this.addressEdited = false;
+                            this.isSmAddressViewOnly = false;
+                            this.disableDelete = true;
+                            this.loadUILayout();
+                        } else {
+                            this.gotoAddress();
+                        }
                     } else {
                         this.showMessageBox("DELETE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -845,6 +857,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                             } else {
                                 this.addressList.push(newrec);
                                 this.addressIdx = this.addressList.length - 1;
+                                if (newrec.siteCode != null) {
+                                    this.domain.setCurrentSiteCode(newrec.siteCode);
+                                }
                             }
                         } else {
                             this.addressList[this.addressIdx] = newrec;
@@ -1123,7 +1138,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.siteCode = '';
         this.smRecord.businessUnit = this.domain.supplierBusinessUnit;
         this.smRecord.useForReports = 'F';
-        this.smRecord.rStatus = 'A';
+        this.smRecord.rstatus = 'A';
         this.smRecord.iacDCageCode = 'F';
         this.smRecord.iacLbAnsiTi220 = 'F';
         this.smRecord.iacLdDoDaac = 'F';
@@ -1171,6 +1186,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.isSmCreating = "F";
         this.domain.dataEdited = false;
         this.addressEdited = false;
+        this.disableDelete = false;
         this.loadUILayout();
 
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
@@ -1340,7 +1356,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     validateContactsOnSave(): boolean {
-        if (this.smRecord.defaultInternalContact2 != null && this.smRecord.defaultInternalContact1 == null) {
+        if (this.smRecord.defaultInternalContact2 != null && (this.smRecord.defaultInternalContact1 == null || this.smRecord.defaultInternalContact1 == "")) {
             this.showMessageBox('ENTER_PRIMARY_CONTACT', MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#internalContact').focus();
             });
@@ -1444,5 +1460,18 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 break;
         }
         return true;
+    }
+
+    canDelete() {
+        if (this.isSmAddressViewOnly || this.addressEdited) {
+            return false;
+        }
+
+        // TWJ-9531 - If only one address record exists, then allow the user to delete it without checking the useForReports flag for the BU that is not activated by site code
+        if (this.addressList && this.addressList.length === 1 && this.addressList[0].siteCode != 'N/A') {
+            return true;
+        }
+
+        return lodash.size(this.addressList) > 0;
     }
 }

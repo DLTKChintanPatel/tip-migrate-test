@@ -261,13 +261,10 @@ export class TraceableBOMLowerRelService {
                 "alignment":          'center',
                 "dataField":          'traceByInventoryItemNumber',
                 "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
+                "allowEditing":       false,
                 "calculateCellValue":  function (data) {
                     let cellvalue = (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true) ? true : false;
                     return cellvalue;
-                },
-                "setCellValue":  function (rowData, value, currentRowData)   {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

@@ -476,6 +476,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.requalificationAttachSettings.attachmentGrp = 0;
         this.requalificationCommentText = '';
         this.domain.requalifiedBy = this.userData.loginId;
+        this.domain.dateOfRequalification = new Date();
         showModal('#requalification');
     }
 
@@ -525,13 +526,13 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     "requalifiedBy":                  this.domain.requalifiedBy,
                     "dateOfRequalification":          this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : "",
                     "authorizingDocument":            this.domain.authorizingDocument,
-                    "currentShelfLifeExpirationDate": this.domain.currentSelectedIM.shelfLifeExpirationDate,
+                    "currentShelfLifeExpirationDate": dateToFrmtDate(this.domain.currentSelectedIM.shelfLifeExpirationDate),
                     "currrentRemainingRoomMinutes":   this.domain.currentSelectedIM.remaininingRoomMinutes,
-                    "newShelfLifeExpirationDate":     this.domain.newShelfLifeExpirationDate,
+                    "newShelfLifeExpirationDate":     dateToFrmtDate(this.domain.newShelfLifeExpirationDate),
                     "newShelfLifeWipExpirationDate":  this.domain.newShelfLifeWipExpirationDate,
                     "newRemainingRoomMinutes":        this.domain.newRemainingRoomMinutes,
-                    "newLifeLimitExpDate":            this.domain.newLifeLimitExpDate,
-                    "currentLifeLimitExpDate":        this.domain.currentSelectedIM.lifeLimitExpDate,
+                    "newLifeLimitExpDate":            dateToFrmtDate(this.domain.newLifeLimitExpDate),
+                    "currentLifeLimitExpDate":        dateToFrmtDate(this.domain.currentSelectedIM.lifeLimitExpDate),
                     "commentsMtsn":                   0,
                     "rStatus":                        'A',
                     "businessUnit":                   this.userData.businessUnit,

@@ -42,6 +42,7 @@ import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { EventInfo } from 'devextreme/events';
+import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'supplier-category',
@@ -255,6 +256,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     @ViewChild("commentsEditor") commentsEditor: DxHtmlEditorComponent;
     @ViewChild("historyCommentsEditor") historyCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('commentAttachment') commentAttachment: TipAttachmentBarComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
     constructor(supplierCategoryService: SupplierCategoryService, domain: SupplierCategoryDomain, tipSharedService: TipSharedService) {
         super('supplierCategory', domain, supplierCategoryService, tipSharedService);
@@ -263,6 +265,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     ngOnInit(): void {
         super.onInit();
         super.activate();
+        this.domain.isFromSuppplierUiConfig = false;
         this.srCategorySpecificData = {};
         this.partNumberValidations = [ "L", "V" ];
         this.capabilityValidations = [ "O", "L", "V" ];
@@ -326,6 +329,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     ngOnDestroy(): void {
+        this.domain.isFromSuppplierUiConfig = false;
         super.onDestroy();
     }
 
@@ -357,6 +361,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.domain.isSrSetupReadOnly = true;
             this.domain.isHeaderDisabled = true;
         }
+        this.commentAttachSettings.isViewOnly = this.domain.isSrSetupReadOnly;
     }
 
     createLocalizationService(): LocalizationService {
@@ -713,6 +718,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "allowUpdating": this.isGridEditable.bind(this),
             'allowDeleting': this.isGridEditable.bind(this),
             'allowAdding':   this.isGridEditable.bind(this),
+            'texts': {}
         };
         qualitativeGridConfig.customizeColumns = (columns) => {
             $.each(columns, (index, col) => {
@@ -1784,26 +1790,31 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 this.openHistoryTab(event);
                 break;
             case 'uiConfig':
-                this.uiConfigTabActive = true;
-                $('#generalUiConfig').trigger('click');
-                this.uiRouter.stateService.go('app.suppliercategory.suppliercategoryuiconfig.general');
-                setTimeout(()=> {
-                    this.openTab(event, tabId);
-                }, 300);
+                if(this.domain.saveDataDisable) {
+                    this.uiConfigTabActive = true;
+                    $('#generalUiConfig').trigger('click');
+                    this.uiRouter.stateService.go('app.suppliercategory.suppliercategoryuiconfig.general');
+                    setTimeout(()=> {
+                        this.openTab(event, tabId);
+                    }, 300);
+                } else {
+                    this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+                }
                 break;
             default:
-                this.uiConfigTabActive = false;
+                if(!this.domain.generalUILayoutChanged) {
+                    this.uiConfigTabActive = false;
+                    setTimeout(()=> {
+                        this.openTab(event, tabId);
+                    }, 300);
+                }
                 this.uiRouter.stateService.go("app.suppliercategory");
-                setTimeout(()=> {
-                    this.openTab(event, tabId);
-                }, 300);
                 break;
         }
     }
 
     openListTab(event: Event): void {
         $log.info("openListTab event:", event);
-        this.uiConfigTabActive = false;
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
@@ -1819,6 +1830,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.UpdateWarningMessage = this.getVariMessage('SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE');
             showModal('#SrCatUpdateWarningMess');
         } else {
+            this.uiConfigTabActive = false;
             this.uiRouter.stateService.go("app.suppliercategory");
             setTimeout(()=> {
                 this.openTab(event, 'list');
@@ -1845,13 +1857,15 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     openHistoryTab(event: Event): void {
-        this.uiConfigTabActive = false;
-        let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
+        if(!this.domain.generalUILayoutChanged) {
+            this.uiConfigTabActive = false;
+            let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
+            setTimeout(()=> {
+                dataGrid.refresh();
+                this.openTab(event, 'history');
+            }, 300);
+        }
         this.uiRouter.stateService.go("app.suppliercategory");
-        setTimeout(()=> {
-            dataGrid.refresh();
-            this.openTab(event, 'history');
-        }, 300);
     }
 
     openTab(event: Event, tabId: string): void {
@@ -1952,6 +1966,12 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 this.goingToState = transitionInfo.goingToState;
+                if(!this.domain.saveDataDisable && (transitionInfo.leavingState.includes("app.suppliercategory.suppliercategoryuiconfig") || !transitionInfo.goingToState.includes("app.suppliercategory"))) {
+                    if(transitionInfo.goingToState !== transitionInfo.leavingState) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
+                    }
+                    return false;
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
@@ -1959,5 +1979,9 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 break;
         }
         return true;
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SR', businessUnit, selectedModuleType);
     }
 }

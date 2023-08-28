@@ -52,6 +52,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     queryRouteType: any;
     mapSource: DataSource;
     specificInstructionAttachmentBarSettings: any;
+    specificInstructionAttachmentBars: TipAttachmentBarComponent[];
+    allAttachmentBars: TipAttachmentBarComponent[];
     current: any;
     customDataCaptureView: any;
     allowedOpMethods: string[];
@@ -63,6 +65,14 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     newRecord: boolean;
     active: boolean;
 
+    // 4619
+    serialNumbers: any;
+    failedPreReleaseMaterialSerialNumbers: any;
+    failedOpSerialNumbers: any;
+    assignedSerialNumbers: any;
+    scrapStatusBySerial: Map<any,any>;
+    openNcSerialNumbers: any;
+
     constructor () {
         super();
         TIC.set( this, {} );
@@ -73,6 +83,9 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
 
         this.isOperationAccesible = true;
         this.fullScreenDisable = true;
+        this.sfeSetup = {
+            sfePwAdmin: {}
+        }
         //this.currentOperationInfo = {};
         //this.selectedWorkOrderData = {};
 
@@ -152,6 +165,12 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         this.allowedOpMethods = [ "I", "S" ];
 
         this.specificInstructionAttachmentBarSettings = [];
+        this.specificInstructionAttachmentBars = [];
+        this.allAttachmentBars = [];
+        this.current = {
+            gridResults: []
+        }
+        this.customDataCaptureView = [];
     }
 
     clear () {
@@ -410,4 +429,12 @@ export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, date
     templateRouteNumberUsed?: number;
     routeCodeSn?: number
 
+}
+
+export interface ChangeEventMassUpdateDTO {
+    workOrder?: string;
+    planNumber?: number;
+    planRevision?: number;
+    woMaxStepOrder?: number;
+    woMaxStepOrderSub?: number;
 }

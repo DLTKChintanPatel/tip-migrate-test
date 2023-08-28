@@ -38,6 +38,7 @@ import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findForm
 import { isNullOrEmpty } from "../../utils/objectUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/tip-email-report.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -91,11 +92,13 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     loginIdRecords: any[];
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
+    isCreateApprovalGroup: boolean;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     @ViewChild('caTypeGrid') caTypeGrid: GridComponent;
     @ViewChild('caSubscriptionGrid') caSubscriptionGrid: GridComponent;
     loginFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -372,43 +375,68 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     documentReversalClickCancel () {
     }
 
-	doReverseCa ( comments: string ) {
+	doReverseCa ( comments: string, newWhoResp?: string, approvalGroup?: string ) {
         let documentReversalCaStatus = this.targetCaStatusForPage();
+        let caType = this.domain.getCaType();
         if ( documentReversalCaStatus ) {
             let selectedListRow = this.domain.getSelectedListRow();
+            let internalUser = (this.userData.restrictSupplier == null ? true : false);
             let params: CaReverseRequestDTO = {
                 "casn":         selectedListRow.casn,
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "newCaStatus":  documentReversalCaStatus,
-                "comments":     comments
+                "comments":     comments,
+                "currentState":               selectedListRow.caStatus,
+                "caType":                     caType.type,
+                "enableApprovalByLocateCode": caType.enableApprovalRelation == 'T' ? true : false,
+                "locateCode":                 selectedListRow.caLocation,
+                "caWhoResp":                  newWhoResp,
+                "isInternalUser":             internalUser,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
+                "isCreateApprovalGroup":      approvalGroup || newWhoResp ? true : false
             };
+
             this.correctiveActionService.reverseCa( params ).subscribe( data => {
                 if ( data?.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
 					this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let params1 = {
-                        "loginId":      this.userData.loginId,
-                        "businessUnit": this.userData.businessUnit,
-                        "casn":         this.domain.headerInfo.casn
-                    };
-                    this.correctiveActionService.getCaRecord(params1).subscribe(data1 => {
-                        if (data1?.message) {
-                            let warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
-                            this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.domain.setCaData(data1);
-                            this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
-							let state =  this.uiRouter.globals.current.name;
-							if (state != null) {
-								this.uiRouter.stateService.go(state, {}, {'reload': state});
-							}
-							this.domain.setProcessEnabled();
+                    if ( data.isCreateApprovalGroup ) {
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(selectedListRow.caSupplier, selectedListRow.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        this.reassignFindFormSettings = {
+                            fromModule: "CA_APPROVALS",
+                            approvalOnly: false,
+                            selectionModeMultiple: false,
+                            supplierRestObj: supplierRestObj
                         }
-                    });
-                    selectedListRow.caStatus = documentReversalCaStatus;
-                    this.caStatus = documentReversalCaStatus;
+                        this.reassignFindForm.loadComponent().then(element => {
+                            element.showPersonApprovalFindForm(false);
+                        });
+                    } else {
+                        let params1 = {
+                            "loginId":      this.userData.loginId,
+                            "businessUnit": this.userData.businessUnit,
+                            "casn":         this.domain.headerInfo.casn
+                        };
+                        this.correctiveActionService.getCaRecord(params1).subscribe(data1 => {
+                            if (data1?.message) {
+                                let warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
+                                this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.setCaData(data1);
+                                this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
+                                let state =  this.uiRouter.globals.current.name;
+                                if (state != null) {
+                                    this.uiRouter.stateService.go(state, {}, {'reload': state});
+                                }
+                                this.domain.setProcessEnabled();
+                            }
+                        });
+                        selectedListRow.caStatus = documentReversalCaStatus;
+                        this.caStatus = documentReversalCaStatus;
+                    }
                 }
             } );
         }
@@ -503,6 +531,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     cancelReassignModal(): void {
+        this.reassignFindForm.unloadComponent();
         this.unlockCa(this.domain.selectedListRow.casn);
     }
 
@@ -607,6 +636,16 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
+    emailReport() {
+        if ( this.validateRequestData() ) {
+            if (this.processReport.useEmail) {
+                this.getVendorContactAndSend();
+            } else {
+                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()});
+            }
+        }
+    }
+
     validateRequestData () {
         let isValid = true;
         if ( !this.domain.getCaRecord()?.canumber || !this.userData.businessUnit ) {
@@ -638,11 +677,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             }
         } else if (this.processReport.reportOption == "selectedCa") {
             let selectedRows = this.domain.allSelectedListRows;
-            params.casnList = selectedRows.map(item => item.apqsn);
+            params.casnList = selectedRows.map(item => item.casn);
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.casn = this.domain.selectedListRow.casn;
         } else {
-            params.casnList = this.domain.originalCaGridData.map(item => item.apqsn);
+            params.casnList = this.domain.gridList.map(item => item.casn);
         }
         params.casn = this.domain.selectedListRow.casn;
         return params;
@@ -1090,7 +1129,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     canCreateCaSubscription() {
         if (this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin && this.caSubscriptionGridData) {
                 for (let row of this.caSubscriptionGridData) {
                     if (this.userData.loginId === row.loginId) {
                         return false;
@@ -1468,4 +1507,34 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
+    getVendorContactAndSend() {
+        let params = {
+            "supplier":     this.domain.allSelectedListRows[0].caSupplier,
+            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
+            "contactType":  this.caProcessReport.massEmailSelection,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.correctiveActionService.getVendorContactInfoForMassEmail(params)
+            .subscribe( data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let emailData = {
+                        "emailTo":      this.caProcessReport.massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
+                        "emailSubject": this.caProcessReport.caHeaderSubject,
+                        "bodyHeader":   this.caProcessReport.caHeaderMessage,
+                        "emailFrom":    this.caProcessReport.caHeaderFrom
+                    };
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
+                }
+            } );
+    }
+
+    createCAApprovalGroup ( newWhoResp: string, approvalGroup: string): void {
+        let comments = this.documentReversalCommentModel;
+        if ( newWhoResp ) {
+            this.doReverseCa(comments, newWhoResp, approvalGroup);
+        }
+    }
 }

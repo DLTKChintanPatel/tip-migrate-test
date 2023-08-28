@@ -89,10 +89,23 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
             this.domain.currentRecordIndex = 0;
         }
         this.domain.currentGridResults = lodash.cloneDeep(this.ipGlobalParamsHistory);
+        let latestIpsetup = this.domain.currentGridResults.reduce(this.getMax, null);
+        this.domain.latestIpSetupSn = latestIpsetup && latestIpsetup.ipsetupSn ? latestIpsetup.ipsetupSn : -1;
         this.sortOptions = null;
         this.filter = null;
     }
 
+    getMax(prev: IpSetup, cur: IpSetup): IpSetup {
+        if(!prev && !cur && !prev.ipsetupSn && !cur.ipsetupSn) {
+            return null;
+        } else if(!prev || !prev.ipsetupSn) {
+            return cur;
+        } else if(!cur || !cur.ipsetupSn) {
+            return prev;
+        } else {
+            return prev.ipsetupSn > cur.ipsetupSn ? prev : cur;
+        }
+    }
 
     loadListData() {
         this.firstLoad = true;

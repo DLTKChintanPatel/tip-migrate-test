@@ -18,6 +18,8 @@ import { CaTypeService } from '../caType.service';
 import { CaTypeListService } from './caTypeList.service';
 import { CaTypeDomain } from '../caType.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'ca-type-list',
@@ -39,6 +41,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(caTypeListService: CaTypeListService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -121,11 +124,8 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
             let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
             gridConfig.columns?.push(...additionalColumns);
         }
-        gridConfig.columnAutoWidth = true;``
+        gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'standard'
         };
@@ -143,12 +143,13 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || lastSelectedRow == {})) {
+                if ( keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow) ) {
                     e.component.selectRowsByIndexes([0]);
                     self.caTypeRowData = e.component.getSelectedRowsData()[0];
                     if (self.caTypeRowData) {
                         this.domain.currentSelectedRecord = self.caTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.setRecord(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -232,4 +233,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CA', businessUnit, selectedModuleType);
+    }
 }

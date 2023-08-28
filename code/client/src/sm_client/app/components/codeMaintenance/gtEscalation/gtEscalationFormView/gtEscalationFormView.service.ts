@@ -37,6 +37,7 @@ export class GtEscalationFormViewService {
     getListGridColumns (lang: Map<string, string>, readOnly?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'gtEscalationFormViewGrid1',
                 "alignment":    'center',
                 "dataField":    'pmType',
                 "caption":      lang['PREVENTIVE_MAINTENANCE_TYPE'],
@@ -44,6 +45,7 @@ export class GtEscalationFormViewService {
                 "allowEditing": false,
             },
             {
+				"id":	'gtEscalationFormViewGrid2',
                 "alignment":    'center',
                 "dataField":    'escPmDate',
                 "caption":      lang['DATE_NEXT_PM_ESC_DUE'],
@@ -51,6 +53,7 @@ export class GtEscalationFormViewService {
                 "allowEditing": !readOnly
             },
             {
+				"id":	'gtEscalationFormViewGrid3',
                 "alignment":    'center',
                 "dataField":    'escPmLoginid',
                 "caption":      lang['LAST_PM_ESC_ID'],

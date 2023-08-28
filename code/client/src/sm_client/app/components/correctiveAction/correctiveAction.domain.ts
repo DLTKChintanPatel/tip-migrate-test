@@ -165,6 +165,9 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.userHasEditAccess = false;
         this.allAttachmentBarSettings = [];
         this.allAttachmentBarComponents = [];
+        this.currentGridResults = [];
+        this.originalCaGridData = [];
+        this.currentCaRecordIndex = 0;
         this.clearMemoText();
         this.showDetailed = false;
     }

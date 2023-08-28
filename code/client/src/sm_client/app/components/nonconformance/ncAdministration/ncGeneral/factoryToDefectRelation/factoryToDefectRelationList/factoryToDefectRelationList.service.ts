@@ -13,16 +13,19 @@ export class FactoryToDefectRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'factoryToDefectRelationListGrid1',
             "alignment": 'center',
             "dataField": 'factoryCode',
             "caption":   lang['FACTORY_CODE']
           },
           {
+				"id":	'factoryToDefectRelationListGrid2',
               "alignment": 'center',
               "dataField": 'factoryDesc',
               "caption":   lang['DESCRIPTION']
           },
           {
+				"id":	'factoryToDefectRelationListGrid3',
               "alignment": 'center',
               "dataField": 'businessUnit',
               "caption":   lang['BUSINESS_UNIT']

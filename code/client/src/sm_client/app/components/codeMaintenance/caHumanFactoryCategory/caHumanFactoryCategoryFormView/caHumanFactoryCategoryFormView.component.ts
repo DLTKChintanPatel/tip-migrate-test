@@ -125,6 +125,7 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord() || 
+        this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 }

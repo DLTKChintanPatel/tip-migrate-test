@@ -62,6 +62,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
             this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
             this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
+            this.initializeVariables();
+           // this.domain.specificInstructionQuery = {};
 
     }
 
@@ -79,7 +81,6 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
         } else {
             this.domain.operationCodeToUse = null;
         }
-        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (this.domain.showCurrentOperationSelected == false) {
@@ -96,6 +97,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             this.domain.clearDomain();
             this.initializeVariables();
         }
+
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
 
         this.setCurrentOpFilter(false);
 
@@ -227,7 +230,9 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
     routeCodeFindFormGridClickOK(routeCode) {
         hideModal("#routeCodeQuery");
-        this.domain.specificInstructionQuery.routeCode = routeCode.routeCode;
+        if(routeCode != null && routeCode.length > 0) {
+            this.domain.specificInstructionQuery.routeCode = routeCode[0].routeCode;
+        }
     }
 
     openOperationFindForm() {

@@ -16,6 +16,7 @@ import { SamplingModule } from "./sampling/sampling.module";
 import { ReportSetupModule } from "./reportSetup/reportSetup.module";
 import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module";
 import { UiConfigurationModule } from "./uiConfiguration/uiConfiguration.module";
+import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 @NgModule({
   imports: [
     FormsModule,
@@ -32,6 +33,7 @@ import { UiConfigurationModule } from "./uiConfiguration/uiConfiguration.module"
     ReportSetupModule,
     RevisionHistoryModule,
     UiConfigurationModule,
+    DownloadModuleTypeSettingsModule,
     UIRouterModule.forChild({
       states: [
         riParametersState

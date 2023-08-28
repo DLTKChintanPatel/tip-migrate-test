@@ -20,26 +20,31 @@ export class AllocationStatusListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'allocationStatusListGrid1',
             "alignment": 'center',
             "dataField": 'allocStatus',
             "caption":   lang["ALLOCATION_STATUS"]
         },
         {
+				"id":	'allocationStatusListGrid2',
             "alignment": 'center',
             "dataField": 'description',
             "caption":   lang["DESCRIPTION"]
         },
         {
+				"id":	'allocationStatusListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
         },
         {
+				"id":	'allocationStatusListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang["REVISED_BY"]
         },
         {
+				"id":	'allocationStatusListGrid5',
             "alignment": 'center',
             "dataField": 'revisedAt',
             "dataType":  'date',

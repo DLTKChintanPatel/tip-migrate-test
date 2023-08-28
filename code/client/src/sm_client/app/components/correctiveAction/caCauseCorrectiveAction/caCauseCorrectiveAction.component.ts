@@ -235,7 +235,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		if (!canEditThisStatus) {
 			this.isStatusViewOnly = disabled;
 		}
-		if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin()?.allowProcWca !== "T") {
+		if ((this.caRecord && this.caRecord.caStatus != "WCA") || this.domain.getCaPwadmin()?.allowProcWca !== "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -677,6 +677,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
 		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
+        // update attachment bars to match text area editability
+        if(this.lookUpUIElementById.get(element)?.attachmentSettings) {
+			this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = this.lookUpUIElementById.get(element).isReadOnly;
+		}
+
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
@@ -690,7 +695,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.merge(this.lookUpUIElementById[element]);
+				let elmentToMove = lodash.merge(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
 				elmentToMove.isVisible = true;
 				this.generalView = this.generalView.filter(function (el) {
@@ -1255,7 +1260,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -1745,9 +1750,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	setScreenViewOnly(canEditThisStatus?: boolean) {
 		this.setIsStatusViewOnly(true, canEditThisStatus);
-		this.causeAttachSettings.isViewOnly = true;
-		this.correctiveActionAttachSettings.isViewOnly = true;
-		this.preventiveActionAttachSettings.isViewOnly = true;
+		//this.causeAttachSettings.isViewOnly = true;
+		//this.correctiveActionAttachSettings.isViewOnly = true;
+		//this.preventiveActionAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#causeDescription').attr('contenteditable', false);
 		//     $('#correctiveActionDescription').attr('contenteditable', false);

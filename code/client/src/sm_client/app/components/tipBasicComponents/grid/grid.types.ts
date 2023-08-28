@@ -6,11 +6,13 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
-    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent } from "devextreme/ui/data_grid";
+    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import DevExpress from "devextreme";
 
-export type TipGridColumn = DxDataGridComponent['columns'][0]
+export type TipGridColumn = DxDataGridComponent['columns'][0] & {
+    id?: string;
+  };
 
 export type ColumnChooser = {
     enabled?: DxoColumnChooserComponent["enabled"];
@@ -28,6 +30,8 @@ export type EditingConfig = {
     selectTextOnEditStart?: DxoEditingComponent["selectTextOnEditStart"]
     startEditAction?: DxoEditingComponent["startEditAction"]
     texts?: DxoEditingComponent["texts"]
+    confirmDelete?: DxoEditingComponent["confirmDelete"] 
+    newRowPosition?: DxoEditingComponent["newRowPosition"] 
 }
 
 export type ExportConfig = {
@@ -136,7 +140,7 @@ export type TipGridConfig<TRowData> = {
     onRowRemoving?: ($event: RowRemovingEvent) => any;
     onOptionChanged?:($event: OptionChangedEvent) => any;
     onInitialized?: ($event: InitializedEvent) => any;
-    onFocusedCellChanged?: ($event: FocusedCellChangedEvent) => any;
+    onFocusedCellChanging?: ($event: FocusedCellChangingEvent) => any;
 
     // Other types
     columnChooser?: ColumnChooser,

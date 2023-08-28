@@ -31,6 +31,7 @@ import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/s
 import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { isNullOrUndefined } from '../../../../../utils/objectUtils';
 
 @Component({
     selector: 'tm-skill-relation-list',
@@ -92,6 +93,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         public domain: TmPersonnelToSkillRelationDomain,
         public tipSharedService: TipSharedService) {
             super("tmSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService);
+            this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -380,6 +382,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 this.selectedSkillRowData = e.data ? e.data : {};
                 e.component.selectRows(e.data, false);
             } else {
+                if (e.data && e.data.gskillsToEmpPk > 0) {
+                    e.component.columnOption("skillLevel", "allowEditing", false);
+                } else if (e.data && e.data.GSkillsToEmpPk == 0) {
+                    e.component.columnOption("skillLevel", "allowEditing", true);
+                }
                 if (e.data && this.tmSkillRelationListGridData.length > 0) {
                     this.selectedRelationIndex = this.domain.tmSkillRelationListData ? this.domain.tmSkillRelationListData.indexOf(e.data) : this.tmSkillRelationListGridData.indexOf(e.data);
                     this.newRecIndex = this.selectedRelationIndex;
@@ -549,7 +556,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 } else {
                     let warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
                     warningMessage = warningMessage.replace("%1%", selectedRowData[0].skillLevel);
-                    this.showWarningMessage(warningMessage);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
+                        dataGrid.focus(dataGrid.getCellElement(this.newRecIndex, 'skillLevel'));
+                        dataGrid.cellValue(this.newRecIndex, 'skillLevel', '');
+                        dataGrid.editCell(this.newRecIndex, 'skillLevel');
+                    })
                 }
             }
         }
@@ -557,7 +569,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     checkIfSameRecordExist(valueToBeMatched) {
         for (let i = 0;i < this.tmSkillRelationListGridData.length;i++) {
-            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel) {
+            if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && !isNullOrUndefined(this.tmSkillRelationListGridData[i].gskillsToEmpPk) && this.tmSkillRelationListGridData[i].gskillsToEmpPk > 0 ) {
                 return true;
             }
         }

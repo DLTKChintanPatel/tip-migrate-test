@@ -17,22 +17,27 @@ export class SecurityGroupListService {
     constructor(private angularDataService: AngularDataService) {};
 
     getListGridColumns(lang) {
-        let columns: TipGridColumn[] = [ {
+        let columns: TipGridColumn[] = [
+        {
+            "id":        'securityGroup',
             "alignment": 'center',
             "dataField": 'securityGroup',
             "caption":   lang.SECURITY_GROUP
         },
         {
+            "id":        'securityDesc',
             "alignment": 'center',
             "dataField": 'securityDesc',
             "caption":   lang.DESCRIPTION
         },
         {
+            "id":        'allowMaintainPublicGrids',
             "alignment": 'center',
             "dataField": 'allowMaintainPublicGrids',
             "caption":   lang.MANAGE_PUBLIC_GRID_SETTINGS
         },
         {
+            "id":                 'primarySecGroup',
             "alignment":          'center',
             "dataField":          'primarySecGroup',
             "caption":            lang.PRIMARY_ITEM_MASTER_UI,
@@ -42,17 +47,20 @@ export class SecurityGroupListService {
             },
         },
         {
+            "id":        'whoModified',
             "alignment": 'center',
             "dataField": 'whoModified',
             "caption":   lang.REVISED_BY
         },
         {
+            "id":        'dateModified',
             "alignment": 'center',
             "dataField": 'dateModified',
             "caption":   lang.DATE_REVISED,
             "dataType":  'datetime'
         },
         {
+            "id":        'licForViewOnlyAccess',
             "alignment": 'center',
             "dataField": 'licForViewOnlyAccess',
             "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS

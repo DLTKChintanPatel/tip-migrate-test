@@ -8,8 +8,8 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang.CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedNcType()" [disabled]="isOkDisable(ncTypeListGridData)">{{lang.OK}}</button>
+                        <button id='linkedNcCreationPromptButton1' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang.CANCEL}}</button>
+                        <button id='linkedNcCreationPromptButton2' class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedNcType()" [disabled]="isOkDisable(ncTypeListGridData)">{{lang.OK}}</button>
                     </div>
                 </div>
             </div>
@@ -53,8 +53,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang.CANCEL}}</button>
-                <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="insertLetterForNC()" [disabled]="isOkDisable(lettersForCreateNCListData)">{{lang.OK}}</button>
+                <button id='linkedNcCreationPromptButton3' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang.CANCEL}}</button>
+                <button id='linkedNcCreationPromptButton4' class="btn btn-md btn-primary" data-dismiss="modal" (click)="insertLetterForNC()" [disabled]="isOkDisable(lettersForCreateNCListData)">{{lang.OK}}</button>
             </div>
         </div>
     </div>

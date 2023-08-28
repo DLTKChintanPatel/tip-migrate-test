@@ -23,6 +23,7 @@ import { CaFollowUpModule } from "./caFollowUp/caFollowUp.module";
 import { CaClosureModule } from "./caClosure/caClosure.module";
 import { CaActionHistoryModule } from "./caActionHistory/caActionHistory.module";
 import { CaTaskPlanModule } from "./caTaskPlan/caTaskPlan.module";
+import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 
 @NgModule({
     imports: [
@@ -32,6 +33,7 @@ import { CaTaskPlanModule } from "./caTaskPlan/caTaskPlan.module";
         GridModule,
         TipAuditTrailModule,
         TipDownloadFileModule,
+        TipEmailReportModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         ReassigneeFindFormModule,

@@ -29,6 +29,7 @@ export class RecordToolUsageService {
     getGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'recordToolUsageGrid1',
                 "alignment":        'center',
                 "dataField":        'toolNumber',
                 "caption":          lang["ASSET_NUMBER"],
@@ -36,6 +37,7 @@ export class RecordToolUsageService {
                 "editCellTemplate": "toolNumEditTemplate"
             },
             {
+				"id":	'recordToolUsageGrid2',
                 "alignment":    'center',
                 "dataField":    'description',
                 "caption":      lang["DESCRIPTION"],

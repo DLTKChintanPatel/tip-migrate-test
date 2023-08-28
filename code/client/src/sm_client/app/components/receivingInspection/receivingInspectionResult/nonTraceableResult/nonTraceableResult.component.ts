@@ -22,7 +22,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveRiSubTierAssociationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiSubTierAssociationRequestDTO.model';
 import { RiSubTierAssociation } from 'src/sm_client/app/common/dataservice/domain/riSubTierAssociation.model';
-import { RiAuditTrail } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -150,11 +150,13 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
+        this.name = 'nonTraceableResultRI';
     }
 
     ngOnInit(): void {
         super.ngOnInit();
         this.previousState = this.tipSharedService.stateInfoService.getPreviousState();
+        this.name = 'nonTraceableResultRI';
         this.canCreateConfig = false;
         this.RINonTraceableResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RINonTraceableResultGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
@@ -190,7 +192,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
         this.findFormLoaded = {};
         
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (saved) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             if (saved) {
                 self.saveConfiguration();
@@ -925,7 +927,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
@@ -1050,10 +1052,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     openLocationCodeFindForm() {
-        let findFormParams = {};
-        findFormParams["moduleType"] = "RI";
         this.locationFindForm.loadComponent().then(element => {
-            element.showFindForm(findFormParams, false);
+            element.showFindForm();
         })
     }
 
@@ -1215,9 +1215,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.nonTraceableResultService.getTccTop(this);
-        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle();
-        this.tccBottomView = this.nonTraceableResultService.getTccBottom();
+        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this);
+        this.tccBottomView = this.nonTraceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.startCreateConfig();
@@ -1232,7 +1233,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     startCreateConfig() {
-        this.tccData = {};
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
         this.tccData.partRevision = this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';

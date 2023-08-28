@@ -40,6 +40,10 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
+        
+        this.snParamsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_CONTAINER;
+        this.snParamsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_GENERIC_NAME;
+        
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', (  ) => {
             this.changeSelectedRow();
         });
@@ -61,6 +65,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 	}
 	ngAfterViewInit(): void {
 		this.gridHelper = new GridHelper(this.angularDataService, this.snParamsListGridContainer, this.snParamsListGenericName, this.dataGrid.getGridInstance());
+        
         this.gridDataSource = new TipGridDataSource(
             this.domain.getSnParamsGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),
@@ -70,8 +75,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             this.domain.setSelectedListRow.bind(this.domain),
             this.domain.setCurrentSnParamsRecordIndex.bind(this.domain),
         );
-        this.snParamsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_CONTAINER;
-        this.snParamsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_GENERIC_NAME;
+        
 		this.snParamsListGridConfig = this.getListGridConfig();
 		this.gridDataSource.refreshMapSource();
         this.loadListData();
@@ -97,6 +101,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                         this.changeSelectedRow();
                     }
                     this.gridDataSource.refreshMapSource();
+                    this.getLatestSnSetupSn();
                 }
             });
         }
@@ -150,6 +155,23 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 
     navigateToValidationPage() {
         this.tipSharedService.uiRouter.stateService.go( 'app.snparams.snparamsvalidation' );
+    }
+
+    getLatestSnSetupSn() {
+        let latestSnSetupSn = this.domain.currentGridResults.reduce(this.getMax, null);
+        this.domain.latestSnSetupSn = latestSnSetupSn && latestSnSetupSn.snsetupSn ? latestSnSetupSn.snsetupSn : -1;
+    }
+
+    getMax(prev: ExtendedSnSetupDTO, cur: ExtendedSnSetupDTO): ExtendedSnSetupDTO {
+        if(!prev && !cur && !prev.snsetupSn && !cur.snsetupSn) {
+            return null;
+        } else if(!prev || !prev.snsetupSn) {
+            return cur;
+        } else if(!cur || !cur.snsetupSn) {
+            return prev;
+        } else {
+            return prev.snsetupSn > cur.snsetupSn ? prev : cur;
+        }
     }
 
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

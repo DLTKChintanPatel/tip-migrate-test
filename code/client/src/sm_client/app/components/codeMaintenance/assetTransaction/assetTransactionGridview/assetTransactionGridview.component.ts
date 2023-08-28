@@ -198,6 +198,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = {};
                     this.routingListGridData = this.domain.originalGridData;
+                    this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalGridData);
                     this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,
                         "paginate": false

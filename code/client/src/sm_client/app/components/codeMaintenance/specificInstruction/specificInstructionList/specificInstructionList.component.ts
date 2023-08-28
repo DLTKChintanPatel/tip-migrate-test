@@ -117,6 +117,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
             this.domain.goToFormViewWithSingleInst = true;
             this.domain.specificInstructionListRefresh = true;
+            this.setCurrentOpFilter(true);
             this.filterSpecInstGrid();
         });
 
@@ -208,11 +209,12 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'virtual'
         };
-        // gridConfig.paging = {
-        //     "enabled": false
-        // };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 10
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -244,28 +246,29 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 }
                 this.domain.specificInstructionListRefresh = false;
 
+                if(this.mapSource){
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-
                 this.domain.currentSpecificInstructionGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
-
+                let self_ = this;
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    self_.mapSource.load()
                         .then(function (items) {
                             $log.info('My filtered datasource', items);
-                            this.domain.currentSpecificInstructionGridResults = items;
-                            if (!this.domain.firstLoad && !this.isAllInstructionMismatchedWithOperationStep) {
-                                this.domain.currentRecordIndex = items.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
-                                if (this.domain.currentRecordIndex == -1) {
-                                    this.domain.currentRecordIndex = 0;
+                            self_.domain.currentSpecificInstructionGridResults = items;
+                            if (!self_.domain.firstLoad && !self_.isAllInstructionMismatchedWithOperationStep) {
+                                self_.domain.currentRecordIndex = items.findIndex(row => row.snSpecInstructionsPk == self_.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
+                                if (self_.domain.currentRecordIndex == -1) {
+                                    self_.domain.currentRecordIndex = 0;
                                 }
-                                this.domain.currentSelectedSpecificInstructionRecord = this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex];
-                                e.component.selectRows(this.domain.currentSelectedSpecificInstructionRecord, false);
+                                self_.domain.currentSelectedSpecificInstructionRecord = self_.domain.currentSpecificInstructionGridResults[self_.domain.currentRecordIndex];
+                                e.component.selectRows(self_.domain.currentSelectedSpecificInstructionRecord, false);
                             } else {
-                                this.domain.firstLoad = false;
+                                self_.domain.firstLoad = false;
                             }
                         });
                 }
+            }
 
                 $log.info("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
                 console.log("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
@@ -294,7 +297,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             $log.info('onSelectionChanged', e);
            // superOnRowScroll(e);
             const data = e.selectedRowsData[0];
-            this.domain.currentSelectedSpecificInstructionRecord = data;
+            if(!this.domain.currentSelectedSpecificInstructionRecord){
+                this.domain.currentSelectedSpecificInstructionRecord = data;
+            }
             this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
                 : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
@@ -302,6 +307,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
             this.domain.auditTrailDisable = true; // no functionality was implemented in this screen to show audit for a row
             this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
+            this.scrollToSelectedListRow(e.component, this.domain.currentRecordIndex);
             // }
         };
 

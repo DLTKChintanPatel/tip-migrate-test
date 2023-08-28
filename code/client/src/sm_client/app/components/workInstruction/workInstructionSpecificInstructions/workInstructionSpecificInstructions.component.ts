@@ -2,7 +2,7 @@
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { RouteCodeFindFormComponent  } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
@@ -12,12 +12,13 @@ import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import angular from 'angular';
-import { showModal } from "../../../utils/htmlComponentUtils";
+import { getSummernoteEditorHtmlElement, removeSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
 	selector: 'work-instruction-specific-instructions',
@@ -57,7 +58,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
     
 
-    constructor ( public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
+    constructor ( public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService,
+        private elementRef: ElementRef) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService);
     }
 
@@ -72,7 +74,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     onConstructor(): void {
-        this.domain.specificInstructionAttachmentBarSettings = [];
+        this.domain.allAttachmentBars = [];
         if ( !this.vari ) {
             this.initLanguage( );
         }
@@ -168,7 +170,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.workInstructions.specificInstructionsHeaderText = "";
             this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
@@ -395,7 +397,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     saveSpecificInstruction() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
 
             if (this.domain.workInstructions.specificInstructionsHeader.workOrder) {
@@ -455,14 +457,21 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     updateHtml5ToSave() {
         let saveHtml: any = "";
         //saveHtml = $('#summernote').summernote('code');
-        saveHtml = document.getElementById("summernote")?.innerHTML;
+        let editorElement = getSummernoteEditorHtmlElement(this.elementRef);
+        saveHtml = editorElement.innerHTML;
+        // saveHtml = document.getElementById("summernote")?.innerHTML;
         if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
         }
         var elements: any = document.getElementsByClassName("customElement");
+        let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+                if(removeSpanElementIfRedundant(saveHtml, elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
+                    redundantElementIds.push(elements[i].id);
+                    continue;
+                }
                 let wrapped = $("<div>" + saveHtml + "</div>");
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
@@ -670,7 +679,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     postWorkOrderUpdate(workOrder) {
-        this.domain.current.gridResults[this.domain.current.recordIndex] = workOrder;
+        if (this.domain.current?.gridResults && this.domain.current.gridResults.length > this.domain.current.recordIndex) {
+            this.domain.current.gridResults[this.domain.current.recordIndex] = workOrder;
+        }
         let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
         this.domain.workInstructions.selectedWo = workOrder;
         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
@@ -736,8 +747,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         "mtsn":         instruction.specInstMtsn,
                         "businessUnit": instruction.businessUnit
                     };
-                    let newPromise: any = this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))
-                        .subscribe(data => {
+                    let newPromise: any = firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)))
+                        .then(data => {
                             if (data.memoHtml) {
                                 return this.domain.workInstructions.queryType == 'routing' ?
                                     data.memoHtml : this.suppressElementIfNeeded(data.memoHtml);

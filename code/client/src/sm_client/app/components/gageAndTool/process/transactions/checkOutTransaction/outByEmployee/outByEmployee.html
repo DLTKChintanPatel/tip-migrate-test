@@ -6,22 +6,22 @@
             <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                    <button id='outByEmployeeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
                         <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <button id='outByEmployeeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
                         <i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                    <button id='outByEmployeeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
                         <i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                    <button id='outByEmployeeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction() || userData.gtData.gtPwadmin.allowSubToolDeletion === 'F'"
+                    <button id='outByEmployeeButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction() || userData.gtData.gtPwadmin.allowSubToolDeletion === 'F'"
                         (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <!-- <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
+                    <!-- <input id='outByEmployee1' (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
                         (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')" /> -->
                     <tip-date-field
@@ -44,6 +44,8 @@
             <tip-tree-list
                 [treeListContainer]="domain.treeListContainer"
                 [treeListConfig]="treeListConfig"
+                [treeHelper]="domain.treeHelper"
+                [stateGenericName]="domain.treeListGenericName"
                 [results]="domain.originalTreeListData"
                 [lang]="vari[0]">
             </tip-tree-list>
@@ -197,7 +199,7 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
-            <dx-html-editor #checkOutEmployeeCommentsContainer
+            <dx-html-editor id='outByEmployeeHTMLEditor1' #checkOutEmployeeCommentsContainer
                 [(value)]="domain.outByEmployeeInfo.commentsText"
                 [readOnly]='!domain.byEmpCommentEditable'>
             </dx-html-editor>
@@ -235,20 +237,20 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="printSelection" (ngModelChange)="printOptionChangedToAll()" [value]="'A'"/>
+                        <input id='outByEmployee2' type="radio" [(ngModel)]="printSelection" (ngModelChange)="printOptionChangedToAll()" [value]="'A'"/>
                         <label>{{vari[0].PRINT_ALL_TOOLS}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="printSelection" [value]="'S'"/>
+                        <input id='outByEmployee3' type="radio" [(ngModel)]="printSelection" [value]="'S'"/>
                         <label>{{vari[0].PRINT_CURRENTLY_SELECTED_TOOLS}}</label>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="fetchLabels()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
+                <button id='outByEmployeeButton6' type="button" class="btn btn-primary" data-dismiss="modal" (click)="fetchLabels()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='outByEmployeeButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
             </div>
         </div>
     </div>

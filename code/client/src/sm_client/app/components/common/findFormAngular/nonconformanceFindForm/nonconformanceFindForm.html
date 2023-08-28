@@ -12,7 +12,7 @@
                 <label for="nonconformance">{{lang.NC_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="ncNumberMRUList" [(ngModel)]="findFormData.ncNumber"  name="none" autocomplete="off"/>
+                <input id='nonconformanceFindForm1' type="text" class="form-control input-sm " list="ncNumberMRUList" [(ngModel)]="findFormData.ncNumber"  name="none" autocomplete="off"/>
                 <datalist id="ncNumberMRUList">
                     <option *ngFor="let ncNumberMRUData of ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
                 </datalist>
@@ -35,7 +35,7 @@
                 <label for="nonconformance">{{lang.RECEIVER_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="receiverNumberMRUList" [(ngModel)]="findFormData.receiverNumber"  name="none" autocomplete="off"/>
+                <input id='nonconformanceFindForm2' type="text" class="form-control input-sm " list="receiverNumberMRUList" [(ngModel)]="findFormData.receiverNumber"  name="none" autocomplete="off"/>
                 <datalist id="receiverNumberMRUList">
                     <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
                 </datalist>
@@ -47,7 +47,7 @@
                 <label for="nonconformance">{{lang.WORK_ORDER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" list="workOrderMRUList" class="form-control input-sm " [(ngModel)]="findFormData.workOrder"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm3' type="text" list="workOrderMRUList" class="form-control input-sm " [(ngModel)]="findFormData.workOrder"  name="none" autocomplete="off"/> 
                 <datalist id="workOrderMRUList">
                     <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                 </datalist>
@@ -59,7 +59,7 @@
                 <label for="nonconformance">{{lang.SUPPLIER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="findFormData.supplierNumber"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm4' type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="findFormData.supplierNumber"  name="none" autocomplete="off"/> 
                 <datalist id="supplierMRUList">
                     <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                 </datalist>
@@ -71,7 +71,7 @@
                 <label for="nonconformance">{{lang.SUMMARY}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.summary"  name="none" autocomplete="off"/>
+                <input id='nonconformanceFindForm5' type="text" class="form-control input-sm " [(ngModel)]="findFormData.summary"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -79,7 +79,7 @@
                 <label for="nonconformance">{{lang.COMMODITY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="commodityCodeMRUList" [(ngModel)]="findFormData.commodityCode"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm6' type="text" class="form-control input-sm " list="commodityCodeMRUList" [(ngModel)]="findFormData.commodityCode"  name="none" autocomplete="off"/> 
                 <datalist id="commodityCodeMRUList">
                     <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
                 </datalist>
@@ -91,7 +91,7 @@
                 <label for="nonconformance">{{lang.FACTORY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.factoryCode"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm7' type="text" class="form-control input-sm " [(ngModel)]="findFormData.factoryCode"  name="none" autocomplete="off"/> 
                 <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div> 
@@ -100,7 +100,7 @@
                 <label for="nonconformance">{{lang.LOCATION_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.locationCode"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm8' type="text" class="form-control input-sm " [(ngModel)]="findFormData.locationCode"  name="none" autocomplete="off"/> 
                 <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div> 
@@ -109,7 +109,7 @@
                 <label for="nonconformance">{{lang.CUSTOMER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="customerNumberMRUList" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm9' type="text" class="form-control input-sm " list="customerNumberMRUList" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/> 
                 <datalist id="customerNumberMRUList">
                     <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
                 </datalist>
@@ -121,7 +121,7 @@
                 <label for="nonconformance">{{lang.PROCESS_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.processCode"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm10' type="text" class="form-control input-sm " [(ngModel)]="findFormData.processCode"  name="none" autocomplete="off"/> 
                 <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -130,7 +130,7 @@
                 <label for="nonconformance">{{lang.WORK_CENTER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="workCenterMRUList" [(ngModel)]="findFormData.workCenter"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm11' type="text" class="form-control input-sm " list="workCenterMRUList" [(ngModel)]="findFormData.workCenter"  name="none" autocomplete="off"/> 
                 <datalist id="workCenterMRUList">
                     <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                 </datalist>
@@ -142,7 +142,7 @@
                 <label for="nonconformance">{{lang.WORK_CENTER_DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.workCenterDesc"  name="none" autocomplete="off"/>
+                <input id='nonconformanceFindForm12' type="text" class="form-control input-sm " [(ngModel)]="findFormData.workCenterDesc"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -150,13 +150,13 @@
                 <label for="nonconformance">{{lang.DATE_CREATED_FROM }}</label>
             </div>
             <div class="col-sm-4">
-                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateCreatedFrom" />
+                <input id='nonconformanceFindForm13' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateCreatedFrom" />
             </div>
             <div class="col-sm-1">
                 <label for="nonconformance">{{lang.DATE_CREATED_TO }}</label>
             </div>
             <div class="col-sm-4">
-                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateCreatedTo" />
+                <input id='nonconformanceFindForm14' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateCreatedTo" />
             </div>
         </div>
         <div class="row">
@@ -164,13 +164,13 @@
                 <label for="nonconformance">{{lang.DATE_CLOSED_FROM }}</label>
             </div>
             <div class="col-sm-4">
-                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateClosedFrom" />
+                <input id='nonconformanceFindForm15' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateClosedFrom" />
             </div>
             <div class="col-sm-1">
                 <label for="nonconformance">{{lang.DATE_CLOSED_TO }}</label>
             </div>
             <div class="col-sm-4">
-                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateClosedTo" />
+                <input id='nonconformanceFindForm16' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateClosedTo" />
             </div>
         </div>
         <div class="row">
@@ -178,13 +178,13 @@
                 <label for="nonconformance">{{lang.DATE_MODIFIED_FROM }}</label>
             </div>
             <div class="col-sm-4">
-                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateModifiedFrom" />
+                <input id='nonconformanceFindForm17' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateModifiedFrom" />
             </div>
             <div class="col-sm-1">
                 <label for="nonconformance">{{lang.DATE_MODIFIED_TO }}</label>
             </div>
             <div class="col-sm-4">
-                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateModifiedTo" />
+                <input id='nonconformanceFindForm18' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateModifiedTo" />
             </div>
         </div>
         <div class="row">
@@ -192,7 +192,7 @@
                 <label for="nonconformance">{{lang.PROJECT}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm19' type="text" class="form-control input-sm " [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/> 
                 <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -201,7 +201,7 @@
                 <label for="nonconformance">{{lang.PROGRAM_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm20' type="text" class="form-control input-sm " [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/> 
                 <span (click)="openProgramCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -210,7 +210,7 @@
                 <label for="nonconformance">{{lang.PART_CRITICALITY_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.partCriticalityCode"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm21' type="text" class="form-control input-sm " [(ngModel)]="findFormData.partCriticalityCode"  name="none" autocomplete="off"/> 
                 <span (click)="openPartCriticalityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -219,7 +219,7 @@
                 <label for="nonconformance">{{lang.PRODUCT_GROUP}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" maxlength="16" class="form-control input-sm " [(ngModel)]="findFormData.productGroup"  name="none" autocomplete="off"/> 
+                <input id='nonconformanceFindForm22' type="text" maxlength="16" class="form-control input-sm " [(ngModel)]="findFormData.productGroup"  name="none" autocomplete="off"/> 
                 <span (click)="openProductGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>

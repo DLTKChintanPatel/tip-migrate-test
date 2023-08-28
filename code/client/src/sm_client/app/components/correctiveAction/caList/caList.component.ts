@@ -84,10 +84,17 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         public correctiveActionService: CorrectiveActionService) {
         super('caList', domain, tipSharedService, notificationService, correctiveActionService);
 
-        if (uiRouter.globals.current.params) {
+        if (uiRouter.globals.current.params && uiRouter.globals.current.params.data) {
             this.passedQuery = uiRouter.globals.current.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
             this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
+        } else if (uiRouter.globals.params) {
+            let stateParams = uiRouter.globals.params;
+            if (stateParams.data) {
+                this.passedQuery = stateParams.data.params;
+                $log.info("passedQuery: ", this.passedQuery);
+                this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
+            }
         }
 
         this.caListService = caListService;
@@ -137,6 +144,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         if (this.passedQuery) {
             this.loadCAList(this.passedQuery);
             this.passedQuery = null;
+        } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.correctiveaction") && !this.passedQuery &&
+            this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length != 1) {
+            this.refreshData();
         } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getGridResults();
             this.mapSource = new DataSource({
@@ -441,10 +451,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     this.firstLoad = true;
                     this.domain.setCurrentGridResults(this.caListGridData);
                     this.domain.setGridResults(this.caListGridData);
-                    if (this.caListGridData && this.caListGridData.length == 1 && params.previewQuery != true) {
+                    if (this.caListGridData && params.previewQuery != true) {
                         this.domain.currentCaRecordIndex = 0;
                         this.domain.setSelectedListRow(this.caListGridData[0]);
-                        this.getDataAndGo(this.domain.getSelectedListRow());
+                        if (this.caListGridData.length == 1) {
+                            this.getDataAndGo(this.domain.getSelectedListRow());
+                        }
                     }
                     this.updateColumns(params.showLine, this.vari);
                     setTimeout(() => {

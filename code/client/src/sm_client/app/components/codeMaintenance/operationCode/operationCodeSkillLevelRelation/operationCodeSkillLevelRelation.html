@@ -2,10 +2,10 @@
 <div role="tabpanel" class="tab-pane active white-bk" >
     <div class="row margin-btn-rows">
         <div class="col-sm-4">
-            <button class="btn btn-default" [disabled]="screenIsViewOnly" (click)="openInspSkillLevelFindForm()" >
+            <button id='operationCodeSkillLevelRelationButton1' class="btn btn-default" [disabled]="screenIsViewOnly" (click)="openInspSkillLevelFindForm()" >
                 <span class="glyphicon glyphicon-plus"></span>
             </button>
-            <button class="btn btn-default" [disabled]="deleteDisable()" (click)="deleteSkillLevel()">
+            <button id='operationCodeSkillLevelRelationButton2' class="btn btn-default" [disabled]="deleteDisable()" (click)="deleteSkillLevel()">
                 <span class="glyphicon glyphicon-minus"></span>
             </button>
         </div>
@@ -17,6 +17,7 @@
             [gridConfig]="operationCodeSkillLevelRelationListGridConfig"
             [results]="operationCodeSkillRelationListData"
             [stateGenericName]="operationCodeSkillLevelRelationListGenericName"
+            [gridHelper]="gridHelper"
             [lang]="vari[0]"
             >
         </tip-grid>
@@ -40,7 +41,7 @@ deletestate="onGridConfigDeleteClick"
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCodeSkillLevelRelationButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -6,12 +6,13 @@ import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from '../fmeType.service';
 import { FmeTypeDomain } from '../fmeType.domain';
-import { GridComponent, getGridInstance, gridCellDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, getGridInstance, gridCellDoubleClick, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTypeExtendedType } from './../fmeTypeCommon.controller';
 import { FmeTypeListService } from './fmeTypeList.service';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'fme-type-list',
@@ -27,6 +28,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     gridListConfig: TipGridConfig<FmeTypeExtendedType>; 
 
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(private fmeTypeListService: FmeTypeListService, public domain: FmeTypeDomain, 
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
@@ -175,7 +177,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridCellDoubleClick(e)) {
+                if (gridDoubleClick(e)) {
                     this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation')
                 } else {
                     this.setRecord(e.data);
@@ -201,5 +203,9 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
                 dataGrid.pageIndex( pageIndex );
             }
         }
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('FME', businessUnit, selectedModuleType);
     }
 }

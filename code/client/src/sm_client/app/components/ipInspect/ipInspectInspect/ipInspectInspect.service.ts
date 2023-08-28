@@ -185,176 +185,210 @@ export  class IpInspectInspectService {
     getIpFaiColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn>  = [
             {
+				"id":	'ipInspectInspectGrid1',
                 "alignment": "center",
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'ipInspectInspectGrid2',
                 "alignment": "center",
                 "dataField": 'partRevision',
                 "caption":   lang["PART_REVISION"]
             },
             {
+				"id":	'ipInspectInspectGrid3',
                 "alignment": "center",
                 "dataField": 'supersededPartNumber',
                 "caption":   lang["SUPERSEDED_BY_PART_NUMBER"]
             },
             {
+				"id":	'ipInspectInspectGrid4',
                 "alignment": "center",
                 "dataField": 'supersededPartRevision',
                 "caption":   lang["SUPERSEDED_BY_PART_REVISION"]
             },
             {
+				"id":	'ipInspectInspectGrid5',
                 "alignment": "center", //Reactivate first article
                 "dataField": 'operationCode',
                 "caption":   lang["OPERATION_CODE"]
             },
             {
+				"id":	'ipInspectInspectGrid6',
                 "alignment": "center",
                 "dataField": 'firstDate',
                 "dataType":  'date',
                 "caption":   lang["DATE_OF_FIRST_ARTICLE_INSPECTION"]
             },
             {
+				"id":	'ipInspectInspectGrid7',
                 "alignment": "center",
                 "dataField": 'reasonForReactivation',
                 "caption":   lang["REASON_FOR_REACTIVATE"]
             },
             {
+				"id":	'ipInspectInspectGrid8',
                 "alignment": "center",
                 "dataField": 'revision',
                 "caption":   lang["REVISION"]
             },
             {
+				"id":	'ipInspectInspectGrid9',
                 "alignment":    "center",
                 "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
                 "cellTemplate": "revisedByViewTemplate"
             },
             {
+				"id":	'ipInspectInspectGrid10',
                 "alignment": "center",
                 "dataField": 'partType',
                 "caption":   lang["PART_TYPE"]
             },
             {
+				"id":	'ipInspectInspectGrid11',
                 "alignment": "center",
                 "dataField": 'faiType',
                 "caption":   lang["FAI_TYPE"]
             },
             {
+				"id":	'ipInspectInspectGrid12',
                 "alignment": "center",
                 "dataField": 'reason',
                 "caption":   lang["REASON_FOR_PARTIAL"]
             },
             {
+				"id":	'ipInspectInspectGrid13',
                 "alignment": "center",
                 "dataField": 'serialNum',
                 "caption":   lang["SERIAL_NUMBER"]
             },
             {
+				"id":	'ipInspectInspectGrid14',
                 "alignment":    "center",
                 "dataField":    'reviewedBy',
                 "caption":      lang["REVIEWED_BY"],
                 "cellTemplate": "reviewedByViewTemplate"
             },
             {
+				"id":	'ipInspectInspectGrid15',
                 "alignment": "center",
                 "dataField": 'reviewDate',
                 "caption":   lang["REVIEWED_DATE"]
             },
             {
+				"id":	'ipInspectInspectGrid16',
                 "alignment": "center",
                 "dataField": 'poNumber',
                 "caption":   lang["PO_NUMBER"]
             },
             {
+				"id":	'ipInspectInspectGrid17',
                 "alignment": "center",
                 "dataField": 'ipsn',
                 "caption":   lang["SEQUENCE_NUMBER"]
             },
             {
+				"id":	'ipInspectInspectGrid18',
                 "alignment": "center",
                 "dataField": 'faiComplete',
                 "caption":   lang["FIRST_ARTICLE_INSPECTION_COMPLETE"]
             },
             {
+				"id":	'ipInspectInspectGrid19',
                 "alignment":    "center",
                 "dataField":    'completedBy',
                 "caption":      lang["COMPLETED_BY"],
                 "cellTemplate": "completedByViewTemplate"
             },
             {
+				"id":	'ipInspectInspectGrid20',
                 "alignment": "center",
                 "dataField": 'dateCompleted',
                 "dataType":  'date',
                 "caption":   lang["DATE_COMPLETED"]
             },
             {
+				"id":	'ipInspectInspectGrid21',
                 "alignment": "center",
                 "dataField": 'hardCopy',
                 "caption":   lang["HARD_COPY_PRINTOUT_ON_FILE"]
             },
             {
+				"id":	'ipInspectInspectGrid22',
                 "alignment": "center",
                 "dataField": 'designChange',
                 "caption":   lang["DESIGN_CHANGE"]
             },
             {
+				"id":	'ipInspectInspectGrid23',
                 "alignment": "center",
                 "dataField": 'configEffectiveDate',
                 "caption":   lang["CONFIGURATION_EFFECTIVE_DATE"]
             },
             {
+				"id":	'ipInspectInspectGrid24',
                 "alignment": "center",
                 "dataField": 'mfgSources',
                 "caption":   lang["MANUFACTURING_SOURCES"]
             },
             {
+				"id":	'ipInspectInspectGrid25',
                 "alignment": "center",
                 "dataField": 'mfgProcesses',
                 "caption":   lang["MANUFACTURING_PROCESSES"]
             },
             {
+				"id":	'ipInspectInspectGrid26',
                 "alignment": "center",
                 "dataField": 'mfgInspMethods',
                 "caption":   lang["MANUFACTURING_INSPECTION_METHODS"]
             },
             {
+				"id":	'ipInspectInspectGrid27',
                 "alignment": "center",
                 "dataField": 'mfgLocation',
                 "caption":   lang["MANUFACTURING_LOCATION"]
             },
             {
+				"id":	'ipInspectInspectGrid28',
                 "alignment": "center",
                 "dataField": 'toolingMaterials',
                 "caption":   lang["TOOLING_MATERIALS"]
             },
             {
+				"id":	'ipInspectInspectGrid29',
                 "alignment": "center",
                 "dataField": 'naturalManMadeEvent',
                 "caption":   lang["NATURAL_MAN_MADE_EVENT"]
             },
             {
+				"id":	'ipInspectInspectGrid30',
                 "alignment": "center",
                 "dataField": 'productionLapse',
                 "caption":   lang["PRODUCTION_LAPSE"]
             },
             {
+				"id":	'ipInspectInspectGrid31',
                 "alignment": "center",
                 "dataField": 'faiOther',
                 "caption":   lang["OTHER"]
             },
             {
+				"id":	'ipInspectInspectGrid32',
                 "alignment": "center",
                 "dataField": 'customerApprovalReq',
                 "caption":   lang["CUSTOMER_APPROVAL_REQUIRED"]
             },
             {
+				"id":	'ipInspectInspectGrid33',
                 "alignment": "center",
                 "dataField": 'customerEngEval',
                 "caption":   lang["CUSTOMER_ENGINEERING_EVALUATION"]
             },
             {
+				"id":	'ipInspectInspectGrid34',
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
                 "caption":   lang["CUSTOMER_OVERSIGHT_REQUIRED"]
@@ -366,6 +400,7 @@ export  class IpInspectInspectService {
     getIpToolUsageColumns(lang: Map<string, string>){
         let columns : Array<TipGridColumn>  =[
             {
+				"id":	'ipInspectInspectGrid35',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["TOOL_NUMBER"],
@@ -599,7 +634,7 @@ export  class IpInspectInspectService {
                 },
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
-                    if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                    if (options.data) {
                         container[0].innerText = options.data.defectCode ? self.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
                         container[0].innerText = '';

@@ -28,24 +28,28 @@ export class OperationCodeDefectRelationService {
     getDefectRelationGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'operationCodeDefectRelationGrid1',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'gOperationDefect.defectCode',
                 "caption":      lang["DEFECT_CODE"]
             },
             {
+				"id":	'operationCodeDefectRelationGrid2',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'defectCodeDesc',
                 "caption":      lang["DESCRIPTION"]
             },
             {
+				"id":	'operationCodeDefectRelationGrid3',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'gOperationDefect.businessUnit',
                 "caption":      lang["BUSINESS_UNIT"]
             },
             {
+				"id":	'operationCodeDefectRelationGrid4',
                 "alignment":    'center',
                 "dataField":    'gOperationDefect.origBusinessUnit',
                 "allowEditing": false,

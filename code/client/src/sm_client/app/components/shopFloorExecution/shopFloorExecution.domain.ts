@@ -381,7 +381,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     singleStepCompletionPromise: (resolve: boolean) => void;
     workingQtyModalDeffer: (resolve: boolean) => void;
     setRecordDataCapture: Function;
-
+    currentMinStepSn: number;
+    
     sfeOperationQuickGridHelper: GridHelper;
     traverReportGridHelper: GridHelper;
     timeLapseNonSerializedSelectGridHelper: GridHelper;
@@ -424,7 +425,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDataCalcDataGridsOnInstruction: GridComponent[];
     sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
     specInstDispalyComponentForGroup: SpecInstComponent;
-    tipSfeMultiOpClockComponent: TipSfeMultiOpClockComponent;
+    tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
 
@@ -539,6 +540,19 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
         this.completionsStepSnFetchPromises = new Map();
         this.operationNotes = null;
+        this.currentMinStepSn = null;
+    }
+
+    clearNcData() {
+        this.setNcData( {} );
+        this.ncType = {};
+        this.ncSerailMasterList = {};
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter = '';
+        this.woNotificationSet = new Map();
+        this.spcModalLoaded = false;
     }
 
     clearData(): void {
@@ -576,6 +590,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.selectedWorkOrderData = {};
         this.currentOperationInfo = {};
         this.disableWOButtons = true;
+        this.currentMinStepSn = null;
     }
 
     clearOperationDependentData(): void {
@@ -612,6 +627,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     }
 
     setQueryType(qt: TipSfeQueryBuilderModuleType) {
+        let showRouteOperations = this.current.showRouteOperations;
         if (qt == "SFE_WO" && this.current != this.infoWO) {
             this.current = this.infoWO;
         }
@@ -621,6 +637,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         if (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute) {
             this.current = this.infoWORoute;
         }
+        // The preset objects do not hold showRouteOperation
+        this.current.showRouteOperations = showRouteOperations; 
     }
 
     setGroupOp(op: any): void {

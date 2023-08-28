@@ -33,7 +33,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
         this.menuAccessKey = 'MDfrmContractToLocation953';

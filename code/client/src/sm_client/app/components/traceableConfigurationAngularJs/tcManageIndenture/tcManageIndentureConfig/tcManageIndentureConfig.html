@@ -16,8 +16,8 @@
         <div class="tab-content" style="display: flex">
             <div id="indentureConfigEndItem" class="tab-pane fade in active">
                 <div style="margin-top: 5px"> 
-                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.isScreenViewOnly || !vm.domain.isConfigUpdating" ng-click="vm.saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.isScreenViewOnly || !vm.domain.isConfigUpdating" ng-mousedown="vm.cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='tcManageIndentureConfigButton1' class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.isScreenViewOnly || !vm.domain.isConfigUpdating" ng-click="vm.saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='tcManageIndentureConfigButton2' class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.isScreenViewOnly || !vm.domain.isConfigUpdating" ng-mousedown="vm.cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     <label style="font-size: 1.5em">{{vm.vari[0].INTERNAL_CUSTOMER_SERIAL_NUMBER_RELATION}}</label>
                 </div>
                 <div class="row">
@@ -51,25 +51,25 @@
                 <div class="row">
                     <div class='col-md-2 col-sm-6 col-xs-12'>
                         <div class='form-group'>
-                            <button style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button" ng-click="" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button id='tcManageIndentureConfigButton3' style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button" ng-click="" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
                     <div class='col-md-3 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{vm.vari[0].REVISION}}</label>
-                            <input class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.revision" type="text"  name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureConfig1' class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.revision" type="text"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class='col-md-3 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{vm.vari[0].DATE_REVISED}}</label>
-                            <input class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.dateModified"  />
+                            <input id='tcManageIndentureConfig2' class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.dateModified"  />
                         </div>
                     </div>
                     <div class='col-md-4 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{vm.vari[0].REVISED_BY}}</label>
-                            <input class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.whoModified" type="text"  name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureConfig3' class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.whoModified" type="text"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>

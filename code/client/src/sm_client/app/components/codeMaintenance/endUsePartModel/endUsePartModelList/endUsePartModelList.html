@@ -4,7 +4,7 @@
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>
         <div class="col-md-3">
-            <button type="button" class="btn btn-primary" (click)="openMassUpdate()" [disabled] ="!domain.currentSelectedRecord || !domain.currentSelectedRecord.modelNumber || domain.screenReadOnly || !isHideReactiveButton()" [attr.title]="vari[0].MASS_UPDATE">{{vari[0].MASS_UPDATE}}</button>
+            <button id='endUsePartModelListButton1' type="button" class="btn btn-primary" (click)="openMassUpdate()" [disabled] ="!domain.currentSelectedRecord || !domain.currentSelectedRecord.modelNumber || domain.screenReadOnly || !isHideReactiveButton()" [attr.title]="vari[0].MASS_UPDATE">{{vari[0].MASS_UPDATE}}</button>
         </div>
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>
@@ -42,7 +42,7 @@
                             <label class="pull-right" >{{ vari[0].LOGIN_ID }}</label>
                         </div>
                         <div class="col-md-8 col-sm-8 has-feedback">
-                            <input type="text" class="form-control" maxlength="8"  [(ngModel)]="massUpLoginIdFrm" name="none" autocomplete="off"><span
+                            <input id='endUsePartModelList1' type="text" class="form-control" maxlength="8"  [(ngModel)]="massUpLoginIdFrm" name="none" autocomplete="off"><span
                                 (click)="openLoginIdFindForm('loginIdFrom')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -59,7 +59,7 @@
                             <label class="pull-right" >{{ vari[0].LOGIN_ID }}</label>
                         </div>
                         <div class="col-md-8 col-sm-8 has-feedback">
-                            <input type="text" class="form-control" maxlength="8"  [(ngModel)]="massUpLoginIdTo" name="none" autocomplete="off"><span
+                            <input id='endUsePartModelList2' type="text" class="form-control" maxlength="8"  [(ngModel)]="massUpLoginIdTo" name="none" autocomplete="off"><span
                                 (click)="openLoginIdFindForm('loginIdTo')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -67,10 +67,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                <button id='endUsePartModelListButton2' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                <button id='endUsePartModelListButton3' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
                     (click)="massUpdateClickOk(false, null)">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>

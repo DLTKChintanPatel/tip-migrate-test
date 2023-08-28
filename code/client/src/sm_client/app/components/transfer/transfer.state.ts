@@ -7,6 +7,15 @@ export const transferState: Ng2StateDeclaration = {
   url: "/transfer",
   component: TransferComponent,
   params: {
-    "ncsn":                 null,
+    "state":  null,
+    "module":   null,
+    "query":   null,
+    "casn":   null,
+    "chsn":   null,
+    "amsn":   null,
+    "apqsn":   null,
+    "ncsn":   null,
+    "dmsn":   null,
+    "businessUnit": null
   }
 };

@@ -33,10 +33,6 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
         
         this.commodityCodeMRUValues = this.amCommodityQueryService.getCommodityCodeMRUList();
         this.domain.dispatchEvent('STATE_LOADED');
-        // $("#processCode").val("");
-        // $("#procCodeDesc").val("");
-        this.domain.currentCommodityCodeData.commDesc = "";
-        this.domain.currentCommodityCodeData.commRefNum = "";
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -61,6 +57,7 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
             } else {
                 this.domain.clearCommodityToCommCritDomain();
                 this.domain.setCommodityListForUI(data.commodityCodeList);
+                this.domain.currentCommodityCodeData = this.domain.getCommodityListForUI()[0];
                 this.navToList();
             }
         });

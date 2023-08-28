@@ -15,26 +15,31 @@ export class ExportClassificationListService {
     getListGridColumns(lang : Map<string,string>) {
         let columns : Array<TipGridColumn>= [
             {
+				"id":	'exportClassificationListGrid1',
                 "alignment": 'center',
                 "dataField": 'exportClassification',
                 "caption":   lang['EXPORT_CLASSIFICATION']
             },
             {
+				"id":	'exportClassificationListGrid2',
                 "alignment": 'center',
                 "dataField": 'exportClassificationDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'exportClassificationListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'exportClassificationListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'exportClassificationListGrid5',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',

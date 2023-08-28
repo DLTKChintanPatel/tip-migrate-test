@@ -22,18 +22,19 @@ export class ServerLogMaintenanceService {
     getLogGridColumns(lang: Map<string, string>,self): any {
             let columns : Array<TipGridColumn> = [
                 {
+				"id":	'serverLogMaintenanceGrid1',
                     "alignment":    'left',
                     "dataField":    'module',
                     "caption":      lang["MODULE"],
                     "allowEditing": false,
                 },
                 {
+				"id":	'serverLogMaintenanceGrid2',
                     "alignment":      'left',
                     "dataField":      'logLevel',
                     "caption":        lang["LOGGING_LEVEL"],
                     "allowSorting":   false,
                     "allowFiltering": false,
-                    //"allowSearching": false,
                     "allowEditing":   false,
                     "lookup" : {
                         "dataSource": [
@@ -51,22 +52,13 @@ export class ServerLogMaintenanceService {
                     }
                 },
                 {
+				"id":	'serverLogMaintenanceGrid3',
                     "alignment":    'center',
                     "dataField":    'logButton',
                     "caption":      lang["LOGS"],
-                    "cellTemplate": (cellElement, cellInfo) => {
-                        cellElement = $(cellElement);
-                        $('<a/>').addClass('dx-link')
-                            .text(lang["VIEW_LOG"])
-                            .on('dxclick', () => {
-                                self.getServerLogs(cellInfo.data.moduleKey,
-                                    cellInfo.data.logLevel);
-                            })
-                            .appendTo(cellElement);
-                    },
+                    "cellTemplate": "logButtonEditTemplate",
                     "allowSorting":   false,
                     "allowFiltering": false,
-                    //"allowSearching": false,
                     "allowEditing":   false,
                 },
         ]

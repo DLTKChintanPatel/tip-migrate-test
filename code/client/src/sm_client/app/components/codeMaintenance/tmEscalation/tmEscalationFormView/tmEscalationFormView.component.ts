@@ -119,4 +119,11 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || objectIsEmpty(this.record) || isNullOrEmpty(this.record.skillLevel);
     }
+
+    isStatusInactive() {
+        if (this.domain && this.domain.getCurrentSelectedRecord()) {
+            return this.domain.getCurrentSelectedRecord()["rstatus"] == "I";
+        }
+        return false;
+    }
 }

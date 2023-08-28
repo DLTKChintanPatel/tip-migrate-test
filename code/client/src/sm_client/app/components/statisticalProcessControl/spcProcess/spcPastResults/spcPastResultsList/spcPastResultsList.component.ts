@@ -114,7 +114,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes([0]);
                    // e.component.option();
-                    self.spcPastResultsRowData = e.component.getSelectedRowsData[0];
+                    self.spcPastResultsRowData = e.component.getSelectedRowsData()[0];
                     if (self.spcPastResultsRowData) {
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData;
                         this.domain.sessionAvailable = true;

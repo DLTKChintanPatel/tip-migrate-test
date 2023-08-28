@@ -6,22 +6,22 @@
             <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                    <button id='outToSupplierButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
                         <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <button id='outToSupplierButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
                         <i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                    <button id='outToSupplierButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
                         <i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                    <button id='outToSupplierButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
+                    <button id='outToSupplierButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
                         (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <!-- <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
+                    <!-- <input id='outToSupplier1' (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
                         (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:0')" /> -->
                     <tip-date-field
@@ -44,6 +44,8 @@
             <tip-tree-list
                 [treeListContainer]="domain.treeListContainer"
                 [treeListConfig]="treeListConfig"
+                [treeHelper]="domain.treeHelper"
+                [stateGenericName]="domain.treeListGenericName"
                 [results]="domain.originalTreeListData"
                 [lang]="vari[0]">
             </tip-tree-list>
@@ -118,7 +120,7 @@
                         <label>{{vari[0].SUPPLIER_NAME}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.supplierName"
+                        <input id='outToSupplier2' type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.supplierName"
                             (focus)="helpModalListener(vari[0].SUPPLIER_NAME, 'Supplier_Name', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:5')" >
                     </div>
                 </div>
@@ -136,7 +138,7 @@
                         <label>{{vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                     </div>
                     <div class="col-sm-6 ">
-                        <!-- <input type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateOfShipperDocument"
+                        <!-- <input id='outToSupplier3' type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateOfShipperDocument"
                             (focus)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:7')" > -->
                         <tip-date-field
                             type="datetime"
@@ -154,7 +156,7 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <!-- <input type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateSent" [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
+                        <!-- <input id='outToSupplier4' type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateSent" [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
                             (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:8')" > -->
                         <tip-date-field
                             type="datetime"
@@ -173,7 +175,7 @@
                         <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <!-- <input type="datetime-local" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.dateOfExpectedReturn"
+                        <!-- <input id='outToSupplier5' type="datetime-local" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.dateOfExpectedReturn"
                             (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:9')" > -->
                         <tip-date-field
                             type="datetime"
@@ -191,7 +193,7 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
-            <dx-html-editor #checkOutSupplierCommentsContainer
+            <dx-html-editor id='outToSupplierHTMLEditor1' #checkOutSupplierCommentsContainer
                 [(value)]="domain.outToSupplierInfo.commentsText"
                 [readOnly]='!domain.bySuppCommentEditable'>
             </dx-html-editor>

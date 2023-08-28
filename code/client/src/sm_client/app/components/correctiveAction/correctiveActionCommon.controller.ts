@@ -46,7 +46,7 @@ import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
 import { AcIds } from "../../common/dataservice/domain/AcIds.model";
-import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
@@ -134,6 +134,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -470,8 +471,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     clearCustomDataElementValues(elementIdList?: any) {
         for (let i = 0; i < elementIdList.length; i++) {
             for (let key in this.lookUpUIElementById) {
-                if (elementIdList[i] == this.lookUpUIElementById[key].elementId) {
-                    switch (this.lookUpUIElementById[key].elementType) {
+                if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
+                    switch (this.lookUpUIElementById.get(key).elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -482,8 +483,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                         case 'attachmentbarWithTextarea':
 
                             this.customElementData[elementIdList[i]] = "";
-                            if (this.lookUpUIElementById[key].attachmentSettings) {
-                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            if (this.lookUpUIElementById.get(key).attachmentSettings) {
+                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
                             }
                             break;
                         case 'number':
@@ -912,9 +913,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         var promiseList = [];
         let elementIdList = [];
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
-                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId);
                 }
             }
         }
@@ -1094,6 +1095,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     reassignCa (event: ReassignFindFormReassignEvent) {
+        this.reassignFindForm.unloadComponent();
         let caRecord = this.domain.getCaRecord();
         if (!isNullOrEmpty(caRecord?.caWhoResp) && caRecord?.caWhoResp == event.newWhoResp) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
@@ -1403,7 +1405,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

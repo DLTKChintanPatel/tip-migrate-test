@@ -1,8 +1,7 @@
 // LINT_TAG 9228BBB1F949CB6A2C0043988B000FDA8B3187F956DF7135C1A67A7BBA848532
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmJobTypeFormViewService } from './tmJobTypeFormView.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
@@ -10,6 +9,7 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import lodash from 'lodash';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 
 
 
@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    record: any;
+    record: TmJobCode;
     vari: any[];
     readOnly: boolean;
     segmentRecord: any;
@@ -39,9 +39,10 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.setAccess();
-        this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else if(this.domain.newRecord && !this.record) {
+            this.changeRecordTo(this.getNewTmJobCodeRecord());
         }
 
         if (this.domain.recordEdited) {
@@ -58,7 +59,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
@@ -71,19 +72,54 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
-            this.record = [];
-            this.record = {
-                "businessUnit": this.userData.businessUnit,
-            };
+            this.changeRecordTo(this.getNewTmJobCodeRecord());
         });
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
     }
+
+    getNewTmJobCodeRecord(): TmJobCode {
+        return {
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A',
+            jobCode: "",
+            jobCodeDesc: ""
+        }
+    }
+
+    changeRecordTo(record: TmJobCode) {
+        this.record = lodash.cloneDeep(record);
+        if (this.userData.menuAccessMap.TMfrmTMJobCode575 &&  this.userData.menuAccessMap.TMfrmTMJobCode575.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            this.domain.viewOnly = false;
+        } 
+         else {
+            this.domain.viewOnly = true;
+        }
+    }
+    
     dateToFrmtDateDetailedWithoutAmPmValue(dateValue?: Date) {
         return dateToFrmtDateDetailedWithoutAmPm(dateValue);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

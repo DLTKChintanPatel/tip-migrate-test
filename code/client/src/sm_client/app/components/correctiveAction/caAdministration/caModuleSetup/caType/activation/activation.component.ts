@@ -101,7 +101,7 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
     }
 
     effectivenessChanged() {
-        if (this.domain.currentSelectedRecord.effectivenessValue == 'F' || this.domain.currentSelectedRecord.effectivenessValue == false) {
+        if (this.domain.currentSelectedRecord.effectiveness == 'F' || this.domain.currentSelectedRecord.effectiveness == false) {
             this.domain.currentSelectedRecord.caTypeExt.dfltEffectivenessDays = "";
             this.domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue = "F";
         }
@@ -111,19 +111,19 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
     changedTypeStyle() {
         this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
         if (this.isTypeStyleStandard) {
-            this.domain.currentSelectedRecord.emergencyResponseValue = false;
-            this.domain.currentSelectedRecord.containmentValue = false;
-            this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
-            this.domain.currentSelectedRecord.effectivenessValue = false;
-            this.domain.currentSelectedRecord.mustEnterContainmentTextValue = false;
-            this.domain.currentSelectedRecord.mustEnterEffectivenessTextValue = false;
+            this.domain.currentSelectedRecord.emergencyResponse = "F";
+            this.domain.currentSelectedRecord.containment = "F";
+            this.domain.currentSelectedRecord.useRiskAssessment = "F";
+            this.domain.currentSelectedRecord.effectiveness = "F";
+            this.domain.currentSelectedRecord.mustEnterContainmentText = "F";
+            this.domain.currentSelectedRecord.mustEnterEffectivenessText = "F";
         } else {
-            this.domain.currentSelectedRecord.emergencyResponseValue = true;
-            this.domain.currentSelectedRecord.containmentValue = true;
-            this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
-            this.domain.currentSelectedRecord.effectivenessValue = true;
-            this.domain.currentSelectedRecord.mustEnterContainmentTextValue = false;
-            this.domain.currentSelectedRecord.mustEnterEffectivenessTextValue = false;
+            this.domain.currentSelectedRecord.emergencyResponse = "T";
+            this.domain.currentSelectedRecord.containment = "T";
+            this.domain.currentSelectedRecord.useRiskAssessment = "F";
+            this.domain.currentSelectedRecord.effectiveness = "T";
+            this.domain.currentSelectedRecord.mustEnterContainmentText = "F";
+            this.domain.currentSelectedRecord.mustEnterEffectivenessText = "F";
         }
         this.dataModified();
     }

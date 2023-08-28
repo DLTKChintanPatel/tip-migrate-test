@@ -4,30 +4,30 @@
         <div class="row col-sm-12">
             <div class="form-group col-md-4">
                 <label>{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')"/>
+                <input id='ipMainIdent1' type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')"/>
             </div>
             <div class="form-group  col-md-4">
                 <label>{{vari[0].REVISED_BY}}</label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')"/>
+                        <input id='ipMainIdent2' type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')"/>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(domain.inspectDetails.ipRec.whoModified, vari[0].REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
             </div>
             <div class="form-group col-md-2">
                 <label>{{vari[0].REVISION}}</label>
-                <input type="number" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.revision" (focus)="helpModalListener(vari[0].REVISION, 'Revision')"/>
+                <input id='ipMainIdent3' type="number" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.revision" (focus)="helpModalListener(vari[0].REVISION, 'Revision')"/>
             </div>
             <div class="form-group col-md-2">
-                <button class="btn btn-md btn-primary"  attr.title="{{vari[0].AUDIT_TRAIL}}" 
+                <button id='ipMainIdentButton1' class="btn btn-md btn-primary"  attr.title="{{vari[0].AUDIT_TRAIL}}" 
                         [disabled]="domain.createIP" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"  
                         (click)="showAuditTrail()" style="margin-top:25px">{{vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" (click)="inpspectionIdentProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
+                <button id='ipMainIdentButton2' class="btn btn-md btn-primary" (click)="inpspectionIdentProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
             </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">
@@ -62,7 +62,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='ipMainIdentButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -76,8 +76,8 @@
                 {{ipInspectYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='ipMainIdentButton4' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='ipMainIdentButton5' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -98,10 +98,10 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.readOnly || processCodeEditing" (click)="openProcessCodeGridFindForm()">
+                            <button id='ipMainIdentButton6' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.readOnly || processCodeEditing" (click)="openProcessCodeGridFindForm()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.readOnly || processCodeEditing" (click)="removeProcessCode()">
+                            <button id='ipMainIdentButton7' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.readOnly || processCodeEditing" (click)="removeProcessCode()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
                         </div>
@@ -116,7 +116,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [disabled]="processCodeEditing" data-dismiss="modal" >{{vari[0].OK}}</button>
+                <button id='ipMainIdentButton8' type="button" class="btn btn-primary" [disabled]="processCodeEditing" data-dismiss="modal" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -140,7 +140,7 @@
 <tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)" ></tip-supplier-find-form>
 <tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)" ></tip-fracas-identifier-find-form>
 <tip-part-criticality-find-form [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)" ></tip-part-criticality-find-form>
-<tip-opertaion-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="lookUpParams" (onOkClicked)="selectOperationFind($event)"></tip-opertaion-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="lookUpParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 

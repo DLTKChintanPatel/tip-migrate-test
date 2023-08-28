@@ -1,7 +1,7 @@
 // LINT_TAG 2DE7D402E38527046F2B2576416EE3D437816A65C6FE66D15067C6D899A9F0B2
 'use strict';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AcSecurityGroupGtTypeRelService } from './acSecurityGroupGtTypeRel.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
@@ -20,12 +20,13 @@ import { GtTypeRequestDTO } from '../../../../../../common/dataservice/dto/gtTyp
 import { GtStockRoomRequestDTO } from '../../../../../../common/dataservice/dto/gtStockRoomRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { AcGtAccess } from '../../../../../../common/dataservice/domain/acGtAccess.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'ac-security-group-gt-type-rel',
     templateUrl: './acSecurityGroupGtTypeRel.html',
 })
-export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: AcSecurityGroupDomain;
     acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService;
     angularDataService: AngularDataService;
@@ -62,17 +63,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs();
-        if (this.domain.currentSelectedRecord) {
-            this.loadSecGrpToGtTypeRelationGridData();
-        }
         this.gtypeList = [];
-        let promise1 = this.getGtTypeList();
-        let promise2 = this.getStockRoomList();
-        Promise.all( [ promise1, promise2 ] ).then( () => {
-            this.gridListConfig = this.getListGridConfigs();
-            this.secGrpToGtTypeGridComponent.getGridInstance().refresh();
-        } );
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
@@ -102,10 +93,11 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             }
         });
        
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
+        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
             if (self.relationDataEdited) {
                 let warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             }
         });
         
@@ -117,6 +109,18 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
 
     ngOnInit(): void {
         super.onInit();
+    }
+
+    ngAfterViewInit(): void {
+        if (this.domain.currentSelectedRecord) {
+            this.loadSecGrpToGtTypeRelationGridData();
+        }
+        let promise1 = this.getGtTypeList();
+        let promise2 = this.getStockRoomList();
+        Promise.all( [ promise1, promise2 ] ).then( () => {
+            this.gridListConfig = this.getListGridConfigs();
+            this.secGrpToGtTypeGridComponent.getGridInstance().refresh();
+        } );
     }
 
 
@@ -476,32 +480,32 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params: GtTypeRequestDTO= {
             "businessUnit": this.userData.businessUnit
         };
-        return this.angularDataService.getGTTypeList(params)
-            .subscribe( result => {
-                $log.info( 'Received: ', result );
-                if ( result.message ) {
-                    let warningMessage = result.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.gtypeList = result.gtTypeList;
-                }
-            } );
+         return firstValueFrom(this.angularDataService.getGTTypeList(params))
+        .then( result => {
+            $log.info( 'Received: ', result );
+            if ( result.message ) {
+                let warningMessage = result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gtypeList = result.gtTypeList;
+            }
+        } );
     }
 
     getStockRoomList() {
         let params:GtStockRoomRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return this.angularDataService.listStockRoom(params)
-            .subscribe( result => {
-                $log.info( 'Received: ', result );
-                if ( result.message ) {
-                    let warningMessage = result.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.stockRoomList = result.gtStockRoomList;
-                }
-            } );
+        return firstValueFrom(this.angularDataService.listStockRoom(params))
+        .then( result => {
+            $log.info( 'Received: ', result );
+            if ( result.message ) {
+                let warningMessage = result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.stockRoomList = result.gtStockRoomList;
+            }
+        } );
     }
 
     setParamOnError() {

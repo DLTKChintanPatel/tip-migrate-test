@@ -191,7 +191,10 @@ export class TipDxListHelper {
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk) {
-            this.angularDataService.deleteGridLayoutCofig(this.selectedLayoutConfig.configPk).subscribe(result => {
+            const params = {
+                "gUserSettingsPk": this.selectedLayoutConfig.configPk
+            };
+            this.angularDataService.deleteGridLayoutCofig(params).subscribe(result => {
                 if (!result.message) {
                     this.configList = this.configList.filter((el) => {
                         return el.value !== this.selectedLayoutConfig.configPk;

@@ -30,6 +30,7 @@ import { WorkOrderApprovalValidationRequestDTO } from "src/sm_client/app/common/
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../enums-angular";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 
 
 @Component({
@@ -51,6 +52,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @Input() viewOnly: boolean;
     @Input() fromMdWorkOrder: string;
     @Input() parentVm: any;
+    @Input() moduleName: any;
 
     gaApprovalsgridCanEdit: boolean;
     screenName: string;
@@ -75,9 +77,9 @@ export class GenericApprovalComponent extends BaseComponentController implements
     checkLoginId: boolean;
     ApprUserName: string;
     ApprPassword: string;
-    updatecommentsAttachComponent: TipAttachmentBarComponent;
     addApprovalGrp: boolean;
     gaApprovalsGridHelper: GridHelper;
+    attachGrp: number;
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
@@ -85,7 +87,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     @ViewChild(GridComponent) gaApprovalsGridComponent: GridComponent;
-    @ViewChild("approvalAttachment") approvalAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild("updateAttachment") updatecommentsAttachComponent: TipAttachmentBarComponent;
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("approvalEditor") approvalEditor : DxHtmlEditorComponent;
     @ViewChild("approvalCommentsEditor") approvalCommentsEditor : DxHtmlEditorComponent;
@@ -131,10 +133,12 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.gaApprovalsgridCanEdit = false;
     
 
-        this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;;
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;
  
         this.getSfeSetup();
         this.activate();
+       
     }
 
 
@@ -162,7 +166,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         }
         super.activate();
         if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
-            if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS") ) {
+            if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS" || this.planItem == "WORK ORDER") ) {
                 let params: MfgPlanApplyRoutingStepsRequestDTO = {
                     "planNumber":   this.planNumber,
                     "planRevision": this.planRevision,
@@ -176,63 +180,16 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                 });
             }
-            this.commentsAttachSettings = {
-                "isViewOnly":          true,
-                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-                "viewingDoc":          false
-            };
-
-            this.updatecommentsAttachSettings = {
-                "isViewOnly":          false,
-                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
-                "canInsertAttachment": true,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-                "viewingDoc":          false
-            };
+            
             this.memoText = "";
-            this.setupAttachBars(this.commentsAttachSettings);
-            this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
         } else {
-            this.commentsAttachSettings = {
-                "isViewOnly":          this.viewOnly,
-                "moduleType":          'G',
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
-            };
-
-            this.updatecommentsAttachSettings = {
-                "isViewOnly":          false,
-                "moduleType":          'G',
-                "canInsertAttachment": true,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
-            };
-            this.memoText = "";
-            this.setupAttachBars(this.commentsAttachSettings);
-            this.setupAttachBars(this.updatecommentsAttachSettings);
+          
             this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
         }
+
+        this.setAttachmentBars();
 
         this.dateCompleted = null;
         this.whoCompleted = null;
@@ -249,6 +206,65 @@ export class GenericApprovalComponent extends BaseComponentController implements
             }
         }
     }
+
+    setAttachmentBars() {
+        if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
+            this.commentsAttachSettings = {
+                "isViewOnly":          true,
+                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+                "viewingDoc":          false
+            };
+    
+            this.updatecommentsAttachSettings = {
+                "isViewOnly":          false,
+                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
+                "canInsertAttachment": true,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+                "viewingDoc":          false
+            };
+            this.attachGrp = this.parentObject.attachGrpAppr;
+        
+        } else {
+            this.commentsAttachSettings = {
+                "isViewOnly":          this.viewOnly,
+                "moduleType":          'G',
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            };
+    
+            this.updatecommentsAttachSettings = {
+                "isViewOnly":          false,
+                "moduleType":          'G',
+                "canInsertAttachment": true,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            }
+            this.attachGrp = 0;
+        }
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
+    }
+
+  
 
     isViewOnly(): boolean {
         return this.viewOnly || objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
@@ -323,9 +339,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                 }
             }
-            if ((this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
-                this.initDragging( e.element );
-            }
+        };
+        gridConfig.rowDragging = {
+            allowReordering: (this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly()),
+            onReorder: this.handleReorder.bind(this),
+            showDragIcons: false
         };
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'rowPrepared', e );
@@ -472,50 +490,75 @@ export class GenericApprovalComponent extends BaseComponentController implements
         });
     }
 
-    initDragging ( $gridElement: any): void {
-        $gridElement.find( '.myRow' ).draggable( {
-            "cursor": "move",
-            "helper": 'clone',
-            "start":   ( event, ui ) => {
-                var $originalRow = $( this ),
-                    $clonedRow = ui.helper;
-                var $originalRowCells = $originalRow.children(),
-                    $clonedRowCells = $clonedRow.children();
-                for ( var i = 0; i < $originalRowCells.length; i++ ) {
-                    $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
-                }
-                $clonedRow
-                    .width( $originalRow.width() )
-                    .addClass( 'drag-helper' );
+    // initDragging ( $gridElement: any): void {
+    //     $gridElement.find( '.myRow' ).draggable( {
+    //         "cursor": "move",
+    //         "helper": 'clone',
+    //         "start":   ( event, ui ) => {
+    //             var $originalRow = $( this ),
+    //                 $clonedRow = ui.helper;
+    //             var $originalRowCells = $originalRow.children(),
+    //                 $clonedRowCells = $clonedRow.children();
+    //             for ( var i = 0; i < $originalRowCells.length; i++ ) {
+    //                 $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
+    //             }
+    //             $clonedRow
+    //                 .width( $originalRow.width() )
+    //                 .addClass( 'drag-helper' );
+    //         }
+    //     } );
+    //     $gridElement.find( '.myRow' ).droppable( {
+    //         "drop":  ( event, ui ) => {
+    //             let draggingRowKey = ui.draggable.data( "keyValue" );
+    //             let targetRowKey = $( event.target ).data( "keyValue" );
+    //             let draggingIndex = null;
+    //             let targetIndex = null;
+    //             draggingIndex = this.gaApprovalsGridData.indexOf( draggingRowKey );
+    //             targetIndex = this.gaApprovalsGridData.indexOf( targetRowKey );
+    //             let draggingSequence = null;
+    //             let targetSequence = null;
+    //             draggingSequence = draggingRowKey.asmntOrder;
+    //             targetSequence = targetRowKey.asmntOrder;
+    //             var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+    //             var moveTo = lodash.cloneDeep( this.gaApprovalsGridData[targetIndex] );
+    //             for ( var dataIndex = 0; dataIndex < this.gaApprovalsGridData.length; dataIndex++ ) {
+    //                 if ( ( this.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( this.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
+    //                     this.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
+    //                 }
+    //             }
+    //             this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+    //             this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+    //             this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
+    //             $gridElement.dxDataGrid( "instance" ).refresh();
+    //             $gridElement.dxDataGrid( "instance" ).repaint();
+    //             this.sortApprovals();
+    //         }
+    //     } );
+    // }
+
+    handleReorder(e: RowDraggingReorderEvent) {
+        const visibleRows = e.component.getVisibleRows();
+        const targetIndex = this.gaApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex = this.gaApprovalsGridData.indexOf(e.itemData);
+        const draggingRowKey = this.gaApprovalsGridData[draggingIndex];
+        const targetRowKey = this.gaApprovalsGridData[targetIndex];
+        let draggingSequence = draggingRowKey.asmntOrder;
+        let targetSequence = targetRowKey.asmntOrder;
+        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+        let moveTo = lodash.cloneDeep( targetRowKey );
+        this.gaApprovalsGridData.forEach(row => {
+            if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
+                row.asmntOrder += draggingDirection;
             }
-        } );
-        $gridElement.find( '.myRow' ).droppable( {
-            "drop":  ( event, ui ) => {
-                let draggingRowKey = ui.draggable.data( "keyValue" );
-                let targetRowKey = $( event.target ).data( "keyValue" );
-                let draggingIndex = null;
-                let targetIndex = null;
-                draggingIndex = this.gaApprovalsGridData.indexOf( draggingRowKey );
-                targetIndex = this.gaApprovalsGridData.indexOf( targetRowKey );
-                let draggingSequence = null;
-                let targetSequence = null;
-                draggingSequence = draggingRowKey.asmntOrder;
-                targetSequence = targetRowKey.asmntOrder;
-                var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-                var moveTo = lodash.cloneDeep( this.gaApprovalsGridData[targetIndex] );
-                for ( var dataIndex = 0; dataIndex < this.gaApprovalsGridData.length; dataIndex++ ) {
-                    if ( ( this.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( this.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
-                        this.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
-                    }
-                }
-                this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-                this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-                this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
-                $gridElement.dxDataGrid( "instance" ).refresh();
-                $gridElement.dxDataGrid( "instance" ).repaint();
-                this.sortApprovals();
-            }
-        } );
+        });
+        this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+        this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+        this.gaApprovalsGridData.splice(draggingIndex, 1);
+        this.gaApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+        this.gaApprovalsGridComponent.getGridInstance().refresh();
+        this.gaApprovalsGridComponent.getGridInstance().repaint();
+        this.sortApprovals();
+        
     }
 
     showWarningMessage(message: string): void {
@@ -526,7 +569,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowData.approvedBy
+            "responsibleForAppr": this.selectedRowData.approvedBy,
+            "moduleName":         this.moduleName
         };
         this.gaApprovalsService.validateApprovedGrp(params)
             .subscribe(data => {
@@ -719,7 +763,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     saveComments (): void {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.updatecommentsAttachComponent]).then(() => {
+        this.parentObject.attachGrpAppr = this.attachGrp;
+        TipAttachmentBarComponent.saveAttachmentBars([ this.updatecommentsAttachComponent ]).then(() => {
             let params: SavePlanApprovalCommentsRequestDTO = {
                 "approvalDescription": this.memoTextModal,
                 "planItem":            this.planItem,
@@ -753,12 +798,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
     clearComments(): void {
         TipAttachmentBarComponent.cancelAttachmentBars([ this.updatecommentsAttachComponent ]).then(() => {
             this.memoTextModal = this.memoText;
+            this.setAttachmentBars();
         });
     }
 
     saveCommentAttachments ( attachmentGrp: number ): void {
         this.commentsAttachSettings.attachmentGrp = attachmentGrp;
-        this.parentObject.attachGrpAppr = attachmentGrp;
+        this.attachGrp = attachmentGrp;
     }
 
     sortApprovals (): void {

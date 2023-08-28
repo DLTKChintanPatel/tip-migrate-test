@@ -518,6 +518,12 @@ export class NcListService {
                 "dataField": 'ncModelNumber',
                 "dataType":  'string',
                 "caption":   lang["NC_MODEL_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncHold',
+                "dataType":  'string',
+                "caption":   lang["NC_ON_HOLD"]
             }
         ];
         return columns;

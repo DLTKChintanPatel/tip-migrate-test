@@ -76,6 +76,10 @@ export class OperationFindFormComponent implements OnInit {
        this.methodTypes.push(item);
     }
 
+    hasMethodTypeId(id: string) {
+        return this.methodTypes.some(type => type.id === id);
+    }
+
     setup () {
         // this.saveQueryFindForm.initializeFindFormSaveQuery("findForm");
         this.userData = this.angularDataService.getUser()?.getUserData();
@@ -110,9 +114,31 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm.opControlOsp = undefined;
         this.fixedPlanNumber = this.lookupParams?.fixedPlanNumber;
 
+
         this.disableAllAppliesToFields = this.lookupParams?.disableAllAppliesToFields && this.lookupParams?.disableAllAppliesToFields == "T" ? true : false;
         if (this.lookupParams?.allowGrpOpCompletion) {
             this.findForm.allowGrpOpCompletion = this.lookupParams?.allowGrpOpCompletion;
+        }
+    }
+
+    setAppliesToTrue(appliesTo: AppliesToType) {
+        if (this.lookupParams.appliesTo == null) {
+            this.lookupParams.appliesTo = [];
+        }
+        this.lookupParams.appliesTo.push(appliesTo);
+    }
+
+    setAppliesToValue(appliesTo: AppliesToType, value: boolean | undefined) {
+        if (this.lookupParams.appliesToValuMap == null) {
+            this.lookupParams.appliesToValuMap = new Map();
+        }
+        this.lookupParams.appliesToValuMap.set(appliesTo, value);
+    }
+
+    setOperationMethod(operationMethodId: string) {
+        if (this.hasMethodTypeId(operationMethodId)) {
+            this.lookupParams.operationMethodId = operationMethodId;
+            this.findForm.launchExternalType = this.lookupParams.operationMethodId;
         }
     }
 
@@ -132,7 +158,15 @@ export class OperationFindFormComponent implements OnInit {
             this.findForm.appliesToTc = false;
             this.findForm.appliesToNc = false;
             this.findForm.appliesToMfg = false;
-        } else {
+        } else if(this.lookupParams?.unsetAll && this.lookupParams?.internalCustSerialNumRelQuery == 'T'){
+            this.fixedAppliesTo = undefined;
+            this.findForm.appliesToIp = undefined;
+            this.findForm.appliesToRouting = undefined;
+            this.findForm.appliesToTc = undefined;
+            this.findForm.appliesToNc = undefined;
+            this.findForm.appliesToMfg = undefined;
+        }
+        else {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = undefined;
             this.findForm.appliesToRouting = undefined;
@@ -140,6 +174,24 @@ export class OperationFindFormComponent implements OnInit {
             this.findForm.appliesToTc = false;
             this.findForm.appliesToNc = undefined;
             this.findForm.appliesToMfg = undefined;
+        }
+        if (this.lookupParams?.appliesToValuMap) {
+            this.fixedAppliesTo = true;
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_IP")) {
+                this.findForm.appliesToIp = this.lookupParams.appliesToValuMap.get("APPLIES_TO_IP");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_ROUTING")) {
+                this.findForm.appliesToRouting = this.lookupParams.appliesToValuMap.get("APPLIES_TO_ROUTING");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_TC")) {
+                this.findForm.appliesToTc = this.lookupParams.appliesToValuMap.get("APPLIES_TO_TC");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_NC")) {
+                this.findForm.appliesToNc = this.lookupParams.appliesToValuMap.get("APPLIES_TO_NC");
+            }
+            if (this.lookupParams.appliesToValuMap.has("APPLIES_TO_MFG")) {
+                this.findForm.appliesToMfg = this.lookupParams.appliesToValuMap.get("APPLIES_TO_MFG");
+            }
         }
     }
 
@@ -373,6 +425,7 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm = {};
         this.gridInfo.gridData = [];
         this.setAppliesToCheckbox();
+        this.setOperationMethod(this.lookupParams.operationMethodId);
         this.findForm.planNumber = this.lookupParams.planNumber;
         if (this.lookupParams.allowGrpOpCompletion) {
             this.findForm.allowGrpOpCompletion = this.lookupParams.allowGrpOpCompletion;
@@ -438,5 +491,7 @@ type FindFormDataType = {
     allowGrpOpCompletion?: string;
     launchExternalTypeList? : string[]
 }
+
+type AppliesToType = "APPLIES_TO_IP" | "APPLIES_TO_ROUTING" |"APPLIES_TO_TC" |"APPLIES_TO_NC" |"APPLIES_TO_MFG";
 
 export type OperationFindFormEvent = GOperation[];

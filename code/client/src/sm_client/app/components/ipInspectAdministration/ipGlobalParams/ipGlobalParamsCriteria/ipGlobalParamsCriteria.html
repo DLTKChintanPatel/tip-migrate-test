@@ -9,7 +9,7 @@
                         <label style="float: right;">{{vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqCritApproval"
+                        <input id='ipGlobalParamsCriteria1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqCritApproval"
                         [disabled]="!domain.setScreenAccess()"
                         (focus)="helpModalListener(vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:0')" />
                     </div>
@@ -19,7 +19,7 @@
                         <label style="float: right;">{{vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input  type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"   (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqApprovalDiff"
+                        <input id='ipGlobalParamsCriteria2'  type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"   (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqApprovalDiff"
                         [disabled]="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()"
                         (focus)="helpModalListener(vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:1')" />
                     </div>
@@ -29,7 +29,7 @@
                         <label style="float: right;">{{vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 has-feedback">
-                        <input type="text" maxlength="8" class="form-control"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.approvalGroup"
+                        <input id='ipGlobalParamsCriteria3' type="text" maxlength="8" class="form-control"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.approvalGroup"
                         [disabled]="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:2')" >
                         <span [hidden] ="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()" (click)="domain.setScreenAccess() && openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -43,7 +43,7 @@
                         <label style="float: right;">{{vari[0].REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqNewCritReadyAppr"
+                        <input id='ipGlobalParamsCriteria4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.reqNewCritReadyAppr"
                         [disabled]="domain.selectedListRow.reqCritApproval =='F' || !domain.setScreenAccess()"
                         (focus)="helpModalListener(vari[0].REQUIRE_NEW_CRITERIA_TO_BE_SET_TO_READY_FOR_APPROVAL, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:3')" />
                     </div>
@@ -54,7 +54,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div><label>
-                        <input type="checkbox" [disabled]="!domain.setScreenAccess()" 
+                        <input id='ipGlobalParamsCriteria5' type="checkbox" [disabled]="!domain.setScreenAccess()" 
                             tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.autoExpCritInstr" (focus)="helpModalListener(vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS_IF_THEY_ARE_LARGER_THAN_THE_INSTRUCTION_TEXT_AREA, 'Auto_Expand_Criteria_Instructions', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:4')" />
                         {{vari[0].AUTO_EXPAND_CRITERIA_INSTRUCTIONS}}</label>
                     </div>

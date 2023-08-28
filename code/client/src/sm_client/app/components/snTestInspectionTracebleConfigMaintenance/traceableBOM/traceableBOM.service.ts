@@ -90,11 +90,11 @@ export class TraceableBOMService {
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
             },
-            {
+            /* {
                 "alignment": 'center',
                 "dataField": 'ulPartNumber',
                 "caption":   lang.OPERATION_CODE
-            },
+            }, */
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',

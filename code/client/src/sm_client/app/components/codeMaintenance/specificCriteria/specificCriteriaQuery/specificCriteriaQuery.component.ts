@@ -136,9 +136,8 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.ipCriteriaList;
-                    this.domain.originalGridData.forEach(item => {
-                        this.convertDataForUI(item);
-                    });
+                    // TWJ-10582 Backend already converts UTC times. convertDataForUI method again converts dates to client's time zone. Removed this code to prevent double conversion.
+                    // this.domain.originalGridData.forEach(item =>  this.convertDataForUI(item));
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.record = {};
@@ -150,6 +149,8 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     openOperationFind(target: string) {
         this.findFormTarget = target;
         this.operationFindForm.loadComponent().then(component => {
+            component.setAppliesToTrue('APPLIES_TO_IP');
+            component.setOperationMethod('I');
             component.showFindForm(false);
         });
     }

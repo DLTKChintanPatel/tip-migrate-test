@@ -13,6 +13,7 @@ import { traceableBOMState } from "./traceableBOM.state";
 import { TraceableBOMLowerRelModule } from "./traceableBOMLowerRel/traceableBOMLowerRel.module";
 import { TraceableBOMQueryModule } from "./traceableBOMQuery/traceableBOMQuery.module";
 import { TraceableBOMUpperListModule } from "./tracedableBOMUpperList/traceableBOMUpperList.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 
@@ -30,6 +31,7 @@ import { TraceableBOMUpperListModule } from "./tracedableBOMUpperList/traceableB
         TraceableBOMQueryModule,
         TraceableBOMUpperListModule,
         TraceableBOMLowerRelModule,
+        TipAttributeDirectivesModule,
         GridModule,
         UIRouterModule.forChild({
             states: [

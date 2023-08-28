@@ -871,7 +871,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     isReassignEnabled(): boolean {
-        return this.domain.getReassignEnabled();
+        return this.domain.getReassignEnabled() && !this.isEditingRecord();
     }
 
     reassignChPrompt(): void {
@@ -906,42 +906,9 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     cancelReassignModal(): void {
+        this.domain.reassignFindFormComponent.unloadComponent();
         this.unlockCh(this.chRecord.chsn, false);
     }
-
-    reassignCh(event: ReassignFindFormReassignEvent): void {
-        let chWhoResp: string = lodash.get(this, "chRecord.chWhoResp", null);
-        let chsn: number = lodash.get(this, "chRecord.chsn", null);
-        if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {
-            this.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), MESSAGE_DIALOG_BOX.OK);
-            this.unlockCh(this.chRecord.chsn, false);
-        } else if (chsn) {
-            let params: ReassignChRequestDTO = {
-                "businessUnit":      this.userData.businessUnit,
-                "chsn":              this.chRecord.chsn,
-                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
-                "newChWhoResp":      event.newWhoResp,
-                "ccLoginId":         event.ccLoginId
-            };
-            this.complainthandlingservice.reassignCh(params).subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    // this.updateChRecordFieldAfterReassign(data.chRecord);
-                    this.domain.chData.chRecord = data.chRecord;
-                    this.setHeaderInfo(data.chRecord);
-                    this.warningMessage = this.getVariMessage("CH_REASSIGNED_TO") + " " + data.chRecord.ChWhoResp;
-                    this.domain.dispatchEvent("CH_RECORD_CHANGED");
-                }
-                this.unlockCh(this.chRecord.chsn, false);
-            });
-        } else {
-            this.messageDialogBoxService.show(this.getVariMessage("SAVE_CH_FIRST"), MESSAGE_DIALOG_BOX.OK);
-            this.unlockCh(this.chRecord.chsn, false);
-        }
-    }
-
-    
 
     fullScreenModal():  void {
         if (angular.element('#pageContent').hasClass("no-margin")) {
@@ -981,7 +948,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     checkClockOn(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                 $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {
                     this.getClockState();

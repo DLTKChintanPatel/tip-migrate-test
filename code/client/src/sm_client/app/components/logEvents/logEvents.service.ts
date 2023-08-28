@@ -45,24 +45,28 @@ export class LogEventsService {
     getIntervalControlListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'logEventsGrid1',
                 "alignment": 'center',
                 "dataField": 'controlType',
                 "dataType": 'string',
                 "caption": lang['CONTROL_TYPE'],
             },
             {
+				"id":	'logEventsGrid2',
                 "alignment": 'center',
                 "dataField": 'interval',
                 "dataType": 'number',
                 "caption": lang['INTERVAL']
             },
             {
+				"id":	'logEventsGrid3',
                 "alignment": 'center',
                 "dataField": 'warnAt',
                 "dataType": 'number',
                 "caption": lang['WARN_AT']
             },
             {
+				"id":	'logEventsGrid4',
                 "alignment": 'center',
                 "dataField": 'lifeLimited',
                 "dataType": 'boolean',
@@ -90,12 +94,14 @@ export class LogEventsService {
     getEventTypeListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'logEventsGrid5',
                 "alignment": 'center',
                 "dataField": 'eventType',
                 "dataType": 'string',
                 "caption": lang['EVENT_TYPE']
             },
             {
+				"id":	'logEventsGrid6',
                 "alignment": 'center',
                 "dataField": 'description',
                 "dataType": 'string',

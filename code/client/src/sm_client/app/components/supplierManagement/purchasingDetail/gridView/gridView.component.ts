@@ -146,11 +146,12 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                     if ( keys.length == 0 && (!self.purchasingDetailService.origPoLine || lodash.isEqual(self.purchasingDetailService.origPoLine, {}))) {
                         self.purchasingDetailService.opLineIndex = 0;
                         self.purchasingDetailService.origPoLine = self.purchasingDetailService.sortedFilteredGpoLineList[0];
+                        e.component.selectRowsByIndexes([0]);
                         self.selectPOLine(self.purchasingDetailService.origPoLine);
                     } else {
                         self.purchasingDetailService.opLineIndex = self.purchasingDetailService.sortedFilteredGpoLineList.findIndex((row) => self.purchasingDetailService.origPoLine && row.riPoLineItemPk == self.purchasingDetailService.origPoLine.riPoLineItemPk);
+                        self.changeSelectedRow();
                     }
-                    self.changeSelectedRow();
                 }
                 self.purchasingDetailService.anyPurchaseOrders = true;
                 let newFilter = e.component.getCombinedFilter();
@@ -325,11 +326,13 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     changeSelectedRow(){
         let dataGrid = this.dataGrid.getGridInstance();
         this.purchasingDetailService.origPoLine = this.purchasingDetailService.sortedFilteredGpoLineList[this.purchasingDetailService.opLineIndex];
-        dataGrid.selectRows(this.purchasingDetailService.origPoLine, false);
-        this.updateHeaderSection(this.purchasingDetailService.origPoLine);
-        setTimeout(() => {
-            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.purchasingDetailService.opLineIndex, this.purchasingDetailService.origPoLine);
-        }, 800);
+        if (this.purchasingDetailService.origPoLine) {
+            dataGrid.selectRows(this.purchasingDetailService.origPoLine, false);
+            this.updateHeaderSection(this.purchasingDetailService.origPoLine);
+            setTimeout(() => {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.purchasingDetailService.opLineIndex, this.purchasingDetailService.origPoLine);
+            }, 800);
+        }
     }
 
     clearGridSelection() {

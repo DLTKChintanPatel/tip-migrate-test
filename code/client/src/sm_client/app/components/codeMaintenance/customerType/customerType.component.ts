@@ -1,7 +1,6 @@
 // LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
@@ -48,8 +47,6 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
                 this.domain.clear();
             }
 
-            this.setAccess();
-
     }
 
     ngOnInit(): void {
@@ -58,14 +55,6 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    setAccess() {
-        if (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.isScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-        }
     }
 
     prevRecord() {
@@ -109,7 +98,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     }
 
     disableDelete() {
-        return this.domain.recordEdited || this.domain.isScreenReadOnly;
+        return this.domain.recordEdited || this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     disableSaveOrCancel() {
@@ -122,7 +111,6 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.setAccess();
         this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
     }
 

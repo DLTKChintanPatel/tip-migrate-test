@@ -18,4 +18,5 @@ export interface TCMInventoryPartResponseDTO extends BaseDTO {
     coolerLifeWarningMinutes?: number;
     lifeLimitDays?: number;
     itemMasterUom?: string;
+    shelfLifeCalcDateType?: string;
 }

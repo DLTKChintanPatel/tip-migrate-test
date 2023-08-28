@@ -7,7 +7,7 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <button class="btn btn-sm btn-primary pull-right" type="button" name="button" [disabled]="readOnly || !record.casn" (click)="confirmVoid()">{{vari[0].VOID_CORRECTIVE_ACTION}}</button>
+        <button id='caVoidFormViewButton1' class="btn btn-sm btn-primary pull-right" type="button" name="button" [disabled]="readOnly || !record.casn" (click)="confirmVoid()">{{vari[0].VOID_CORRECTIVE_ACTION}}</button>
     </div>
 </tip-code-maintenance-form-view>
 
@@ -20,7 +20,7 @@
                 </h5>
             </div>
             <div class="modal-body">
-                <dx-html-editor #commentsTextBox [(value)]="commentsText">
+                <dx-html-editor id='caVoidFormViewHTMLEditor1' #commentsTextBox [(value)]="record.voidComment">
                 </dx-html-editor>
                 <tip-attachment-bar #attachmentsComponent
                         [vari]="vari"
@@ -29,8 +29,8 @@
                 </tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  [attr.title]="vari[0].CANCEL" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
+                <button id='caVoidFormViewButton2' type="button" class="btn btn-default"  [attr.title]="vari[0].CANCEL" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
+                <button id='caVoidFormViewButton3' type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -21,6 +21,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 @Component({
 	selector: 'nc-type-setup-nc-type-list',
 	templateUrl: './ncTypeSetupNcTypeList.html'
@@ -38,6 +39,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     angularDataService: AngularDataService;
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     ncTypeListGridData: NcTypeListResponseDTO[];
     ncTypeListGridConfig: TipGridConfig<any>;
@@ -75,7 +77,12 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain)
         )
-        this.getNcTypeList();
+        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 &&
+            this.domain.ncTypeListGridData[0].businessUnit != this.userData.businessUnit) {
+            this.getNcTypeList(true);
+        } else {
+            this.getNcTypeList();
+        }
     }
 
     ngOnDestroy(): void {
@@ -197,5 +204,9 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         } else {
             return Promise.resolve([]);
         }
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('NC', businessUnit, selectedModuleType);
     }
 }

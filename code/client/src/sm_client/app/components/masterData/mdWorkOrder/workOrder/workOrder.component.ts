@@ -420,14 +420,14 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
     checkViewOnlyState(): void {
         this.viewOnlyState = this.domain.screenIsViewOnly ||
-            (objectIsEmpty(this.workOrderData) &&
-            this.workOrderData.businessUnit &&
-            this.workOrderData.businessUnit != this.userData.businessUnit) ||
+            objectIsEmpty(this.workOrderData) ||
+            (this.workOrderData.businessUnit &&
+                this.workOrderData.businessUnit != this.userData.businessUnit) ||
             this.checkWorkOrderCancelled(this.workOrderData);
 
         this.woStatusReadOnly = this.domain.screenIsViewOnly ||
-            (this.objectIsEmpty(this.workOrderData) &&
-                this.workOrderData.businessUnit &&
+            objectIsEmpty(this.workOrderData) ||
+            (this.workOrderData.businessUnit &&
                 this.workOrderData.businessUnit != this.userData.businessUnit);
 
         if (!this.domain.active && !this.domain.newRecord) {

@@ -68,18 +68,30 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if ( idx >= 0 ) {
-                        this.domain.originalGridData.splice(idx, 1);
-                        if (this.domain.gridDataResults.length > 0) {
-                            this.domain.currentRecordIndex = 0;
-                            this.setRecord(this.domain.gridDataResults[0]);
-                        } else {
-                            this.domain.currentRecordIndex = -1;
-                            this.domain.currentSelectedRecord = {};
-                        }
-                    }
+                    this.removeFromGrid();
                 }
             });
+    }
+
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.gridDataResults.length > 0) {
+            this.domain.gridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.domain.dispatchEvent('DELETE_RECORD');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToListTab();
+        }
     }
 
     // save data
@@ -95,7 +107,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     createRecord() {
         $log.info("createRecord");
         this.domain.createRecord();
-        this.uiRouter.stateService.go('app.codemaintenance.riskassessmentlevel.riskassessmentlevelformview');
+        this.uiRouter.stateService.go('app.mdriskassessmentlevel.mdriskassessmentlevelformview');
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 
@@ -107,7 +119,6 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
                     this.updateRecord(this.domain.currentSelectedRecord, "I");
                 }
             });
-            this.domain.dispatchEvent('DELETE_RECORD');
     }
 
     reactivate() {

@@ -19,6 +19,7 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import lodash from 'lodash';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -43,6 +44,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     apqListGridHelper: GridHelper;
     lastRowCLickedId: number;
     clickTimer: any;
+    pageSize: number;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
@@ -50,11 +52,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         public advProductQualityService: AdvProductQualityService) {
         super( 'apqList', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
 
-        if (uiRouter.globals.current.params) {
-            this.passedQuery = uiRouter.globals.current.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
-            this.domain.showTaskPlanningDetail = this.passedQuery.taskPlanQuery ? true : false;
-        }
+    
 
         this.apqListService = apqListService;
         this.apqListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
@@ -65,6 +63,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         this.filter = null;
         this.sortOptions = null;
         this.domain.setProcessEnabled( false );
+        this.pageSize = 6;
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
@@ -96,6 +95,19 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.subscribeForRecordLockNotification();
         });
         
+        // if (this.tipSharedService.uiRouter.globals.current.params) {
+        //     this.passedQuery = this.tipSharedService.uiRouter.globals.current.params.data.params;
+        //     $log.info("passedQuery: ", this.passedQuery);
+        // }
+
+        if (this.tipSharedService.uiRouter.globals.params.data) {
+            this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
+            $log.info("passedQuery: ", this.passedQuery);
+            this.domain.showTaskPlanningDetail = this.passedQuery.taskPlanQuery ? true : false;
+
+        }
+
+
         if (this.passedQuery) {
             this.loadApqList(this.passedQuery);
             this.passedQuery = null;
@@ -104,7 +116,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.apqMapSource = new DataSource( {
                 "store":    this.apqListGridData,
                 "paginate": false,
-                "pageSize": 8
+                "pageSize": this.pageSize
             } );
             setTimeout(() => {
                 this.buildAdditionalGridColumns();
@@ -144,7 +156,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         };
 
         gridConfig.paging = {
-            "pageSize": 6
+            "pageSize": this.pageSize
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
@@ -277,7 +289,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     this.apqMapSource = new DataSource( {
                         "store":    this.apqListGridData,
                         "paginate": false,
-                        "pageSize": 8
+                        "pageSize": this.pageSize
                     } );
                     this.domain.currentGridResults = this.apqListGridData;
                     this.domain.currentApqRecordIndex = 0;
@@ -301,9 +313,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     changeSelectedRow (preserve) {
         let dataGrid = this.apqListGrid.getGridInstance();
         if (dataGrid) {
-            if (dataGrid.pageSize() != 6) {
-                dataGrid.pageSize(6);
-            }
             if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
                 dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
             } else {

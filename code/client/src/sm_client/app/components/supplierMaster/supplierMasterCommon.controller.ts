@@ -33,7 +33,6 @@ import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.mo
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
-import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -56,6 +55,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     smListGridData: SupplierListResultDTO[];
     zoomMemoForm: TipZoomMemoFormComponent;
+    firstLoad: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
@@ -359,10 +359,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.textAttachmentSegmentModified.bind(this);
         }
 
         return elementToView;
+    }
+
+    textAttachmentSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
+        element.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
 
     dataModified(): void {
@@ -508,7 +513,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'RSK',
+            "moduleType":   'SR',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
@@ -643,7 +648,28 @@ export class SupplierMasterCommonController extends BaseComponentController {
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+
+                    switch (this.name) {
+                        case "smGeneral":
+                            this.updateSMGeneral();
+                            break;
+                        case "smAddress":
+                            this.updateSMAddress();
+                            break;
+                        case "smReportSetup":
+                            this.updateSMReportSetup();
+                            break;
+                        case "smSurveyResults":
+                            this.updateSMSurveyResults();
+                            break;
+                        case "smCurrentRating":
+                            this.updateSMCurrentRating();
+                            break;
+                        default:
+                            break;
+                    }
                 }
+                
             }
         }
     }
@@ -784,10 +810,4 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
-    showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(caption, params);
-            })
-    }
 }

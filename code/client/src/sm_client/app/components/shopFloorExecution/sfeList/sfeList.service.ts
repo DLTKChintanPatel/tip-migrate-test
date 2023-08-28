@@ -562,8 +562,7 @@ export class SfeListService {
                 "caption":            lang["OPEN_NC"],
                 "dataType":           "boolean",
                 "calculateCellValue": (rowData) => {
-                    let openNcCnt = this.getOpenNcCountBasedOnQueryType(rowData.workOrder,rowData.openNcCount);
-                    return (openNcCnt && openNcCnt > 0 ) ? true : false;
+                    return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
                 },
             },
         ];
@@ -724,6 +723,11 @@ export class SfeListService {
                 "caption":      lang["OPERATOR_ASSIGNED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepQty',
+                "caption":   lang['STEP_QUANTITY']
             }
         ];
         return columns;
@@ -1181,13 +1185,18 @@ export class SfeListService {
                 "caption":   lang["MFG_PERCENTAGE_COMPLETE"],
             },
             {
+                "alignment": 'center',
+                "dataField": 'stepQty',
+                "caption":   lang["STEP_QUANTITY"]
+
+            },
+            {
                 "alignment":          'center',
                 "dataField":          'openNcCount',
                 "caption":            lang["OPEN_NC"],
                 "dataType":           "boolean",
                 "calculateCellValue": (rowData) => {
-                    let openNcCnt = this.getOpenNcCountBasedOnQueryType(rowData.workOrder,rowData.openNcCount);
-                    return (openNcCnt && openNcCnt > 0 ) ? true : false;
+                    return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
                 },
             },
         ];
@@ -1204,17 +1213,5 @@ export class SfeListService {
 
     validateUserSkillLevelForOperation ( request: TestInspectListRequestDTO ) {
         return this.angularDataService.validateUserSkillLevelForOperation( request ).pipe(map(response => response.body));
-    }
-
-    getOpenNcCountBasedOnQueryType (workOrder: string, openNcCountOfCurrentRow: number) {
-        if (this.domain.getQueryType() == "SFE_WO_ROUTE") {
-            return openNcCountOfCurrentRow ? openNcCountOfCurrentRow : 0;
-        }
-        let openNcCount =  0;
-        let originalOperationGridData = this.angularDataService.getOriginalOperationGridData();
-        lodash.forEach(originalOperationGridData, (element) => {
-            openNcCount += ((element.workOrder === workOrder) && element.openNcCount > 0) ? element.openNcCount : 0;
-        });
-        return openNcCount;
     }
 }

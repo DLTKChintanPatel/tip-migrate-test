@@ -5,14 +5,14 @@
                 <h4 class="col-xs-3">{{vari[0].DM_TYPE_SETUP}}</h4>
                 <div class="col-xs-9">
                     <div class="pull-right">
-                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.createNewDisable || domain.screenIsViewOnly" (click)="createNewDMType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.deleteDisable || domain.dmTypeListGridData.length == 0 || domain.screenIsViewOnly || !domain.dmType || !(domain.dmType.dmTypePk >0)" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                        <button id='dmTypeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='dmTypeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='dmTypeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='dmTypeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='dmTypeButton5' class="btn" title="New" [disabled]="isCreateNewDisabled()" (click)="createNewDMType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='dmTypeButton6' class="btn" title="Delete" [disabled]="isDeleteDisabled()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='dmTypeButton7' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='dmTypeButton8' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                     </div>
                 </div>
                 <div class="col-xs-12">
@@ -20,11 +20,11 @@
                         <label>{{vari[0].DM_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
-                        <input type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.dmType.dmTypeCode" name="none" autocomplete="off"
+                        <input id='dmType1' type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.dmType.dmTypeCode" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:0')"/>
                     </div>
                     <div class="col-xs-8">
-                        <input type="text" class="col-xs-6 form-control" [(ngModel)]="domain.dmType.typeDesc" [disabled]="true" name="none" autocomplete="off"
+                        <input id='dmType2' type="text" class="col-xs-6 form-control" [(ngModel)]="domain.dmType.typeDesc" [disabled]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:1')"/>
                     </div>
                 </div>

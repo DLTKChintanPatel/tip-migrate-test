@@ -26,32 +26,39 @@ export class ApqTypeListService {
             "caption":   lang.APQ_TYPE
         },
         {
+				"id":	'apqTypeListGrid1',
             "alignment": 'center',
             "dataField": 'typeDesc',
             "caption":   lang.DESCRIPTION
         },
         {
+				"id":	'apqTypeListGrid2',
             "alignment": 'center',
             "dataField": 'typeOrder',
             "caption":   lang.DISPLAY_ORDER
         },
         {
+				"id":	'apqTypeListGrid3',
             "alignment": 'center',
             "dataField": 'typeRev',
-            "caption":   lang.REVISION
+            "caption":   lang.REVISION,
+            "cellTemplate": 'downloadModuleTypeSettingsTemplate'
         },
         {
+				"id":	'apqTypeListGrid4',
             "alignment": 'center',
             "dataField": 'whoModified',
             "caption":   lang.REVISED_BY
         },
         {
+				"id":	'apqTypeListGrid5',
             "alignment": 'center',
             "dataField": 'dateModified',
             "dataType":  'string',
             "caption":   lang.DATE_REVISED
         },
         {
+				"id":	'apqTypeListGrid6',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang.BUSINESS_UNIT

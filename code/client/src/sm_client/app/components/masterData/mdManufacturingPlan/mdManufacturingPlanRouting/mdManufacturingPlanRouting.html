@@ -5,34 +5,34 @@
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
         </div>
         <div class="col-md-8">
-            <button class="btn btn-md btn-primary" attr.title="{{vari[0].FIND_ROUTING}}" [disabled]="!canFindRouting()" (click)="findRouting()">
+            <button id='mdManufacturingPlanRoutingButton1' class="btn btn-md btn-primary" attr.title="{{vari[0].FIND_ROUTING}}" [disabled]="!canFindRouting()" (click)="findRouting()">
                 {{vari[0].FIND_ROUTING}}
             </button>
-            <button class="btn btn-md btn-primary" attr.title="{{vari[0].ADD_TO_PLAN}}" [disabled]="!canAddToPlan()" (click)="addToPlanClick()">
+            <button id='mdManufacturingPlanRoutingButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].ADD_TO_PLAN}}" [disabled]="!canAddToPlan()" (click)="addToPlanClick()">
                 {{vari[0].ADD_TO_PLAN}}
             </button>
-            <button class="btn btn-md btn-primary" attr.title="{{vari[0].COPY_STEPS}}" [disabled]="!canCopyPlan()" (click)="copyPlanClick()">
+            <button id='mdManufacturingPlanRoutingButton3' class="btn btn-md btn-primary" attr.title="{{vari[0].COPY_STEPS}}" [disabled]="!canCopyPlan()" (click)="copyPlanClick()">
                 {{vari[0].COPY_STEPS}}
             </button>
-            <button class="btn btn-md btn-primary" attr.title="{{vari[0].REMOVE_ROUTING}}" [disabled]="!canRemoveRouting()" (click)="removeRoutingClick()">
+            <button id='mdManufacturingPlanRoutingButton4' class="btn btn-md btn-primary" attr.title="{{vari[0].REMOVE_ROUTING}}" [disabled]="!canRemoveRouting()" (click)="removeRoutingClick()">
                 {{vari[0].REMOVE_ROUTING}}
             </button>
-            <button class="btn btn-md btn-primary" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
+            <button id='mdManufacturingPlanRoutingButton5' class="btn btn-md btn-primary" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
                 {{vari[0].SPECIFIC_INSTRUCTIONS}}
             </button>
         </div>
         <div class="col-md-2">
             <div class="pull-right">
-                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate()" (click)="createRouting()" >
+                <button id='mdManufacturingPlanRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancel()" (click)="requestSave()">
+                <button id='mdManufacturingPlanRoutingButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancel()" (click)="requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancel()" (mousedown)="cancelRouting()">
+                <button id='mdManufacturingPlanRoutingButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancel()" (mousedown)="cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canAudit()" (click)="openAuditHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+                <button id='mdManufacturingPlanRoutingButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canAudit()" (click)="openAuditHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>
@@ -76,7 +76,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdManufacturingPlanRoutingButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -90,8 +90,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
+                <button id='mdManufacturingPlanRoutingButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='mdManufacturingPlanRoutingButton12' type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -148,7 +148,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdManufacturingPlanRoutingButton13' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -168,8 +168,8 @@
                             <h5 class="text-center">{{vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
                         </div>
                         <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{vari[0].SAVE}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{vari[0].CANCEL}}</button>
+                            <button id='mdManufacturingPlanRoutingButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{vari[0].SAVE}}</button>
+                            <button id='mdManufacturingPlanRoutingButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
                 </div>
@@ -184,8 +184,8 @@
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopyRoute()" [disabled] = "enableEditOption">{{vari[0].OK}}</button>
+                <button id='mdManufacturingPlanRoutingButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{vari[0].CANCEL}}</button>
+                <button id='mdManufacturingPlanRoutingButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopyRoute()" [disabled] = "enableEditOption">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

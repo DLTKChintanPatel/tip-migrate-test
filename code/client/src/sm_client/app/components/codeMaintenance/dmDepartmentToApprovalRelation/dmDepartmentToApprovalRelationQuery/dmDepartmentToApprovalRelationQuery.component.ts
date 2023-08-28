@@ -52,6 +52,7 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
         let params : GDepartmentsRequestDTO = {
             "deptNumber":   this.domain.queryData.deptNumber,
             "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.dmDepartmentToApprovalRelationQueryService.getGDepartmentsQueryList(params)
             .subscribe(data => {

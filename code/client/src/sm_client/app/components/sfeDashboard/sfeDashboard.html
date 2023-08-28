@@ -4,11 +4,11 @@
         <div id="dashboardSfeSummary" class="white-bk" style="display: block;">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isWorkAssignmentDataEdited"
+                    <button id='sfeDashboardButton1' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isWorkAssignmentDataEdited"
                     (click)="saveSfeOperator()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isWorkAssignmentDataEdited"
+                    <button id='sfeDashboardButton2' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isWorkAssignmentDataEdited"
                         (mousedown)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
@@ -77,10 +77,10 @@
             <div class="white-bk" [hidden]="!IsVisible">
                 <div class="row">
                     <div class="form-horizontal">
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '3M'" (click)="intervalForRetrivingGridsData('3M');">{{vari[0].LAST_3_MONTHS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '7D'" (click)="intervalForRetrivingGridsData('7D');">{{vari[0].LAST_7_DAYS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '24H'" (click)="intervalForRetrivingGridsData('24H');">{{vari[0].LAST_24_HOURS}}</button>
-                        <button type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '8H'" (click)="intervalForRetrivingGridsData('8H');">{{vari[0].LAST_8_HOURS}}</button>
+                        <button id='sfeDashboardButton3' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '3M'" (click)="intervalForRetrivingGridsData('3M');">{{vari[0].LAST_3_MONTHS}}</button>
+                        <button id='sfeDashboardButton4' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '7D'" (click)="intervalForRetrivingGridsData('7D');">{{vari[0].LAST_7_DAYS}}</button>
+                        <button id='sfeDashboardButton5' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '24H'" (click)="intervalForRetrivingGridsData('24H');">{{vari[0].LAST_24_HOURS}}</button>
+                        <button id='sfeDashboardButton6' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '8H'" (click)="intervalForRetrivingGridsData('8H');">{{vari[0].LAST_8_HOURS}}</button>
                     </div>
                 </div>
             </div>
@@ -170,7 +170,7 @@
 <ng-template #operatorStatusWorkOrderViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.workOrder}}
-        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+        <i *ngIf="options.data.workOrder" class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
             (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
         ></i>
     </div>
@@ -224,7 +224,7 @@
                 (click)="clearOperatorInWorkAssignmentGrid(options.data.workOrderOperationStepsPk)">
             </i>
         </span>
-        <i *ngIf="options.data.isHeader !== 'T'" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openSkillPersonnelFindFormModal(options.data.workOrderOperationStepsPk)"></i>
+        <i *ngIf="options.data.isHeader !== 'T'" class="fa fa-ellipsis-v pull-right cell-findform" (click)="getOperatorAssignment(options.data.workOrderOperationStepsPk)"></i>
     </div>
 </ng-template>
 
@@ -239,3 +239,4 @@
 
 <tip-skill-personnel-find-form [lang]="vari[0]" *ngIf="skillPersonnelFindForm.componentLoaded" (onOkClicked)="skillPersonnelFindFormGridClickOK($event)"></tip-skill-personnel-find-form>
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+<tip-login-id-find-form *ngIf="operatorAssignLoginIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="operatorAssignLoginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

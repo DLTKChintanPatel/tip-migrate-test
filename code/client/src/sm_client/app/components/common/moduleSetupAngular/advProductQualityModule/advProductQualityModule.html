@@ -23,7 +23,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.modSpecificMotd'
+                                    <dx-check-box id='advProductQualityModuleCheckbox1' (value)='true' [(ngModel)]='advProductQuality.modSpecificMotd'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                                 </label>
@@ -32,7 +32,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowDocumentCreation'
+                                    <dx-check-box id='advProductQualityModuleCheckbox2' (value)='true' [(ngModel)]='advProductQuality.allowDocumentCreation'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_CREATION_OF_APQ_DOCUMENTS}}
                                 </label>
@@ -41,7 +41,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='false'
+                                    <dx-check-box id='advProductQualityModuleCheckbox3' (value)='false'
                                         [(ngModel)]='advProductQuality.allowPerformTaskApproval'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_PERFORM_TASK_APPROVAL}}
@@ -56,7 +56,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='false' [(ngModel)]='advProductQuality.alwApprGroupAdd'
+                                    <dx-check-box id='advProductQualityModuleCheckbox4' (value)='false' [(ngModel)]='advProductQuality.alwApprGroupAdd'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
                                 </label>
@@ -65,7 +65,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.apprOverride'
+                                    <dx-check-box id='advProductQualityModuleCheckbox5' (value)='true' [(ngModel)]='advProductQuality.apprOverride'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
                                 </label>
@@ -79,7 +79,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.alwReassign'
+                                    <dx-check-box id='advProductQualityModuleCheckbox6' (value)='true' [(ngModel)]='advProductQuality.alwReassign'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REASSIGN}}
                                 </label>
@@ -88,7 +88,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.alwRvrsRvsOther'
+                                    <dx-check-box id='advProductQualityModuleCheckbox7' (value)='true' [(ngModel)]='advProductQuality.alwRvrsRvsOther'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                                 </label>
@@ -97,7 +97,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.alwRvrsRvsCls'
+                                    <dx-check-box id='advProductQualityModuleCheckbox8' (value)='true' [(ngModel)]='advProductQuality.alwRvrsRvsCls'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                                 </label>
@@ -106,7 +106,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value)='false' [(ngModel)]='advProductQuality.allowReassignEmailCc'
+                                    <dx-check-box id='advProductQualityModuleCheckbox9' (value)='false' [(ngModel)]='advProductQuality.allowReassignEmailCc'
                                         [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
                                 </label>
@@ -119,7 +119,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowProcNew'
+                                <dx-check-box id='advProductQualityModuleCheckbox10' (value)='true' [(ngModel)]='advProductQuality.allowProcNew'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_NEW}}
                             </label>
@@ -128,7 +128,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowProcWcl'
+                                <dx-check-box id='advProductQualityModuleCheckbox11' (value)='true' [(ngModel)]='advProductQuality.allowProcWcl'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WCL}}
                             </label>
@@ -137,7 +137,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowProcWp'
+                                <dx-check-box id='advProductQualityModuleCheckbox12' (value)='true' [(ngModel)]='advProductQuality.allowProcWp'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WP}}
                             </label>
@@ -149,9 +149,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' (change)='allowSubscribeOwnLoginUpdated()'
-                                    [(ngModel)]='advProductQuality.allowSubscribeOwnLogin'
-                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box id='advProductQualityModuleCheckbox13'
+                                    [(value)]='advProductQuality.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
@@ -159,9 +161,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value)='true' (change)="allowSubscribeAllLoginUpdated()"
-                                    [(ngModel)]='advProductQuality.allowSubscribeAllLogin'
-                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                <dx-check-box id='advProductQualityModuleCheckbox14'
+                                    [(value)]='advProductQuality.allowSubscribeAllLogin'
+                                    (onValueChanged)="allowSubscribeAllLoginUpdated()"
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
@@ -173,7 +177,7 @@
                             (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                        <button id='advProductQualityModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
                             attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
                     </div>
                 </div>

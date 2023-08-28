@@ -9,8 +9,6 @@ import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model
 import { SrPwadmin } from '../../common/dataservice/domain/srPwadmin.model';
 import { SrSetup } from '../../common/dataservice/domain/srSetup.model';
 import { SupplierListResultDTO } from '../../common/dataservice/dto/supplierListResultDTO.model';
-import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 const AP = new WeakMap();
@@ -62,7 +60,6 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
     viewOnly: boolean;
     qfQuery: QueryBuilderQueryType;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
     constructor() {
         super();
@@ -168,7 +165,9 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         }
         this.siteCodes = null;
         this.currentSiteCode = null;
-        this.smRecords.smResults = smRecord;
+        let smRecordWithoutCircularSmResults = lodash.cloneDeep(smRecord);
+        smRecordWithoutCircularSmResults.smResults = {};
+        this.smRecords.smResults = smRecordWithoutCircularSmResults;
         this.smRatingHistory = {};
     }
 

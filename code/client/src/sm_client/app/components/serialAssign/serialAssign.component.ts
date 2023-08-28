@@ -475,9 +475,6 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.filterRow = {
             "visible": false
         };
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         gridConfig.export = {
             "enabled": true
         };
@@ -487,7 +484,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         };
         gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         //gridConfig.height = 200;
         return gridConfig;
@@ -499,16 +496,10 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.height = 400;
         gridConfig.editing = {
             "mode": 'row',
-            // "allowUpdating": true,
-            // "allowDeleting": true,
-            // "allowAdding": true
+            "allowUpdating": this.reassignGridCanEdit,
+            "allowDeleting": this.reassignGridCanEdit,
+            "allowAdding": this.reassignGridCanEdit
         };
-        // gridConfig.bindingOptions = {
-        //     "dataSource":            'vm.results',
-        //     "editing.allowUpdating": 'vm.gridcanedit',
-        //     "editing.allowDeleting": 'vm.gridcanedit',
-        //     "editing.allowAdding":   'vm.gridcanedit'
-        // };
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1130,6 +1121,11 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.assignGridCanEdit = false;
         this.reassignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
         this.viewOnly = !this.canEditThispage && this.rejectedItemMasterControl;
+        this.updateGridConfigAfterEditAcessChange();
+    }
+
+    updateGridConfigAfterEditAcessChange () {
+        this.reassignGridConfig = this.getReassignGrid( this.vari[0] );
     }
 
     openWorkOrderFind () {

@@ -26,7 +26,7 @@
                 <div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_CHILD_DOC_TYPE}}">{{vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
-                        <select class="form-control" [(ngModel)]="domain.ncType.childDocType" style="max-width:80px" [disabled]="screenIsViewOnly"
+                        <select id='ncTypeSetupIntegrationModuleDropdown1' class="form-control" [(ngModel)]="domain.ncType.childDocType" style="max-width:80px" [disabled]="screenIsViewOnly"
                         (ngModelChange)="domain.setEditedNcType('childDocType', domain.ncType.childDocType);" (focus)="helpModalListener(vari[0].NCTYPE_CHILD_DOC_TYPE, 'Child_Document_Type', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:2')" >
                             <option *ngFor="let x of domain.childNcTypeNameList">{{x}}</option>
                         </select>
@@ -105,13 +105,13 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}">{{vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}</legend>            
                         <div class="col-xs-12"> 
                             <label class="ng-binding">WA</label>
-                            <input type="radio" value="WA" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WA" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="WA" name="srUseNcTypeStatus" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WA" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"  (ngModelChange)="domain.setEditedNcType('srUseNcTypeStatus', domain.ncType.srUseNcTypeStatus)"
                             (focus)="helpModalListener('WA', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:13')" >
                             <label class="ng-binding">WCL</label>
-                            <input type="radio" value="WCL" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WCL" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="WCL" name="srUseNcTypeStatus" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="WCL" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'" (ngModelChange)="domain.setEditedNcType('srUseNcTypeStatus', domain.ncType.srUseNcTypeStatus)"
                             (focus)="helpModalListener('WCL', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:14')">
                             <label class="ng-binding">CLS</label>
-                            <input type="radio" value="CLS" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="CLS" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="CLS" name="srUseNcTypeStatus" [(ngModel)]="domain.ncType.srUseNcTypeStatus" id="CLS" [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'" (ngModelChange)="domain.setEditedNcType('srUseNcTypeStatus', domain.ncType.srUseNcTypeStatus)"
                             (focus)="helpModalListener('CLS', 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:15')" >
                         </div>
                     </fieldset>
@@ -121,12 +121,12 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}">{{vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}</legend>                    
                         <div class="col-xs-12">
                             <label class="ng-binding">{{vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
-                            <input type="radio" value="C" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC"
-                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="C" name="srCauseCodeUsedFromTab" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC"
+                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'" (ngModelChange)="domain.setEditedNcType('srCauseCodeUsedFromTab', domain.ncType.srCauseCodeUsedFromTab)"
                             (focus)="helpModalListener(vari[0].CAUSE_CORRECTIVE_ACTION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:16')" >
                             <label class="ng-binding">{{vari[0].DISPOSITION}}</label>
-                            <input type="radio" value="D" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD"
-                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"
+                            <input type="radio" value="D" name="srCauseCodeUsedFromTab" [(ngModel)]="domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD"
+                            [disabled]="screenIsViewOnly || domain.ncType.typeSrRate != 'T'"  (ngModelChange)="domain.setEditedNcType('srCauseCodeUsedFromTab', domain.ncType.srCauseCodeUsedFromTab)"
                             (focus)="helpModalListener(vari[0].DISPOSITION, 'Supplier_Rating_GB', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:17')" >
                         </div>
                     </fieldset>
@@ -191,7 +191,7 @@
                             </div>
                             <div>
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
-                                <select class="form-control" [(ngModel)]="domain.ncType.invokeTraceControl" [disabled]="screenIsViewOnly" style="max-width:140px" 
+                                <select id='ncTypeSetupIntegrationModuleDropdown2' class="form-control" [(ngModel)]="domain.ncType.invokeTraceControl" [disabled]="screenIsViewOnly" style="max-width:140px" 
                                     (ngModelChange)="domain.setEditedNcType('invokeTraceControl', domain.ncType.invokeTraceControl);" 
                                     (focus)="helpModalListener(vari[0].NCTYPE_INVOKE_TRACE_CONTROL, 'Invoke_Trace_Control', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:24')">
                                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
@@ -258,7 +258,7 @@
                         </div>
                         <div>
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}">{{vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
-                            <select class="form-control" [(ngModel)]="domain.ncType.requireScrapCaAtStatus" style="max-width:80px" 
+                            <select id='ncTypeSetupIntegrationModuleDropdown3' class="form-control" [(ngModel)]="domain.ncType.requireScrapCaAtStatus" style="max-width:80px" 
                             [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
                             (ngModelChange)="domain.setEditedNcType('requireScrapCaAtStatus', domain.ncType.requireScrapCaAtStatus)" 
                             (focus)="helpModalListener(vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS, 'Require_Scrap_CA_At_Status', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:32')">
@@ -267,7 +267,7 @@
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" attr.title="{{vari[0].NC_TYPE}}">{{vari[0].ASSOCIATED_PART_COST}}</label>
-                            <input type="text" validate-number step=".01" class="form-control" style="max-width:10em"                     
+                            <input id='ncTypeSetupIntegrationModule1' type="text" validate-number step=".01" class="form-control" style="max-width:10em"                     
                             [disabled]="screenIsViewOnly || domain.ncType.enablePartCostEvaluation != 'T'"
                             [(ngModel)]="domain.ncType.partCost" (ngModelChange)="domain.setEditedNcType('partCost', domain.ncType.partCost)"
                             (focus)="helpModalListener(vari[0].ASSOCIATED_PART_COST, 'Part_Cost_Evaluation', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:33')" >
@@ -288,7 +288,7 @@
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel">{{vari[0].AUTO_CLOSE_NC_WHEN_PROCESSING_FROM_STATUS_NEW_IF_EXTENDED_COST_BELOW}}</label>
-                            <input type="number" class="form-control" style="max-width:10em" 
+                            <input id='ncTypeSetupIntegrationModule2' type="number" class="form-control" style="max-width:10em" 
                                 min="0"
                                 oninput="makeValidFloatingPointData(this,11,4)"
                                 (ngModelChange)="domain.setEditedNcType('autoCloseBelowExtendedCost', domain.ncType.autoCloseBelowExtendedCost)"

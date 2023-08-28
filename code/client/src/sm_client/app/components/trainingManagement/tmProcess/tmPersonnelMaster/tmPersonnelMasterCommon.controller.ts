@@ -21,7 +21,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.isDeleteLoginIdRecords = false;
+        this.isDeleteLoginIdRecords = null;
         this.setAccess();
     }
 
@@ -30,17 +30,28 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
         this.domain.setViewOnly(this.userData.menuAccessMap[this.domain.menuAccessKey]?.accessType != 'E');
     }
 
-    isScreenReadOnly(): boolean {
+    checkEditabilityBasedOnBU(ignoreBu?: boolean) {
+        return ignoreBu? true 
+        : (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit 
+        || this.domain.currentSelectedRecord.businessUnit == null);
+    }
+
+    isScreenReadOnly(ignoreBu?: boolean): boolean {
         let isReadOnly = true;
         if (this.domain &&
             !this.domain.isViewOnly() &&
             ((this.domain.currentSelectedRecord &&
             this.domain.currentSelectedRecord.RStatus == 'A' &&
-            (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit || this.domain.currentSelectedRecord.businessUnit == null)) ||
-            (this.domain.newRecord))) {
+            this.checkEditabilityBasedOnBU(ignoreBu)) ||
+            (this.domain.newRecord || this.domain.newBuRecord))) {
             isReadOnly = false;
         }
         return isReadOnly;
+    }
+
+    isSaveCancelDisabled() {
+        return this.domain.saveDataDisable || (!this.domain.newRecord && !this.domain.newBuRecord 
+            && (this.domain.currentSelectedRecord?.businessUnit != null && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit));
     }
 
     getNewRecord(): TmPersonnelDTO {
@@ -76,7 +87,8 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                 "isNew":                  this.domain.newRecord,
                 "tmPersonnelDTO":         recordToSave,
                 "businessUnit":           this.userData.businessUnit,
-                "isDeleteLoginIdRecords": this.isDeleteLoginIdRecords
+                "isDeleteLoginIdRecords": this.isDeleteLoginIdRecords,
+                "isNewBuRecord":          this.domain.newBuRecord,
             };
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
             this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
@@ -97,8 +109,8 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                             this.handleValidationErrors(data.message, record);
                         }
                     } else {
-                        this.isDeleteLoginIdRecords = false;
-                        if (this.domain.loginIdModified && !this.domain.newRecord) {
+                        this.domain.recordEdited = false;
+                        if (this.domain.loginIdModified && !this.domain.newRecord && !this.domain.newBuRecord) {
                             let payload = {
                                 "oldRecord": this.domain.currentSelectedRecord,
                                 "newRecord": params.tmPersonnelDTO
@@ -108,7 +120,14 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                         let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO;
                         this.domain.currentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                        if (this.domain.newRecord == true) {
+                        let deletedRecordIndex: number = this.domain.originalGridData.findIndex(row => row.loginid == recordToSave?.loginid);
+                        if (this.isDeleteLoginIdRecords && deletedRecordIndex != -1) {
+                            this.domain.originalGridData[deletedRecordIndex] = data.tmPersonnelDTO;
+                            let index: number = this.domain.currentGridResults.findIndex(row => row.loginid == recordToSave?.loginid);
+                            if (index != -1) {
+                                this.domain.currentGridResults[index] = data.tmPersonnelDTO;
+                            }
+                        } else if (this.domain.newRecord == true || this.domain.newBuRecord == true) {
                             this.domain.originalGridData.push(data.tmPersonnelDTO);
                             this.domain.currentGridResults.push(data.tmPersonnelDTO);
                             this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
@@ -122,6 +141,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                         this.domain.loginIdModified = false;
                         this.userAcceptedAllWarnings = false;
+                        this.isDeleteLoginIdRecords = null;
                     }
                 });
         }

@@ -22,6 +22,8 @@ import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMast
 import BaseComponentController from "../../baseComponent.controller";
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
 import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
+import { frmtDateToDate } from "../../../utils/dateUtils";
+import lodash from "lodash";
 
 
 @Component({
@@ -41,7 +43,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     siPoPartNumber: string;
     internalContact: string;
     disPartTraceBySerialNumber: boolean;
-    siScheduleDate: Date;
+    siScheduleDate: Date | any;
     minusQty: boolean;
     InspQtyError: boolean;
     inspQty: number;
@@ -402,11 +404,9 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.siScheduleDate = this.siScheduleDate ? this.frmtDateToDate(this.siScheduleDate) : null;
+        this.siScheduleDate = this.siScheduleDate ? frmtDateToDate(this.siScheduleDate) : null;
     }
-    frmtDateToDate(siScheduleDate: any): any {
-        throw new Error("Method not implemented.");
-    }
+  
 
     // setSerialization() {
     //     if (this.siPartRecord && this.siPartRecord.traceBySerialNumber == "T") {
@@ -829,7 +829,8 @@ export class SourceCreateComponent extends BaseComponentController implements On
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
-            this.siPoPartRevision = selectedRow[0].partRevision;
+            this.siPoPartRevision = lodash.get(this.siConfigData, "ignorePartRev", "F") == "F" ? 
+                selectedRow[0].partRevision : null;
             this.setDefaultSerialLotTraceability(selectedRow[0]);
         }
     }

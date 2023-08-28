@@ -79,7 +79,11 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.originalGridData = data?.rskList;
+                        let modifiedData = data.rskList.map(item => {
+                            item.nextEscDateObject = item.nextEscDate ? new Date(item.nextEscDate) : null;
+                            return item;
+                        });
+                        this.domain.originalGridData = modifiedData;
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = {};
                         this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
@@ -115,7 +119,7 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+            this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {

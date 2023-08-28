@@ -35,7 +35,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'MDfrmFactoryToOperation953';
         this.customTabSettings = this.setCustomTabSettings();
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.factorytooperationrelation", this.customTabSettings);

@@ -40,21 +40,25 @@ export class DocumentViewerQueryService {
     getTcListGridColumns ( lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcListGrid1',
                 "alignment": 'center',
                 "dataField": 'ulSerialNumber',
                 "caption":  lang['UPPER_LEVEL_SERIAL_NUMBER']
             },
             {
+				"id":	'tcListGrid2',
                 "alignment": 'center',
                 "dataField": 'ulLotCode',
                 "caption":  lang['LOT_CODE']
             },
             {
+				"id":	'tcListGrid3',
                 "alignment": 'center',
                 "dataField": 'ulOperation',
                 "caption":  lang['OPERATION_CODE']
             },
             {
+				"id":	'tcListGrid4',
                 "alignment":          'center',
                 "dataField":          'isConfigComplete',
                 "dataType":           "boolean",
@@ -249,26 +253,31 @@ export class DocumentViewerQueryService {
     getTcCompletionApprovalGridColumns(lang: Map<string, string>, self ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcListGrid5',
                 "alignment": 'center',
                 "dataField": 'ulSerialNumber',
                 "caption":  lang['SERIAL_NUMBER']
             },
             {
+				"id":	'tcListGrid6',
                 "alignment": 'center',
                 "dataField": 'ulLotCode',
                 "caption":  lang['LOT_CODE']
             },
             {
+				"id":	'tcListGrid7',
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
                 "caption":  lang['INVENTORY_ITEM_NUMBER']
             },
             {
+				"id":	'tcListGrid8',
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":  lang['WORK_ORDER']
             },
             {
+				"id":	'tcListGrid9',
                 "alignment":    'center',
                 "dataField":    'ulPartNumber',
                 "caption":     lang['PART_NUMBER'],
@@ -276,6 +285,7 @@ export class DocumentViewerQueryService {
                 
             },
             {
+				"id":	'tcListGrid10',
                 "alignment":          'center',
                 "dataField":          'isConfigComplete',
                 "dataType":           "boolean",

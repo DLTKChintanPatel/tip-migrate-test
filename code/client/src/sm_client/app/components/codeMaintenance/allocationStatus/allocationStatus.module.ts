@@ -9,6 +9,8 @@ import { allocationStatusState } from './allocationStatus.state';
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+
 @NgModule({
   imports: [
     CommonModule,
@@ -21,7 +23,8 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     AllocationStatusFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+    GenericCodeMaintenanceTabsModule,
+    GridModule
   ],
   declarations: [ AllocationStatus ],
   entryComponents: []

@@ -23,13 +23,13 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.modSpecificMotd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox1' (value) = 'true' [(ngModel)] = 'riskManagement.modSpecificMotd'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.allowDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox2' (value) = 'true' [(ngModel)] = 'riskManagement.allowDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_CREATION_OF_RSK_DOCUMENTS}}
                                 </label>
                             </div>
@@ -37,7 +37,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.allowCaDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox3' (value) = 'true' [(ngModel)] = 'riskManagement.allowCaDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_CREATION_OF_CA_DOCUMENTS}}
                                 </label>
                             </div>
@@ -51,13 +51,13 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.alwApprGroupAdd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox4' (value) = 'true' [(ngModel)] = 'riskManagement.alwApprGroupAdd'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.apprOverride'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox5' (value) = 'true' [(ngModel)] = 'riskManagement.apprOverride'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
                                 </label>
                             </div>
@@ -72,14 +72,14 @@
                             <div class="col-sm-6">
                                 <label>
                                     
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.alwReassign'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox6' (value) = 'true' [(ngModel)] = 'riskManagement.alwReassign'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_REASSIGN}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
                                     
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.alwRvrsRvsOther'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox7' (value) = 'true' [(ngModel)] = 'riskManagement.alwRvrsRvsOther'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                                 </label>
                             </div>
@@ -88,7 +88,7 @@
                             <div class="col-sm-6">
                                 <label>
                                     
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.alwRvrsRvsCls'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box id='riskManagementModuleCheckbox8' (value) = 'true' [(ngModel)] = 'riskManagement.alwRvrsRvsCls'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                                 </label>
                             </div>
@@ -102,14 +102,14 @@
                         <div class="col-sm-6">
                             <label>
                                 
-                                <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.allowProcNew'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box id='riskManagementModuleCheckbox9' (value) = 'true' [(ngModel)] = 'riskManagement.allowProcNew'  [disabled]="viewOnlyUser" ></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_NEW}}
                             </label>
                         </div>
                         <div class="col-sm-6">
                             <label>
                                 
-                                <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.allowProcWp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box id='riskManagementModuleCheckbox10' (value) = 'true' [(ngModel)] = 'riskManagement.allowProcWp'  [disabled]="viewOnlyUser" ></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WP}}
                             </label>
                         </div>
@@ -117,14 +117,14 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.allowProcWcl'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box id='riskManagementModuleCheckbox11' (value) = 'true' [(ngModel)] = 'riskManagement.allowProcWcl'  [disabled]="viewOnlyUser" ></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WCL}}
                             </label>
                         </div>
                         <div class="col-sm-6">
                             <label>
                                 
-                                <dx-check-box (value) = 'true' [(ngModel)] = 'riskManagement.alwOverrideCaReq'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box id='riskManagementModuleCheckbox12' (value) = 'true' [(ngModel)] = 'riskManagement.alwOverrideCaReq'  [disabled]="viewOnlyUser" ></dx-check-box>
                                 {{vari[0].ALW_USER_TO_OVERRIDE_RSK_TYPE_CA}}
                             </label>
                         </div>
@@ -136,13 +136,21 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' (change) = 'allowSubscribeOwnLoginUpdated()' [(ngModel)] = 'riskManagement.allowSubscribeOwnLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box id='riskManagementModuleCheckbox13'
+                                    [(value)]='riskManagement.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' (change) = 'allowSubscribeAllLoginUpdated()' [(ngModel)] = 'riskManagement.allowSubscribeAllLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box id='riskManagementModuleCheckbox14'
+                                    [(value)]='riskManagement.allowSubscribeAllLogin'
+                                    (onValueChanged)='allowSubscribeAllLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
@@ -156,7 +164,7 @@
                         </button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                        <button id='riskManagementModuleButton1' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
                             {{ vari[0].CANCEL }}
                         </button>
                     </div>

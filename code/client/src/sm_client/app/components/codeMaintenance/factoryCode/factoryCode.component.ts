@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import { UIRouter } from '@uirouter/angular';
+import { StateParams, UIRouter } from '@uirouter/angular';
 import { FactoryCodeService } from './factoryCode.service';
 import { FactoryCodeDomain } from './factoryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -25,6 +25,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
+    stateParams: StateParams;
+
     constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
@@ -42,6 +44,12 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (this.stateParams && this.stateParams.accessType == "E") {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
     }
 
     ngOnDestroy(): void {

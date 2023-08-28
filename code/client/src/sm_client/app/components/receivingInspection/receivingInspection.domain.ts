@@ -33,6 +33,7 @@ import { RiNcHistory } from './receivingInspectionModals/RiNcHistory/RiNcHistory
 import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.component';
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -49,7 +50,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "CANCEL_RI_PARAMETERS_CHANGES"
 | "CREATE_RI_PARAMETER_REVISION"
 | "UI_CONFIG_LANGUAGE_CHANGED"
-| "EDIT_RECEIVING_INSPECTION_IDENTIFICATION";
+| "EDIT_RECEIVING_INSPECTION_IDENTIFICATION"
+| "SHOW_EDIT_CLOSED_COMMENT_MODAL";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -86,7 +88,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isResultsTabEdited: boolean;
     drawRedBorderRiIdent: any;
     customElementData: any;
-    lookUpUIElementById: any;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
     
     displayLabelID: any;
     savedDataConfirmMsgs: any;
@@ -165,6 +167,9 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];  
     performNextStepParams: any[];
+    editClosedComment: string;
+    setIdentificationToEditMode: boolean;
+    integrationPromptShown: boolean;
 
     constructor() {
         super();
@@ -194,7 +199,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (!userData || !this.userData || this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear() {
@@ -218,7 +223,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isResultsTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.customElementData = {};
-        this.lookUpUIElementById = {};
+        this.lookUpUIElementById = new Map<string|number, TipQaUiElement>();
         this.allAttachmentBarSettings = [];
         this.allAttachmentBarComponents = [];
         this.displayLabelID = {
@@ -265,6 +270,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         //AssociatedSubTierSupplier Modal
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
+        this.setIdentificationToEditMode = false;
     }
 
     clearQueryCheckBoxData() {

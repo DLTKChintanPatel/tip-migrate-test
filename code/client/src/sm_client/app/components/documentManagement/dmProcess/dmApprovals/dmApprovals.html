@@ -14,15 +14,15 @@
         <br />
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowAddReq()"
+                <button id='dmApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowAddReq()"
                     (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                            <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowNotApplicable()"
+                            <button id='dmApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowNotApplicable()"
                     (click)="markNotAppli()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowApproved()"
+                <button id='dmApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowApproved()"
                     (click)="markAsApprovedToggle()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowReject()"
+                <button id='dmApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowReject()"
                     (click)="markAsRejectToggle()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowComments()"
+                <button id='dmApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowComments()"
                     (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
 
             </div>
@@ -35,7 +35,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <dx-html-editor #instructionsMemoContainer
+                    <dx-html-editor id='dmApprovalsHTMLEditor1' #instructionsMemoContainer
                         [(value)]="descriptionText"
                         [readOnly]="true"
                         [disabled]="false"
@@ -80,7 +80,7 @@
                             <label>{{ vari[0].USER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="text" [(ngModel)]="changeAppr.userId" class="form-control" name="none" autocomplete="off"
+                            <input id='dmApprovals1' type="text" [(ngModel)]="changeAppr.userId" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].USER, 'USER', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:1')" >
                         </div>
                     </div>
@@ -89,14 +89,14 @@
                             <label>{{ vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="password" [(ngModel)]="changeAppr.password" class="form-control"
+                            <input id='dmApprovals2' type="password" [(ngModel)]="changeAppr.password" class="form-control"
                             (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:2')" >
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="clearChangeAppr()"><div class="fixed-length"  >{{vari[0].CANCEL}}</div></button>
-                    <button type="button" class="btn btn-primary"  [attr.title]="vari[0].OK" [disabled]="!changeAppr.userId || !changeAppr.password" (click)="validateAppr()"><div class="fixed-length">{{ vari[0].OK}}</div></button>
+                    <button id='dmApprovalsButton6' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="clearChangeAppr()"><div class="fixed-length"  >{{vari[0].CANCEL}}</div></button>
+                    <button id='dmApprovalsButton7' type="button" class="btn btn-primary"  [attr.title]="vari[0].OK" [disabled]="!changeAppr.userId || !changeAppr.password" (click)="validateAppr()"><div class="fixed-length">{{ vari[0].OK}}</div></button>
                 </div>
             </div>
         </div>
@@ -115,7 +115,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="col-sm-12" id="approvalsContainer">
-                            <dx-html-editor #modalInstructionsMemoContainer
+                            <dx-html-editor id='dmApprovalsHTMLEditor2' #modalInstructionsMemoContainer
                                 [(value)]="descriptionTextUpdate"
                                 [readOnly]="false"
                                 [disabled]="false"
@@ -127,16 +127,17 @@
                     <div class="col-sm-12">
                         <tip-attachment-bar #approvalCommentsModalAttachment
                             [vari]="vari"
-                            [(settings)]="updatecommentsAttachSettings">
+                            [(settings)]="updatecommentsAttachSettings"
+                            (saveAttachmentGrp)="approvalCommentsModalAttachmentSaveEvent($event)">
                         </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="cancelComments()" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                <button id='dmApprovalsButton8' type="button" class="btn btn-primary" (click)="cancelComments()" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
                     <div class="fixed-length">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" [attr.title]="vari[0].OK">
+                <button id='dmApprovalsButton9' type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" [attr.title]="vari[0].OK">
                     <div class="fixed-length" data-dismiss="modal" >{{vari[0].OK}}</div>
                 </button>
             </div>

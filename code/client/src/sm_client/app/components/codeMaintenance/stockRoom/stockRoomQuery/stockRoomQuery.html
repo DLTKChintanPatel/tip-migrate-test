@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showChildQueryCheckBox] = "true">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,7 +9,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" [attr.title]="vari[0].STOCK_ROOM">{{vari[0].STOCK_ROOM}}</label>
-                    <input type="text" maxlength="2" class="form-control" [(ngModel)]="domain.queryData.stockRoom"
+                    <input id='stockRoomQuery1' type="text" maxlength="2" class="form-control" [(ngModel)]="domain.queryData.stockRoom"
                         capitalize="true" id="stockRoom" name="stockRoom" autocomplete="off"
                         (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '562bae72bb5cf5041c0cf6339207cf9909497438171c65872ad2652168fccf4a:1')" >
                 </div>

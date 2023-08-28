@@ -58,6 +58,7 @@ import {ReassigneeFindFormComponent} from "../../../common/findFormAngular/reass
 import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
 import {AssigneeRecordDataDTO} from "../../../../common/dataservice/dto/assigneeRecordDataDTO.model";
 import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.model";
+import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Component({
     selector: 'rsk-tracking-report',
@@ -170,10 +171,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
             { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
         ];
 
-        this.record.rskStatus = [];
-        this.rskStatuses.forEach((status) => {
-            this.record.rskStatus.push(status.value);
-        });
+        this.setRskStatus();
     }
 
     includeExcludeInactiveRskTypes() {
@@ -473,6 +471,18 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
     productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
             this.record.productGroup = selectedRow[0].productGroup;
+        }
+    }
+
+    loadPartNumberDetails(partNumber: string): void {
+        if (lodash.size(partNumber)) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+           this.rskTrackingReportService.getItemMaster(params).subscribe(data => {
+                this.record.partBuyer = data?.itemMaster?.partBuyer;
+            });
         }
     }
 }

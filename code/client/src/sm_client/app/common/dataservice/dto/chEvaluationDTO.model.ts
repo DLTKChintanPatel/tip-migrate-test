@@ -30,4 +30,5 @@ export interface ChEvaluationDTO {
     ncnumber?: string;
     casn?: number;
     canRemoveCa?: boolean;
+    caStatus?: string;
 }

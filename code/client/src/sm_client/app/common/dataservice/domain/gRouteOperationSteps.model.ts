@@ -44,4 +44,5 @@ export interface GRouteOperationSteps extends DomainBase {
     cloneAssociatedSpecInst?: string;
     origBusinessUnit?: string;
     preventIfPriorIncomplete?: string;
+    stepQty?: number;
 }

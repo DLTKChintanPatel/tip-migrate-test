@@ -13,6 +13,7 @@ import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/datase
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveMultipleRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
 import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
+import { frmtDateToDate } from '../../../utils/dateUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
     domain: RiSpecificCriteriaDomain;
@@ -56,7 +57,11 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     convertDataForUI(record: any) {
         for (let dateType of this.dateTypes) {
-            record[dateType] = record[dateType] ? new Date(dateToFrmtDateYyyyMmDd(record[dateType])) : null;
+            if (dateType == 'dateExpires') {
+                record[dateType] = record[dateType] ? dateToFrmtDateYyyyMmDd(frmtDateToDate(record[dateType])) : null;
+            } else {
+                record[dateType] = record[dateType] ? new Date(dateToFrmtDateYyyyMmDd(record[dateType])) : null;
+            }
         }
     }
 
@@ -92,8 +97,12 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     return;
                 } else if ( this.checkIfHeaderValuesEmpty() ) {
                     let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.handleFocus(warningMessage);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        } else {
+                            this.handleFocus(warningMessage);
+                        }
                     });
                     return;
                 }
@@ -421,7 +430,6 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 break;
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.domain.userAcceptedWarnings = [];
-                this.saveDataToDb();
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();

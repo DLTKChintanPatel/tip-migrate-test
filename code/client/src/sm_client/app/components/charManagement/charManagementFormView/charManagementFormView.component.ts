@@ -977,7 +977,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
             "fromNamePlate": scan.fromNamePlate ? true : this.isFromNamePlate(x, y)
         };
 
-        this.detect();
+        if (!this.checkOverlapWithExistingBubbles(this.detectionParams)) {
+            this.detect();
+        } else {
+            this.cropAndDetect();
+        }
     }
 
     detect() {
@@ -1163,9 +1167,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             return;
         }
         if (!pageChanged) {
-            if (this.bubbleElements && this.bubbleElements.length > 0) {
-                this.removeAllBubbles();
-            }
             this.autoScanOngoing = true;
             this.showHideAutoScanPrompt(false);
             if (this.currentPage != 1) {
@@ -1203,6 +1204,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "namePlateX":    seg.namePlateX,
                     "namePlateY":    seg.namePlateY
                 };
+
                 let merged = false;
                 for (let j in this.autoScans) {
                     let existingSeg = this.autoScans[j];
@@ -1218,6 +1220,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
             }
         }
+
         this.cropAndDetect();
     }
 
@@ -1412,7 +1415,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "isDeleteEnabled":      true,
                 "isAddEnabled":         true,
                 "addClickEvent":    this.insertHeaderPartNumber.bind(this),
-                "deleteClickEvent": this.deleteHeaderPartNumber.bind(this),
+                "deleteClickEvent": this.deletePartNum.bind(this),
                 "gridConfig":           this.partNumberHeaderGridConfig,
                 "gridContainer":        this.partNumberHeaderGridContainer,
                 "isRequired":           true
@@ -1610,38 +1613,51 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
     }
 
-    deleteHeaderPartNumber() {
+    deletePartNum() {
         let dataGrid = this.lookUpUIElementById.get("partNumberGrid").dataGrid;
         if (dataGrid.getGridInstance()) {
-            const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderGridContainer);
+            const rows = dataGrid.getGridInstance().getSelectedRowsData();
             if (rows && rows.length > 0) {
-                const partNumberList = this.partNumberHeaderInfo.partNumberList;
-                const partToDelete = rows[0];
-                const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
-                if (index >= 0) {
-                    if (this.isThePartNumberAssociatedToAcceptedBubbles(partToDelete)) {
-                        let message = this.getVariMessage("PART_NUMBER_DELETE_WARNING_FOR_ACCEPTED_BUBBLES");
-                        this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
-                                if (response == MESSAGE_DIALOG_BOX.YES) {
-                                    partNumberList.splice(index, 1);
-                                    this.updateHeaderInfo(partToDelete);
-                                }
-                            });
-                    } else {
-                        this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), MESSAGE_DIALOG_BOX.YESNO)
-                            .then(res => {
-                                if (res == MESSAGE_DIALOG_BOX.YES) {
-                                    partNumberList.splice(index, 1);
-                                    this.updateHeaderInfo(partToDelete);
-                                }
-                            });
-                    }
-                }
+                this.deleteHeaderPartNumber(rows[0],true);
             } else {
                 this.showWarningMessage("SELECT_A_RECORD");
             }
         }
+    }
+
+    deleteHeaderPartNumber(row, showDeleteMessage?) {
+        const partNumberList = this.partNumberHeaderInfo.partNumberList;
+        const partToDelete = row;
+        const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
+        if (index >= 0) {
+            if (this.isThePartNumberAssociatedToAcceptedBubbles(partToDelete)) {
+                let message = this.getVariMessage("PART_NUMBER_DELETE_WARNING_FOR_ACCEPTED_BUBBLES");
+                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            this.removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete, showDeleteMessage, showDeleteMessage);
+                        }
+                    });
+            } else {
+                if (showDeleteMessage) {
+                    this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), MESSAGE_DIALOG_BOX.YESNO)
+                    .then(res => {
+                        if (res == MESSAGE_DIALOG_BOX.YES) {
+                            this.removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete,true, true);
+                        }
+                    });
+                } else {
+                    this.removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete,false, false);
+                }
+            }
+        }
+        
+        
+    }
+
+    removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete, keepText, warn) {
+        partNumberList.splice(index, 1);
+        this.updateHeaderInfo(partToDelete, keepText, warn);
     }
 
     partNumberFindFormGridClickOK(selectedRows) {
@@ -1847,6 +1863,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     methodChanged() {
         this.poplulateListsByPlanCode();
+        this.charManagementRecord.percentQty = null;
         this.dataModified();
     }
 
@@ -1997,6 +2014,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
         this.stage.update();
         this.dataModified();
+        if (this.charDimensionPaneVisible) {
+            this.hideCharDimensionPanel();
+        }
         this.scopeApply();
     }
 
@@ -2016,10 +2036,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 this.updateReferenceLocation(this.domain.bubbleList[bubbleIndex]);
             }
             if (removed) {
-                this.domain.bubbleList[bubbleIndex].rStatus = "I";
                 if (this.domain.bubbleList[bubbleIndex].bubbleType == "H") {
-                    this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField, false, this.domain.bubbleList[bubbleIndex].mappedFieldRelPk, false);
+                    this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField, false,
+                        this.domain.bubbleList[bubbleIndex].mappedFieldRelPk, false, true);
                 }
+                this.domain.bubbleList[bubbleIndex].rStatus = "I";
             }
             const clonedBubble = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
             clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
@@ -2443,7 +2464,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
     mapToHeaderField() {
         let bubble = this.getBubble(this.currentBubbleId, this.domain.bubbleList);
         if (bubble && bubble.bubbleType == "H") {
-            this.removeIfPreviousHeaderExist(bubble.mappedField, false, bubble.mappedFieldRelPk, false);
+            const partAssociatedHeader = this.isPartRelatedHeader(bubble.mappedField);
+            if (partAssociatedHeader) {
+                let partNumber = bubble.bubbleText.replaceAll("\n", "");
+                let partNumRow = this.partNumberHeaderInfo.partNumberList.find(rec => rec.partNumber == partNumber
+                    && rec.businessUnit === this.charManagementRecord.businessUnit);
+                this.deleteHeaderPartNumber(partNumRow);
+            } else {
+                this.removeIfPreviousHeaderExist(bubble.mappedField, false, bubble.mappedFieldRelPk, false);
+            }
         } else {
             this.headerToMap = "";
             showModal("#mapHeaderModal");
@@ -2552,7 +2581,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return headerField == "partNumber" || headerField == "partRevision";
     }
 
-    removeIfPreviousHeaderExist(headerField, keepText, mappedFieldRelPk, warn) {
+    removeIfPreviousHeaderExist(headerField, keepText, mappedFieldRelPk, warn, isDeleted = false) {
         const partAssociatedHeader = this.isPartRelatedHeader(headerField);
         let bubble = partAssociatedHeader
             ? this.getBubbleAssociatedWithHeaderField(headerField, mappedFieldRelPk)
@@ -2560,7 +2589,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (bubble) {
             bubble.bubbleType = "N";
             bubble.mappedField = null;
-            this.bubbleUpdated(bubble.bubbleNo, 0, false);
             let element = this.getBubbleElement(bubble.bubbleNo);
             if (!partAssociatedHeader) {
                 if (!keepText) {
@@ -2570,12 +2598,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 if (index > -1) {
                     this.mappedHeaderList.splice(index, 1);
                 }
-            }
+            } 
             if (warn) {
                 let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", (bubble.bubbleNo) as any);
                 this.showWarningMessage(message);
             }
-            this.prepareBubbleContainer(element);
+            if(!isDeleted) {
+                this.bubbleUpdated(bubble.bubbleNo, 0, false);
+                this.prepareBubbleContainer(element);
+            }
             this.dataModified();
         }
     }
@@ -2782,12 +2813,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "reuseAttachGrp": false,
                     "isDmTemplate":   false
                 };
-                return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true)
+                return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true).toPromise()
                     .then(response => {
-                        if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
-                            resolve(response.data.attachmentGrp);
-                        } else if (response.data.message) {
-                            let message = this.getVariMessage(response.data.message);
+                        if ( response.body.attachmentGrp != null && response.body.attachmentGrp > 0 ) {
+                            resolve(response.body.attachmentGrp);
+                        } else if (response.body.message) {
+                            let message = this.getVariMessage(response.body.message);
                             self.showWarningMessage(message);
                             resolve(0);
                         }
@@ -2925,11 +2956,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
     removeAllBubbles() {
         let self = this;
         this.bubbleElements.forEach(bubble => {
+            bubble.container.removeChild(bubble.circle);
             self.stage.removeChild(bubble.rectangle);
             self.stage.removeChild(bubble.container);
         });
         if (!this.toggledOverlay) {
-            this.domain.bubbleList.forEach(bubble => {
+            let bubblesToRemove = lodash.cloneDeep(this.domain.bubbleList);
+            bubblesToRemove.forEach(bubble => {
                 self.bubbleUpdated(bubble.bubbleNo, 0, true);
             });
         }
@@ -4126,7 +4159,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     checkBubbleInArea(bubble, x1, x2, y1, y2) {
-        return bubble.location.circleX > x1 && bubble.location.circleX < x2
+        return bubble.location.x > x1 && bubble.location.x < x2
             && bubble.location.y > y1 && bubble.location.y < y2;
     }
 
@@ -4360,10 +4393,29 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return true;
     }
 
-    updateHeaderInfo(partToDelete) {
-        this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
-        this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
+    updateHeaderInfo(partToDelete, keepText, warn) {
+        this.removeIfPreviousHeaderExist("partNumber", keepText, partToDelete.gCharMngmntPartNumRelPk, warn);
+        this.removeIfPreviousHeaderExist("partRevision", keepText, partToDelete.gCharMngmntPartNumRelPk, warn);
         this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
         this.headerPartNumberRelationGridUpdated();
+    }
+
+    removePartNumberFromAssocPartNumGrid(partNumber) {
+        let index = this.partNumberHeaderInfo.partNumberList.findIndex(rec => rec.partNumber == partNumber
+            && rec.businessUnit === this.charManagementRecord.businessUnit);
+        if (index > -1) {
+            this.partNumberHeaderInfo.partNumberList.splice(index, 1);
+            this.headerPartNumberRelationGridUpdated();
+        }
+    }
+
+    checkOverlapWithExistingBubbles(newSeg) : boolean {
+        let overLap : boolean = false;
+        lodash.forEach(this.bubbleElements, (bubble) => {
+            if (bubble.pageNo === this.currentPage && this.checkIfOverlap(bubble.location, newSeg)) {
+                overLap = true;
+            }
+        });
+        return overLap;
     }
 }

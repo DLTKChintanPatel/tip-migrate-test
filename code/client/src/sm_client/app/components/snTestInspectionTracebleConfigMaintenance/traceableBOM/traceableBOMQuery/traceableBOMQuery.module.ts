@@ -9,6 +9,7 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
 import { traceableBOMQueryState } from "./traceableBOMQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -20,6 +21,7 @@ import { traceableBOMQueryState } from "./traceableBOMQuery.state";
         WorkOrderFindFormModule,
         PartCriticalityFindFormModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 traceableBOMQueryState

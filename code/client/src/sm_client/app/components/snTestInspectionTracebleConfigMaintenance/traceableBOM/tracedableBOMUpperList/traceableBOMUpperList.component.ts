@@ -25,7 +25,6 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
     gridHelper: GridHelper;
     gridConfig: TipGridConfig<SnBomUpper>;
     traceableBOMUpperRowData: SnBomUpper;
-    firstLoad: boolean;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -34,7 +33,6 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
 
         this.traceableBOMUpperListService = traceableBOMUpperListService;
         this.domain = domain;
-        this.firstLoad = true;
         this.traceableBOMUpperListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER;
         this.traceableBOMUpperListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME;
 
@@ -108,9 +106,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
-            if (this.domain.traceableBOMUpperListGridData.length > 0 && this.firstLoad) {
-                this.firstLoad = false;
-
+            if (this.domain.traceableBOMUpperListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -124,7 +120,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     }
                 } else {
-                    this.changeSelectedRow();
+                    e.component.selectRows([this.domain.currentSelectedRecord], false);
                 }
 
                 this.domain.mapSource.filter(filter ? filter : null);
@@ -179,8 +175,11 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(() => {
+            setTimeout(() => {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+            }, 0);
+        });
         this.loadTraceableConfiguration();
     }
 

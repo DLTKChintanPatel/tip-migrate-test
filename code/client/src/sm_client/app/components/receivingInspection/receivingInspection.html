@@ -30,39 +30,39 @@
     </div> -->
 
     <div id="purchasingDetail" style="margin-left:5px">
-        <button class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{vari[0].PURCHASING_DETAIL}}</button>
+        <button id='receivingInspectionButton1' class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI?.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{vari[0].MODIFY_KEY_DATA}}">{{vari[0].MODIFY_KEY_DATA}}</button>
+        <button id='receivingInspectionButton2' class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI?.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{vari[0].MODIFY_KEY_DATA}}">{{vari[0].MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
-        <button class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>
+        <button id='receivingInspectionButton3' class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>
     </div>
     <div id="previewCriteriaButtton">
-        <button class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
+        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W'" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
-        <button class="btn btn-primary" type="button" title="{{vari[0].INITIATE }}" attr.title="{{vari[0].INITIATE }}"
+        <button id='receivingInspectionButton5' class="btn btn-primary" type="button" title="{{vari[0].INITIATE }}" attr.title="{{vari[0].INITIATE }}"
             [disabled]="disabledInitiate()"
             (click)="openInitiationModal()">
             <div class="fixed-length" style="width: 70px;">{{vari[0].INITIATE }}</div>
         </button>
-        <button class="btn btn-primary" type="button" title="{{vari[0].RECORD_SI }}" attr.title="{{vari[0].RECORD_SOURCE_INSPECTION }}"
+        <button id='receivingInspectionButton6' class="btn btn-primary" type="button" title="{{vari[0].RECORD_SI }}" attr.title="{{vari[0].RECORD_SOURCE_INSPECTION }}"
             [disabled]= "domain.isScreenReadOnly" [hidden]="!canCreateSiModule || !canCreateSiSetup" (click)="openSourceCreateModal()">
             <div class="fixed-length">{{vari[0].RECORD_SI }}</div>
         </button>
-        <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-        <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-        <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="Save" [disabled]="!canSave()" (click)="saveChanges()"><i
+        <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='receivingInspectionButton8' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+        <button id='receivingInspectionButton9' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button id='receivingInspectionButton10' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button id='receivingInspectionButton11' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button id='receivingInspectionButton12' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndSaveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
+        <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='receivingInspectionButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </div>
 
@@ -178,7 +178,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.receiverNum"
+                                <input id='receivingInspection1' type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.receiverNum"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:8')"/>
                             </div>
@@ -188,7 +188,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].INSPECTION_TYPE}}</label>
-                                <select [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
+                                <select id='receivingInspectionDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
                                 (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" >
                                 <option *ngFor="let type of inspectionTypeList" value="{{type}}">{{type}}</option>
                             </select>
@@ -199,7 +199,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_NUMBER}}</label>
-                                <input type="text" list="partNumberMRUList" maxlength="50" [(ngModel)]="previewCriteriaFields.partNumber"
+                                <input id='receivingInspection2' type="text" list="partNumberMRUList" maxlength="50" [(ngModel)]="previewCriteriaFields.partNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:10')" />
                                     <datalist id="partNumberMRUList">
@@ -214,7 +214,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_REVISION}}</label>
-                                <input type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partRevision"
+                                <input id='receivingInspection3' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partRevision"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" /> 
                             </div>
@@ -224,7 +224,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_GROUP}}</label>
-                                <input type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partGroup"
+                                <input id='receivingInspection4' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partGroup"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:12')" />
                                     <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -236,7 +236,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_NUMBER}}</label>
-                                <input type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.poNumber"
+                                <input id='receivingInspection5' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.poNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:13')" />
                             </div>
@@ -246,7 +246,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lineNumber"
+                                <input id='receivingInspection6' type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lineNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:14')"/>
                             </div>
@@ -256,7 +256,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" maxlength="81" [(ngModel)]="previewCriteriaFields.commRefNum"
+                                <input id='receivingInspection7' type="text" maxlength="81" [(ngModel)]="previewCriteriaFields.commRefNum"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:15')" />
                                     <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -268,7 +268,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SUPPLIER}}</label>
-                                <input type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.supplier"
+                                <input id='receivingInspection8' type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.supplier"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:16')" />
                                     <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -280,7 +280,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SITE_CODE}}</label>
-                                <input type="text" maxlength="15" [(ngModel)]="previewCriteriaFields.siteCode"
+                                <input id='receivingInspection9' type="text" maxlength="15" [(ngModel)]="previewCriteriaFields.siteCode"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:17')" />
                             </div>
@@ -290,7 +290,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].MANUFACTURER}}</label>
-                                <input type="text" maxlength="25" [(ngModel)]="previewCriteriaFields.manufacturer"
+                                <input id='receivingInspection10' type="text" maxlength="25" [(ngModel)]="previewCriteriaFields.manufacturer"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:18')" />
                                     <span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -302,7 +302,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_FAMILY}}</label>
-                                <input type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.partFamily"
+                                <input id='receivingInspection11' type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.partFamily"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:19')" />
                                     <span (click)="openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -314,7 +314,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].LOT_QUANTITY}}</label>
-                                <input type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lotQty"
+                                <input id='receivingInspection12' type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lotQty"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].LOT_QUANTITY, 'Lot_Quantity', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:20')" />
                             </div>
@@ -324,7 +324,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].CUSTOMER}}</label>
-                                <input type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.customerNumber"
+                                <input id='receivingInspection13' type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.customerNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:21')" />
                                     <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -336,7 +336,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].WAREHOUSE}}</label>
-                                <input type="text" maxlength="8" [(ngModel)]="previewCriteriaFields.warehouse"
+                                <input id='receivingInspection14' type="text" maxlength="8" [(ngModel)]="previewCriteriaFields.warehouse"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:22')" />
                                     <span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -348,13 +348,13 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="handlePreviewCriteria()">
+                <button id='receivingInspectionButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="handlePreviewCriteria()">
                     {{ vari[0].PREVIEW }}
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
+                <button id='receivingInspectionButton17' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
                     {{ vari[0].CLEAR }}
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='receivingInspectionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     {{ vari[0].CANCEL }}
                 </button>
             </div>
@@ -374,7 +374,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.partNumber"
+                                <input id='receivingInspection15' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.partNumber"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openPartNumberFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                            </div>
                         </div>
@@ -383,7 +383,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_REVISION}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.partRevision"
+                                <input id='receivingInspection16' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.partRevision"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -392,7 +392,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SUPPLIER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.supplier"
+                                <input id='receivingInspection17' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.supplier"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openSupplierFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -402,7 +402,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SITE_CODE}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.siteCode"
+                                <input id='receivingInspection18' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.siteCode"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -411,7 +411,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.poNumber"
+                                <input id='receivingInspection19' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.poNumber"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -420,7 +420,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.lineNumber"
+                                <input id='receivingInspection20' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.lineNumber"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -429,7 +429,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].RELEASE_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.releaseNum"
+                                <input id='receivingInspection21' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.releaseNum"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -438,7 +438,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].MANUFACTURER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.manufacturer"
+                                <input id='receivingInspection22' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.manufacturer"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openManufacturerFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -448,7 +448,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].LOT_QUANTITY}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.lotQty"
+                                <input id='receivingInspection23' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.lotQty"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
                         </div>
@@ -457,7 +457,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SERIALIZED_RECEIPT}}</label>
-                                <input type="checkbox" [(ngModel)]="createSourceInspFields.serializedReceipt"
+                                <input id='receivingInspection24' type="checkbox" [(ngModel)]="createSourceInspFields.serializedReceipt"
                                     ng-true-value="'T'" ng-false-value="'F'" class="form-control" />
                             </div>
                         </div>
@@ -466,7 +466,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].ASSIGNED_TO}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.assignedTo"
+                                <input id='receivingInspection25' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.assignedTo"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openLoginIdFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -476,13 +476,13 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="previewCriteria()">
+                <button id='receivingInspectionButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="previewCriteria()">
                     {{ vari[0].PREVIEW }}
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
+                <button id='receivingInspectionButton20' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
                     {{ vari[0].CLEAR }}
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
+                <button id='receivingInspectionButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
                     {{ vari[0].CANCEL }}
                 </button>
             </div>
@@ -515,7 +515,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].CLAUSE_ID_NOTES }}</label>
                                 <div id="clauseIdNotesContainer"> 
-                                    <dx-html-editor
+                                    <dx-html-editor id='receivingInspectionHTMLEditor1'
                                     #ClauseNoteEditor
                                     [(value)] = "clauseIdNotesText"
                                     [readOnly] = "true"
@@ -541,7 +541,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
                                 <div id="poLineNotesContainer">
-                                    <dx-html-editor
+                                    <dx-html-editor id='receivingInspectionHTMLEditor2'
                                     #poLineTextEditor
                                     [(value)] = "poLineText"
                                     [readOnly] = "true"
@@ -567,7 +567,7 @@
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
                                 <div id="poLineHeaderNotesContainer" >
-                                <dx-html-editor
+                                <dx-html-editor id='receivingInspectionHTMLEditor3'
                                 #poLineHeaderTextEditor
                                 #poLineHeaderTextAttachmentbar
                                 [(value)] = " poLineHeaderText"
@@ -589,7 +589,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='receivingInspectionButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -605,7 +605,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='receivingInspectionButton23' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
                     (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
@@ -623,10 +623,10 @@
                 {{confirmMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].YES }}" (click)="confirmModalClickYes()">
+                <button id='receivingInspectionButton24' type="button" class="btn btn-primary" attr.title="{{vari[0].YES }}" (click)="confirmModalClickYes()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO }}" (click)="confirmModalClickNo()">
+                <button id='receivingInspectionButton25' type="button" class="btn btn-primary" attr.title="{{vari[0].NO }}" (click)="confirmModalClickNo()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
                 </button>
             </div>
@@ -644,13 +644,13 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="pull-right">
-                        <button type="button" class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i
+                        <button id='receivingInspectionButton26' type="button" class="btn" title="Beginning" [disabled]="!allowKeyDataFirst()" (click)="firstKeyData()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button type="button" class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
+                        <button id='receivingInspectionButton27' type="button" class="btn" title="Back" [disabled]="!allowKeyDataPrev()" (click)="prevKeyData()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button type="button" class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
+                        <button id='receivingInspectionButton28' type="button" class="btn" title="Forward" [disabled]="!allowKeyDataNext()" (click)="nextKeyData()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button type="button" class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i
+                        <button id='receivingInspectionButton29' type="button" class="btn" title="End" [disabled]="!allowKeyDataLast()" (click)="lastKeyData()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
@@ -662,14 +662,19 @@
                      [results]="domain.keyDataCurrentData"
                      [lang]="vari[0]"
                      [templates]="[
+                     {templateName: 'keyDataSerialNumberEditTemplate', template: keyDataSerialNumberEditTemplate},
+                     {templateName: 'keyDataDateCodeEditTemplate', template: keyDataDateCodeEditTemplate},
+                     {templateName: 'keyDataLotCodeEditTemplate', template: keyDataLotCodeEditTemplate},
+                     {templateName: 'keyDataHeatCodeEditTemplate', template: keyDataHeatCodeEditTemplate},
+                     {templateName: 'keyDataManufacturerEditTemplate', template: keyDataManufacturerEditTemplate},
                      {templateName: 'manufacturerViewTemplate', template: manufacturerViewTemplate} ]"
                     >
                     </tip-grid>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton30' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
+                <button id='receivingInspectionButton31' type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -685,7 +690,7 @@
                     <h5 class="modal-title text-left">{{vari[0].INVALID_INVENTORIES}}</h5>
                 </div>
                 <div class="col-md-2">
-                    <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">
+                    <button id='receivingInspectionButton32' class="btn btn-md btn-sm btn-primary" data-dismiss="modal">
                         {{vari[0].OK}}
                     </button>
                 </div>
@@ -709,12 +714,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='receivingInspectionButton33' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].RI_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
+                    <button id='receivingInspectionButton34' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='receivingInspectionButton35' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='receivingInspectionButton36' type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -726,7 +731,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurRi"
+                                        <input id='receivingInspection26' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurRi"
                                         (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
                                         {{vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION}}</label>
                                 </div>
@@ -734,7 +739,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi"
+                                        <input id='receivingInspection27' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi"
                                         (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
                                         {{vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
@@ -742,7 +747,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery"
+                                        <input id='receivingInspection28' type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery"
                                         (focus)="helpModalListener(vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
                                         {{vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
@@ -750,7 +755,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="selectedRi"
+                                        <input id='receivingInspection29' type="radio" [(ngModel)]="processReport.reportOption" value="selectedRi"
                                         (focus)="helpModalListener(vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
                                         {{vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
                                 </div>
@@ -764,7 +769,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
-                                            <input type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria"
+                                            <input id='receivingInspection30' type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria"
                                             (change)="includeInspectionCriteriaChanged()"
                                                 (focus)="helpModalListener(vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:33')"/>
                                         </label>
@@ -775,7 +780,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
-                                            <input type="checkbox"
+                                            <input id='receivingInspection31' type="checkbox"
                                                 [(ngModel)]="processReport.includeDetailedMeasurement"
                                                 [disabled]="detailedMeasurementDisable"
                                                 (focus)="helpModalListener(vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:34')"/></label>
@@ -788,7 +793,7 @@
                                         <legend class="scheduler-border">{{vari[0].MEASUREMENTS}}</legend>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label><input type="radio" [(ngModel)]="processReport.measurements"
+                                                <label><input id='receivingInspection32' type="radio" [(ngModel)]="processReport.measurements"
                                                         value="printWithCriteria"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
                                                         (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:35')"/>
@@ -797,7 +802,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label><input type="radio" [(ngModel)]="processReport.measurements"
+                                                <label><input id='receivingInspection33' type="radio" [(ngModel)]="processReport.measurements"
                                                         value="printAsCompletelist"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
                                                         (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:36')"/>
@@ -816,7 +821,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}
-                                        <input type="checkbox"
+                                        <input id='receivingInspection34' type="checkbox"
                                             [(ngModel)]="processReport.printRelatedAttachments"
                                             (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:37')" />
                                     </label>
@@ -827,7 +832,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{vari[0].INCLUDE_PURCHASING_DETAIL}}
-                                        <input type="checkbox"
+                                        <input id='receivingInspection35' type="checkbox"
                                             [(ngModel)]="processReport.includePurchasingDetail"
                                             (focus)="helpModalListener(vari[0].INCLUDE_PURCHASING_DETAIL, 'Include_Purchasing_Detail', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:38')" />
                                     </label>
@@ -838,7 +843,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER}}
-                                        <input type="checkbox"
+                                        <input id='receivingInspection36' type="checkbox"
                                             [(ngModel)]="processReport.printBarcodeForEachSN"
                                             (focus)="helpModalListener(vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER, 'Print_Barcode_for_each_SN', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:39')" />
                                     </label>
@@ -849,7 +854,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
-                                        <input type="checkbox"
+                                        <input id='receivingInspection37' type="checkbox"
                                             [(ngModel)]="processReport.includeImageOnHeader"
                                             (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:40')" />
                                     </label>
@@ -860,7 +865,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{vari[0].INCLUDE_TOOL_NUMBERS_LIST}}
-                                        <input type="checkbox"
+                                        <input id='receivingInspection38' type="checkbox"
                                             [(ngModel)]="processReport.includeToolNumbersList"/>
                                     </label>
                                 </div>
@@ -870,7 +875,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input type="checkbox"
+                                        <input id='receivingInspection39' type="checkbox"
                                             [(ngModel)]="processReport.showSqlQueryOnReport"
                                             (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')" 
                                             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
@@ -886,6 +891,38 @@
 </div>
 
 
+<ng-template #keyDataSerialNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.beginningSn" [maxLength]="40" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataDateCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.dateCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataLotCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.lotCode" [maxLength]="50" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataHeatCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.heatCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+    </div>
+</ng-template>
+<ng-template #keyDataManufacturerEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.manufacturer" [maxLength]="25" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
+        <i  class="fa fa-ellipsis-v pull-right"
+            (click)="openKeyDataManufacturerFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
 <ng-template #manufacturerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
@@ -925,7 +962,7 @@
 <tip-customer-find-form [lang]="vari[0]" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 <tip-part-family-find-form  [lang]="vari[0]" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
-
+<ri-inventory-master [lang]="vari[0]" *ngIf="domain.riInventoryMasterModal.componentLoaded" (okfunction)="riInventoryMasterClickOk($event)" (cancelfunction)="riInventoryMasterClickCancel($event)"></ri-inventory-master>>
 <ri-serial-number-modal [lang]="vari[0]"  
 *ngIf="domain.riSerialModal.componentLoaded" 
 (saveEvent)="updateSerialList($event)"
@@ -940,5 +977,63 @@
 
 ></ri-traceability-modal>
 
+<ri-skip-lot-modal [lang]="vari[0]" *ngIf="domain.riSkipLotModal.componentLoaded" [parentScope]="thisContext"></ri-skip-lot-modal>
+
+
 <source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
 <tip-email-report [vari]="vari"></tip-email-report>
+
+<div class="modal" id="riDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_REVERSALS}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{documentReversalWarning}}</div>
+                <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor id='receivingInspectionHTMLEditor4' 
+                            #documentReversalCommentsContainer
+                            [(value)]="documentReversalCommentModel"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='receivingInspectionButton37' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='receivingInspectionButton38' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='receivingInspectionButton39' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" id="riDocumentEditClosedMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor id='receivingInspectionHTMLEditor5' 
+                            #documentEditClosedCommentsContainer
+                            [(value)]="documentEditClosedCommentModel"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='receivingInspectionButton40' type="button" class="btn btn-primary" (click)="documentEditClosedClickRestore()">{{vari[0].RESTORE}}</button>
+                <button id='receivingInspectionButton41' type="button" [disabled]="!isEditClosedCommentValid()" class="btn btn-default" (click)="documentEditClosedClickOk()">{{vari[0].OK}}</button>
+                <button id='receivingInspectionButton42' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-download-file [vari]="vari[0]"></tip-download-file>

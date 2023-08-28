@@ -9,7 +9,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].ASSET_CRITICALITY_CODE}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.toolCriticalityCode"
+                    <input id='assetCriticalitycodeQuery1' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.toolCriticalityCode"
                         capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].TOOL_CRITICALITY_CODE, 'Criticality_Code', 'f5c612c748851619485ad0dffb17607a4e76ea293455084d71dbf9864dce633e:1')" />
                 </div>
@@ -19,7 +19,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.toolCriticalityDesc"  autocomplete="off" name="none"
+                    <input id='assetCriticalitycodeQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.toolCriticalityDesc"  autocomplete="off" name="none"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f5c612c748851619485ad0dffb17607a4e76ea293455084d71dbf9864dce633e:2')" />
                 </div>
             </div>

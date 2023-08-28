@@ -6,18 +6,18 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='partCriticalityCodeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='partCriticalityCodeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='partCriticalityCodeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='partCriticalityCodeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (click)="createNewPartCriticalityCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='partCriticalityCodeButton5' class="btn" title="New" [disabled]="disableCreate()" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (click)="createNewPartCriticalityCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='partCriticalityCodeButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button id='partCriticalityCodeButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='partCriticalityCodeButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord?.RStatus == 'I')" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="!(domain.isScreenReadOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!(domain?.currentSelectedRecord?.RStatus != 'I')" (click)="reactivatePartCriticality()">{{ vari[0].REACTIVATE }}</button>               
+                <button id='partCriticalityCodeButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="accessType != 'E' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!(domain?.currentSelectedRecord?.RStatus != 'I')" (click)="reactivatePartCriticality()">{{ vari[0].REACTIVATE }}</button>               
             </div>
         </div>
     </div>

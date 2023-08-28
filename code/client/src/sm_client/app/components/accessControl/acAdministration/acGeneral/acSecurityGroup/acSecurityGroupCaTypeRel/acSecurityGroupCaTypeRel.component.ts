@@ -53,6 +53,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         this.acSecurityGroupCaTypeRelService = acSecurityGroupCaTypeRelService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.userData = this.angularDataService.getUser().getUserData();
 
         this.secGrpToCaTypeRelationGridData = [];
@@ -97,10 +98,11 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
             }
         });
 
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
+        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
             if (self.relationDataEdited) {
                 let warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             }
         });
        

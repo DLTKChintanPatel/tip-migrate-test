@@ -1,3 +1,8 @@
+import { ElementRef, Renderer2 } from "@angular/core";
+import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
+import { AngularDataService } from "../common/dataservice/angularDataService.service";
+import lodash from 'lodash';
+
 export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
     ($(selector as any).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
@@ -112,4 +117,79 @@ export function openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
             evt.currentTarget.className += " active";
         }
     }
+}
+
+export function removeDataSegmentElementFromEditor(id: string | number, renderer: Renderer2) {
+    let htmlElem = document.getElementById(id as string);
+    while(htmlElem) {
+        // let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elem.id);
+        renderer.removeChild(htmlElem.parentNode, htmlElem);
+        htmlElem.remove();
+        htmlElem = document.getElementById(id as string);
+    }
+}
+
+export function addSingleCustomElementToEditor(parentSummernoteEditorElement: any, customElements: SfeTipQaUiElement[], elementId: string | number, newSegment: boolean, angularDataService: AngularDataService, renderer: Renderer2, parentScope: any,
+    screenName: string) {
+    angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
+    let spanId: string = "" + elementId + "";
+    if(newSegment) {
+        let dsSpanElement = renderer.createElement('span');
+        renderer.setAttribute(dsSpanElement, "id", spanId);
+        renderer.setAttribute(dsSpanElement, "class", "customElement");
+        renderer.setAttribute(dsSpanElement, "contenteditable", "false");
+        parentSummernoteEditorElement.appendChild(dsSpanElement);
+    }
+    // let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
+    // parentScope.specificInstructionRecord.specificInstruction = parentScope.specificInstructionRecord.specificInstruction + htmlCode;
+    // $('#summernote').summernote('pasteHTML', htmlCode);
+    // const parent = parentScope.elementRef.nativeElement.querySelector('.note-editable');
+    // const child = renderer.createElement('div');
+    // renderer.setProperty(child, 'innerHTML', htmlCode);
+    // const appendedChild = parent.appendChild(child);
+    
+    // let dsSpanElementInstance = parentScope.elementRef.nativeElement.querySelector("#"+spanId);
+    let dsSpanElementInstance = document.getElementById(spanId);
+    // renderer.setAttribute(childElement, 'input', JSON.stringify(parentScope.inputObj));
+    // dsSpanElementInstance.appendChild(childElement);
+    const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
+    renderer.setAttribute(instWithDsElement, 'screen-name', screenName);
+    renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(customElements));
+    renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
+    dsSpanElementInstance.appendChild(instWithDsElement);
+    renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+        parentScope.deleteElement(event?.detail);
+    });
+
+    const breakLine = renderer.createElement("br");
+    parentSummernoteEditorElement.appendChild(breakLine);
+}
+
+export function getSummernoteEditorHtmlElement(elementRef: ElementRef): any {
+    let parentSummernoteHtmlEditor = elementRef.nativeElement.querySelector('.note-editable');
+    return parentSummernoteHtmlEditor;
+}
+
+export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
+    let needToRemoveSpan: boolean = false;
+    if(alreadyMarkedRedundantIds.includes(id)) {
+        needToRemoveSpan = true;
+    } else {
+        let correspondingElInCustomArray = customDataCaptureView.filter(element => element.id == id);
+        if(lodash.isEmpty(correspondingElInCustomArray)) {
+            needToRemoveSpan = true;
+        }
+    }
+    if(needToRemoveSpan) {
+        let targetString = "id="+ id + "";
+        let index = htmlContent.indexOf(targetString);
+        let firstPartBeforeCustomElement = htmlContent.substring(0, index);
+        let secondPartAfterCustomElement = htmlContent.substring(index);
+        let startIndexOfCustomElement = firstPartBeforeCustomElement.lastIndexOf("<span");
+        let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>");
+        let customElementHtml = htmlContent.substring(startIndexOfCustomElement, firstPartBeforeCustomElement.length + endIndexOfCustomElement);
+        htmlContent = htmlContent.replace(customElementHtml, "");
+        return true;
+    }
+    return false;
 }

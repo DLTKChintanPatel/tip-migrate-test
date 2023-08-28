@@ -4,10 +4,10 @@
         <div class="row">
             <div class="col-sm-2">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].ENVIRONMENT}}</label>
+                    <label>{{vari[0].ENVIRONMENT_HEADER}}</label>
                     <input id="environment" type="text" class="form-control" capitalize="true" [(ngModel)]="record.environment" [disabled]='!domain.newRecord'
                         (change)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='10'  name="environment" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].ENVIRONMENT, 'Environment', '4fe5f69cfa641b62e8fa68e21617116afd86d25df3420f4b5768f0526d36f651:0')"/>
+                        (focus)="helpModalListener(vari[0].ENVIRONMENT_HEADER, 'Environment', '4fe5f69cfa641b62e8fa68e21617116afd86d25df3420f4b5768f0526d36f651:0')"/>
                 </div>
             </div>
         </div>
@@ -15,7 +15,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.environmentDesc" [disabled]='readOnly'
+                    <input id='environmentFormView1' type="text" class="form-control" [(ngModel)]="record.environmentDesc" [disabled]='readOnly'
                         (change)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='40'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4fe5f69cfa641b62e8fa68e21617116afd86d25df3420f4b5768f0526d36f651:1')"/>
                 </div>
@@ -25,7 +25,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true'
+                    <input id='environmentFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true'
                         (change)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='3'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '4fe5f69cfa641b62e8fa68e21617116afd86d25df3420f4b5768f0526d36f651:2')" />
                 </div>
@@ -35,14 +35,14 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                    <input id='environmentFormView3' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '4fe5f69cfa641b62e8fa68e21617116afd86d25df3420f4b5768f0526d36f651:3')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" [value]="getDate(record.dateRevised)" readonly name="none"
+                    <input id='environmentFormView4' type="text" class="form-control" [value]="getDate(record.dateRevised)" readonly name="none"
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '4fe5f69cfa641b62e8fa68e21617116afd86d25df3420f4b5768f0526d36f651:4')" >
                 </div>
             </div>

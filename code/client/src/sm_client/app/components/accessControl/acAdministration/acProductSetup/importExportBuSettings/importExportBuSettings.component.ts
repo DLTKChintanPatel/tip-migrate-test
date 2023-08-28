@@ -15,6 +15,7 @@ import { ExportImportLogComponent } from './exportImportLog/exportImportLog.comp
 import { BuSettingsTipQaUiElement, ExportBuSettingsRequestDTOExt, ImportExportBuSettingsDomain, isModuleEnabledType, ModuleTypeValidationMap } from './importExportBuSettings.domain';
 import { ImportExportBuSettingsService } from './importExportbuSettings.service';
 import { ImportExportbuSettingsCommonController } from './importExportBuSettingsCommon.controller';
+import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/refactorBuSettingsRequestDTO.model';
 
 @Component({
     selector: 'import-export-bu-settings',
@@ -528,11 +529,14 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             "srCategoryList":   this.uiDataSource.selectedSrCategories,
             "businessUnit":     this.userData.businessUnit
         };
-
+        let refactorBuSettings: RefactorBuSettingsRequestDTO = {
+            "exportReqDTO": fields,
+            "businessUnit": this.userData.businessUnit
+        }
         let params: DownloadAttachmentHttpParams = {
             name: 'importexportbusettings/exportbusettings',
             method: 'PUT',
-            fields: fields
+            fields: refactorBuSettings
         }
 
         this.tipDownloadFindComponent.downloadFileFromServer(params);
@@ -550,6 +554,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             this.inputElement.setAttribute( "type", "file" );
             this.inputElement.setAttribute( "ngModel", "file" );
             this.inputElement.setAttribute( "multiple", "true" );
+            this.inputElement.setAttribute("accept", ".tip");
             this.inputElement.addEventListener( 'change', (evt: Event) => {
                 let selectedFiles = (evt.target as HTMLInputElement).files;
                 self.fileRef = selectedFiles;

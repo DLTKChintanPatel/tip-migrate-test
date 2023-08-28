@@ -12,6 +12,7 @@ import { AuditTypeFindFormModule } from "../../../common/findFormAngular/auditTy
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ProcessFindFormModule } from "../../../common/findFormAngular/processFindForm/processFindForm.module";
 
 @NgModule({
   imports: [
@@ -25,6 +26,7 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
     LocationFindFormModule,
     SupplierFindFormModule,
     PartNumberFindFormModule,
+    ProcessFindFormModule,
     UIRouterModule.forChild({
       states: [
         amSpecificCriteriaQueryState

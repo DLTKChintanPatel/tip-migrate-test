@@ -4,8 +4,8 @@
         <i class="glyphicon glyphicon-envelope"></i> {{vari[0].LETTER_DISTRIBUTION}}
     </div>
     <div class="col-sm-3">
-        <button class="btn" title="Send" maxlength="20" (click)="send()" [disabled]="domain.viewOnly || record.useSupplier == 'F' || !isScreenActive() || domain.newRecord"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-        <button class="btn" title="Download" (click)="downloadFile()" [disabled]="!isScreenActive() || domain.newRecord || record.rStatus == 'I'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='letterDistributionFormViewButton1' class="btn" title="Send" maxlength="20" (click)="send()" [disabled]="domain.viewOnly || record.useSupplier == 'F' || !isScreenActive() || domain.newRecord"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+        <button id='letterDistributionFormViewButton2' class="btn" title="Download" (click)="downloadFile()" [disabled]="!isScreenActive() || domain.newRecord || record.rStatus == 'I'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </h4>
 <div>
@@ -132,7 +132,8 @@
                 <label for="supplier" style="float:right" >{{vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-sm-4">
-                <input type="text" class="form-control input-sm" id="supplier" placeholder="" maxlength="30" [(ngModel)]="record.supplier" capitalize="true" (change)="valueChanged()" [disabled]="domain.viewOnly || !isScreenActive() || record.automateDistribution == 'T'" (blur)="updateSiteCode()" name="supplier" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:13')"><span (click)="openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" *ngIf="!domain.viewOnly" [disabled]="!isScreenActive()"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control input-sm" id="supplier" placeholder="" maxlength="30" [(ngModel)]="record.supplier" capitalize="true" (change)="valueChanged()" [disabled]="domain.viewOnly || !isScreenActive() || record.automateDistribution == 'T'" (blur)="updateSiteCode()" name="supplier" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:13')">
+                <span (click)="openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" *ngIf="!domain.viewOnly && isScreenActive()"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-sm-2" *ngIf="record.reportOption == 'siteCode'">
                 <label for="siteCode" style="float:right" >{{vari[0].SITE_CODE}}</label>

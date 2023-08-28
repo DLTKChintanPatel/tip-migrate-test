@@ -6,9 +6,9 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" [disabled]="domain.isScreenReadOnly || !domain.canSubmit"
-                    (click)="saveData()">Submit</button>
-                <button [disabled]="cancelButtonDisabled()" class="btn btn-md btn-primary" (mousedown)="cancelAllChanges();clearInventoryNumberLocalStorage()">Cancel</button>
+                <button id='materialAllocationButton1' class="btn btn-md btn-primary" [disabled]="domain.isScreenReadOnly || !domain.canSubmit"
+                    (click)="checkAllocationPrompt()">Submit</button>
+                <button id='materialAllocationButton2' [disabled]="cancelButtonDisabled()" class="btn btn-md btn-primary" (mousedown)="cancelAllChanges();clearInventoryNumberLocalStorage()">Cancel</button>
             </div>
         </div>
     </div>
@@ -56,7 +56,7 @@
             <div class="row no-gutters has-feedback">
                 <label>{{vari[0].ALLOCATION_STATUS}}</label>
                 <span class="required">*</span>
-                <select [disabled]="domain.isScreenReadOnly" [(ngModel)]="submitData.allocationStatus"
+                <select id='materialAllocationDropdown1' [disabled]="domain.isScreenReadOnly" [(ngModel)]="submitData.allocationStatus" (ngModelChange)="allocationStatusChanged()"
                         class="form-control required-field" (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'Allocation_Status', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:1')">
                         <option *ngFor="let allocationStatus of allocationStatusList" [value]="allocationStatus.allocStatus">{{ allocationStatus.allocStatus | uppercase }}</option>
                 </select>
@@ -67,7 +67,7 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label >{{vari[0].WO_QTY}}</label>
-                <input type="text" validate-number [(ngModel)]="domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly (focus)="helpModalListener(vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')"/>
+                <input id='materialAllocation1' type="text" validate-number [(ngModel)]="domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly (focus)="helpModalListener(vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')"/>
             </div>
         </div>
         <div class="col-md-2">
@@ -79,7 +79,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <button class="btn btn-primary" [disabled]="!domain.currentUpperSelectedRecord.isSerialized || domain.isScreenReadOnly" attr.title="{{vari[0].SELECT_SERIAL_NUMBERS}}" (click)="assignSerials()"><label >{{vari[0].SELECT_SERIAL_NUMBERS}}</label></button>
+            <button id='materialAllocationButton3' class="btn btn-primary" [disabled]="!domain.currentUpperSelectedRecord.isSerialized || domain.isScreenReadOnly" attr.title="{{vari[0].SELECT_SERIAL_NUMBERS}}" (click)="assignSerials()"><label >{{vari[0].SELECT_SERIAL_NUMBERS}}</label></button>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -88,19 +88,19 @@
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" (click)="firstRecord()"
+                <button id='materialAllocationButton4' class="btn" title="Beginning" (click)="firstRecord()"
                     [disabled]="!allowPrev()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" (click)="prevRecord()"
+                <button id='materialAllocationButton5' class="btn" title="Back" (click)="prevRecord()"
                     [disabled]="!allowPrev()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" (click)="nextRecord()"
+                <button id='materialAllocationButton6' class="btn" title="Forward" (click)="nextRecord()"
                     [disabled]="!allowNext()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" (click)="lastRecord()"
+                <button id='materialAllocationButton7' class="btn" title="End" (click)="lastRecord()"
                     [disabled]="!allowNext()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Delete" (click)="openDeleteConfirmModal('byWorkOrder')"
+                <button id='materialAllocationButton8' class="btn" title="Delete" (click)="openDeleteConfirmModal('byWorkOrder')"
                     [disabled]="domain.isScreenReadOnly"><i 
                         class="glyphicon glyphicon-minus noMargin"></i></button>
             </div>
@@ -163,11 +163,11 @@
 
         <div class="col-md-offset-1 col-md-2">
             <label class="ng-binding">{{vari[0].UNIT_OF_MEASURE}}</label>
-            <input type="text" validate-number [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
+            <input id='materialAllocation2' type="text" validate-number [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vari[0].QTY_PER_ASSEMBLY}}</label>
-            <input type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
+            <input id='materialAllocation3' type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
             (focus)="helpModalListener(vari[0].QTY_PER_ASSEMBLY, 'Qty_Per_Assembly', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')"/>
         </div>
     </div>
@@ -185,12 +185,13 @@
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-            <input type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" 
+            <input id='materialAllocation4' type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" 
             readonly (focus)="helpModalListener(vari[0].TOTAL_WO_QTY_REQUIRED, 'Total_WO_Qty_Required', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:7')"/>
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="number" value = 0 min = 0 validate-number [(ngModel)]="domain.totalQtyToAllocate" (ngModelChange) = "assignQtyToAllocateValue()" 
+            <input  id='materialAllocation5' type="number" value = 0 min = 0 validateNumber [(ngModel)]="domain.totalQtyToAllocate" (ngModelChange) = "assignQtyToAllocateValue()" 
+                [disabled]="domain.isScreenReadOnly"
             class="form-control" (focus)="helpModalListener(vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
         </div>
     </div>
@@ -200,7 +201,7 @@
         </div>
         <div class="col-md-8">
             <div class="pull-right">
-                <button class="btn" title="Delete" (click)="openDeleteConfirmModal('byItemNumber')"
+                <button id='materialAllocationButton9' class="btn" title="Delete" (click)="openDeleteConfirmModal('byItemNumber')"
                         [disabled]="domain.isScreenReadOnly"><i
                         class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
@@ -254,7 +255,7 @@
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                         <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
                         <!-- <textarea  class="form-control" rows="6" [(ngModel)]="" [disabled]="!" (ngModelChange)="updateResultText()" [ngClass]="{'required-field': drawRedBorder}"></textarea> -->
-                        <dx-html-editor #overrideCommentsContainer
+                        <dx-html-editor id='materialAllocationHTMLEditor1' #overrideCommentsContainer
                             [(value)]="overrideComments"
                             [disabled]="!supervisorAuthenticateSuccess">
                         </dx-html-editor>
@@ -266,8 +267,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelOverride()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
+                <button id='materialAllocationButton10' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelOverride()">{{vari[0].CANCEL}}</button>
+                <button id='materialAllocationButton11' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -287,26 +288,26 @@
                         <label >{{ vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')">
+                        <input id='materialAllocation6' type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:6')">
+                        <input id='materialAllocation7' type="password" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:6')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class=" col-sm-offset-9 col-sm-2">
-                        <button type="button" class="btn btn-sm btn-primary" (click)="validateSupervisor()">{{vari[0].AUTHENTICATE }}</button>
+                        <button id='materialAllocationButton12' type="button" class="btn btn-sm btn-primary" (click)="validateSupervisor()">{{vari[0].AUTHENTICATE }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                         <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
                         <!-- <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" (ngModelChange)="updateResultText()" [ngClass]="{'required-field': drawRedBorder}"></textarea> -->
-                        <dx-html-editor #overrideCommentsContainer
+                        <dx-html-editor id='materialAllocationHTMLEditor2' #overrideCommentsContainer
                             [(value)]="overrideComments"
                             [disabled]="!supervisorAuthenticateSuccess">
                         </dx-html-editor>
@@ -318,8 +319,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="closeOverConsumptionAuthorizationModal()">{{vari[0].OK}}</button>
+                <button id='materialAllocationButton13' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='materialAllocationButton14' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="closeOverConsumptionAuthorizationModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -349,7 +350,32 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" (click)="duplicateInventoryModalClickOk()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
+                <button id='materialAllocationButton15' type="button" class="btn-sm btn-primary" (click)="duplicateInventoryModalClickOk()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reason Code Modal -->
+<div class="modal" id="selectReasonCode" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title">{{vari[0].REASON_CODE_MODAL_TITLE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="white-space:pre-line;">
+                        <label>{{vari[0].REASON_CODE}}</label>
+                        <select id='materialAllocationDropdown2' [(ngModel)]="selectedReasonCode" class="form-control">
+                            <option *ngFor="let temp of reasonCodeList" [value]="temp.reasonCode">{{temp.reasonCode}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button id='materialAllocationButton16' type="button" class="btn btn-primary" (click)="selectReasonCodeOKClick()">{{vari[0].OK}}</button>
+                <button id='materialAllocationButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="selectReasonCodeCancelClick()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

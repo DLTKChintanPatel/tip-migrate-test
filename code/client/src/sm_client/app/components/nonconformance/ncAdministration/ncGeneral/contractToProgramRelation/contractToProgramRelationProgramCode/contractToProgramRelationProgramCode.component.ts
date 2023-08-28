@@ -277,7 +277,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
             this.contractToProgramRelationProgramCodeService.saveContractToProgramCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_PROGRAM_CODE") {
-                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_Program_CODE, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PROGRAM_CODE"), MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gcontractProgramRelPk != 0) {
                             this.loadContractToProgramData();
                             this.clearFlags();
@@ -423,8 +423,8 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     }
 
     isCreateRelationDisabled() {
-        return (!this.domain.currentSelectedRecord) || this.relationDataEdited == true || this.domain.isViewOnly() || 
-            (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
+        return (!this.domain.currentSelectedRecord) || this.relationDataEdited == true || this.domain.isViewOnly() ||
+            !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     isDeleteRelationDisabled() {

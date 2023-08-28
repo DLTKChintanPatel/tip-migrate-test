@@ -52,7 +52,7 @@
 <div class="active" style="padding: 10px">
     <div class="row white-bk">
         <div id="sfeSnAssignParentId">
-            <div class="tipitem margin-betn-divs" [(ngModel)]="criticalView">
+            <div class="tipitem margin-betn-divs">
                 <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let element of criticalView">
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
@@ -66,18 +66,18 @@
             <div style="font-size:170%">{{vari[0].UID_GENERATION}} - {{vari[0].ENTERPRISE_IDENTIFIER}}</div>
             <div>
                 <label>
-                    <input type="radio" (ngModelChange)="uidChange()" [(ngModel)]="choice" value="B"
+                    <input id='serialAssign1' type="radio" [(ngModel)]="choice" (ngModelChange)="uidChange()" value="B" name="choice"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:0')" />
                     {{vari[0].BUSINESS_UNIT}} </label>
                 <label>
-                    <input type="radio" (ngModelChange)="uidChange()" [(ngModel)]="choice" value="C"
+                    <input id='serialAssign2' type="radio" [(ngModel)]="choice" (ngModelChange)="uidChange()" value="C" name="choice"
                     (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:1')" />
                     {{vari[0].CUSTOMER}} </label>
             </div>
         </div>
         <div class="row white-bk">
             <div id="sfeUidParentId">
-                <div class="tipitem margin-betn-divs" [(ngModel)]="standardView">
+                <div class="tipitem margin-betn-divs">
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let element of standardView">
                         <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                     </div>
@@ -102,12 +102,12 @@
         <div id="serialAssign" class="tabcontent-serialassign white-bk" style="display: block;">
             <div class="row">
                 <span>
-                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canUnAssign" attr.title="{{vari[0].UNASSIGN}}" (click)="unassignSerials()" >{{vari[0].UNASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canAutoAssign" attr.title="{{vari[0].AUTOASSIGN}}" (click)="autoAssignSerials()" >{{vari[0].AUTOASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canManualAssign" attr.title="{{vari[0].MANUAL_ASSIGN}}" (click)="openManualAssign()" >{{vari[0].MANUAL_ASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canAutoCustAssign" *ngIf="seeAutoCustAssign" attr.title="{{vari[0].AUTO_ASSIGN_CUST}}" (click)="autoCustGen()" >{{vari[0].AUTO_ASSIGN_CUST }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" [disabled]="viewOnly || !canCreateConfig" attr.title="{{vari[0].CREATECONFIG}}" (click)="openCreateConfigManual()" >{{vari[0].CREATECONFIG }}</button>
-                    <!-- <button type="button" class="btn btn-sm btn-primary" [disabled]="viewOnly" attr.title="{{vari[0].PRINT_LABEL}}" (click)="printSerialLabels()" >{{vari[0].PRINT_LABEL }}</button> -->
+                    <button id='serialAssignButton1' type="button" class="btn btn-sm btn-primary" [disabled]="!canUnAssign" attr.title="{{vari[0].UNASSIGN}}" (click)="unassignSerials()" >{{vari[0].UNASSIGN }}</button>
+                    <button id='serialAssignButton2' type="button" class="btn btn-sm btn-primary" [disabled]="!canAutoAssign" attr.title="{{vari[0].AUTOASSIGN}}" (click)="autoAssignSerials()" >{{vari[0].AUTOASSIGN }}</button>
+                    <button id='serialAssignButton3' type="button" class="btn btn-sm btn-primary" [disabled]="!canManualAssign" attr.title="{{vari[0].MANUAL_ASSIGN}}" (click)="openManualAssign()" >{{vari[0].MANUAL_ASSIGN }}</button>
+                    <button id='serialAssignButton4' type="button" class="btn btn-sm btn-primary" [disabled]="!canAutoCustAssign" *ngIf="seeAutoCustAssign" attr.title="{{vari[0].AUTO_ASSIGN_CUST}}" (click)="autoCustGen()" >{{vari[0].AUTO_ASSIGN_CUST }}</button>
+                    <button id='serialAssignButton5' type="button" class="btn btn-sm btn-primary" [disabled]="viewOnly || !canCreateConfig" attr.title="{{vari[0].CREATECONFIG}}" (click)="openCreateConfigManual()" >{{vari[0].CREATECONFIG }}</button>
+                    <!-- <button id='serialAssignButton6' type="button" class="btn btn-sm btn-primary" [disabled]="viewOnly" attr.title="{{vari[0].PRINT_LABEL}}" (click)="printSerialLabels()" >{{vari[0].PRINT_LABEL }}</button> -->
                     <!-- DDD 4/16/2019: commenting print label since there is no code and release is tomorrow -->
                 </span>
             </div>
@@ -133,10 +133,10 @@
                     (focus)="helpModalListener(vari[0].REASSIGNED_CNT, 'Reassigned_Count', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:2')">
                 </span>
                 <span class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" [disabled]="!reassignModified || viewOnly || !userCanEdit" (click)="reassignCancelClick()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-sm btn-primary" [disabled]="!reassignModified || viewOnly || !userCanEdit" (click)="reassignApplyClick()" attr.title="{{vari[0].APPLY}}">{{vari[0].APPLY }}</button>
+                        <button id='serialAssignButton7' type="button" class="btn btn-sm btn-primary" [disabled]="!reassignModified || viewOnly || !userCanEdit" (click)="reassignCancelClick()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                        <button id='serialAssignButton8' type="button" class="btn btn-sm btn-primary" [disabled]="!reassignModified || viewOnly || !userCanEdit" (click)="reassignApplyClick()" attr.title="{{vari[0].APPLY}}">{{vari[0].APPLY }}</button>
                         <!-- ToDo: rjw 6/21/18 requirements missing for the functionality of this button.  Discuss w/Badri & Jim, deferred. Unsure if we even need this any longer -->
-                        <!-- <button type="button" class="btn btn-sm btn-primary" attr.title="{{vari[0].SERIALRANGE}}" (click)="openSerialRangeReassign()" >{{vari[0].SERIALRANGE }}</button> -->
+                        <!-- <button id='serialAssignButton9' type="button" class="btn btn-sm btn-primary" attr.title="{{vari[0].SERIALRANGE}}" (click)="openSerialRangeReassign()" >{{vari[0].SERIALRANGE }}</button> -->
                 </span>
             </div>
             <div class="row">
@@ -163,7 +163,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickWarningOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='serialAssignButton10' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickWarningOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -177,8 +177,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='serialAssignButton11' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='serialAssignButton12' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -192,17 +192,17 @@
                     <div class="col-sm-8">
                         <div class="row">
                             <label>{{vari[0].PART_NUMBER}}
-                                <input type="text" class="form-control" size="45" [(ngModel)]="itemMaster.partNumber" readonly name="none" autocomplete="off"
+                                <input id='serialAssign3' type="text" class="form-control" size="45" [value]="itemMaster.partNumber" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:3')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vari[0].LOT_QTY}}
-                                <input type="text" class="form-control" [(ngModel)]="assignableSerialLotQty" readonly name="none" autocomplete="off"
+                                <input id='serialAssign4' type="text" class="form-control" [value]="assignableSerialLotQty" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].LOT_QTY, 'Lot_Quantity', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:4')" >
                             </label>
                             <label>{{vari[0].TOTAL_SNS}}
-                                <input type="text" class="form-control" [(ngModel)]="totalSerialAssign" readonly name="none" autocomplete="off"
+                                <input id='serialAssign5' type="text" class="form-control" [value]="totalSerialAssign" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].TOTAL_SNS, 'replace', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:5')" >
                             </label>
                         </div>
@@ -230,15 +230,15 @@
                             </div>
                         </div>
                         <div class="row">
-                            <button type="button" class="btn btn-default" (click)="serialRangeClear()" attr.title="{{vari[0].CLEAR}}">{{
+                            <button id='serialAssignButton13' type="button" class="btn btn-default" (click)="serialRangeClear()" attr.title="{{vari[0].CLEAR}}">{{
                                 vari[0].CLEAR }}</button>
-                            <button type="button" class="btn btn-default" (click)="serialRangeRemove()" attr.title="{{vari[0].REMOVE}}">{{
+                            <button id='serialAssignButton14' type="button" class="btn btn-default" (click)="serialRangeRemove()" attr.title="{{vari[0].REMOVE}}">{{
                                 vari[0].REMOVE }}</button>
-                            <button type="button" class="btn btn-default" (click)="serialRangeAdd()" attr.title="{{vari[0].ADD}}">{{
+                            <button id='serialAssignButton15' type="button" class="btn btn-default" (click)="serialRangeAdd()" attr.title="{{vari[0].ADD}}">{{
                                 vari[0].ADD }}</button>
                         </div>
                         <div class="row" style="margin-top: 5px">
-                            <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                            <button id='serialAssignButton16' type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
                                 {{vari[0].ADD_SERIALS_FROM_FILE}}
                             </button>
                         </div>
@@ -262,7 +262,7 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="manualAssignCancelClick()" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                <button id='serialAssignButton17' type="button" class="btn btn-default" (click)="manualAssignCancelClick()" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
                 <button id="manualAssignOK" type="button" class="btn btn-primary" (click)="manualAssignOkClick()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
             </div>
         </div>
@@ -278,7 +278,7 @@
             <div class="modal-body">
                 <div class="row">
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccTopView">
+                    <div class="tipitem margin-betn-divs">
                         <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccTopView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
@@ -287,7 +287,7 @@
                 </div>
                 <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccMiddleView">
+                    <div class="tipitem margin-betn-divs">
                         <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccMiddleView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
@@ -295,7 +295,7 @@
                     </div>
                 </div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccBottomView">
+                    <div class="tipitem margin-betn-divs">
                         <div class="form-group col-xs-12" *ngFor="let element of tccBottomView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
@@ -305,8 +305,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" (click)="retrievePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
+                <button id='serialAssignButton18' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                <button id='serialAssignButton19' type="button" class="btn btn-primary" (click)="retrievePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
@@ -333,8 +333,8 @@
             </div>
             <div class="modal-footer">
                 <div class="col-sm-12">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
-                    <button type="button" class="btn btn-primary" (click)="internalCustomerOkClick()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
+                    <button id='serialAssignButton20' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                    <button id='serialAssignButton21' type="button" class="btn btn-primary" (click)="internalCustomerOkClick()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
                 </div>
             </div>
         </div>
@@ -354,7 +354,7 @@
                         <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
+                        <input id='serialAssign6' type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -377,8 +377,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
+                <button id='serialAssignButton22' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
+                <button id='serialAssignButton23' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -392,8 +392,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='serialAssignButton24' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='serialAssignButton25' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -407,8 +407,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='serialAssignButton26' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='serialAssignButton27' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -422,7 +422,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='serialAssignButton28' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -436,7 +436,7 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].OK}}</button>
+                <button id='serialAssignButton29' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -448,8 +448,8 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].NO}}</button>
+                <button id='serialAssignButton30' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{vari[0].YES}}</button>
+                <button id='serialAssignButton31' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -463,8 +463,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='serialAssignButton32' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button id='serialAssignButton33' type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -478,8 +478,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='serialAssignButton34' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button id='serialAssignButton35' type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>

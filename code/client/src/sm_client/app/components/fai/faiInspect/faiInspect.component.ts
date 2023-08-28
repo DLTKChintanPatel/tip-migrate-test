@@ -824,8 +824,12 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     completeChanged () {
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         this.lookUpUIElementById.get('review').isDisabled = this.noReview;
-        if ( !this.domain.currentRecord.completedBy ) {
+        if ( !this.domain.currentRecord.completedBy && this.domain.currentRecord.faiComplete == 'T' ) {
             this.domain.currentRecord.completedBy = this.userData.loginId;
+        }
+        if (this.domain.currentRecord.faiComplete == 'F') {
+            this.domain.currentRecord.completedBy = null;
+            this.domain.currentRecord.dateCompleted = null;
         }
         this.valChanged();
     }
@@ -1212,7 +1216,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             "attachmentGrp": this.faiScopeAttachSettings.attachmentGrp
         };
         this.standardTextFindForm.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO)
+            component.showFindForm(false, copyToAttachmentDTO, "appliesToIpFaiScope")
         });
     }
 

@@ -32,27 +32,27 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button class="btn btn-primary" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" [disabled]="!canCreateFmeRecord()" (click)="createFmeRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!--<button class="btn" title="Delete" [disabled]="!canDeleteFmeRecord()" (click)="deleteFmeRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
-            <button class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
-            <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='failureModeEffectsButton1' class="btn btn-primary" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='failureModeEffectsButton2' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='failureModeEffectsButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='failureModeEffectsButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='failureModeEffectsButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='failureModeEffectsButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='failureModeEffectsButton7' class="btn" title="New" [disabled]="!canCreateFmeRecord()" (click)="createFmeRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <!--<button id='failureModeEffectsButton8' class="btn" title="Delete" [disabled]="!canDeleteFmeRecord()" (click)="deleteFmeRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
+            <button id='failureModeEffectsButton9' class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='failureModeEffectsButton10' class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='failureModeEffectsButton11' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
+            <button id='failureModeEffectsButton12' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-primary" type="button" name="button" (click)="reassignFmePrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedFmeListRow || domain.getFmeRecord().fmeStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessFmeRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button id='failureModeEffectsButton13' class="btn btn-primary" type="button" name="button" (click)="reassignFmePrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button id='failureModeEffectsButton14' class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <button id='failureModeEffectsButton15' class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedFmeListRow || domain.getFmeRecord().fmeStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
+            <button id='failureModeEffectsButton16' class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessFmeRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
         </div>
     </div>
 
@@ -139,8 +139,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="fmeTypeSelectOKClick()">{{vari[0].OK}}</button>
+                <button id='failureModeEffectsButton17' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='failureModeEffectsButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="fmeTypeSelectOKClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -159,7 +159,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor #documentReversalCommentsEditor
+                        <dx-html-editor id='failureModeEffectsHTMLEditor1' #documentReversalCommentsEditor
                             [(value)]="documentReversalComment"
                             [readOnly]="false">
                         </dx-html-editor>
@@ -167,9 +167,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='failureModeEffectsButton19' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].RESTORE}}</button>
+                <button id='failureModeEffectsButton20' type="button" class="btn btn-default" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
+                <button id='failureModeEffectsButton21' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -180,11 +180,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='failureModeEffectsButton22' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].FAILURE_MODE_EFFECTS_ANALYSIS_REPORT}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0 || !processReport.reportType) && processReport.reportOption != 'listOfAllFme'"
+                    <button id='failureModeEffectsButton23' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='failureModeEffectsButton24' type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0 || !processReport.reportType) && processReport.reportOption != 'listOfAllFme'"
                     (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -195,26 +195,26 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
+                                    <input id='failureModeEffects1' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
                                     value="selectedCurFme" [disabled]="!domain.selectedFmeListRow || !domain.selectedFmeListRow.fmesn"/>
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_FME_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="listOfAllFme"/>
+                                    <input id='failureModeEffects2' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="listOfAllFme"/>
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_FME_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="allFmeInCq"/>
+                                    <input id='failureModeEffects3' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()" value="allFmeInCq"/>
                                     <label>{{vari[0].PRINT_ALL_FME_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
+                                    <input id='failureModeEffects4' type="radio" [(ngModel)]="processReport.reportOption" (change)="fmeReportOptionChanged()"
                                     [disabled]="!domain.allSelectedFmeListRows || domain.allSelectedFmeListRows.length <= 0" value="selectedFme"/>
                                     <label>{{vari[0].PRINT_SELECTED_FME_RECORDS}}</label>
                                 </div>
@@ -228,7 +228,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="fmeProcessReportTypeChanged()">
+                                    <select id='failureModeEffectsDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="fmeProcessReportTypeChanged()">
                                         <option *ngFor="let x of reportTypeList" [value]="x">{{x}}</option>
                                     </select>
                                 </div>
@@ -237,7 +237,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
+                                        <input id='failureModeEffects5' type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -245,7 +245,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_TASK_PLANNING}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
+                                        <input id='failureModeEffects6' type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -253,7 +253,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" [(ngModel)]="processReport.headerImage"/>
+                                        <input id='failureModeEffects7' type="checkbox" [(ngModel)]="processReport.headerImage"/>
                                     </div>
                                 </div>
                             </div>
@@ -273,7 +273,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='failureModeEffectsButton25' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

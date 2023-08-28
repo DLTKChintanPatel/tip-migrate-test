@@ -15,6 +15,7 @@ import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataserv
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -25,6 +26,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
 	@Input() forcedPartNumber: string;
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
@@ -42,6 +44,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     inventoryStatusList: string[];
+    findFormQueryInventoryActiveStatus: string;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -51,12 +54,14 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo();
         this.getInventoryStatus();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
-        this.forcedPartNumber = this.forcedPartNumber ? this.forcedPartNumber : '';
-        this.findFormData.partNumber = this.forcedPartNumber;
+        this.forcedPartNumber = this.forcedPartNumber ? this.forcedPartNumber : null;
+        if (this.forcedPartNumber) {
+            this.findFormData.partNumber = this.forcedPartNumber;
+        }
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -146,12 +151,18 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 
     queryFindFormData() {
         this.gridInfo.gridData = [];
+        if(this.findFormGridComponent.getGridInstance() && this.multiSelect) {
+            this.findFormGridComponent.getGridInstance().deselectAll();
+        }
         if ( this.findFormData.workOrder ) {
             this.angularDataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
         }
         if ( this.findFormData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
+
+        let inventoryRStatus = this.findFormQueryInventoryActiveStatus; // Added for TWJ-8624. Requirment was to show only active inventory item number when making query from screenNameForActiveRecord's screen
+
         let params : TCMInventoryFindFormQueryRequestDTO = {
             "inventoryItemNumber": this.findFormData.inventoryItemNumber,
             "lotCode":             this.findFormData.lotCode,
@@ -163,7 +174,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
             "workOrder":           this.findFormData.workOrder,
             "receiverNumber":      this.findFormData.receiverNumber,
             "partNumber":          this.findFormData.partNumber,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "rStatus":             inventoryRStatus
         };
         this.angularDataService.findInventoryItemNumberList(params).subscribe(data => {
             if (data.message) {
@@ -182,6 +194,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     clickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
@@ -190,9 +203,11 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+    showFindForm(findFormQueryInventoryActiveStatus?: string, multiSelect?: boolean ) {
+        this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.findFormComponent.showFindForm();
+        this.findFormQueryInventoryActiveStatus = findFormQueryInventoryActiveStatus;
     }
 
     isOkDisable() {
@@ -237,6 +252,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 
     partNumberFindFormGridClickOK(selectedRows) {
 	    this.findFormData.partNumber = selectedRows[0].partNumber;
+    }
+
+    lotCodeDisabled() {
+        return !isNullOrEmptyString(this.forcedPartNumber);
     }
 
 }

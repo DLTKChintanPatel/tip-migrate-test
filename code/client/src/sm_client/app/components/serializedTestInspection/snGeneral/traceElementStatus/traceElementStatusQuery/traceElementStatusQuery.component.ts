@@ -108,6 +108,13 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
+        
+        if (this.domain.accessType && this.domain.accessType != "E") {
+            this.domain.setViewOnly(true);
+        } else {
+            this.domain.setViewOnly(false);
+        }
+ 
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");

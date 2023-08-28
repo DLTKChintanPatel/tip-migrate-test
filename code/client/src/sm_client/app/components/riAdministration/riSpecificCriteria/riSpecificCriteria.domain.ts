@@ -194,7 +194,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
             sourceInsp:                 "F",
             appliesToCertify:           "F",
             engineering:                this.riSetup.inspTypeDflt == "E" ? "T" : "F",
-            partNumber:                 "",
+            partNumber:                 null,
             customerNumber:             userData.restrictCustomer ?? null,
             preloadQtyType:             "1",
             attachmentGrpViewable:      0,

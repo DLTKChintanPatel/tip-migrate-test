@@ -18,6 +18,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
 import { GtMasterDeleteReactivetDTO } from '../../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
+import DataSource from 'devextreme/data/data_source';
 
 @Component({
 	selector: 'asset-inventory-list',
@@ -78,9 +79,14 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         this.firstLoad = true;
 
         this.subscribeEvents();
+        this.domain.mapSource = new DataSource({
+            "store":    this.domain.assetListGridData,
+            "paginate": false
+        });
     }
 
     ngAfterViewInit() {
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.genericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getListGridConfig(this)
     }
 
@@ -394,7 +400,29 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                     } else {
                         e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
                     }
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                }
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().then(items => {
+                        self.domain.currentGridResults = items;
+                        if (!self.firstLoad) {
+                            let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
+                            if (newCurrentRecordIndex  === -1) {
+                                self.domain.currentRecordIndex = 0;
+                                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                                self.updateGridRow();
+                            } else {
+                                self.domain.currentRecordIndex =  newCurrentRecordIndex;
+                            }
+                        } else {
+                            this.firstLoad = false;
+                        }
+                    });
                 }
             }
         };
@@ -453,6 +481,8 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         gridConfig.onCellClick = ( e ) => {
             e.component.selectRowsByIndexes( [e.rowIndex] );
         };
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

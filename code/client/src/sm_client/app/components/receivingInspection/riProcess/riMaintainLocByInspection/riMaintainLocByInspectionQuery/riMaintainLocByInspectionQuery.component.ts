@@ -181,10 +181,7 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
     }
 
     openLocationFindForm() {
-        let findFormParams = {
-            moduleType: "RI"
-        }
-        this.locationFindFormComponent.showFindForm(findFormParams);
+        this.locationFindFormComponent.showFindForm();
     }
 
     openWarehouseFindForm() {

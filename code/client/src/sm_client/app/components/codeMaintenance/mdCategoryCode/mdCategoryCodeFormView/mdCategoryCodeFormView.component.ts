@@ -98,7 +98,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
-            this.segmentRecord = null;
+            this.segmentRecord = {};
         }
         this.domain.saveDataDisable = true;
         this.dataChanged = false;

@@ -27,4 +27,6 @@ export interface MaterialAllocationDTO {
     showSelfLifeExpirationWarning?: boolean;
     selfLifeExpirationHours?: number;
     llQuantity?: number;
+    issuedQuantity?: number;
+    location?: string;
 }

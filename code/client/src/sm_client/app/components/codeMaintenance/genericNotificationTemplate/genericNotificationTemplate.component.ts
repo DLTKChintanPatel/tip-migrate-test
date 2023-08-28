@@ -8,7 +8,7 @@ import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/data
 import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { GenericNotificationTemplateService } from "./genericNotificationTemplate.service";
@@ -127,6 +127,9 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
             response = false;
         } else if (isNullOrEmpty(this.currentSelectedTemplate.fromEmail) || this.validateEmail()) {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
+            response = false;
+        } else if (this.moduleType === 'CM' && isNullOrUndefinedOrOnlySpaces(this.currentSelectedTemplate.subject)) {
+            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_SUBJECT'));
             response = false;
         }
         return response;

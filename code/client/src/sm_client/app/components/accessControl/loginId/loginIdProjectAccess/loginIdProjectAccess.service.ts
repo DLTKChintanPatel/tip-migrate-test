@@ -18,30 +18,35 @@ export class LoginIdProjectAccessService {
 
         let columns: TipGridColumn[] = [
             {
+                "id":           'project',
                 "alignment":    'center',
                 "dataField":    'project',
                 "caption":      lang.PROJECT,
                 "allowEditing": false
             },
             {
+                "id":           'contract',
                 "alignment":    'center',
                 "dataField":    'contract',
                 "caption":      lang.CONTRACT,
                 "allowEditing": false
             },
             {
+                "id":           'priorityRating',
                 "alignment":    'center',
                 "dataField":    'priorityRating',
                 "caption":      lang.PRIORITY,
                 "allowEditing": false
             },
             {
+                "id":           'whoModified',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false
             },
             {
+                "id":                 'dateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,

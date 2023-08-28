@@ -122,7 +122,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     validationBeforeDownload(placeHolderParam: string = ""): void {
         let params: DmTypeRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "dmType":       this.domain.currentSelectedRecord.dmTypeCode
+            "dmType":       this.domain.currentSelectedRecord.dmTypeCode,
+            "unAuthorizedDmViewer": objectIsEmpty(this.userData)
         };
         this.documentViewerListService.getDmType(params).subscribe(data => {
             if (data.message) {
@@ -195,6 +196,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         downloadFileParams.fileName = data.fileName;
         downloadFileParams.businessUnit = data.businessUnit;
         downloadFileParams.useDmDocument = true;
+        downloadFileParams.checkForCustomerRelation = true;
         this.tipDownloadFileComponent.downloadFileFromServer(
             {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         
@@ -208,7 +210,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     viewDocFamily(): void {
         let params: DocumentFamilyViewRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "dmsn":         this.domain.currentSelectedRecord.dmsn
+            "dmsn":         this.domain.currentSelectedRecord.dmsn,
+            "unAuthorizedDmViewer": objectIsEmpty(this.userData)
         };
 
         this.documentViewerListService.getDMFamilyViewerList(params)

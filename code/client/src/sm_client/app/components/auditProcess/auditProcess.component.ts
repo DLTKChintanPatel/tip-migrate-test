@@ -142,7 +142,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.reloadList(data);
-                    $('#audits').trigger('click');
+                    this.uiRouter.stateService.go('app.auditprocess.auditlist');
                 }
             });
     }
@@ -399,7 +399,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 "loginId":      this.userData.loginId,
                 "moduleCode":   "AM"
             };
-            this.tipSharedService.angularDataService.unlockAudit(params, false);
+            this.auditProcessService.unlockAudit(params, false).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -597,6 +597,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 this.clearRecordChanged();
             } else {
                 this.clearRecordChanged();
+                this.clearHeaderInfo();
                 this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
             }
         });

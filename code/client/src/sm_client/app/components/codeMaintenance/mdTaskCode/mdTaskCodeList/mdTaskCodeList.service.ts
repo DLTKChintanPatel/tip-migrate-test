@@ -19,53 +19,44 @@ export class MdTaskCodeListService {
           caption:   lang['TASK_CODE']
       },
       {
+				"id":	'mdTaskCodeListGrid1',
           alignment: 'center',
           dataField: 'taskDesc',
           caption:   lang['DESCRIPTION']
       },
       {
+				"id":	'mdTaskCodeListGrid2',
           alignment: 'center',
           dataField: 'appliesToDM',
           caption:   lang['APPLIES_TO_DM']
       },
       {
+				"id":	'mdTaskCodeListGrid3',
           alignment: 'center',
           dataField: 'appliesToAPQ',
           caption:   lang['APPLIES_TO_APQ']
       },
       {
+				"id":	'mdTaskCodeListGrid4',
           alignment: 'center',
           dataField: 'appliesToCM',
           caption:   lang['APPLIES_TO_CM']
       },
       {
+				"id":	'mdTaskCodeListGrid5',
           alignment:    'center',
           dataField:    'taskPlanCompletion',
           caption:      lang['TASK_COMPLETION'],
-          cellTemplate: function (cellElement, cellInfo) {
-              // $('<div>')
-              //     .appendTo(cellElement)
-              //     .dxRadioGroup({
-              //         "items": [ {
-              //             "text": lang['PRE_APPROVAL'],
-              //             "id":   'P'
-              //         }, {
-              //             "text": lang['POST_APPROVAL'],
-              //             "id":   'T'
-              //         } ],
-              //         "valueExpr": 'id',
-              //         "value":     cellInfo.data.taskPlanCompletion == 'P' ? 'P' : 'T',
-              //         "layout":    'horizontal',
-              //         "readOnly":  true,
-              //     });
-          }
+          cellTemplate: "taskPlanCompletionTemplate"
       },
       {
+				"id":	'mdTaskCodeListGrid6',
           alignment: 'center',
           dataField: 'whoModified',
           caption:   lang['REVISED_BY']
       },
       {
+				"id":	'mdTaskCodeListGrid7',
           alignment: 'center',
           dataType:  'date',
           dataField: 'dateModified',
@@ -73,26 +64,31 @@ export class MdTaskCodeListService {
           caption:   lang['DATE_REVISED']
       },
       {
+				"id":	'mdTaskCodeListGrid8',
           alignment: 'center',
           dataField: 'businessUnit',
           caption:   lang['BUSINESS_UNIT']
       },
       {
+				"id":	'mdTaskCodeListGrid9',
           alignment: 'center',
           dataField: 'header',
           caption:   lang['HEADER']
       },
       {
+				"id":	'mdTaskCodeListGrid10',
           alignment: 'center',
           dataField: 'riskAssesmentRequired',
           caption:   lang['RISK_ASSESMENT_REQUIRED']
       },
       {
+				"id":	'mdTaskCodeListGrid11',
           alignment: 'center',
           dataField: 'alwScheduleStatImpactApq',
           caption:   lang['IMPACT_SCHEDULE_STATUS']
       },
       {
+				"id":	'mdTaskCodeListGrid12',
           alignment:          'center',
           dataField:          'taskApprovalRequired',
           caption:            lang['TASK_APPROVAL_REQUIRED'],

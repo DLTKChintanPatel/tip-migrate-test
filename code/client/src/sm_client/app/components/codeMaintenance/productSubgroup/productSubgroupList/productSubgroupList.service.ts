@@ -15,26 +15,31 @@ export class ProductSubgroupListService {
     getListGridColumns(lang: Map< string, string > ) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'productSubgroupListGrid1',
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
                 "caption":   lang['PRODUCT_SUBGROUP']
             },
             {
+				"id":	'productSubgroupListGrid2',
                 "alignment": 'center',
                 "dataField": 'productSubgroupDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'productSubgroupListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'productSubgroupListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'productSubgroupListGrid5',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',

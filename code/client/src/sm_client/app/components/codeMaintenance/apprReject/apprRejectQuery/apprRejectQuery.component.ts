@@ -45,8 +45,12 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
 
     clearQuery() {
         $log.info( 'clearQuery' );
-        this.domain.queryData = {};
-        this.domain.queryData.usingChildren = false;
+        // this.domain.queryData = {};
+        // this.domain.queryData.usingChildren = false;
+        this.domain.active = true;
+        this.domain.queryData = {
+            usingChildren: false
+        };
     }
 
     queryData() {
@@ -64,6 +68,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.queryData.usingChildren
         };
+        this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
         this.apprRejectQueryService.getApprRejectList( params )
             .subscribe( data => {
                 $log.info( 'apprRejectList: ', data );
@@ -76,6 +81,12 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
                     this.navToListTab();
                 }
             } );
+    }
+
+    convertBooleanQueryDataToString(params, booleanFields) {
+        booleanFields.forEach(dataField => {
+            params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
+        });
     }
 
     checkBoxToggled(event: any): void {

@@ -36,6 +36,7 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
         // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupApprovalGroupGrid1',
                 "alignment":    'center',
                 "dataField":    'disposition',
                 "allowEditing": true,

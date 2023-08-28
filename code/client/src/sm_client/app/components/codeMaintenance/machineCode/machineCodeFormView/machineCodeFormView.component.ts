@@ -23,7 +23,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    record: any;
+    record: any = {};
     vari: any[];
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,

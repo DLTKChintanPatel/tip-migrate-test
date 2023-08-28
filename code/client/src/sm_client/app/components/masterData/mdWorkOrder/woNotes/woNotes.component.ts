@@ -8,6 +8,7 @@ import lodash from "lodash";
 import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'work-order-notes',
@@ -125,7 +126,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     getWorkOrderNotes() {
-        if (this.domain.selectedListRow) {
+        if (!isObjectNullOrEmpty(this.domain.selectedListRow)) {
             this.dataLoading = true;
             let request: WorkOrderNotesRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,

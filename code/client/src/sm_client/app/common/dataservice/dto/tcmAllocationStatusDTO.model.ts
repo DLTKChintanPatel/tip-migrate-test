@@ -1,3 +1,4 @@
+import { TCMAllocationStatusReasonCode } from "../domain/tcmAllocationStatusReasonCode.model";
 
 
 export interface TCMAllocationStatusDTO  {
@@ -13,4 +14,6 @@ export interface TCMAllocationStatusDTO  {
     hostTransactionTypeId?: string;
     transactionType?: string;
     reactiveWhenDuplicate?: string;
+    suppressHostDeAllocation?: string;
+    reasonCodeList?: TCMAllocationStatusReasonCode[];
 }

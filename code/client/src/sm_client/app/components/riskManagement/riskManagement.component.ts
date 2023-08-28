@@ -267,17 +267,18 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     getNewRskRecord(rskType: RskType): RskRecord {
         let newRskRecord: RskRecord = {
-            "revision":     1,
-            "rskStatus":    'NEW',
-            "whoModified":  '',
-            "rskWhoResp":   this.userData.loginId,
-            "rskSupplier":  this.userData.restrictSupplier,
-            "siteCode":     this.userData.restrictSupplierSite,
-            "businessUnit": this.userData.businessUnit,
-            "rsknumber":    rskType ? rskType.type + '-NEW' : 'RSK-NEW',
-            "rskRev":       'A',
-            "rskType":      rskType ? rskType.type : null,
-            "typeRev":      rskType ? rskType.typeRev : null
+            "revision":       1,
+            "rskStatus":      'NEW',
+            "whoModified":    '',
+            "rskWhoResp":     this.userData.loginId,
+            "rskSupplier":    this.userData.restrictSupplier,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "businessUnit":   this.userData.businessUnit,
+            "rsknumber":      rskType ? rskType.type + '-NEW' : 'RSK-NEW',
+            "rskRev":         'A',
+            "rskType":        rskType ? rskType.type : null,
+            "typeRev":        rskType ? rskType.typeRev : null,
+            "customerNumber": this.userData.restrictCustomer
         };
         return newRskRecord;
     }
@@ -645,7 +646,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.reassignFindFormSettings = {
                         fromModule:     "RSK",
                         parentType:     rskType,
-                        showCCLoginFld: this.domain.rskPwadmin.alwReassignEmailCc == 'T',
+                        showCCLoginFld: true,
                     }
                     this.reassignFindForm.loadComponent().then(element => {
                         element.openReassignModal(false, supplierRestObj);
@@ -656,6 +657,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     reassignRsk(event: ReassignFindFormReassignEvent): void {
+        this.reassignFindForm.unloadComponent();
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let rskRecord: ExtendedRskRecord = this.domain.getRskRecord();
         if (!isNullOrEmpty(rskRecord.rskWhoResp) && rskRecord.rskWhoResp == newWhoResp) {
@@ -709,6 +711,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     cancelReassignModal() {
+        this.reassignFindForm.unloadComponent();
         this.unlockRsk(this.domain.rskData.rskRecord.rsksn);
     }
 

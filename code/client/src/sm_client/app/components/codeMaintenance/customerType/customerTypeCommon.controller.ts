@@ -7,10 +7,15 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class CustomerTypeCommonController extends BaseComponentController {
     domain: CustomerTypeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
-        customerTypeDomain: CustomerTypeDomain, tipSharedService: TipSharedService) {
-            super(name, angularDataService, uiRouter, customerTypeDomain, tipSharedService);
-            this.domain = customerTypeDomain;
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, customerTypeDomain: CustomerTypeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+        this.domain = customerTypeDomain;
+
+        if (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E') {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
     }
 
     clearDomainFlags() {

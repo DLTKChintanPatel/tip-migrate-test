@@ -12,19 +12,19 @@
                         <label attr.title="{{vari[0].UID_CONFIRMED}}">{{vari[0].UID_CONFIRMED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="checkbox" [disabled] = "viewOnly" tipTrueFalseValue  trueValue="'T'" falseValue="'F'" [(ngModel)]="form.uidConfirmed" readonly>
+                        <input id='tipUidForm1' type="checkbox" [disabled] = "viewOnly" tipTrueFalseValue  trueValue="'T'" falseValue="'F'" [(ngModel)]="form.uidConfirmed" readonly>
                     </div>
                     <div class="col-sm-2 text-right">
                         <label attr.title="{{vari[0].UID_CONFIRMED_BY}}">{{vari[0].UID_CONFIRMED_BY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" [(ngModel)]="form.whoUidConfirmed" readonly>
+                        <input id='tipUidForm2' type="text" class="form-control" [(ngModel)]="form.whoUidConfirmed" readonly>
                     </div>
                     <div class="col-sm-2 text-right">
                         <label attr.title="{{vari[0].DATE_UID_CONFIRMED}}">{{vari[0].DATE_UID_CONFIRMED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="date" class="form-control"  [(ngModel)]="form.dateUidConfirmed" readonly>
+                        <input id='tipUidForm3' type="date" class="form-control"  [(ngModel)]="form.dateUidConfirmed" readonly>
                     </div>
                 </div>
                 <div class="row">
@@ -32,7 +32,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label attr.title="{{vari[0].STORED_UID}}">{{vari[0].STORED_UID}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="form.storedUid" readonly>
+                                <input id='tipUidForm4' type="text" class="form-control" [(ngModel)]="form.storedUid" readonly>
                             </div>
                         </div>
                         <div class="row">
@@ -45,15 +45,15 @@
                             <fieldset [disabled]="form.obtainFrom != 'SUPPLIER' || viewOnly">
                                 <legend class="scheduler-border" attr.title="{{vari[0].USE_FOR_UID_GENERATION}}">{{vari[0].USE_FOR_UID_GENERATION}}</legend>
                                 <div class="col-sm-2 col-xs-4">
-                                    <input type="radio" value="D" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].CAGE_CODE}}">
+                                    <input id='tipUidForm5' type="radio" value="D" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].CAGE_CODE}}">
                                     <label>{{vari[0].CAGE_CODE}}</label>
                                 </div>
                                 <div class="col-sm-2 col-xs-4">
-                                    <input type="radio" value="LD" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].DODAAC}}">
+                                    <input id='tipUidForm6' type="radio" value="LD" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].DODAAC}}">
                                     <label>{{vari[0].DODAAC}}</label>
                                 </div>
                                 <div class="col-sm-2 col-xs-4">
-                                    <input type="radio" value="UN" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].DUNS}}">
+                                    <input id='tipUidForm7' type="radio" value="UN" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].DUNS}}">
                                     <label>{{vari[0].DUNS}}</label>
                                 </div>
                             </fieldset>
@@ -75,47 +75,47 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="BUSINESS_UNIT" [disabled] = "viewOnly" (ngModelChange)="setColumns()" [(ngModel)]="form.obtainFrom" attr.title="{{vari[0].BUSINESS_UNIT}}">
+                                        <input id='tipUidForm8' type="radio" value="BUSINESS_UNIT" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="setColumns()" attr.title="{{vari[0].BUSINESS_UNIT}}">
                                         <label>{{vari[0].BUSINESS_UNIT}}</label>
                                     </div>
                                     <div class="col-sm-3">
-                                        <input type="text" class="form-control" readonly [(ngModel)]="form.businessUnit" attr.title="{{vari[0].BUSINESS_UNIT}}">
+                                        <input id='tipUidForm9' type="text" class="form-control" readonly [(ngModel)]="form.businessUnit" attr.title="{{vari[0].BUSINESS_UNIT}}">
                                     </div>
                                     <div class="col-sm-3">
-                                        <input type="text" class="form-control" [(ngModel)]="form.buEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                        <input id='tipUidForm10' type="text" class="form-control" [(ngModel)]="form.buEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
                                     </div>
                                     <div class="col-sm-3">
-                                        <input type="text" class="form-control" [(ngModel)]="form.buIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
+                                        <input id='tipUidForm11' type="text" class="form-control" [(ngModel)]="form.buIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="CUSTOMER" [disabled] = "viewOnly" (ngModelChange)="setColumns()" [(ngModel)]="form.obtainFrom" attr.title="{{vari[0].CUSTOMER}}">
+                                        <input id='tipUidForm12' type="radio" value="CUSTOMER" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="setColumns()" attr.title="{{vari[0].CUSTOMER}}">
                                         <label>{{vari[0].CUSTOMER}}</label>
                                     </div>
                                     <div class="col-sm-3 has-feedback">
-                                        <input type="text" class="form-control" readonly [(ngModel)]="form.customer" attr.title="{{vari[0].CUSTOMER}}"><span (click)="openCustomerFindForm()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <input id='tipUidForm13' type="text" class="form-control" readonly [(ngModel)]="form.customer" attr.title="{{vari[0].CUSTOMER}}"><span (click)="openCustomerFindForm()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                     <div class="col-sm-3">
-                                        <input type="text" class="form-control" [(ngModel)]="form.customerEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                        <input id='tipUidForm14' type="text" class="form-control" [(ngModel)]="form.customerEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
                                     </div>
                                     <div class="col-sm-3">
-                                        <input type="text" class="form-control" [(ngModel)]="form.customerIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
+                                        <input id='tipUidForm15' type="text" class="form-control" [(ngModel)]="form.customerIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
-                                        <input type="radio" value="SUPPLIER" [disabled] = "viewOnly" (ngModelChange)="getSupplier()" [(ngModel)]="form.obtainFrom" attr.title="{{vari[0].SUPPLIER}}">
+                                        <input id='tipUidForm16' type="radio" value="SUPPLIER" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="getSupplier()" attr.title="{{vari[0].SUPPLIER}}">
                                         <label>{{vari[0].SUPPLIER}}</label>
                                     </div>
                                     <div class="col-sm-3 has-feedback">
-                                        <input type="text" class="form-control" readonly [(ngModel)]="form.supplier" attr.title="{{vari[0].SUPPLIER}}"><span (click)="openSupplierFindForm()" [hidden]="fromModule == 'RI'" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <input id='tipUidForm17' type="text" class="form-control" readonly [(ngModel)]="form.supplier" attr.title="{{vari[0].SUPPLIER}}"><span (click)="openSupplierFindForm()" [hidden]="fromModule == 'RI'" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                     <div class="col-sm-3">
-                                        <input type="text" class="form-control" [(ngModel)]="form.supplierEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                        <input id='tipUidForm18' type="text" class="form-control" [(ngModel)]="form.supplierEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
                                     </div>
                                     <div class="col-sm-3">
-                                        <input type="text" class="form-control" [(ngModel)]="form.supplierIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
+                                        <input id='tipUidForm19' type="text" class="form-control" [(ngModel)]="form.supplierIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
                                     </div>
                                 </div>
                             </fieldset>
@@ -146,25 +146,25 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 pull-right">
-                                <button class="btn btn-primary" type="button" [disabled]="!printEnabled" (click)="clickPrint()" attr.title="{{vari[0].PRINT}}">
+                                <button id='tipUidFormButton1' class="btn btn-primary" type="button" [disabled]="!printEnabled" (click)="clickPrint()" attr.title="{{vari[0].PRINT}}">
                                     {{vari[0].PRINT}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!generateEnabled || viewOnly" (click)="clickGenerate()" attr.title="{{vari[0].GENERATE}}">
+                                <button id='tipUidFormButton2' class="btn btn-primary" type="button" [disabled]="!generateEnabled || viewOnly" (click)="clickGenerate()" attr.title="{{vari[0].GENERATE}}">
                                     {{vari[0].GENERATE}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!confirmEnabled || !allowConfirm || viewOnly" (click)="clickConfirm()" attr.title="{{vari[0].CONFIRM}}">
+                                <button id='tipUidFormButton3' class="btn btn-primary" type="button" [disabled]="!confirmEnabled || !allowConfirm || viewOnly" (click)="clickConfirm()" attr.title="{{vari[0].CONFIRM}}">
                                     {{vari[0].CONFIRM}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!clearEnabled" (click)="clickClear()" attr.title="{{vari[0].CLEAR}}">
+                                <button id='tipUidFormButton4' class="btn btn-primary" type="button" [disabled]="!clearEnabled" (click)="clickClear()" attr.title="{{vari[0].CLEAR}}">
                                     {{vari[0].CLEAR}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!applyEnabled || viewOnly" (click)="clickApply()" attr.title="{{vari[0].APPLY}}">
+                                <button id='tipUidFormButton5' class="btn btn-primary" type="button" [disabled]="!applyEnabled || viewOnly" (click)="clickApply()" attr.title="{{vari[0].APPLY}}">
                                     {{vari[0].APPLY}}
                                 </button>
-                                <button class="btn btn-primary" type="button" [disabled]="!cancelEnabled" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
+                                <button id='tipUidFormButton6' class="btn btn-primary" type="button" [disabled]="!cancelEnabled" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
                                     {{vari[0].CANCEL}}
                                 </button>
-                                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickUidOkFunction()" attr.title="{{vari[0].OK}}">
+                                <button id='tipUidFormButton7' class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickUidOkFunction()" attr.title="{{vari[0].OK}}">
                                     {{vari[0].OK}}
                                 </button>
                             </div>
@@ -190,13 +190,13 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" value="T" [(ngModel)]="form.uidLabelWithBarcode" attr.title="{{vari[0].UID_LABEL_WITH_BARCODE}}">
+                                    <input id='tipUidForm20' type="radio" value="T" [(ngModel)]="form.uidLabelWithBarcode" attr.title="{{vari[0].UID_LABEL_WITH_BARCODE}}">
                                     <label>{{vari[0].UID_LABEL_WITH_BARCODE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" value="F" [(ngModel)]="form.uidLabelWithBarcode" attr.title="{{vari[0].UID_LABEL_WITHOUT_BARCODE}}">
+                                    <input id='tipUidForm21' type="radio" value="F" [(ngModel)]="form.uidLabelWithBarcode" attr.title="{{vari[0].UID_LABEL_WITHOUT_BARCODE}}">
                                     <label>{{vari[0].UID_LABEL_WITHOUT_BARCODE}}</label>
                                 </div>
                             </div>
@@ -204,10 +204,10 @@
                     </fieldset>
                     <div class="row">
                         <div class="col-sm-12 pull-right">
-                            <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickLabelStyleOk()" attr.title="{{vari[0].OK}}">
+                            <button id='tipUidFormButton8' class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickLabelStyleOk()" attr.title="{{vari[0].OK}}">
                                 {{vari[0].OK}}
                             </button>
-                            <button class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                            <button id='tipUidFormButton9' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                                 {{vari[0].CANCEL}}
                             </button>
                         </div>

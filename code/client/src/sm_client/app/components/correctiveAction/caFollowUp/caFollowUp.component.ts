@@ -748,7 +748,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -798,6 +798,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
 		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
+        // update attachment bars to match text area editability
+        if(this.lookUpUIElementById.get(element)?.attachmentSettings) {
+			this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = this.lookUpUIElementById.get(element).isReadOnly;
+		}
+
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
@@ -806,12 +811,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
 					alreadyHidden = true;
-					this.lookUpUIElementById[element].isVisible = true;
+					this.lookUpUIElementById.get(element).isVisible = true;
 				}
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				let elmentToMove = lodash.merge(this.lookUpUIElementById[element]);
+				let elmentToMove = lodash.merge(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element);
 				elmentToMove.isVisible = true;
 				this.followUpView = this.followUpView.filter((el) => {
@@ -1191,7 +1196,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
             this.warningMessage = (key == "followupText") ? this.vari[0].YES_NO_VARIABLE_EMPTY : this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
+            this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID] );
 			showModal('#warningMessYesNoCaFlw');
             return false;
         } else {
@@ -1462,7 +1467,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	/**Set scrren in view only mode */
 	setScreenViewOnly() {
 		this.setIsStatusViewOnly(true);
-		this.followupAttachSettings.isViewOnly = true;
+		//this.followupAttachSettings.isViewOnly = true;
 		this.standardTextAttachSettings.isViewOnly = true;
 		let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);

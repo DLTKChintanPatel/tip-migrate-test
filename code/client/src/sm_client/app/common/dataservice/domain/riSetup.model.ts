@@ -201,4 +201,6 @@ export interface RiSetup extends DomainBase {
     appliesToSiPartCritCode?: string;
     lockPartGroupFld?: string;
     appliesToSiPartGroup?: string;
+    promptUserForComInpRev?: string;
+    forceReversalComment?: string
 }

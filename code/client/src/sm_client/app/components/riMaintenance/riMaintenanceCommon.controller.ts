@@ -77,6 +77,13 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 let params =lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 if (params.deliveryDateDetail) {
                     for (let deliveryDateDetail of params.deliveryDateDetail) {
+                        // converted scheduleDate and dateOrgPromised values into Date objects to prevent exceptipn because of invalid dates.
+                        if (deliveryDateDetail.scheduleDate != null && !(deliveryDateDetail.scheduleDate instanceof Date)) {
+                            deliveryDateDetail.scheduleDate = new Date(deliveryDateDetail.scheduleDate);
+                        }
+                        if (deliveryDateDetail.dateOrgPromised != null && !(deliveryDateDetail.dateOrgPromised instanceof Date)) {
+                            deliveryDateDetail.dateOrgPromised = new Date(deliveryDateDetail.dateOrgPromised);
+                        }
                         deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
                         deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
                     }
@@ -149,6 +156,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
                             this.initializeRiRecordWithData( data );
+                            if (this.objectIsEmpty(this.domain.currentSelectedRI)) {
+                                this.domain.currentSelectedRI = data.riRecord;
+                            }
                         }
                     });
                 }
@@ -577,7 +587,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
             this.confirmMessage = createWarningMessage;
         } else {
-        
+            ($(this.domain.riconfirmmodal.nativeElement) as any).modal('hide');
             this.domain.focusId = "";
             this.saveFunction();
         }
@@ -1173,30 +1183,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
     }
 
-    clickReverseButton() {
-        if (this.domain.currentSelectedRI.inspStatus == 'C') {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reverseInspection();
-                }
-            });
-        } else if (this.domain.currentSelectedRI.inspStatus == 'S') {
-            if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.reverseInspection();
-                    }
-                });
-            }
-        }
-    }
-
-    reverseInspection() {
+    reverseInspection(reversalComment?: string) {
         let params = {
             "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "reversalComment": reversalComment
         };
         this.riMaintenanceService.riReverseRiRecord(params).subscribe(data => {
             if (data.message) {

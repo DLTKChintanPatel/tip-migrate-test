@@ -71,6 +71,7 @@ export class IpMasterRelationSamplingService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'ipMasterRelationSamplingGrid1',
                 "alignment": 'center',
                 "dataField": 'planCode',
                 "caption":   lang["SAMPLE_METHOD"],
@@ -84,6 +85,7 @@ export class IpMasterRelationSamplingService {
                         }
             },
             {
+				"id":	'ipMasterRelationSamplingGrid2',
                 "alignment":    'center',
                 "dataField":    'useAsSamp',
                 "caption":      lang["RECORD_USED_IN_SAMPLING"],
@@ -97,6 +99,7 @@ export class IpMasterRelationSamplingService {
                             }
             },
             {
+				"id":	'ipMasterRelationSamplingGrid3',
                 "alignment":    'center',
                 "dataField":    'currLevel',
                 "caption":      lang["CURRENT_LEVEL"],

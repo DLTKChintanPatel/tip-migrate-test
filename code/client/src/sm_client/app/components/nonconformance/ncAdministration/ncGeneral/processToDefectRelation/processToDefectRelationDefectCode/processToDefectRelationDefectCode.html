@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openDefectCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='processToDefectRelationDefectCodeButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openDefectCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="disabledCreateRelation()"
+                <button id='processToDefectRelationDefectCodeButton2' class="btn" title="New" [disabled]="disabledCreateRelation()"
                     (click)="addDefectCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
+                <button id='processToDefectRelationDefectCodeButton3' class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
                     (click)="deleteDefectCodeRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" title="Save" [disabled]="disableSaveRelation()"
+                <button id='processToDefectRelationDefectCodeButton4' class="btn" title="Save" [disabled]="disableSaveRelation()"
                     (click)="saveDefectDataRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="Cancel" [disabled]="disableSaveRelation()"
+                <button id='processToDefectRelationDefectCodeButton5' class="btn" title="Cancel" [disabled]="disableSaveRelation()"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

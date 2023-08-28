@@ -175,13 +175,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         super.onInit();
 
         this.isFromUIConfig = this.stateInfoService.getCurrentState().includes('uiconfig');
-        this.subscribeToEventQueueService(this.domain, "UPDATE_UI_CONFIG", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
         });
-        this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.itemmasteruiconfigdomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -451,6 +451,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                         this.closeWarning()
                     );
                 } else {
+                    this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
                     this.domain.clear();
                     this.domain.originalGridData = data.itemMasterList;
                     for (let item of this.domain.originalGridData) {
@@ -526,8 +527,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         queryParam.temperatureControlledItem = (this.domain.queryData.temperatureControlledItem == true || this.domain.queryData.temperatureControlledItem == false) ? ((this.domain.queryData.temperatureControlledItem == true) ? "T" : "F") : undefined;
         queryParam.proprietary = (this.domain.queryData.proprietary == true || this.domain.queryData.proprietary == false) ? ((this.domain.queryData.proprietary == true) ? "T" : "F") : undefined;
         queryParam.emailReceipt = (this.domain.queryData.emailReceipt == true || this.domain.queryData.emailReceipt == false) ? ((this.domain.queryData.emailReceipt == true) ? "T" : "F") : undefined;
-        queryParam.intervalControlledItem = (this.domain.queryData.intervalControlledItem == true || this.domain.queryData.intervalControlledItem == false) ? ((this.domain.queryData.intervalControlledItem == true) ? "T" : "F") : undefined;
-        queryParam.availableForMtbfReporting = (this.domain.queryData.availableForMtbfReporting == true || this.domain.queryData.availableForMtbfReporting == false) ? ((this.domain.queryData.availableForMtbfReporting == true) ? "T" : "F") : undefined;
+        queryParam.intervalControlledItem = this.domain.queryData.intervalControlledItem;
+        queryParam.availableForMtbfReporting = this.domain.queryData.availableForMtbfReporting;
         queryParam.queryLbu = this.domain.queryData.usingChildren;
     }
 
@@ -718,7 +719,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     /**When user click on validation icons for UiConfig setup, it doesn't update the actual value in UiConfig object. So we have to manualy update the UiConfig in domain object */
     updateUiConfig() : void {
-        this.domain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
+        this.itemmasteruiconfigdomain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock,validate, lookup... */

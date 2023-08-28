@@ -1907,7 +1907,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     isTraceElemTransactionsViewOnly() {
         let isViewOnly = false;
         if ((this.domain.accessType != null && this.domain.accessType != 'E') || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus != 'A'
-            || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || !this.sfeDomain.userHasSkill) {
+            || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;
         }
         return isViewOnly;

@@ -39,6 +39,7 @@ export class NcTypeSetupCauseCodeRelationService implements RelationTabServiceIn
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ncTypeSetupCauseCodeRelationGrid1',
                 "alignment":    'center',
                 "dataField":    'causeCode',
                 "allowEditing": true,

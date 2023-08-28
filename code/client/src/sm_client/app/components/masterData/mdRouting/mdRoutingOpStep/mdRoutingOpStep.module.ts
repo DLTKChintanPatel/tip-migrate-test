@@ -12,6 +12,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { MassUpdateWorkOrderModule } from "./massUpdateWorkOrder/massUpdateWorkOrder.module";
 import { MdRoutingOpStepComponent } from "./mdRoutingOpStep.component";
 import { mdRoutingOpStepState } from "./mdRoutingOpStep.state";
+import { DevExtremeModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { mdRoutingOpStepState } from "./mdRoutingOpStep.state";
       FormsModule,
       GridModule,
       FindFormModule,
+      DevExtremeModule,
       MassUpdateWorkOrderModule,
       OperationFindFormModule,
       WorkCenterFindFormModule,

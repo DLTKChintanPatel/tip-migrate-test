@@ -6,19 +6,19 @@
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
-        <button class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='chListingButton1' class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button id='chListingButton2' class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
                 <label class="wrap-lablel" attr.title={{vari[0].CH_TYPE}}>{{vari[0].CH_TYPE}}</label><span class="required">*</span>
-                <select [(ngModel)]="chType" multiple class="form-control">
+                <select id='chListingDropdown1' [(ngModel)]="chType" multiple class="form-control">
                     <option *ngFor="let temp of chTypes" [ngValue]="temp.chType">{{temp.chType}}</option>
                 </select>
             </div>
             <div class="col-md-12">
-                <input [(ngModel)]="includeInactive" type="checkbox" name="group-type" (ngModelChange)="inactiveChange()" (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')">
+                <input id='chListing1' [(ngModel)]="includeInactive" type="checkbox" name="group-type" (ngModelChange)="inactiveChange()" (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')">
                 <label class="wrap-lablel" attr.title={{vari[0].INCLUDE_INACTIVE_TYPES}}>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
             </div>
         </div>
@@ -52,15 +52,15 @@
                 <label class="wrap-lablel" attr.title={{vari[0].GROUP_BY}}>{{vari[0].GROUP_BY}}</label>
             </div>
             <div class="col-md-12">
-                <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter')" value="partNumber" type="radio" name="group-type">
+                <input id='chListing2' [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter')" value="partNumber" type="radio" name="group-type">
                 <label class="wrap-lablel" attr.title={{vari[0].PART_NUMBER}}>{{vari[0].PART_NUMBER}}</label>
             </div>
             <div class="col-md-12">
-                <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type')" value="chType" type="radio" name="group-type">
+                <input id='chListing3' [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type')" value="chType" type="radio" name="group-type">
                 <label class="wrap-lablel" attr.title={{vari[0].CH_TYPE}}>{{vari[0].CH_TYPE}}</label>
             </div>
             <div class="col-md-12">
-                <input [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" value="customer" type="radio" name="group-type">
+                <input id='chListing4' [(ngModel)]="groupBy" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" value="customer" type="radio" name="group-type">
                 <label class="wrap-lablel" attr.title={{vari[0].CUSTOMER}}>{{vari[0].CUSTOMER}}</label>
             </div>
         </div>
@@ -114,7 +114,7 @@
                     <label class="wrap-lablel" attr.title={{vari[0].ASSIGNED_TO}}>{{vari[0].ASSIGNED_TO}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input type="text" class="form-control" [(ngModel)]="assignedTo" (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To')" autocomplete="off" name="none" maxlength="8">
+                    <input id='chListing5' type="text" class="form-control" [(ngModel)]="assignedTo" (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To')" autocomplete="off" name="none" maxlength="8">
                     <span (click)="findLogin()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             
@@ -125,7 +125,7 @@
                     <label class="wrap-lablel" attr.title={{vari[0].ASSIGNEE_DEPARTMENT}}>{{vari[0].ASSIGNEE_DEPARTMENT}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input type="text" class="form-control" [(ngModel)]="department" (focus)="helpModalListener(vari[0].ASSIGNEE_DEPARTMENT, 'Assignee_Department')" autocomplete="off" name="none" maxlength="20">
+                    <input id='chListing6' type="text" class="form-control" [(ngModel)]="department" (focus)="helpModalListener(vari[0].ASSIGNEE_DEPARTMENT, 'Assignee_Department')" autocomplete="off" name="none" maxlength="20">
                     <span (click)="findDept()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             
@@ -135,18 +135,18 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
                 <label class="wrap-lablel" attr.title={{vari[0].CH_STATUS}}>{{vari[0].CH_STATUS}}</label>
-                <select [(ngModel)]="status" multiple size="8" class="form-control">
+                <select id='chListingDropdown2' [(ngModel)]="status" multiple size="8" class="form-control">
                     <option *ngFor="let temp of statusList" [ngValue]="temp.id" >{{temp.display}}</option>
                 </select>
             </div>
             <div class="col-md-12">
-                <button type="button" class="btn btn-primary" (click)="selectOpenStati()" attr.title={{vari[0].ALL_OPEN}} ><div class="fixed-length" style="width: 80px;">{{vari[0].ALL_OPEN}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="clearStati()" attr.title={{vari[0].CLEAR}} ><div class="fixed-length" style="width: 80px;">{{vari[0].CLEAR}}</div></button>
+                <button id='chListingButton3' type="button" class="btn btn-primary" (click)="selectOpenStati()" attr.title={{vari[0].ALL_OPEN}} ><div class="fixed-length" style="width: 80px;">{{vari[0].ALL_OPEN}}</div></button>
+                <button id='chListingButton4' type="button" class="btn btn-primary" (click)="clearStati()" attr.title={{vari[0].CLEAR}} ><div class="fixed-length" style="width: 80px;">{{vari[0].CLEAR}}</div></button>
             </div>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12 pull-right">
-                <input [(ngModel)]="showSql"  (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')" type="checkbox" name="group-type" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
+                <input id='chListing7' [(ngModel)]="showSql"  (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')" type="checkbox" name="group-type" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
                 <label class="wrap-lablel" attr.title={{vari[0].SHOW_SQL_QUERY_ON_REPORT}}>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
             </div>
         </div>
