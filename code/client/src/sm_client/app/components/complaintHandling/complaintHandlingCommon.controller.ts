@@ -619,9 +619,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     setScreenViewOnlyMethod(true);
                     this.updateLockStatus(0, true);

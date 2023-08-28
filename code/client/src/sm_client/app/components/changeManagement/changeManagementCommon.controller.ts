@@ -827,9 +827,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CM", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },

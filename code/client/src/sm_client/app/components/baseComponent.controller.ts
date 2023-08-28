@@ -1149,13 +1149,11 @@ class BaseComponentController {
         showPromptIfLockedInOtherSession,
         handleLockInOtherSession,
         onClickOkInPrompt,
-        handleLockInSameSession,
         messageDialogBoxService
     } = {
         "showPromptIfLockedInOtherSession": true,
         handleLockInOtherSession: null,
         onClickOkInPrompt: null,
-        handleLockInSameSession: null,
         messageDialogBoxService: null,
     }, hideLoadPanel?: boolean) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
@@ -1177,8 +1175,6 @@ class BaseComponentController {
                         if (handleLockInOtherSession) {
                             handleLockInOtherSession();
                         }
-                    } else if (handleLockInSameSession) {
-                        handleLockInSameSession();
                     }
                 }
             });

@@ -1274,9 +1274,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession": () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);

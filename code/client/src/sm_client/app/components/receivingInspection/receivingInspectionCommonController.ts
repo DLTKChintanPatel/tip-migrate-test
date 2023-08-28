@@ -869,9 +869,6 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RI", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":         this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);

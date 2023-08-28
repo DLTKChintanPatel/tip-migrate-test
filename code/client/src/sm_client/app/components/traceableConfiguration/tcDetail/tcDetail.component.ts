@@ -5115,9 +5115,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.handleRecordLockForSameUserOnNotificationArrived(data, "SN", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly();
                     this.updateLockStatus(0, true);

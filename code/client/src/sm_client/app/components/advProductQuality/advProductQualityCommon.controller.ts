@@ -940,9 +940,6 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "APQ", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession": () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },

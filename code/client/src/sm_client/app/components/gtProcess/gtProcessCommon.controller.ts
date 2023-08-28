@@ -733,9 +733,6 @@ export class GtProcessCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "GT", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
