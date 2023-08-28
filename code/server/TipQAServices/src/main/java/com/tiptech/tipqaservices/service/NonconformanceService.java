@@ -7474,6 +7474,11 @@ public class NonconformanceService {
                         qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
                     }*/
                     qtyToDeduct = deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(req.getBusinessUnit(), ncMultipleReceiversFromDb.getReceiverNum(), req.getNcsn(), qtyToDeduct);
+                    if(BigDecimal.ZERO.equals(qtyToDeduct)) {
+                        if(!isNull(ncMultipleReceiversFromDb.getAddedReceiverQty())) {
+                            qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
+                        }
+                    }
                     nonconformanceDAO.deleteNcMutipleReceiversRecord(ncMultipleReceiversFromDb);
                 }
             }
