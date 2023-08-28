@@ -14,24 +14,24 @@
                     <button id='copyMultiNcFormButton6' class="btn" title="End" [disabled]="!cmnfAllowNext()" (click)="cmnfLastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     <button id='copyMultiNcFormButton7' class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button id='copyMultiNcFormButton8' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button id='copyMultiNcFormButton9' class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveToListCheck()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='copyMultiNcFormButton9' class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveToListCheck($event, 'copyListDisplay', 'tabcontent-copywizard')"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button id='copyMultiNcFormButton10' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChangesWarn()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body" [style]="pheight">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="copyCreateTab" role="presentation" class="tablinks active" (click)="openTab($event, 'copyEntryForm', 'copyEntryTab')">
+                    <li id="copyCreateTab" role="presentation" class="tablinks active" (click)="openTab($event, 'copyEntryForm', 'tabcontent-copywizard')">
                         <a #copy_Entry id="copy_Entry" attr.title="{{lang.DATA_ENTRY_FORM}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{lang.DATA_ENTRY_FORM}}
                         </a>
                     </li>
-                    <li id="copyListTab" role="presentation" class="tablinks" (click)="openTab($event, 'copyListDisplay', 'copyListTab')">
+                    <li id="copyListTab" role="presentation" class="tablinks" (click)="openTab($event, 'copyListDisplay', 'tabcontent-copywizard')">
                         <a id="copy_List" attr.title="{{lang.LIST}}" (click)="refreshCmnfGrid()" class="inner_tab wrap-lablel " aria-controls="">
                             {{lang.LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="copyEntryForm" class="copyEntryTab white-bk" style="display: block;">
+                <div id="copyEntryForm" class="tabcontent-copywizard white-bk" style="display: block;">
                     <div class="row">
                         <div class="col-md-1 col-sm-3" >
                             <label >{{lang.NCSN}}</label>
@@ -434,7 +434,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="copyListDisplay" class="copyListTab white-bk">
+                <div id="copyListDisplay" class="tabcontent-copywizard white-bk" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <!-- <tipgrid 
