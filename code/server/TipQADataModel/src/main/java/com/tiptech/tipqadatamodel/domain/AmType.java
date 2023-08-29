@@ -98,6 +98,7 @@ public class AmType  extends DomainBase {
     private String notiTempltAssigned;
     private String notiTempltAudited;
     private String notiTempltEscalation;
+    private String useAmTypePassFailCodeRel;
 
     public AmTypeExt getAmTypeExt() {
         return amTypeExt;
@@ -753,6 +754,14 @@ public class AmType  extends DomainBase {
 
     public String getRecordBusinessUnitKey() {
         return auditTypeCode + '-' + businessUnit;
+    }
+
+    public String getUseAmTypePassFailCodeRel() {
+        return useAmTypePassFailCodeRel;
+    }
+
+    public void setUseAmTypePassFailCodeRel(String useAmTypePassFailCodeRel) {
+        this.useAmTypePassFailCodeRel = useAmTypePassFailCodeRel;
     }
 
     @Override

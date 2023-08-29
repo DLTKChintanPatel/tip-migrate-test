@@ -478,6 +478,9 @@ public class NonconformanceService {
     @Autowired
     private WorkOrderService workOrderService;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
@@ -711,6 +714,15 @@ public class NonconformanceService {
 //            aRequest.setNcPnRev(gWorkOrders.getPartRevision());
 //        }
 
+        List<String> hiddentElementInNcDiscrepency = uiLayoutService.getAdminDrawerViewElementsId(ncResponse.getNcType(), ncResponse.getNcTypeRev(), ncResponse.getBusinessUnit(), Arrays.asList("ncDiscrepancy"), "NCDrawerView");
+
+        if(!StringHelper.isNullorEmpty(ncResponse.getModLinkFrom()) && ncResponse.getModLinkFrom().equals("IP") && hiddentElementInNcDiscrepency.contains("ncDesc")) {
+            for(DefectDTO defect: aRequest.getDefects()) {
+                defect.setRemarks(null);
+                defect.setInstructions(null);
+                defect.setMeasurementText(null);
+            }
+        }
         if(isNullorEmpty(ncResponse.getNcSummary())) {
             ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
         }
@@ -4274,6 +4286,13 @@ public class NonconformanceService {
                     if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
                         nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
                     }
+
+                    List<String> hiddentElementInNcDiscrepency = uiLayoutService.getAdminDrawerViewElementsId(ncType.getTypeCode(), ncType.getTypeRev(), ncRecord.getBusinessUnit(), Arrays.asList("ncDiscrepancy"), "NCDrawerView");
+
+                    if(hiddentElementInNcDiscrepency.contains("ncDesc") && !StringHelper.isNullorEmpty(ncRecord.getModLinkFrom()) && ncRecord.getModLinkFrom().equals("RI")) {
+                        nclineUpdate.setNcDesc(null);
+                    }
+
                     nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
                 } else {
     //                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());

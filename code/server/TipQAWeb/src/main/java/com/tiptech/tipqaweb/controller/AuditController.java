@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToPfCodeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToPfCodeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateRequestDTO;
@@ -43,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAmTypeToPfCodeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
@@ -1960,6 +1963,40 @@ public class AuditController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }   
+        return response;
+    }
+
+    @RequestMapping(value = "/audit/getAmTypeToPfCodeRelList", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeToPfCodeRelListResponseDTO getAmTypeToPfCodeRelList(@RequestBody AmTypeToPfCodeRelListRequestDTO request) {
+        AmTypeToPfCodeRelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getAmTypeToPfCodeRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeToPfCodeRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/audit/saveAmTypeToPfCodeRel", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeToPfCodeRelListResponseDTO saveAmTypeToPfCodeRel(@RequestBody SaveAmTypeToPfCodeRelRequestDTO request) {
+        AmTypeToPfCodeRelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.saveAmTypeToPfCodeRel(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeToPfCodeRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
         return response;
     }
 }
