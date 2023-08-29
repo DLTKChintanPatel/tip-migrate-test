@@ -53,4 +53,10 @@ public class QAToD365Options {
     @JsonProperty("WorkOrderSNAssign")
     public Boolean workOrderSNAssign;
 
+    @JsonProperty("NLCharsForOrgFilter")
+    public Integer NLCharsForOrgFilter;
+
+    @JsonProperty("TraceabilityAssignment")
+    public Boolean traceabilityAssignment;
+
 }

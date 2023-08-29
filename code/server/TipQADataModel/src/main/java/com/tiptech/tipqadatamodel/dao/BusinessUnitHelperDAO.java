@@ -2167,7 +2167,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
                 "Receiver", "BOM", "Routing", "RepairOrder", "Contract", "WorkCenter", "Personnel", "Operation" };
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                 "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "D365", "D365TOQA", agentType[i]);
             if(!isNull(agentSettings)){
@@ -2205,7 +2205,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                 "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "D365", "QATOD365", agentType[i]);
             if(!isNull(agentSettings)){
