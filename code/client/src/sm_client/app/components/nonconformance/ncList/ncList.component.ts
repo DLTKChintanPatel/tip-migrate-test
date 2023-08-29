@@ -755,7 +755,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     updateSelectedRowPhysAcctStatus() {
         this.domain.allSelectedListRows.forEach(element => {
-            this.physAcctStatus == 'U' ? element.checkedStatus = 'O' : element.checkedStatus = this.physAcctStatus;
+            element.checkedStatus = (this.physAcctStatus == 'U') ? 'O' : this.physAcctStatus;
         })
     }
 
@@ -780,11 +780,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.ncListService.updateNcPhysicalAccountability(params)
                 .subscribe(data => {
                     if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.updateSelectedRowPhysAcctStatus();
-                            this.setPhysAcctButtons(this.domain.allSelectedListRows);
-                        });
-                } else {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.data) {
+                        this.updateSelectedRowPhysAcctStatus();
+                        this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                    } else {
                         this.emptyHeaderInfo();
                         //clear past selected
                         this.domain.selectedListRow = null;
