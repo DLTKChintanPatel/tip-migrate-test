@@ -601,11 +601,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     loginIdModalClickOk(): void {
+        hideModal('#loginIdModal');
 		if (!isNullOrEmpty(this.approveStatus)) {
 			this.forceLoginIdModalClickOk();
 		} else {
 			this.ncRecord.ncWhoResp = this.assignToTemp;
-			hideModal('#loginIdModal');
 			if (this.doProcessToNextStatus) {
 				this.processToNextStatus();
 			} else {
