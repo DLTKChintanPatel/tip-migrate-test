@@ -95,11 +95,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.subscribeForRecordLockNotification();
         });
         
-        // if (this.tipSharedService.uiRouter.globals.current.params) {
-        //     this.passedQuery = this.tipSharedService.uiRouter.globals.current.params.data.params;
-        //     $log.info("passedQuery: ", this.passedQuery);
-        // }
-
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
             $log.info("passedQuery: ", this.passedQuery);

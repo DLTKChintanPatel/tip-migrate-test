@@ -977,7 +977,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
             "fromNamePlate": scan.fromNamePlate ? true : this.isFromNamePlate(x, y)
         };
 
-        this.detect();
+        if (!this.checkOverlapWithExistingBubbles(this.detectionParams)) {
+            this.detect();
+        } else {
+            this.cropAndDetect();
+        }
     }
 
     detect() {
@@ -1163,9 +1167,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             return;
         }
         if (!pageChanged) {
-            if (this.bubbleElements && this.bubbleElements.length > 0) {
-                this.removeAllBubbles();
-            }
             this.autoScanOngoing = true;
             this.showHideAutoScanPrompt(false);
             if (this.currentPage != 1) {
@@ -1203,6 +1204,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "namePlateX":    seg.namePlateX,
                     "namePlateY":    seg.namePlateY
                 };
+
                 let merged = false;
                 for (let j in this.autoScans) {
                     let existingSeg = this.autoScans[j];
@@ -1218,6 +1220,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
             }
         }
+
         this.cropAndDetect();
     }
 
@@ -4404,5 +4407,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.partNumberHeaderInfo.partNumberList.splice(index, 1);
             this.headerPartNumberRelationGridUpdated();
         }
+    }
+
+    checkOverlapWithExistingBubbles(newSeg) : boolean {
+        let overLap : boolean = false;
+        lodash.forEach(this.bubbleElements, (bubble) => {
+            if (bubble.pageNo === this.currentPage && this.checkIfOverlap(bubble.location, newSeg)) {
+                overLap = true;
+            }
+        });
+        return overLap;
     }
 }

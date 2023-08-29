@@ -100,7 +100,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = "100%";
+        gridConfig.height = "500";
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
