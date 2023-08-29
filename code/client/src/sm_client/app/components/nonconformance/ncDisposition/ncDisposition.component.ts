@@ -17,7 +17,7 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import {getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -3971,18 +3971,20 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             var currentRow = clickedCell.component.getSelectedRowKeys()[0];
 
+            const column = clickedCell.column;
+            const dataField = column.dataField;
+            const data = clickedCell.data;
+
             if (currentRow && (clickedCell.data.ncLine !== currentRow.ncLine)) {
-                if (this.domain.isNcUpdating) {
+                if (this.domain.isNcUpdating && (dataField === 'actionCompleteBool' || dataField === 'inspectionCompleteBool')) {
                     this.focusId = null;
-                    this.displayErrorMessage(this.vari["PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"]);
+                    this.displayErrorMessage(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"));
+                    clickedCell.data.inspectionCompleteBool = clickedCell.data.inspectionCompleteOriginal == "T";
+                    clickedCell.data.actionCompleteBool = clickedCell.data.actionCompleteOriginal == "T";
                     return;
                 }
                 clickedCell.component.selectRows([clickedCell.key], false);
             }
-
-            const column = clickedCell.column;
-            const dataField = column.dataField;
-            const data = clickedCell.data;
             if (dataField !== 'actionCompleteBool' && dataField !== 'inspectionCompleteBool') {
                 return;
             }

@@ -232,6 +232,32 @@
     </div>
 </div>
 
+<!-- Calibration Certificate Download modal -->
+<div class="modal" id="reportDownloadModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vari[0].Export_Report}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-6">
+                    <select [(ngModel)]="reportType" class="form-control">
+                        <option *ngFor="let obj of downloadOptions" [ngValue]="obj">{{obj.text}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='gtProcessCaliResultsButton21' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button id='gtProcessCaliResultsButton22' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK }}" (click)="downloadGtCertificate()">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <ng-template #assetNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
