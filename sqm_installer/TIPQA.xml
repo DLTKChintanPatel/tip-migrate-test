@@ -2650,6 +2650,22 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
+        <runProgram>
+            <explanation>Set startup mode of service to auto</explanation>
+            <program>sc</program>
+            <programArguments> failure TIPWEBAppServer reset= 86400 actions= restart/2000/restart/4000//8000</programArguments>
+            <runAs>administrator</runAs>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </runProgram>
         <startWindowsService>
             <delay>15000</delay>
             <displayName></displayName>
