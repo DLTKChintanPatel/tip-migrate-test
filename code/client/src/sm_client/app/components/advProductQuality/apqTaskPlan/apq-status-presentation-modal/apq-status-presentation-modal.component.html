@@ -24,13 +24,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <dx-check-box [(value)]="includeDetails" class="dx-check-box-font-fix" [text]="lang.INCLUDE_DETAIL_TASKS"></dx-check-box>
+                        <dx-check-box id='apq-status-presentation-modal.componentCheckbox1' [(value)]="includeDetails" class="dx-check-box-font-fix" [text]="lang.INCLUDE_DETAIL_TASKS"></dx-check-box>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">{{lang.CANCEL}}</button>
-                <button type="button" class="btn btn-primary" (click)="presentationModalOkButtonClicked()">{{lang.OK}}</button>
+                <button id='apq-status-presentation-modal.componentButton1' type="button" class="btn btn-default" data-dismiss="modal">{{lang.CANCEL}}</button>
+                <button id='apq-status-presentation-modal.componentButton2' type="button" class="btn btn-primary" (click)="presentationModalOkButtonClicked()">{{lang.OK}}</button>
             </div>
         </div>
     </div>

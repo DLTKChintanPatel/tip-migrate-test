@@ -6,19 +6,19 @@
         </div>
         <div class="col-md-1 col-sm-1">
             <span *ngIf="!domain.viewOnly && domain?.currentSelectedRecord?.RStatus == 'I'">
-                <button class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
+                <button id='riskAssessmentLevelButton1' class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
             </span>
         </div>
         <div class="col-md-7 col-sm-7">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="domain.createNewDisable || domain.viewOnly || !domain.activeQuery" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.viewOnly || !domain.activeQuery" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button id='riskAssessmentLevelButton2' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='riskAssessmentLevelButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='riskAssessmentLevelButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='riskAssessmentLevelButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='riskAssessmentLevelButton6' class="btn" title="New" [disabled]="domain.createNewDisable || domain.viewOnly || !domain.activeQuery" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='riskAssessmentLevelButton7' class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.viewOnly || !domain.activeQuery" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='riskAssessmentLevelButton8' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='riskAssessmentLevelButton9' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>

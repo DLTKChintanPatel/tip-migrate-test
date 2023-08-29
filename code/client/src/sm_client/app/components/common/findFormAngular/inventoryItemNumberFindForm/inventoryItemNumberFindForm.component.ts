@@ -15,6 +15,7 @@ import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataserv
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -25,6 +26,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
 	@Input() forcedPartNumber: string;
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
@@ -59,6 +61,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         if (this.forcedPartNumber) {
             this.findFormData.partNumber = this.forcedPartNumber;
         }
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -191,6 +194,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     clickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
@@ -200,8 +204,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     showFindForm(findFormQueryInventoryActiveStatus?: string, multiSelect?: boolean ) {
+        this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.prepareGridInfo();
         this.findFormComponent.showFindForm();
         this.findFormQueryInventoryActiveStatus = findFormQueryInventoryActiveStatus;
     }
@@ -248,6 +252,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 
     partNumberFindFormGridClickOK(selectedRows) {
 	    this.findFormData.partNumber = selectedRows[0].partNumber;
+    }
+
+    lotCodeDisabled() {
+        return !isNullOrEmptyString(this.forcedPartNumber);
     }
 
 }

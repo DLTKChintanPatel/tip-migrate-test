@@ -6,8 +6,8 @@
                 <div class="col-sm-9 col-xs-6"></div>
                 <div class="col-sm-3 col-xs-6">
                     <div class="row">
-                        <button class="btn btn-primary" type="button" (click)="queryClear()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                        <button class="btn btn-primary" type="button" (click)="queryOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
+                        <button id='specificCalibrationQueryButton1' class="btn btn-primary" type="button" (click)="queryClear()" attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                        <button id='specificCalibrationQueryButton2' class="btn btn-primary" type="button" (click)="queryOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -17,7 +17,7 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].ASSET_NUMBER}}</label>
-                        <input type="text" class="form-control  has-feedback" maxlength="32" [(ngModel)]="domain.queryData.toolNum" [disabled]="domain.screenIsViewOnly"
+                        <input id='specificCalibrationQuery1' type="text" class="form-control  has-feedback" maxlength="32" [(ngModel)]="domain.queryData.toolNum" [disabled]="domain.screenIsViewOnly"
                             name="none" autocomplete="off" capitalize="true" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:0')">
                         <span (click)="openAssetFindFormQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -25,7 +25,7 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" maxlength="10" class="form-control  has-feedback" [(ngModel)]="domain.queryData.skillLevel"
+                        <input id='specificCalibrationQuery2' type="text" maxlength="10" class="form-control  has-feedback" [(ngModel)]="domain.queryData.skillLevel"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true"
                             (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:1')">
                         <span (click)="openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -35,19 +35,19 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].CLASSIFICATION_CODE}}</label>
-                        <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.classification"
+                        <input id='specificCalibrationQuery3' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.classification"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true"
                             (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:2')" >
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="domain.queryData.critCode"
+                        <input id='specificCalibrationQuery4' type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="domain.queryData.critCode"
                             capitalize="true" maxlength="20"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:3')" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="domain.queryData.critDesc"
+                        <input id='specificCalibrationQuery5' type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="domain.queryData.critDesc"
                               maxlength="30" name="none" autocomplete="off"
                               (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:4')" />
                     </div>

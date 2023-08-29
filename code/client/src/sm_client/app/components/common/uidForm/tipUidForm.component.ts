@@ -57,6 +57,7 @@ export class TipUidFormComponent implements OnInit {
     customerData: any;
     enterpriseIdentifier: string;
     issuingAgencyCode: string;
+    supplier: string;
     enums: Enums;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('serialNumberGridComponent') serialNumberGridComponent: GridComponent;
@@ -143,6 +144,7 @@ export class TipUidFormComponent implements OnInit {
             this.form.supplier = null;
             this.form.gVendorSites = null;
         } else if (this.form.obtainFrom == 'CUSTOMER') {
+            this.form.customer = this.customerData ? this.customerData.customerNumber : null;
             this.form.businessUnit = null;
             this.form.supplier = null;
             this.form.gVendorSites = null;
@@ -174,7 +176,7 @@ export class TipUidFormComponent implements OnInit {
 
     getSupplier() {
         let params = {
-            "supplier":           this.fromModule == 'RI' ? this.riSupplier : this.form.supplier,
+            "supplier":           this.fromModule == 'RI' ? this.riSupplier : this.supplier,
             "useForReports":      'T',
             "businessUnit":       this.userData.businessUnit,
             "masterBusinessUnit": this.userData.masterBusinessUnit
@@ -182,6 +184,7 @@ export class TipUidFormComponent implements OnInit {
         return this.angularDataService.getSupplierSiteCodes(params).pipe(map(response => response.body)).subscribe(data => {
             if (!data.message) {
                 this.gVendor = data.gVendor || {};
+                this.supplier = data.gVendor.vnumber;
                 if (this.fromModule == 'RI') {
                     this.gVendorSitesList = [];
                     this.form.gVendorSites = null;
@@ -201,6 +204,7 @@ export class TipUidFormComponent implements OnInit {
                 this.gVendor = {};
                 this.gVendorSitesList = [];
                 this.form.gVendorSites = {};
+                this.supplier = null;
             }
             this.setColumns();
         });
@@ -629,7 +633,7 @@ export class TipUidFormComponent implements OnInit {
 
     supplierFindFormGridClickOK(selectedRow) {
         if (selectedRow != null) {
-            this.form.supplier = selectedRow.supplierNumber;
+            this.supplier = selectedRow[0].supplierNumber;
             this.getSupplier();
         }
        // angular.element('#supplierQuery').modal('hide');

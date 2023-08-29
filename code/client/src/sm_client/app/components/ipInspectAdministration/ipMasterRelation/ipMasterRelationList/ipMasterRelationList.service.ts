@@ -29,11 +29,13 @@ export class IpMasterRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'ipMasterRelationListGrid1',
             "alignment": 'center',
             "dataField": 'partNumber',
             "caption":   lang["PART_NUMBER"]
         },
         {
+				"id":	'ipMasterRelationListGrid2',
             "alignment": 'center',
             "dataField": 'operationCode',
             "caption":   lang["OPERATION_CODE"]

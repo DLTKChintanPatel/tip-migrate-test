@@ -46,6 +46,7 @@ export class CustomerMasterPartNumberService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'customerMasterPartNumberGrid1',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang['BUSINESS_UNIT'],
@@ -53,6 +54,7 @@ export class CustomerMasterPartNumberService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'customerMasterPartNumberGrid2',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
@@ -60,6 +62,7 @@ export class CustomerMasterPartNumberService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'customerMasterPartNumberGrid3',
                 "alignment":    'center',
                 "dataField":    'partNumber',
                 "caption":      lang['PART_NUMBER'],
@@ -67,6 +70,7 @@ export class CustomerMasterPartNumberService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'customerMasterPartNumberGrid4',
                 "alignment":    'center',
                 "dataField":    'partDesc',
                 "caption":      lang['PART_DESCRIPTION'],
@@ -74,6 +78,7 @@ export class CustomerMasterPartNumberService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'customerMasterPartNumberGrid5',
                 "alignment":          'center',
                 "caption":            lang['TRACE_BY_SERIAL_NUMBER'],
                 "allowEditing":       false,

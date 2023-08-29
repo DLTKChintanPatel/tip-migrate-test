@@ -11,7 +11,7 @@
                 <label for="ModelNumber">{{lang.MODEL_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " list="modelNumberMRUList" [(ngModel)]="findFormData.modelNumber"  name="none" autocomplete="off"/>
+                <input id='modelNumberFindForm1' type="text" class="form-control input-sm " list="modelNumberMRUList" [(ngModel)]="findFormData.modelNumber"  name="none" autocomplete="off"/>
                 <datalist id="modelNumberMRUList">
                     <option *ngFor="let modelNumberMRUData of modelNumberMRUValues" [value]="modelNumberMRUData"></option>
                 </datalist>
@@ -22,7 +22,7 @@
                 <label for="ModelNumber">{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.modelDesc"  name="none" autocomplete="off"/>
+                <input id='modelNumberFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.modelDesc"  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

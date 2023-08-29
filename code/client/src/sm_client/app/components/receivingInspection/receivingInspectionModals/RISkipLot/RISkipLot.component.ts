@@ -332,6 +332,10 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         ];
     }
 
+    hideModal() {
+        hideModal(this.riSkipLotModal.nativeElement);
+    }
+
     clickContinue() {
         this.parentScope.doInitiation();
         hideModal(this.riSkipLotModal.nativeElement);

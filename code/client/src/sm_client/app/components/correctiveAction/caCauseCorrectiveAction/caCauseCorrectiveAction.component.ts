@@ -235,7 +235,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		if (!canEditThisStatus) {
 			this.isStatusViewOnly = disabled;
 		}
-		if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin()?.allowProcWca !== "T") {
+		if ((this.caRecord && this.caRecord.caStatus != "WCA") || this.domain.getCaPwadmin()?.allowProcWca !== "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -1260,7 +1260,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }

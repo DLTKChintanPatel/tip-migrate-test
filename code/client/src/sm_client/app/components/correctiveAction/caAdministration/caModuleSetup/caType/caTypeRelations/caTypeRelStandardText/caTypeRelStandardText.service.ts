@@ -31,6 +31,7 @@ export class CaTypeRelStandardTextService implements RelationTabServiceInterface
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelStandardTextGrid1',
                 "alignment": 'center',
                 "dataField": 'messagenum',
                 "caption":   lang.STANDARD_TEXT,
@@ -38,6 +39,7 @@ export class CaTypeRelStandardTextService implements RelationTabServiceInterface
                 "editCellTemplate": "standardTextEditTemplate",
             },
             {
+				"id":	'caTypeRelStandardTextGrid2',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
@@ -45,6 +47,7 @@ export class CaTypeRelStandardTextService implements RelationTabServiceInterface
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTypeRelStandardTextGrid3',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

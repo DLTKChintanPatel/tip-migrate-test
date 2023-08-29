@@ -11,7 +11,7 @@
                 <label for="AssetLimitaion">{{ lang.ASSET_LIMITATION }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.toolLimitationCode"  name="none" autocomplete="off"/>
+                <input id='assetLimitationFindForm1' type="text" class="form-control input-sm" [(ngModel)]="findFormData.toolLimitationCode"  name="none" autocomplete="off"/>
             </div>
         </div>  
         <div class="row">
@@ -19,7 +19,7 @@
                 <label for="AssetLimitaion">{{ lang.DESCRIPTION }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.toolLimitationDesc"  name="none" autocomplete="off"/>
+                <input id='assetLimitationFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.toolLimitationDesc"  name="none" autocomplete="off"/>
             </div>
         </div> 
         <div class="row">
@@ -27,7 +27,7 @@
                 <label for="AssetLimitaion">{{ lang.PREFERRED }}</label>
             </div>
             <div class="col-sm-9">
-                <select [(ngModel)]="findFormData.trainingTypeCode" class="form-control">
+                <select id='assetLimitationFindFormDropdown1' [(ngModel)]="findFormData.trainingTypeCode" class="form-control">
                     <option value=''></option>
                     <option value="O">{{ lang.OPTIONAL }}</option>
                     <option value="M">{{ lang.MANDATORY }}</option>
@@ -39,7 +39,7 @@
                 <label for="AssetLimitaion">{{ lang.TRAINING_TYPE }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.trainingType"  name="none" autocomplete="off"/>
+                <input id='assetLimitationFindForm3' type="text" class="form-control input-sm " [(ngModel)]="findFormData.trainingType"  name="none" autocomplete="off"/>
             </div>
         </div>   
         <div class="row">
@@ -47,7 +47,7 @@
                 <label for="AssetLimitaion">{{ lang.SKILL_CLASSIFICATION }}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillClass"  name="none" autocomplete="off"/>
+                <input id='assetLimitationFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillClass"  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

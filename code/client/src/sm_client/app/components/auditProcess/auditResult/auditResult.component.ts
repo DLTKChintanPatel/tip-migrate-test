@@ -805,7 +805,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.amTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.amTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -867,6 +867,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "operationStatus":     modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
                 "caRequired":          rowData.caRequired,
                 "caNumber":            rowData.caNumber,
+                "blankCritDesc":       rowData.blankCritDesc,
+                "critCodeOrder":       rowData.critCodeOrder,
                 "resultMtsn":          rowData.resultMtsn,
                 "resultMemoText":      this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
                 "resultAttachmentGrp": this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : rowData.resultAttachmentGrp,
@@ -1614,21 +1616,26 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let totalWeighted = 0;
         let totalPassed = 0;
         let totalFailed = 0;
-        let statusNPfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element =>  element.pfCodeStaus == 'N' || element.pfCodeStaus == "P").map(row => row.pfCode);
+        let totalCalculateQty = 0;
+        let statusPfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element => element.pfCodeStaus == "P").map(row => row.pfCode);
         let statusFailfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element =>  element.pfCodeStaus == 'F').map(row => row.pfCode);
+        let statusNACode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element => element.pfCodeStaus == "N").map(row => row.pfCode);
         for (let row of this.auditCriteriaGridData) {
-            let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
-            let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
-            let weight = row.weight || row.weight == 0 ? row.weight : 1;
-            let score = row.amResult.score ? row.amResult.score : 0;
-            totalPossible += maxScore;
-            totalScore += score;
-            totalPosWeighted += maxScore * weight;
-            totalWeighted += score * weight;
-            if (statusNPfCode.includes(row.amResult.pfCode)) {
-                totalPassed++;
-            } else if (statusFailfCode.includes(row.amResult.pfCode)) {
-                totalFailed++;
+            if (!statusNACode.includes(row.amResult.pfCode)) {
+                totalCalculateQty++;
+                let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
+                let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
+                let weight = row.weight || row.weight == 0 ? row.weight : 1;
+                let score = row.amResult.score ? row.amResult.score : 0;
+                totalPossible += maxScore;
+                totalScore += score;
+                totalPosWeighted += maxScore * weight;
+                totalWeighted += score * weight;
+                if (statusPfCode.includes(row.amResult.pfCode)) {
+                    totalPassed++;
+                } else if (statusFailfCode.includes(row.amResult.pfCode)) {
+                    totalFailed++;
+                }
             }
         }
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
@@ -1639,9 +1646,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             amRecord.totalWeighted = totalWeighted;
             amRecord.totalPassed = totalPassed;
             amRecord.totalFailed = totalFailed;
-            amRecord.pcntPassed = (totalPassed / this.auditCriteriaGridData.length) * 100;
+            amRecord.pcntPassed = (totalPassed / totalCalculateQty) * 100;
         }
-        amRecord.passFail = totalPassed === this.auditCriteriaGridData.length ? "P" : "F";
+        amRecord.passFail = totalPassed === totalCalculateQty ? "P" : "F";
     }
 
     createFutureAmRecord(amRecord: AmRecordAndDescriptionDTOModified, 
@@ -1704,6 +1711,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "project":        project,
             "siteCode":       siteCode,
             "location":       location,
+            "programCode":    amRecord.programCode,
+            "customerNumber": amRecord.customerNumber,
+            "fracasIdentifier": amRecord.fracasIdentifier,
             "factoryCode":    factoryCode,
             "scheduledDate":  dateToFrmtDate(scheduledDate),
             "nextEscDate":    dateToFrmtDate(nextEscDate),
@@ -2932,7 +2942,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "blankInstructions":   "",
                 "critSn":              0,
                 "critCode":            this.selRowData.amResult.critCode,
-                "critCodeOrder":       this.selRowData.amResult.critCodeOrder,
+                "critCodeOrder":       this.auditCriteriaGridData ? this.auditCriteriaGridData.length + 1 : this.selRowData.amResult.critCodeOrder,
                 "critGroupOrder":      this.selRowData.amResult.critGroupOrder,
                 "critRev":             null,
                 "critType":            "X",

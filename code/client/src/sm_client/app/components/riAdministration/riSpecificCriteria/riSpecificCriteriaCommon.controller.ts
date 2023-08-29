@@ -13,6 +13,7 @@ import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/datase
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveMultipleRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
 import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
+import { frmtDateToDate } from '../../../utils/dateUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
     domain: RiSpecificCriteriaDomain;
@@ -56,7 +57,11 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     convertDataForUI(record: any) {
         for (let dateType of this.dateTypes) {
-            record[dateType] = record[dateType] ? new Date(dateToFrmtDateYyyyMmDd(record[dateType])) : null;
+            if (dateType == 'dateExpires') {
+                record[dateType] = record[dateType] ? dateToFrmtDateYyyyMmDd(frmtDateToDate(record[dateType])) : null;
+            } else {
+                record[dateType] = record[dateType] ? new Date(dateToFrmtDateYyyyMmDd(record[dateType])) : null;
+            }
         }
     }
 

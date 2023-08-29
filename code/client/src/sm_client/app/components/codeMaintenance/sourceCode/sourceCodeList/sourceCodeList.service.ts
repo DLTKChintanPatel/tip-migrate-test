@@ -14,26 +14,31 @@ export class SourceCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'sourceCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'sourceCode',
                 "caption":   lang['SOURCE_CODE']
             },
             {
+				"id":	'sourceCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'sourceDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'sourceCodeListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'sourceCodeListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'sourceCodeListGrid5',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',

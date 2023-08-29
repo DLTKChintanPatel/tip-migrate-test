@@ -35,12 +35,14 @@ export class SampleMethodToSampleSizeFormViewService {
             "dataType":     'number'
         },
         {
+				"id":	'sampleMethodToSampleSizeFormViewGrid1',
             "alignment":    'center',
             "dataField":    'sampleCode',
             "caption":      lang['LOT_QUANTITY_CODE'],
             "allowEditing": true
         },
         {
+				"id":	'sampleMethodToSampleSizeFormViewGrid2',
             "alignment":    'center',
             "dataField":    'sampleSize',
             "caption":      lang['SAMPLE_SIZE'],
@@ -48,6 +50,7 @@ export class SampleMethodToSampleSizeFormViewService {
             "dataType":     'number'
         },
         {
+				"id":	'sampleMethodToSampleSizeFormViewGrid3',
             "alignment":    'center',
             "dataField":    'rejectQty',
             "caption":      lang['C_ALLOWABLE_DEFECTS'],
@@ -55,6 +58,7 @@ export class SampleMethodToSampleSizeFormViewService {
             "dataType":     'number'
         },
         {
+				"id":	'sampleMethodToSampleSizeFormViewGrid4',
             "alignment":    'center',
             "dataField":    'samplePlanType',
             "caption":      lang['SAMPLE_PLAN_TYPE'],
@@ -70,18 +74,21 @@ export class SampleMethodToSampleSizeFormViewService {
             }
         },
         {
+				"id":	'sampleMethodToSampleSizeFormViewGrid5',
             "alignment":    'center',
             "dataField":    'revisedBy',
             "caption":      lang['REVISED_BY'],
             "allowEditing": false
         },
         {
+				"id":	'sampleMethodToSampleSizeFormViewGrid6',
             "alignment":    'center',
             "dataField":    'dateRevised',
             "caption":      lang['DATE_REVISED'],
             "allowEditing": false
         },
         {
+				"id":	'sampleMethodToSampleSizeFormViewGrid7',
             "alignment":    'center',
             "dataField":    'businessUnit',
             "caption":      lang['BUSINESS_UNIT'],

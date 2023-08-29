@@ -3,11 +3,11 @@
     <div id="chApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
         <div class="pull-right">                                                                                                    
-                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit || chPwAdmin.alwApprGroupAdd == 'F' " (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit || chPwAdmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
+                <button id='chApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit || chPwAdmin.alwApprGroupAdd == 'F' " (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='chApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit || chPwAdmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='chApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='chApprovalsButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='chApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
 
@@ -30,7 +30,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer" (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global')">
-                    <dx-html-editor #instructionsMemo
+                    <dx-html-editor id='chApprovalsHTMLEditor1' #instructionsMemo
                         [(value)]="descriptionText"
                         [readOnly]=true
                         [disabled]=false>
@@ -62,7 +62,7 @@
                 <form  class="form-horizontal" role="form">
                     <div class="row">
                         <div class="col-sm-12" (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global')">
-                            <dx-html-editor #instructionsMemoForModal
+                            <dx-html-editor id='chApprovalsHTMLEditor2' #instructionsMemoForModal
                                 [(value)]="descriptionText"
                                 [readOnly]=false
                                 [disabled]=false>
@@ -102,7 +102,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='chApprovalsButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -116,8 +116,8 @@
                     {{infoMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="markNotApplicable(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                    <button id='chApprovalsButton7' type="button" class="btn btn-primary" data-dismiss="modal" (click)="markNotApplicable(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                    <button id='chApprovalsButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
                 </div>
             </div>
         </div>
@@ -131,8 +131,8 @@
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsApprove(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                <button id='chApprovalsButton9' type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsApprove(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button id='chApprovalsButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
     </div>
@@ -146,8 +146,8 @@
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsReject(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                <button id='chApprovalsButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsReject(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button id='chApprovalsButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
     </div>
@@ -168,11 +168,11 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input  type="text" class="form-control" [(ngModel)]="apprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='chApprovals1'  type="text" class="form-control" [(ngModel)]="apprUserName" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="password" class="form-control" [(ngModel)]="apprPassword" name="password" placeholder="password">
+                        <input id='chApprovals2' type="password" class="form-control" [(ngModel)]="apprPassword" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
@@ -204,11 +204,11 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input  type="text" class="form-control" [(ngModel)]="apprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='chApprovals3'  type="text" class="form-control" [(ngModel)]="apprUserName" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="password" class="form-control" [(ngModel)]="apprPassword" name="password" placeholder="password">
+                        <input id='chApprovals4' type="password" class="form-control" [(ngModel)]="apprPassword" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
@@ -246,8 +246,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='chApprovalsButton13' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chApprovalsButton14' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -275,8 +275,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='chApprovalsButton15' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chApprovalsButton16' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -304,8 +304,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalRejClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalRejClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='chApprovalsButton17' type="button" class="btn-sm" (click)="forceLoginIdModalRejClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chApprovalsButton18' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalRejClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -333,8 +333,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalNaClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalNaClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='chApprovalsButton19' type="button" class="btn-sm" (click)="forceLoginIdModalNaClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chApprovalsButton20' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalNaClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

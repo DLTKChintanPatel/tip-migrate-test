@@ -93,6 +93,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                     this.domain.rskTypeGridResults = [];
                 }
                 this.rskTypeListGridDataSource.refreshMapSource();
+                this.setAccess();
             }
         });
     }

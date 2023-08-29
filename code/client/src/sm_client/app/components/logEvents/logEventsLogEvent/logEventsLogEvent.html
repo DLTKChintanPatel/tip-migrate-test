@@ -3,10 +3,10 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrevLogEvent()" (click)="firstLogEvent()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrevLogEvent()" (click)="prevLogEvent()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNextLogEvent()" (click)="nextLogEvent()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNextLogEvent()" (click)="lastLogEvent()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='logEventsLogEventButton1' class="btn" title="Beginning" [disabled]="!allowPrevLogEvent()" (click)="firstLogEvent()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='logEventsLogEventButton2' class="btn" title="Back" [disabled]="!allowPrevLogEvent()" (click)="prevLogEvent()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='logEventsLogEventButton3' class="btn" title="Forward" [disabled]="!allowNextLogEvent()" (click)="nextLogEvent()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='logEventsLogEventButton4' class="btn" title="End" [disabled]="!allowNextLogEvent()" (click)="lastLogEvent()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
     </div>

@@ -5,12 +5,12 @@
             <div class="pull-right">
                 <div [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')">
                     <label>{{vari[0].INCLUDE_CHILD_BU}}</label>
-                    <dx-check-box
+                    <dx-check-box id='riCommonCriteriaQueryCheckbox1'
                         [(value)]="domain.includeChildBu">
                     </dx-check-box>
                 </div>
-                <button class="btn btn-default" (click)="initializeVariables()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='riCommonCriteriaQueryButton1' class="btn btn-default" (click)="initializeVariables()">{{ vari[0].CLEAR }}</button>
+                <button id='riCommonCriteriaQueryButton2' class="btn btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].COMMON_CRITERIA_CODE">{{vari[0].COMMON_CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off"
+                    <input id='riCommonCriteriaQuery1' type="text" class="form-control" [(ngModel)]="domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:0')">
                     <span (click)="openCommonCriteriaFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -31,7 +31,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryObject.critDesc" maxlength="30"  name="none" autocomplete="off"
+                    <input id='riCommonCriteriaQuery2' type="text" class="form-control" [(ngModel)]="domain.queryObject.critDesc" maxlength="30"  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:1')" >
                 </div>
             </div>
@@ -40,7 +40,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].CLASSIFICATION_CODE">{{vari[0].CLASSIFICATION_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryObject.classification" maxlength="8" capitalize="true" name="none" autocomplete="off"
+                    <input id='riCommonCriteriaQuery3' type="text" class="form-control" [(ngModel)]="domain.queryObject.classification" maxlength="8" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:2')" >
                     <span (click)="openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -50,7 +50,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_FROM">{{vari[0].DATE_REVISED_FROM}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateFrom" name="none"
+                    <input id='riCommonCriteriaQuery4' type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateFrom" name="none"
                     (focus)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:3')" >
                 </div>
             </div>
@@ -59,7 +59,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_TO">{{vari[0].DATE_REVISED_TO}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateTo" name="none"
+                    <input id='riCommonCriteriaQuery5' type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateTo" name="none"
                     (focus)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:4')" >
                 </div>
             </div>
@@ -68,7 +68,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryObject.revisedBy" maxlength="8" name="none" autocomplete="off"
+                    <input id='riCommonCriteriaQuery6' type="text" class="form-control" [(ngModel)]="domain.queryObject.revisedBy" maxlength="8" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:5')" >
                     <span (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -78,7 +78,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].SKILL_LEVEL">{{vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryObject.skillLevel" maxlength="10" name="none" autocomplete="off"
+                    <input id='riCommonCriteriaQuery7' type="text" class="form-control" [(ngModel)]="domain.queryObject.skillLevel" maxlength="10" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:6')" >
                     <span (click)="openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -89,7 +89,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <span>
-                        <select class="form-control" [(ngModel)]="domain.queryObject.accountabilityType" name="none"
+                        <select id='riCommonCriteriaQueryDropdown1' class="form-control" [(ngModel)]="domain.queryObject.accountabilityType" name="none"
                         (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:7')" >
                             <option *ngFor="let select of accountabilityArray" [value]="select">{{select}}</option>
                         </select> 
@@ -101,7 +101,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DEVICE_ID">{{ vari[0].DEVICE_ID }}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryObject.machineDataDeviceId" maxlength="30"  name="none" autocomplete="off"
+                    <input id='riCommonCriteriaQuery8' type="text" class="form-control" [(ngModel)]="domain.queryObject.machineDataDeviceId" maxlength="30"  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DEVICE_ID, 'DEVICE_ID', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:8')" >
                 </div>
             </div>

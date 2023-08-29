@@ -6,34 +6,34 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="{{vari[0].BEGINNING}}" [disabled]="domain.disableBtn.First" (click)="firstRecord()">
+                <button id='planningApprovalTypeButton1' class="btn" title="{{vari[0].BEGINNING}}" [disabled]="domain.disableBtn.First" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" title="{{vari[0].BACK}}" [disabled]="domain.disableBtn.Prev" (click)="prevRecord()">
+                <button id='planningApprovalTypeButton2' class="btn" title="{{vari[0].BACK}}" [disabled]="domain.disableBtn.Prev" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" title="{{vari[0].FORWARD}}" [disabled]="domain.disableBtn.Next" (click)="nextRecord()">
+                <button id='planningApprovalTypeButton3' class="btn" title="{{vari[0].FORWARD}}" [disabled]="domain.disableBtn.Next" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" title="{{vari[0].END}}" [disabled]="domain.disableBtn.Last" (click)="lastRecord()">
+                <button id='planningApprovalTypeButton4' class="btn" title="{{vari[0].END}}" [disabled]="domain.disableBtn.Last" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <ng-container *ngIf="!domain.currentSelectedRecord || domain.currentSelectedRecord.rStatus != 'I'">
-                    <button class="btn" title="New" [disabled]="domain.disableBtn.New || domain.screenIsViewOnly" (click)="newRecord()">
+                    <button id='planningApprovalTypeButton5' class="btn" title="New" [disabled]="domain.disableBtn.New || domain.screenIsViewOnly" (click)="newRecord()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" title="Delete" [disabled]="domain.disableBtn.Delete || domain.screenIsViewOnly" (click)="deleteOrReactiveRecord('Delete')">
+                    <button id='planningApprovalTypeButton6' class="btn" title="Delete" [disabled]="domain.disableBtn.Delete || domain.screenIsViewOnly" (click)="deleteOrReactiveRecord('Delete')">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" title="Save" [disabled]="domain.disableBtn.Accept || domain.screenIsViewOnly" (click)="acceptChange()">
+                    <button id='planningApprovalTypeButton7' class="btn" title="Save" [disabled]="domain.disableBtn.Accept || domain.screenIsViewOnly" (click)="acceptChange()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" title="Cancel" [disabled]="domain.disableBtn.Cancel || domain.screenIsViewOnly" (click)="cancelChange()">
+                    <button id='planningApprovalTypeButton8' class="btn" title="Cancel" [disabled]="domain.disableBtn.Cancel || domain.screenIsViewOnly" (click)="cancelChange()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
                 </ng-container>
                 
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="domain.disableBtn.Reactive || domain.screenIsViewOnly" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" (click)="deleteOrReactiveRecord('Reactive')">
+                <button id='planningApprovalTypeButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="domain.disableBtn.Reactive || domain.screenIsViewOnly" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" (click)="deleteOrReactiveRecord('Reactive')">
                     {{ vari[0].REACTIVATE }}
                 </button>
             </div>

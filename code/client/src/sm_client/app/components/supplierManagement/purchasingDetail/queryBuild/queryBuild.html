@@ -10,8 +10,8 @@
                         <input type="checkbox" id="activeStatus"  [(ngModel)]="purchaseData.activeStatus" (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:0')">
                         {{vari[0].ACTIVE_STATUS}}
                     </label>
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearFields()"><div class="fixed-length" style="width: 50px;">{{ vari[0].CLEAR }}</div></button>
-                    <button type="submit" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                    <button id='queryBuildButton1' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearFields()"><div class="fixed-length" style="width: 50px;">{{ vari[0].CLEAR }}</div></button>
+                    <button id='queryBuildButton2' type="submit" class="btn btn-primary" attr.title="{{vari[0].OK }}"
                         (click)="getQueryData()"><div class="fixed-length" style="width: 50px;">{{ vari[0].OK }}</div></button>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>

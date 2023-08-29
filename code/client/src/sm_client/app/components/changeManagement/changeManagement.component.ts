@@ -616,7 +616,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.reassignFindFormSettings = {
                         fromModule: "CM",
                         parentType: cmType,
-                        showCCLoginFld: false
+                        showCCLoginFld: true
                     }
 
                     this.reassignFindForm.loadComponent()

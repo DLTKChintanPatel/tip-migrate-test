@@ -93,7 +93,7 @@ export class DmProcessCommonController extends BaseComponentController {
         this.vari = this.angularDataService.returnLanguage();
 	if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    }
+        }    } 
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
@@ -111,6 +111,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(dmsn: number): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther)
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -143,6 +144,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 } else {
                     this.domain.recordLockStatusMessage = '';
                     this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.refreshSelectedRecord();
+                    }
                 }
                 return data;
             }
@@ -680,6 +684,39 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
+    //update selected row after unlock from another user.
+    refreshSelectedRecord(): void {
+        
+        let self = this;
+
+        let request: DmRecordGetRequestDTO = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "rowBu":        this.domain.dmData.dmRecord.businessUnit,
+            "businessUnit": self.userData.businessUnit,
+            "loginId":      self.userData.loginId,
+            "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
+        };
+        this.dmProcessService.getDmRecord(request)
+            .subscribe(data => {
+                self.domain.clearDmData();
+                if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
+                    if (data.messageType === 'INFO') {
+                        this.domain.screenViewOnly = true;
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
+                    }
+                    self.domain.setDmData(data);
+
+                    this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+
+                    if(this.isDifferentBusinessUnit()) {
+                        this.domain.setScreenViewOnly(true);
+                    }
+                }
+            });
+    }
+
     unlockDm(): void {
         //use copy data to ensure that the old record gets unlocked when creating new
         if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn && !this.domain.screenViewOnly) {
@@ -1069,6 +1106,26 @@ export class DmProcessCommonController extends BaseComponentController {
             siteCode =  this.domain.dmData.suppliers[0].siteCode;
         }
         return getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+    }
+
+    recordLockCheck(): any {
+        return this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && this.domain.lockedByOther ) {
+                    this.domain.setScreenViewOnly(true);
+                    if (data.lockedBy != this.userData.loginId) {
+                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                    }
+                }
+            }
+        });
     }
 }
 

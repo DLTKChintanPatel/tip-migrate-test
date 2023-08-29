@@ -43,6 +43,7 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {
+                "id":        'cmloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -50,18 +51,21 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'cmfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'cmlastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'cmuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_CM_EMAIL_RECIPIENT,
@@ -77,6 +81,7 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'cmuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_CM_ESCALATION,
@@ -92,6 +97,7 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'cmappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -107,6 +113,7 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'cmwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -118,6 +125,7 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'cmdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -130,6 +138,7 @@ export class CmLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'cmbusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

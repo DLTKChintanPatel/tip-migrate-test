@@ -35,7 +35,6 @@ export class CmTypeCommonController extends BaseComponentController {
         if (record) {
             this.domain.currentSelectedRecord = lodash.cloneDeep(record);
             this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
-            this.domain.dispatchEvent('CM_TYPE_RECORD_CHANGED', afterRecordSaved);
             this.domain.isStyleEngineering = this.domain.currentSelectedRecord.cmStyle == 'engineeringChangeRequest';
             if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.cmStyle != 'documentManagementChangeRequest') {
                 this.domain.currentSelectedRecord.reqDmNumber = 'F';
@@ -44,6 +43,7 @@ export class CmTypeCommonController extends BaseComponentController {
                 this.domain.dmNumberReadOnly = false;
             }
             this.setAccess();
+            this.domain.dispatchEvent('CM_TYPE_RECORD_CHANGED', afterRecordSaved);
         }
     }
 

@@ -9,7 +9,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].REPAIR_NUMBER}}</label>
-                    <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.repairNumber"
+                    <input id='repairOrderQuery1' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.repairNumber"
                     capitalize="true" name="repairNumber" autocomplete="off" (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:1')" >
                 </div>
             </div>
@@ -35,7 +35,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].PART_REVISION}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.partRevision" capitalize="true" name="partRevision" autocomplete="off"
+                    <input id='repairOrderQuery2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.partRevision" capitalize="true" name="partRevision" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:3')" >
                 </div>
             </div>
@@ -44,7 +44,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].SERIAL_NUMBER}}</label>
-                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.serialNumber" capitalize="true" name="serialNumber" autocomplete="off"
+                    <input id='repairOrderQuery3' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.serialNumber" capitalize="true" name="serialNumber" autocomplete="off"
                     (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:4')" >
                 </div>
             </div>
@@ -53,7 +53,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].PROBLEM_DESCRIPTION}}</label>
-                    <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.problemDescription" capitalize="true" name="problemDescription" autocomplete="off"
+                    <input id='repairOrderQuery4' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.problemDescription" capitalize="true" name="problemDescription" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PROBLEM_DESCRIPTION, 'Description', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:5')" >
                 </div>
             </div>
@@ -63,7 +63,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].CUSTOMER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" maxlength="50" class="form-control input" list="customerNumberMRUList" [(ngModel)]="domain.queryData.customerNumber" [disabled]="userData.restrictCustomer"
+                        <input id='repairOrderQuery5' type="text" maxlength="50" class="form-control input" list="customerNumberMRUList" [(ngModel)]="domain.queryData.customerNumber" [disabled]="userData.restrictCustomer"
                         capitalize="true" name="customerNumber" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER_NUMBER, 'Customer', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:6')" >
                         <datalist id="customerNumberMRUList">
                             <option *ngFor="let mruData of domain.customerNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -79,7 +79,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].SERVICE_REQUEST_NUMBER}}</label>
-                    <input type="text" maxlength="64" class="form-control" [(ngModel)]="domain.queryData.serviceRequestNumber" capitalize="true" name="serviceRequestNumber" autocomplete="off"
+                    <input id='repairOrderQuery6' type="text" maxlength="64" class="form-control" [(ngModel)]="domain.queryData.serviceRequestNumber" capitalize="true" name="serviceRequestNumber" autocomplete="off"
                     (focus)="helpModalListener(vari[0].SERVICE_REQUEST_NUMBER, 'Service_Request_Number', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:7')" >
                 </div>
             </div>
@@ -88,7 +88,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].REQUEST_TYPE}}</label>
-                    <input type="text" maxlength="90" class="form-control" [(ngModel)]="domain.queryData.requestType" capitalize="true" name="requestType" autocomplete="off"
+                    <input id='repairOrderQuery7' type="text" maxlength="90" class="form-control" [(ngModel)]="domain.queryData.requestType" capitalize="true" name="requestType" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REQUEST_TYPE, 'Request_Type', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:8')" >
                 </div>
             </div>
@@ -97,7 +97,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_CREATED}}</label>
-                    <input type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.dateCreated"
+                    <input id='repairOrderQuery8' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.dateCreated"
                     (focus)="helpModalListener(vari[0].DATE_CREATED, 'Date_Created', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:9')" >
                 </div>
             </div>
@@ -106,7 +106,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_CLOSED}}</label>
-                    <input type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.dateClosed"
+                    <input id='repairOrderQuery9' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.dateClosed"
                     (focus)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:10')" >
                 </div>
             </div>
@@ -115,7 +115,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].RESOLVE_BY_DATE}}</label>
-                    <input type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.resolveByDate"
+                    <input id='repairOrderQuery10' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.resolveByDate"
                     (focus)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:11')" >
                 </div>
             </div>
@@ -124,7 +124,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].PROMISE_DATE}}</label>
-                    <input type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.promiseDate"
+                    <input id='repairOrderQuery11' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.promiseDate"
                     (focus)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:12')" >
                 </div>
             </div>
@@ -133,7 +133,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].UNIT_OF_MEASURE}}</label>
-                    <input type="text" maxlength="3" class="form-control" [(ngModel)]="domain.queryData.unitOfMeasure" name="unitOfMeasure" autocomplete="off"
+                    <input id='repairOrderQuery12' type="text" maxlength="3" class="form-control" [(ngModel)]="domain.queryData.unitOfMeasure" name="unitOfMeasure" autocomplete="off"
                     (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:13')" >
                 </div>
             </div>
@@ -142,7 +142,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].QUANTITY}}</label>
-                    <input type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.quantity"
+                    <input id='repairOrderQuery13' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.quantity"
                     (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:14')" >
                 </div>
             </div>
@@ -151,7 +151,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].QUANTITY_RECEIVED}}</label>
-                    <input type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyReceived"
+                    <input id='repairOrderQuery14' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyReceived"
                     (focus)="helpModalListener(vari[0].QUANTITY_RECEIVED, 'Quantity_Received', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:15')" >
                 </div>
             </div>
@@ -160,7 +160,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].QUANTITY_SHIPPED}}</label>
-                    <input type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyShipped"
+                    <input id='repairOrderQuery15' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyShipped"
                     (focus)="helpModalListener(vari[0].QUANTITY_SHIPPED, 'Quantity_Shipped', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:16')" >
                 </div>
             </div>
@@ -169,7 +169,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].QUANTITY_IN_WIP}}</label>
-                    <input type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyInWip"
+                    <input id='repairOrderQuery16' type="text" validate-number class="form-control" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" [(ngModel)]="domain.queryData.qtyInWip"
                     (focus)="helpModalListener(vari[0].QUANTITY_IN_WIP, 'Quantity_WIP', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:17')" >
                 </div>
             </div>

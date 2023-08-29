@@ -5,7 +5,7 @@
             <label>{{vari[0].AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION}}</label>
         </div>
         <div class="col-md-1">
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+            <input id='activation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                    [(ngModel)]="domain.currentSelectedRecord.autoGenLabel"
                    (focus)="helpModalListener(vari[0].AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION, 'Auto_Generate_Label_File_When_Performing_A_Transaction')"
                    [disabled]="isFieldReadOnly()">
@@ -66,13 +66,13 @@
                     <legend class="scheduler-border">{{vari[0].DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE}}</legend>
                     <div class="col-xs-12">
                         <div class="col-xs-12">
-                            <input type="radio" value="L"
+                            <input id='activation2' type="radio" value="L"
                                    [(ngModel)]="domain.currentSelectedRecord.defaultTotalQtyToAllocate"
                                    [disabled]="isFieldReadOnly()" id="lowerLevelQty">
                             <label class="ng-binding">{{vari[0].LOWER_LEVEL_QUANTITY}}</label>
                         </div>
                         <div class="col-xs-12">
-                            <input type="radio" value="Z"
+                            <input id='activation3' type="radio" value="Z"
                                    [(ngModel)]="domain.currentSelectedRecord.defaultTotalQtyToAllocate"
                                    [disabled]="isFieldReadOnly()" id="defaultToZero">
                             <label class="ng-binding">{{vari[0].DEFAULT_TO_ZERO}}</label>

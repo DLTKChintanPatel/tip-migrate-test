@@ -2,7 +2,7 @@
 <div id="reporting" class=" white-bk">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.isScreenReadOnly" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
+            <button id='loginIdListButton1' class="btn btn-md  btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.isScreenReadOnly" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
         </div>
     </div>
     <div class="row">
@@ -67,7 +67,7 @@
                         <label class="pull-right">{{ vari[0].DEPARTMENT_NUMBER }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
-                        <input type="text" class="form-control" maxlength="20" [(ngModel)]="massUpdateDepartmentNumber"  name="none" autocomplete="off"
+                        <input id='loginIdList1' type="text" class="form-control" maxlength="20" [(ngModel)]="massUpdateDepartmentNumber"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:3')" ><span
                             (click)="openDepartmentFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -78,7 +78,7 @@
                         <label class="pull-right">{{ vari[0].SUPERVISOR }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
-                        <input type="text" class="form-control" maxlength="8" [(ngModel)]="massUpdateSupervisor"  name="none" autocomplete="off"
+                        <input id='loginIdList2' type="text" class="form-control" maxlength="8" [(ngModel)]="massUpdateSupervisor"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:4')" ><span
                             (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -86,10 +86,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                <button id='loginIdListButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                <button id='loginIdListButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
                     (click)="massUpdateClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>

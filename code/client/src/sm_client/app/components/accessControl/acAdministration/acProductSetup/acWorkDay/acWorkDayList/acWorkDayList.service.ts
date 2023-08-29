@@ -20,17 +20,20 @@ export class AcWorkDayListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'acWorkDayListGrid1',
               alignment: 'center',
               dataField: 'calendarDate',
               dataType: 'date',
               caption:   lang['DATE_CALENDAR']
           },
           {
+				"id":	'acWorkDayListGrid2',
               alignment: 'center',
               dataField: 'workDay',
               caption:   lang['WORK_DAY']
           },
           {
+				"id":	'acWorkDayListGrid3',
               alignment: 'center',
               dataField: 'businessUnit',
               caption:   lang['BUSINESS_UNIT']

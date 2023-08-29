@@ -29,6 +29,7 @@ export class EventsFormViewService {
     getAuditListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'eventsFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'revision',
                 "dataType":  'number',
@@ -40,12 +41,14 @@ export class EventsFormViewService {
                 "caption":   lang['EVENT_TYPE']
             },
             {
+				"id":	'eventsFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'description',
                 "dataType":  'string',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'eventsFormViewGrid3',
                 "alignment":          'center',
                 "dataField":          'cascadeEvent',
                 "dataType":           'boolean',

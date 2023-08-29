@@ -38,13 +38,13 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-query-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" data-dismiss="modal"
+                                <button id='specificCalibrationCopyWizardModalButton1' type="button" class="btn btn-default" data-dismiss="modal"
                                     attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}"
+                                <button id='specificCalibrationCopyWizardModalButton2' type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}"
                                     (click)="clearWizQuery()">{{vari[0].CLEAR }}</button>
-                                <button type="button" class="btn btn-primary" [disabled]="true"
+                                <button id='specificCalibrationCopyWizardModalButton3' type="button" class="btn btn-primary" [disabled]="true"
                                     attr.title="{{vari[0].BACK}}">{{vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" (click)="queryCriteria()"
+                                <button id='specificCalibrationCopyWizardModalButton4' type="button" class="btn btn-primary" (click)="queryCriteria()"
                                     attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
                             </div>
                         </div>
@@ -59,7 +59,7 @@
                                 <label>{{vari[0].CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" [(ngModel)]="queryCriteriaCode" class="form-control"
+                                <input id='specificCalibrationCopyWizardModal1' type="text" [(ngModel)]="queryCriteriaCode" class="form-control"
                                     capitalize="true" name="none" autocomplete="off" maxlength="20" />
                             </div>
                         </div>
@@ -68,7 +68,7 @@
                                 <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" [(ngModel)]="queryToolNumber" class="form-control" capitalize="true"
+                                <input id='specificCalibrationCopyWizardModal2' type="text" [(ngModel)]="queryToolNumber" class="form-control" capitalize="true"
                                     name="none" autocomplete="off" maxlength="32" /><span
                                     (click)="openAssetFindForm('queryToolNumber')"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -83,10 +83,10 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-copy-from-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
-                                <button type="button" class="btn btn-default" [disabled]="true" attr.title="{{vari[0].CLEAR}}" >{{vari[0].CLEAR }}</button>
-                                <button type="button" class="btn btn-primary" attr.title="{{vari[0].BACK}}" (click)="navBackToTab(screenNames.query)">{{vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" (click)="openNewHeader()" attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton6' type="button" class="btn btn-default" [disabled]="true" attr.title="{{vari[0].CLEAR}}" >{{vari[0].CLEAR }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton7' type="button" class="btn btn-primary" attr.title="{{vari[0].BACK}}" (click)="navBackToTab(screenNames.query)">{{vari[0].BACK_ARROW }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton8' type="button" class="btn btn-primary" (click)="openNewHeader()" attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
                             </div>
                         </div>
                         <br>
@@ -107,10 +107,10 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-copy-to-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}" (click)="clearNewHeader()" >{{vari[0].CLEAR }}</button>
-                                <button type="button" class="btn btn-primary" (click)="navBackToTab(screenNames.copyFrom)" attr.title="{{vari[0].BACK}}">{{vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" (click)="openCopyCritResult()" attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton9' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton10' type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}" (click)="clearNewHeader()" >{{vari[0].CLEAR }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton11' type="button" class="btn btn-primary" (click)="navBackToTab(screenNames.copyFrom)" attr.title="{{vari[0].BACK}}">{{vari[0].BACK_ARROW }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton12' type="button" class="btn btn-primary" (click)="openCopyCritResult()" attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
                             </div>
                         </div>
                         <br>
@@ -124,7 +124,7 @@
                                 <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" [(ngModel)]="newHeaderToolNumber" class="form-control" capitalize="true"
+                                <input id='specificCalibrationCopyWizardModal3' type="text" [(ngModel)]="newHeaderToolNumber" class="form-control" capitalize="true"
                                     name="none" autocomplete="off" maxlength="32" />
                                 <span (click)="openAssetFindForm('newHeaderToolNumber')"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -138,10 +138,10 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-result-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" (click)="confirmCancelWithoutSaving()">{{vari[0].CANCEL}}</button>
-                                <button type="button" class="btn btn-primary" attr.title="{{vari[0].BACK}}" (click)="navBackToTab(screenNames.copyTo)">{{vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" [disabled]="isCritCreated" (click)="createCritFromWizard()" attr.title="{{vari[0].DONE}}">{{vari[0].DONE }}</button>
-                                <button type="button" class="btn btn-primary" (click)="againFunction()" attr.title="{{vari[0].AGAIN}}">{{vari[0].AGAIN }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton13' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" (click)="confirmCancelWithoutSaving()">{{vari[0].CANCEL}}</button>
+                                <button id='specificCalibrationCopyWizardModalButton14' type="button" class="btn btn-primary" attr.title="{{vari[0].BACK}}" (click)="navBackToTab(screenNames.copyTo)">{{vari[0].BACK_ARROW }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton15' type="button" class="btn btn-primary" [disabled]="isCritCreated" (click)="createCritFromWizard()" attr.title="{{vari[0].DONE}}">{{vari[0].DONE }}</button>
+                                <button id='specificCalibrationCopyWizardModalButton16' type="button" class="btn btn-primary" (click)="againFunction()" attr.title="{{vari[0].AGAIN}}">{{vari[0].AGAIN }}</button>
                             </div>
                         </div>
                         <div class="row">   

@@ -37,31 +37,37 @@ export class OutTransactionService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'outTransactionGrid1',
                 "alignment": 'center',
                 "dataField": 'itemNumber',
                 "caption":   lang["CONSUMABLE_ITEM"]
             },
             {
+				"id":	'outTransactionGrid2',
                 "alignment": 'center',
                 "dataField": 'itemDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'outTransactionGrid3',
                 "alignment": 'center',
                 "dataField": 'transQty',
                 "caption":   lang["TRANSACTION_QUANTITY"]
             },
             {
+				"id":	'outTransactionGrid4',
                 "alignment": 'center',
                 "dataField": 'stockRoom',
                 "caption":   lang["STOCK_ROOM"]
             },
             {
+				"id":	'outTransactionGrid5',
                 "alignment": 'center',
                 "dataField": 'unitOfMeasure',
                 "caption":   lang["UNIT_OF_MEASURE"]
             },
             {
+				"id":	'outTransactionGrid6',
                 "alignment": 'center',
                 "dataField": 'qtyOnHand',
                 "caption":   lang["QUANTITY_ON_HAND"]

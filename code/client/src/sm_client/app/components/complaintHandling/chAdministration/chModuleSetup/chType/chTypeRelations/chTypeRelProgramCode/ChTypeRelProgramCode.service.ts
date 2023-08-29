@@ -38,6 +38,7 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ChTypeRelProgramCodeGrid1',
                 alignment: 'center',
                 dataField: 'programCode',
                 caption: lang['PROGRAM_CODE'],
@@ -51,6 +52,7 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
                 ]
             },
             {
+				"id":	'ChTypeRelProgramCodeGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -58,6 +60,7 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
                 cssClass: 'readonly'
             },
             {
+				"id":	'ChTypeRelProgramCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
@@ -65,6 +68,7 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
                 cssClass:     'readonly'
             },
             {
+				"id":	'ChTypeRelProgramCodeGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],

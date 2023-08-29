@@ -14,26 +14,31 @@ export class ManufacturerSiteListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'manufacturerSiteListGrid1',
                 "alignment": 'center',
                 "dataField": 'manufactureSite',
                 "caption":   lang['MANUFACTURER_SITE']
             },
             {
+				"id":	'manufacturerSiteListGrid2',
                 "alignment": 'center',
                 "dataField": 'manufactureSiteDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'manufacturerSiteListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'manufacturerSiteListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'manufacturerSiteListGrid5',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',

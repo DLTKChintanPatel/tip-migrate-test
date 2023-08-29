@@ -202,6 +202,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    
    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -530,9 +531,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
     
-    onNotificationArrived(data, setScreenViewOnlyMethod: Function) {
+    onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            setScreenViewOnlyMethod(true);
+            this.setScreenReadOnly();
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -546,7 +547,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.updateLockStatus(data.lockSn, false);
                 },
                 "handleLockInOtherSession": () => {
-                    setScreenViewOnlyMethod(true);
+                    this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -720,6 +721,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             if (selectedListRowItem) {
                 lodash.merge(selectedListRowItem, row);
                 this.domain.setSelectedListRow(selectedListRowItem);
+            }
+              //1965958/ 230426-000638 - handle case where user open NC using link in email. 
+              if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.transfer")) {
+                this.domain.setSelectedListRow(row);
             }
         }
     }
@@ -1925,7 +1930,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     reassignNc(event: ReassignFindFormReassignEvent): void {
         this.reassignFindForm.unloadComponent();
-        if (!isNullOrEmpty(this.ncRecord.ncsn)) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        if (!isNullOrEmpty( this.ncRecord.ncsn)) {
             let validationParams = {
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    event.newWhoResp,
@@ -2004,5 +2010,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
         return true;
+    }
+
+    setScreenReadOnly() {
+        this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
 }

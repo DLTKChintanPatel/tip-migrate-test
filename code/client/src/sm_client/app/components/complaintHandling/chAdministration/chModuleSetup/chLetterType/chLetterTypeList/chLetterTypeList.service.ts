@@ -23,26 +23,31 @@ export class ChLetterTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [ 
         {
+				"id":	'chLetterTypeListGrid1',
             "alignment": 'center',
             "dataField": 'chLetterType',
             "caption":   lang['LETTER_SETUP_TYPE']
         },
         {
+				"id":	'chLetterTypeListGrid2',
             "alignment": 'center',
             "dataField": 'chLetterTypeOrder',
             "caption":   lang['LETTER_SETUP_ORDER']
         },
         {
+				"id":	'chLetterTypeListGrid3',
             "alignment": 'center',
             "dataField": 'dfltLinesHeader',
             "caption":   lang['CH_BLANK_LINES_IN_HEADER']
         },
         {
+				"id":	'chLetterTypeListGrid4',
             "alignment": 'center',
             "dataField": 'dfltLinesFooter',
             "caption":   lang['CH_BLANK_LINES_IN_FOOTER']
         },
         {
+				"id":	'chLetterTypeListGrid5',
             "alignment":          'center',
             "dataField":          'showAddress',
             "caption":            lang['SHOW_ADDRESS'],

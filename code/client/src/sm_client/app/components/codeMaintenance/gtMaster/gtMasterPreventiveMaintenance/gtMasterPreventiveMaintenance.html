@@ -2,18 +2,18 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn btn-md btn-primary" (click)="showMaintenanceDetails() || tabViewOnly" *ngIf="currentSelectedRecord?.pmType == 'Interval'"
+            <button id='gtMasterPreventiveMaintenanceButton1' class="btn btn-md btn-primary" (click)="showMaintenanceDetails() || tabViewOnly" *ngIf="currentSelectedRecord?.pmType == 'Interval'"
                 [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true">{{vari[0].MAINTENANCE_DETAILS}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn" title="New" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true" 
+            <button id='gtMasterPreventiveMaintenanceButton2' class="btn" title="New" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true" 
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
                 (click)="addPreventiveMaintenance()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true"
+            <button id='gtMasterPreventiveMaintenanceButton3' class="btn" title="Delete" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true"
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" [disabled]="!domain.saveDataDisable || tabViewOnly || preventiveMaintenanceDataEdited == false" 
+            <button id='gtMasterPreventiveMaintenanceButton4' class="btn" title="Save" [disabled]="!domain.saveDataDisable || tabViewOnly || preventiveMaintenanceDataEdited == false" 
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="savePreventiveMaintenance()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" [disabled]="!domain.saveDataDisable || tabViewOnly || preventiveMaintenanceDataEdited == false"
+            <button id='gtMasterPreventiveMaintenanceButton5' class="btn" title="Cancel" [disabled]="!domain.saveDataDisable || tabViewOnly || preventiveMaintenanceDataEdited == false"
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>
@@ -82,7 +82,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='gtMasterPreventiveMaintenanceButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

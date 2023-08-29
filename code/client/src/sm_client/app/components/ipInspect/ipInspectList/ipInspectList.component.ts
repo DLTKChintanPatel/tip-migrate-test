@@ -309,10 +309,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         gridConfig.height = 510;
 
         gridConfig.scrolling.mode = 'virtual';
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.columnRenderingMode = 'standard';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.scrolling.preloadEnabled = true;
-        gridConfig.scrolling.renderAsync = false;
+        gridConfig.scrolling.renderAsync = true;
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

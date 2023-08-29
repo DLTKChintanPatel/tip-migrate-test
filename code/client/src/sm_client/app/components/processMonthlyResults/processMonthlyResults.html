@@ -43,7 +43,7 @@
         <div class="col-sm-8 " *ngIf="domain.resultType == 'bySupplier'">
             <label>{{vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
-                <input type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier"
+                <input id='processMonthlyResults1' type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier"
                 (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm" id="supplierBySupp" list="supplierMRUList"  name="supplierBySupp" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:3')" />
                 <datalist id="supplierMRUList">
@@ -57,7 +57,7 @@
         <div class="col-sm-8" *ngIf="domain.resultType == 'byPartNumber'">
             <label>{{vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
-                <input type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier" (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm"
+                <input id='processMonthlyResults2' type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier" (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm"
                 id="supplierByPartNum" list="supplierByPartMRUList" name="supplierByPartNum" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:4')" >
                 <datalist id="supplierByPartMRUList">
@@ -80,7 +80,7 @@
         <div class="col-sm-8" *ngIf="domain.resultType == 'byCommodityCode'">
             <label>{{vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
-                <input type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier" (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm"
+                <input id='processMonthlyResults3' type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier" (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm"
                 id="supplierByCommodityCode" list="supplierByCommMRUList" name="supplierByCommodityCode" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:6')" >
                 <datalist id="supplierByCommMRUList">
@@ -122,7 +122,7 @@
             </div>
         </div>
         <div class="col-sm-2">               
-            <button class="btn" [disabled]="(!userData.menuAccessMap.SRfrmCalcRating3 || userData.menuAccessMap.SRfrmCalcRating3.accessType === 'V')" (click)="clickCalculate(null)">{{vari[0].CALCULATE}}</button>
+            <button id='processMonthlyResultsButton1' class="btn" [disabled]="(!userData.menuAccessMap.SRfrmCalcRating3 || userData.menuAccessMap.SRfrmCalcRating3.accessType === 'V')" (click)="clickCalculate(null)">{{vari[0].CALCULATE}}</button>
         </div>
     </div>
 </div>

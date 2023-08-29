@@ -335,6 +335,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.domain.stateToReturn = "app.testinspect.testinspectcreate";
         }
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
+        });
+
         this.currentNumber = this.stateParams.currentNumber;
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.hasDependency = true;
@@ -1237,28 +1241,35 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             this.ncLineItem.ncProcessCodes = [];
             if (this.ncData.processCodes) {
-                this.ncLineItem.ncProcessCodes = this.ncData.processCodes;
+                this.ncLineItem.ncProcessCodes = lodash.cloneDeep(this.ncData.processCodes);
                 this.ncLineItem.ncProcessCodes.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
+                this.ncLineItem.ncProcessCodes.unshift({"processCode": ""});
             }
 
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
-                this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                let causeCodeData = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes = lodash.cloneDeep(causeCodeData);
                 this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+                this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
             }
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
-                this.ncLineItem.ncPreDispCodes = this.ncData.ncPreDispCodes;
+                this.ncLineItem.ncPreDispCodes = lodash.cloneDeep(this.ncData.ncPreDispCodes);
                 this.ncLineItem.ncPreDispCodes.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
+                this.ncLineItem.ncPreDispCodes.unshift({"disCode": ""});
             }
 
             this.ncLineItem.ncDefectLocations = [];
             if (this.ncData.ncDefectLocation) {
+                let defectLocationData = [];
                 for (let i = 0; i < this.ncData.ncDefectLocation.length; i++) {
-                    this.ncLineItem.ncDefectLocations.push(this.ncData.ncDefectLocation[i].defectLocation);
+                    defectLocationData.push(this.ncData.ncDefectLocation[i].defectLocation);
                 }
+                this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
                 this.ncLineItem.ncDefectLocations.sort();
+                this.ncLineItem.ncDefectLocations.unshift("");
             }
         }
     }
@@ -1817,13 +1828,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.checkViewUpdate();
                         return Promise.reject("nclines validation failed");
                     } else {
-                        this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                        return "";
+                        return this.validateNclinesRequired(index + 1, onProcess);
                     }
                 });
             } else {
-                this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                return Promise.resolve("");
+                return this.validateNclinesRequired(index + 1, onProcess);
             }
         } else {
             this.currentLetterScope.currentNumber = this.origIdx;
@@ -5089,9 +5098,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     prepateDefectCodes(): void {
         if (this.ncData && this.ncData.ncDefectCodes) {
-            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+            this.ncLineItem.ncDefectCodes = lodash.cloneDeep(this.ncData.ncDefectCodes);
             this.ncLineItem.ncDefectCodes.forEach(code => code.disabled = false);
             this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+            this.ncLineItem.ncDefectCodes.unshift({"defectCode": ""});
         }
     }
 

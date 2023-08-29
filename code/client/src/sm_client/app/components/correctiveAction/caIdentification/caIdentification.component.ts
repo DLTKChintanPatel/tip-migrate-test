@@ -309,17 +309,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
 
-			this.subscribeToEventQueueService(this.domain, "CANCEL_CA_TYPE_CHANGES", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				$log.info("CANCEL_CA_TYPE_CHANGES");
 				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
 
-			this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
 				$log.info("CA_TYPE_RECORD_CHANGED");
 				// this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
 			});
 
-			this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
 				$log.info("CA_TYPE_RECORD_CHANGED_CHILD");
 				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
@@ -2767,7 +2767,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -4991,13 +4991,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
-                            if (this.validateRequiredFields()) {
-                                this.saveData();
-                            }
-                            //keeps from having duplicate warning messages.
-							return false;
-                        }
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
 						this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -30,16 +30,16 @@
                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '487120545eb7dbffb62fd81ca4f8ace9e2d83ccbe30d1630c29e204c396c994f:1')">
     </div>
     <div class="col-sm-5">
-        <button class="btn" title="New"
+        <button id='supplierCommAdminButton1' class="btn" title="New"
                 [disabled]="domain.newRecord || domain.recordEdited || domain.isViewOnly()"
                 (click)="getNewLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete"
+        <button id='supplierCommAdminButton2' class="btn" title="Delete"
                 [disabled]="!domain.currentSelectedRecord || domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.newRecord || domain.recordEdited || (domain.originalGridData == null || domain.originalGridData.length == 0) || domain.isViewOnly()"
                 (click)="openDeleteConfirm()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" title="Save"
+        <button id='supplierCommAdminButton3' class="btn" title="Save"
                 [disabled]="!domain.newRecord && !domain.recordEdited || isFieldReadOnly()"
                 (click)="saveLetterType()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel"
+        <button id='supplierCommAdminButton4' class="btn" title="Cancel"
                 [disabled]="!domain.newRecord && !domain.recordEdited || isFieldReadOnly()"
                 (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
     </div>

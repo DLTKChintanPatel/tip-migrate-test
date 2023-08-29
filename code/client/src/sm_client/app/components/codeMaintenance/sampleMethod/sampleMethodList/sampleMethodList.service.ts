@@ -26,21 +26,25 @@ export class SampleMethodListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'sampleMethodListGrid1',
             alignment: 'center',
             dataField: 'planCode',
             caption: lang["SAMPLE_METHOD"]
         },
         {
+				"id":	'sampleMethodListGrid2',
             alignment: 'center',
             dataField: 'planName',
             caption: lang["DESCRIPTION"]
         },
         {
+				"id":	'sampleMethodListGrid3',
             alignment: 'center',
             dataField: 'planOrder',
             caption: lang["DISPLAY_ORDER"]
         },
         {
+				"id":	'sampleMethodListGrid4',
             alignment: 'center',
             dataField: 'samplForRiTrace',
             caption: lang["APPLIES_TO_RI"],

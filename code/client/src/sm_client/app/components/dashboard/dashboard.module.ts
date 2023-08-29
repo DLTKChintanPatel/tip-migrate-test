@@ -12,6 +12,7 @@ import { ChartWizardModule } from './chartWizard/chartWizard.module';
 import { DataManagerModule } from './dataManager/dataManager.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
+import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module';
 
 @NgModule({
     imports: [ 
@@ -26,6 +27,7 @@ import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
         DataManagerModule,
         ChartWizardModule,
         SfeDashboardModule,
+        TipUiSortableModule,
         UIRouterModule.forChild({
             states: [
                 dashboardState

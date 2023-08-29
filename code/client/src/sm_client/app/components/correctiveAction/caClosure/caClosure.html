@@ -26,26 +26,26 @@
 
         <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='caClosureButton1' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='caClosureButton2' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='caClosureButton3' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='caClosureButton4' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickCancel()" [disabled]="isCaViewOnly" attr.title="{{vari[0].CANCEL}}">
+                <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickCancel()" [disabled]="isCaViewOnly" attr.title="{{vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
         </div>
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly"
+                <button id='caClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
@@ -80,13 +80,13 @@
 
         <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()" >{{vari[0].SAVE_CONFIGURATION}}</button>
+                <button id='caClosureButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()" >{{vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div> -->
         <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
         <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig && userData.isWebAdmin && caTypeDomain && !caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
+                <button id='caClosureButton8' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div> -->
     </div>
@@ -112,8 +112,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caClosureButton9' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='caClosureButton10' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

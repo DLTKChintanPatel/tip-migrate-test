@@ -12,16 +12,19 @@ export class NcTaskPlanTemplateListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'ncTaskPlanTemplateListGrid1',
                 "alignment": 'center',
                 "dataField": 'templateName',
                 "caption":   lang['TASK_PLAN_TEMPLATE_NAME']
             },
             {
+				"id":	'ncTaskPlanTemplateListGrid2',
                 "alignment": 'center',
                 "dataField": 'templateDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'ncTaskPlanTemplateListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['templateDesc']

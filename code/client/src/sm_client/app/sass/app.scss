@@ -5288,3 +5288,7 @@ input:checked + .slider-enabled:before {
   padding-right: 5px;
   min-height: calc(100% - 50px);
 }
+
+.note-editor.note-frame.fullscreen {
+  background-color: white;
+  }

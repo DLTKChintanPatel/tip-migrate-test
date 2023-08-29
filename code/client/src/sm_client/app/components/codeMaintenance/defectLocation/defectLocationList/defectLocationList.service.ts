@@ -13,16 +13,19 @@ export class DefectLocationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'defectLocationListGrid1',
                 "alignment": 'center',
                 "dataField": 'defectLocation',
                 "caption":   lang["DEFECT_LOCATION"]
             },
             {
+				"id":	'defectLocationListGrid2',
                 "alignment": 'center',
                 "dataField": 'defectLocDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'defectLocationListGrid3',
                 "alignment":          'center',
                 "dataField":          'appliesToCa',
                 "caption":            lang["APPLIES_TO_CA"],

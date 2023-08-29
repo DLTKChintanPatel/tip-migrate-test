@@ -11,6 +11,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 
 @Injectable({
     providedIn: "root"
@@ -49,7 +50,7 @@ export class NcTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
-    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin): TipGridColumn[] {
+    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -66,12 +67,11 @@ export class NcTaskPlanService {
                 "cssClass":     (ncPwAdmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly' : ''
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "caption":      lang["TASK_SEQUENCE"],
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                "sortOrder":    'asc',
+                "alignment":        'center',
+                "dataField":        'taskSequence',
+                "caption":          lang["TASK_SEQUENCE"],
+                "allowEditing":     ncPwAdmin?.allowTaskPlanSequence == "T" ? true : false,
+                "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
                 "alignment":    'center',
@@ -90,6 +90,12 @@ export class NcTaskPlanService {
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.taskComplete == "T" || data.taskComplete == true) ? true : false;
                     return cellvalue;
+                },
+                "setCellValue": function ( rowData, value, currentRowData ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    rowData.dateCompleted = (newValue == 'T') ? dateToFrmtDate(new Date()) : null;
+                    rowData.completedBy = (newValue == 'T') ? userId : null;
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -100,6 +106,12 @@ export class NcTaskPlanService {
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.inspectComplete == 'T' || data.inspectComplete == true) ? true : false;
                     return cellvalue;
+                },
+                "setCellValue": function ( rowData, value, currentRowData ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    rowData.dateInspected = (newValue == 'T') ? dateToFrmtDate(new Date()) : null;
+                    rowData.inspectedBy = (newValue == 'T') ? userId : null;
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {

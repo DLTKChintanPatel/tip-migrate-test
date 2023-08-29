@@ -17,7 +17,7 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import {getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -386,6 +386,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             }
             this.defectCode = lodash.cloneDeep(this.defectCodes[0]);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -1318,22 +1322,27 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!super.objectIsEmpty(this.ncLineItem)) {
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
-                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                let causeCodeData = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes  = lodash.cloneDeep(causeCodeData);
                 this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+                this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
             }
 
             this.ncLineItem.dispositions = [];
             if (this.ncData.ncPreDispCodes) {
-                this.ncLineItem.dispositions = this.ncData.ncPreDispCodes;
+                this.ncLineItem.dispositions = lodash.cloneDeep(this.ncData.ncPreDispCodes);
                 this.ncLineItem.dispositions.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
+                this.ncLineItem.dispositions.unshift({"disCode": ""});
             }
 
             this.ncLineItem.subtierSupplierList = [];
             if (this.ncDomainData && this.ncDomainData.subtierSuppliers) {
-                this.ncLineItem.subtierSupplierList.push("");
+                let subtierSupplierData = [];
+                subtierSupplierData.push("");
                 for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                    this.ncLineItem.subtierSupplierList.push(this.ncDomainData.subtierSuppliers[i]);
+                    subtierSupplierData.push(this.ncDomainData.subtierSuppliers[i]);
                 }
+                this.ncLineItem.subtierSupplierList = lodash.cloneDeep(subtierSupplierData);
                 this.ncLineItem.subtierSupplierList.sort();
             }
         }
@@ -3938,14 +3947,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'I') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
                 if (e.column.dataField === 'actionCompleteBool') {
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'A') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
             }
@@ -3962,18 +3971,20 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             var currentRow = clickedCell.component.getSelectedRowKeys()[0];
 
+            const column = clickedCell.column;
+            const dataField = column.dataField;
+            const data = clickedCell.data;
+
             if (currentRow && (clickedCell.data.ncLine !== currentRow.ncLine)) {
-                if (this.domain.isNcUpdating) {
+                if (this.domain.isNcUpdating && (dataField === 'actionCompleteBool' || dataField === 'inspectionCompleteBool')) {
                     this.focusId = null;
-                    this.displayErrorMessage(this.vari["PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"]);
+                    this.displayErrorMessage(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"));
+                    clickedCell.data.inspectionCompleteBool = clickedCell.data.inspectionCompleteOriginal == "T";
+                    clickedCell.data.actionCompleteBool = clickedCell.data.actionCompleteOriginal == "T";
                     return;
                 }
                 clickedCell.component.selectRows([clickedCell.key], false);
             }
-
-            const column = clickedCell.column;
-            const dataField = column.dataField;
-            const data = clickedCell.data;
             if (dataField !== 'actionCompleteBool' && dataField !== 'inspectionCompleteBool') {
                 return;
             }
@@ -5256,6 +5267,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 let warningMessage = this.vari[0][data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (data.serialMaster && data.serialMaster.length > 0) {
+                    this.domain.ncData.serialMaster = data.serialMaster;
+                }
                 this.getAllocatedBasedOnLetter(true);
                 this.moveData = [];
             }

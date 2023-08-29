@@ -2106,7 +2106,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.gtTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.gtTypeDomain.screenIsViewOnly;
                     }
                 });
         }

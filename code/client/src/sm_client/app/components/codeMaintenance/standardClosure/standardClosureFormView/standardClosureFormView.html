@@ -5,7 +5,7 @@
             <div class="col-lg-6 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="30" [disabled]="domain.viewOnly || !domain.newRecord ||domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                    <input id='standardClosureFormView1' type="text" maxlength="30" [disabled]="domain.viewOnly || !domain.newRecord ||domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                     class="form-control" id="shortDesc" [(ngModel)]="record.shortDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '09275143dbce7af31d69a9c77c90e7a034fae3f2183fca6f3760dc143073abe8:0')" >
                 </div>
@@ -15,21 +15,21 @@
             <div class="col-lg-2 col-md-4 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" [ngModel]="record.loginid" readonly name="none" autocomplete="off"
+                    <input id='standardClosureFormView2' type="text" class="form-control" [ngModel]="record.loginid" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '09275143dbce7af31d69a9c77c90e7a034fae3f2183fca6f3760dc143073abe8:1')" >
                 </div>
             </div>
             <div class="col-lg-2 col-md-4 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" [ngModel]="record.ndate" readonly name="none" autocomplete="off"
+                    <input id='standardClosureFormView3' type="text" class="form-control" [ngModel]="record.ndate" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '09275143dbce7af31d69a9c77c90e7a034fae3f2183fca6f3760dc143073abe8:2')" >
                 </div>
             </div>
             <div class="col-lg-2 col-md-4 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                    <input id='standardClosureFormView4' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '09275143dbce7af31d69a9c77c90e7a034fae3f2183fca6f3760dc143073abe8:3')" >
                 </div>
             </div>
@@ -55,7 +55,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
-                    <dx-html-editor #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.RStatus == 'I') || record.businessUnit != userData.businessUnit"></dx-html-editor>
+                    <dx-html-editor id='standardClosureFormViewHTMLEditor1' #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.RStatus == 'I') || record.businessUnit != userData.businessUnit"></dx-html-editor>
                     <tip-attachment-bar 
                         #commentsAttachment
                         [vari]="vari"

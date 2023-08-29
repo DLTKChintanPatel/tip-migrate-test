@@ -49,6 +49,7 @@ export class CommodityCodeClauseCodeRelationService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'commodityCodeClauseCodeRelationGrid1',
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'clauseCode',
@@ -60,6 +61,7 @@ export class CommodityCodeClauseCodeRelationService {
                 },  
             },
             {
+				"id":	'commodityCodeClauseCodeRelationGrid2',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'clauseDesc',
@@ -67,6 +69,7 @@ export class CommodityCodeClauseCodeRelationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'commodityCodeClauseCodeRelationGrid3',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',
@@ -74,6 +77,7 @@ export class CommodityCodeClauseCodeRelationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'commodityCodeClauseCodeRelationGrid4',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',

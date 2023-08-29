@@ -10,13 +10,13 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label >{{vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:0')"/>
+                        <input id='tmEscalationQuery1' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:0')"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 has-feedback">
                         <label >{{vari[0].LOGIN_ID}}</label>
-                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.loginId" toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:1')"/>
+                        <input id='tmEscalationQuery2' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.loginId" toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:1')"/>
                         <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -28,13 +28,13 @@
                                 <label class="wrap-lablel" >{{vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDateFrom" (ngModelChange)="dateChanged('nextEscDateFrom')" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Next_Escalation', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:3')">
+                                <input id='tmEscalationQuery3' type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDateFrom" (ngModelChange)="dateChanged('nextEscDateFrom')" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Next_Escalation', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:3')">
                             </div>
                             <div class="col-sm-1">
                                 <label class="wrap-lablel" >{{vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
-                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDateTo" (ngModelChange)="dateChanged('nextEscDateTo')" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Next_Escalation', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:4')">
+                                <input id='tmEscalationQuery4' type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDateTo" (ngModelChange)="dateChanged('nextEscDateTo')" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Next_Escalation', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:4')">
                             </div>
                         </div>
                     </div>

@@ -35,62 +35,74 @@ export class SpecificCriteriaReviewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'specificCriteriaReviewGrid1',
                 "alignment": 'center',
                 "dataField": 'critCode',
                 "caption":   lang['SPECIFIC_CRITERIA_CODE']
             },
             {
+				"id":	'specificCriteriaReviewGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'specificCriteriaReviewGrid3',
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
                 "caption":   lang['DISPLAY_ORDER']
             },
             {
+				"id":	'specificCriteriaReviewGrid4',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
                 "caption":   lang['SKILL_LEVEL']
             },
             {
+				"id":	'specificCriteriaReviewGrid5',
                 "alignment": 'center',
                 "dataField": 'passFailRequired',
                 "caption":   lang['PASS_OR_FAIL_REQUIRED']
             },
             {
+				"id":	'specificCriteriaReviewGrid6',
                 "alignment": 'center',
                 "dataField": 'minScore',
                 "caption":   lang['MINIMUM']
             },
             {
+				"id":	'specificCriteriaReviewGrid7',
                 "alignment": 'center',
                 "dataField": 'maxScore',
                 "caption":   lang['MAXIMUM']
             },
             {
+				"id":	'specificCriteriaReviewGrid8',
                 "alignment": 'center',
                 "dataField": 'weight',
                 "caption":   lang['WEIGHT']
             },
             {
+				"id":	'specificCriteriaReviewGrid9',
                 "alignment": 'center',
                 "dataField": 'critRev',
                 "caption":   lang['REVISION']
             },
             {
+				"id":	'specificCriteriaReviewGrid10',
                 "alignment": 'center',
                 "dataField": 'critDate',
                 "dataType":  'date',
                 "caption":   lang['DATE_REVISED']
             },
             {
+				"id":	'specificCriteriaReviewGrid11',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'specificCriteriaReviewGrid12',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']

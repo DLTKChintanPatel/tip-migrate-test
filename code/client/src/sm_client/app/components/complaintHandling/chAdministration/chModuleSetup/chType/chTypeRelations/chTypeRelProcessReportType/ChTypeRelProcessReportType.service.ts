@@ -42,6 +42,7 @@ export class ChTypeRelProcessReportTypeService implements RelationTabServiceInte
     getGridColumns(lang: Map<string, string>, processReportTypesLookUpData: string[]): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ChTypeRelProcessReportTypeGrid1',
                 "alignment": 'center',
                 "dataField": 'chRptType',
                 "caption":   lang['REPORT_SETUP_TYPE'],

@@ -8,7 +8,7 @@
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                <input id='skipLot1' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
                                     tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipactive"
                                     (focus)="helpModalListener(vari[0].ACTIVATE_SKIPLOT_CONTROL, 'Activate_Skip_Lot_Control', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:0')" />
                                 {{vari[0].ACTIVATE_SKIPLOT_CONTROL}}</label>
@@ -29,7 +29,7 @@
                         <div class="col-md-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                    <input id='skipLot2' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotReject"
                                         (focus)="helpModalListener(vari[0].RTV_DISPOSITION_QUANTITY, 'RTV_Disposition_Qty', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:2')" />
                                     {{vari[0].RTV_DISPOSITION_QUANTITY}}</label>
@@ -40,7 +40,7 @@
                         <div class="col-md-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                    <input id='skipLot3' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotScrap"
                                         (focus)="helpModalListener(vari[0].SCRAP_DISPOSITION_QUANTITY, 'Scrap_Disposition_Qty', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:3')" />
                                     {{vari[0].SCRAP_DISPOSITION_QUANTITY}}</label>
@@ -54,7 +54,7 @@
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                <input id='skipLot4' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
                                     tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotMrb"
                                     (focus)="helpModalListener(vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING, 'Reset_Skip_Lot_Status_values', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:4')" />
                                 {{vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING}}</label>
@@ -80,7 +80,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
-                        <input type="text" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()" class="form-control"
+                        <input id='skipLot5' type="text" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()" class="form-control"
                             [(ngModel)]="domain.currentSelectedRevision.skipLotEmailTo" (ngModelChange)="valueChanged()"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING, 'Login_ID', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:6')" />
                             <span [hidden]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -94,21 +94,21 @@
                     <div class="row equal-margin">
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="S"
+                                <input id='skipLot6' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="S"
                                     [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:7')" />
                                 {{vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="M"
+                                <input id='skipLot7' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="M"
                                     [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER_TO_MANUFACTURER, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:8')" />
                                 {{vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="B"
+                                <input id='skipLot8' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="B"
                                     [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:9')" />
                                 {{vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>

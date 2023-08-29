@@ -14,26 +14,31 @@ export class TmTrainingTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'tmTrainingTypeListGrid1',
             "alignment": 'center',
             "dataField": 'trainingType',
             "caption":   lang['TRAINING_TYPE']
         },
         {
+				"id":	'tmTrainingTypeListGrid2',
             "alignment": 'center',
             "dataField": 'trainingTypeDesc',
             "caption":   lang['DESCRIPTION']
         },
         {
+				"id":	'tmTrainingTypeListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
         },
         {
+				"id":	'tmTrainingTypeListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang['REVISED_BY']
         },
         {
+				"id":	'tmTrainingTypeListGrid5',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

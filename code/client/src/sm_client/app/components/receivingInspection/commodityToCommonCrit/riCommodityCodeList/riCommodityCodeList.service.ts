@@ -15,16 +15,19 @@ export class RiCommodityCodeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'riCommodityCodeListGrid1',
             alignment: 'center',
             dataField: 'commRefNum',
             caption: lang["COMMODITY_CODE"]
         }, 
         {
+				"id":	'riCommodityCodeListGrid2',
             alignment: 'center',
             dataField: 'commDesc',
             caption: lang["DESCRIPTION"]
         }, 
         {
+				"id":	'riCommodityCodeListGrid3',
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang["BUSINESS_UNIT"]

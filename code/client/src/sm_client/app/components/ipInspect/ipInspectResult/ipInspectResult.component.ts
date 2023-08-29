@@ -497,8 +497,15 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.childNcsn) {
-                        this.uiRouter.stateService.go("app.nonconformance.ncidentification", 
-                            { "ncsn": rowData.childNcsn, "stateToReturn": this.stateInfoService.getCurrentState() });
+                        let params: any = { 
+                            "ncsn": rowData.childNcsn,
+                            "stateToReturn": this.stateInfoService.getCurrentState()
+                        };
+                        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
+                            this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+                        } else {
+                            this.uiRouter.stateService.go('app.nonconformance.ncidentification', params);
+                        }
                     }
                 } else {
                     if ( e.key ) {

@@ -15,26 +15,31 @@ export class CostWorkTypeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'costWorkTypeListGrid1',
             "alignment": 'center',
             "dataField": 'costWorkType',
             "caption":   lang["COST_WORK_TYPE"]
         },
         {
+				"id":	'costWorkTypeListGrid2',
             "alignment": 'center',
             "dataField": 'costWorkTypeDesc',
             "caption":   lang["DESCRIPTION"]
         },
         {
+				"id":	'costWorkTypeListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
         },
         {
+				"id":	'costWorkTypeListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang["REVISED_BY"]
         },
         {
+				"id":	'costWorkTypeListGrid5',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

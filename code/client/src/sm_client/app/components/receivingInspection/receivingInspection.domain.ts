@@ -169,6 +169,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     performNextStepParams: any[];
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
+    integrationPromptShown: boolean;
 
     constructor() {
         super();
@@ -198,7 +199,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (!userData || !this.userData || this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear() {

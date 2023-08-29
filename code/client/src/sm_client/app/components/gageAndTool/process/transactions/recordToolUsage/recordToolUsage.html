@@ -5,7 +5,7 @@
             <h4>{{ vari[0].RECORD_TOOL_USAGE}}</h4>
         </div>
         <div class="col-md-8 text-right">
-            <button class="btn btn-primary" [disabled]="domain.recordToolEdited == true" (click)="clear()">{{vari[0].CLEAR}}</button>
+            <button id='recordToolUsageButton1' class="btn btn-primary" [disabled]="domain.recordToolEdited == true" (click)="clear()">{{vari[0].CLEAR}}</button>
         </div>
     </div>  
     <div class="row margin-btn-rows">
@@ -75,22 +75,22 @@
     <div class="row ">
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn"
+                <button id='recordToolUsageButton2' class="btn"
                         [disabled]="domain.recordToolEdited == true || recordToolIsScreenReadOnly"
                         (click)="addRecordTool()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn"
+                <button id='recordToolUsageButton3' class="btn"
                         [disabled]="domain.recordToolEdited == true  || recordToolIsScreenReadOnly || disableDeleteButton"
                         (click)="openDeleteRecordToolConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn"
+                <button id='recordToolUsageButton4' class="btn"
                         [disabled]="domain.recordToolEdited == false || recordToolIsScreenReadOnly"
                         (click)="saveRecordToolChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn"
+                <button id='recordToolUsageButton5' class="btn"
                         [disabled]="domain.recordToolEdited == false || recordToolIsScreenReadOnly"
                         (click)="cancelRecordToolChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>

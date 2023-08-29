@@ -14,21 +14,25 @@ export class PotentialAreasOfImpactListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'potentialAreasOfImpactListGrid1',
                 "alignment": 'center',
                 "dataField": 'potAreaOfImpactName',
                 "caption":   lang['POTENTIAL_AREAS_OF_IMPACT']
             },
             {
+				"id":	'potentialAreasOfImpactListGrid2',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'potentialAreasOfImpactListGrid3',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'potentialAreasOfImpactListGrid4',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',
