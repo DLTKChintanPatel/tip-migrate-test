@@ -53,4 +53,12 @@ public class D365ToQAOptions {
     @JsonProperty("Organizations")
     public List<OrganizationFilterItem> organizations;
 
+    @JsonProperty("Warehouses")
+    public List<WarehouseFilterItem> warehouses;
+
+    @JsonProperty("NLCharsForOrgFilter")
+    public Integer NLCharsForOrgFilter;
+
+    @JsonProperty("TraceabilityAssignment")
+    public Boolean traceabilityAssignment;
 }
