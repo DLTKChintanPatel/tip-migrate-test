@@ -28,20 +28,19 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.engine.jdbc.ClobProxy;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
@@ -899,8 +898,10 @@ public class SupplierMasterDAO extends BaseDAO{
                 gUserSettings.setSpecificName(SPECIFIC_NAME);
                 gUserSettings.setSData(queryName);
                 gUserSettings.setVersion(VERSION);
-                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(queryDetails);
-                
+                //TODO: Test
+                Clob clob = ClobProxy.generateProxy(queryDetails);
+//                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(queryDetails);
+
                 gUserSettings.setLData(clob);
                 session.save(gUserSettings);
                 return gUserSettings;

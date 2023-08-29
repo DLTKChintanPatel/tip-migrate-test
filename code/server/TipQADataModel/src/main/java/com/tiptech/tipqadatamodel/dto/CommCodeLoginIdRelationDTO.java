@@ -7,11 +7,11 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.io.Serializable;
-/*import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.SqlResultSetMapping;
+/*import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @SqlResultSetMapping(

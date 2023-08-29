@@ -15,17 +15,15 @@ import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.NoResultException;
+import jakarta.persistence.NoResultException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +61,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("SUPPLIER", vendorData.getSupplier());
         query.setParameter("BUSINESS_UNIT", vendorData.getBusinessUnit());
         if (!StringHelper.isNullorEmpty(siteCode)) {
@@ -133,7 +131,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if (!StringHelper.isNullorEmpty(request.getSupplier())) {
             query.setParameter("SUPPLIER", request.getSupplier());
         }

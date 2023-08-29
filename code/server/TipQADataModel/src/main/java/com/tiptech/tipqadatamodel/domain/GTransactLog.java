@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
-import javax.persistence.Lob;
+import jakarta.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 

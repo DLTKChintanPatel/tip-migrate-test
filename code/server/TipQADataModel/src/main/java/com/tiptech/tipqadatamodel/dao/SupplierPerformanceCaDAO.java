@@ -18,10 +18,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -243,7 +241,7 @@ public class SupplierPerformanceCaDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         logger.debug("getCaSuppliersForRating query: "+sql.toString());
         //query.setParameter("targetDate", targetDate);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
@@ -340,7 +338,7 @@ public class SupplierPerformanceCaDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
@@ -419,7 +417,7 @@ public class SupplierPerformanceCaDAO extends BaseDAO {
         sql.append("AND((C.PROCESS_DATE_DIS >= :FROM_DATE) and (C.PROCESS_DATE_DIS < :TO_DATE)) ");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("FROM_DATE", fromDate);
