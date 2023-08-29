@@ -379,7 +379,7 @@ public class TCMWORelationsService {
                 .add("G_ITEM_MASTER.PART_DESC,")
                 .add("RI_PO_LINE_ITEM.SUPPLIER,")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
-                .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
+                .add("IM_MATERIAL_ALLOCATION.SHELF_LIFE_EXPIRATION_DATE,")
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.WHO_MODIFIED,")

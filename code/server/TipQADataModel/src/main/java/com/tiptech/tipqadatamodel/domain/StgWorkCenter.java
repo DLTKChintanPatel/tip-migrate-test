@@ -35,4 +35,13 @@ public class StgWorkCenter extends StgMasterBase {
     public void setWcDesc(String wcDesc) {
         this.wcDesc = wcDesc;
     }
+
+    @Override
+    public String toString() {
+        return "StgWorkCenter{" +
+                "workCenterId=" + workCenterId +
+                ", workCenter='" + workCenter + '\'' +
+                ", wcDesc='" + wcDesc + '\'' +
+                '}';
+    }
 }

@@ -331,6 +331,46 @@ public class StgRouting extends StgMasterBase {
         this.routeNumber = routeNumber;
     }
 
+    @Override
+    public String toString() {
+        return "StgRouting{" +
+                "routeCodeId=" + routeCodeId +
+                ", routeCode='" + routeCode + '\'' +
+                ", operationCode='" + operationCode + '\'' +
+                ", workOrder='" + workOrder + '\'' +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routeDesc='" + routeDesc + '\'' +
+                ", supersedePrev='" + supersedePrev + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", operationDesc='" + operationDesc + '\'' +
+                ", operationRemarks='" + operationRemarks + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", deptCode='" + deptCode + '\'' +
+                ", reworkType='" + reworkType + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", toolNum='" + toolNum + '\'' +
+                ", priorityOverrideType='" + priorityOverrideType + '\'' +
+                ", skillLevel='" + skillLevel + '\'' +
+                ", launchExternalType='" + launchExternalType + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", altOperation='" + altOperation + '\'' +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                ", typeRecord='" + typeRecord + '\'' +
+                ", routeReleased='" + routeReleased + '\'' +
+                ", routeType='" + routeType + '\'' +
+                ", routingSequenceId=" + routingSequenceId +
+                ", alternate='" + alternate + '\'' +
+                ", stepOrderSub=" + stepOrderSub +
+                ", routeNumber=" + routeNumber +
+                ", operationHours=" + operationHours +
+                '}';
+    }
+
     public static Comparator<StgRouting> routingAgentRecordComparator = (stgRouting1, stgRouting2) ->
             Comparator.comparing(StgRouting::getRouteCode)
             .thenComparingLong(StgRouting::getRoutingSequenceId)

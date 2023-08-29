@@ -432,7 +432,7 @@ public class FailureModeEffectsService extends BaseDAO {
         screenNameList.add("fmeProcessing");
         screenNameList.add("fmeClosure");
 
-        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(fmeTypeHist.getType(), fmeTypeHist.getTypeRev(), businessUnit, screenNameList);
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(fmeTypeHist.getType(), fmeTypeHist.getTypeRev(), businessUnit, screenNameList, "adminDrawerView");
         this.validateFmeRecordIdentification(session, fmeRecord, fmeTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList, hiddenElementList);
         if(!fromIdentification) { // While creating there will be no owner field in identification
             this.validateFmeRecordAtNew(session, fmeRecord, fmeTypeHist, userAcceptAllWarning, fails, hiddenElementList);

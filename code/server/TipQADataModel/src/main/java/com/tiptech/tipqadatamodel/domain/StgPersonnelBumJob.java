@@ -32,4 +32,12 @@ public class StgPersonnelBumJob extends StgBase {
       this.jobCode = jobCode;
     }
 
+    @Override
+    public String toString() {
+        return "StgPersonnelBumJob{" +
+                "personnelBumJobId=" + personnelBumJobId +
+                ", personnelId='" + personnelId + '\'' +
+                ", jobCode='" + jobCode + '\'' +
+                '}';
+    }
 }
