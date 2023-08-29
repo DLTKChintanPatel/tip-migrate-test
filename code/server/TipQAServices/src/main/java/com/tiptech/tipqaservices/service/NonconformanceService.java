@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.dto.PhysicalQtyAndPhysicalQtyLeftDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
@@ -7760,8 +7761,8 @@ public class NonconformanceService {
         return response;
     }
 
-    public BaseDTO updatePhysicalAccountability(NcMultipleNcsnRequestDTO req) throws Exception{
-        BaseDTO response = new BaseDTO();
+    public ResponseDTO updatePhysicalAccountability(NcMultipleNcsnRequestDTO req) throws Exception{
+        ResponseDTO response = new ResponseDTO();
         String checkedStatus = "";
         GBusinessUnit buSettings = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         Date checkedDate = dateUtils.getCurrentUTCDate();
@@ -7822,6 +7823,7 @@ public class NonconformanceService {
                     continue;
             }
             nonconformanceDAO.updateNonconformance(record);
+            response.setData(true);
         }
         return response;
     }
