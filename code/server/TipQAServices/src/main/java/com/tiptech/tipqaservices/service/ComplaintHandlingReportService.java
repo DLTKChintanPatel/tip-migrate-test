@@ -1561,6 +1561,10 @@ public class ComplaintHandlingReportService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, String> columnHeaderValues = getColumnHeadersForChPareto(request.getGroupBy());
 
+        if (request.getDateTo() != null) {
+            request.setDateTo(DateUtils.getLastTimeOfDate(request.getDateTo()));
+        }
+
         String sql = complaintHandlingDAO.prepareChParetoResultSql(request);
         List<ChParetoReportResultDTO> tParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
         // combine blank if we have 2
