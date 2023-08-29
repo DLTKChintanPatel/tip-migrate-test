@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 08/25/2023
+       date: 08/29/2023
    versions: 10.0.0.17
       issue: 1914402
        desc: Add USE_AM_TYPE_PASS_FAIL_CODE_REL to AM_TYPE_EXT, Create table AM_TYPE_TO_PF_CODE_REL
@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o230825a';
+  filename := 'o230829a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
