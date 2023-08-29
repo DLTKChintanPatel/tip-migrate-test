@@ -7474,6 +7474,11 @@ public class NonconformanceService {
                         qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
                     }*/
                     qtyToDeduct = deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(req.getBusinessUnit(), ncMultipleReceiversFromDb.getReceiverNum(), req.getNcsn(), qtyToDeduct);
+                    if(BigDecimal.ZERO.equals(qtyToDeduct)) {
+                        if(!isNull(ncMultipleReceiversFromDb.getAddedReceiverQty())) {
+                            qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
+                        }
+                    }
                     nonconformanceDAO.deleteNcMutipleReceiversRecord(ncMultipleReceiversFromDb);
                 }
             }
@@ -8421,8 +8426,8 @@ public class NonconformanceService {
         Date prevDate = null;
         if(actionList != null && actionList.size() > 0) {
             NcAging last = actionList.get(0);
-            prevDate = last.getPrevActionDate();
-            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+            prevDate = last.getActionDate();
+            delay = agingService.calcAgingDelay(prevDate, now, req.getBusinessUnit());
         }
 
         Transaction tx = null;

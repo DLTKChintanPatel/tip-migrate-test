@@ -53,5 +53,16 @@ public class StgAsl extends StgCommon {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    @Override
+    public String toString() {
+        return "StgAsl{" +
+                "supplierNumber='" + supplierNumber + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", commodityCode='" + commodityCode + '\'' +
+                ", status='" + status + '\'' +
+                '}';
+    }
 }
 

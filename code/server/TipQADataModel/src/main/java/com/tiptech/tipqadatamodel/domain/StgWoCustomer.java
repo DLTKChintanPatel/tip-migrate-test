@@ -40,4 +40,13 @@ public class StgWoCustomer extends StgMasterBase {
     public void setCustomerId(String customerId) {
         this.customerId = customerId;
     }
+
+    @Override
+    public String toString() {
+        return "StgWoCustomer{" +
+                "workOrderCustomerId=" + workOrderCustomerId +
+                ", workOrder='" + workOrder + '\'' +
+                ", customerId='" + customerId + '\'' +
+                '}';
+    }
 }

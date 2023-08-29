@@ -97,4 +97,20 @@ public class StgAltItem extends StgMasterBase {
     public void setMfgPartRev(String mfgPartRev) {
         this.mfgPartRev = mfgPartRev;
     }
+
+    @Override
+    public String toString() {
+        return "StgAltItem{" +
+                "stgAltItemId=" + stgAltItemId +
+                ", partNumber='" + partNumber + '\'' +
+                ", altPartSeqNo=" + altPartSeqNo +
+                ", preferredPart='" + preferredPart + '\'' +
+                ", supplier='" + supplier + '\'' +
+                ", supplierPartNumber='" + supplierPartNumber + '\'' +
+                ", supplierPartRev='" + supplierPartRev + '\'' +
+                ", manufacturer='" + manufacturer + '\'' +
+                ", mfgPartNumber='" + mfgPartNumber + '\'' +
+                ", mfgPartRev='" + mfgPartRev + '\'' +
+                '}';
+    }
 }

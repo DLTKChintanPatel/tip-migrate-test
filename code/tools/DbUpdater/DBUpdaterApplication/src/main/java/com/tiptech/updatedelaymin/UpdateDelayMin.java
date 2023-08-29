@@ -160,7 +160,7 @@ public class UpdateDelayMin {
             statrtedHourInWorkDay = checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  startedHourMinus.getHourOfTheDayIndicator());
             if(statrtedHourInWorkDay == 1 && (startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))) {
                 if(startedMin > 0) {
-                    workingTimeInMins += (59 - startedMin);
+                    workingTimeInMins += (60 - startedMin);
                 }
             }
         }
@@ -189,8 +189,8 @@ public class UpdateDelayMin {
              * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
              * NEED TO ACCOUNT ONLY FOR THE MINUTES
              */
-            UpdateDelayMin.GAgeHoursEnum endedHourValue = UpdateDelayMin.GAgeHoursEnum.values()[prevToEndedHour];
-            if (!UpdateDelayMin.GAgeHoursEnum.H1.equals(endedHourValue)) {
+            if (prevToEndedHour >= 0) {
+                UpdateDelayMin.GAgeHoursEnum endedHourValue = UpdateDelayMin.GAgeHoursEnum.values()[prevToEndedHour];
                 workingTimeInMins += (getNumberOfWorkHoursInAWorkDay(
                         truncate(cal.getTime()),
                         cal.get(Calendar.DAY_OF_WEEK),
@@ -213,7 +213,7 @@ public class UpdateDelayMin {
         // GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[--endedHr];
         UpdateDelayMin.GAgeHoursEnum endHourValuePlus = UpdateDelayMin.GAgeHoursEnum.values()[endedHr];
         int endedHourInWorkDay = checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  endHourValuePlus.getHourOfTheDayIndicator());
-        if(endedHourInWorkDay == 1 && ((startDateWithoutTime.compareTo(endDateWithoutTime) != 0 && startDate.getHours() != endDate.getHours()) || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))){
+        if(endedHourInWorkDay == 1 && ((startDateWithoutTime.compareTo(endDateWithoutTime) != 0) || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))){
             workingTimeInMins += endedMin;
         }
 

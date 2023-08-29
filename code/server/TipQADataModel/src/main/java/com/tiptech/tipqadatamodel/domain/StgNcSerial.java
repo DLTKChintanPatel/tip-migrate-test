@@ -85,6 +85,19 @@ public class StgNcSerial extends StgBase {
     public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
-    
-    
+
+    @Override
+    public String toString() {
+        return "StgNcSerial{" +
+                "detailSnId=" + detailSnId +
+                ", detailId=" + detailId +
+                ", serialNumber='" + serialNumber + '\'' +
+                ", heatCode='" + heatCode + '\'' +
+                ", dateCode='" + dateCode + '\'' +
+                ", lotCode='" + lotCode + '\'' +
+                ", traceCode='" + traceCode + '\'' +
+                ", modLinkTransactSn=" + modLinkTransactSn +
+                ", quantity=" + quantity +
+                '}';
+    }
 }

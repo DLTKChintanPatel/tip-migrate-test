@@ -79,4 +79,18 @@ public class StgReceiverDates extends StgMasterBase {
     public void setShipmentNum(Long shipmentNum) {
       this.shipmentNum = shipmentNum;
     }
+
+    @Override
+    public String toString() {
+        return "StgReceiverDates{" +
+                "stgReceiverDatesId=" + stgReceiverDatesId +
+                ", receiverNum='" + receiverNum + '\'' +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", dateOrgPromised=" + dateOrgPromised +
+                ", scheduleDate=" + scheduleDate +
+                ", lotQty=" + lotQty +
+                ", rStatus='" + rStatus + '\'' +
+                ", shipmentNum=" + shipmentNum +
+                '}';
+    }
 }

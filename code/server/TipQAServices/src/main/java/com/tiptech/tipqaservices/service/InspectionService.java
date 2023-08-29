@@ -6172,7 +6172,7 @@ public class InspectionService {
 //                pq = percentQty;
 //                sampleSize = lotQty.multiply(percentQty).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
                 /* Calcualte all the values using BigDecimal calculation to avoid exception while saving the value */
-                quotient = new BigDecimal(percentQty).divide(new BigDecimal(100));
+                quotient = new BigDecimal(percentQty).divide(new BigDecimal(100), 4, RoundingMode.HALF_UP);
                 sampleSize = lotQty.multiply(quotient);
                 break;
             case "F":
@@ -6190,7 +6190,7 @@ public class InspectionService {
                         case "%":
                             //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                            quotient = new BigDecimal(autoLevel.getPercentQty()).divide(new BigDecimal(100));
+                            quotient = new BigDecimal(autoLevel.getPercentQty()).divide(new BigDecimal(100), 4, RoundingMode.HALF_UP);
                             sampleSize = lotQty.multiply(quotient);
                             break;
                         case "F":

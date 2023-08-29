@@ -29,4 +29,13 @@ public class StgGtCalStdUsed extends StgBase {
   public void setToolNum(String toolNum) {
     this.toolNum = toolNum;
   }
+
+  @Override
+  public String toString() {
+    return "StgGtCalStdUsed{" +
+            "stgGtCalStdUsedId=" + stgGtCalStdUsedId +
+            ", stgGtCalRecordId=" + stgGtCalRecordId +
+            ", toolNum='" + toolNum + '\'' +
+            '}';
+  }
 }
