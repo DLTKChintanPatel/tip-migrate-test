@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ShopDataBatchSubReport" pageWidth="752" pageHeight="550" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="2.0000000000000027"/>
@@ -34,7 +34,7 @@
 	<field name="batchNumber" class="java.lang.String"/>
 	<field name="workorderQty" class="java.math.BigDecimal"/>
 	<field name="batchSerials" class="java.lang.String"/>
-	<field name="quantity" class="java.lang.Long"/>
+	<field name="quantity" class="java.math.BigDecimal"/>
 	<field name="pieceLevelSerialDTOList" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>

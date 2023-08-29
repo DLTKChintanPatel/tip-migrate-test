@@ -76,4 +76,18 @@ public class StgPoLineItemClause extends StgMasterBase {
       public void setShipmentNum(long shipmentNum) {
         this.shipmentNum = shipmentNum;
       }
+
+    @Override
+    public String toString() {
+        return "StgPoLineItemClause{" +
+                "poLineItemClauseId=" + poLineItemClauseId +
+                ", poNumber='" + poNumber + '\'' +
+                ", poLine=" + poLine +
+                ", clauseCode='" + clauseCode + '\'' +
+                ", clauseDesc='" + clauseDesc + '\'' +
+                ", clauseMtsn=" + clauseMtsn +
+                ", releaseNum=" + releaseNum +
+                ", shipmentNum=" + shipmentNum +
+                '}';
+    }
 }

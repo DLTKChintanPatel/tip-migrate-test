@@ -318,4 +318,41 @@ public class StgPersonnelBum extends StgBase {
     public String getSfeTrace() {
         return sfeTrace;
     }
+
+    @Override
+    public String toString() {
+        return "StgPersonnelBum{" +
+                "personnelBumId=" + personnelBumId +
+                ", tmSupervisor='" + tmSupervisor + '\'' +
+                ", deptNum='" + deptNum + '\'' +
+                ", locationCode='" + locationCode + '\'' +
+                ", workShift='" + workShift + '\'' +
+                ", loginid='" + loginid + '\'' +
+                ", acSupervisor='" + acSupervisor + '\'' +
+                ", personnelTitle='" + personnelTitle + '\'' +
+                ", tmAllowBuAccess='" + tmAllowBuAccess + '\'' +
+                ", acAllowBuAccess='" + acAllowBuAccess + '\'' +
+                ", instructor='" + instructor + '\'' +
+                ", showPartCost='" + showPartCost + '\'' +
+                ", projectAccess='" + projectAccess + '\'' +
+                ", printPartCost='" + printPartCost + '\'' +
+                ", acTrace='" + acTrace + '\'' +
+                ", amTrace='" + amTrace + '\'' +
+                ", caTrace='" + caTrace + '\'' +
+                ", chTrace='" + chTrace + '\'' +
+                ", dmTrace='" + dmTrace + '\'' +
+                ", gtTrace='" + gtTrace + '\'' +
+                ", ipTrace='" + ipTrace + '\'' +
+                ", ncTrace='" + ncTrace + '\'' +
+                ", psTrace='" + psTrace + '\'' +
+                ", riTrace='" + riTrace + '\'' +
+                ", snTrace='" + snTrace + '\'' +
+                ", spcTrace='" + spcTrace + '\'' +
+                ", srTrace='" + srTrace + '\'' +
+                ", tmTrace='" + tmTrace + '\'' +
+                ", sprTrace='" + sprTrace + '\'' +
+                ", sfeTrace='" + sfeTrace + '\'' +
+                ", personnelId='" + personnelId + '\'' +
+                '}';
+    }
 }

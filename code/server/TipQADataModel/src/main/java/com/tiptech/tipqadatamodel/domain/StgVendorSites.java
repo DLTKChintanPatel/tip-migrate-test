@@ -274,4 +274,39 @@ public class StgVendorSites extends StgBase {
         this.entidDCageCode = entidDCageCode;
     }
 
+    @Override
+    public String toString() {
+        return "StgVendorSites{" +
+                "vendorSitesId=" + vendorSitesId +
+                ", vNumber='" + vNumber + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", add1='" + add1 + '\'' +
+                ", add2='" + add2 + '\'' +
+                ", add3='" + add3 + '\'' +
+                ", city='" + city + '\'' +
+                ", state='" + state + '\'' +
+                ", zip='" + zip + '\'' +
+                ", fax='" + fax + '\'' +
+                ", www='" + www + '\'' +
+                ", province='" + province + '\'' +
+                ", county='" + county + '\'' +
+                ", country='" + country + '\'' +
+                ", phone='" + phone + '\'' +
+                ", contact1='" + contact1 + '\'' +
+                ", contact1Phone='" + contact1Phone + '\'' +
+                ", contact1Email='" + contact1Email + '\'' +
+                ", contact2='" + contact2 + '\'' +
+                ", contact2Phone='" + contact2Phone + '\'' +
+                ", contact2Email='" + contact2Email + '\'' +
+                ", useForReports='" + useForReports + '\'' +
+                ", add4='" + add4 + '\'' +
+                ", add5='" + add5 + '\'' +
+                ", add6='" + add6 + '\'' +
+                ", vName2='" + vName2 + '\'' +
+                ", hostSiteId='" + hostSiteId + '\'' +
+                ", entidLdDoDaac='" + entidLdDoDaac + '\'' +
+                ", entidUnDuns='" + entidUnDuns + '\'' +
+                ", entidDCageCode='" + entidDCageCode + '\'' +
+                '}';
+    }
 }

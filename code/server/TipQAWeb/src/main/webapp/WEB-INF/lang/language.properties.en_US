@@ -5079,7 +5079,7 @@ INSP_FIRST_ARTICLE=F - First Article
 INSP_LOT_BY_LOT=L - Lot by Lot
 INSP_PERIODIC=P - Periodic
 INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO=The Inspection Quantity cannot be 0 or blank.
-INSP_QTY_GREATER_THAN_LOT_QTY=Inspection Quantity cannot be greater thskPotentialan Lot Quantity.
+INSP_QTY_GREATER_THAN_LOT_QTY=Inspection Quantity cannot be greater than Lot Quantity.
 INSP_QTY_GREATER_THAN_WO_QTY=The Inspection Quantity cannot exceed the Work Order Quantity.
 INSP_QTY_REQ=Inspection Quantity is required
 INSP_QTY_WARNING_IP_CREATE=Inspection Quantity must be greater than 0 and less than or equal to the Work Order Quantity
@@ -11704,3 +11704,7 @@ PLEASE_ENTER_A_SUBJECT=Please enter a 'Subject'
 PLEASE_ENTER_A_QUALITATIVE_CODE = Please Enter a Qualitative CodeNC_ON_HOLD = NC on Hold
 CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED=Cannot Release the Document until the linked Nonconformance (NCSN = %1%) is closed
 ONLY_FILES_WITH_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_WMF_TIFF_ALLOWED=Only files with a file extension of .png, .gif, .jpg, .jpeg, .wmf, .tiff are allowed to be attached
+USE_AM_TYPE_TO_PASS_OR_FAIL_CODE_RELATION = Use AM Type to Pass or Fail Code Relation
+ENTER_VALID_PASS_OR_FAIL_CODE = Please enter valid Pass Or Fail Code before continuing.
+DUPLICATE_PASS_OR_FAIL_CODE_REL_EXIST = A duplicate Pass Or Fail Code Relation already exists. Please re-enter.
+PLEASE_ENTER_AT_LEAST_ONE_HEADER_CRITERIA_TO_CONTINUE_WITH_THIS_MASS_UPDATE=Please enter at least one header criteria to continue with this mass update.

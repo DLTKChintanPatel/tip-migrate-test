@@ -64,20 +64,13 @@ public class AgingService {
     public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
                                 String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp, Date transactionDate) throws Exception {
         
-        Date actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentBuTimeZoneDate(businessUnit) : transactionDate; //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
-        Date tempPrevActionDate = agingDAO.getPreviousActionDate(module, sequenceNumber, businessUnit);
-        Date prevActionDate = dateUtils.convertToBuTimeZone(tempPrevActionDate, businessUnitDAO.getBuTimeZone(businessUnit));
+        Date actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate; //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date prevActionDate = agingDAO.getPreviousActionDate(module, sequenceNumber, businessUnit);
         if (Objects.isNull(prevActionDate)) {
             prevActionDate = actionDate;
         }
         
         long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
-
-        actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate;
-        prevActionDate = tempPrevActionDate;
-        if (Objects.isNull(prevActionDate)) {
-            prevActionDate = actionDate;
-        }
         long mtsn = 0;
         
         if (!StringHelper.isNullorEmpty(agingMemo)) {
@@ -95,20 +88,15 @@ public class AgingService {
 
     public void saveAgingInfo(Session session, String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
                                 String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
-        
-          //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
-        Date actionDate = dateUtils.getCurrentBuTimeZoneDate(businessUnit);
-        Date tempPrevActionDate = agingDAO.getPreviousActionDate(session, module, sequenceNumber, businessUnit);
-        Date prevActionDate = dateUtils.convertToBuTimeZone(tempPrevActionDate, businessUnitDAO.getBuTimeZone(businessUnit));
+        //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date actionDate = utilDAO.getCurrentUTCDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date prevActionDate = agingDAO.getPreviousActionDate(session, module, sequenceNumber, businessUnit);
         
         if (Objects.isNull(prevActionDate)) {
             prevActionDate = actionDate;
         }
         
         long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
-
-        actionDate = utilDAO.getCurrentUTCDate();
-        prevActionDate = tempPrevActionDate;
         long mtsn = 0;
         
         if (!StringHelper.isNullorEmpty(agingMemo)) {
@@ -124,7 +112,11 @@ public class AgingService {
         if (Objects.isNull(aPrevActionDate) || Objects.isNull(anActionDate) || anActionDate.equals(aPrevActionDate)) {
             return 0;
         }
-        int delayInMin = dateUtils.getWorkingTimeBetweenTheDates(aPrevActionDate, anActionDate, businessUnit);
+
+        Date actionDateInBUTimeZone = dateUtils.convertToBuTimeZone(anActionDate, businessUnitDAO.getBuTimeZone(businessUnit));
+        Date prevActionDateInBUTimeZone = dateUtils.convertToBuTimeZone(aPrevActionDate, businessUnitDAO.getBuTimeZone(businessUnit));
+
+        int delayInMin = dateUtils.getWorkingTimeBetweenTheDates(prevActionDateInBUTimeZone, actionDateInBUTimeZone, businessUnit);
         return new Long(delayInMin);
     }
     

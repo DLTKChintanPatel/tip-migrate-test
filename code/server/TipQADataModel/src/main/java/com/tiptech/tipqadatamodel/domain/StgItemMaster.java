@@ -582,4 +582,74 @@ public class StgItemMaster extends StgMasterBase {
     public void setDfltLocationAccept(String dfltLocationAccept) {
         this.dfltLocationAccept = dfltLocationAccept;
     }
+
+    @Override
+    public String toString() {
+        return "StgItemMaster{" +
+                "itemMasterId=" + itemMasterId +
+                ", partNumber='" + partNumber + '\'' +
+                ", partDesc='" + partDesc + '\'' +
+                ", warehouse='" + warehouse + '\'' +
+                ", commRefNum='" + commRefNum + '\'' +
+                ", partDesc2='" + partDesc2 + '\'' +
+                ", partStdCost=" + partStdCost +
+                ", classCode='" + classCode + '\'' +
+                ", invCode='" + invCode + '\'' +
+                ", partBuyer='" + partBuyer + '\'' +
+                ", partPlanner='" + partPlanner + '\'' +
+                ", prodGroup='" + prodGroup + '\'' +
+                ", shelfLife=" + shelfLife +
+                ", patternNumber='" + patternNumber + '\'' +
+                ", partGroup='" + partGroup + '\'' +
+                ", factoryCode='" + factoryCode + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", traceBySerialNumber='" + traceBySerialNumber + '\'' +
+                ", traceByLotCode='" + traceByLotCode + '\'' +
+                ", traceByDateCode='" + traceByDateCode + '\'' +
+                ", traceByReceiverNumber='" + traceByReceiverNumber + '\'' +
+                ", unitOfMeasure='" + unitOfMeasure + '\'' +
+                ", modelNumber='" + modelNumber + '\'' +
+                ", itemMake='" + itemMake + '\'' +
+                ", itemBuy='" + itemBuy + '\'' +
+                ", inspRequired='" + inspRequired + '\'' +
+                ", riPlanningRequired='" + riPlanningRequired + '\'' +
+                ", designAuthority='" + designAuthority + '\'' +
+                ", traceByHeatCode='" + traceByHeatCode + '\'' +
+                ", traceByTraceCode='" + traceByTraceCode + '\'' +
+                ", autoGenSerialNumber='" + autoGenSerialNumber + '\'' +
+                ", startingSerialNumber='" + startingSerialNumber + '\'' +
+                ", lastSerialNumberUsed='" + lastSerialNumberUsed + '\'' +
+                ", partFamily='" + partFamily + '\'' +
+                ", partCriticalityCode='" + partCriticalityCode + '\'' +
+                ", itemCfeGfe='" + itemCfeGfe + '\'' +
+                ", proprietary='" + proprietary + '\'' +
+                ", countryCode='" + countryCode + '\'' +
+                ", traceByUid='" + traceByUid + '\'' +
+                ", drawingNumber='" + drawingNumber + '\'' +
+                ", traceByWorkOrder='" + traceByWorkOrder + '\'' +
+                ", configurationRequired='" + configurationRequired + '\'' +
+                ", prvntWoCloseOpenIp='" + prvntWoCloseOpenIp + '\'' +
+                ", prvntWoCloseOpenNc='" + prvntWoCloseOpenNc + '\'' +
+                ", prvntWoCloseMissingConfig='" + prvntWoCloseMissingConfig + '\'' +
+                ", prvntWoCloseIncompConfig='" + prvntWoCloseIncompConfig + '\'' +
+                ", prvntWoCloseDeviceConfig='" + prvntWoCloseDeviceConfig + '\'' +
+                ", prvntWoCloseRoutedQty='" + prvntWoCloseRoutedQty + '\'' +
+                ", endingSerialNumber='" + endingSerialNumber + '\'' +
+                ", traceByShelfLife='" + traceByShelfLife + '\'' +
+                ", lifeCycleDuration=" + lifeCycleDuration +
+                ", timeControlledItem='" + timeControlledItem + '\'' +
+                ", softwareRequired='" + softwareRequired + '\'' +
+                ", hazmatControlled='" + hazmatControlled + '\'' +
+                ", msdsNumber='" + msdsNumber + '\'' +
+                ", nationalStockNumber='" + nationalStockNumber + '\'' +
+                ", itemType='" + itemType + '\'' +
+                ", softwareType='" + softwareType + '\'' +
+                ", lineReplaceableUnit='" + lineReplaceableUnit + '\'' +
+                ", mslLevel='" + mslLevel + '\'' +
+                ", productSubgroup='" + productSubgroup + '\'' +
+                ", cotsItem='" + cotsItem + '\'' +
+                ", externallyManaged='" + externallyManaged + '\'' +
+                ", dfltLocationAccept='" + dfltLocationAccept + '\'' +
+                '}';
+    }
 }

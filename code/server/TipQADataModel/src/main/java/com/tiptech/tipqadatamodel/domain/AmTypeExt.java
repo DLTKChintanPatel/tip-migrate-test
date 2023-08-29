@@ -18,7 +18,7 @@ public class AmTypeExt extends DomainBase {
     private String notiTempltAssigned;
     private String notiTempltAudited;
     private String notiTempltEscalation;
-
+    private String useAmTypePassFailCodeRel;
     @JsonIgnore
     private AmType amType;
     
@@ -91,6 +91,14 @@ public class AmTypeExt extends DomainBase {
 
     public void setNotiTempltEscalation(String notiTempltEscalation) {
         this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getUseAmTypePassFailCodeRel() {
+        return useAmTypePassFailCodeRel;
+    }
+
+    public void setUseAmTypePassFailCodeRel(String useAmTypePassFailCodeRel) {
+        this.useAmTypePassFailCodeRel = useAmTypePassFailCodeRel;
     }
 
     public AmType getAmType() {
