@@ -196,4 +196,30 @@ public class StgSnTransactions extends StgMasterBase {
         this.planningGroup = planningGroup;
     }
 
+    @Override
+    public String toString() {
+        return "StgSnTransactions{" +
+                "stgSnTransactionsId=" + stgSnTransactionsId +
+                ", warehouse='" + warehouse + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", partDesc='" + partDesc + '\'' +
+                ", partDesc2='" + partDesc2 + '\'' +
+                ", unitOfMeasure='" + unitOfMeasure + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", subinventory='" + subinventory + '\'' +
+                ", locatorId=" + locatorId +
+                ", locationDescription='" + locationDescription + '\'' +
+                ", row='" + row + '\'' +
+                ", rack='" + rack + '\'' +
+                ", bin='" + bin + '\'' +
+                ", projectId=" + projectId +
+                ", taskId=" + taskId +
+                ", delimiter='" + delimiter + '\'' +
+                ", locator='" + locator + '\'' +
+                ", serialnum='" + serialnum + '\'' +
+                ", lotNumber='" + lotNumber + '\'' +
+                ", transactionQuantity=" + transactionQuantity +
+                ", planningGroup='" + planningGroup + '\'' +
+                '}';
+    }
 }

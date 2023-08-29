@@ -36,4 +36,13 @@ public class StgAslStatus extends StgCommon {
     public void setStatusDescription(String statusDescription) {
         this.statusDescription = statusDescription;
     }
+
+    @Override
+    public String toString() {
+        return "StgAslStatus{" +
+                "statusCode='" + statusCode + '\'' +
+                ", supplierStatus='" + supplierStatus + '\'' +
+                ", statusDescription='" + statusDescription + '\'' +
+                '}';
+    }
 }

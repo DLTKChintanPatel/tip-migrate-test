@@ -261,6 +261,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
             gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
             gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+            gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
             queryMap.put("aggregateFunction", query.getAggregateFunction());
             queryMap.put("aggregateColumn", query.getAggregateColumn());
         queryMap.put("columnList", query.getColumnList());

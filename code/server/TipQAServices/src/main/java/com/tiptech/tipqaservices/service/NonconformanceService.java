@@ -3259,16 +3259,17 @@ public class NonconformanceService {
         if("WCL".equals(newNcStatus) || "WA".equals(newNcStatus) || "WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
             fetched.setNcDateCls(null);
         }
-        if( "WA".equals(newNcStatus) || "WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
+        if( "WA".equals(newNcStatus) || "WD".equals(newNcStatus) || ("WCA".equals(newNcStatus) && !"T".equals(ncType.getMoveCcaToCls())) || "NEW".equals(newNcStatus)) {
             fetched.setNcDateAppr(null);
         }
-        if("WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
+        if("WD".equals(newNcStatus) || ("WCA".equals(newNcStatus) && !"T".equals(ncType.getMoveCcaToCls())) || "NEW".equals(newNcStatus)) {
             fetched.setNcDateDis(null);
         }
         if("WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
-            fetched.setNcDatePre(null);
             fetched.setNcDateCca(null);
-            fetched.setNcDateDis(null);
+        }
+        if(("WCA".equals(newNcStatus) && !"T".equals(ncType.getMoveCcaToCls())) || "NEW".equals(newNcStatus)) {
+            fetched.setNcDatePre(null);
         }
 
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
@@ -5097,7 +5098,7 @@ public class NonconformanceService {
                 aNonconformance.setNextEscDate(null);
                 aNonconformance.setLastEscLoginid("");
             }
-            if(isNull(aNonconformance.getNcDateCca())){
+            if(isNull(aNonconformance.getNcDateCca()) && !"T".equals(ncTypeHistObj.getMoveCcaToCls())){
                 aNonconformance.setNcDateCca(dateUtils.getCurrentUTCDate());
             }
         } else {
@@ -5145,7 +5146,7 @@ public class NonconformanceService {
                 aNonconformance.setLastEscLoginid("");
             }
             Date dbDate = dateUtils.getCurrentUTCDate();
-            if(isNull(aNonconformance.getNcDateCca())){
+            if(isNull(aNonconformance.getNcDateCca()) && !"T".equals(ncTypeHistObj.getMoveCcaToCls())){
                 aNonconformance.setNcDateCca(dbDate);
             }
             if(isNull(aNonconformance.getNcDatePre())){
@@ -5259,7 +5260,7 @@ public class NonconformanceService {
             } else {
                 aNonconformance.setNcStatus("WA");
                 Date dbDate = dateUtils.getCurrentUTCDate();
-                if(isNull(aNonconformance.getNcDateCca())){
+                if(isNull(aNonconformance.getNcDateCca()) && !"T".equals(ncTypeHistObj.getMoveCcaToCls())){
                     aNonconformance.setNcDateCca(dbDate);
                 }
                 if(isNull(aNonconformance.getNcDatePre())){
@@ -7473,6 +7474,11 @@ public class NonconformanceService {
                         qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
                     }*/
                     qtyToDeduct = deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(req.getBusinessUnit(), ncMultipleReceiversFromDb.getReceiverNum(), req.getNcsn(), qtyToDeduct);
+                    if(BigDecimal.ZERO.equals(qtyToDeduct)) {
+                        if(!isNull(ncMultipleReceiversFromDb.getAddedReceiverQty())) {
+                            qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
+                        }
+                    }
                     nonconformanceDAO.deleteNcMutipleReceiversRecord(ncMultipleReceiversFromDb);
                 }
             }
@@ -8420,8 +8426,8 @@ public class NonconformanceService {
         Date prevDate = null;
         if(actionList != null && actionList.size() > 0) {
             NcAging last = actionList.get(0);
-            prevDate = last.getPrevActionDate();
-            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+            prevDate = last.getActionDate();
+            delay = agingService.calcAgingDelay(prevDate, now, req.getBusinessUnit());
         }
 
         Transaction tx = null;

@@ -49,4 +49,14 @@ public class StgCustomer extends StgMasterBase {
     public void setHostCustomerId(String hostCustomerId) {
         this.hostCustomerId = hostCustomerId;
     }
+
+    @Override
+    public String toString() {
+        return "StgCustomer{" +
+                "customerId=" + customerId +
+                ", customerNumber='" + customerNumber + '\'' +
+                ", customerName='" + customerName + '\'' +
+                ", hostCustomerId='" + hostCustomerId + '\'' +
+                '}';
+    }
 }

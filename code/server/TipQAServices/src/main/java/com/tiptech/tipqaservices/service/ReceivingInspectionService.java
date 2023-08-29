@@ -989,7 +989,7 @@ public class ReceivingInspectionService {
                 if(pq.equals(BigDecimal.valueOf(100))){
                     sampleSize = lotQty;
                 } else {
-                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
+                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP );
                 }
 
                 break;
@@ -1007,7 +1007,7 @@ public class ReceivingInspectionService {
                     switch (autoLevel.getPlanCode()) {
                         case "%":
                             pq = new BigDecimal(autoLevel.getPercentQty());
-                            sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
+                            sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP);
                             break;
                         case "F":
                             sampleSize = new BigDecimal(autoLevel.getPercentQty());

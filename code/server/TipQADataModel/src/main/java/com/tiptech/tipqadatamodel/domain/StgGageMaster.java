@@ -622,4 +622,74 @@ public class StgGageMaster extends StgMasterBase {
         this.gtMasterTextClob = gtMasterTextClob;
         this.gtMasterText = clobToString(gtMasterTextClob);
     }
+
+    @Override
+    public String toString() {
+        return "StgGageMaster{" +
+                "stgGageMasterPk=" + stgGageMasterPk +
+                ", toolNum='" + toolNum + '\'' +
+                ", stockRoom='" + stockRoom + '\'' +
+                ", gtype='" + gtype + '\'' +
+                ", category='" + category + '\'' +
+                ", location='" + location + '\'' +
+                ", toolNumDesc='" + toolNumDesc + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", fixedAssetNumber='" + fixedAssetNumber + '\'' +
+                ", poNumber='" + poNumber + '\'' +
+                ", lineNumber=" + lineNumber +
+                ", purchaseDate=" + purchaseDate +
+                ", calIntOrExt='" + calIntOrExt + '\'' +
+                ", certificateNum='" + certificateNum + '\'' +
+                ", frequency=" + frequency +
+                ", frequencyType='" + frequencyType + '\'' +
+                ", commRefNum='" + commRefNum + '\'' +
+                ", lastCalDate=" + lastCalDate +
+                ", lastCalBy='" + lastCalBy + '\'' +
+                ", calDueDate=" + calDueDate +
+                ", totalNumUses=" + totalNumUses +
+                ", gtStatusCode='" + gtStatusCode + '\'' +
+                ", statusCodeLogin='" + statusCodeLogin + '\'' +
+                ", statusCodeDate=" + statusCodeDate +
+                ", manufacturer='" + manufacturer + '\'' +
+                ", manufacturerSn='" + manufacturerSn + '\'' +
+                ", modelNum='" + modelNum + '\'' +
+                ", lastActivityDate=" + lastActivityDate +
+                ", calStandard='" + calStandard + '\'' +
+                ", environmentNum='" + environmentNum + '\'' +
+                ", toolNumCost=" + toolNumCost +
+                ", rangeNum='" + rangeNum + '\'' +
+                ", useAsTstStation='" + useAsTstStation + '\'' +
+                ", dateModified=" + dateModified +
+                ", whoModified='" + whoModified + '\'' +
+                ", toolClass='" + toolClass + '\'' +
+                ", testStationNum='" + testStationNum + '\'' +
+                ", owningDepartment='" + owningDepartment + '\'' +
+                ", firmwareRevision='" + firmwareRevision + '\'' +
+                ", owningContract='" + owningContract + '\'' +
+                ", contractAuthDoc='" + contractAuthDoc + '\'' +
+                ", contractAuthDate=" + contractAuthDate +
+                ", contractPostDate=" + contractPostDate +
+                ", owningOrganization='" + owningOrganization + '\'' +
+                ", unitOfMeasure='" + unitOfMeasure + '\'' +
+                ", weight='" + weight + '\'' +
+                ", natoStockroomNumber='" + natoStockroomNumber + '\'' +
+                ", loantype='" + loantype + '\'' +
+                ", industrialSecClass='" + industrialSecClass + '\'' +
+                ", custodian='" + custodian + '\'' +
+                ", invDate=" + invDate +
+                ", invRefDoc='" + invRefDoc + '\'' +
+                ", invRefDocDate=" + invRefDocDate +
+                ", invPostDate=" + invPostDate +
+                ", invLastAccounted='" + invLastAccounted + '\'' +
+                ", toolQuantity=" + toolQuantity +
+                ", cost=" + cost +
+                ", extendedCost=" + extendedCost +
+                ", fedSupplyCode='" + fedSupplyCode + '\'' +
+                ", fedSupplyClass='" + fedSupplyClass + '\'' +
+                ", locationCode='" + locationCode + '\'' +
+                ", gtMasterText='" + gtMasterText + '\'' +
+                ", gtMasterTextClob=" + gtMasterTextClob +
+                '}';
+    }
 }

@@ -2839,10 +2839,6 @@ public class AuditDAO extends BaseDAO{
         sql.append(" WHERE 1=1 \n" +
                 " AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n" +
                 " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
-
-        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
-            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
-        }
                 
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
@@ -2973,10 +2969,10 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getProcessCode())){
            if(req.getProcessCode().contains("_") || req.getProcessCode().contains("%"))
            {
-               sql.append("and AM_RECORD.PROCESS LIKE '" + req.getProcessCode() + "' \n");
+               sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
            }
            else{
-               sql.append("and AM_RECORD.PROCESS = '" + req.getProcessCode() + "' \n");
+               sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE = '" + req.getProcessCode() + "') > 0 \n");
            }
         }
         

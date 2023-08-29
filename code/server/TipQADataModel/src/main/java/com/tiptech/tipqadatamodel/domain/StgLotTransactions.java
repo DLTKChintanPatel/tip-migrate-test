@@ -197,4 +197,30 @@ public class StgLotTransactions extends StgMasterBase {
         this.transactionQuantity = transactionQuantity;
     }
 
+    @Override
+    public String toString() {
+        return "StgLotTransactions{" +
+                "stgLotTransactionsId=" + stgLotTransactionsId +
+                ", warehouse='" + warehouse + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", partDesc='" + partDesc + '\'' +
+                ", partDesc2='" + partDesc2 + '\'' +
+                ", unitOfMeasure='" + unitOfMeasure + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", locatorId=" + locatorId +
+                ", locationDescription='" + locationDescription + '\'' +
+                ", row='" + row + '\'' +
+                ", rack='" + rack + '\'' +
+                ", bin='" + bin + '\'' +
+                ", projectId=" + projectId +
+                ", taskId=" + taskId +
+                ", delimiter='" + delimiter + '\'' +
+                ", locator='" + locator + '\'' +
+                ", lotNumber='" + lotNumber + '\'' +
+                ", expirationDate=" + expirationDate +
+                ", planningGroup='" + planningGroup + '\'' +
+                ", transactionQuantity=" + transactionQuantity +
+                ", subinventory='" + subinventory + '\'' +
+                '}';
+    }
 }
