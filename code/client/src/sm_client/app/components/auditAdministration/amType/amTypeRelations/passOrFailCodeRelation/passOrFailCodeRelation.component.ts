@@ -134,7 +134,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == 'pfCode') {
+            if (e.parentType == 'dataRow' && e.dataField == 'pfCode') {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.pfCode = args.value;
