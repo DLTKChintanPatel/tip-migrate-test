@@ -326,6 +326,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                 }
             },
+            'height': 450,
             'popover': {
                 "image": [],
                 "link":  [],
