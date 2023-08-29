@@ -7,7 +7,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.List;
 import com.tiptech.tipqadatamodel.util.AgentLog;
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;

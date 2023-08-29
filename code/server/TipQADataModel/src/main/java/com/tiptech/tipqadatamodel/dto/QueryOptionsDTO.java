@@ -8,7 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.query.NativeQuery;
-import javax.persistence.TemporalType;
+import jakarta.persistence.TemporalType;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;

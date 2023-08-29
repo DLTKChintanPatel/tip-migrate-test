@@ -9,10 +9,8 @@ import com.tiptech.tipqadatamodel.dto.SupplierCommunicationSaveResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 

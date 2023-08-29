@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import org.hibernate.Session;
 import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
 import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import org.hibernate.SessionFactory;

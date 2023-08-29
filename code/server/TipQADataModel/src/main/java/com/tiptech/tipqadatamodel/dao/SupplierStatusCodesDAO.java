@@ -18,10 +18,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -173,7 +171,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         }
         sql.append(" ORDER BY SC.C_DATETIME DESC");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);

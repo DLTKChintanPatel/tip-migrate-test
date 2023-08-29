@@ -4,17 +4,15 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -40,7 +38,7 @@ public class SupplierDAO extends BaseDAO {
         sql.append("where V_NUMBER = :supplier ");
         sql.append("and BUSINESS_UNIT in (:CBU, :MBU) ");
         
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameter("CBU", businessUnit);
         query.setParameter("MBU", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
@@ -72,7 +70,7 @@ public class SupplierDAO extends BaseDAO {
         }
         sql.append("and BUSINESS_UNIT in (:CBU, :MBU) ");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameter("CBU", businessUnit);
         if(!isNullorEmpty(useForReports)) {
@@ -93,7 +91,7 @@ public class SupplierDAO extends BaseDAO {
         sql.append("where V_NUMBER = :supplier ");
         sql.append("and BUSINESS_UNIT in (:businessUnitList) ");
         
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameterList("businessUnitList", businessUnitList);
 

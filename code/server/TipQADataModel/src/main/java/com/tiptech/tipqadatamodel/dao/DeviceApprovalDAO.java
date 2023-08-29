@@ -14,11 +14,8 @@ import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -211,7 +208,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                 sql.append(" and exists (select order_qty from g_work_orders ");
                 sql.append(" where work_order = n.work_order and business_unit = n.business_unit and order_qty = 1) ");                
             }
-            query = session.createSQLQuery(sql.toString());
+            query = session.createNativeQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
             query.setParameter("NC_STATUS", "VD");
             query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
