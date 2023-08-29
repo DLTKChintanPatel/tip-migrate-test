@@ -11704,4 +11704,7 @@ PLEASE_ENTER_A_SUBJECT=Please enter a 'Subject'
 PLEASE_ENTER_A_QUALITATIVE_CODE = Please Enter a Qualitative CodeNC_ON_HOLD = NC on Hold
 CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED=Cannot Release the Document until the linked Nonconformance (NCSN = %1%) is closed
 ONLY_FILES_WITH_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_WMF_TIFF_ALLOWED=Only files with a file extension of .png, .gif, .jpg, .jpeg, .wmf, .tiff are allowed to be attached
+USE_AM_TYPE_TO_PASS_OR_FAIL_CODE_RELATION = Use AM Type to Pass or Fail Code Relation
+ENTER_VALID_PASS_OR_FAIL_CODE = Please enter valid Pass Or Fail Code before continuing.
+DUPLICATE_PASS_OR_FAIL_CODE_REL_EXIST = A duplicate Pass Or Fail Code Relation already exists. Please re-enter.
 PLEASE_ENTER_AT_LEAST_ONE_HEADER_CRITERIA_TO_CONTINUE_WITH_THIS_MASS_UPDATE=Please enter at least one header criteria to continue with this mass update.
