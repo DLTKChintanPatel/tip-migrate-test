@@ -56,6 +56,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private boolean iMSDAX;
     private boolean iOracle;
     private boolean iSAP;
+    private boolean iD365;
     private String version;
     private String serialNumber;
     private boolean isNamedUser;
@@ -411,6 +412,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setiSAP(boolean iSAP) {
         this.iSAP = iSAP;
+    }
+
+    public void setiD365(boolean iD365) {
+        this.iD365 = iD365;
+    }
+
+    public boolean isiD365() {
+        return iD365;
     }
 
     public String getVersion() {
