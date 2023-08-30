@@ -33,7 +33,7 @@ import java.util.Date;
 import static java.util.Objects.isNull;
 
 @Repository(value = "InterfaceD365ViewsToTipQaDAO")
-public class InterfaceD365ViewsToTipQaDAO {
+public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     public StgItemMaster populateItemMasterFromJSON(JsonNode itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
