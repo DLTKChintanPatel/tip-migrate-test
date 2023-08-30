@@ -2953,7 +2953,8 @@ export class AngularDataService {
             "childNcCreating": false,
             "tempNcData":      {},
             "previousState":   null,
-            "tempNcType":      null
+            "tempNcType":      null,
+            "parentNcRecord": {}
 
         };
     }
