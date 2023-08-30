@@ -30,7 +30,7 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
-import { isNullOrUndefined } from '../../../../utils/objectUtils';
+import { isNullOrUndefined, objectIsEmpty } from '../../../../utils/objectUtils';
 @Component({
 	selector: 'operation-code-details',
     templateUrl: './operationCodeDetails.html'
@@ -278,7 +278,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     if (this.operationRecord.planApprovalStatus != "NEW") {
                         this.screenIsViewOnly = true;
                     } else {
-                        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain) && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        if (!objectIsEmpty(this.mdManufacturingPlanDomain) && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
                             this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
                             && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
                         }
@@ -308,7 +308,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.isNew = false;
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.initializeDmTemplate();
-        if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
+        if (!objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
             this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
         }
 
@@ -403,8 +403,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
 
         this.operationRecord.commonOperation = "F";
@@ -412,18 +412,18 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.allowEditPieceLevelData = false;
 
         this.operationRecord.planNumber = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
 
         this.operationRecord.planRevision = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision : "";
 
         this.operationRecord.planningApprovalType = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
+        && !objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
 
         this.operationRecord.allowGroupOpCompletion = "F";
 
@@ -702,8 +702,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
         //WR-2019-MFG-PLAN-0025.07
         if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
-            && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+            && !objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.operationRecord.planNumber != null && !this.isNew ) {
             this.operationRecord.planApprovalStatus = "NEW";
         }
@@ -1028,7 +1028,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     disableInspectAssignmentGrpBox() {
-        return ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
+        return ![ 'I', 'S' ].includes(this.operationRecord.launchExternalType);
     }
 
     isWitnessOrAssignementGroupBoxFindFormDisabled(field) {
