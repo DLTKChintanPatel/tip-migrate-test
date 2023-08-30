@@ -351,6 +351,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes([0]);
+            } else {
+                let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => x.tpsn == keys[0].tpsn);
+                if (row != keys[0]) {
+                    e.component.selectRows([row], false);
+                }
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -368,6 +373,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
             if(e.selectedRowsData.length > 0) {
                 this.selectTask = true;
+                this.gridKey = e.selectedRowsData[0];
             }
 
             if (e.currentDeselectedRowKeys[0]) {
@@ -1636,8 +1642,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        $log.info('taskSequenceChanged', e, options);
         if(this.validateTaskSequence(e, options)) {
-            options.setValue(e.value);
+            this.gridKey.taskSequence = e.value;
+            this.isRowUpdated = true;
         }
     }
 

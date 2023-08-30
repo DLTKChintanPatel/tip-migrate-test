@@ -1,5 +1,7 @@
+import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
 import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
+import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 
 export class FindFormGridUtils {
     constructor() {
@@ -30,6 +32,24 @@ export class FindFormGridUtils {
                     }
                 }
             }
+            let headerFilterView = (e.component as any).getView( "headerFilterView" );
+            let restoreTabIndex = null
+            if ( !headerFilterView._popupContainer ) {
+                headerFilterView._initializePopupContainer({});
+                headerFilterView.render();
+            }
+            
+            headerFilterView._popupContainer.on( "shown", ( f: ShownEvent ) => {
+                console.info( 'colum chooser open event' );
+                restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+            } );
+            
+            headerFilterView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
+                console.info( 'colum chooser open event' );
+                if(restoreTabIndex) {
+                    restoreTabIndex();
+                }
+            } );
         };
         if (gridDoubleClickAction || onRowSelected) {
             gridConfig.onRowClick = (e) => {

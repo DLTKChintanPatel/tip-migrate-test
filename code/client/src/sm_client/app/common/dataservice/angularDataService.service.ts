@@ -2895,6 +2895,9 @@ import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
 import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
 import { SaveGSkillLevelOverrideRequestDTO } from './domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.model';
+import { AmTypeToPfCodeRelListRequestDTO } from './dto/amTypeToPfCodeRelListRequestDTO.model';
+import { AmTypeToPfCodeRelListResponseDTO } from './dto/amTypeToPfCodeRelListResponseDTO.model';
+import { SaveAmTypeToPfCodeRelRequestDTO } from './dto/saveAmTypeToPfCodeRelRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2950,7 +2953,8 @@ export class AngularDataService {
             "childNcCreating": false,
             "tempNcData":      {},
             "previousState":   null,
-            "tempNcType":      null
+            "tempNcType":      null,
+            "parentNcRecord": {}
 
         };
     }
@@ -13369,8 +13373,12 @@ saveOrUpdateAccessControlModule(params) {
     saveGSkillOverride(params: SaveGSkillLevelOverrideRequestDTO) {
         return this.doPut<BaseDTO>('cm/saveGSkillLevelOverride', params);
     }
+
+    getAmTypeToPfCodeRelList(params: AmTypeToPfCodeRelListRequestDTO) {
+        return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/getAmTypeToPfCodeRelList', params);
+    }
+
+    saveAmTypeToPfCodeRel(params: SaveAmTypeToPfCodeRelRequestDTO) {
+        return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/saveAmTypeToPfCodeRel', params);
+    }
 }
-
-
-
-
