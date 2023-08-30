@@ -5,6 +5,9 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../../../tipBasicComponents/grid/grid.types";
+import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getActiveTypeListRequestDTO.model";
+import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
+import { SecGrpToCmTypeRelSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpToCmTypeRelSaveRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -16,15 +19,15 @@ export class AcSecurityGroupCmTypeRelService {
         this.angularDataService = angularDataService;
     }
 
-    getSecGrpToCmTypeRelList(params) {
+    getSecGrpToCmTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.angularDataService.getSecGrpToCmTypeRelList(params).pipe(map(response => response.body ));
     }
 
-    updateSecGrpToCmTypeRel(params) {
+    updateSecGrpToCmTypeRel(params: SecGrpToCmTypeRelSaveRequestDTO) {
         return this.angularDataService.updateSecGrpToCmTypeRel(params).pipe(map(response => response.body ));
     }
 
-    getActiveTypeList(params) {
+    getActiveTypeList(params: GetActiveTypeListRequestDTO) {
         return this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ));
     }
 

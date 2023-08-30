@@ -37,6 +37,7 @@ import { SaveInspectionRowRequestDTO } from "../../common/dataservice/dto/saveIn
 import { map } from "rxjs/operators";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
+import { WorkCenterFindFormEvent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -3204,9 +3205,9 @@ export class IpInspectCommonController extends BaseComponentController {
         });
     }
 
-    workCenterFindFormGridClickOK ( rowData ) {
-        if (rowData) {
-            this.newRec.workCenter = rowData.workCenter;
+    workCenterFindFormGridClickOK ( rowData: WorkCenterFindFormEvent ) {
+        if (rowData && rowData.length > 0) {
+            this.newRec.workCenter = rowData[0].workCenter;
         }
     }
 

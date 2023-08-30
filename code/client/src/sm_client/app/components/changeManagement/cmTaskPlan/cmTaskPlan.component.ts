@@ -1102,8 +1102,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        $log.info('taskSequenceChanged', e, options);
         if(this.validateTaskSequence(e, options)) {
             options.setValue(e.value);
+            this.isModified = true;
         }
     }
 
