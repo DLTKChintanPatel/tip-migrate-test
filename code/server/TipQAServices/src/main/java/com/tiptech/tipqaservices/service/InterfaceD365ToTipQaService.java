@@ -3,8 +3,10 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -19,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
@@ -45,21 +48,26 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
 
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "InterfaceD365ToTipQaService")
 @Scope("singleton")
-public class InterfaceD365ToTipQaService extends InterfaceERPService {
+public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     @Autowired
     private AgentLog agentLog;
@@ -78,8 +86,29 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
 
     @Autowired
     StgReceiverDAO receiverDAO;
+    
+    @Autowired
+    StgProjectDAO stgProjectDAO;
+    
+    @Autowired
+    UtilService utilService;
+    
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
+        interfaceD365ViewsToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.D365);
         return super.processAgentOnce(request);
+    }
+    
+    private ArrayNode getHostRecords(D365RestService restService, String url, InterfaceAgentLogDTO logDTO) throws Exception {
+        ResponseEntity<String> restResponse = restService.get(url);
+        HttpStatus responseStatus = restResponse.getStatusCode();
+        if(responseStatus != HttpStatus.OK) {
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Can not get host records : " + responseStatus.getReasonPhrase());
+            return new ArrayNode(JsonNodeFactory.instance);
+        }
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode response = objectMapper.readTree(restResponse.getBody());
+        return (ArrayNode) response.get("value");
     }
 
     @Override
@@ -1344,48 +1373,133 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             //stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         }
     }
-
+    
     @Override
-    public Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        try{
-            response = processProject(interfaceAgentLogDTO);
-        }catch (Exception e){
-            logExceptionForAgent(e, "InterfaceD365ToTipQaService.project", interfaceAgentLogDTO);
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        long logId = interfaceAgentLogDTO.getLogId();
+        try {
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            D365RestService restService = getD365RestService(agentInfo);
+            String projectUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT, lastRan, agentInfo);
+            String projectManagementUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT_MANAGEMENT, lastRan, agentInfo);
+            
+            try {
+                ArrayNode hostProjects = getHostRecords(restService, projectUrl, logDTO);
+                ArrayNode hostProjectManagements = getHostRecords(restService, projectManagementUrl, logDTO);
+                Map<String, StgProject> hostProjectList = new HashMap<>();
+    
+                for (JsonNode projectObject : hostProjectManagements) {
+                    String projectId = projectObject.get("ProjectId").asText();
+                    if (!hostProjectList.containsKey(projectId)) {
+                        StgProject stgProject = new StgProject();
+                        hostProjectList.put(projectId, stgProject);
+                    }
+                    StgProject stgProject = populateProjectFromJSON(projectObject, hostProjectList.get(projectId),
+                            EnumTypes.D365_AGENT_TABLE.PROJECT_MANAGEMENT);
+        
+                    hostProjectList.put(projectId, stgProject);
+                }
+                
+                for (JsonNode projectObject : hostProjects) {
+                    String projectId = projectObject.get("ProjId").asText();
+                    if (!hostProjectList.containsKey(projectId)) {
+                        // Since We are filtering base on HostLastModifiedDate value from the Task Management table,
+                        // we are only joining data with reference to that table
+                        continue;
+                    }
+                    
+                    StgProject stgProject = populateProjectFromJSON(projectObject, hostProjectList.get(projectId),
+                            EnumTypes.D365_AGENT_TABLE.PROJECT);
+                    
+                    hostProjectList.put(projectId, stgProject);
+                }
+                
+                List<StgProject> sortedHostProjectList =
+                        hostProjectList.entrySet().stream()
+                                .sorted(Map.Entry.comparingByValue(compareFunction()))
+                                .map(item->item.getValue()).collect(Collectors.toList());
+                
+                for(StgProject stgProject: sortedHostProjectList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    
+                    stgProject.generateDefaultValues(agentInfo);
+                    stgProject.setUseProjMrbAppr("F");
+                    stgProject.setHostLastImportDate(hostLastImportDate);
+    
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Project record: " + stgProject.getProject());
+                    response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logDTO.getLogs());
+                    
+                    Date hostRecordDate = stgProject.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processAgentProject", logDTO);
+        } finally {
+            completeAgentLogForAgent("Project", logDTO);
         }
         return response;
     }
-
-    public  Boolean processProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-        Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
-        long logId = interfaceAgentLogDTO.getLogId();
-
-        try {
-            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Project filter 'companyID' is empty");
-                return false;
-            }
-
-            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-            if(!isNull(sessionFactoryDel)) {
-                try{
-
-                } finally {
-
-                }
-            }
-        } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceD365ToTipQaService.project", interfaceAgentLogDTO);
-        } finally {
-            completeAgentLogForAgent("Project", interfaceAgentLogDTO);
+    
+    private StgProject populateProjectFromJSON (JsonNode projectObject, StgProject stgProject, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if (EnumTypes.D365_AGENT_TABLE.PROJECT.equals(agentName)) {
+            stgProject.setProject(projectObject.get("ProjId").asText());
+            stgProject.setProject(projectObject.get("Name").asText());
+            stgProject.setContract(projectObject.get("ProjInvoiceProjId").asText());
+        } else {
+            stgProject.setTaskNumber(projectObject.get("WBSID").asText());
+            stgProject.setTaskName(projectObject.get("TaskName").asText());
+            stgProject.setHostLastImportDate(getDateObjectFromHostRecord(projectObject.get("CreatDateTime")));
+            stgProject.setHostOrganization(projectObject.get("dataAreaId").asText());
+            stgProject.setHostLastModifiedDate(getDateObjectFromHostRecord(projectObject.get("ModifiDateTime")));
         }
-
-        return response;
+        return stgProject;
+    }
+    
+    private Date getDateObjectFromHostRecord(JsonNode nodeObj) throws ParseException {
+        Date date;
+        String dateTimeString = nodeObj.asText();
+        dateTimeString = dateTimeString.substring(0, dateTimeString.length()-1);
+        
+        try {
+            date = timeStampFormatter.parse(dateTimeString);
+        } catch (Exception ex) {
+            date = timeStampFormatterForHost.parse(dateTimeString);
+        }
+        return date;
+    }
+    
+    private Comparator<StgProject> compareFunction() {
+        Comparator<StgProject> comparator = new Comparator<StgProject>() {
+            @Override
+            public int compare(StgProject appr1, StgProject appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate() , appr2.getHostLastModifiedDate());
+                
+//                System.out.format("appr1 asmntOrder: %d type: %d presp: %s appr2 asmntOrder: %d type: %d presp: %s
+//                comparison: %d\n",
+//                        appr1.getLeft().getAsmntOrder(), appr1.getRight(), appr1.getLeft().getPresp(),
+//                        appr2.getLeft().getAsmntOrder(), appr2.getRight(), appr2.getLeft().getPresp(), comparison);
+                return comparison;
+            }
+        };
+        
+        return comparator;
     }
 
     @Override

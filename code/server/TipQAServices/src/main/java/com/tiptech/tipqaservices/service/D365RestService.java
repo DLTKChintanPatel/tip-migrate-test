@@ -171,7 +171,6 @@ public class D365RestService {
     public void getValue(String token) {
         try {
             String url = "https://deltekdevf966d6a1c7c46b28devaos.axcloud.dynamics.com/data/TTProjectsEntity?cross-company=true";
-            String bearerToken = token;
 
             // Create a RestTemplate instance
             RestTemplate restTemplate = new RestTemplate();

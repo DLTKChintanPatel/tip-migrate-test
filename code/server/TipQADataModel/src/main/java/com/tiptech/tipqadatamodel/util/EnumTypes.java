@@ -506,6 +506,77 @@ public final class EnumTypes {
         }
     };
     
+    public static enum D365_AGENT_TABLE {
+        ASL ("ASL"),
+        BOM ("BOM"),
+        COMMODITY ("Commodity"),
+        CONTRACT ("Contract"),
+        PROJECT ("Project"),
+        PROJECT_MANAGEMENT("ProjectManagement"),
+        CUSTOMER ("Customer"),
+        ITEM_MASTER ("ItemMaster"),
+        PO_LINE ("POLine"),
+        RECEIVER ("Receiver"),
+        REPAIR_ORDER ("RepairOrder"),
+        RI_ROUTINGS ("RIROUTINGS"),
+        RIWARNING ("RIWARNING"),
+        ROUTING ("Routing"),
+        SN_ASSIGN ("SNAssign"),
+        VENDOR ("Vendor"),
+        WORK_ORDER ("WorkOrder"),
+        ASL_OUT ("ASLOut"),
+        RCEIVER_OUT ("ReceiverOut"),
+        DEPARTMENT ("Department"),
+        OPERATION ("Operation"),
+        WORK_CENTER ("WorkCenter"),
+        SR_MONTHLY_RESULT("SRMNTHRSLT"),
+        ESCALATION("ESCALATION"),
+        DPM_RESULTS("DPM"),
+        PODETAIL("PODETAIL"),
+        PERSONNEL("Personnel"),
+        INVENTORY("Inventory"),
+        MATERIAL_TRANSACTIONS("MaterialTransactions"),
+        AUTOSAMP ("AUTOSAMP"),
+        VENDOR_APPROVAL ("VendorApproval"),
+        RECEIVER_STOCK ("ReceiverStock"),
+        NONCONFORMANCE ("NC"),
+        SPECIFIC_CRITERIA("SpecificCriteria"),
+        GT_CALIBRATION ("GtCalibration"),
+        SN_ASSING_OUT ("SNAssignOut"),
+        SN_CONFIG ("SNConfig"),
+        GT_MASTER ("Gage"),
+        PO_CLAUSE ("POClause"),
+        SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
+        WORK_ORDER_BOM("WorkOrderBOM"),
+        WORK_ORDER_PICKLIST("WorkOrderPickList"),
+        WORK_ORDER_ROUTING("WorkOrderRouting"),
+        LABOR_DATA_SYNC("LaborDataSync");
+        
+        private final String value;
+        
+        private static final Map<String, D365_AGENT_TABLE> ENUM_MAP;
+        
+        private D365_AGENT_TABLE(String value) {
+            this.value = value;
+        }
+        
+        public String getValue() {
+            return value;
+        }
+        
+        static {
+            Map<String, D365_AGENT_TABLE> map = new ConcurrentHashMap<String, D365_AGENT_TABLE>();
+            for (D365_AGENT_TABLE instance : D365_AGENT_TABLE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+        
+        public static D365_AGENT_TABLE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
+    
     public static enum BACKGROUND_AGENT_LOG_LEVEL {
         FATAL (0),
         EXCEPTION (1),
