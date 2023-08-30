@@ -12,7 +12,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_CODE}}">{{vari[0].ROUTE_CODE}}</label>
-                            <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="32" [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord"
+                            <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="50" [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord"
                             (change)="startedEditing()" [(ngModel)]="gRouteCode.routeCode" name="routeCode"
                             (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:0')" >
                         </div>
