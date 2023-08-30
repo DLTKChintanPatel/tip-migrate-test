@@ -188,8 +188,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.dmTaskPlanService.getDmTaskCodeList(params).subscribe(data => {
             this.dmTaskCodeList = data.dmTaskCodeList;
         });
-        if (this.domain.dmData.dmRecord) {
-            if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.domain.screenViewOnly) {
+        if (this.domain.dmData.dmRecord) { 
+            if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.domain.dmData.dmRecord.dmStatus == 'WA' || this.domain.screenViewOnly) {
                 this.addDeleteDisable = true;
             }
             this.dmTaskPlanGridConfig = this.getTaskPlanGridConfig();

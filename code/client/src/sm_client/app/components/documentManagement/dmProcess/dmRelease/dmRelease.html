@@ -10,7 +10,7 @@
             <div class="col-sm-3">
                 <label>&nbsp;</label>
                 <button id='dmReleaseButton1' style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()" 
-                [disabled]="readOnlyDmDocument() || !allowTaskPlanning() || domain.selectedListRow?.dmStatus === 'VD'">{{vari[0].TASK_PLANNING}}</button>
+                [disabled]="readOnlyDmDocument() || !allowTaskPlanning()">{{vari[0].TASK_PLANNING}}</button>
             </div>
         </div>
         <div class="row">
