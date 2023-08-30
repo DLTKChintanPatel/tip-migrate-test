@@ -90,7 +90,7 @@ public class D365RestService {
         JsonNode response = objectMapper.readTree(samlTokenResponseEntity.getBody());
         if(response.get("error") == null && response.get("access_token") != null) {
             String accessToken = response.get("access_token").asText();
-            getValue(accessToken);
+            postValue(accessToken);
             this.httpHeaders.add("Authorization", "Bearer " + accessToken);
             return true;
         } else if (response.get("error_description") != null) {
@@ -99,6 +99,72 @@ public class D365RestService {
         } else {
             error = response.toString();
             return false;
+        }
+    }
+
+    public void postValue(String token) {
+        try {
+            String url = "https://deltekdevf966d6a1c7c46b28devaos.axcloud.dynamics.com/api/services/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
+            String bearerToken = token;
+
+            // Create a RestTemplate instance
+            RestTemplate restTemplate = new RestTemplate();
+
+//            // Set up the headers with the Bearer token and Content-Type
+//            HttpHeaders headers = new HttpHeaders();
+            MultiValueMap<String, Object> req_payload = new LinkedMultiValueMap<>();
+            req_payload.add("resource", url);
+//            headers.set("Authorization", "Bearer " + bearerToken);
+//            headers.setContentType(org.springframework.http.MediaType.valueOf(MediaType.APPLICATION_JSON)); // Set Content-Type to JSON
+//
+//            // Create the request entity with headers and request body
+////            String requestBody = "{\"key\": \"value\"}"; // Replace with your JSON payload
+//
+//            HttpEntity<MultiValueMap<String, Object>> entity = new HttpEntity<>(req_payload, headers);
+//
+//            // Make the POST request
+//            ResponseEntity<String> response = restTemplate.postForEntity(url, entity, String.class);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setBearerAuth(token);
+            String requestBody = "{\n" +
+                    "\t\"_request\" :\n" +
+                    "\t{\n" +
+                    "\t\t\"Order_Number\": \"00000003\",\n" +
+                    "        \"Qty_Accepted\":0,\n" +
+                    "        \"Qty_Rejected\":0,\n" +
+                    "        \"Qty_Scrap\":0,\n" +
+                    "        \"Qty_Mrb\":0,\n" +
+                    "        \"Warehouse\":\"11\",\n" +
+                    "        \"Item_Number\":\"M0005\",\n" +
+                    "        \"Location_Accepted\":\"TestAcc\",\n" +
+                    "        \"Location_Rejected\":\"TestRej\",\n" +
+                    "        \"Location_Scrap\":\"TestScrap\",\n" +
+                    "        \"Location_MRB\":\"TestMRB\",\n" +
+                    "        \"Serial_Num\":\"Test123\",\n" +
+                    "        \"Lot_Code\":\"140121-000001\",\n" +
+                    "        \"Shelf_Expiry\":\"3/25/2025\"\n" +
+                    "\t}\n" +
+                    "}";
+            HttpEntity<String> requestEntity = new HttpEntity<>(requestBody, headers);
+            ResponseEntity<String> response =  restTemplate.postForEntity(url, requestEntity, String.class);
+           // ResponseEntity<String> response=restTemplate.exchange(RequestEntity.get(new URI(url)).headers(headers).build(), String.class);
+
+            // Process the response
+            System.out.println("Response Code: " + response.getStatusCodeValue());
+            System.out.println("Response Body: " + response.getBody());
+//            // Set up the headers with the Bearer token
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.set("Authorization", "Bearer " + bearerToken);
+//            HttpEntity<String> entity = new HttpEntity<>(headers);
+//
+//            // Make the GET request
+//            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+//
+//            // Process the response
+//            System.out.println("Response Code: " + response.getStatusCodeValue());
+//            System.out.println("Response Body: " + response.getBody());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
     }
 
