@@ -345,6 +345,11 @@ public class TipQALicenseInfo {
     public boolean hasISAPLicense() {
         return this.qaLicense.iSAP;
     }
+
+    @JsonIgnore
+    public boolean hasID365License() {
+        return this.qaLicense.iD365;
+    }
     
     @JsonIgnore
     public boolean hasSFSSeatsLicense() {

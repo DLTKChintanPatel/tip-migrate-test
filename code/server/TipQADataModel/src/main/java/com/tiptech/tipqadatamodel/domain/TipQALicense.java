@@ -129,6 +129,9 @@ public class TipQALicense {
 
     @JsonProperty("ISAP")
     public boolean iSAP;
+
+    @JsonProperty("ID365")
+    public boolean iD365;
     
     @JsonProperty("SFS")
     public boolean sFS;
