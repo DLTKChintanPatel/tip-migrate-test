@@ -169,7 +169,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.allowProfileAdd = this.interfaceProfiles.length > 1 ? false : true;
 
         this.mrpTypes = allowedMrpTypes;
-        this.mrpTypes.push("D365");
     }
 
     getModuleSetupData() {
