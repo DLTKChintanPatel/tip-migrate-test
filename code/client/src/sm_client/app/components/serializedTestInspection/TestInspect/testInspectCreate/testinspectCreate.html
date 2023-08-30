@@ -254,11 +254,14 @@
                             <input type="number" [disabled]="dataObject.isPass || isMultiple || inspectionViewOnly" class="form-control input-sm" id="defQty" [(ngModel)]="dataObject.defectQty">
                         </div>
                         <label for="defCode" class="control-label col-sm-2 text-right">{{vari[0].DEFECT_CODE}}</label>
-                        <div class="col-sm-2">
+                        <div [hidden]="dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail" class="col-sm-2">
                             <select class="form-control input-sm" id="defCode" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
                                     [disabled]="recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
                                 <option *ngFor="let option of dataObject.defectCodeList" [ngValue]="option" title="{{option?.defLongDesc}}">{{option?.defectCode}}</option>
                             </select>
+                        </div>
+                        <div [hidden]="!(dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail)" class="col-sm-2">
+                            <input id="defCode" type="text" class="form-control input-sm" readonly [ngModel]="dataObject.selectedDefectCode?.defectCode" name="none" autocomplete="off">
                         </div>
                         <div class="col-sm-3 form-group">
                             <input id="testInspectCreate15" type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">
