@@ -142,7 +142,7 @@ public class UiLayoutService {
         }
     }
 
-    public List<String> getAdminDrawerViewElementsId(String typeCode, Long typeRev, String businessUnit, List<String> screenNames) throws Exception {
+    public List<String> getAdminDrawerViewElementsId(String typeCode, Long typeRev, String businessUnit, List<String> screenNames, String drawerName) throws Exception {
         List<String> hiddenElementList = new ArrayList<>();
         List<GUiLayout> gUiLayouts = uiLayoutDAO.getUILayoutList(typeCode, typeRev, screenNames, businessUnit);
         if (gUiLayouts != null) {
@@ -151,7 +151,7 @@ public class UiLayoutService {
                     Clob clobObject = uiLayout.getLayout();
                     String layoutString = clobObject.getSubString(1, (int) clobObject.length());
                     JsonNode layoutJson = JsonHelper.stringToJSON(layoutString);
-                    JsonNode uiElementList = !isNull(layoutJson) ? layoutJson.get("adminDrawerView") : null;
+                    JsonNode uiElementList = !isNull(layoutJson) ? layoutJson.get(drawerName) : null;
                     if (!isNull(uiElementList)) {
                         for (int i = 0; i < uiElementList.size(); i++) {
                             String uiElementId = uiElementList.get(i).get("id").asText();

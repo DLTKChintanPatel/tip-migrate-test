@@ -165,7 +165,7 @@ public class DateUtils {
             int statrtedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  startedHourMinus.getHourOfTheDayIndicator());
             if(statrtedHourInWorkDay == 1 && (startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))) {
                 if(startedMin > 0) {
-                    workingTimeInMins += (59 - startedMin);
+                    workingTimeInMins += (60 - startedMin);
                 }
             }
         }
@@ -193,14 +193,14 @@ public class DateUtils {
             * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
             * NEED TO ACCOUNT ONLY FOR THE MINUTES
             */
-           GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[prevToEndedHour];
-           if (!GAgeHoursEnum.H1.equals(endedHourValue)) {
-               workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
-                       truncate(cal.getTime()),
-                       cal.get(Calendar.DAY_OF_WEEK),
-                       businessUnit,
-                       EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
-           }
+            if (prevToEndedHour >= 0) {
+                GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[prevToEndedHour];
+                workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                        truncate(cal.getTime()),
+                        cal.get(Calendar.DAY_OF_WEEK),
+                        businessUnit,
+                        EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
+            }
         }
         /**
          * STEP5 : Account for the minute value in end time. This captures the
@@ -217,7 +217,7 @@ public class DateUtils {
        // GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[--endedHr];
         GAgeHoursEnum endHourValuePlus = GAgeHoursEnum.values()[endedHr];
         int endedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  endHourValuePlus.getHourOfTheDayIndicator());
-        if(endedHourInWorkDay == 1 && ((startDateWithoutTime.compareTo(endDateWithoutTime) != 0 && startDate.getHours() != endDate.getHours()) || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))){
+        if(endedHourInWorkDay == 1 && ((startDateWithoutTime.compareTo(endDateWithoutTime) != 0) || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))){
             workingTimeInMins += endedMin;
         }
 

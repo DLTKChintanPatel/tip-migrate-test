@@ -77,4 +77,17 @@ public class StgWorkOrderRouteHeader extends StgMasterBase {
     public void setWorkOrderStatus(String workOrderStatus) {
         this.workOrderStatus = workOrderStatus;
     }
+
+    @Override
+    public String toString() {
+        return "StgWorkOrderRouteHeader{" +
+                "workOrderRouteHeaderId=" + workOrderRouteHeaderId +
+                ", workOrder='" + workOrder + '\'' +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", templateRouteCodeUsed='" + templateRouteCodeUsed + '\'' +
+                ", templateRouteRevUsed=" + templateRouteRevUsed +
+                ", templateRouteNumberUsed=" + templateRouteNumberUsed +
+                ", workOrderStatus='" + workOrderStatus + '\'' +
+                '}';
+    }
 }

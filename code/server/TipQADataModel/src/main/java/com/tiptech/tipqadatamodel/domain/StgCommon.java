@@ -75,4 +75,16 @@ public class StgCommon extends StgBase {
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
     }
+
+    @Override
+    public String toString() {
+        return "StgCommon{" +
+                "id=" + id +
+                ", transactionType='" + transactionType + '\'' +
+                ", hostImportedAt=" + hostImportedAt +
+                ", hostModifiedAt=" + hostModifiedAt +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                '}';
+    }
 }

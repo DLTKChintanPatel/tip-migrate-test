@@ -576,4 +576,9 @@ public final class StringHelper {
         return userHasRequestedAccess;
     }
 
+
+    public static String removeFirstBrTagFromText(String text) {
+        return isNullorEmpty(text) ? "" : text.replaceFirst("<br>", "");
+    }
+
 }

@@ -5916,7 +5916,7 @@ public class CommonCodeMaintService {
         if("C".equals(req.getRadioChoice())) {
             switch(req.getStatus()) {
                 case "W":
-                    sb.append("AND (GT_MASTER.CAL_STATUS <> 'S') \n");
+                    sb.append("AND (GT_MASTER.CAL_STATUS = 'N') \n");
 //                    sb.append("AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "S":
@@ -5937,7 +5937,7 @@ public class CommonCodeMaintService {
         if("P".equals(req.getRadioChoice())) {
             switch(req.getStatus()) {
                 case "W":
-                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS <> 'S') \n");
+                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS = 'N') \n");
 //                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "S":

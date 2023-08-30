@@ -356,4 +356,48 @@ public class StgBomLower extends StgBase {
     public void setLlHostLastModifiedDate(Date llHostLastModifiedDate) {
         this.llHostLastModifiedDate = llHostLastModifiedDate;
     }
+
+    @Override
+    public String toString() {
+        return "StgBomLower{" +
+                "bomLowerId=" + bomLowerId +
+                ", bomUpperId=" + bomUpperId +
+                ", llOrder=" + llOrder +
+                ", llPartNumber='" + llPartNumber + '\'' +
+                ", llPartRev='" + llPartRev + '\'' +
+                ", llQuantity=" + llQuantity +
+                ", llCustCode='" + llCustCode + '\'' +
+                ", llRefDesignator='" + llRefDesignator + '\'' +
+                ", traceBySerialNumber='" + traceBySerialNumber + '\'' +
+                ", traceByLotCode='" + traceByLotCode + '\'' +
+                ", traceByDateCode='" + traceByDateCode + '\'' +
+                ", traceByReceiverNumber='" + traceByReceiverNumber + '\'' +
+                ", llQtyType='" + llQtyType + '\'' +
+                ", llComponentFindNumber='" + llComponentFindNumber + '\'' +
+                ", llComponentLnNumber=" + llComponentLnNumber +
+                ", llComponentType='" + llComponentType + '\'' +
+                ", llComponentRelease='" + llComponentRelease + '\'' +
+                ", llComponentReleaseDate=" + llComponentReleaseDate +
+                ", llComponentBomConfigId='" + llComponentBomConfigId + '\'' +
+                ", llMakeBuy='" + llMakeBuy + '\'' +
+                ", llEffectStartDate=" + llEffectStartDate +
+                ", llEffectEndDate=" + llEffectEndDate +
+                ", traceByUid='" + traceByUid + '\'' +
+                ", traceByHeatCode='" + traceByHeatCode + '\'' +
+                ", traceByWorkOrder='" + traceByWorkOrder + '\'' +
+                ", traceByShelfLife='" + traceByShelfLife + '\'' +
+                ", lifeCycleDuration=" + lifeCycleDuration +
+                ", timeControlledItem='" + timeControlledItem + '\'' +
+                ", softwareRequired='" + softwareRequired + '\'' +
+                ", itemType='" + itemType + '\'' +
+                ", softwareType='" + softwareType + '\'' +
+                ", phantomNextAssembly='" + phantomNextAssembly + '\'' +
+                ", ecpNumber='" + ecpNumber + '\'' +
+                ", llCustMtsn=" + llCustMtsn +
+                ", attachmentGrp=" + attachmentGrp +
+                ", stepOrder=" + stepOrder +
+                ", llSupplyType='" + llSupplyType + '\'' +
+                ", llHostLastModifiedDate=" + llHostLastModifiedDate +
+                '}';
+    }
 }
