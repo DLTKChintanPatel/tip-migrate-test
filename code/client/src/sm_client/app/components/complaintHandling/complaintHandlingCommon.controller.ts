@@ -487,7 +487,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "chsn":         chsn,
             };
 
-            this.complainthandlingservice.unlockCh(params, cleanup);
+            this.complainthandlingservice.unlockCh(params, cleanup).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
     }

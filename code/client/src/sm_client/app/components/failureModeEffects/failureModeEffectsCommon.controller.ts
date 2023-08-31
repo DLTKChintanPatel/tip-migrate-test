@@ -377,7 +377,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "lockSN":       lockSn,
                 "moduleCode":   "FME"
             };
-            this.tipSharedService.angularDataService.unLockRecord(params, cleanup);
+            this.tipSharedService.angularDataService.unLockRecord(params, cleanup).subscribe();
             this.resetRecordLockInformation();
         }
     }

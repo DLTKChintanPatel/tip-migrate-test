@@ -486,7 +486,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "moduleCode":   "NC"
             };
 
-            this.nonconformanceService.unlockNc(params, cleanup);
+            this.nonconformanceService.unlockNc(params, cleanup).subscribe();
             this.domain.lockedNcsn = 0;
         }
     }

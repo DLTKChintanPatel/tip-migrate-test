@@ -774,7 +774,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 "lockSN":       risn,
                 "moduleCode":   "RI"
             };
-           this.receivingInspectionService.unLockRecord( params, cleanup );
+           this.receivingInspectionService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }

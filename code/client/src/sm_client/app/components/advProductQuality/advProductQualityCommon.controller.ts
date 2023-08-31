@@ -761,7 +761,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "lockSN": lockSn,
                 "moduleCode": "APQ"
             };
-            this.tipSharedService.angularDataService.unLockRecord(params, cleanup);
+            this.tipSharedService.angularDataService.unLockRecord(params, cleanup).subscribe(() => {});
             this.resetRecordLockInformation();
         }
     }

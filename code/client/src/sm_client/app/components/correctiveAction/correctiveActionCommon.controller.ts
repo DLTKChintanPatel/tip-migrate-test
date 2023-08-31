@@ -1050,7 +1050,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "lockSN": casn,
                 "moduleCode": "CA"
             };
-            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel);
+            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel).subscribe(() => {});
             this.domain.setSelectedViewOnlyStatus(true);
             this.setReassignButton();
             this.updateLockStatus(0, false);

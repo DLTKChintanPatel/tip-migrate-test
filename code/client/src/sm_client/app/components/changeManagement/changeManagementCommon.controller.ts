@@ -887,7 +887,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "lockSN":       lockSn,
                 "moduleCode":   "CM"
             };
-            this.angularDataService.unLockRecord( params, cleanup );
+            this.angularDataService.unLockRecord( params, cleanup ).subscribe(() => {});
             this.resetRecordLockInformation();
         }
     }

@@ -5016,7 +5016,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "lockSN":       ulsn,
                 "moduleCode":   "SN"
             };
-            this.tipSharedService.angularDataService.unLockRecord( params, cleanup );
+            this.tipSharedService.angularDataService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
