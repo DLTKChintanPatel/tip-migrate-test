@@ -804,7 +804,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
                 this.focusId = element.id as string;
             }
         } else {

@@ -15,7 +15,7 @@ import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 
@@ -412,7 +412,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
 
     newRecord() {
-        if (this.domain && this.domain.traceableBOMLowerRelGridData) {
+        if (this.domain && this.domain.traceableBOMLowerRelGridData && this.isUpperLevelPartNumberActive()) {
             const newRecord = {
                 "snBomLowerPk":               0,
                 "llUlsn":                     this.domain.currentSelectedRecord.ulsn,
@@ -432,6 +432,15 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             this.domain.currentSelectedLowerRecord = newRecord;
             this.dataGrid.getGridInstance().refresh();
             this.changeSelectedRow();
+        }
+    }
+
+    isUpperLevelPartNumberActive(): boolean {
+        if(this.domain.currentSelectedRecord.itemMasterRStatus == 'A') {
+            return true;
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('UPPER_LEVEL_PART_NUMBER_IS_NOT_ACTIVE'), MESSAGE_DIALOG_BOX.OK);
+            return false;
         }
     }
 

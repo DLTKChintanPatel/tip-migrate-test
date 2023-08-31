@@ -1,62 +1,62 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AmTypeCATypeRelationService } from './amTypeCATypeRelation.service';
-import { AmTypeService } from './../amType.service';
-import { AmTypeDomain } from './../amType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { CaTypeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/CaTypeRelationDTO.model';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AmTypeRelations } from "../amTypeRelations.component";
+import { AmTypeCommonController } from "../../amTypeCommon.controller";
+import { PassOrFailCodeRelationService } from "./passOrFailCodeRelation.service";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AmTypeService } from "../../amType.service";
+import { AmTypeDomain } from "../../amType.domain";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { AmPassFailCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/amPassFailCodesRequestDTO.model";
+import { AmPfCodes } from "src/sm_client/app/common/dataservice/domain/amPfCodes.model";
+import { AmTypeToPfCodeRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelListRequestDTO.model";
+import { AmTypeToPfCodeRelDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelDTO.model";
+import { GenericRelationTabUtils } from "src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils";
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { SaveAmTypeToPfCodeRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAmTypeToPfCodeRelRequestDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { AmTypeCommonController } from './../amTypeCommon.controller';
-import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { UpdateAmTypeToCaTypeRequestDTO } from './../../../../common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
-import { CaTypeRequestDTO } from './../../../../common/dataservice/dto/caTypeRequestDTO.model';
-import { AmTypeToCaTypeListRequestDTO } from './../../../../common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
-    selector: 'am-type-ca-type-relation',
-    templateUrl: './amTypeCATypeRelation.html'
+    selector: 'pass-or-fail-code-relation',
+    templateUrl: './passOrFailCodeRelation.html'
 })
-export class AmTypeCATypeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
-    RelationTabInterface<CaTypeRelationDTO, AmTypeDomain, AmTypeCATypeRelationService> {
 
-    domain: AmTypeDomain;
-    relationService: AmTypeCATypeRelationService;
+export class PassOrFailCodeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
+        RelationTabInterface<AmTypeToPfCodeRelDTO, AmTypeDomain, PassOrFailCodeRelationService>  {
+    relationService: PassOrFailCodeRelationService;
     selectedRelationIndex: number;
-    selectedRelation: CaTypeRelationDTO;
-    selectedRelationOriginalData: CaTypeRelationDTO;
+    selectedRelation: any;
+    selectedRelationOriginalData: any;
     relationIsScreenReadOnly: boolean;
     isCreatingNewRelation: boolean;
     disableDeleteButton: boolean;
     selectMultipleRelation: boolean;
-    gridData: CaTypeRelationDTO[];
+    gridData: AmTypeToPfCodeRelDTO[];
     gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CaTypeRelationDTO>;
+    gridConfig: TipGridConfig<any>;
     gridContainer: string;
     gridContainerGenericName: string;
-    caTypeList: CaType[];
-    @ViewChild("amTypeCATypeRelationGrid") dataGrid: GridComponent;
+    @ViewChild("passOrFailCodeRelationGrid") dataGrid: GridComponent;
+    passOrFailCodeList: AmPfCodes[];
 
-    constructor(relationService: AmTypeCATypeRelationService, amTypeDomain: AmTypeDomain,
-        AmTypeService: AmTypeService, tipSharedService: TipSharedService) {
-        super("amTypeCATypeRelation", amTypeDomain, tipSharedService, AmTypeService);
+    constructor(relationService: PassOrFailCodeRelationService, private doamin: AmTypeDomain, AmTypeService: AmTypeService, tipSharedService: TipSharedService) {
+        super("passOrFailCodeRelation", doamin, tipSharedService, AmTypeService);
         this.relationService = relationService;
-        this.domain = amTypeDomain;
     }
 
-    ngOnInit(): void {
+    ngOnInit() {
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_CA_TYPE_REL_GRID_CONTAINER;
-        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_CA_TYPE_REL_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_TO_PASS_OR_FAIL_CODE_REL_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_TO_PASS_OR_FAIL_CODE_REL_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -79,8 +79,8 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         this.loadGridData();
     }
 
-    ngOnDestroy(): void {
-        super.onDestroy();
+    ngOnDestroy() {
+		super.onDestroy();
     }
 
     setEditingAccess() {
@@ -92,36 +92,37 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
     }
 
     loadGridData() {
-        this.loadCaTypeList();
-        const params: AmTypeToCaTypeListRequestDTO = {
+        this.loadAmPassFailCodeList().then(() => {
+            this.getAmTypeToPfCodeRelList();
+        });
+    }
+
+    getAmTypeToPfCodeRelList() {
+        let params: AmTypeToPfCodeRelListRequestDTO = {
             "amType":       this.domain.currentSelectedRecord.auditTypeCode,
             "businessUnit": this.userData.businessUnit
         };
-        this.relationService.getAmTypeToCaTypeList(params).subscribe(data => {
+        this.relationService.getAmTypeToPfCodeRelList(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.caTypeList != null) {
-                    this.gridData = data.caTypeList;
-                } else {
-                    this.gridData = [];
-                }
+                this.gridData = data.amTypeToPfCodeRelList != null ? data.amTypeToPfCodeRelList : [];
             }
         });
     }
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRelationDTO,
-            AmTypeDomain, AmTypeCATypeRelationService>(this, gridColumns, this.domain);
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<AmTypeToPfCodeRelDTO,
+            AmTypeDomain, PassOrFailCodeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
-                e.component.columnOption("caType", "allowEditing", false);
+                e.component.columnOption("pfCode", "allowEditing", false);
             } else {
                 this.disableDeleteButton = false;
-                e.component.columnOption("caType", "allowEditing", true);
+                e.component.columnOption("pfCode", "allowEditing", true);
             }
             if (this.domain.relationDataEdited == false) {
                 if (e.data) {
@@ -133,10 +134,10 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == 'caType') {
+            if (e.parentType == 'dataRow' && e.dataField == 'pfCode') {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
-                    e.row.data.caType = args.value;
+                    e.row.data.pfCode = args.value;
                     this.domain.relationDataEdited = true;
                 };
             }
@@ -148,13 +149,13 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         return gridConfig;
     }
 
-    loadCaTypeList() {
-        const params: CaTypeRequestDTO = {
+    loadAmPassFailCodeList() {
+        let params: AmPassFailCodesRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return this.relationService.getCATypeList(params).subscribe(data => {
-            if (data.caTypeList) {
-                this.caTypeList = data.caTypeList;
+        return firstValueFrom(this.relationService.getAmPassFailCodes(params)).then(data => {
+            if (data.amPfCodes) {
+                this.passOrFailCodeList = data.amPfCodes;
             }
         });
     }
@@ -163,9 +164,9 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "amTypeCaTypeRelPk": 0,
+            "amTypeToPfCodeRelPk": 0,
             "amType":            this.domain.currentSelectedRecord.auditTypeCode,
-            "caType":            '',
+            "pfCode":            '',
             "description":       '',
             "businessUnit":      this.userData.businessUnit
         };
@@ -194,17 +195,17 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
     }
 
     saveRelationChanges() {
-        let params: UpdateAmTypeToCaTypeRequestDTO = {
-            "caType":       this.selectedRelation,
+        let params: SaveAmTypeToPfCodeRelRequestDTO = {
+            "amTypeToPfCodeRelDTO":       this.selectedRelation,
             "auditType":    this.domain.currentSelectedRecord.auditTypeCode,
             "businessUnit": this.userData.businessUnit,
-            "isDeleting":   false
+            "deleting":   false
         };
-        return this.relationService.saveAmTypeToCaTypeRel(params).subscribe(data => {
+        return this.relationService.saveAmTypeToPfCodeRel(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.gridData = data.caTypeList;
+                this.gridData = data.amTypeToPfCodeRelList;
                 this.isCreatingNewRelation = false;
                 this.domain.relationDataEdited = false;
             }
@@ -220,13 +221,13 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
     }
 
     deleteRelation() {
-        let params: UpdateAmTypeToCaTypeRequestDTO = {
-            "caType":       this.selectedRelation,
+        let params: SaveAmTypeToPfCodeRelRequestDTO = {
+            "amTypeToPfCodeRelDTO":       this.selectedRelation,
             "auditType":    this.domain.currentSelectedRecord.auditTypeCode,
             "businessUnit": this.userData.businessUnit,
-            "isDeleting":   true
+            "deleting":   true
         };
-        this.relationService.saveAmTypeToCaTypeRel(params).subscribe(data => {
+        this.relationService.saveAmTypeToPfCodeRel(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -282,4 +283,4 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         }
         return doLogout;
     }
-}
+} 

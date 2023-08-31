@@ -753,6 +753,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
         showModal('#physicalAccountabilityConfirmation');
     }
 
+    updateSelectedRowPhysAcctStatus() {
+        this.domain.allSelectedListRows.forEach(element => {
+            element.checkedStatus = (this.physAcctStatus == 'U') ? 'O' : this.physAcctStatus;
+        })
+    }
+
     massUpdatePhysAcct(): void {
         let status = this.physAcctStatus;
         let rows = this.ncListGrid.getGridInstance().getSelectedRowsData();
@@ -775,7 +781,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
+                    } else if (data.data) {
+                        this.updateSelectedRowPhysAcctStatus();
+                        this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                    } else {
                         this.emptyHeaderInfo();
                         //clear past selected
                         this.domain.selectedListRow = null;

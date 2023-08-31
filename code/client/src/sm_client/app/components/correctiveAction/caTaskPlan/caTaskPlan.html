@@ -73,7 +73,7 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly" (click)="saveAndNavBack()">{{vari[0].SAVE_CLOSE}}</button>
+                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!gridCanEdit || screenReadOnly" (click)="saveAndNavBack()">{{vari[0].SAVE_CLOSE}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>

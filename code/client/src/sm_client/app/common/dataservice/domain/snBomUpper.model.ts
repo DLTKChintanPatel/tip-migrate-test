@@ -24,4 +24,5 @@ export interface SnBomUpper extends DomainBase {
     partDesc?: string;
     externallyManaged?: string;
     partCriticalityCode?: string;
+    itemMasterRStatus?: string;
 }
