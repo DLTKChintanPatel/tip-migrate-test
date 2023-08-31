@@ -71,6 +71,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private long customerseats;
     private long supplierseats;
     private boolean cm;
+    private boolean iD365;
 
 
     public boolean isViewonlylicense() {
@@ -475,6 +476,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setCm(boolean cm) {
         this.cm = cm;
+    }
+
+    public boolean isiD365() {
+        return iD365;
+    }
+
+    public void setiD365(boolean iD365) {
+        this.iD365 = iD365;
     }
 
 }

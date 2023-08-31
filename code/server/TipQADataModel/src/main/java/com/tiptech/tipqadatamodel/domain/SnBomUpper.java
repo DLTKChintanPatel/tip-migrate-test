@@ -48,6 +48,7 @@ public class SnBomUpper  extends DomainBase {
      private String partDesc;
      private String externallyManaged;
      private String partCriticalityCode;
+     private String itemMasterRStatus;
 
     public SnBomUpper() {
     }
@@ -269,6 +270,14 @@ public class SnBomUpper  extends DomainBase {
 
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getItemMasterRStatus() {
+        return itemMasterRStatus;
+    }
+
+    public void setItemMasterRStatus(String itemMasterRStatus) {
+        this.itemMasterRStatus = itemMasterRStatus;
     }
 
 

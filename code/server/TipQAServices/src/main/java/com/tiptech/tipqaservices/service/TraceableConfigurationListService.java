@@ -2857,6 +2857,10 @@ public class TraceableConfigurationListService {
                     upper.setPartDesc(upperItem.getPartDesc());
                     upper.setExternallyManaged(upperItem.getExternallyManaged());
                     upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+                    upper.setItemMasterRStatus(upperItem.getRStatus());
+                } else {
+                    String rStatus = "I";
+                    upper.setItemMasterRStatus(rStatus);
                 }
                 response.setUpperLevel(upper);
                 List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), upper.getBusinessUnit());
