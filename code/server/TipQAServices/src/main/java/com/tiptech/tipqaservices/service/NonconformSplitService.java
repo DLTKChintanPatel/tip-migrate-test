@@ -38,6 +38,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -273,11 +274,36 @@ public class NonconformSplitService {
         return result;
     }
     
-    private void updateRiTransact(Session session, long newNcsn, String busUnit, long transSn) {
+    private void updateRiTransact(Session session, long newNcsn, String busUnit, long transSn, BigDecimal newNcQty) throws Exception {
         if(transSn > 0) {
             RiTransact res = riTransactDAO.getRiTransactByTransactSn(session, busUnit, transSn);
-            res.setRiNcsn(newNcsn);
-            riTransactDAO.saveRiTransact(session, res);
+            if (res != null && res.getQtySn() != null) {
+                BigDecimal remainingQty = res.getQtySn().subtract(newNcQty);
+                res.setQtySn(remainingQty);
+                riTransactDAO.saveRiTransact(session, res);
+
+                // new row in RI for split NC
+                RiTransact rTransNew = new RiTransact();
+                String[] excludedProperties = {"riTransactPk", "qtySn", "riTransactSn", "dateTransact"};
+                BeanUtils.copyProperties(res, rTransNew, excludedProperties);
+                rTransNew.setRiTransactPk(0);
+                rTransNew.setRiTransactSn(0);
+                rTransNew.setQtySn(newNcQty);
+                rTransNew.setDateTransact(dateUtils.getCurrentUTCDate());
+                rTransNew.setRevision(1);
+                rTransNew.setRiNcsn(newNcsn);
+                riTransactDAO.saveRiTransact(session, rTransNew);
+
+                // update MOD_LINK_TRANSACT_SN in NC_SERIAL_MASTER for new NC record.
+                long modLinkTransactSn = rTransNew.getRiTransactSn();
+                List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(session, newNcsn, busUnit);
+                NcSerialMaster ncSerialMaster = null;
+                if (ncSerialMasterList.size()>0) {
+                    ncSerialMaster = ncSerialMasterList.get(0);
+                    ncSerialMaster.setModLinkTransactSn(modLinkTransactSn);
+                    nonconformanceDAO.writeNcSerialMaster(session, ncSerialMaster, false);
+                }
+            }
         }
     }
     
@@ -446,11 +472,10 @@ public class NonconformSplitService {
             nonconformanceDAO.writeNcSerialMaster(session, newSm, true);
             smList.add(newSm);
             oldNewSm.put(origSm.getNcTransactSn(), newSm.getNcTransactSn());
-            
             if(origSm.getModLinkFrom() != null) {
                 switch(origSm.getModLinkFrom()) {
                     case "RI":
-                        updateRiTransact(session, nc.getNcsn(), busUnit, origSm.getModLinkTransactSn());
+                        updateRiTransact(session, nc.getNcsn(), busUnit, origSm.getModLinkTransactSn(), nc.getNcQtyNc());
                         break;
                     case "IP":
                         updateIpTransact(session, nc.getNcsn(), busUnit, origSm.getModLinkTransactSn());
