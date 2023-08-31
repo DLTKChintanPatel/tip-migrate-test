@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -89,6 +90,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     
     @Autowired
     StgProjectDAO stgProjectDAO;
+
+    @Autowired
+    StgWorkCenterDAO stgWorkCenterDAO;
     
     @Autowired
     UtilService utilService;
@@ -1605,29 +1609,61 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     public Boolean processWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
-                return false;
-            }
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_CENTER", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            D365RestService restService = getD365RestService(agentInfo);
+            String workCenterUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORK_CENTER, lastRan, agentInfo);
+//            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+//            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+//                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
+//                return false;
+//            }
 
-            SessionFactory sessionFactoryDel = null;
+            try {
+                ArrayNode hostWorkCenters = getHostRecords(restService, workCenterUrl, interfaceAgentLogDTO);
+                Map<String, StgWorkCenter> hostWorkCenterList = new HashMap<>();
 
-            if(!isNull(sessionFactoryDel)) {
-                try{
-                    ObjectMapper objectMapper = new ObjectMapper();
-                    JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
-                    // API: https://ttdev1d551cfaac00caa36devaos.axcloud.dynamics.com/data/TTResources
-                    StgWorkCenter stgWorkCenter = interfaceD365ViewsToTipQaDAO.populateWorkCenterFromJSON(itemJson, agentInfo);
-                } finally {
-                    // TODO
+                for (JsonNode workCenterObject : hostWorkCenters) {
+                    String workCenterId = workCenterObject.get("WrkCtrId").asText();
+                    if (!hostWorkCenterList.containsKey(workCenterId)) {
+                        StgWorkCenter stgWorkCenter = new StgWorkCenter();
+                        hostWorkCenterList.put(workCenterId, stgWorkCenter);
+                    }
+                    StgWorkCenter stgWorkCenter = interfaceD365ViewsToTipQaDAO.populateWorkCenterFromJSON(workCenterObject, hostWorkCenterList.get(workCenterId), agentInfo);
+                    hostWorkCenterList.put(workCenterId, stgWorkCenter);
                 }
+
+                List<StgWorkCenter> sortedHostWorkCenterList = hostWorkCenterList.entrySet().stream()
+                                                                    .sorted(Map.Entry.comparingByValue(compareFunctionForWorkCenterAgent()))
+                                                                    .map(item->item.getValue()).collect(Collectors.toList());
+
+                for(StgWorkCenter stgWorkCenter: sortedHostWorkCenterList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
+                    // stgWorkCenter.setUseProjMrbAppr("F");
+                    stgWorkCenter.setHostLastImportDate(hostLastImportDate);
+
+                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Center record: " + stgWorkCenter.getWorkCenter());
+                    response = stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+
+                    Date hostRecordDate = stgWorkCenter.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processWorkCenter", interfaceAgentLogDTO);
@@ -1635,6 +1671,18 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             completeAgentLogForAgent("Work Center", interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private Comparator<StgWorkCenter> compareFunctionForWorkCenterAgent() {
+        Comparator<StgWorkCenter> comparator = new Comparator<StgWorkCenter>() {
+            @Override
+            public int compare(StgWorkCenter appr1, StgWorkCenter appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate() , appr2.getHostLastModifiedDate());
+                return comparison;
+            }
+        };
+
+        return comparator;
     }
 
     @Override
