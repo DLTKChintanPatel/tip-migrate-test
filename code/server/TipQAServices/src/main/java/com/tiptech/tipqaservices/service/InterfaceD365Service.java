@@ -10,9 +10,6 @@ import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-
 @Service(value="InterfaceD365Service")
 @Scope("singleton")
 public class InterfaceD365Service extends InterfaceERPService {
@@ -20,24 +17,25 @@ public class InterfaceD365Service extends InterfaceERPService {
     public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     public SimpleDateFormat timeStampFormatterForHost = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
     public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
-    
+    private final String OUT_BOUND_STRING_PREFIX = "api/services";
+
     public D365RestService getD365RestService(AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = new D365RestService();
-        
+
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-        
+
         String url = interfaceProfile.getDbConnUrl();
 
         restService.addAuthentication(interfaceProfile.getErpPropertiesString(), url);
         restService.setHttpServer(url); //D365 connection URL is set as DbConnUrl in database
         return restService;
     }
-    
+
     public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo) {
         String url = getUrlForD365Agent(agentName, agentInfo);
         return url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
     }
-    
+
     private String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
         D365AgentServiceName d365AgentServiceName = new D365AgentServiceName();
         String agentUrl = "";
@@ -87,8 +85,11 @@ public class InterfaceD365Service extends InterfaceERPService {
             case REPAIR_ORDER:
                 agentUrl = d365AgentServiceName.repairOrder + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %repairOrderType% and Aedat eq datetime'%lastRanDate%' &";
                 break;
-            case RCEIVER_OUT:
-                agentUrl = d365AgentServiceName.receiverOut + "?sap-client=%SAP_CLIENT_ID%";
+            case RECEIVER_OUT_CREATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.receiverOutCreate;
+                break;
+            case RECEIVER_OUT_UPDATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.receiverOutUpdate;
                 break;
             case WORK_ORDER_BOM:
                 agentUrl = d365AgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
@@ -107,11 +108,11 @@ public class InterfaceD365Service extends InterfaceERPService {
             default:
                 break;
         }
-        
+
 //        if(agentUrl.endsWith("&")) {
 //            agentUrl = agentUrl + "$format=json";
 //        }
         return agentUrl;
     }
-    
+
 }

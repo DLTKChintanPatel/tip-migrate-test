@@ -1442,6 +1442,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     
                     agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Project record: " + stgProject.getProject());
+                    
                     response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logDTO.getLogs());
                     
                     Date hostRecordDate = stgProject.getHostLastModifiedDate();
@@ -1464,11 +1465,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     private StgProject populateProjectFromJSON (JsonNode projectObject, StgProject stgProject, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
         if (EnumTypes.D365_AGENT_TABLE.PROJECT.equals(agentName)) {
             stgProject.setProject(projectObject.get("ProjId").asText());
-            stgProject.setProject(projectObject.get("Name").asText());
+            stgProject.setProjectDesc(projectObject.get("Name").asText());
             stgProject.setContract(projectObject.get("ProjInvoiceProjId").asText());
         } else {
             stgProject.setTaskNumber(projectObject.get("WBSID").asText());
             stgProject.setTaskName(projectObject.get("TaskName").asText());
+            stgProject.setTaskId(projectObject.get("TaskId").asLong());
             stgProject.setHostLastImportDate(getDateObjectFromHostRecord(projectObject.get("CreatDateTime")));
             stgProject.setHostOrganization(projectObject.get("dataAreaId").asText());
             stgProject.setHostLastModifiedDate(getDateObjectFromHostRecord(projectObject.get("ModifiDateTime")));
