@@ -80,21 +80,21 @@ public class CalineCaCo  extends DomainBase {
 
     // Constructor for SQL Native Query Objects
     public CalineCaCo(Object[] object) {
-        this.setCasn(((BigDecimal)object[0]).longValue());
+        this.setCasn(object[0] != null ? ((BigDecimal)object[0]).longValue() : null);
         this.setCaLetter((String)object[1]);
         this.setCauseCode((String)object[2]);
-        this.setCauseMtsn((Long)object[3]);
+        this.setCauseMtsn(object[3] != null ? ((BigDecimal)object[3]).longValue() : null);
         this.setCorrectCode((String)object[4]);
-        this.setCorrectMtsn((Long)object[5]);
+        this.setCorrectMtsn(object[5] != null ? ((BigDecimal)object[5]).longValue() : null);
         this.setRevisedBy((String)object[6]);
         this.setRevisedDate((Date)object[7]);
         this.setPopupComplete((String)object[8]);
-        this.setPreventMtsn(((BigDecimal)object[9]).longValue());
-        this.setAttachGrpCause(((BigDecimal)object[10]).longValue());
-        this.setAttachGrpCa(((BigDecimal)object[11]).longValue());
-        this.setAttachGrpPa(((BigDecimal)object[12]).longValue());
+        this.setPreventMtsn(object[9] != null ? ((BigDecimal)object[9]).longValue() : null);
+        this.setAttachGrpCause(object[10] != null ? ((BigDecimal)object[10]).longValue() : null);
+        this.setAttachGrpCa(object[11] != null ? ((BigDecimal)object[11]).longValue() : null);
+        this.setAttachGrpPa(object[12] != null ? ((BigDecimal)object[12]).longValue() : null);
         this.setBusinessUnit((String)object[13]);
-        this.setRevision(((BigDecimal)object[14]).longValue());
+        this.setRevision(object[14] != null ? ((BigDecimal)object[14]).longValue() : null);
         this.setIsCauseTextRevised((String)object[15]);
         this.setIsCaTextRevised((String)object[16]);
         this.setIsPreventTextRevised((String)object[17]);
@@ -119,7 +119,7 @@ public class CalineCaCo  extends DomainBase {
         this.setCostOfQuality((BigDecimal)object[36]);
         this.setHumanFactorCategory((String)object[37]);
         this.setHumanFactorContribution((String)object[38]);
-        this.setCalineCaCoPk(((BigDecimal)object[39]).longValue());
+        this.setCalineCaCoPk(object[39] != null ? ((BigDecimal)object[39]).longValue() : null);
         this.setSubtierSupplier((String)object[40]);
     }
 
