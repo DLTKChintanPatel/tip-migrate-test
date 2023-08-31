@@ -3288,7 +3288,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             sb.append("AND (CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom ) ");
         }
         if (request.getDateTo() != null) {
-            sb.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :dateTo) ");
+            sb.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT <= :dateTo) ");
         }
         if(StringUtils.isNotEmpty(request.getChnumber())) {
             sb.append("AND (CH_IDENTIFICATION.CHNUMBER = :chnumber) ");

@@ -188,6 +188,9 @@ public class TipQALicense {
     @JsonProperty("CM")
     public boolean cm;
 
+    @JsonProperty("ID365")
+    public boolean iD365;
+
     public TipQALicense() {
     }
 
