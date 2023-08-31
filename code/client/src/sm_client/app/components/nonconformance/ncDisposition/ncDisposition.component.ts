@@ -1847,6 +1847,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.openPopup67();
                 }
 
+                if(data.viewLetterList) {
+                    this.domain.ncData.viewLetterList = data.viewLetterList;
+                }
+
                 this.setCustomElementsReadOnlyLogic(!data.ncLineDList || data.ncLineDList.length == 0);
                 let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineDList);
 
@@ -2373,6 +2377,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 this.domain.isNcCreateInit = true;
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                                this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord =  lodash.clone(this.ncRecord);
+                                this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkFrom = "NC";
+                                this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkSn = this.ncRecord.ncsn;
                                 this.domain.parentNcData = lodash.cloneDeep(this.ncRecord);
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
@@ -2525,6 +2532,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcCreateInit = true;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                    this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord =  lodash.clone(this.ncRecord);
+                    this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkFrom = "NC";
+                    this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkSn = this.ncRecord.ncsn;
                     this.domain.parentNcData = lodash.cloneDeep(this.ncRecord);
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;

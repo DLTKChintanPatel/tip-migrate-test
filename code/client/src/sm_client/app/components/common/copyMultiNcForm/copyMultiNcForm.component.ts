@@ -286,6 +286,9 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);
                     } else {
+                        data.ncTypeList = data.ncTypeList.filter(ncType => {
+                            return ncType.appliesToMultipleNc === "T";
+                        });
                         this.domain.typeCodeList = data.ncTypeList;
                         this.typeCodeList = data.ncTypeList;
                     }
@@ -734,7 +737,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         return params;
     }
 
-    saveToListCheck() {
+    saveToListCheck(event, displayName, tabName) {
         $log.info("saveToListCheck");
         if (!this.localValidate()) {
             return;
@@ -769,6 +772,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 this.refreshCmnfGrid();
             }
         });
+        openTabFunction(event, displayName, tabName);
     }
 
     saveToList() {

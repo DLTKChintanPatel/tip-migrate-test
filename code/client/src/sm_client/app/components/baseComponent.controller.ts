@@ -1906,6 +1906,14 @@ class BaseComponentController {
         return canEdit;
     }
 
+    validateUnAuthorizedAccessByAccessType(accessType: string, errorMsg?: string) {  
+        if (accessType == "N") {
+            this.navigateToUnAuthorizedState(errorMsg);
+            return false;
+        }
+        return true;
+    }
+
 }
 
 export default BaseComponentController;
