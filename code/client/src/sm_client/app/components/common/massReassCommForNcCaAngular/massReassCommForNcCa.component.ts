@@ -230,8 +230,11 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.isFromDefault = false;
     }
 
-    setAssignToValue(reassignParams: ReassignParams) {
-        let assignedToValue = reassignParams.newWhoResp;
+    reassigneeFindFormClickOk(reassignParams: ReassignParams) {
+        this.setAssignToValue(reassignParams?.newWhoResp);
+    }
+
+    setAssignToValue(assignedToValue: string) {
         if (!this.isFromDefault) {
             if (this.moduleType == "NC") {
                 this.gridKey.ncWhoResp = assignedToValue;
