@@ -509,7 +509,6 @@ public class LicenseService {
         licenseResponseDTO.setiSAP(licenseInfo.hasISAPLicense());
         licenseResponseDTO.setiInfor(licenseInfo.hasIInforLicense());
         licenseResponseDTO.setiGeneric(licenseInfo.hasIGenericLicense());
-        licenseResponseDTO.setiD365(licenseInfo.hasID365License());
         licenseResponseDTO.setViewonlylicense(licenseInfo.hasViewOnlyLicense());
         licenseResponseDTO.setSupplierlicense(licenseInfo.hasSupplierLicense());
         licenseResponseDTO.setCustomerlicense(licenseInfo.hasCustomerLicense());
