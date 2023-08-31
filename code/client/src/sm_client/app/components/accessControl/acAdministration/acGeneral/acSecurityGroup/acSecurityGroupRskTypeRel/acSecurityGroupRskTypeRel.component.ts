@@ -77,6 +77,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             if (self.domain.currentSelectedRecord.securityGroup) {
                 self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
+                this.changeAccessType();
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -261,7 +262,14 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
             } else if (index == self.selectedRelationIndex) {
                 self.oldRecord.gsecToRskTypePk = e.data.gsecToRskTypePk;
             }
+
+            if( this.domain.currentSelectedRecord.allowDenyRskType == 'D') {
+                if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose') {
+                     e.cancel = true;
+                } 
+            }
         };
+
 
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == "rskType") {
@@ -403,5 +411,32 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
+
+    changeAccessType() {
+        if(this.domain.currentSelectedRecord.allowDenyRskType == 'D') {
+            this.secGrpToRskTypeRelationGridData.forEach(row => {
+                row.allowCreate = 'F';
+                row.allowClose = 'F';
+                row.allowView = 'F';   
+                row.allowEdit = 'F'; 
+            });
+        
+            let params:SecGrpToRskTypeRelSaveRequestDTO = {
+                "secGrpToRskTypeRelList": this.secGrpToRskTypeRelationGridData,
+                "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
+                "businessUnit":           this.userData.businessUnit
+            };
+
+            this.acSecurityGroupRskTypeRelService.updateSecGrpToRskTypeRel(params).subscribe(data => {
+                if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.secGrpToRskTypeRelationGridData = data.securityGrpToRskTypeRelList;
+                    this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.secGrpToRskTypeRelationGridData);
+                    this.secGrpToRskTypeGridComponent.getGridInstance().refresh();
+                }
+            });
+        } 
+    }   
 }
 

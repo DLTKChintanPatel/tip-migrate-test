@@ -16,6 +16,8 @@ import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupCmTypeRelService } from "./acSecurityGroupCmTypeRel.service";
+import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
+import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getActiveTypeListRequestDTO.model";
 
 @Component({
     selector: 'ac-security-group-cm-type-rel',
@@ -102,7 +104,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     }
 
     loadSecGrpToCmTypeRelationGridData() {
-        let params = {
+        let params: SecGrpRelListRequestDTO = {
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
@@ -121,7 +123,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     addSecurityGroupRelation() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
-        let params = {
+        let params: SecGrpToCmTypeRelDTO = {
             "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
             "businessUnit":    this.userData.businessUnit,
             "denyCreate":      "T",
@@ -274,28 +276,44 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
                 };
             }
             if (e.dataField == "allowCreate") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.allowCreate = args.value == true ? 'T' : 'F';
-                    self.dataModified(true, false);
-                };
+                if(self.domain.currentSelectedRecord.allowDenyCmType && self.domain.currentSelectedRecord.allowDenyCmType=='D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                        self.dataModified(true, false);
+                    };
+                }
             }
             if (e.dataField == "allowEdit") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.allowEdit = args.value == true ? 'T' : 'F';
-                    self.dataModified(true, false);
-                };
+                if(self.domain.currentSelectedRecord.allowDenyCmType && self.domain.currentSelectedRecord.allowDenyCmType=='D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                        self.dataModified(true, false);
+                    };
+                }
             }
             if (e.dataField == "allowView") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.allowView = args.value == true ? 'T' : 'F';
-                    self.dataModified(true, false);
-                };
+                if(self.domain.currentSelectedRecord.allowDenyCmType && self.domain.currentSelectedRecord.allowDenyCmType=='D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.allowView = args.value == true ? 'T' : 'F';
+                        self.dataModified(true, false);
+                    };
+                }
             }
             if ( e.dataField == "allowClose" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data.allowClose = args.value == true ? 'T' : 'F';
-                    self.dataModified(true, false);
-                };
+                if(self.domain.currentSelectedRecord.allowDenyCmType && self.domain.currentSelectedRecord.allowDenyCmType=='D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        e.row.data.allowClose = args.value == true ? 'T' : 'F';
+                        self.dataModified(true, false);
+                    };
+                }
             }
         };
 
@@ -387,7 +405,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     }
 
     getCmTypeList() {
-        let params = {
+        let params: GetActiveTypeListRequestDTO = {
             "typeIdentifier": "CmType",
             "businessUnit":   this.userData.businessUnit
         };

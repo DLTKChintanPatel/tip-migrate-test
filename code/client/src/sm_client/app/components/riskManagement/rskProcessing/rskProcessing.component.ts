@@ -667,7 +667,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     disableTaskPlanButton(): boolean {
-        if (this.rskRecord == null || this.rskRecord.rskStatus == 'NEW' || this.rskRecord.rskStatus == 'WA') {
+        if (this.rskRecord == null) {
             return true;
         }
         return false;
