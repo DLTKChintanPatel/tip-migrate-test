@@ -109,7 +109,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                     logger.debug("Receiver Out Record :");
                     logger.debug(receiverOutJson.toString());
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
-                    String url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_OUT_CREATE, null, agentInfo);
+                    String url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_OUT_CREATE,  agentInfo);
                     Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
                     gHostTransDisp.setTranstat(responseStatus.getLeft());
                     errorMsg = responseStatus.getRight();
@@ -163,7 +163,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("Serial_Num" , convertToString(gHostTransDisp.getSerialNum()));
         gHostTransJSONObject.put("Lot_Code" , convertToString(gHostTransDisp.getLotCode()));
-        gHostTransJSONObject.put("Shelf_Expiry" , convertToString(dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? "" : gHostTransDisp.getShelfLifeExpire())));
+        gHostTransJSONObject.put("Shelf_Expiry" , gHostTransDisp.getShelfLifeExpire() == null ? null : dateFormatter.format( gHostTransDisp.getShelfLifeExpire()));
         return JsonHelper.mergeJSON(gHostTransJSONObject, receiverFinalObj);
     }
 
@@ -197,7 +197,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
     }
     private JsonNode prepareGHostTransRequestBodyForReceiverOut(GHostTrans gHostTrans) {
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
-        gHostTransJSONObject.put("Order_Number" , convertToString(gHostTrans.getHostOrderNumber()));
+        gHostTransJSONObject.put("Order_Number" , convertToString(gHostTrans.getQaOrderNumber()));
         gHostTransJSONObject.put("Warehouse" , convertToString(gHostTrans.getWarehouse()));
         gHostTransJSONObject.put("DataAreaID" , convertToString(gHostTrans.getHostOrganization()));
         gHostTransJSONObject.put("Line_Number" , convertToString(gHostTrans.getLineNumber() == null ? "" : gHostTrans.getLineNumber().toString()));
@@ -217,21 +217,25 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
         return gHostTransJSONObject;
     }
 
+    String getFormattedRequestBody(String requestBody) {
+        return "{ " +
+                "\"_request\" : " +
+                    requestBody +
+                " }";
+
+    }
     private Pair<String, String> sendPostRequestForOutboundAgents(D365RestService restService, String url, JsonNode jsonNode, InterfaceAgentLogDTO logDTO) throws Exception{
         String STATUS_KEY = "Status";
         String MESSAGE_KEY = "Msg";
         String responseStatus = null;
         String errorMessage = null;
         try {
-            ResponseEntity<String> restResponse = restService.post(url, jsonNode.toString());
-            JsonNode response = objectMapper.readTree(restResponse.getBody()).get("d");
-            if(!response.has(STATUS_KEY)) {
-                STATUS_KEY = STATUS_KEY.toUpperCase();
-                MESSAGE_KEY = MESSAGE_KEY.toUpperCase();
-            }
-            responseStatus = response.get(MESSAGE_KEY).asText();
-            if(!"S".equals(responseStatus)) {
-                errorMessage = response.get(STATUS_KEY).asText();
+            String requestBody = getFormattedRequestBody(jsonNode.toString());
+            ResponseEntity<String> restResponse = restService.post(url, requestBody);
+            int statusCode = restResponse.getStatusCodeValue();
+            if(statusCode != 200) {
+                JsonNode message = objectMapper.readTree(restResponse.getBody()).get("Message");
+                errorMessage = message != null ? message.asText(): "";
             } else {
                 responseStatus = "C";
             }
