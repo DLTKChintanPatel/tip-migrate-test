@@ -294,7 +294,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             e.data.supplierNumber = this.domain.currentSupplierNumber;
             e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.component.columnOption("partNumber", "allowEditing", true);
-            if (this.hostOrganizationList.length == 1) {
+            if (this.userData.businessUnitObj.hostOrganizationAslEnabled == "T" && this.userData.businessUnitObj.hostOrganizationAslDefault) {
+                e.data.hostOrganization = this.userData.businessUnitObj.hostOrganizationAslDefault;
+            } else if (this.hostOrganizationList.length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList[0].name;
                 e.component.columnOption("hostOrganization", "allowEditing", false);
             }
