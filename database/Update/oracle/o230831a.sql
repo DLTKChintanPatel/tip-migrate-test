@@ -14,7 +14,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o999999a';
+  filename := 'o230831a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -50,6 +50,27 @@ BEGIN
 
     Execute Immediate
 	  'ALTER TABLE STG_ROUTE_CODE MODIFY ROUTE_CODE VARCHAR2(50 CHAR) NOT NULL';
+
+    Execute Immediate
+	  'ALTER TABLE STG_WORK_ORDER_ROUTE_HEADER MODIFY TEMPLATE_ROUTE_CODE_USED VARCHAR2(50 CHAR) NULL';
+
+    Execute Immediate
+	  'ALTER TABLE G_ITEM_MASTER MODIFY ROUTE_CODE_SN VARCHAR2(50 CHAR) NULL';
+
+    Execute Immediate
+	  'ALTER TABLE G_ROUTE_CODE MODIFY ORIG_ROUTE_CODE VARCHAR2(50 CHAR) NULL';
+
+    Execute Immediate
+	  'ALTER TABLE G_WORK_ORDERS_AUDIT MODIFY TEMPLATE_ROUTE_CODE_USED VARCHAR2(50 CHAR) NULL';
+
+    Execute Immediate
+	  'ALTER TABLE RI_PO_LINE_ITEM MODIFY ROUTE_CODE_SN VARCHAR2(50 CHAR) NULL';
+
+    Execute Immediate
+	  'ALTER TABLE RI_PO_LINE_ITEM_AUDIT MODIFY ROUTE_CODE_SN VARCHAR2(50 CHAR) NULL';
+
+    Execute Immediate
+	  'ALTER TABLE G_WORK_ORDERS MODIFY TEMPLATE_ROUTE_CODE_USED VARCHAR2(50 CHAR) NULL';
 	  	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
