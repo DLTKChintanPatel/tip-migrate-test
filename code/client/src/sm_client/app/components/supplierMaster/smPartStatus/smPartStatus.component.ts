@@ -238,10 +238,10 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
             this.buRecord = data.buRecord;
-            if (this.buRecord.hostOrganizationAslDefault) {
-                this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
-            }
             if (this.buRecord.hostOrganizationAslEnabled == 'T' && this.buRecord.hostOrganizationAslList) {
+                if (this.buRecord.hostOrganizationAslDefault) {
+                    this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
+                }
                 let secondary: string[] = this.buRecord.hostOrganizationAslList.split(";");
                 let new_arr: any[] = [];
                 for (let name of secondary) {
@@ -329,9 +329,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                         e.cancel = false;
                         e.key.partNumber = e.newData.partNumber;
                         e.key.partDesc = data.gItemMaster.partDesc;
-                        if (this.buRecord.hostOrganizationAslEnabled == 'F') {
-                            e.key.hostOrganization = data.gItemMaster.hostOrganization;
-                        }
                     }
                 });
             } else {
@@ -515,7 +512,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                         "partNumber":       row.partNumber,
                         "partDesc":         row.partDesc,
                         "commRefNum":       row.commRefNum,
-                        "hostOrganization": this.hostOrganizationList.length == 0 ? row.hostOrganization : null,
+                        "hostOrganization": null,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     null,
                         "businessUnit":     this.userData.businessUnit,

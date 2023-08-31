@@ -1050,7 +1050,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "lockSN": casn,
                 "moduleCode": "CA"
             };
-            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel);
+            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel).subscribe(() => {});
             this.domain.setSelectedViewOnlyStatus(true);
             this.setReassignButton();
             this.updateLockStatus(0, false);
@@ -1274,9 +1274,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession": () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
