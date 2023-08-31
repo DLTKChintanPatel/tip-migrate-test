@@ -329,9 +329,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                         e.cancel = false;
                         e.key.partNumber = e.newData.partNumber;
                         e.key.partDesc = data.gItemMaster.partDesc;
-                        if (this.buRecord.hostOrganizationAslEnabled == 'F') {
-                            e.key.hostOrganization = data.gItemMaster.hostOrganization;
-                        }
                     }
                 });
             } else {
