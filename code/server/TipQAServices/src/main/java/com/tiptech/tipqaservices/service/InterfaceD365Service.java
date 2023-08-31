@@ -101,7 +101,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
                 break;
             case OPERATION:
-                agentUrl = d365AgentServiceName.operationOut + "?sap-client=%SAP_CLIENT_ID%";
+                agentUrl = "data/" + d365AgentServiceName.operationIn + "?cross-company=true&$filter=TTModifiedDateTime_RouteOprTable gt %lastRanDate%Z";
                 break;
             case MATERIAL_TRANSACTIONS:
                 agentUrl = d365AgentServiceName.materialTransaction + "?sap-client=%SAP_CLIENT_ID%";

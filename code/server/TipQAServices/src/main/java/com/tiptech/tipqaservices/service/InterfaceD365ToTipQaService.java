@@ -4,12 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
-import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
-import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -89,6 +84,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     
     @Autowired
     StgProjectDAO stgProjectDAO;
+
+    @Autowired
+    StgOperationDAO stgOperationDAO;
     
     @Autowired
     UtilService utilService;
@@ -1652,7 +1650,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     public Boolean processOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
 
@@ -1664,17 +1661,37 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 return false;
             }
 
-            SessionFactory sessionFactoryDel = null;
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            D365RestService restService = getD365RestService(agentInfo);
+            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, lastRan, agentInfo);
 
-            if(!isNull(sessionFactoryDel)) {
-                try{
-                    ObjectMapper objectMapper = new ObjectMapper();
-                    JsonNode operationJson = objectMapper.createObjectNode(); // TODO: populate through API
-                    JsonNode ttQualityAssociationEntityJson = objectMapper.createObjectNode(); // TODO: populate through API
-                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(operationJson, ttQualityAssociationEntityJson, agentInfo);
-                } finally {
-                    // TODO
+            try {
+                ArrayNode hostOperations = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
+                List<StgOperation> stgOperations = new ArrayList<>(hostOperations.size());
+                for (JsonNode operationJson : hostOperations) {
+                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(operationJson, null, agentInfo);
+                    stgOperations.add(stgOperation);
                 }
+                stgOperations.sort((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate() , b.getHostLastModifiedDate()));
+                for (StgOperation stgOperation : stgOperations) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    stgOperation.generateDefaultValues(agentInfo);
+                    stgOperation.setHostLastImportDate(hostLastImportDate);
+
+                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationCode());
+                    response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+                    if (stgOperation.getHostLastModifiedDate() != null) {
+                        currentDate = stgOperation.getHostLastModifiedDate();
+                    }
+                }
+            }finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processOperation", interfaceAgentLogDTO);

@@ -57,6 +57,9 @@ public class D365AgentServiceName {
     @JsonProperty("operationOut")
     public String operationOut = "etoperationconfirmationSet";
 
+    @JsonProperty("operationIn")
+    public String operationIn = "Operations";
+
     @JsonProperty("materialTransaction")
     public String materialTransaction = "etmaterialtransactSet";
 }
