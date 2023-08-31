@@ -46,7 +46,7 @@ import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
 import { AcIds } from "../../common/dataservice/domain/AcIds.model";
-import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
@@ -134,6 +134,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -1049,7 +1050,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "lockSN": casn,
                 "moduleCode": "CA"
             };
-            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel);
+            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel).subscribe(() => {});
             this.domain.setSelectedViewOnlyStatus(true);
             this.setReassignButton();
             this.updateLockStatus(0, false);
@@ -1094,6 +1095,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     reassignCa (event: ReassignFindFormReassignEvent) {
+        this.reassignFindForm.unloadComponent();
         let caRecord = this.domain.getCaRecord();
         if (!isNullOrEmpty(caRecord?.caWhoResp) && caRecord?.caWhoResp == event.newWhoResp) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
@@ -1272,9 +1274,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession": () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);

@@ -9,6 +9,7 @@ import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon
 import { PartCriticalityCodeService } from './partCriticalityCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityUpdateRequestDTO } from '../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
+import lodash from 'lodash';
 
 @Component({
     selector: 'part-criticality-code',
@@ -22,6 +23,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
+    accessType: String;
     constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService,
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -42,6 +44,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
 
     ngOnInit(): void {
         super.onInit();
+        this.accessType = lodash.get(this.userData.menuAccessMap.MDfrmPartCriticalityCode953, "accessType" , "N");
     }
 
     ngOnDestroy(): void {

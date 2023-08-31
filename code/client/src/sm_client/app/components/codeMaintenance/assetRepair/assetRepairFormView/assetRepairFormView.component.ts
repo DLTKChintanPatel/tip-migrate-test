@@ -483,6 +483,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         let preventList: any = [];
         this.fieldLabels = {
             "workOrder": this.vari[0].WORK_ORDER,
+            "poNumber" : this.vari[0].PO_NUMBER
         };
 
         for (let field in fails) {

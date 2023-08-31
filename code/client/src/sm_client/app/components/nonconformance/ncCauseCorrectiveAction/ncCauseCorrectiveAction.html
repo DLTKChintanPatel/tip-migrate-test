@@ -3,26 +3,26 @@
     <div id="NCCauseParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='ncCauseCorrectiveActionButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
                 <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='ncCauseCorrectiveActionButton2' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                 <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='ncCauseCorrectiveActionButton3' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                 <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='ncCauseCorrectiveActionButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                 <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly || hasDependency || cancleDisable()" attr.title="{{vari[0].CANCEL}}">
+                <button id='ncCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly || hasDependency || cancleDisable()" attr.title="{{vari[0].CANCEL}}">
                 <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
 
             <div class="pull-right">
                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData?.isWebAdmin" [disabled] = "ncTypeSetupDomain?.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button id='ncCauseCorrectiveActionButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData?.isWebAdmin" [disabled] = "ncTypeSetupDomain?.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -96,8 +96,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='ncCauseCorrectiveActionButton7' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='ncCauseCorrectiveActionButton8' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

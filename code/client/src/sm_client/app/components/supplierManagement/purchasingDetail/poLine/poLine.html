@@ -9,7 +9,7 @@
                 </div>
                 <div class="col-sm-7">
                     <label>
-                        <input type="checkbox" [hidden]="purchasingDetailService.currentPoActiveStatus" [disabled]="!purchasingDetailService.userCanEdit" id="activeStatusValue" (ngModelChange)="needUpdate('activeStatusToggle')" [(ngModel)]="purchasingDetailService.activeStatusToggle" (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:0')">
+                        <input type="checkbox" [hidden]="purchasingDetailService.currentPoActiveStatus" [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus" id="activeStatusValue" (ngModelChange)="needUpdate('activeStatusToggle')" [(ngModel)]="purchasingDetailService.activeStatusToggle" (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:0')">
                     </label>
                 </div>
                 <div class="col-sm-5" style="min-width:178px">
@@ -153,14 +153,14 @@
                 </div>
                 <div class="col-sm-7">
                     <label>
-                        <!-- <input type="checkbox" 
+                        <!-- <input id='poLine1' type="checkbox" 
                             id="inspectionRequired" 
                             [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
                             (ngModelChange)="needUpdate('newInspRequired')" 
                             (click)="inspReqClick()" 
                             [(ngModel)]="purchasingDetailService.newInspRequired" (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'Inspection_Required', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:21')"
                          > -->
-                        <input type="checkbox" 
+                        <input id='poLine2' type="checkbox" 
                             id="inspectionRequired" 
                             [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
                             (ngModelChange)="needUpdate('newInspRequired')"
@@ -204,10 +204,10 @@
                     <label>{{vari[0].CLAUSE_RELATIONS}}</label>
                 </div>
                 <div class="col-sm-6 pull-right" style="margin: 0; padding: 0px;">
-                    <button class="btn" title="New" [disabled]="!purchasingDetailService.activeNew || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit" (click)="newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!purchasingDetailService.activeDelete || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit" (click)="deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" [disabled]="!purchasingDetailService.activeSave" (click)="saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!purchasingDetailService.activeCancel" (mousedown)="cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='poLineButton1' class="btn" title="New" [disabled]="!purchasingDetailService.activeNew || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus" (click)="newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='poLineButton2' class="btn" title="Delete" [disabled]="!purchasingDetailService.activeDelete || purchasingDetailService.riPwAdmin.allowAddRemoveClause != 'T' || !purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus" (click)="deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='poLineButton3' class="btn" title="Save" [disabled]="!purchasingDetailService.activeSave" (click)="saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='poLineButton4' class="btn" title="Cancel" [disabled]="!purchasingDetailService.activeCancel" (mousedown)="cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
             <div class="col-sm-12">

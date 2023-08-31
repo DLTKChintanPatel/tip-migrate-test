@@ -8,7 +8,7 @@
                 <br/>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="Ok" (click)="scope.goHome()">
+                <button id='sessionTimeoutAndLogoutButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="Ok" (click)="scope.goHome()">
                     <div class="fixed-length" style="width:30px;">{{scope?.vari?.[0]?.OK ? scope?.vari?.[0]?.OK : 'OK'}}</div>
                 </button>
             </div>
@@ -16,7 +16,9 @@
     </div>
 </div>
 
-<div class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+
+<!-- Moved this modal to app.html -->
+<!-- <div class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
@@ -24,19 +26,19 @@
                 <br/>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.extendSession()">
+                <button id='sessionTimeoutAndLogoutButton2' type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.extendSession()">
                     <div class="fixed-length">{{scope?.vari?.[0]?.EXTEND_MY_SESSION}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.logout()">
+                <button id='sessionTimeoutAndLogoutButton3' type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.logout()">
                     <div class="fixed-length">{{scope?.vari?.[0]?.LOGOUT_NOW}}</div>
                 </button>
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
-<script>
+<!-- <script>
     $("#timeoutWarning").on("shown.bs.modal", function () { 
         angular.element('#timeoutWarning').scope().$parent.scope.startSessionTimoutCountdown();
     });
-</script>
+</script> -->

@@ -1029,7 +1029,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "apqRecord",
+                "dataSource":              this.apqRecord,
                 "bindValue":               "apqProjectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -1696,7 +1696,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.apqTypeDomain.isScreenReadOnly;
                     }
                 });
         }

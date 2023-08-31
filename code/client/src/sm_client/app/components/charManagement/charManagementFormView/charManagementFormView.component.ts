@@ -977,7 +977,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
             "fromNamePlate": scan.fromNamePlate ? true : this.isFromNamePlate(x, y)
         };
 
-        this.detect();
+        if (!this.checkOverlapWithExistingBubbles(this.detectionParams)) {
+            this.detect();
+        } else {
+            this.cropAndDetect();
+        }
     }
 
     detect() {
@@ -1163,9 +1167,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             return;
         }
         if (!pageChanged) {
-            if (this.bubbleElements && this.bubbleElements.length > 0) {
-                this.removeAllBubbles();
-            }
             this.autoScanOngoing = true;
             this.showHideAutoScanPrompt(false);
             if (this.currentPage != 1) {
@@ -1203,6 +1204,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "namePlateX":    seg.namePlateX,
                     "namePlateY":    seg.namePlateY
                 };
+
                 let merged = false;
                 for (let j in this.autoScans) {
                     let existingSeg = this.autoScans[j];
@@ -1218,6 +1220,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
             }
         }
+
         this.cropAndDetect();
     }
 
@@ -1860,6 +1863,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     methodChanged() {
         this.poplulateListsByPlanCode();
+        this.charManagementRecord.percentQty = null;
         this.dataModified();
     }
 
@@ -2032,10 +2036,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 this.updateReferenceLocation(this.domain.bubbleList[bubbleIndex]);
             }
             if (removed) {
-                this.domain.bubbleList[bubbleIndex].rStatus = "I";
                 if (this.domain.bubbleList[bubbleIndex].bubbleType == "H") {
-                    this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField, false, this.domain.bubbleList[bubbleIndex].mappedFieldRelPk, false);
+                    this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField, false,
+                        this.domain.bubbleList[bubbleIndex].mappedFieldRelPk, false, true);
                 }
+                this.domain.bubbleList[bubbleIndex].rStatus = "I";
             }
             const clonedBubble = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
             clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
@@ -2576,7 +2581,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return headerField == "partNumber" || headerField == "partRevision";
     }
 
-    removeIfPreviousHeaderExist(headerField, keepText, mappedFieldRelPk, warn) {
+    removeIfPreviousHeaderExist(headerField, keepText, mappedFieldRelPk, warn, isDeleted = false) {
         const partAssociatedHeader = this.isPartRelatedHeader(headerField);
         let bubble = partAssociatedHeader
             ? this.getBubbleAssociatedWithHeaderField(headerField, mappedFieldRelPk)
@@ -2584,7 +2589,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (bubble) {
             bubble.bubbleType = "N";
             bubble.mappedField = null;
-            this.bubbleUpdated(bubble.bubbleNo, 0, false);
             let element = this.getBubbleElement(bubble.bubbleNo);
             if (!partAssociatedHeader) {
                 if (!keepText) {
@@ -2599,7 +2603,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", (bubble.bubbleNo) as any);
                 this.showWarningMessage(message);
             }
-            this.prepareBubbleContainer(element);
+            if(!isDeleted) {
+                this.bubbleUpdated(bubble.bubbleNo, 0, false);
+                this.prepareBubbleContainer(element);
+            }
             this.dataModified();
         }
     }
@@ -4400,5 +4407,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.partNumberHeaderInfo.partNumberList.splice(index, 1);
             this.headerPartNumberRelationGridUpdated();
         }
+    }
+
+    checkOverlapWithExistingBubbles(newSeg) : boolean {
+        let overLap : boolean = false;
+        lodash.forEach(this.bubbleElements, (bubble) => {
+            if (bubble.pageNo === this.currentPage && this.checkIfOverlap(bubble.location, newSeg)) {
+                overLap = true;
+            }
+        });
+        return overLap;
     }
 }

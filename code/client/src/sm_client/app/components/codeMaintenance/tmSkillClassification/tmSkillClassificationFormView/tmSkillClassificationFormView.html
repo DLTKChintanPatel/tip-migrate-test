@@ -13,7 +13,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" [disabled]="readOnly" class="form-control" [(ngModel)]="record.skillClassDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:1')">
+                    <input id='tmSkillClassificationFormView1' type="text" maxlength="50" [disabled]="readOnly" class="form-control" [(ngModel)]="record.skillClassDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:1')">
                 </div>
             </div>
         </div>
@@ -21,7 +21,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title={{vari[0].BUSINESS_UNIT}} >{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:2')">
+                    <input id='tmSkillClassificationFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:2')">
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" attr.title={{vari[0].REVISED_BY}} >{{vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:3')"/>
+                    <input id='tmSkillClassificationFormView3' type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:3')"/>
                 </div>
             </div>
         </div>
@@ -37,7 +37,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" attr.title={{vari[0].DATE_REVISED}} >{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:4')"/>
+                    <input id='tmSkillClassificationFormView4' type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:4')"/>
                 </div>
             </div>
         </div>

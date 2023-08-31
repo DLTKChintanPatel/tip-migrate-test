@@ -804,7 +804,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
                 this.focusId = element.id as string;
             }
         } else {
@@ -2248,7 +2248,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -2547,7 +2547,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     changeState(): void {
         this.continueWithoutSaving = true;
-        showModal("#warnOnUnSavedData");
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
@@ -2591,7 +2590,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     if (this.chRecord && this.chRecord.chsn) {
                         this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
-                    doLogout = false;
                     break;
                 case "tip:download":
                     doLogout = false;
@@ -2612,7 +2610,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     break;
             }
         }
-        return true;
+        return doLogout;
     }
 
     openCustomerFindForm() {

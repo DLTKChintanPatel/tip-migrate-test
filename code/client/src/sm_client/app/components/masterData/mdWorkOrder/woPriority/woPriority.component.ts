@@ -75,7 +75,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     }
 
     loadData(): void {
-        let currentSelectedWorkOrder = this.getCurrentSelectedWorkOrder();
+        let currentSelectedWorkOrder = lodash.cloneDeep(this.getCurrentSelectedWorkOrder());
         if (currentSelectedWorkOrder) {
             this.workOrderData = currentSelectedWorkOrder;
             this.getProjectData(false);
@@ -199,10 +199,15 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
         if (this.domain.fromSfeWoPriorty) {
             return this.domain.isReadOnlyFromSfeWoPriority;
         }
+        return this.isViewOnlyWorkOrder();
+    }
+
+    isViewOnlyWorkOrder(): boolean {
         return this.domain.screenIsViewOnly
             || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit)
             || this.checkWorkOrderCancelled(this.domain.selectedListRow)
             || this.checkIfWorkOrderIsNotApproved();
+
     }
 
     saveRecord(): void {

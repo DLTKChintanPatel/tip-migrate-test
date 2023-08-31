@@ -44,6 +44,7 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { objectIsEmpty } from '../../utils/objectUtils';
+import {ValueChangedEvent} from "devextreme/ui/text_box";
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -421,12 +422,13 @@ openRiNcHistoryModal() {
 
 integrateInventory() {
     return new Promise((resolve, reject) => {
-        if (this.domain.riSetup.promptToAssociateInventory == 'F' || (this.domain.modifiedRiIdentRec.userAcceptedWarnings && this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0)) {
+        if (this.domain.riSetup.promptToAssociateInventory == 'F' || this.domain.integrationPromptShown) {
             resolve("");
         } else {
             //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
             this.domain.riInventoryMasterModal.loadComponent().then(element => {
                 element.openRIInventoryMasterModal();
+                this.domain.integrationPromptShown = true;
             })
             this.resolveInventoryPromise = resolve;
         }
@@ -838,6 +840,9 @@ doSkipLot(params, useCashedParam = true) {
             this.handleValidationErrors(data.message);
         } else {
             //angular.element('#riskiplotmodal').modal('hide');
+            this.domain.riSkipLotModal.loadComponent().then((element)=> {
+                element.hideModal();
+            });
             this.hideRiInitiationModal();
             this.domain.riIdentRec = data;
             this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
@@ -983,7 +988,7 @@ createMapOfCorrespondingOldByNewSn() {
     this.keyDataOriginalData.forEach(oldRow => {
         this.domain.keyDataCurrentData.forEach(newRow => {
             if (oldRow.riTransactPk == newRow.riTransactPk && oldRow.beginningSn != newRow.beginningSn) {
-                correspondingOldSnBySn.push({ "oldSerialNum": oldRow.beginningSn, "newSerialNum": newRow.beginningSn });
+                correspondingOldSnBySn.push({ "oldSerialNum": oldRow.beginningSn ? oldRow.beginningSn : "", "newSerialNum": newRow.beginningSn ? newRow.beginningSn : ""});
             }
         });
     });
@@ -1003,7 +1008,7 @@ modifyKeyDataClickOk() {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.saveKeyDataToDb();
-                //angular.element('#modifyKeyDataModal').modal('hide');
+                    hideModal(this.modifyKeyDataModal.nativeElement);
                 });
             } else {
                 this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1012,7 +1017,7 @@ modifyKeyDataClickOk() {
     } else {
         this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.saveKeyDataToDb();
-            //angular.element('#modifyKeyDataModal').modal('hide');
+            hideModal(this.modifyKeyDataModal.nativeElement);
         });
     }
 }
@@ -1566,7 +1571,7 @@ openReportModal() {
 downloadReport() {
     if (this.validateRequestData()) {
         let fields = this.prepParamsForReport();
-        if (fields.risnList && fields.risnList > 0) {
+        if (fields.risnList && fields.risnList.length > 0) {
             this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: fields});
         }
     }
@@ -1640,6 +1645,10 @@ setEditorConfigDocEdit(): void {
     editorConfig.height = 450;
     editorConfig.readOnly = false;
     setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
+}
+
+onKeyDataValueChanged(e: ValueChangedEvent, options: any) {
+    options.setValue(e.value ? e.value.toUpperCase() : '');
 }
 
 }

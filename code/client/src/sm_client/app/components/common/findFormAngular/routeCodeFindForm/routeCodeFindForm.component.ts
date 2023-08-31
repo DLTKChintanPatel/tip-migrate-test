@@ -71,13 +71,14 @@ export class RouteCodeFindFormComponent implements OnInit {
         this.relationGridInfo = {
             "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridRelationColumns(), 
-                                            this.multiSelect, undefined),
+                                            this.multiSelect),
             "gridData":         []
         }
     }
 
     setRouteCodeRowData(data) {
         this.routeCodeRowData = data;
+        this.loadRouteCodeStepOperations();
     }
 
     getGridListColumns() {

@@ -51,6 +51,7 @@ import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionRequestDTO.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 export type ChEvaluationDateTypes = "dateActualReturn";
 
@@ -802,7 +803,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -1936,7 +1937,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     showExternalNcLinkOnSerialAssignGrid(ncsn: number): boolean {
-        return !lodash.isEmpty(ncsn);
+        return !isNullOrUndefined(ncsn);
     }
 
     loadSerialAssignGridWithData (): void {

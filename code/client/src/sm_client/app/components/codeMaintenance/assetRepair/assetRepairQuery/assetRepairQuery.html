@@ -18,7 +18,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].WORK_ORDER}}</label>
-                    <input type="text" list="workOrderMRUList" class="form-control" [(ngModel)]="domain.queryData.workOrder" capitalize="true" name="workOrder" autocomplete="off"
+                    <input id='assetRepairQuery1' type="text" list="workOrderMRUList" class="form-control" [(ngModel)]="domain.queryData.workOrder" capitalize="true" name="workOrder" autocomplete="off"
                     (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:2')">
                     <datalist id="workOrderMRUList">
                         <option *ngFor="mruData in workOrderMRUValues" value="{{mruData}}"></option>
@@ -32,7 +32,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REPAIR_STARTED}}</label>
-                    <input type="date" class="form-control" [(ngModel)]="domain.queryData.repairStartDate" name="dateRepairStarted" max="9999-12-31" (focus)="helpModalListener(vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:3')" >
+                    <input id='assetRepairQuery2' type="date" class="form-control" [(ngModel)]="domain.queryData.repairStartDate" name="dateRepairStarted" max="9999-12-31" (focus)="helpModalListener(vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:3')" >
                 </div>
             </div>
         </div>
@@ -49,7 +49,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REPAIR_COMPLETED}}</label>
-                    <input type="date" class="form-control" [(ngModel)]="domain.queryData.repairEndDate" name="dateRepairCompleted" max="9999-12-31"
+                    <input id='assetRepairQuery3' type="date" class="form-control" [(ngModel)]="domain.queryData.repairEndDate" name="dateRepairCompleted" max="9999-12-31"
                     (focus)="helpModalListener(vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:5')" >
                 </div>
             </div>
@@ -76,7 +76,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.loginid" tolowercase="true" name="loginId" autocomplete="off"
+                    <input id='assetRepairQuery4' type="text" class="form-control" [(ngModel)]="domain.queryData.loginid" toLowerCase="true" name="loginId" autocomplete="off"
                     (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:8')" >
                     <span (click)="openLoginIdFindForm()"style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -95,7 +95,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].NC_NUMBER}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.ncsn" name="ncNumber"
+                    <input id='assetRepairQuery5' type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.ncsn" name="ncNumber"
                     (focus)="helpModalListener(vari[0].NC_NUMBER, 'NC_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:10')" >
                 </div>
             </div>
@@ -104,7 +104,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].CATEGORY_CODE}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.categoryCode" capitalize="true" name="categoryCode" autocomplete="off"
+                    <input id='assetRepairQuery6' type="text" class="form-control" [(ngModel)]="domain.queryData.categoryCode" capitalize="true" name="categoryCode" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:11')" >
                     <span (click)="openCategoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -124,7 +124,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.replaceByToolNum" capitalize="true" name="replacedByToolNumber" autocomplete="off"
+                    <input id='assetRepairQuery7' type="text" class="form-control" [(ngModel)]="domain.queryData.replaceByToolNum" capitalize="true" name="replacedByToolNumber" autocomplete="off"
                     (focus)="helpModalListener(vari[0].REPLACED_BY_TOOL_NUMBER, 'Replaced_By_Tool_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:13')" >
                     <span (click)="openToolNumberFindForm('replaceByToolNum')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>

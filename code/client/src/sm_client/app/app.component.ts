@@ -342,6 +342,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             "idField":          'langLocale'
         };
           
+        $(document).on("shown.bs.modal", "#timeoutWarning", function () { 
+            context1.startSessionTimoutCountdown();
+        });
     }
 
     ngOnDestroy(): void {
@@ -375,19 +378,21 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     //Available to Admin only
     enableLanguage() {
-        this.allLanguages = [];
-        this.selectedLanguages = [];
+        let tempAllLanguage = [];
+        let tempSelectedLanguage = [];
         this.angularDataService.getLanguageListFromServer().pipe(map(response => response.body)).subscribe(result => {
             for (var i = 0; i < result.langList.length; i++) {
                 let language = {
                     "language": result.langList[i].language,
                     "langLocale": result.langList[i].langLocale
                 };
-                this.allLanguages.push(language);
+                tempAllLanguage.push(language);
                 if (result.langList[i].isEnabled) {
-                    this.selectedLanguages.push(this.allLanguages[i]);
+                    tempSelectedLanguage.push(tempAllLanguage[i]);
                 }
             }
+            this.allLanguages = tempAllLanguage;
+            this.selectedLanguages = tempSelectedLanguage;
             showModal('#enableLanguage');
         });
     }
@@ -445,7 +450,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.languageLocaleCode = "en_US";
                 }
                 this.angularDataService.setLanguage(result);
-                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
+                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode).pipe(map(response => response.body)).subscribe(result => {});
                 this.vari = this.angularDataService.returnLanguage();
                 hideModal("#selectLang");
                 super.updateLanguageListener();
@@ -4530,7 +4535,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcProLog199 ? this.userData.menuAccessMap.NCfrmNcProLog199.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.nctaskplantemplate.nctaskplantemplatequery",
                                         "parentName": "app.nctaskplantemplate",
@@ -6686,4 +6691,5 @@ export function getSFEMenuList(parentScope) {
     context1.userData = parentScope.userData;
     return context1.getShopFloorExecution(parentScope.vari[0]);
 }
+
 

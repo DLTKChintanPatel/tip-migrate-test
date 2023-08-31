@@ -80,54 +80,64 @@ export class CritAssetUsageEntryService {
   getAuditTrailListGridColumns(lang) {
       let columns: Array<TipGridColumn> = [
           {
+				"id":	'critAssetUsageEntryGrid1',
               "alignment": "center",
               "dataField": 'risn',
               "caption":   lang.RISN,
               "dataType":  'number',
           },
           {
+				"id":	'critAssetUsageEntryGrid2',
               "alignment": "center",
               "dataField": 'toolNum',
               "caption":   lang.TOOL_NUMBER,
           },
           {
+				"id":	'critAssetUsageEntryGrid3',
               "alignment": 'center',
               "dataField": 'critCode',
               "caption":   lang.CRITERIA_CODE,
           },
           {
+				"id":	'critAssetUsageEntryGrid4',
               "alignment": 'center',
               "dataField": 'critType',
               "caption":   lang.CRITERIA_TYPE,
           },
           {
+				"id":	'critAssetUsageEntryGrid5',
               "alignment": 'center',
               "dataField": 'critSn',
               "caption":   lang.CRITERIA_SN,
               "dataType":  'number',
           },
           {
+				"id":	'critAssetUsageEntryGrid6',
               "alignment": 'center',
               "dataField": 'loginid',
               "caption":   lang.RECORDED_BY,
           },
           {
+				"id":	'critAssetUsageEntryGrid7',
               "alignment": 'center',
               "dataField": 'dateUsed',
               "caption":   lang.DATE_RECORDED,
               "dataType":  'datetime',
           },
           {
+				"id":	'critAssetUsageEntryGrid8',
               "alignment": 'center',
               "dataField": 'revision',
               "caption":   lang.REVISION,
           },
           {
+				"id":	'critAssetUsageEntryGrid9',
               "alignment": 'center',
               "dataField": 'reasonModified',
               "caption":   lang.REASON_MODIFIED,
           },
           {
+				"id":	'critAssetUsageEntryGrid10',
               "alignment": 'center',
               "dataField": 'businessUnit',
               "caption":   lang.BUSINESS_UNIT,
@@ -139,11 +149,13 @@ export class CritAssetUsageEntryService {
   getAssetListingGridColumns(lang) {
       let columns: Array<TipGridColumn> = [
           {
+				"id":	'critAssetUsageEntryGrid11',
               "alignment": 'center',
               "dataField": 'assetName',
               "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
           },
           {
+				"id":	'critAssetUsageEntryGrid12',
               "alignment": 'center',
               "dataField": 'req_satisfied',
               "caption":   lang.REQUIRED_SATISFIED,
@@ -160,32 +172,38 @@ export class CritAssetUsageEntryService {
             "caption":   lang.TOOL_NUMBER,
         },
         {
+				"id":	'critAssetUsageEntryGrid13',
             "alignment": "center",
             "dataField": 'toolNumDesc',
             "caption":   lang.ASSET_DESCRIPTION,
         },
         {
+				"id":	'critAssetUsageEntryGrid14',
             "alignment": 'center',
             "dataField": 'critCode',
             "caption":   lang.CRITERIA_CODE,
         },
         {
+				"id":	'critAssetUsageEntryGrid15',
             "alignment": 'center',
             "dataField": 'critDesc',
             "caption":   lang.CRITERIA_DESC,
         },
         {
+				"id":	'critAssetUsageEntryGrid16',
             "alignment": 'center',
             "dataField": 'loginid',
             "caption":   lang.RECORDED_BY,
         },
         {
+				"id":	'critAssetUsageEntryGrid17',
             "alignment": 'center',
             "dataField": 'dateUsed',
             "caption":   lang.DATE_RECORDED,
             "dataType":  'datetime',
         },
         {
+				"id":	'critAssetUsageEntryGrid18',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang.BUSINESS_UNIT,
@@ -197,22 +215,26 @@ export class CritAssetUsageEntryService {
   getInspectionCriteriaGridColumns(lang) {
       let columns: Array<TipGridColumn> = [
           {
+				"id":	'critAssetUsageEntryGrid19',
               "alignment": 'center',
               "dataField": 'critCode',
               "caption":   lang.CRITERIA_CODE,
           },
           {
+				"id":	'critAssetUsageEntryGrid20',
               "alignment": 'center',
               "dataField": 'critDesc',
               "caption":   lang.CRITERIA_DESC,
           },
           {
+				"id":	'critAssetUsageEntryGrid21',
               "alignment": 'center',
               "dataField": 'assetsRecorded',
               "caption":   lang.ASSETS_RECORDED,
               "dataType":  'number',
           },
           {
+				"id":	'critAssetUsageEntryGrid22',
               "alignment":          'center',
               "dataField":          'toolNumbersRequired',
               "caption":            lang.REQUIRE_TOOL_NUMBER_ENTRY,

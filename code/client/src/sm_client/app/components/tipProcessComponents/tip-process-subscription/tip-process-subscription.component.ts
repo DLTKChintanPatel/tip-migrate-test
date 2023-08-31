@@ -301,6 +301,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                         e.editorOptions.disabled = false;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
+                    e.editorOptions.disabled = !this.allowEditingSubscriptionIdent();
                     e.editorOptions.maxLength = 30;
                     e.editorOptions.onValueChanged = (args) => {
                         $log.info('onValueChanged', args);
@@ -353,6 +354,14 @@ export class TipProcessSubscriptionComponent implements OnInit {
         gridConfig.stateStoring = this.processSubscriptionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.processSubscriptionGridHelper.getToolBarConfig(gridConfig.columns)
         return gridConfig;
+    }
+
+    allowEditingSubscriptionIdent(): boolean {
+        if(this.currentGridResults.length > 0) {
+            return !(this.parentInfo.allowSubscribeAllLogin != 'T' && this.currentGridResults[this.currentSubscriptionIndex].loginid != this.userData.loginId);
+        } else {
+            return true;
+        }
     }
 
     onLoginCellValueChanged(options: ColumnEditCellTemplateData, e: ValueChangedEvent) {

@@ -49,7 +49,7 @@
                         <label>SPR</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltSupvr"
+                        <input id='ncTypeSetupActivationAutoAssign1' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltSupvr"
                         [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T' 
                             || domain.ncType.autoAssignAuthorSpr == 'T'
                             || domain.ncType.autoAssignBuyerSpr == 'T'
@@ -64,7 +64,7 @@
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltSupvrCc"
+                        <input id='ncTypeSetupActivationAutoAssign2' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltSupvrCc"
                         [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T' 
                             || domain.ncType.autoAssignAuthorSpr == 'T'
                             || domain.ncType.autoAssignBuyerSpr == 'T'
@@ -80,7 +80,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorSpr" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign3' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorSpr" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T'
                             || domain.ncType.autoAssignBuyerSpr == 'T'
                             || domain.ncType.autoAssignPlannerSpr == 'T'"
@@ -90,7 +90,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerSpr" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign4' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerSpr" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T'
                             || domain.ncType.autoAssignAuthorSpr == 'T'
                             || domain.ncType.autoAssignPlannerSpr == 'T'"
@@ -100,7 +100,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerSpr" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign5' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerSpr" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateSpr != 'T'
                             || domain.ncType.autoAssignAuthorSpr == 'T'
                             || domain.ncType.autoAssignBuyerSpr == 'T'"
@@ -116,7 +116,7 @@
                         <label>WCA</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWca"
+                        <input id='ncTypeSetupActivationAutoAssign6' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWca"
                         [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T' 
                             || domain.ncType.autoAssignAuthorWca == 'T'
                             || domain.ncType.autoAssignBuyerWca == 'T'
@@ -131,7 +131,7 @@
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWcaCc"
+                        <input id='ncTypeSetupActivationAutoAssign7' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWcaCc"
                         [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T' 
                             || domain.ncType.autoAssignAuthorWca == 'T'
                             || domain.ncType.autoAssignBuyerWca == 'T'
@@ -147,7 +147,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWca" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign8' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWca" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T'
                             || domain.ncType.autoAssignBuyerWca == 'T'
                             || domain.ncType.autoAssignPlannerWca == 'T'"
@@ -157,7 +157,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWca" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign9' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWca" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T'
                             || domain.ncType.autoAssignAuthorWca == 'T'
                             || domain.ncType.autoAssignPlannerWca == 'T'"
@@ -167,7 +167,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWca" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign10' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWca" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateNca != 'T'
                             || domain.ncType.autoAssignAuthorWca == 'T'
                             || domain.ncType.autoAssignBuyerWca == 'T'"
@@ -183,7 +183,7 @@
                         <label>WPD</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWpd"
+                        <input id='ncTypeSetupActivationAutoAssign11' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWpd"
                         [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T' 
                             || domain.ncType.autoAssignAuthorWpd == 'T'
                             || domain.ncType.autoAssignBuyerWpd == 'T'
@@ -198,7 +198,7 @@
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWpdCc"
+                        <input id='ncTypeSetupActivationAutoAssign12' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWpdCc"
                         [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T' 
                             || domain.ncType.autoAssignAuthorWpd == 'T'
                             || domain.ncType.autoAssignBuyerWpd == 'T'
@@ -214,7 +214,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWpd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign13' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWpd" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T'
                             || domain.ncType.autoAssignBuyerWpd == 'T'
                             || domain.ncType.autoAssignPlannerWpd == 'T'"
@@ -224,7 +224,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWpd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign14' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWpd" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T'
                             || domain.ncType.autoAssignAuthorWpd == 'T'
                             || domain.ncType.autoAssignPlannerWpd == 'T'"
@@ -234,7 +234,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWpd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign15' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWpd" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activatePre != 'T'
                             || domain.ncType.autoAssignAuthorWpd == 'T'
                             || domain.ncType.autoAssignBuyerWpd == 'T'"
@@ -250,7 +250,7 @@
                         <label>WD</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWd"
+                        <input id='ncTypeSetupActivationAutoAssign16' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWd"
                         [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T' 
                             || domain.ncType.autoAssignAuthorWd == 'T'
                             || domain.ncType.autoAssignBuyerWd == 'T'
@@ -265,7 +265,7 @@
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWdCc"
+                        <input id='ncTypeSetupActivationAutoAssign17' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWdCc"
                         [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T' 
                             || domain.ncType.autoAssignAuthorWd == 'T'
                             || domain.ncType.autoAssignBuyerWd == 'T'
@@ -281,7 +281,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign18' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWd" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T'
                             || domain.ncType.autoAssignBuyerWd == 'T'
                             || domain.ncType.autoAssignPlannerWd == 'T'"
@@ -291,7 +291,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign19' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWd" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T'
                             || domain.ncType.autoAssignAuthorWd == 'T'
                             || domain.ncType.autoAssignPlannerWd == 'T'"
@@ -301,7 +301,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWd" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign20' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWd" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateDis != 'T'
                             || domain.ncType.autoAssignAuthorWd == 'T'
                             || domain.ncType.autoAssignBuyerWd == 'T'"
@@ -322,7 +322,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWa" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign21' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWa" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateApp != 'T'
                             || domain.ncType.autoAssignBuyerWa == 'T'
                             || domain.ncType.autoAssignPlannerWa == 'T'"
@@ -331,7 +331,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWa" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign22' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWa" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateApp != 'T'
                             || domain.ncType.autoAssignAuthorWa == 'T'
                             || domain.ncType.autoAssignPlannerWa == 'T'"
@@ -340,7 +340,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWa" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign23' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWa" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateApp != 'T'
                             || domain.ncType.autoAssignAuthorWa == 'T'
                             || domain.ncType.autoAssignBuyerWa == 'T'"
@@ -355,7 +355,7 @@
                         <label>WCL</label>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWcl"
+                        <input id='ncTypeSetupActivationAutoAssign24' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWcl"
                         [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T' 
                             || domain.ncType.autoAssignAuthorWcl == 'T'
                             || domain.ncType.autoAssignBuyerWcl == 'T'
@@ -372,7 +372,7 @@
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-xs-3">
-                        <input type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWclCc"
+                        <input id='ncTypeSetupActivationAutoAssign25' type="text" class="form-control" [(ngModel)]="domain.ncType.dfltApprGrpWclCc"
                         [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T' 
                             || domain.ncType.autoAssignAuthorWcl == 'T'
                             || domain.ncType.autoAssignBuyerWcl == 'T'
@@ -390,7 +390,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign26' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignAuthorWcl" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
                             || domain.ncType.autoAssignBuyerWcl == 'T'
                             || domain.ncType.autoAssignPlannerWcl == 'T'
@@ -401,7 +401,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign27' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignBuyerWcl" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
                             || domain.ncType.autoAssignAuthorWcl == 'T'
                             || domain.ncType.autoAssignPlannerWcl == 'T'
@@ -412,7 +412,7 @@
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign28' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignPlannerWcl" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
                             || domain.ncType.autoAssignAuthorWcl == 'T'
                             || domain.ncType.autoAssignBuyerWcl == 'T'
@@ -423,7 +423,7 @@
                     </div>
                     <div class="col-xs-2">
                         <div>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignTaskplanWcl" tipTrueFalseValue trueValue="T" falseValue="F"
+                            <input id='ncTypeSetupActivationAutoAssign29' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="domain.ncType.autoAssignTaskplanWcl" tipTrueFalseValue trueValue="T" falseValue="F"
                             [disabled]="screenIsViewOnly || domain.ncType.activateCls != 'T'
                             || domain.ncType.autoAssignAuthorWcl == 'T'
                             || domain.ncType.autoAssignBuyerWcl == 'T'

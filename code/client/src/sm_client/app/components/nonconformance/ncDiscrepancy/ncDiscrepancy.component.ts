@@ -81,6 +81,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -135,6 +136,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
+    }
+
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild("loginIdFindFormDisc") set loginIdFindFormInit(element: LoginIdFindFormComponent){
+        this.loginIdFindForm.componentSetter(element);
     }
 
 	stateName: string;
@@ -328,6 +334,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("testinspectnccreate")) {
             this.domain.stateToReturn = "app.testinspect.testinspectcreate";
         }
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
+        });
 
         this.currentNumber = this.stateParams.currentNumber;
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -660,7 +670,24 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     defaultUiFields(): void {
         this.NCDrawerView = [
-
+            {
+                "id":                      "responsibleUser",
+                "elementType":             "lowercasesearchableinput",
+                "displayLabelID":          "RESPONSIBLE_USER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "ncLineItem",
+                "dataSource":              this.ncLineItem,
+                "bindValue":               "responsibleUser",
+                "ngClickEvent":            this.openResponsibleUserFindForm.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "maxlength":               8,
+                "helpdoc_key":             "RESPONSIBLE_USER"
+            }
         ];
         this.popupView = [];
         this.generalView = [
@@ -1022,6 +1049,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
+    openResponsibleUserFindForm(){
+        this.loginIdFindForm.loadComponent()
+        .then(element => {
+            element.showFindForm(false);
+        })
+    }
+
     handleCaSearch(): void {
         this.correctiveActionFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -1131,6 +1165,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
+
+
     loadDefectCodeBasedOnNcType(): Promise<void> {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if (ncType && ncType.useDefToTypRel == "T") {
@@ -1205,28 +1241,35 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             this.ncLineItem.ncProcessCodes = [];
             if (this.ncData.processCodes) {
-                this.ncLineItem.ncProcessCodes = this.ncData.processCodes;
+                this.ncLineItem.ncProcessCodes = lodash.cloneDeep(this.ncData.processCodes);
                 this.ncLineItem.ncProcessCodes.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
+                this.ncLineItem.ncProcessCodes.unshift({"processCode": ""});
             }
 
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
-                this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                let causeCodeData = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes = lodash.cloneDeep(causeCodeData);
                 this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+                this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
             }
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
-                this.ncLineItem.ncPreDispCodes = this.ncData.ncPreDispCodes;
+                this.ncLineItem.ncPreDispCodes = lodash.cloneDeep(this.ncData.ncPreDispCodes);
                 this.ncLineItem.ncPreDispCodes.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
+                this.ncLineItem.ncPreDispCodes.unshift({"disCode": ""});
             }
 
             this.ncLineItem.ncDefectLocations = [];
             if (this.ncData.ncDefectLocation) {
+                let defectLocationData = [];
                 for (let i = 0; i < this.ncData.ncDefectLocation.length; i++) {
-                    this.ncLineItem.ncDefectLocations.push(this.ncData.ncDefectLocation[i].defectLocation);
+                    defectLocationData.push(this.ncData.ncDefectLocation[i].defectLocation);
                 }
+                this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
                 this.ncLineItem.ncDefectLocations.sort();
+                this.ncLineItem.ncDefectLocations.unshift("");
             }
         }
     }
@@ -1315,6 +1358,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
+            this.setElementState("responsibleUser", this.isFromNcUIConfig ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
@@ -1414,10 +1458,26 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncType.lockDispSnFld = this.lookUpUIElementById.get("dispPnSn").isLocked ? "T" : "F";
         this.ncType.dispRefDesigValidate = this.lookUpUIElementById.get("referenceDesignator").validationType;
         this.ncType.forceReferenceDesig = this.lookUpUIElementById.get("referenceDesignator").forceRequired ? "T" : "F";
+        this.ncType.validateResponsibleUser = this.lookUpUIElementById.get("responsibleUser").validationType;
         this.ncTypeSetupDomain.createNewDisable = true;
         this.ncTypeSetupDomain.deleteDisable = true;
         this.ncTypeSetupDomain.saveDataDisable = false;
+        this.disableValidationIconForResponsibleUserInDrawer();
     }
+
+    disableValidationIconForResponsibleUserInDrawer() {
+        if (this.isFromNcUIConfig) {
+            let responsibleUserElement = this.NCDrawerView.filter(element => element.id == "responsibleUser");
+            if (responsibleUserElement.length > 0) {
+                this.lookUpUIElementById.get("responsibleUser").isValidationIconDisabled = true;
+                this.ncType.validateResponsibleUser = "O";
+                this.setElementState("responsibleUser", "T", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
+            } else {
+                this.lookUpUIElementById.get("responsibleUser").isValidationIconDisabled = false;
+            }
+        }
+    }
+
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
@@ -1656,6 +1716,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.checkModifyNcline();
                 return Promise.reject("nclines validation failed");
             }
+            if ( this.isRequired( "responsibleUser", this.ncLineItem.responsibleUser, this.vari[0].RESPONSIBLE_USER_REQUIRED ) ) {
+                this.checkModifyNcline();
+                return Promise.reject( "nclines validation failed" );
+            }
             if (this.isRequiredQty("lineQty", this.ncLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED)) {
                 this.checkModifyNcline();
                 return Promise.reject("nclines validation failed");
@@ -1764,13 +1828,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.checkViewUpdate();
                         return Promise.reject("nclines validation failed");
                     } else {
-                        this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                        return "";
+                        return this.validateNclinesRequired(index + 1, onProcess);
                     }
                 });
             } else {
-                this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                return Promise.resolve("");
+                return this.validateNclinesRequired(index + 1, onProcess);
             }
         } else {
             this.currentLetterScope.currentNumber = this.origIdx;
@@ -2272,7 +2334,24 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         });
                     } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
+                    }else if(data.message && data.message == "RESPONSIBLE_USER_REQUIRED"){
+                        this.warningMessage = this.vari[0].RESPONSIBLE_USER_REQUIRED;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                $("#responsibleUser").trigger("focus");
+                            }
+                        });
+                    }else if(data.message && data.message == "RESPONSIBLE_USER_INVALID"){
+                        this.warningMessage = this.vari[0].RESPONSIBLE_USER_INVALID;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.acceptedWarning = true;
+                                this.processToNextStatus(isAutoClose);
+                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                $("#responsibleUser").trigger("focus");
+                            }
+                        })
+                    }else {
                         let warningMessage = this.vari[0][data.message];
                         if (!warningMessage) {
                             warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -2489,7 +2568,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "preDispCodeDescription":     '',
                 "processCodeDescription":     '',
                 "ncDesc":                     '',
-                "ncInvestigation":            ''
+                "ncInvestigation":            '',
+                "responsibleUser":            null
             };
         if (this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A') {
             this.ncLineItem.ncDesc = lodash.cloneDeep(this.ncRecord.ncSummary);
@@ -5018,9 +5098,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     prepateDefectCodes(): void {
         if (this.ncData && this.ncData.ncDefectCodes) {
-            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+            this.ncLineItem.ncDefectCodes = lodash.cloneDeep(this.ncData.ncDefectCodes);
             this.ncLineItem.ncDefectCodes.forEach(code => code.disabled = false);
             this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+            this.ncLineItem.ncDefectCodes.unshift({"defectCode": ""});
         }
     }
 
@@ -5475,4 +5556,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
             });
     }
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        this.ncLineItem.responsibleUser = rows[0].loginId;
+        this.dataModified();
+    }
+    
 }

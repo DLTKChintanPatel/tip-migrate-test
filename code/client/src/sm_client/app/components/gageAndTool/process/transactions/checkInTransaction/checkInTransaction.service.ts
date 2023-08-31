@@ -105,37 +105,44 @@ export class CheckInTransactionService {
     getPreventDefaultColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'checkInTransactionGrid1',
                 "alignment": 'center',
                 "dataField": 'intervalType',
                 "caption":   lang['INTERVAL_TYPE']
             },
             {
+				"id":	'checkInTransactionGrid2',
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
                 "caption":   lang['CURRENT_INTERVAL']
             },
             {
+				"id":	'checkInTransactionGrid3',
                 "alignment": 'center',
                 "dataField": 'commRefNum',
                 "caption":   lang['PROCEDURE_CODE']
             },
             {
+				"id":	'checkInTransactionGrid4',
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
                 "dataType":  'date',
                 "caption":   lang['DATE_NEXT_PM_DUE']
             },
             {
+				"id":	'checkInTransactionGrid5',
                 "alignment": 'center',
                 "dataField": 'pmLastIntervalCompleted',
                 "caption":   lang['LAST_INTERVAL_COMPLETED']
             },
             {
+				"id":	'checkInTransactionGrid6',
                 "alignment": 'center',
                 "dataField": 'pmIntervalFrequency',
                 "caption":   lang['INTERVAL_FREQUENCY']
             },
             {
+				"id":	'checkInTransactionGrid7',
                 "alignment": 'center',
                 "dataField": 'pmIntervalsDue',
                 "caption":   lang['INTERVAL_DUE']

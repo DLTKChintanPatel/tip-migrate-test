@@ -3,11 +3,11 @@
     <div class="col-md-12 col-sm-12">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-2">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
+                <button id='emailntegrationSmtpConfigurationButton1' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}"
                     (click)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
                     {{vari[0].CANCEL}}
                 </button>
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
+                <button id='emailntegrationSmtpConfigurationButton2' type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}"
                     (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
                     {{vari[0].SAVE}}
                 </button>
@@ -19,7 +19,7 @@
                     attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
             </div>
             <div class="col-md-3 has-feedback">
-                <input type="text" class="form-control " [disabled]="screenIsViewOnly"
+                <input id="smtpAdministrator" type="text" class="form-control " [disabled]="screenIsViewOnly"
                     [(ngModel)]="TEmailOptions.AdminLoginId" name="none" autocomplete="off" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:1')"><span
                     [hidden]="screenIsViewOnly" (click)="lookupAssignedTo()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
@@ -34,7 +34,7 @@
                     attr.title="{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
+                <input id='emailntegrationSmtpConfiguration1' type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
                 (focus)="helpModalListener(vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN')" ></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
@@ -47,7 +47,7 @@
                     attr.title="{{vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}">{{vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}</label>
             </div>
             <div class="col-md-5">
-                <input type="text" class="form-control" [disabled]="screenIsViewOnly"
+                <input id="smtpServerURL" type="text" class="form-control" [disabled]="screenIsViewOnly"
                     [(ngModel)]="TEmailOptions.SMTPHttpEmailOverrideServer" (ngModelChange)="valueChanged()" name="none"
                     autocomplete="off"  (focus)="helpModalListener(vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL, 'SERVER_URL_FOR_HTTP_LINK_IN_EMAIL', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:3')">
             </div>
@@ -58,7 +58,7 @@
             </div>
             <div class="col-md-5">
                 <label class="switch">
-                    <input type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleSwitchToEnableDisableEmailAgent()" [checked]="enableEmailAgent"/>
+                    <input id='emailntegrationSmtpConfiguration2' type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleSwitchToEnableDisableEmailAgent()" [checked]="enableEmailAgent"/>
                     <span class="slider round"></span>
                 </label>
             </div>
@@ -75,7 +75,7 @@
                             <label style="float:right">{{vari[0].SMTP_SERVER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="input" class="form-control" [disabled]="screenIsViewOnly"
+                            <input id="smtpServer" type="input" class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPServer" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].SMTP_SERVER, 'SMTP_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:4')"/>
                         </div>
@@ -85,7 +85,7 @@
                             <label style="float:right">{{vari[0].SMTP_PRT}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="text" validate-number class="form-control" [disabled]="screenIsViewOnly"
+                            <input id="smtpPort" type="text" validate-number class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPPort" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].SMTP_PRT, 'SMTP_PRT', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:5')"/>
                         </div>
@@ -94,13 +94,13 @@
                         <div class="col-md-3 col-sm-3"></div>
                         <div class="col-md-3 col-sm-3">
                             <label>{{vari[0].USE_TLS}}</label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly"
+                            <input id="smtpUseTLS" type="checkbox" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUseTLS" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].USE_TLS, 'USE_TLS', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:6')">
                         </div>
                         <div class="col-md-4 col-sm-4">
                             <label>{{vari[0].USE_SMTP_AUTHENTICATION}}</label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly"
+                            <input id="smtpUseAuth" type="checkbox" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUserAuth" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].USE_SMTP_AUTHENTICATION, 'USE_SMTP_AUTHENTICATION', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:7')">
                         </div>
@@ -110,7 +110,7 @@
                             <label style="float:right">{{vari[0].USERNAME}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="input" class="form-control" [disabled]="screenIsViewOnly"
+                            <input id="smtpUsername" type="input" class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUserName" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].USERNAME, 'USERNAME', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:8')"/>
                         </div>
@@ -120,7 +120,7 @@
                             <label style="float:right">{{vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="password" class="form-control" [(ngModel)]="TEmailOptions.SMTPPwd"
+                            <input id="smtpPassword" type="password" class="form-control" [(ngModel)]="TEmailOptions.SMTPPwd"
                                 [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].PASSWORD, 'Password', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:9')"/>
                         </div>
@@ -131,7 +131,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-5 col-sm-5"></div>
             <div class="col-md-2 col-sm-2">
-                <button style="float:right" type="button" class="btn btn-default" [disabled]="screenIsViewOnly"
+                <button id='emailntegrationSmtpConfigurationButton3' style="float:right" type="button" class="btn btn-default" [disabled]="screenIsViewOnly"
                     attr.title="{{vari[0].TEST_CONNECTION}}" (click)="testConnection()">
                     {{vari[0].TEST_CONNECTION}}
                 </button>

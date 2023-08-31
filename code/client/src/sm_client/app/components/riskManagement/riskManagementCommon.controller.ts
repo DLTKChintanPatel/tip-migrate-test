@@ -92,8 +92,10 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     doFocus(): void {
         if (this.focusId) {
-            $('#' + this.focusId).trigger('focus');
-            this.focusId = "";
+            setTimeout(() => {
+                $('#' + this.focusId).trigger('focus');
+                this.focusId = "";
+            }, 0);
         }
     }
 
@@ -364,9 +366,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RSK", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
@@ -936,6 +935,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             if (rskData.isRskViewOnly) {
                 this.makeScreenViewOnly();
             }
+            this.domain.dispatchEvent("RSK_RECORD_CHANGED");
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
         }
@@ -1040,8 +1040,9 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     isUserAcceptedWarning(errorMessage: string, warningMessage: string, doNotFocus?: boolean): Promise<boolean> {
         if (!isNullOrEmpty(errorMessage)) {
-            this.showErrorMessageForInvalidFields(errorMessage);
-            return Promise.resolve(false);
+            return this.showErrorMessageForInvalidFields(errorMessage, doNotFocus).then(() => {
+                return Promise.resolve(false);
+            });
         } else if (!isNullOrEmpty(warningMessage)) {
             return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
@@ -1122,9 +1123,12 @@ export class RiskManagementCommonController extends BaseComponentController {
         return errorMessage;
     }
 
-    showErrorMessageForInvalidFields(errorMessage: string): void {
-        this.showWarningMessage(errorMessage)
-            .then(() => this.doFocus());
+    showErrorMessageForInvalidFields(errorMessage: string, doNotFocus?: boolean): Promise<void> {
+        return this.showWarningMessage(errorMessage).then(() => {
+            if (!doNotFocus) {
+                this.doFocus();
+            }
+        });
     }
     
     getDisplayLabel(key: string): void {

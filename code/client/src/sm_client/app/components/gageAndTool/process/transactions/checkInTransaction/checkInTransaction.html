@@ -19,29 +19,29 @@
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.firstName" readonly name="none" autocomplete="off"
+            <input id='checkInTransaction1' type="text" class="form-control" [ngModel]="domain.header.firstName" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:1')" >
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.lastName" readonly name="none" autocomplete="off"
+            <input id='checkInTransaction2' type="text" class="form-control" [ngModel]="domain.header.lastName" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:2')" >
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.deptNum" readonly name="none" autocomplete="off"
+            <input id='checkInTransaction3' type="text" class="form-control" [ngModel]="domain.header.deptNum" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:3')">
         </div>
         <div class="col-md-4">
             <label attr.title="{{vari[0].WORK_SHIFT}}">{{vari[0].WORK_SHIFT}}</label>
-            <input type="text" class="form-control" [ngModel]="domain.header.workShift" readonly name="none" autocomplete="off"
+            <input id='checkInTransaction4' type="text" class="form-control" [ngModel]="domain.header.workShift" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:4')" >
         </div>
     </div>
     <div class="row margin-btn-rows" style="margin-top:5px">
         <div class="col-xs-6 has-feedback">
             <div class="equal-margin form-group">
-                <button type="button" class="btn btn-primary" (click)="findMultipleAsset()">{{vari[0].FIND_MULTIPLE}}</button>
+                <button id='checkInTransactionButton1' type="button" class="btn btn-primary" (click)="findMultipleAsset()">{{vari[0].FIND_MULTIPLE}}</button>
             </div>
         </div>
         <div class="col-xs-6">
@@ -57,7 +57,7 @@
                         </span>
                     </div>
                     <span class="input-group-btn">
-                        <button class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" [disabled]="!allowCreate()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='checkInTransactionButton2' class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" [disabled]="!allowCreate()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     </span>
                 </div>
             </div>
@@ -105,7 +105,7 @@
         <div class="col-md-6">
             <label class="wrap-lablel"
                 attr.title="{{vari[0].COMMENTS_CHECK_OUT}}">{{vari[0].COMMENTS_CHECK_OUT}}</label>
-            <dx-html-editor #checkOutTransactionMemoContainer
+            <dx-html-editor id='checkInTransactionHTMLEditor1' #checkOutTransactionMemoContainer
                 [value]="domain.commentsOutMemoText"
                 [readOnly]=true>
             </dx-html-editor>
@@ -113,7 +113,7 @@
         <div class="col-md-6">
             <label class="wrap-lablel"
                 attr.title="{{vari[0].COMMENTS_CHECK_IN}}">{{vari[0].COMMENTS_CHECK_IN}}</label>
-            <dx-html-editor #checkInTransactionMemoContainer
+            <dx-html-editor id='checkInTransactionHTMLEditor2' #checkInTransactionMemoContainer
                 [(value)]="domain.commentsInMemoText"
                 [readOnly]=false>
             </dx-html-editor>
@@ -140,9 +140,9 @@
                 >{{vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
         </div>
         <div class="col-md-6">
-            <button type="button" class="btn btn-md btn-primary" (click)="checkInTransactionData()" [disabled]="!allowCheckIn()">
+            <button id='checkInTransactionButton3' type="button" class="btn btn-md btn-primary" (click)="checkInTransactionData()" [disabled]="!allowCheckIn()">
                 <i class="glyphicon glyphicon-ok noMargin"></i> {{vari[0].CHECK_IN}}</button>
-            <button type="button" class="btn btn-md btn-primary" (mousedown)="cancelCheckInTransaction()" [disabled]="!allowCancelCheckIn()">
+            <button id='checkInTransactionButton4' type="button" class="btn btn-md btn-primary" (mousedown)="cancelCheckInTransaction()" [disabled]="!allowCancelCheckIn()">
                 <i class="glyphicon glyphicon-remove noMargin"></i> {{vari[0].CANCEL_CHECK_IN}}</button>
         </div>
     </div>
@@ -183,10 +183,10 @@
             </div>
             <div class="modal-footer">
                 <div style="margin-top:10px pull-right">
-                    <button class="btn btn-primary" type="button" (click)="validatePassword()" attr.title="{{vari[0].OK}}">
+                    <button id='checkInTransactionButton5' class="btn btn-primary" type="button" (click)="validatePassword()" attr.title="{{vari[0].OK}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" (click)="closePasswordValidationModal()" attr.title="{{vari[0].CANCEL}}">
+                    <button id='checkInTransactionButton6' class="btn btn-default" type="button" (click)="closePasswordValidationModal()" attr.title="{{vari[0].CANCEL}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>
@@ -218,10 +218,10 @@
             </div>
             <div class="modal-footer">
                 <div style="margin-top:10px" text-align="center">
-                    <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="openMaintenanceDetails()" attr.title="{{vari[0].CONTINUE}}">
+                    <button id='checkInTransactionButton7' class="btn btn-primary" type="button" data-dismiss="modal" (click)="openMaintenanceDetails()" attr.title="{{vari[0].CONTINUE}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CONTINUE}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <button id='checkInTransactionButton8' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>

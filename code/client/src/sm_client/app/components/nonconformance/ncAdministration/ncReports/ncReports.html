@@ -15,7 +15,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="domain.reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                            <select id='ncReportsDropdown1' [(ngModel)]="domain.reportType.value" style="height:inherit" style="height:40px" class="form-control">
                                 <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                         </div>
                     </div>

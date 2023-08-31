@@ -15,7 +15,7 @@ import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 
@@ -108,7 +108,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         
         this.domain.traceableBOMLowerGridResults = lodash.cloneDeep(this.domain.traceableBOMLowerRelGridData);
 
-        this.firstLoad = true;
         this.sortOptions = null;
         this.filter = null;
     }
@@ -182,16 +181,19 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     e.component.state(this.domain.lowerLevelGridSettings);
                 }
                 let selectedKeys = e.component.getSelectedRowKeys();
-                if (selectedKeys.length == 0 && (!this.domain.currentSelectedLowerRecord || lodash.isEqual(this.domain.currentSelectedLowerRecord, {}))) {
+                if (selectedKeys.length == 0 && (!this.domain.currentSelectedLowerRecord || !this.domain.currentSelectedLowerRecord.snBomLowerPk)) {
                     this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[0];
-                    if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
-                        this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
-                    } else if (this.commentsAttachSettings) {
-                        this.commentsAttachSettings.attachmentGrp = 0;
-                    }
+                    this.updateAttachmentGroup();
                 }
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>   data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk);
                 if (this.domain.currentRecordLowerIndex >= 0) {
+                    this.changeSelectedRow();
+                }
+            } else if (lodash.size(this.domain.traceableBOMLowerGridResults) > 0) {
+                let index = this.domain.traceableBOMLowerGridResults.findIndex((data) => data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk);
+                if (index < 0) {
+                    this.domain.currentSelectedLowerRecord = this.domain.traceableBOMLowerGridResults[0];
+                    this.domain.currentRecordLowerIndex = 0;
                     this.changeSelectedRow();
                 }
             }
@@ -230,15 +232,13 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.findIndex(data =>    data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk );
                 this.orgSelectRowStatus = lodash.cloneDeep(e.selectedRowsData[0]);
-                if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
-                    this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
-                } else if (this.commentsAttachSettings) {
-                    this.commentsAttachSettings.attachmentGrp = 0;
-                }
+                this.updateAttachmentGroup();
                 this.commentsAttachSettings.isViewOnly = this.lowerCommentsDisabled();
                 this.loadLlMemoText();
             } else if (!this.objectIsEmpty(this.domain.currentSelectedLowerRecord)) {
                 e.component.selectRows([this.domain.currentSelectedLowerRecord], false);
+                this.updateAttachmentGroup();
+                this.commentsAttachSettings.isViewOnly = this.lowerCommentsDisabled();
             }
            
         };
@@ -306,7 +306,10 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.populatePartNumberFields(rowData, data.itemMaster);
                 }
             }
+            this.changeSelectedRow();
           });
+        } else {
+            this.changeSelectedRow();
         }
     }
 
@@ -339,12 +342,13 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.domain.currentSelectedLowerRecord.phantomNextAssembly = row.partNumber;
                 }
                 this.domain.lowerRelSaveDeleteEnabled = false;
+                this.changeSelectedRow();
         }
     }
 
    
     changeSelectedRow() {
-        let dataGrid = this.dataGrid.getGridInstance();;
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.currentSelectedLowerRecord], false )
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordLowerIndex, this.domain.currentSelectedLowerRecord);
         if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
@@ -408,7 +412,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
 
     newRecord() {
-        if (this.domain && this.domain.traceableBOMLowerRelGridData) {
+        if (this.domain && this.domain.traceableBOMLowerRelGridData && this.isUpperLevelPartNumberActive()) {
             const newRecord = {
                 "snBomLowerPk":               0,
                 "llUlsn":                     this.domain.currentSelectedRecord.ulsn,
@@ -428,6 +432,15 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             this.domain.currentSelectedLowerRecord = newRecord;
             this.dataGrid.getGridInstance().refresh();
             this.changeSelectedRow();
+        }
+    }
+
+    isUpperLevelPartNumberActive(): boolean {
+        if(this.domain.currentSelectedRecord.itemMasterRStatus == 'A') {
+            return true;
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('UPPER_LEVEL_PART_NUMBER_IS_NOT_ACTIVE'), MESSAGE_DIALOG_BOX.OK);
+            return false;
         }
     }
 
@@ -563,7 +576,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     loadLlMemoText() {
-        if (this.domain.currentSelectedLowerRecord) {
+        if (this.domain.currentSelectedLowerRecord && !this.domain.currentSelectedLowerRecord.memoTextEdited) {
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
@@ -655,9 +668,16 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     lowerCommentsDisabled() {
-        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || !this.domain.currentSelectedLowerRecord.llsn || this.domain.currentSelectedLowerRecord.businessUnit != this.userData.businessUnit;
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || this.domain.currentSelectedLowerRecord.businessUnit != this.userData.businessUnit;
     }
 
+    updateAttachmentGroup() {
+        if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
+            this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
+        } else if (this.commentsAttachSettings) {
+            this.commentsAttachSettings.attachmentGrp = 0;
+        }
+    }
     
 
 }

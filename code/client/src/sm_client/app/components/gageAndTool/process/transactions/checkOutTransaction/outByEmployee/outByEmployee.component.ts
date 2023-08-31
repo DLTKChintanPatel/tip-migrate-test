@@ -32,6 +32,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'out-by-employee',
@@ -89,6 +90,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     ngOnInit(): void {
         super.onInit();
         this.domain.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER;
+        this.domain.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_OUT_BY_EMPLOYEE_TREE_LIST_GENERIC_NAME;
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
@@ -123,6 +125,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeHelper = new TipTreeListHelper(this.angularDataService, this.domain.treeListContainer, this.domain.treeListGenericName, this.treeListComponent.getTreeListInstance());
         this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.setEditorConfig();

@@ -5,14 +5,14 @@
             <div class="pull-right">
                 <label>
                     <label style="margin-right: 10px;">
-                        <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                        <span *ngIf="showChildBUCheckBox()"><dx-check-box id='endUsePartModelQueryCheckbox1' [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
                     </label>
                     <label>
-                        <dx-check-box [(value)]="domain.queryData.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                        <dx-check-box id='endUsePartModelQueryCheckbox2' [(value)]="domain.queryData.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
                     </label>
                 </label>
-                <button type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='endUsePartModelQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='endUsePartModelQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].END_USE_PART_MODEL}}</label>
-                <input name="modelNumber" type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.modelNumber" maxlength = '50' ng-focus="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
+                <input id='endUsePartModelQuery1' name="modelNumber" type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.modelNumber" maxlength = '50' ng-focus="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DESCRIPTION}}</label>
-                <input name="modelDesc" type="text" class="form-control" [(ngModel)]="domain.queryData.modelDesc" maxlength = '80' ng-focus="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
+                <input id='endUsePartModelQuery2' name="modelDesc" type="text" class="form-control" [(ngModel)]="domain.queryData.modelDesc" maxlength = '80' ng-focus="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].LOGIN_ID}}</label>
-                <input name="loginid" type="text" class="form-control" tolowercase='true' [(ngModel)]="domain.queryData.loginid" maxlength = '8' ng-focus="helpModalListener(vari[0].LOGIN_ID, 'Login_Id')" />
+                <input id='endUsePartModelQuery3' name="loginid" type="text" class="form-control" tolowercase='true' [(ngModel)]="domain.queryData.loginid" maxlength = '8' ng-focus="helpModalListener(vari[0].LOGIN_ID, 'Login_Id')" />
             </div>
         </div>
     </div>

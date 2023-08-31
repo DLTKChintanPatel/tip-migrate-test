@@ -71,7 +71,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     cmTaskCodeList: GTaskCode[];
     gridCanEdit: boolean;
     isScreenViewOnly: boolean;
-    isTaskPlanRestrictToClose: boolean;
     taskDescriptionComment: TipQaUiElement;
     taskResultsComment: TipQaUiElement;
     selectedCmTaskPlanRowIndex: number;
@@ -159,15 +158,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.taskPlanTemplateLower = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.cmRecord.cmStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
-        this.isTaskPlanRestrictToClose = false;
+        
 
         if (this.gridCanEdit && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
             this.lockCm(this.cmRecord.cmsn);
             this.subscribeCmRecord();
-        }
-
-        if (this.domain.cmData.cmType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.cmRecord.cmWhoResp)) {
-            this.isTaskPlanRestrictToClose = true;
         }
 
         this.taskDescriptionComment = {
@@ -1106,11 +1101,20 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         }
     }
 
+    taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        $log.info('taskSequenceChanged', e, options);
+        if(this.validateTaskSequence(e, options)) {
+            options.setValue(e.value);
+            this.isModified = true;
+        }
+    }
+
     validateTaskSequence(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
-        if (isNullOrEmpty(e.value)) {
+        if (isNullOrEmpty(e.value) || this.isDuplicateTaskPlan(options.data.taskCode, e.value)) {
             let cellElement: HTMLElement = GridComponent.getCellElement(options);
             let rowIndex: number = options.rowIndex;
-            this.showMessageBox("INVALID_TASK_SEQUENCE", MESSAGE_DIALOG_BOX.OK).then(() => {
+            let message = isNullOrEmpty(e.value) ? "INVALID_TASK_SEQUENCE" : "DUPLICATE_RECORD_IN_GRID";
+            this.showMessageBox(message, MESSAGE_DIALOG_BOX.OK).then(() => {
                 let dataGrid = this.cmTaskPlanGrid.getGridInstance();
                 dataGrid.focus(cellElement);
                 dataGrid.editCell(rowIndex, "taskSequence");
@@ -1118,6 +1122,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             return false;
         }
         return true;
+    }
+
+    isDuplicateTaskPlan(taskCode: string, taskSequence: number): boolean {
+        return this.cmTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
     }
 
     prepareCmTaskPlanGridData(): void {
@@ -1172,7 +1180,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     completeDisabled(): boolean {
-        if (this.isScreenViewOnly || this.isTaskPlanRestrictToClose) {
+        if (this.isScreenViewOnly) {
             return true;
         }
         let dataGrid = this.cmTaskPlanGrid?.getGridInstance();

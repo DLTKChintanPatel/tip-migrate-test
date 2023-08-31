@@ -13,12 +13,13 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { SpecificCriteriaService } from './specificCriteria.service';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {
     domain: SpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     dateTypes: string[];
-    specificCriteriaService: any;
+    specificCriteriaService: SpecificCriteriaService;
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
     visibleAttachmentBar: TipAttachmentBarComponent;
@@ -49,12 +50,6 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     convertDataForServer(record: any) {
         for (let dateType of this.dateTypes) {
             record[dateType] = record[dateType] ? dateToFrmtDate(record[dateType]) : null;
-        }
-    }
-
-    convertDataForUI(record: any) {
-        for (let dateType of this.dateTypes) {
-            record[dateType] = record[dateType] ? new Date(dateToFrmtDateYyyyMmDd(record[dateType])) : null;
         }
     }
 
@@ -295,7 +290,6 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         this.handleValidationErrors( data.message );
                     }
                 } else {
-                    this.convertDataForUI(data.critRecord);
                     this.domain.currentSelectedRecord = data.critRecord;
                     this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));

@@ -8,7 +8,7 @@
                         <label>{{ vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6 has-feedback">
-                        <input type="text" list="partNumberMRUList" [(ngModel)]="domain.record.partNumber" class="form-control" capitalize="true"
+                        <input id='riMasterRelation1' type="text" list="partNumberMRUList" [(ngModel)]="domain.record.partNumber" class="form-control" capitalize="true"
                          [disabled]="!domain.isNewRecord()" name="none" autocomplete="off"
                          (blur)="findPartInformation()" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:0')" >
                         <datalist id="partNumberMRUList">
@@ -27,7 +27,7 @@
                         <label>{{ vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6 has-feedback">
-                        <input type="text" list="supplierMRUList" [(ngModel)]="domain.record.supplier" class="form-control" capitalize="true"
+                        <input id='riMasterRelation2' type="text" list="supplierMRUList" [(ngModel)]="domain.record.supplier" class="form-control" capitalize="true"
                          [disabled]="!domain.isNewRecord()" 
                          (blur)="(domain.record && domain.record.riMasterPk == 0) && validateSupplierAndGetSiteCodes(true)" name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:1')">
@@ -47,13 +47,13 @@
                         <label>{{ vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6" *ngIf="domain.isNewRecord()">
-                        <select [(ngModel)]="domain.record.siteCode" class="form-control"
+                        <select id='riMasterRelationDropdown1' [(ngModel)]="domain.record.siteCode" class="form-control"
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:2')">
                             <option *ngFor="let obj of domain.siteCodeArray" [value]="obj">{{obj}}</option>
                         </select>
                     </div>
                     <div class="col-md-8 col-sm-6" *ngIf="!domain.isNewRecord()">
-                        <input type="text" [ngModel]="domain.record.siteCode" class="form-control" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelation3' type="text" [ngModel]="domain.record.siteCode" class="form-control" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:3')">
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                         <label>{{ vari[0].PART_FAMILY}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6 has-feedback">
-                        <input type="text" [(ngModel)]="domain.record.partFamily" class="form-control" capitalize="true"
+                        <input id='riMasterRelation4' type="text" [(ngModel)]="domain.record.partFamily" class="form-control" capitalize="true"
                          [disabled]="!domain.isNewRecord() || domain.partFamilyDisabled" name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:4')" >
                         <span *ngIf="!domain.isViewOnly() && domain.record && domain.isNewRecord() && !domain.partFamilyDisabled" (click)="openPartFamilyFindFormModal()" 
@@ -76,7 +76,7 @@
                         <label>{{ vari[0].PART_CRITICALITY_CODE}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="text" [ngModel]="domain.record.partCriticalityCode" capitalize="true"
+                        <input id='riMasterRelation5' type="text" [ngModel]="domain.record.partCriticalityCode" capitalize="true"
                          class="form-control" readonly name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:5')" >
                     </div>
@@ -88,7 +88,7 @@
                         <label style="float:right">{{ vari[0].MANUFACTURER}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6 has-feedback">
-                        <input type="text" [(ngModel)]="domain.record.manufacturer" class="form-control" capitalize="true"
+                        <input id='riMasterRelation6' type="text" [(ngModel)]="domain.record.manufacturer" class="form-control" capitalize="true"
                          [disabled]="!domain.isNewRecord() || domain.manufacturerDisabled" name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:6')" >
                         <span *ngIf="!domain.isViewOnly() && domain.record && domain.isNewRecord() && !domain.manufacturerDisabled" (click)="openManufacturerFindForm()" 
@@ -102,7 +102,7 @@
                         <label style="float:right">{{ vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="text" maxlength = "20" [ngModel]="domain.record.partRevision"
+                        <input id='riMasterRelation7' type="text" maxlength = "20" [ngModel]="domain.record.partRevision"
                          class="form-control" readonly name="none" autocomplete="off"
                          (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:7')" >
                     </div>
@@ -112,7 +112,7 @@
                         <label style="float:right">{{ vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="text" [ngModel]="domain.record.businessUnit" class="form-control" readonly name="none" autocomplete="off"
+                        <input id='riMasterRelation8' type="text" [ngModel]="domain.record.businessUnit" class="form-control" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:8')">
                     </div>
                 </div>

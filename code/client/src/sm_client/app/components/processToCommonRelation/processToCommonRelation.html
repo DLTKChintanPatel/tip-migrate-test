@@ -5,14 +5,14 @@
             <label>{{vari[0].AUDIT_TYPE}}</label>
         </div>
         <div class="col-md-3">
-            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.processCode" readonly name="none" autocomplete="off"
+            <input id='processToCommonRelation1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.processCode" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].PROCESS, 'Process_Code', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:0')" >
         </div>
         <div class="col-md-2">
             <label>{{vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-md-5">
-            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.processDesc" readonly name="none" autocomplete="off"
+            <input id='processToCommonRelation2' type="text" class="form-control" [value]="domain.currentSelectedRecord?.processDesc" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:1')" >
         </div>
     </div>

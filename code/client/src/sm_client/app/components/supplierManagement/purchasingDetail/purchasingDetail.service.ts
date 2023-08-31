@@ -74,7 +74,7 @@ export class PurchasingDetailService {
     purchaseData: any;
     origPoLine: any;
     clauseValues: any[];
-    sortedFilteredGpoLineList: any[];
+    sortedFilteredGpoLineList: PurchasingDetailListResponseDTO[];
     currentPOLine: any;
     newRouteCode: any;
     newPlanningStatus: any; 
@@ -691,26 +691,31 @@ export class PurchasingDetailService {
                 "caption":   lang.ROUTE_CODE
             },
             {
+				"id":	'purchasingDetailGrid1',
                 "alignment": 'center',
                 "dataField": 'planningStatus',
                 "caption":   lang.PLANNING_STATUS
             },
             {
+				"id":	'purchasingDetailGrid2',
                 "alignment": 'center',
                 "dataField": 'inspRequired',
                 "caption":   lang.INSPECTION_REQUIRED
             },
             {
+				"id":	'purchasingDetailGrid3',
                 "alignment": 'center',
                 "dataField": 'revision',
                 "caption":   lang.REVISION
             },
             {
+				"id":	'purchasingDetailGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang.REVISED_BY
             },
             {
+				"id":	'purchasingDetailGrid5',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang.DATE_REVISED

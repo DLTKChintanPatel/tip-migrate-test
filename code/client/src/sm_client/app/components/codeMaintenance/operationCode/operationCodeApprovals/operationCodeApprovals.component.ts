@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import {StateParams, UIRouter} from '@uirouter/angular';
 import { OperationCodeApprovalsService } from './operationCodeApprovals.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -27,6 +27,8 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     domain: OperationCodeDomain;
     angularDataService: AngularDataService;
     screenIsViewOnly: boolean;
+    stateParams: StateParams;
+    moduleName: String;
 
     constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService) {
         super("operationCodeApprovals", angularDataService, uiRouter, operationcodedomain, tipSharedService);  
@@ -47,6 +49,8 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
     ngOnInit(): void {
         super.onInit();
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.moduleName = this.stateParams ? this.stateParams.moduleName : null;
     }
 
     ngOnDestroy(): void {

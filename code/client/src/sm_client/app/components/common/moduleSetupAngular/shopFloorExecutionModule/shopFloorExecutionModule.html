@@ -15,7 +15,7 @@
                             <div class="col-md-12">
                                 <div>
                                     <label>
-                                        <dx-check-box (value)='true' [(ngModel)]='shopFloorExecution.modSpecificMotd'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox1' (value)='true' [(ngModel)]='shopFloorExecution.modSpecificMotd'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
@@ -23,7 +23,7 @@
                                 </div>
                                 <div>
                                     <label>
-                                        <dx-check-box (value)='true'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox2' (value)='true'
                                             [(ngModel)]='shopFloorExecution.allowViewWorkOrderNotes'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -32,7 +32,7 @@
                                 </div>
                                 <div>
                                     <label>
-                                        <dx-check-box (value)='true'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox3' (value)='true'
                                             [(ngModel)]='shopFloorExecution.allowViewNonconformTab'
                                             [disabled]="viewOnlyUser"></dx-check-box>
                                         {{vari[0].ALLOW_VIEWING_OF_RELATED_NONCONFORMANCES_ON_THE_SFE_PROCESS_SCREEN}}
@@ -40,7 +40,7 @@
                                 </div>
                                 <div>
                                     <label>
-                                        <dx-check-box (value)='true'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox4' (value)='true'
                                             [(ngModel)]='shopFloorExecution.allowViewAllWorkOrderTime'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -49,7 +49,7 @@
                                 </div>
                                 <div>
                                     <label>
-                                        <dx-check-box (value)='true'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox5' (value)='true'
                                             [(ngModel)]='shopFloorExecution.allowClockOffOtherUser'
                                             [disabled]="viewOnlyUser || !shopFloorExecution.allowViewAllWorkOrderTime"></dx-check-box>
 
@@ -58,7 +58,7 @@
                                 </div>
                                 <div>
                                     <label>
-                                        <dx-check-box (value)='true'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox6' (value)='true'
                                             [(ngModel)]='shopFloorExecution.allowReverseStartedOpStep'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -67,7 +67,7 @@
                                 </div>
                                 <div>
                                     <label>
-                                        <dx-check-box (value)='true'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox7' (value)='true'
                                             [(ngModel)]='shopFloorExecution.allowReverseCompletedOpStep'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -81,7 +81,7 @@
                                     </legend>
                                     <div>
                                         <label>
-                                            <dx-check-box (value)='true'
+                                            <dx-check-box id='shopFloorExecutionModuleCheckbox8' (value)='true'
                                                 [(ngModel)]='shopFloorExecution.workAssignmentsByDept'
                                                 [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -90,7 +90,7 @@
                                     </div>
                                     <div>
                                         <label>
-                                            <dx-check-box (value)='true'
+                                            <dx-check-box id='shopFloorExecutionModuleCheckbox9' (value)='true'
                                                 [(ngModel)]='shopFloorExecution.workAssignmentsSupBy'
                                                 [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -103,7 +103,7 @@
                                     </legend>
                                     <div>
                                         <label>
-                                            <dx-check-box (value)='true'
+                                            <dx-check-box id='shopFloorExecutionModuleCheckbox10' (value)='true'
                                                 [(ngModel)]='shopFloorExecution.shopFloorInspection'
                                                 [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -112,7 +112,7 @@
                                     </div>
                                     <div>
                                         <label>
-                                            <dx-check-box (value)='true'
+                                            <dx-check-box id='shopFloorExecutionModuleCheckbox11' (value)='true'
                                                 [(ngModel)]='shopFloorExecution.shopFloorManufacturing'
                                                 [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -121,7 +121,7 @@
                                     </div>
                                     <div>
                                         <label>
-                                            <dx-check-box (value)='true' [(ngModel)]='shopFloorExecution.shopFloorOther'
+                                            <dx-check-box id='shopFloorExecutionModuleCheckbox12' (value)='true' [(ngModel)]='shopFloorExecution.shopFloorOther'
                                                 [disabled]="viewOnlyUser"></dx-check-box>
 
                                             {{vari[0].OTHER}}
@@ -138,7 +138,7 @@
                             <div class="col-md-12">
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false' [(ngModel)]='shopFloorExecution.alwEditMfgPlan'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox13' (value)='false' [(ngModel)]='shopFloorExecution.alwEditMfgPlan'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{ vari[0].ALLOW_USER_TO_UPDATE_CANCEL_A_MANUFACTURING_PLAN_REVISION }}
@@ -146,7 +146,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false' [(ngModel)]='shopFloorExecution.alwPriorRlsPlan'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox14' (value)='false' [(ngModel)]='shopFloorExecution.alwPriorRlsPlan'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{
@@ -156,7 +156,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false' [(ngModel)]='shopFloorExecution.alwRmvHold'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox15' (value)='false' [(ngModel)]='shopFloorExecution.alwRmvHold'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{
@@ -166,7 +166,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false' [(ngModel)]='shopFloorExecution.alwAssocMfgPlan'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox16' (value)='false' [(ngModel)]='shopFloorExecution.alwAssocMfgPlan'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{
@@ -176,7 +176,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false' [(ngModel)]='shopFloorExecution.alwAddRequirement'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox17' (value)='false' [(ngModel)]='shopFloorExecution.alwAddRequirement'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{ vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED }}
@@ -184,7 +184,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox18' (value)='false'
                                             [(ngModel)]='shopFloorExecution.allowApprovalOverride'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
@@ -193,7 +193,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false' [(ngModel)]='shopFloorExecution.alwEditWorkOrder'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox19' (value)='false' [(ngModel)]='shopFloorExecution.alwEditWorkOrder'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{
@@ -203,7 +203,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false' [(ngModel)]='shopFloorExecution.alwEditApprType'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox20' (value)='false' [(ngModel)]='shopFloorExecution.alwEditApprType'
                                             [disabled]="viewOnlyUser"></dx-check-box>
 
                                         {{
@@ -213,7 +213,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox21' (value)='false'
                                             [(ngModel)]='shopFloorExecution.alwEditRouteInspStepOnly'
                                             [disabled]="viewOnlyUser"></dx-check-box>
                                         {{ vari[0].LIMIT_USER_TO_EDIT_OF_ROUTING_INSPECTION_STEPS_ONLY }}
@@ -221,7 +221,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <label>
-                                        <dx-check-box (value)='false'
+                                        <dx-check-box id='shopFloorExecutionModuleCheckbox22' (value)='false'
                                             [(ngModel)]='shopFloorExecution.alwEditMfgPlanHeader'
                                             [disabled]="viewOnlyUser"></dx-check-box>
                                         {{ vari[0].ALLOW_USER_TO_EDIT_MANUFACTURING_PLAN_HEADER }}
@@ -239,7 +239,7 @@
                             (click)="performUpdate()" attr.title="{{vari[0].OK}}">{{vari[0].OK }}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                        <button id='shopFloorExecutionModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
                             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
                     </div>
                 </div>

@@ -199,6 +199,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.setLanguageFromUiConfiguration();
         });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            // sending true so that locked record does not get unlocked
+            this.setScreenViewOnly(true);
+        });
+
         if (this.stateParams.reverse) {
             this.handleReverse();
         }
@@ -666,6 +671,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return true;
     }
 
+    updatePhysicalQtyForLineLetterDetails(ncLineClsList: NclineCls[]): void {
+        ncLineClsList.forEach( element => {
+            for( let i = 0; i < this.domain.ncData.viewLetterList.length; i++ ) {
+                if(element.ncLetter == this.domain.ncData.viewLetterList[i].ncLetter && element.lineNumber == this.domain.ncData.viewLetterList[i].lineNumber) {
+                    this.domain.ncData.viewLetterList[i].physicalQty = element.physicalQty;
+                }
+            }
+        })
+    }
+
     saveData(cleanup: boolean = false): Promise<void> {
         let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
         return promise.then(() => {
@@ -701,6 +716,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineClsList);
+                        this.updatePhysicalQtyForLineLetterDetails(data.ncLineClsList);
 
                         this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                             this.ncData.nclinesCls = data.ncLineClsList;
@@ -789,7 +805,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         };
         this.ncClosureService.processToNextNcStatus(params)
             .subscribe(data => {
-                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message)) {
+                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" && !this.IsJsonString(data.message) &&
+                    data.message != "OPERATION_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
@@ -807,9 +824,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         }
                     }
                 } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
+                    } 
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
@@ -1025,8 +1042,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    setScreenViewOnly(): void {
-        this.setIsStatusViewOnly(true);
+    setScreenViewOnly(isStatusCanBeEdited?): void {
+        this.setIsStatusViewOnly(!isStatusCanBeEdited);
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);

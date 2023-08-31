@@ -37,7 +37,7 @@ import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfo
 import { TipModelNumberInfoFormComponent } from '../../common/tipModelNumberInfoForm/tipModelNumberInfoForm.component';
 import { FindFormModelNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormModelNumberRequestDTO.model';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { RiAuditTrail } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RiTraceableElementSelect } from '../receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.component';
@@ -2053,6 +2053,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 if (element) {
                     element.localizationService = this.riParametersDomain.localizationService;
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
+                    element.dataSource = null;
                 }
             });
         }
@@ -2491,10 +2492,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "isTraceControlled": this.isTraceControlled(),
+                "riSetup": this.domain.riSetup
             };
             this.findFormLoaded.riaudittrailmodal = true;
             this.riAuditTrail.loadComponent().then(element=>{

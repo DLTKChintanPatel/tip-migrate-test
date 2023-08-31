@@ -265,7 +265,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
             "mrpRouteRev":          "NEW",
-            "routeNumber":          1
+            "routeNumber":          1,
+            "approvalMtsn":         0,
+            "attachGrpAppr":        0,
+            "shopFloorHeaderMtsn":  0
 
         };
     }
@@ -483,7 +486,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         });
     }
 
-    selectWorkOrderFind(selectedRows) {
+    selectWorkOrderFind(selectedRows: WorkOrderFindFormEvent) {
         
         hideModal("#workorderfindform");
         let workOrders = [];
@@ -515,11 +518,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             "disableRouteNumber":  true,
             "routeNumber":         this.domain.currentSelectedRecord.routeNumber,
         };
-       // openWorkOrderFindForm(this, null, null, null, true, findForm, true);
-
-        this.workOrderFindFormComponent.showFindForm(true, true);
-        
-        //showModal("#WorkOrderFind");
+       this.workOrderFindFormComponent.showFindForm(true, true, null, null, null, null, findForm);
     }
 
     recordChanged() {

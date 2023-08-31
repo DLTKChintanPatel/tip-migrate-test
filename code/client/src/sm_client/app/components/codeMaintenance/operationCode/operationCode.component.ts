@@ -251,14 +251,12 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.domain.isNewOperationCodeMode = true;
 
         //oopCodeScope and state.go??
-        this.domain.dispatchEvent('CREATE_OPERATION_CODE');
-       
         if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-
             this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
         } else {
             this.uiRouter.stateService.go("app.operationcode.operationcodedetails");
         }
+        this.domain.dispatchEvent('CREATE_OPERATION_CODE');
     }
 
     triggerDelete() {

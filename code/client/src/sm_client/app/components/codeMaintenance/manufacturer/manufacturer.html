@@ -6,26 +6,26 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                <button id='manufacturerButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                <button id='manufacturerButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                <button id='manufacturerButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                <button id='manufacturerButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="!canAdd()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                <button id='manufacturerButton5' class="btn" title="New" [disabled]="!canAdd()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
                     (click)="createNewManufacturer()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!canDelete()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                <button id='manufacturerButton6' class="btn" title="Delete" [disabled]="!canDelete()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
                     (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                <button id='manufacturerButton7' class="btn" title="Save" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
                     (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                <button id='manufacturerButton8' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
                     (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
-                <button class="btn btn-primary" title="Reactivate" [disabled]="!canReactivate()"
+                <button id='manufacturerButton9' class="btn btn-primary" title="Reactivate" [disabled]="!canReactivate()"
                     [hidden]="!domain.currentSelectedRecord?.RStatus || domain.currentSelectedRecord?.RStatus != 'I'"
                     (click)="openReactiveConfirmModel()"> {{ vari[0].REACTIVATE }}</button>
             </div>
@@ -68,8 +68,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="confirmDelete()">{{vari[0].YES}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='manufacturerButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="confirmDelete()">{{vari[0].YES}}</button>
+                <button id='manufacturerButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -82,7 +82,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='manufacturerButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

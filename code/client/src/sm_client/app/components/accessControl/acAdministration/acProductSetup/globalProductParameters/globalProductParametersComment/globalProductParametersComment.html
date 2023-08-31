@@ -7,7 +7,7 @@
                        attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label>
                 <div id="htmlEditorContainer"
                      (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', 'd61895f4909eef376fb06e8bcb18bd3f95733a9fa9a9c34e491866db0e22d839:0')">
-                    <dx-html-editor #commentsTextEditor
+                    <dx-html-editor id='globalProductParametersCommentHTMLEditor1' #commentsTextEditor
                                     [(value)]="domain.currentSelectedRecord.commentsText"
                                     [readOnly]="domain.viewOnly">
                     </dx-html-editor>

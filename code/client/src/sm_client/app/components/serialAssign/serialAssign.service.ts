@@ -213,7 +213,8 @@ export class SerialAssignService {
                     if (custSnValidate === 'N' || custSnValidate === 'O') {
                         columnHeader.append(lang["CUSTOMER_SERIAL_NUMBER"]);
                     } else {
-                        columnHeader.append(`${lang["CUSTOMER_SERIAL_NUMBER"]}<span class="red-color">*</div>`);
+                        columnHeader.append(`${lang["CUSTOMER_SERIAL_NUMBER"]}*`);
+                        $(columnHeader).addClass("red-color");
                     }
                 }
             },

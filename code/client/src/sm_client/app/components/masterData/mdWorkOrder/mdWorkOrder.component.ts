@@ -12,6 +12,7 @@ import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/wo
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import lodash from "lodash";
 
 @Component({
     selector: 'md-work-order',
@@ -306,6 +307,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                             ...data.workOrder
                         };
                         this.convertDates(this.domain.selectedListRow);
+                        this.domain.currentGridResults[this.domain.currentWoRecordIndex] = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.dispatchEvent('WORK_ORDER_CHANGED');
                     }
                 });

@@ -10,6 +10,7 @@ import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.mod
 import { GetNotificationTemplateRequestDTO } from './../../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 import { GNotificationTemplate } from './../../../../../common/dataservice/domain/gNotificationTemplate.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 type modifiedType = "dateModified";
 export interface FmeTypeExtendedType extends Omit<FmeType, modifiedType> {    
@@ -56,7 +57,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         let menuAccess = this.getMenuAccess('FMEfrmFmeType');
         if (menuAccess && menuAccess.accessType != 'N') {
             if (menuAccess.accessType == 'E') {
-                this.domain.isScreenReadOnly = this.domain.showHistory || (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+                this.domain.isScreenReadOnly = this.domain.showHistory || (!isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
             } else {
                 this.domain.isScreenReadOnly = true;
             }

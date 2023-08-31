@@ -34,7 +34,6 @@ import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/d
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
-import { getRestrictSupplierParamInfoObj } from "src/sm_client/app/utils/tipUtils";
 import { DmDocumentToKeyword } from "src/sm_client/app/common/dataservice/domain/dmDocumentToKeyword.model";
 import { LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
@@ -277,6 +276,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
         this.isFromUIConfiguration = this.stateName.includes('dmtypeuiconfig');
 
+        //super.recordLockCheck();
+
 	}
 
     ngAfterViewInit(): void {
@@ -331,6 +332,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             this.getNcPwadmin();
         }
+        this.recordLockCheck();
 
     }
 
@@ -510,13 +512,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     openOwnerFind(): void {
-        let supplier = null;
-        let siteCode = null;
-        if (this.domain.dmData && this.domain.dmData.suppliers && this.domain.dmData.suppliers.length > 0) {
-            supplier =  this.domain.dmData.suppliers[0].supplier;
-            siteCode =  this.domain.dmData.suppliers[0].siteCode;
-        }
-        let supplierRestObj = getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+        let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
             fromModule: "DM_OWNER",
             parentType: null,
@@ -3092,7 +3088,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.dmTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && this.dmTypeDomain.isUIConfigLabelEditable;
                     }
                 });
         }
@@ -3192,7 +3188,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
-                this.domain.lockedByOther = false;
+                //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
                 break;
             case "unloadHandler": {

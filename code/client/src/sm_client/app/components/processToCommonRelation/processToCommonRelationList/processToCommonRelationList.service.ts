@@ -14,16 +14,19 @@ export class ProcessToCommonRelationListService {
     getListGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'processToCommonRelationListGrid1',
             "alignment": 'center',
             "dataField": 'processCode',
             "caption":   lang['PROCESS']
           },
           {
+				"id":	'processToCommonRelationListGrid2',
               "alignment": 'center',
               "dataField": 'processDesc',
               "caption":   lang['DESCRIPTION']
           },
           {
+				"id":	'processToCommonRelationListGrid3',
               "alignment": 'center',
               "dataField": 'businessUnit',
               "caption":   lang['BUSINESS_UNIT']

@@ -9,7 +9,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" [attr.title]="vari[0].STOCK_ROOM_LOCATION">{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <input type="text" maxlength="25" class="form-control" [(ngModel)]="domain.queryData.location"
+                    <input id='stockRoomLocationQuery1' type="text" maxlength="25" class="form-control" [(ngModel)]="domain.queryData.location"
                         capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:1')" >
                 </div>
@@ -46,7 +46,7 @@
         <div class="row">
             <div class="col-md-6 col-md-12">
                 <label class="wrap-lablel" [attr.title]="vari[0].PRIMARY_CONTACT">{{vari[0].PRIMARY_CONTACT}}</label>
-                <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.primaryGtLocationContact"
+                <input id='stockRoomLocationQuery2' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.primaryGtLocationContact"
                     [disabled]="domain.isViewOnly()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:5')" >
                     <span (click)="openLoginIdFindForm('primary')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
@@ -58,7 +58,7 @@
         <div class="row">
             <div class="col-md-6 col-md-12">
                 <label class="wrap-lablel" [attr.title]="vari[0].SECONDARY_CONTACT">{{vari[0].SECONDARY_CONTACT}}</label>
-                <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.secondaryGtLocationContact"
+                <input id='stockRoomLocationQuery3' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.secondaryGtLocationContact"
                     [disabled]="domain.isViewOnly()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:6')" >
                     <span (click)="openLoginIdFindForm('secondary')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
@@ -71,7 +71,7 @@
         <div class="row">
             <div class="col-md-6 col-md-12">
                 <label class="wrap-lablel" [attr.title]="vari[0].ALTERNATE_CONTACT">{{vari[0].ALTERNATE_CONTACT}}</label>
-                <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.alternateGtLocationContact"
+                <input id='stockRoomLocationQuery4' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.alternateGtLocationContact"
                     [disabled]="domain.isViewOnly()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:7')" >
                     <span (click)="openLoginIdFindForm('alternate')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"

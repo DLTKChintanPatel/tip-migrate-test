@@ -31,6 +31,7 @@ export class CaTypeRelTaskPlanTemplateService implements RelationTabServiceInter
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'caTypeRelTaskPlanTemplateGrid1',
                 "alignment": 'center',
                 "dataField": 'templateName',
                 "caption":   lang.TASK_PLAN_TEMPLATE_NAME,
@@ -38,6 +39,7 @@ export class CaTypeRelTaskPlanTemplateService implements RelationTabServiceInter
                 "editCellTemplate": "taskPlanTemplateEditTemplate"
             },
             {
+				"id":	'caTypeRelTaskPlanTemplateGrid2',
                 "alignment":    'center',
                 "dataField":    'templateDesc',
                 "caption":      lang.DESCRIPTION,
@@ -45,6 +47,7 @@ export class CaTypeRelTaskPlanTemplateService implements RelationTabServiceInter
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTypeRelTaskPlanTemplateGrid3',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
@@ -52,6 +55,7 @@ export class CaTypeRelTaskPlanTemplateService implements RelationTabServiceInter
                 "cssClass":     'readonly'
             },
             {
+				"id":	'caTypeRelTaskPlanTemplateGrid4',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

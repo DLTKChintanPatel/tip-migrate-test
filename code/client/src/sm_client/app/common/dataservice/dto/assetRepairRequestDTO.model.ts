@@ -30,4 +30,5 @@ export interface AssetRepairRequestDTO extends BaseDTO {
     warningAccepted?: string [];
     continueWithoutValidation?: boolean;
     categoryCode?: string;
+    isDeletingOrReactivating?: boolean;
 }

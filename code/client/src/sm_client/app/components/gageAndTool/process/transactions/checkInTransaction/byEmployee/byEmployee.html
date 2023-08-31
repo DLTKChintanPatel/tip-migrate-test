@@ -6,23 +6,23 @@
             <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                    <button id='byEmployeeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
                         <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <button id='byEmployeeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
                         <i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                    <button id='byEmployeeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
                         <i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                    <button id='byEmployeeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
+                    <button id='byEmployeeButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
                         (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()"
+                    <button id='byEmployeeButton6' class="btn" title="Save" [disabled]="!allowSaveOrCancel()"
                         (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()"
+                    <button id='byEmployeeButton7' class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()"
                         (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
-                    <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}"
+                    <button id='byEmployeeButton8' class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}"
                         [disabled]="!allowMaintenanceDetails()"
                         (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
                 </div>
@@ -66,7 +66,7 @@
                                 <label>{{vari[0].ASSET_STATUS}}</label>
                             </div>
                             <div class="col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.gtStatusCode"
+                                <select id='byEmployeeDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.gtStatusCode"
                                     (ngModelChange)="valueChanged()"
                                     (focus)="helpModalListener(vari[0].ASSET_STATUS, 'ASSET_STATUS', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:2')" >
                                     <option *ngFor='let assetStatus of assetStatusCodeList' [value]="assetStatus">
@@ -78,7 +78,7 @@
                         <div class="col-md-4">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].ASSET_CRITICALITY_CODE}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
+                                <input id='byEmployee1' (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="assetCriticalityCodeByEmployee" [(ngModel)]="domain.currentSelectedRecord.toolCriticalityCode"
                                     [disabled]="fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"
                                     (blur)="getPriority()"
@@ -94,7 +94,7 @@
                                 <label>{{vari[0].PRIORITY}}</label>
                             </div>
                             <div class="col-md-8">
-                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.priority" (ngModelChange)="valueChanged()"
+                                <select id='byEmployeeDropdown2' class="form-control" [(ngModel)]="domain.currentSelectedRecord.priority" (ngModelChange)="valueChanged()"
                                     (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:4')">
                                     <option *ngFor="let priority of priorityList" [value]="priority">{{priority}}</option>
                                 </select>
@@ -111,6 +111,8 @@
             <tip-tree-list
                 [treeListContainer]="domain.treeListContainer"
                 [treeListConfig]="domain.treeListConfig"
+                [treeHelper]="domain.treeHelper"
+                [stateGenericName]="domain.treeListGenericName"
                 [results]="domain.originalTreeListData"
                 [lang]="vari[0]">
             </tip-tree-list>

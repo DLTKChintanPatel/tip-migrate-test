@@ -159,6 +159,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
                 this.record.alternateGtLocationContact = data[0].loginId;
                 break;
         }
+        this.codeMaintenanceFormViewComponent.recordIsEdited();
     }
 
     validationCheck() {

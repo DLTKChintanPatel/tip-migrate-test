@@ -1468,6 +1468,19 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtOutByEmployeeTreeListContainer",
   GT_OUT_TO_SUPPLIER_TREE_LIST_CONTAINER = "gtOutToSupplierTreeListContainer",
   GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER = "gtOutToCustomerTreeListContainer",
+  GT_OUT_TRANSFER_IN_TREE_LIST_CONTAINER = "gtOutTransferOutreeListContainer",
+
+  GT_IN_BY_EMPLOYEE_TREE_LIST_GENERIC_NAME = "gtInByEmployeeTreeListGenericName",
+  GT_IN_FROM_CUSTOMER_TREE_LIST_GENERIC_NAME = "gtInFromCustomerTreeListGenericName",
+  GT_IN_TRANSFER_IN_TREE_LIST_GENERIC_NAME = "gtInTransferInTreeListGenericName",
+  GT_IN_FROM_SUPPLIER_TREE_LIST_GENERIC_NAME = "gtInFromSupplierTreeListGenericName",
+
+  GT_OUT_BY_EMPLOYEE_TREE_LIST_GENERIC_NAME = "gtOutByEmployeeTreeListGenericName",
+  GT_OUT_TO_CUSTOMER_TREE_LIST_GENERIC_NAME = "gtOutFromCustomerTreeListGenericName",
+  GT_OUT_TRANSFER_OUT_TREE_LIST_GENERIC_NAME = "gtOutTransferOutTreeListGenericName",
+  GT_OUT_TO_SUPPLIER_TREE_LIST_GENERIC_NAME = "gtOutFromSupplierTreeListGenericName",
+
+
 
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
@@ -2758,7 +2771,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
         FROM_MODE_BROWSE = "FROM_MODE_BROWSE",
 
         REASON_CODE_GRID_CONTAINER = "reasonCodeGridContainer",
-        REASON_CODE_GRID_GENERIC_NAME = "reasonCodeGridGenericName"
+        REASON_CODE_GRID_GENERIC_NAME = "reasonCodeGridGenericName",
+    
+    // Pass Or Fail Code Relation Grid 
+    AM_TYPE_TO_PASS_OR_FAIL_CODE_REL_GRID_CONTAINER = 'amTypeToPassOrFailCodeRelGridContainer',
+    AM_TYPE_TO_PASS_OR_FAIL_CODE_REL_GRID_GENERIC_NAME = 'amTypeToPassOrFailCodeRelGridGenericName'
     
 }
 

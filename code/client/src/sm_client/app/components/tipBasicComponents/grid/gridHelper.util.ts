@@ -17,7 +17,9 @@ export class GridHelper extends TipDxListHelper{
             let pageIndex = Math.floor( rowIndex / pgSize );
             if ( pageIndex !== dataGrid.pageIndex() ) {
                 dataGrid.pageIndex( pageIndex ).then(() => {
-                    this.scrollToSelectedListRowStandard(dataGrid, rowKey);
+                    setTimeout(() => {
+                        this.scrollToSelectedListRowStandard(dataGrid, rowKey);
+                    }, 0);
                 })
             } else {
                 this.scrollToSelectedListRowStandard(dataGrid);
@@ -70,7 +72,7 @@ export class GridHelper extends TipDxListHelper{
             let field = "additionalFields[" + i + "].customValue";
             let display =  this && lang[addon[i].displayName] ? lang[addon[i].displayName] : lang[addon[i].displayName];
             let type: Column["dataType"] = "string";
-            if (addon[i].name.includes("DATE")) {
+            if (addon[i].name.includes("DATE") && addon[i].displayName !== "DATE_CODE") {
                 type = "datetime";
             } else if (addon[i].name.includes("NUMBER")) {
                 type = "number";

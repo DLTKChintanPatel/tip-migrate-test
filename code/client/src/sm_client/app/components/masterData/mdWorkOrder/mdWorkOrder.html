@@ -17,43 +17,43 @@
     </div>
     <div class="col-sm-12 col-md-6 col-lg-6">
         <div class="pull-right">
-            <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()">
+            <button id='mdWorkOrderButton1' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+            <button id='mdWorkOrderButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+            <button id='mdWorkOrderButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()">
+            <button id='mdWorkOrderButton4' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate() || domain.screenIsViewOnly == true" [hidden]="!domain.active" (click)="createWorkOrder()">
+            <button id='mdWorkOrderButton5' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate() || domain.screenIsViewOnly == true" [hidden]="!domain.active" (click)="createWorkOrder()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!allowDelete() || domain.screenIsViewOnly == true || domain.selectedListRow.businessUnit != userData.businessUnit" [hidden]="!domain.active" (click)="deleteWorkOrder()">
+            <button id='mdWorkOrderButton6' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!allowDelete() || domain.screenIsViewOnly == true || domain.selectedListRow.businessUnit != userData.businessUnit" [hidden]="!domain.active" (click)="deleteWorkOrder()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!(domain.recordEdited == true) || domain.screenIsViewOnly == true" [hidden]="!domain.active" (click)="saveWorkOrder()">
+            <button id='mdWorkOrderButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!(domain.recordEdited == true) || domain.screenIsViewOnly == true" [hidden]="!domain.active" (click)="saveWorkOrder()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!(domain.recordEdited == true) || domain.screenIsViewOnly == true" [hidden]="!domain.active" stopPropagation (mousedown)="cancelWorkOrder()">
+            <button id='mdWorkOrderButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!(domain.recordEdited == true) || domain.screenIsViewOnly == true" [hidden]="!domain.active" stopPropagation (mousedown)="cancelWorkOrder()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn btn-md btn-primary" [disabled]="domain.active || !domain.getCurrentGridResults() || domain.getCurrentGridResults().length == 0 || domain.screenIsViewOnly == true" [hidden]="domain.active" (click)="!domain.screenIsViewOnly && reactiveWorkOrder()">{{vari[0].REACTIVATE}}
+            <button id='mdWorkOrderButton9' class="btn btn-md btn-primary" [disabled]="domain.active || !domain.getCurrentGridResults() || domain.getCurrentGridResults().length == 0 || domain.screenIsViewOnly == true" [hidden]="domain.active" (click)="!domain.screenIsViewOnly && reactiveWorkOrder()">{{vari[0].REACTIVATE}}
             </button>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdWorkOrder">{{vari[0].WORK_ORDER}}</label>
-            <input class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.workOrder" [disabled]="true" capitalize="true"
+            <input id='mdWorkOrder1' class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.workOrder" [disabled]="true" capitalize="true"
             (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '223ddd96dc182e33704f294b5a5a28ea10bee777e504ad0936ae78ee58e6309d:0')" >
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdApprovalStatus">{{vari[0].APPROVAL_STATUS}}</label>
-            <input class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.planApprovalStatus" [disabled]="true" capitalize="true"
+            <input id='mdWorkOrder2' class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.planApprovalStatus" [disabled]="true" capitalize="true"
             (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', '223ddd96dc182e33704f294b5a5a28ea10bee777e504ad0936ae78ee58e6309d:1')" >
         </div>
     </div>

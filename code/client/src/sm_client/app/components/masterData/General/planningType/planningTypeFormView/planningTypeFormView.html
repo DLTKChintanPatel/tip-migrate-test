@@ -17,12 +17,12 @@
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-12">
             <label>{{vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="240" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="record.planningDesc" [disabled]='domain.isScreenReadOnly'
+            <input id='planningTypeFormView1' type="text" maxlength="240" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="record.planningDesc" [disabled]='domain.isScreenReadOnly'
             (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:2')" />
         </div>
         <div class="col-md-3 col-sm-12">
           <label>{{vari[0].REVISED_BY}}</label>
-          <input type="text" class="form-control" [(ngModel)]="record.whoModified" [disabled]='domain.isScreenReadOnly' (ngModelChange)="dataModified()" readonly
+          <input id='planningTypeFormView2' type="text" class="form-control" [(ngModel)]="record.whoModified" [disabled]='domain.isScreenReadOnly' (ngModelChange)="dataModified()" readonly
           (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:3')" />
         </div>
     </div>
@@ -32,11 +32,11 @@
                   <div></div>
               </label>
             <label> {{vari[0].DEFAULT_FOR_NEW_MANUFACTURING_PLAN}} </label>
-            <input type="checkbox" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="isDefault">
+            <input id='planningTypeFormView3' type="checkbox" (change)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="isDefault">
           </div>
           <div class="col-md-3 col-sm-12">
             <label>{{vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" [(ngModel)]="record.dateModifiedValue" [disabled]='true' (ngModelChange)="dataModified()" readonly
+            <input id='planningTypeFormView4' type="text" class="form-control" [(ngModel)]="record.dateModifiedValue" [disabled]='true' (ngModelChange)="dataModified()" readonly
             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'a51017ff97d6c7578b4d207ca297a80b4df2d43d49a6e7063b806a7fc51b751f:4')" />
           </div>
     </div>

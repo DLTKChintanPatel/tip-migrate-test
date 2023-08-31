@@ -213,7 +213,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "CHANGE_PASSWORD") {
                     if (this.userData.loginId == window.localStorage.getItem('loginIdModify')) {
                         let modifyPassword: any = {
-                            "loginId":                 localStorage.getItem('loginIdModify'),
                             "password":                localStorage.getItem('password'),
                             "newpassword":             localStorage.getItem('newpassword'),
                             "confirmpassword":         localStorage.getItem('confirmpassword'),

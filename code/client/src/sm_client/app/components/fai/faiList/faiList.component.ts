@@ -12,6 +12,7 @@ import { FaiListService } from './faiList.service';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
+import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
     selector: 'fai-list',
@@ -23,6 +24,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     gridListConfig: TipGridConfig<FaiDTO>; 
     gridContainer: string;
     faiListGridName: string;
+    gridDataSource: TipGridDataSource<FaiDTO>
     
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
@@ -55,6 +57,16 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
 
     ngAfterViewInit(): void {
         this.activate();
+        this.gridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentGridResults.bind(this.domain),
+            this.domain.getSelectedListRow.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridResults.bind(this.domain),
+            this.domain.setSelectedListRow.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain),
+        );
+        this.gridDataSource.refreshMapSource();
     }
 
     activate () {
@@ -67,6 +79,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.faiListService.getFaiListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
+        gridConfig.height = 700;
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -78,43 +91,15 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let dataGrid = this.faiListGrid.getGridInstance();
-
             if (this.domain.faiListData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                let lastSelectedRow = this.domain.getSelectedListRow();
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
-                    this.domain.faiListIdx = 0;
-                    e.component.selectRowsByIndexes( [ 0 ] );
-                    if ( e.component.getSelectedRowsData()[0] ) {
-                        this.domain.setSelectedListRow( e.component.getSelectedRowsData()[0] );
-                        this.domain.faiListIdx = 0;
-                        this.domain.selectedRow = e.component.getSelectedRowsData()[0];
-                        this.setCurrentRecordFromSelected();
-                    }
-                } else if ( lastSelectedRow ) {
-                    this.domain.faiListIdx = e.component.getRowIndexByKey( lastSelectedRow );
-                    e.component.selectRowsByIndexes( [ this.domain.faiListIdx ] );
-                }
-
-                this.domain.mapSource.filter( filter ? filter : null );
-                this.domain.mapSource.sort( sortOptions ? sortOptions : null );
-
-                this.domain.setCurrentGridResults((this.domain.mapSource.store() as any)._array);
-
-                if ( filter || sortOptions ) {
-                    this.domain.mapSource.load()
-                        .then(( items ) => {
-                            $log.info( 'My filtered datasource', items );
-                            this.domain.setCurrentGridResults( items );
-                            this.changeSelectedRow();
-                        } );
-                }
-            }
+				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
+					forceSelection: true,
+					changeRecordSelection: this.changeSelectedRow.bind(this),
+				})
+				this.gridDataSource.applyFilterAndSortingChanges(e.component, {
+					changeRecordSelection: this.changeSelectedRow.bind(this),
+				});
+			}
         };
         gridConfig.stateStoring = this.faiListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.faiListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -139,5 +124,6 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
         $log.info( "changeSelectedRow: ", this.domain.selectedRow );
         let dataGrid = this.faiListGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.selectedRow], false );
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.faiListIdx, this.domain.faiListData);
     }
 }

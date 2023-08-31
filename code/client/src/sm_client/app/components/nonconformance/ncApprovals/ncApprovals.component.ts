@@ -102,6 +102,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.isStatusViewOnly = true;
+        });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
@@ -166,6 +170,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 					} else if (data.isLocked && this.domain.lockedByOther) {
 						this.setIsStatusViewOnly(false);
 						if (data.lockedBy != this.userData.loginId) {
+                            this.isStatusViewOnly = true;
 							let warningMessage = generateRecordLockInfoMessage(this.vari, data);
 							this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						}
@@ -596,11 +601,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     loginIdModalClickOk(): void {
+        hideModal('#loginIdModal');
 		if (!isNullOrEmpty(this.approveStatus)) {
 			this.forceLoginIdModalClickOk();
 		} else {
 			this.ncRecord.ncWhoResp = this.assignToTemp;
-			hideModal('#loginIdModal');
 			if (this.doProcessToNextStatus) {
 				this.processToNextStatus();
 			} else {

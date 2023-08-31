@@ -15,20 +15,20 @@
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" [(ngModel)]="domain.dmType.typeDesc"
+                            <input id='dmTypeActivation1' type="text" class="form-control" [(ngModel)]="domain.dmType.typeDesc"
                                 (ngModelChange)="domain.setEditedDMType('typeDesc', domain.dmType.typeDesc);"
                                 [disabled]="screenIsViewOnly" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:1')" />
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].BUSINESS_UNIT">{{vari[0].BUSINESS_UNIT}}</label>
-                            <input type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.dmType.businessUnit" name="none" autocomplete="off"
+                            <input id='dmTypeActivation2' type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.dmType.businessUnit" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:2')" />
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;"
                                 [attr.title]="vari[0].DOCUMENT_HEADER_PAGE">{{vari[0].DOCUMENT_HEADER_PAGE}}</label>
-                            <select class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.dmType.rptHeader"
+                            <select id='dmTypeActivationDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.dmType.rptHeader"
                                 (ngModelChange)="domain.setEditedDMType('rptHeader', domain.dmType.rptHeader);"
                                 (focus)="helpModalListener(vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:3')" >
                                 <option *ngFor="let x of domain.rptHeaderList" [value]="x">{{x}}</option>
@@ -49,7 +49,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <label>
-                                <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                <input id='dmTypeActivation3' type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('typeRestricted', domain.dmType.typeRestricted);"
                                     [(ngModel)]="domain.dmType.typeRestricted" value="R" name="typeRestricted"
                                     (focus)="helpModalListener(vari[0].RESTRICTED, 'Security_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:4')" />
@@ -58,7 +58,7 @@
                         </div>
                         <div class="col-sm-12">
                             <label>
-                                <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                <input id='dmTypeActivation4' type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('typeRestricted', domain.dmType.typeRestricted);"
                                     [(ngModel)]="domain.dmType.typeRestricted" value="U" name="typeRestricted"
                                     (focus)="helpModalListener(vari[0].UNRESTRICTED, 'Security_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:5')" />
@@ -76,7 +76,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input id='dmTypeActivation5' type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 [disabled]="screenIsViewOnly" 
                                 (ngModelChange)="domain.setEditedDMType('assignAuthOwner', domain.dmType.assignAuthOwner);"
                                 [(ngModel)]="domain.dmType.assignAuthOwner" value="A" name="assignAuthOwner"
@@ -86,7 +86,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input id='dmTypeActivation6' type="radio" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('assignAuthOwner', domain.dmType.assignAuthOwner);"
                                 [(ngModel)]="domain.dmType.assignAuthOwner"  name="assignAuthOwner" value="O"
                                 (focus)="helpModalListener(vari[0].ASSIGN_TO_OWNER, 'Assigned_To', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:7')" />
@@ -105,7 +105,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input id='dmTypeActivation7' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="domain.setEditedDMType('reqReviewScheduled', domain.dmType.reqReviewScheduled);"
                                 [(ngModel)]="domain.dmType.reqReviewScheduled"
@@ -115,7 +115,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].FREQUENCY_TYPE">{{vari[0].FREQUENCY_TYPE}}</label>
-                        <select class="form-control" style="width:140px;" [disabled]="screenIsViewOnly" 
+                        <select id='dmTypeActivationDropdown2' class="form-control" style="width:140px;" [disabled]="screenIsViewOnly" 
                             [(ngModel)]="domain.dmType.frequencyType"
                             (focus)="helpModalListener(vari[0].FREQUENCY_TYPE, 'Frequency_Type', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:9')">
                             <option *ngFor="let x of frequencyTypeList" [value]="x.id">{{x.name}}</option>
@@ -132,7 +132,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD">{{vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown3' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwEditPeriodicReview" [disabled]="screenIsViewOnly"
                             (ngModelChange)="domain.setEditedDMType('alwEditPeriodicReview', domain.dmType.alwEditPeriodicReview);"
                             (focus)="helpModalListener(vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD, 'Allow_Edit_of_Date_Periodic_Rev_Due', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:11')" >
@@ -150,19 +150,19 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control" [(ngModel)]="revisionDate"
+                        <input id='dmTypeActivation8' type="date" class="form-control" [(ngModel)]="revisionDate"
                             [disabled]="screenIsViewOnly" readonly 
                             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:13')" />
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="domain.dmType.revisedBy"
+                        <input id='dmTypeActivation9' type="text" class="form-control" [(ngModel)]="domain.dmType.revisedBy"
                             [disabled]="screenIsViewOnly" readonly  name="none" autocomplete="off" 
                             (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:14')" />
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISION">{{vari[0].REVISION}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="domain.dmType.revision"
+                        <input id='dmTypeActivation10' type="text" class="form-control" [(ngModel)]="domain.dmType.revision"
                             [disabled]="screenIsViewOnly" readonly  name="none" autocomplete="off" 
                             (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:15')" />
                     </div>
@@ -178,7 +178,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS">{{vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}</label>
-                        <select class="form-control" style="width:140px;" [(ngModel)]="domain.dmType.alwViewObsDoc"
+                        <select id='dmTypeActivationDropdown4' class="form-control" style="width:140px;" [(ngModel)]="domain.dmType.alwViewObsDoc"
                             [disabled]="screenIsViewOnly" (ngModelChange)="domain.setEditedDMType('alwViewObsDoc', domain.dmType.alwViewObsDoc);"
                             (focus)="helpModalListener(vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS, 'Requirement_Verification', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:16')" >    
                             <option *ngFor="let x of allowTypeList" [value]="x.id">{{x.name}}</option>
@@ -187,7 +187,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE" >{{vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown5' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwViewExpReviewDateDoc"
                             (ngModelChange)="domain.setEditedDMType('alwViewExpReviewDateDoc', domain.dmType.alwViewExpReviewDateDoc);"
                             [disabled]="screenIsViewOnly"
@@ -198,7 +198,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS">{{vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown6' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwViewSupersededDoc"
                             (ngModelChange)="domain.setEditedDMType('alwViewSupersededDoc', domain.dmType.alwViewSupersededDoc);"
                             [disabled]="screenIsViewOnly"
@@ -208,7 +208,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input id='dmTypeActivation11' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="domain.setEditedDMType('promptForCommentsStatus', domain.dmType.promptForCommentsStatus);"
                                 [(ngModel)]="domain.dmType.promptForCommentsStatus"
@@ -232,7 +232,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input id='dmTypeActivation12' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.dmType.autoAssignDocAuthor"
                                             (ngModelChange)="domain.setEditedDMType('autoAssignDocAuthor', domain.dmType.autoAssignDocAuthor);"
@@ -243,7 +243,7 @@
                                 <div class="col-sm-12">
                                     <label class="wrap-lablel" style="width:160px;"
                                         [attr.title]="vari[0].AUTO_FILL_OWNER">{{vari[0].AUTO_FILL_OWNER}}</label>
-                                    <input type="text" class="form-control  has-feedback"
+                                    <input id='dmTypeActivation13' type="text" class="form-control  has-feedback" id="autoAssignDocOwner"
                                         [(ngModel)]="domain.dmType.autoAssignDocOwner"
                                         [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedDMType('autoAssignDocOwner', domain.dmType.autoAssignDocOwner);" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTO_FILL_OWNER, 'Auto_Document_Processing_GB', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:21')"><span
@@ -255,7 +255,7 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input id='dmTypeActivation14' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.dmType.autoFillTitle"
                                             (ngModelChange)="domain.setEditedDMType('autoFillTitle', domain.dmType.autoFillTitle);"
@@ -272,7 +272,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input id='dmTypeActivation15' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.dmType.autoSaveDoc"
                                             (ngModelChange)="domain.setEditedDMType('autoSaveDoc', domain.dmType.autoSaveDoc);"
@@ -282,7 +282,7 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input id='dmTypeActivation16' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.dmType.autoProcessFromWe"
                                             (ngModelChange)="domain.setEditedDMType('autoProcessFromWe', domain.dmType.autoProcessFromWe);"
@@ -292,7 +292,7 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        <input id='dmTypeActivation17' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                             [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                             [(ngModel)]="domain.dmType.autoReleaseDoc"
                                             (ngModelChange)="domain.setEditedDMType('autoReleaseDoc', domain.dmType.autoReleaseDoc);"
@@ -315,7 +315,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input id='dmTypeActivation18' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.dmType.activateSecdDocManagement"
                                 (ngModelChange)="domain.setEditedDMType('activateSecdDocManagement', domain.dmType.activateSecdDocManagement);"
@@ -326,7 +326,7 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             [attr.title]="vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE">{{vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}</label>
-                        <select class="form-control" style="width:140px;"
+                        <select id='dmTypeActivationDropdown7' class="form-control" style="width:140px;"
                             [(ngModel)]="domain.dmType.alwProcessPrimaryOnly"
                             (ngModelChange)="domain.setEditedDMType('alwProcessPrimaryOnly', domain.dmType.alwProcessPrimaryOnly);"
                             [disabled]="screenIsViewOnly"
@@ -336,7 +336,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input id='dmTypeActivation19' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 (ngModelChange)="domain.setEditedDMType('lockReleaseSecdOnly', domain.dmType.lockReleaseSecdOnly);"
                                 [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.dmType.lockReleaseSecdOnly"
@@ -346,7 +346,7 @@
                     </div>
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            <input id='dmTypeActivation20' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 (ngModelChange)="domain.setEditedDMType('alwReleaseSecdOnly', domain.dmType.alwReleaseSecdOnly);"
                                 [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                 [(ngModel)]="domain.dmType.alwReleaseSecdOnly"
@@ -368,7 +368,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <label>
-                                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                <input id='dmTypeActivation21' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     (ngModelChange)="domain.setEditedDMType('activateParallelEmails', domain.dmType.activateParallelEmails);"
                                     [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                     [(ngModel)]="domain.dmType.activateParallelEmails"
@@ -390,7 +390,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <label>
-                                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                <input id='dmTypeActivation22' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     (ngModelChange)="domain.setEditedDMType('activeViewReleasedNoti', domain.dmType.activeViewReleasedNoti);"
                                     [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                     [(ngModel)]="domain.dmType.activeViewReleasedNoti"
@@ -410,7 +410,7 @@
                     <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.dmType.dmTypeExt.notiTempltReassigned"
+                    <input id='dmTypeActivation23' type="text" class="form-control" [(ngModel)]="domain.dmType.dmTypeExt.notiTempltReassigned"
                            (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly" (blur)="validateNotificationTemplate('notiTempltReassigned')"
                            (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:33')" />
                             <span (click)="openNotificationTemplateFindForm('notiTempltReassigned')"
@@ -422,7 +422,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
                     <label [attr.title]="vari[0].SEND_EMAILS_WITH_DM_REASSIGNMENTS">
-                        <input type="checkbox" [(ngModel)]="domain.dmType.dmTypeExt.useEmailForDm"
+                        <input id='dmTypeActivation24' type="checkbox" [(ngModel)]="domain.dmType.dmTypeExt.useEmailForDm"
                                tipTrueFalseValue trueValue="T" falseValue="F"
                                [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
                                (focus)="helpModalListener(vari[0].SEND_EMAILS_WITH_DM_REASSIGNMENTS, 'SEND_EMAILS_WITH_DM_REASSIGNMENTS', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:34')" />
@@ -435,7 +435,7 @@
                     <label>{{vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.dmType.defaultDocPath"
+                    <input id='dmTypeActivation25' type="text" class="form-control" [(ngModel)]="domain.dmType.defaultDocPath"
                            (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly"/>
                 </div>
             </div>
@@ -443,9 +443,11 @@
     </div>
 </div>
 
-<tip-login-id-find-form
-    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
-</tip-login-id-find-form>
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" 
+    [lang]="vari[0]"
+    fromModuleScreen="DM_OWNER"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>
 
 <tip-notification-template-find-form 
     [lang]="vari[0]" [templateDescriptionFromParent]="domain.dmType.dmTypeExt.notiTempltReassigned" moduleType="DM"

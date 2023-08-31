@@ -3,10 +3,10 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="relationDataEdit || !domain.currentSelectedRecord || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="relationDataEdit || screenIsViewOnly || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton1' class="btn" title="New" [disabled]="relationDataEdit || !domain.currentSelectedRecord || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton2' class="btn" title="Delete" [disabled]="relationDataEdit || screenIsViewOnly || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton3' class="btn" title="Save" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton4' class="btn" title="Cancel" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -32,7 +32,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <dx-html-editor #clauseCodeHtmlEditor
+            <dx-html-editor id='commodityCodeClauseCodeRelationHTMLEditor1' #clauseCodeHtmlEditor
             [(value)]="memoText"
             [readOnly]="true"
             (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"

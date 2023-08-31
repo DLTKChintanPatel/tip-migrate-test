@@ -35,7 +35,12 @@ export class ApqTypeVoidRevisionReassignment extends ApqTypeCommonController imp
     }
 
     reasCmntPrmptValueModified() {
-        this.domain.currentSelectedRecord.forceReassignComment = this.domain.currentSelectedRecord.reasCmntPrmpt ? this.domain.currentSelectedRecord.forceReassignComment : 'F';
+        this.domain.currentSelectedRecord.forceReassignComment = "F";
+        this.dataModified();
+    }
+
+    rvrsCmntPrmptValueModified(): void {
+        this.domain.currentSelectedRecord.forceReverseComment = "F";
         this.dataModified();
     }
 }

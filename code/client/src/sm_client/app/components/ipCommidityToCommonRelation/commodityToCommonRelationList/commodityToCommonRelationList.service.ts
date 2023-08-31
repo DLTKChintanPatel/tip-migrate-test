@@ -15,16 +15,19 @@ export class CommodityToCommonListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'commodityToCommonRelationListGrid1',
             alignment: 'center',
             dataField: 'commRefNum',
             caption: lang['COMMODITY_CODE']
         }, 
         {
+				"id":	'commodityToCommonRelationListGrid2',
             alignment: 'center',
             dataField: 'commDesc',
             caption:   lang['DESCRIPTION']
         }, 
         {
+				"id":	'commodityToCommonRelationListGrid3',
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang['BUSINESS_UNIT']

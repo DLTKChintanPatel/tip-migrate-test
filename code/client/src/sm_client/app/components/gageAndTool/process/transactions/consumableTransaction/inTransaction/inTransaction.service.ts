@@ -26,16 +26,19 @@ export class InTransactionService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'inTransactionGrid1',
                 "alignment": 'center',
                 "dataField": 'itemNumber',
                 "caption":   lang["CONSUMABLE_ITEM"]
             },
             {
+				"id":	'inTransactionGrid2',
                 "alignment": 'center',
                 "dataField": 'itemDesc',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'inTransactionGrid3',
                 "alignment": 'center',
                 "dataField": 'transQty',
                 "caption":   lang["TRANSACTION_QUANTITY"]

@@ -14,21 +14,25 @@ export class DefectCodeListService {
     getListGridColumns(lang: any, self: any) {
       let columns : Array<TipGridColumn> = [
           {
+				"id":	'defectCodeListGrid1',
               "alignment": 'center',
               "dataField": 'defectCode',
               "caption":   lang.DEFECT_CODE
           },
           {
+				"id":	'defectCodeListGrid2',
               "alignment": 'center',
               "dataField": 'defLongDesc',
               "caption":   lang.DESCRIPTION
           },
           {
+				"id":	'defectCodeListGrid3',
               "alignment": 'center',
               "dataField": 'businessUnit',
               "caption":   lang.BUSINESS_UNIT
           },
           {
+				"id":	'defectCodeListGrid4',
               "alignment":          'center',
               "dataField":          'appliesToSn',
               "caption":            lang.APPLIES_TO_SN,

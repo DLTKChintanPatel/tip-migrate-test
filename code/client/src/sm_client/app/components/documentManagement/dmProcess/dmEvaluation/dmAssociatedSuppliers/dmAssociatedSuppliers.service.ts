@@ -35,6 +35,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
         // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'dmAssociatedSuppliersGrid1',
                 "alignment": 'center',
                 "dataField": 'supplier',
                 "dataType":  'string',
@@ -43,6 +44,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "editCellTemplate": "supplierEditTemplate",
             },
             {
+				"id":	'dmAssociatedSuppliersGrid2',
                 "alignment":    'center',
                 "dataField":    'vname',
                 "dataType":     'string',
@@ -51,6 +53,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedSuppliersGrid3',
                 "alignment":    'center',
                 "dataField":    'siteCode',
                 "dataType":     'string',
@@ -59,6 +62,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedSuppliersGrid4',
                 "alignment":    'center',
                 "dataField":    'srCategory',
                 "dataType":     'string',
@@ -67,6 +71,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedSuppliersGrid5',
                 "alignment":    'center',
                 "dataField":    'vtype',
                 "dataType":     'string',
@@ -75,6 +80,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedSuppliersGrid6',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "dataType":     'date',
@@ -83,6 +89,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedSuppliersGrid7',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "dataType":     'string',
@@ -91,6 +98,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedSuppliersGrid8',
                 "alignment":          'center',
                 "dataField":          'notification',
                 "caption":            lang["NOTIFICATION"],

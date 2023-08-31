@@ -133,6 +133,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 
         super.activate();
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
     
 
@@ -440,6 +441,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( data.customElementsData );
+                        this.assignCustomDataToElement(data.customElementsData,null,null);
                     } else {
                         //no custom data has been collected, try to flow data to matching segments from item master record
                         if (!isNullOrEmpty(this.domain.currentSelectedRI.partNumber)) {
@@ -772,7 +774,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 "lockSN":       risn,
                 "moduleCode":   "RI"
             };
-           this.receivingInspectionService.unLockRecord( params, cleanup );
+           this.receivingInspectionService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -867,9 +869,6 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RI", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":         this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
@@ -1522,7 +1521,9 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
         promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+            // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
+            // Removed in response to TASK 1951501
+            if (this.domain.isIdentificationTabEdited) {
                 let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 this.domain.suffixFocusId = '';
                 this.saveFunction = this.saveChanges;
@@ -1639,20 +1640,18 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
-            // angular.element('#riinspwarningmodal').modal('show');
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
-                    this.warningClickOk();
-                    this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
-                }
-                this.unlockRecord(this.domain.currentSelectedRI.risn);
-            });
-                
+                // angular.element('#riinspwarningmodal').modal('show');
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                    if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
+                        this.warningClickOk();
+                        //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
+                    }
+                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                });
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
                     //ngular.element('#riconfirmmodal').modal('show');
-
                     this.showNextWarningMessage();
                 }
             }
@@ -1677,6 +1676,24 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             }
             createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
             this.confirmMessage = createWarningMessage;
+            this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    var self = this;
+                    let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
+                        return element[0] == self.domain.focusId;
+                    });
+            
+                    if (index > -1) {
+                        this.domain.savedDataConfirmMsgs.splice(index, 1);
+                        if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
+                            this.domain.modifiedRiIdentRec.userAcceptedWarnings.push(this.domain.focusId);
+                        }
+                    }
+                    this.showNextWarningMessage();
+                } else {
+                    this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                }
+            });
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";

@@ -196,7 +196,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.domain.resetGTType();
             this.domain.localizationService.cancelChanges();
-            this.useHistory = false;
+            this.useHistory = null;
             this.domain.validNotificationTemplate = true;
             this.domain.dispatchEvent('CANCEL_DATA');
             this.domain.dispatchEvent('SELECTED_ROW_CHANGED');

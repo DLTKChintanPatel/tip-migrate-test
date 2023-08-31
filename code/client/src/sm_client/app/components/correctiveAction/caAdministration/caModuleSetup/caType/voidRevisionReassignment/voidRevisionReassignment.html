@@ -7,7 +7,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].NEW_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                        <input id='voidRevisionReassignment1' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
                             falseValue="F" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentSelectedRecord.alwVdFromNewValue"
                             (focus)="helpModalListener(vari[0].NEW_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:0')" />
@@ -16,7 +16,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].WCA_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                        <input id='voidRevisionReassignment2' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
                             falseValue="F" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentSelectedRecord.alwVdFromWcaValue"
                             (focus)="helpModalListener(vari[0].WCA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:1')" />
@@ -25,7 +25,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].WA_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                        <input id='voidRevisionReassignment3' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
                             falseValue="F" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentSelectedRecord.alwVdFromWaValue"
                             (focus)="helpModalListener(vari[0].WA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:2')" />
@@ -34,7 +34,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].WFL_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                        <input id='voidRevisionReassignment4' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
                             falseValue="F" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentSelectedRecord.alwVdFromWflValue"
                             (focus)="helpModalListener(vari[0].WFL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:3')" />
@@ -43,7 +43,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].WCL_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                        <input id='voidRevisionReassignment5' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
                             falseValue="F" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentSelectedRecord.alwVdFromWclValue"
                             (focus)="helpModalListener(vari[0].WCL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:4')" />
@@ -52,7 +52,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vari[0].CLS_ONLY}}</label>
-                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
+                        <input id='voidRevisionReassignment6' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T"
                             falseValue="F" (ngModelChange)="dataModified()"
                             [(ngModel)]="domain.currentSelectedRecord.alwVdFromClsValue"
                             (focus)="helpModalListener(vari[0].CLS_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:5')" />
@@ -68,7 +68,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                <input id='voidRevisionReassignment7' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
                                     trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.restrictClsValue"
                                     (focus)="helpModalListener(vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:6')" />
@@ -77,7 +77,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                <input id='voidRevisionReassignment8' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
                                     trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.alwRvrsFromClsValue"
                                     (focus)="helpModalListener(vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_from_Close', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:7')" />
@@ -86,8 +86,8 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
-                                    trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                <input id='voidRevisionReassignment9' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                    trueValue="T" falseValue="F" (ngModelChange)="rvrsCmntPrmptValueModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmptValue"
                                     (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:8')" />
                             </div>
@@ -95,7 +95,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].FORCE_REVERSAL_COMMENT}}</label>
-                                <input type="checkbox"
+                                <input id='voidRevisionReassignment10' type="checkbox"
                                     [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.rvrsCmntPrmptValue"
                                     tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.forceReverseCommentValue"
@@ -112,7 +112,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                <input id='voidRevisionReassignment11' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
                                     trueValue="T" falseValue="F" (ngModelChange)="reasCmntPrmptValueModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmptValue"
                                     (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:10')" />
@@ -121,7 +121,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <input type="checkbox"
+                                <input id='voidRevisionReassignment12' type="checkbox"
                                     [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmptValue"
                                     tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.forceReassignCommentValue"
@@ -131,7 +131,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                <input id='voidRevisionReassignment13' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
                                     trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.resetEscIfReassignValue"
                                     (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:12')" />
@@ -140,7 +140,7 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
+                                <input id='voidRevisionReassignment14' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue
                                     trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.limitReassignToAuthorValue"
                                     (focus)="helpModalListener(vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:13')" />
@@ -165,7 +165,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].SUPPLIER_SITE_CODE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment15' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editSupplierWoReverseValue"
@@ -175,7 +175,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].SUMMARY}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment16' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editSummaryWoReverseValue"
@@ -185,7 +185,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].PART_NUMBER}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment17' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editPartWoReverseValue"
@@ -195,7 +195,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].ASSOCIATED_DOCUMENTS}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment18' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editAssocDocsWoReverseValue"
@@ -205,7 +205,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].WORK_ORDER}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment19' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editWorkOrderWoReverseValue"
@@ -215,7 +215,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].FACTORY_CODE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment20' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editFactoryWoReverseValue"
@@ -225,7 +225,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].WORK_CENTER}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment21' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editWorkCenterWoReverseValue"
@@ -235,7 +235,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].FRACAS_IDENTIFIER}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment22' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editFracasWoReverseValue"
@@ -245,7 +245,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].DATE_RESPONSE_RECEIVED}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment23' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editDateRespRecWoReverseValue"
@@ -255,7 +255,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].DATE_RESPONSE_DUE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment24' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editDateRespDueWoReverseValue"
@@ -265,7 +265,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].DATE_EXTENDED}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment25' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editDateExtendedWoReverseValue"
@@ -275,7 +275,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].LOCATION_CODE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment26' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editLocationCodeWoReverseValue"
@@ -285,7 +285,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].OWNER}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment27' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.caTypeExt.editOwnerWoReverseValue"
@@ -299,7 +299,7 @@
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
                                                 <label>{{vari[0].PRIORITY_RATING}}</label>
-                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                <input id='voidRevisionReassignment28' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                     tipTrueFalseValue trueValue="T" falseValue="F"
                                                     (ngModelChange)="dataModified()"
                                                     [(ngModel)]="domain.currentSelectedRecord.editCaPriorityWoReverseValue"
@@ -309,7 +309,7 @@
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
                                                 <label>{{vari[0].ASSOCIATED_PART_NUMBERS}}</label>
-                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                <input id='voidRevisionReassignment29' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                     tipTrueFalseValue trueValue="T" falseValue="F"
                                                     (ngModelChange)="dataModified()"
                                                     [(ngModel)]="domain.currentSelectedRecord.editAssocPartsWoReverseValue"
@@ -319,7 +319,7 @@
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
                                                 <label>{{vari[0].CUSTOMER_DUE_DATE}}</label>
-                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                <input id='voidRevisionReassignment30' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                     tipTrueFalseValue trueValue="T" falseValue="F"
                                                     (ngModelChange)="dataModified()"
                                                     [(ngModel)]="domain.currentSelectedRecord.editCustDueDateWoReverseValue"
@@ -329,7 +329,7 @@
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
                                                 <label>{{vari[0].DATE_SUBMITTED_TO_CUSTOMER}}</label>
-                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                <input id='voidRevisionReassignment31' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                     tipTrueFalseValue trueValue="T" falseValue="F"
                                                     (ngModelChange)="dataModified()"
                                                     [(ngModel)]="domain.currentSelectedRecord.editDateSubCustWoReverseValue"
@@ -339,7 +339,7 @@
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
                                                 <label>{{vari[0].PROJECT_CONTRACT}}</label>
-                                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                                <input id='voidRevisionReassignment32' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                     tipTrueFalseValue trueValue="T" falseValue="F"
                                                     (ngModelChange)="dataModified()"
                                                     [(ngModel)]="domain.currentSelectedRecord.editProjContWoReverseValue"
@@ -359,7 +359,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].CATEGORY_CODE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment33' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editCatOnDiscrepTabValue"
@@ -369,7 +369,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].PROCESS_CODE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment34' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editProcessOnDiscrepTabValue"
@@ -379,7 +379,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].DEFECT_LOCATION}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment35' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editDefLocOnDiscrepTabValue"
@@ -389,7 +389,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].DISCREPANCY_DESCRIPTION}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment36' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editDiscDescOnDiscrepTabValue"
@@ -399,7 +399,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].POP_UP}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment37' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editPopupWoReverseDiscValue"
@@ -414,7 +414,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].CAUSE_CODE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment38' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editCauseOnCauseTabValue"
@@ -424,7 +424,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].ROOT_CAUSE_ANALYSIS}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment39' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editCauseDescOnCauseTabValue"
@@ -434,7 +434,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].CORRECTIVE_ACTION_CODE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment40' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editCaOnCauseTabValue"
@@ -444,7 +444,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment41' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editCaDescOnCauseTabValue"
@@ -454,7 +454,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].POP_UP}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment42' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editPopupWoReverseWcaValue"
@@ -464,7 +464,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].PREVENTATIVE_ACTION_DESCRIPTION}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment43' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editPrevDescOnCauseTabValue"
@@ -479,7 +479,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].FOLLOW_UP_COMMENTS}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment44' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editFlwCommOnFlwTabValue"
@@ -489,7 +489,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].DATE_ACTION_DUE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment45' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editDateActDueOnFlwTabValue"
@@ -499,7 +499,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].DATE_EFFECTIVE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment46' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editDateEffOnFlwTabValue"
@@ -509,7 +509,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].QUANTITY_EFFECTIVE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment47' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editQtyEffOnFlwTabValue"
@@ -519,7 +519,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].UNIT_EFFECTIVE}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment48' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editUnitEffOnFlwTabValue"
@@ -529,7 +529,7 @@
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
                                             <label>{{vari[0].POP_UP}}</label>
-                                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            <input id='voidRevisionReassignment49' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                                 (ngModelChange)="dataModified()"
                                                 [(ngModel)]="domain.currentSelectedRecord.editPopupWoReverseFlwValue"

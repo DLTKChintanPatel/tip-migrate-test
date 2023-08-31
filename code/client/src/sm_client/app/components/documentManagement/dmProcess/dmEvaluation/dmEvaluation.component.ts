@@ -32,23 +32,6 @@ export class DmEvaluationComponent extends DmProcessCommonController implements 
         if(this.isDifferentBusinessUnit()) {
             this.domain.setScreenViewOnly(true);
         }
-        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
-            if (!this.objectIsEmpty(data)) {
-                if (data.message) {
-                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.isLocked && this.domain.lockedByOther ) {
-                    this.domain.setScreenViewOnly(true);
-                    if (data.lockedBy != this.userData.loginId) {
-                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                } else {
-                    if (this.notificationService) {
-                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
-                    }
-                }
-            }
-        });
     }
 
     ngOnDestroy(): void {

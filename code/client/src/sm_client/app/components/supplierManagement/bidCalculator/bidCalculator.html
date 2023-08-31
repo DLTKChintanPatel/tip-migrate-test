@@ -46,8 +46,8 @@
                 <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly [(ngModel)]="commodityCode" name="commoditycode" name="commoditycode" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:2')">
             </div>
             <div class="col-sm-2">
-                <button type="button" class="btn-sm btn-primary" (click)="clearGrid()" [disabled]="isBidCalcViewOnly">{{vari[0].CLEAR_GRID}}</button>
-                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="reportDownloadDisabled()"  (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> 
+                <button id='bidCalculatorButton1' type="button" class="btn-sm btn-primary" (click)="clearGrid()" [disabled]="isBidCalcViewOnly">{{vari[0].CLEAR_GRID}}</button>
+                <button id='bidCalculatorButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="reportDownloadDisabled()"  (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> 
             </div>
         </div>
     </div>

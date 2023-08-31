@@ -507,7 +507,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     allowEditDateCompleteAndCompleteBy() {
-        return this.loginIdApprGrpValidity() && lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F";
+        return this.loginIdApprGrpValidity() && (lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F" || this.domain.apqData.apqType.editTaskPlanDateComplete == 'T');
     }
 
     loginIdApprGrpValidity() {
@@ -543,8 +543,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let selectedRowIndex = this.apqTaskPlanGridData.indexOf(row);
             this.apqTaskPlanGridData.splice(selectedRowIndex, 1);
         });
-        if (this.selectedApqTaskPlanRowIndex >= this.apqTaskPlanGridData.length) {
-            this.selectedApqTaskPlanRowIndex = this.apqTaskPlanGridData.length - 1;
+        this.selectedApqTaskPlanRowIndex--;
+        if(this.apqTaskPlanGridData.length > 0 && this.selectedApqTaskPlanRowIndex <= 0) {
+            this.selectedApqTaskPlanRowIndex = 0;
+        }
+        if (this.selectedApqTaskPlanRowIndex != -1) {
+            dataGrid.selectRows([this.apqTaskPlanGridData[this.selectedApqTaskPlanRowIndex]], false);
         }
         this.saveTaskPlans();
     }

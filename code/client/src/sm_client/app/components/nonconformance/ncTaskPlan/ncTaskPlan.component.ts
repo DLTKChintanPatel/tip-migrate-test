@@ -18,7 +18,7 @@ import lodash from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
-import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -34,6 +34,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
+import { ValueChangedEvent } from "devextreme/ui/number_box";
 
 @Component({
     selector: 'nc-task-plan',
@@ -161,6 +162,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.cancelAndNavBack();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly();
         });
         config({
 			forceIsoDateParsing: false,
@@ -295,7 +300,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin);
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit
@@ -346,6 +351,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes([0]);
+            } else {
+                let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => x.tpsn == keys[0].tpsn);
+                if (row != keys[0]) {
+                    e.component.selectRows([row], false);
+                }
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -360,6 +370,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.instructionReadOnly = this.disableTextArea(true);
             this.resultReadOnly = this.disableTextArea(false);
             let promise: Promise<void>;
+
+            if(e.selectedRowsData.length > 0) {
+                this.selectTask = true;
+                this.gridKey = e.selectedRowsData[0];
+            }
 
             if (e.currentDeselectedRowKeys[0]) {
                 let selectedRow = this.ncTaskPlanGridData.find(x => (x.tpsn == e.currentDeselectedRowKeys[0].tpsn));
@@ -389,7 +404,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     if (hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '2') {
                         $log.info('user has appropriate skill level');
                     } else if ((!hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '1' && this.ncRecord.ncStatus == 'WCL') || (!hasSkillz && this.ncPwAdmin.allowTaskPlanWoSkill == '0')) {
-                        if (this.selectTask) { //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during initial page load (constructor).
+                        if (this.selectTask && clickedRow && clickedRow.skillLevel) { //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during initial page load (constructor).
                             // $log.info('user does not have appropriate skill level', [clickedRow.skillLevel, this.skillLevels]);
                             this.warningMessage = `This ${clickedRow.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1624,5 +1639,30 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     canEditAssignTo(data: NcTaskPlanExtended) {
         return data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit;
+    }
+
+    taskSequenceChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        $log.info('taskSequenceChanged', e, options);
+        if(this.validateTaskSequence(e, options)) {
+            this.gridKey.taskSequence = e.value;
+            this.isRowUpdated = true;
+        }
+    }
+
+    validateTaskSequence(e: ValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
+        if (isNullOrEmpty(e.value) || this.isDuplicateTaskPlan(options.data.taskCode, e.value)) {
+            let message = isNullOrEmpty(e.value) ? "INVALID_TASK_SEQUENCE" : "DUPLICATE_RECORD_IN_GRID";
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let dataGrid = this.ncTaskPlanGrid.getGridInstance();
+                dataGrid.focus(dataGrid.getCellElement(options.rowIndex, "taskSequence"));
+                dataGrid.editCell(options.rowIndex, "taskSequence");
+            });
+            return false;
+        }
+        return true;
+    }
+
+    isDuplicateTaskPlan(taskCode: string, taskSequence: number): boolean {
+        return this.ncTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
     }
 }

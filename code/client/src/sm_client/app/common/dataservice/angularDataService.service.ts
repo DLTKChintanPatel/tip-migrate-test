@@ -414,6 +414,7 @@ import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.mod
 import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
 import { TCMInventoryListFindFormResponseDTO } from "./dto/tcmInventoryListFindFormResponseDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "./dto/TcmInventoryWorkOrderDataDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeResponseDTO } from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
@@ -2892,6 +2893,11 @@ import { ModifyKeyDataSnAssignmentsRequestDTO } from './dto/modifyKeyDataSnAssig
 import { DmNotificationListRequestDTO } from './service/dmNotificationListRequestDTO.model';
 import { DmNotificationsListDTO } from './service/dmNotificationsListDTO.model';
 import { MassUpdateWorkInstructionWorkOrderRequestDTO } from "./dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
+import { SaveGSkillLevelOverrideRequestDTO } from './domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.model';
+import { AmTypeToPfCodeRelListRequestDTO } from './dto/amTypeToPfCodeRelListRequestDTO.model';
+import { AmTypeToPfCodeRelListResponseDTO } from './dto/amTypeToPfCodeRelListResponseDTO.model';
+import { SaveAmTypeToPfCodeRelRequestDTO } from './dto/saveAmTypeToPfCodeRelRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -2947,7 +2953,8 @@ export class AngularDataService {
             "childNcCreating": false,
             "tempNcData":      {},
             "previousState":   null,
-            "tempNcType":      null
+            "tempNcType":      null,
+            "parentNcRecord": {}
 
         };
     }
@@ -3326,7 +3333,7 @@ export class AngularDataService {
         }
     }
 
-    updateSessionTimeout(inactiveUserTime: number = null) {
+    updateSessionTimeout(inactiveUserTime: any = null) {
         clearTimeout(this.sessionTimeout);
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
             if (inactiveUserTime == null) {
@@ -4805,17 +4812,16 @@ export class AngularDataService {
                 "configName": configName
             };
 
-            this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
-                map(response => response.body),
-                map(data => {
+            return firstValueFrom(this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
+                map(response => response.body))).
+                then(data => {
                     if (data.ldata) return JSON.parse(data.ldata);
                     else return {};
-                })
-            );
+                });
         } else {
-            return of({});
+            return Promise.resolve({});
         }
-    }    
+    }     
 
     
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
@@ -4858,6 +4864,10 @@ export class AngularDataService {
 
     findInventoryItemNumberList(params: TCMInventoryFindFormQueryRequestDTO) {
         return this.doPut<TCMInventoryListFindFormResponseDTO>('tcm/TcmInventoryListFindForm', params).pipe(map(response => response.body));
+    }
+
+    checkWorkOrderAllocationStatus(params: TcmInventoryWorkOrderDataDTO) {
+        return this.doPut<BaseDTO>('tcm/checkWorkOrderAllocationStatus', params).pipe(map(response => response.body));
     }
 
     getInventoryStatusByStatusType(params: TcmInventoryStatusByStatusTypeRequestDTO) {
@@ -5587,7 +5597,7 @@ export class AngularDataService {
     }
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
+            return this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
         } else {
             return this.doPut<RecordLockingResponseDTO>('unLockRecord', qryParams);
         }
@@ -6594,7 +6604,7 @@ export class AngularDataService {
     }
 
     performSplitTraceability(params: UpdateTraceSplitRequestDTO) {
-        return this.doPut<BaseDTO>("nc/performSplitTraceability", params);
+        return this.doPut<UpdateTraceSplitResponseDTO>("nc/performSplitTraceability", params);
     }
 
     saveNcSerialDispPerLetterPerTracebility(params: NcSerialDispListDTO) {
@@ -6875,11 +6885,11 @@ export class AngularDataService {
     }
 
     unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
-        // if (cleanup) {
+        if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        // } else {
-        //     return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        // }
+        } else {
+            return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
+        }
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
@@ -13359,8 +13369,16 @@ saveOrUpdateAccessControlModule(params) {
     massUpdateWorkInstructionForWorkOrder(params: MassUpdateWorkInstructionWorkOrderRequestDTO) {
         return this.doPut<WorkOrderResponseDTO>('massUpdateWorkInstructionForWorkOrder', params);
     }
+
+    saveGSkillOverride(params: SaveGSkillLevelOverrideRequestDTO) {
+        return this.doPut<BaseDTO>('cm/saveGSkillLevelOverride', params);
+    }
+
+    getAmTypeToPfCodeRelList(params: AmTypeToPfCodeRelListRequestDTO) {
+        return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/getAmTypeToPfCodeRelList', params);
+    }
+
+    saveAmTypeToPfCodeRel(params: SaveAmTypeToPfCodeRelRequestDTO) {
+        return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/saveAmTypeToPfCodeRel', params);
+    }
 }
-
-
-
-

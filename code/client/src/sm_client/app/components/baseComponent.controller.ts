@@ -1149,13 +1149,11 @@ class BaseComponentController {
         showPromptIfLockedInOtherSession,
         handleLockInOtherSession,
         onClickOkInPrompt,
-        handleLockInSameSession,
         messageDialogBoxService
     } = {
         "showPromptIfLockedInOtherSession": true,
         handleLockInOtherSession: null,
         onClickOkInPrompt: null,
-        handleLockInSameSession: null,
         messageDialogBoxService: null,
     }, hideLoadPanel?: boolean) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
@@ -1177,8 +1175,6 @@ class BaseComponentController {
                         if (handleLockInOtherSession) {
                             handleLockInOtherSession();
                         }
-                    } else if (handleLockInSameSession) {
-                        handleLockInSameSession();
                     }
                 }
             });
@@ -1679,8 +1675,7 @@ class BaseComponentController {
     }
 
     setMegaColor(color) {
-        let root = document.querySelector(':root');
-        //root.style.setProperty('--mega-color', color);
+        $(':root').css('--mega-color', color);
     }
 
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {
@@ -1909,6 +1904,14 @@ class BaseComponentController {
             canEdit = this.userData.masterBusinessUnit == recordBu;
         }
         return canEdit;
+    }
+
+    validateUnAuthorizedAccessByAccessType(accessType: string, errorMsg?: string) {  
+        if (accessType == "N") {
+            this.navigateToUnAuthorizedState(errorMsg);
+            return false;
+        }
+        return true;
     }
 
 }

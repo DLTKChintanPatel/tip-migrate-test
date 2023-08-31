@@ -149,6 +149,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.setBackgroundColorForScheduleStatus();
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.fmeRecord);
@@ -242,10 +243,12 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     updateFmeType() {
         if (this.isWebAdminAndFromUiConfig()) {
             this.removeFieldsFromAdminDrawerView();
+            this.setValidationTypeOffForAdminDrawerElements();
             this.updateCustomElementsValidations();
             this.fmeTypeDomain.recordEdited = true;
             this.fmeTypeDomain.saveDataDisable = false;
             this.domain.getFmeType().ownerValidate = this.lookUpUIElementById.get('owner').validationType;
+            this.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.standardView]);
         }
     }
 
@@ -356,7 +359,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()  || this.fmeTypeDomain?.isScreenReadOnly) {
             this.disableSortableOptions();
         }
     }
@@ -698,13 +701,18 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             }
         ];
 
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.standardView);
+        }
+
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.standardView,
             ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.fmeTypeDomain.isScreenReadOnly;
                     }
                 });
         }

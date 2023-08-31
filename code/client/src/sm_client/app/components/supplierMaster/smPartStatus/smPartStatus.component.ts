@@ -238,10 +238,10 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
             this.buRecord = data.buRecord;
-            if (this.buRecord.hostOrganizationAslDefault) {
-                this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
-            }
             if (this.buRecord.hostOrganizationAslEnabled == 'T' && this.buRecord.hostOrganizationAslList) {
+                if (this.buRecord.hostOrganizationAslDefault) {
+                    this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
+                }
                 let secondary: string[] = this.buRecord.hostOrganizationAslList.split(";");
                 let new_arr: any[] = [];
                 for (let name of secondary) {
@@ -294,7 +294,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             e.data.supplierNumber = this.domain.currentSupplierNumber;
             e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.component.columnOption("partNumber", "allowEditing", true);
-            if (this.hostOrganizationList.length == 1) {
+            if (this.userData.businessUnitObj.hostOrganizationAslEnabled == "T" && this.userData.businessUnitObj.hostOrganizationAslDefault) {
+                e.data.hostOrganization = this.userData.businessUnitObj.hostOrganizationAslDefault;
+            } else if (this.hostOrganizationList.length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList[0].name;
                 e.component.columnOption("hostOrganization", "allowEditing", false);
             }
@@ -515,12 +517,14 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                         "partNumber":       row.partNumber,
                         "partDesc":         row.partDesc,
                         "commRefNum":       row.commRefNum,
-                        "hostOrganization": this.hostOrganizationList.length == 0 ? row.hostOrganization : null,
+                        "hostOrganization": null,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     null,
                         "businessUnit":     this.userData.businessUnit,
                     };
-                    if (this.hostOrganizationList.length == 1) {
+                    if(this.userData.businessUnitObj.hostOrganizationAslEnabled == "T" && this.userData.businessUnitObj.hostOrganizationAslDefault){
+                        element.hostOrganization = this.userData.businessUnitObj.hostOrganizationAslDefault;
+                    }else if (this.hostOrganizationList.length == 1) {
                         element.hostOrganization = this.hostOrganizationList[0].name;
                     }
                     this.smPartStatusGridData.push(element);

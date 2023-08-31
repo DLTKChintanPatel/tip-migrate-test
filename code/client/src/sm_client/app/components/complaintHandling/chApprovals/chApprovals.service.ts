@@ -83,24 +83,28 @@ export class ChApprovalsService {
     getApprovalsGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'chApprovalsGrid1',
                 "alignment": 'center',
                 "dataField": 'revision',
                 "dataType":  'number',
                 "caption":   lang['REVISION']
             },
             {
+				"id":	'chApprovalsGrid2',
                 "alignment": 'center',
                 "dataField": 'presp',
                 "dataType":  'string',
                 "caption":   lang['RESPONSIBLE_APPRO']
             },
             {
+				"id":	'chApprovalsGrid3',
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
                 "dataType":  'string',
                 "caption":   lang['TRANSACTION_COMPLETED']
             },
             {
+				"id":	'chApprovalsGrid4',
                 "alignment":    'center',
                 "dataField":    'approvedby',
                 "dataType":     'string',
@@ -108,12 +112,14 @@ export class ChApprovalsService {
                 "cellTemplate": "approvedbyDrillDown",
             },
             {
+				"id":	'chApprovalsGrid5',
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
                 "dataType":  'string',
                 "caption":   lang['APPROVAL_STATUS'],
             },
             {
+				"id":	'chApprovalsGrid6',
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
                 "dataType":  'number',
@@ -128,37 +134,44 @@ export class ChApprovalsService {
     getLoginIdGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'chApprovalsGrid7',
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
                 "caption":   lang['APPROVAL_GROUP']
             },
             {
+				"id":	'chApprovalsGrid8',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang['LOGIN_ID']
             },
             {
+				"id":	'chApprovalsGrid9',
                 "alignment": 'center',
                 "dataField": 'firstName',
                 "caption":   lang['FIRST_NAME']
             },
             {
+				"id":	'chApprovalsGrid10',
                 "alignment": 'center',
                 "dataField": 'lastName',
                 "caption":   lang['LAST_NAME']
             },
             {
+				"id":	'chApprovalsGrid11',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             },
             {
+				"id":	'chApprovalsGrid12',
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
                 "caption":   lang['DATE_MODIFIED']
             },
             {
+				"id":	'chApprovalsGrid13',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang['WHO_MODIFIED']

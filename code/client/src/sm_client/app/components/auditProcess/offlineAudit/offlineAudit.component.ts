@@ -5,7 +5,7 @@ import { AuditIdentificationRequestDTO } from './../../../common/dataservice/dto
 import { UpdateCriteriaRequestDTO } from './../../../common/dataservice/dto/updateCriteriaRequestDTO.model';
 import { SaveAuditRequestDTO } from './../../../common/dataservice/dto/saveAuditRequestDTO.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, Renderer2 } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { OfflineAuditService } from "./offlineAudit.service";
 import { AuditProcessService } from "../auditProcess.service";
@@ -14,8 +14,6 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { AuditProcessDomain } from "../auditProcess.domain";
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
-var indexedDB;
-
 @Component({
     selector: 'offline-audit',
     templateUrl: './offlineAudit.html'
@@ -23,12 +21,14 @@ var indexedDB;
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     isRecordViewOnly: boolean;
     amsn: number;
+    indexedDB: any;
 
     constructor(private offlineAuditService: OfflineAuditService, 
             public auditProcessService: AuditProcessService, 
             public domain: AuditProcessDomain,
             public tipSharedSevice: TipSharedService,
-            public notificationService: NotificationService) {
+            public notificationService: NotificationService, 
+            private renderer2: Renderer2) {
     
         super('offlineAudit', auditProcessService, domain, tipSharedSevice, notificationService);
         this.userData = this.angularDataService.getUser().getUserData();
@@ -38,11 +38,21 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
 
     ngOnInit(): void {
         super.onInit();
+        this.addScriptToHtml();
         this.activate();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    addScriptToHtml() {
+        const s = this.renderer2.createElement('script');
+        s.type = 'text/javascript';
+        s.src = 'scripts/offlineAuditScript.js';
+        s.text = ``;
+        let offlineElement = document.getElementById("offline");
+        offlineElement.appendChild(s);
     }
 
     activate() {
@@ -60,7 +70,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     saveAudit() {
-        var indexedDB = window.indexedDB || (window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
+        this.indexedDB = window.indexedDB || (window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || (window as any).webkitIDBTransaction || (window as any).msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || (window as any).webkitIDBKeyRange || (window as any).msIDBKeyRange;
 
@@ -68,7 +78,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
 
         let amsn = $('#amsn').val();
         if (amsn != "Select Sequence Number") {
-            let open = indexedDB.open(amsn, 1);
+            let open = this.indexedDB.open(amsn, 1);
 
             open.onsuccess = (e) => {
                 let db = e.target.result;
@@ -90,7 +100,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
 
     saveRecord(amsn) {
         let _this = this;
-        var open = indexedDB.open(amsn, 1);
+        var open = this.indexedDB.open(amsn, 1);
 
         open.onsuccess = (e) => {
             let db = e.target.result;
@@ -119,8 +129,8 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         }
                         //clear db
                         _this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist')
-                        let DBDeleteRequest = indexedDB.deleteDatabase(amsn);
-                        let openType = indexedDB.open("offlineAudit", 1);
+                        let DBDeleteRequest = this.indexedDB.deleteDatabase(amsn);
+                        let openType = this.indexedDB.open("offlineAudit", 1);
 
                         openType.onsuccess = (f) => {
                             let db2 = f.target.result;
@@ -138,7 +148,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     saveCriteriaRows(amsn) {
         //creation of _this is needed to reach class inside indexeddb
         var _this = this;
-        var open = indexedDB.open(amsn, 1);
+        var open = this.indexedDB.open(amsn, 1);
         open.onsuccess = function (e) {
             var db = e.target.result;
             var tx = db.transaction(amsn, "readwrite");
@@ -174,13 +184,13 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     checkRevision(amsn) {
-        let indexedDB = window.indexedDB || (window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
+        this.indexedDB = window.indexedDB || (window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || (window as any).webkitIDBTransaction || (window as any).msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || (window as any).webkitIDBKeyRange || (window as any).msIDBKeyRange;
 
         let _this = this;
 
-        let open = indexedDB.open(amsn, 1);
+        let open = this.indexedDB.open(amsn, 1);
 
         open.onsuccess = (e) => {
             let db = e.target.result;
@@ -224,12 +234,12 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     appendResultText(amsn) {
-        let indexedDB = window.indexedDB || (window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
+        this.indexedDB = window.indexedDB || (window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || (window as any).webkitIDBTransaction || (window as any).msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || (window as any).webkitIDBKeyRange || (window as any).msIDBKeyRange;
 
         let _this = this;
-        let open = indexedDB.open(amsn, 1);
+        let open = this.indexedDB.open(amsn, 1);
 
         open.onsuccess = (e) => {
             let db = e.target.result;
@@ -295,7 +305,6 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         this.unlockAudit(false);
                         break;
                 }
-                doLogout = false;
                 break;
             case "tip:download":
                 break;

@@ -12,7 +12,7 @@
                                 <div class="col-sm-12 text-right">
                                     <div>
                                         <label>{{vari[0].CAUSE_CODE}}</label>
-                                        <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCcWcaValue"
+                                        <dx-check-box id='chForceCodeUsageCheckbox1' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCcWcaValue"
                                             (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Cause_Code', '79fa43a19bba624df4c48393fa2994a2f0e6a3f879001444bd0c7c06a59a91eb:0')" >
                                         </dx-check-box>
                                     </div>
@@ -22,7 +22,7 @@
                                 <div class="col-sm-12 text-right">
                                     <div>
                                         <label>{{vari[0].CORRECTIVE_ACTION}}</label>
-                                        <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCaWcaValue"
+                                        <dx-check-box id='chForceCodeUsageCheckbox2' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCaWcaValue"
                                             (focus)="helpModalListener(vari[0].CORRECTIVE_ACTION, 'Corrective_Action', '79fa43a19bba624df4c48393fa2994a2f0e6a3f879001444bd0c7c06a59a91eb:1')" >
                                         </dx-check-box>
                                     </div>

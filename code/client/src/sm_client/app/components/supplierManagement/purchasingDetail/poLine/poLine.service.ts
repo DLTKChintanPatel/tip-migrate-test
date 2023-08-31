@@ -17,24 +17,28 @@ export class PoLineService {
     getClausesGridColumns(lang, isShipmentReadOnly, purchasingDetailService: PurchasingDetailService) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'poLineGrid1',
                 "alignment":    'center',
                 "dataField":    'releaseNumber',
                 "allowEditing": false,
                 "caption":      lang.RELEASE_NUM,
             },
             {
+				"id":	'poLineGrid2',
                 "alignment":    'center',
                 "dataField":    'poLine',
                 "allowEditing": false,
                 "caption":      lang.PO_LINE_NUMBER,
             },
             {
+				"id":	'poLineGrid3',
                 "alignment":    'center',
                 "dataField":    'shipmentNumber',
                 "allowEditing": !isShipmentReadOnly,
                 "caption":      lang.SHIPMENT_NUMBER,
             },
             {
+				"id":	'poLineGrid4',
                 "alignment": 'center',
                 "dataField": 'clauseCode',
                 "caption":   lang.CLAUSE_ID,

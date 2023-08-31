@@ -12,11 +12,11 @@
                     <div class="row">
                         <div class="col-md-6 col-sm-6">
                                 {{vari[0].FROM}}
-                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.fromDate" (focus)="helpModalListener(vari[0].FROM, 'From', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:0')" />
+                                <input id='transactionLogQuery1' type="date" class="form-control" [(ngModel)]="domain.queryData.fromDate" (focus)="helpModalListener(vari[0].FROM, 'From', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:0')" />
                             </div>
                             <div class="col-md-6 col-sm-6">
                                     {{vari[0].TO}}
-                        <input type="date" class="form-control" [(ngModel)]="domain.queryData.toDate" (focus)="helpModalListener(vari[0].TO, 'To', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:1')" />
+                        <input id='transactionLogQuery2' type="date" class="form-control" [(ngModel)]="domain.queryData.toDate" (focus)="helpModalListener(vari[0].TO, 'To', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:1')" />
                                 </div>
                             </div>
                     
@@ -28,7 +28,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" [attr.title]="vari[0].LOGIN_ID">{{vari[0].LOGIN_ID}}</label>
-                    <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.loginId"
+                    <input id='transactionLogQuery3' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.loginId"
                                        name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:2')" ><span (click)="lookupAssignedTo()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
                                         class="form-control-feedback">
@@ -41,7 +41,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].TRANSACTION_TYPE">{{vari[0].TRANSACTION_TYPE}}</label>
-                    <select class="form-control" [disabled]="domain.viewOnly" [(ngModel)]="domain.queryData.userType" (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
+                    <select id='transactionLogQueryDropdown1' class="form-control" [disabled]="domain.viewOnly" [(ngModel)]="domain.queryData.userType" (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
                         <option *ngFor="let select of transactionType" value="{{select}}">{{select}}</option>
                     </select>
                 </div>

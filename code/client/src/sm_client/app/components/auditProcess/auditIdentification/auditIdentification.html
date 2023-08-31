@@ -3,7 +3,7 @@
     <div id="auditIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromAmUIConfig || amTypeDomain.isScreenReadOnly || !userData.isWebAdmin" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                <button id='auditIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromAmUIConfig || amTypeDomain.isScreenReadOnly || !userData.isWebAdmin" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
         <tip-admin-ui-drawer
@@ -55,10 +55,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" (click)="openFindFormForPartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton2' class="btn btn-default" (click)="openFindFormForPartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" (click)="deletePartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton3' class="btn btn-default" (click)="deletePartGroup()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -92,10 +92,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" (click)="openFindFormForProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton4' class="btn btn-default" (click)="openFindFormForProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" (click)="deleteProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton5' class="btn btn-default" (click)="deleteProcessCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -129,10 +129,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" (click)="insertCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton6' class="btn btn-default" (click)="insertCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" (click)="deleteCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton7' class="btn btn-default" (click)="deleteCommodityCode()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -166,10 +166,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" (click)="insertPartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton8' class="btn btn-default" (click)="insertPartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" (click)="deletePartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
+                                            <button id='auditIdentificationButton9' class="btn btn-default" (click)="deletePartNumber()" [disabled]="isAmSchedulingDisabled || domain.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -220,7 +220,7 @@
                         <span [hidden]="!isSupplierReq" class="required">*</span>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <input class="form-control" type="text" list="supplierMRUList" [(ngModel)]="setParams.supplier" [disabled]="isSupplierReadOnly" capitalize="true" name="none" autocomplete="off" 
+                        <input id='auditIdentification1' class="form-control" type="text" list="supplierMRUList" [(ngModel)]="setParams.supplier" [disabled]="isSupplierReadOnly" capitalize="true" name="none" autocomplete="off" 
                             (blur)="validateSupplierAndGetSiteCodes()"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:0')" >
                         <datalist id="supplierMRUList">
@@ -235,7 +235,7 @@
                         <span [hidden]="!isSiteCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select [(ngModel)]="setParams.siteCode" class="form-control"
+                        <select id='auditIdentificationDropdown1' [(ngModel)]="setParams.siteCode" class="form-control"
                             [disabled]="isSiteCodeReadOnly" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:1')">
                             <option *ngFor="let temp of previewSiteCodeList" [value]="temp">{{temp}}</option>
                         </select>
@@ -247,7 +247,7 @@
                         <span [hidden]="!isProjectReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <input class="form-control" type="text" [(ngModel)]="setParams.project" [disabled]="isProjectReadOnly" capitalize="true" name="none" autocomplete="off"
+                        <input id='auditIdentification2' class="form-control" type="text" [(ngModel)]="setParams.project" [disabled]="isProjectReadOnly" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:2')" >
                     </div>
                 </div>
@@ -257,7 +257,7 @@
                         <span [hidden]="!isLocationCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select [(ngModel)]="setParams.locationCode" class="form-control" [disabled]="isLocationCodeReadOnly" 
+                        <select id='auditIdentificationDropdown2' [(ngModel)]="setParams.locationCode" class="form-control" [disabled]="isLocationCodeReadOnly" 
                             (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:3')" >
                             <option *ngFor="let temp of auditIdentificationData?.amRecord?.locationCodeList" [value]="temp">{{temp}}</option>
                         </select>
@@ -268,7 +268,7 @@
                         <label >{{vari[0].FACTORY_CODE}}</label><span [hidden]="!isFactoryCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select [(ngModel)]="setParams.factoryCode" class="form-control" [disabled]="isFactoryCodeReadOnly"
+                        <select id='auditIdentificationDropdown3' [(ngModel)]="setParams.factoryCode" class="form-control" [disabled]="isFactoryCodeReadOnly"
                             (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:4')" >
                             <option *ngFor="let temp of auditIdentificationData?.amRecord?.factoryCodeList" [value]="temp">{{temp}}</option>
                         </select>
@@ -276,8 +276,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-default" data-dismiss="modal" (click)="cancelSetAuditParameters(isFromPreview)">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-primary" data-dismiss="modal" (click)="clickOkSetAuditParameters(isFromPreview)">{{vari[0].OK}}</button>
+                <button id='auditIdentificationButton10' type="button" class="btn btn-md btn-default" data-dismiss="modal" (click)="cancelSetAuditParameters(isFromPreview)">{{vari[0].CANCEL}}</button>
+                <button id='auditIdentificationButton11' type="button" class="btn btn-md btn-primary" data-dismiss="modal" (click)="clickOkSetAuditParameters(isFromPreview)">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -292,8 +292,8 @@
                 <br/>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="changeState()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
+                <button id='auditIdentificationButton12' class="btn btn-primary" type="button" data-dismiss="modal" (click)="changeState()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
+                <button id='auditIdentificationButton13' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -324,7 +324,7 @@
             </div>
             <div class="modal-footer">
                 <div class="pull-right">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <button id='auditIdentificationButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
                         {{ vari[0].OK }}
                     </button>
                 </div>
@@ -342,10 +342,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
+                <button id='auditIdentificationButton15' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
+                <button id='auditIdentificationButton16' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>

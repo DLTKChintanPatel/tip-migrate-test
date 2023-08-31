@@ -20,6 +20,9 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
 import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
 import { DmTypeExtHist } from "src/sm_client/app/common/dataservice/domain/dmTypeExtHist.model";
+import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 @Component({
 	selector: 'dm-type',
     templateUrl: './dmType.html'
@@ -53,13 +56,16 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         this.activate();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.dmType = {};
+        this.domain.isUIConfigLabelEditable = false;
         if (this.userData.menuAccessMap.DMfrmDmType651) {
             if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "E") {
                 this.domain.screenIsViewOnly = false;
                 this.domain.createNewDisable = false;
+                this.domain.isUIConfigLabelEditable = true;
             } else if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "V") {
                 this.domain.screenIsViewOnly = true;
                 this.domain.createNewDisable = true;
+                this.domain.isUIConfigLabelEditable = false;
             }
         }
     }
@@ -114,69 +120,124 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     // save data
     saveData(): void {
-        this.formateDateToFrmtDate();
+        this.validateDmType().then(canSave => {
+            if (canSave) {
+                this.formateDateToFrmtDate();
+                TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
+                    let params: DmTypePageHeaderRequestDTO = this.domain.dmType as DmTypeHist;
+                    if (params.dmTypePk === 0) {
+                        this.newDMType = true;
+                    } else {
+                        this.newDMType = false;
+                    }
+                    params.useHistory = this.useHistory;
+                    this.dmTypeService.saveOrUpdateDmType(params).subscribe(data => {
+                        if (data.message == "DUPLICATE_DMTYPE_CODE") {
+                            this.showWarningMessage("DUPLICATE_DMTYPE_CODE");
+                        } else if (data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
+                            this.messageDialogBoxService.show(getVariMessage(this.vari, "DUPLICATE_DMTYPE_CODE_IN_HIST"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.setHistoryToData();
+                                } else {
+                                    this.saveNoHist();
+                                }
+                            });
+                        } else if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else {
+                            if (data.dmType) {
+                                this.useHistory = "";
+                                this.domain.dmType = data.dmType;
+                                this.domain.dmTypeOriginal = lodash.cloneDeep(this.domain.dmType);
+                                if (!this.newDMType) {
+                                    this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.dmType;
+                                    let index = this.domain.originalGridData.findIndex(x => x.dmTypePk === this.domain.dmTypeOriginal.dmTypePk);
+                                    this.domain.originalGridData[index] = data.dmType;
+                                } else {
+                                    this.domain.dmTypeListGridData.push(data.dmType);
+                                    this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
+                                    this.domain.originalGridData = lodash.cloneDeep(this.domain.dmTypeListGridData);
+                                    if (data.dmTypesToEdit) {
+                                        this.userData.allowDenyMap.DMTypesEdit = data.dmTypesToEdit;
+                                    }
+                                }
+                                this.domain.createNewDisable = false;
+                                this.domain.deleteDisable = false;
+                                this.domain.saveDataDisable = true;
+                                this.domain.edited = false;
+                                this.domain.dispatchEvent('SAVE_CONFIGURATION');
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    validateDmType(): Promise<boolean> {
         if (!this.domain.dmType.dmTypePk) {
             if (!this.domain.dmType.dmTypeCode || this.domain.dmType.dmTypeCode.length < 2) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DM_TYPE;
-
                 this.showWarningMessage("PLEASE_ENTER_VALID_DM_TYPE").then(() => {
                     this.doFocus("#dmTypeCode");
                 });
-                return;
+                return Promise.resolve(true);
             } else if (!this.validateDispositionForce()) {
-                return;
+                return Promise.resolve(false);
             }
         }
         if (!this.domain.validNotificationTemplate) {
             this.showWarningMessage("INVALID_NOTIFICATION_TEMPLATE");
-            return;
+            return Promise.resolve(false);
         }
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
-            let params: DmTypePageHeaderRequestDTO = this.domain.dmType as DmTypeHist;
-            if (params.dmTypePk === 0) {
-                this.newDMType = true;
-            } else {
-                this.newDMType = false;
+        if (this.domain.autoAssignDocOwnerChanged) {
+            return this.validateAutoAssignOwner();
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    async validateAutoAssignOwner(): Promise<boolean> {
+        if (!isNullOrEmptyZeroAsNotNull(this.domain.dmType.autoAssignDocOwner)) {
+            if (!this.isSingleCase(this.domain.dmType.autoAssignDocOwner)) {
+                this.showInvalidOwnerWarningAndFocus();
+                return false;
             }
-            params.useHistory = this.useHistory;
-            this.dmTypeService.saveOrUpdateDmType(params).subscribe(data => {
-                if (data.message == "DUPLICATE_DMTYPE_CODE") {
-                    this.showWarningMessage("DUPLICATE_DMTYPE_CODE");
-                } else if (data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
-                    this.messageDialogBoxService.show(getVariMessage(this.vari, "DUPLICATE_DMTYPE_CODE_IN_HIST"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.setHistoryToData();
-                        } else {
-                            this.saveNoHist();
-                        }
-                    });
-                } else if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    if (data.dmType) {
-                        this.useHistory = "";
-                        this.domain.dmType = data.dmType;
-                        this.domain.dmTypeOriginal = lodash.cloneDeep(this.domain.dmType);
-                        if (!this.newDMType) {
-                            this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.dmType;
-                            let index = this.domain.originalGridData.findIndex(x => x.dmTypePk === this.domain.dmTypeOriginal.dmTypePk);
-                            this.domain.originalGridData[index] = data.dmType;
-                        } else {
-                            this.domain.dmTypeListGridData.push(data.dmType);
-                            this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
-                            this.domain.originalGridData = lodash.cloneDeep(this.domain.dmTypeListGridData);
-                            if (data.dmTypesToEdit) {
-                                this.userData.allowDenyMap.DMTypesEdit = data.dmTypesToEdit;
-                            }
-                        }
-                        this.domain.createNewDisable = false;
-                        this.domain.deleteDisable = false;
-                        this.domain.saveDataDisable = true;
-                        this.domain.edited = false;
-                        this.domain.dispatchEvent('SAVE_CONFIGURATION');
-                    }
-                }
-            });
+            let params: NcBaseDTO = {
+                "loginId": this.domain.dmType.autoAssignDocOwner,
+            };
+            let data = await firstValueFrom(this.angularDataService.validateAssignToData(params, true));
+            if (data?.message) {
+                this.showInvalidOwnerWarningAndFocus();
+                return false;
+            } else {
+                this.domain.autoAssignDocOwnerChanged = false;
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    isSingleCase(value: string): boolean {
+        return value == value.toUpperCase() || value == value.toLowerCase();
+    }
+
+    showInvalidOwnerWarningAndFocus(): void {
+        let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
+        message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
+        this.showWarningMessage(message).then(() => {
+            if (!this.uiRouter.globals.current.name.includes('app.dmtype.dmtypeactivation')) {
+                this.uiRouter.stateService.go('app.dmtype.dmtypeactivation').then(() => {
+                    setTimeout(() => {
+                        $("#autoAssignDocOwner").trigger("focus");
+                    }, 0);
+                });
+            } else {
+                setTimeout(() => {
+                    $("#autoAssignDocOwner").trigger("focus");
+                }, 0);
+            }
         });
     }
 
@@ -186,6 +247,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
             this.domain.localizationService.cancelChanges();
             this.useHistory = "";
             this.domain.validNotificationTemplate = true;
+            this.domain.autoAssignDocOwnerChanged = false;
             this.domain.dispatchEvent('CANCEL_DATA');
             this.domain.dispatchEvent('SELECTED_ROW_CHANGED');
         });

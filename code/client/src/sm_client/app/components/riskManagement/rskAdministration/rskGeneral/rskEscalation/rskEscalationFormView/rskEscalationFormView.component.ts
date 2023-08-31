@@ -16,6 +16,7 @@ import { SaveRskEscalationDataRequestDTO } from 'src/sm_client/app/common/datase
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
     selector: 'rsk-escalation-form-view',
@@ -34,6 +35,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
     constructor(rskEscalationFormViewService: RskEscalationFormViewService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -151,7 +153,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     drilldownEscalationId () {
-        // this.viewInfoDrilldown( this.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     openLoginIdFindForm() {

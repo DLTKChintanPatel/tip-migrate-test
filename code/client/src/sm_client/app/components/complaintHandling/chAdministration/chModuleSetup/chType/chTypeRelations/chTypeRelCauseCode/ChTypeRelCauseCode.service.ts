@@ -38,6 +38,7 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'ChTypeRelCauseCodeGrid1',
                 alignment: 'center',
                 dataField: 'causeCode',
                 caption: lang['CAUSE_CODE'],
@@ -51,6 +52,7 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
                 ]
             },
             {
+				"id":	'ChTypeRelCauseCodeGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -58,6 +60,7 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
                 cssClass:     'readonly'
             },
             {
+				"id":	'ChTypeRelCauseCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
@@ -65,6 +68,7 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
                 cssClass:     'readonly'
             },
             {
+				"id":	'ChTypeRelCauseCodeGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],

@@ -43,6 +43,7 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {
+                "id":        'sfeloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -50,18 +51,21 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'sfefirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'sfelastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'sfeuseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_SFE_EMAIL_RECIPIENT,
@@ -77,6 +81,7 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'sfeuseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_SFE_ESCALATION,
@@ -92,6 +97,7 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'sfeappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -107,6 +113,7 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'sfeappliesToDashboard',
                 "alignment":          'center',
                 "dataField":          'appliesToDashboard',
                 "caption":            lang.APPLIES_TO_DASHBOARD,
@@ -122,6 +129,7 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'sfewhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -133,6 +141,7 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'sfedateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -145,6 +154,7 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'sfebusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

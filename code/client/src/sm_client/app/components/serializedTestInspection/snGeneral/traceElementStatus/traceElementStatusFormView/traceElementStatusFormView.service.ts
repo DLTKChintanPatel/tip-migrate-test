@@ -26,11 +26,13 @@ export class TraceElementStatusFormViewService {
     getHistoryListGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'traceElementStatusFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang.PART_NUMBER
             },
             {
+				"id":	'traceElementStatusFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'serialnum',
                 "caption":   lang.SERIAL_NUMBER
@@ -42,42 +44,50 @@ export class TraceElementStatusFormViewService {
                 "caption":   lang.OPERATOR,
             },
             {
+				"id":	'traceElementStatusFormViewGrid3',
                 "alignment": 'center',
                 "dataField": 'opdatetime',
                 "caption":   lang.DATE_OF_OPERATION,
                 "dataType":  'date'
             },
             {
+				"id":	'traceElementStatusFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
             },
             {
+				"id":	'traceElementStatusFormViewGrid5',
                 "alignment": 'center',
                 "dataField": 'partRevision',
                 "caption":   lang.PART_REVISION
             },
             {
+				"id":	'traceElementStatusFormViewGrid6',
                 "alignment": 'center',
                 "dataField": 'lastOperation',
                 "caption":   lang.LAST_OPERATION
             },
             {
+				"id":	'traceElementStatusFormViewGrid7',
                 "alignment": 'center',
                 "dataField": 'opcodeRevision',
                 "caption":   lang.OPERATION_CODE_REVISION
             },
             {
+				"id":	'traceElementStatusFormViewGrid8',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
                 "caption":   lang.STEP_ORDER
             },
             {
+				"id":	'traceElementStatusFormViewGrid9',
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
+				"id":	'traceElementStatusFormViewGrid10',
                 "alignment":          'center',
                 "dataField":          'opControlInspection',
                 "caption":            lang.INSPECTION,

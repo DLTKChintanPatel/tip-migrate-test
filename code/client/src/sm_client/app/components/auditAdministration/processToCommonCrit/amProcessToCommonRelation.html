@@ -12,7 +12,7 @@
                     <label>{{ vari[0].PROCESS}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" [value]="domain.currentSelectedRecord?.processCode" readonly name="none" autocomplete="off"
+                    <input id='amProcessToCommonRelation1' type="text"  class="form-control" [value]="domain.currentSelectedRecord?.processCode" readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].PROCESS, 'Process_Code', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:0')" >
                 </div>
             </div>
@@ -23,7 +23,7 @@
                     <label >{{ vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.processDesc" readonly name="none" autocomplete="off"
+                    <input id='amProcessToCommonRelation2' type="text" class="form-control" [value]="domain.currentSelectedRecord?.processDesc" readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:1')" >
                 </div >
             </div>

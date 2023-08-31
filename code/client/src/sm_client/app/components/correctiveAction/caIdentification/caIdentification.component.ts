@@ -17,7 +17,7 @@ import { CaAssociatedPartsDTO } from "src/sm_client/app/common/dataservice/dto/c
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -158,6 +158,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	newMaster: ExtendedCaLinkedDocuments;
 	linkNcLetter: any;
 	partNumberList: any;
+	currentDateExtended?: string;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -271,6 +272,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.domain.sName = this.uiRouter.globals.current.name;
 		this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : this.stateParams.caReturnState;
+		this.currentDateExtended = this.domain.selectedListRow ? this.domain.selectedListRow.caExtension : null;
 		//if redirected from a ca-link
 		let url = new URL(window.location.href);
 		if (url && url.searchParams && url.searchParams.get("casn")) {
@@ -307,17 +309,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
 
-			this.subscribeToEventQueueService(this.domain, "CANCEL_CA_TYPE_CHANGES", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				$log.info("CANCEL_CA_TYPE_CHANGES");
 				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
 
-			this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
 				$log.info("CA_TYPE_RECORD_CHANGED");
 				// this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
 			});
 
-			this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
+			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
 				$log.info("CA_TYPE_RECORD_CHANGED_CHILD");
 				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
@@ -815,7 +817,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("releaseNum", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
 
 			//Owner validate
-			this.setElementState("owner", this.caType.ownerValidate, this.caType.ownerValidate, "F");
+			this.setElementState("owner", this.caType.caTypeExt.ownerValidate, this.caType.caTypeExt.ownerValidate, "F");
 
 			//  Per discussion w/Jim on clarifying the requirements for Site Code:
 			//  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
@@ -1302,6 +1304,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									// }
 									// this.drawRedBorders();
 									this.showCaLinkedDocuments();
+
+									this.currentDateExtended = this.caRecord.caExtension;
 								}
 							});
 					}
@@ -2763,7 +2767,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -2974,7 +2978,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			} else {
 				this.caRecord.siteCode = "";
 			}
-			this.dataModified();
+			
+			this.onSupplierChange();
 		}
 	}
 
@@ -3397,9 +3402,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	extensionDateModified() {
 		this.dataModified();
 		this.dateExtendedComments = "";
-		if (this.caType.promptDateExtendedComment == "T" && !isNullOrUndefined(this.caRecord.caExtension)) {
+		if (this.showAddCommentModalOnDateExtended()) {
 			showModal('#addCommentsCaIdent');
 		}
+	}
+
+	showAddCommentModalOnDateExtended(): boolean {
+		return (this.caType.promptDateExtendedComment == "T" && !this.domain.getIsCaCreating() && !this.areEqualDateExtensions(this.currentDateExtended, this.caRecord.caExtension));
+	}
+
+	areEqualDateExtensions(value1: string, value2: string): boolean {
+		return ((isNullOrUndefined(value1) && isNullOrUndefined(value2)) || ((!isNullOrUndefined(value1) && !isNullOrUndefined(value2)) && lodash.isEqual(dateToFrmtDateDetailed(value1), dateToFrmtDateDetailed(value2))));
 	}
 
 	updateModLinkNumForFindForm(modLinkNum): void {
@@ -3489,7 +3502,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].PART_BUYER, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-				drilldownValue: this.caRecord.ncBuyer,
+				drilldownValue: this.caRecord.caBuyer,
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
@@ -4978,13 +4991,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
-                            if (this.validateRequiredFields()) {
-                                this.saveData();
-                            }
-                            //keeps from having duplicate warning messages.
-							return false;
-                        }
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
 						this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

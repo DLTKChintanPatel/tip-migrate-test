@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { SerialAssignFindFormComponent } from '../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component';
-import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 
@@ -54,6 +54,7 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 
 @Component({
 	selector: 'tc-detail',
@@ -226,7 +227,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     @ViewChild('deviceApprovalListGrid') deviceApprovalListGrid: GridComponent;
     @ViewChild('selectBOMPartRev') selectBOMPartRev: GridComponent;
 
-    zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -1168,7 +1169,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         this.upperLevelAttachSettings = {
-            "isViewOnly":          this.isScreenViewOnly,
+            "isViewOnly":          this.isUpperCommentReadOnly(),
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1179,7 +1180,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "viewingDoc":          false
         };
         this.lowerLevelAttachSettings = {
-            "isViewOnly":          this.isScreenViewOnly,
+            "isViewOnly":          this.isLowerCommentReadOnly(),
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1296,6 +1297,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }, 0);
             });
             // }
+
+            let element = this.lookUpUIElementById.get('lowerLevelComments');
+            element.isReadOnly = this.isLowerCommentReadOnly();
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
@@ -2129,7 +2133,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
-        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly() || this.isFromUIConfig || upperLevelData.rstatus == "D";
+        this.upperLevelAttachSettings.isViewOnly = this.isUpperCommentReadOnly();
         
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
@@ -2151,8 +2155,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     loadLowerLevelCommentAttachments ( lowerLevelData ) {
-        this.lowerLevelAttachSettings.isViewOnly = this.isLowerAttachReadOnly() || this.isFromUIConfig;
-      
+        this.lowerLevelAttachSettings.isViewOnly = this.isLowerCommentReadOnly();
+        if (this.lookUpUIElementById?.get("lowerLevelComments")) {
+            this.lookUpUIElementById.get("lowerLevelComments").isReadOnly = this.isLowerCommentReadOnly();
+        }
         if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             if (!lowerLevelData.isLowerLevelTextRevised) {
@@ -4051,12 +4057,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openSerialAssignFindFormModal() {
         this.findFormLoaded.serialAssign = true;
-        setTimeout(() => {
-          
-            this.serialAssignFindForm.loadComponent().then(element=>{
-                element.showFindForm(false);
-            })
-        }, 0);
+        this.serialAssignFindForm.loadComponent().then(element=>{
+            element.showFindForm(false);
+        });
     }
 
     serialAssignFindFormGridClickOK(selectedRow) {
@@ -4177,7 +4180,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }, 0);
     }
 
-    selectWorkOrderFind(selectedRow) {
+    selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent) {
         if (selectedRow && selectedRow.workOrder) {
             if (this.woFindFromLowerLevelGrid) {
                 if (this.lowerLevelWorkOrderEditingStart === false) {
@@ -4200,7 +4203,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         
     }
 
-    populateWorkOrderForNewTCRecord(workOrder) {
+    populateWorkOrderForNewTCRecord(workOrder: SfeWorkOrderDTO) {
         this.newTcRecord.ulPartNumber = workOrder.partNumber;
         this.newTcRecord.quantity = workOrder.orderQty;
         this.newTcRecord.ulPartRevision = workOrder.partRevision;
@@ -4334,6 +4337,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     specifyUseTraceBomChanged () {
         if (!this.specifyUseTraceBom) {
+            this.newTcRecord.useTraceBom = 'F';
             this.isTraceBomConfirmed = false;
         }
     }
@@ -5012,7 +5016,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "lockSN":       ulsn,
                 "moduleCode":   "SN"
             };
-            this.tipSharedService.angularDataService.unLockRecord( params, cleanup );
+            this.tipSharedService.angularDataService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -5111,9 +5115,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.handleRecordLockForSameUserOnNotificationArrived(data, "SN", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly();
                     this.updateLockStatus(0, true);
@@ -5785,41 +5786,41 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.snUpperLevel,
+                "dataSource":     this.snUpperLevel,
                 "width":          'col-xs-8 col-sm-4 col-md-4',
                 "bindValue":      value,
                 "helpdoc_key":    key
             });
         }
         this.upperLevelView.push({
-            "id":                      "upperLevelComments",
-            "elementType":             "attachmentbarWithTextarea",
-            "displayLabelID":          "UPPER_LEVEL_COMMENTS",
-            "isVisible":               true,
-            "isReadOnly":              this.isUpperCommentReadOnly.bind(this),
+            "id":                  "upperLevelComments",
+            "elementType":         "attachmentbarWithTextarea",
+            "displayLabelID":      "UPPER_LEVEL_COMMENTS",
+            "isVisible":           true,
+            "isReadOnly":          this.isUpperCommentReadOnly(),
             "attachmentSettings":  this.upperLevelAttachSettings,
             "attachmentSaveEvent": this.saveUpperLevelAttachments.bind(this),
             "dataSource":          this.domain,
-            "bindValue":               "upperLevelComments",
+            "bindValue":           "upperLevelComments",
             "ngChangeEvent":       this.updateUpperLevelCommentsText.bind(this),
-            "width":                   'col-xs-12 col-sm-6 col-md-6',
+            "width":               'col-xs-12 col-sm-6 col-md-6',
             "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
-            "helpdoc_key":             "COMMENTS_GLOBAL"
+            "helpdoc_key":         "COMMENTS_GLOBAL"
         },
         {
-            "id":                      "lowerLevelComments",
-            "elementType":             "attachmentbarWithTextarea",
-            "displayLabelID":          "LOWER_LEVEL_COMMENTS",
-            "isVisible":               true,
-            "isReadOnly":              this.isLowerCommentReadOnly.bind(this),
+            "id":                  "lowerLevelComments",
+            "elementType":         "attachmentbarWithTextarea",
+            "displayLabelID":      "LOWER_LEVEL_COMMENTS",
+            "isVisible":           true,
+            "isReadOnly":          this.isLowerCommentReadOnly(),
             "attachmentSettings":  this.lowerLevelAttachSettings,
             "attachmentSaveEvent": this.saveLowerLevelAttachments.bind(this),
             "dataSource":          this.domain,
-            "bindValue":               "lowerLevelComments",
-            "ngChangeEvent":       this.updateLowerLevelCommentsText,
-            "width":                   'col-xs-12 col-sm-6 col-md-6',
+            "bindValue":           "lowerLevelComments",
+            "ngChangeEvent":       this.updateLowerLevelCommentsText.bind(this),
+            "width":               'col-xs-12 col-sm-6 col-md-6',
             "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
-            "helpdoc_key":             "COMMENTS_GLOBAL"
+            "helpdoc_key":         "COMMENTS_GLOBAL"
         });
 
         if (this.isFromUIConfig && this.snParamsDomain) {
@@ -6468,7 +6469,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         options.setValue(e.value);
     }
 
-
+    canModifyKeyData() {
+        return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && !this.isScreenViewOnly;
+    }
 }
 
 

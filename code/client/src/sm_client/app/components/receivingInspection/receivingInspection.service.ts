@@ -222,6 +222,7 @@ export class ReceivingInspectionService {
             "caption":   lang['CLAUSE_ID']
         },
         {
+				"id":	'receivingInspectionGrid1',
             "alignment": 'center',
             "dataField": 'clauseDesc',
             "caption":   lang['DESCRIPTION']
@@ -232,46 +233,47 @@ export class ReceivingInspectionService {
 
     getModifyKeyDataColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [ {
-            "alignment":    "center",
-            "dataField":    "beginningSn",
-            "caption":      lang['SERIAL_NUMBER'],
-            "allowEditing": true
+            "alignment":        "center",
+            "dataField":        "beginningSn",
+            "caption":          lang['SERIAL_NUMBER'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataSerialNumberEditTemplate"
         },
         {
-            "alignment":     "center",
-            "dataField":     "dateCode",
-            "caption":       lang['DATE_CODE'],
-            "allowEditing":  true,
-            "customizeText":  (cell) => {
-                return cell.valueText.toUpperCase();
-            }
+				"id":	'receivingInspectionGrid2',
+            "alignment":        "center",
+            "dataField":        "dateCode",
+            "caption":          lang['DATE_CODE'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataDateCodeEditTemplate"
         },
         {
-            "alignment":     "center",
-            "dataField":     "lotCode",
-            "caption":       lang['LOT_CODE'],
-            "allowEditing":  true,
-            "customizeText":  (cell) => {
-                return cell.valueText.toUpperCase();
-            }
+				"id":	'receivingInspectionGrid3',
+            "alignment":        "center",
+            "dataField":        "lotCode",
+            "caption":          lang['LOT_CODE'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataLotCodeEditTemplate"
         },
         {
-            "alignment":     "center",
-            "dataField":     "heatCode",
-            "caption":       lang['HEAT_CODE'],
-            "allowEditing":  true,
-            "customizeText":  (cell) => {
-                return cell.valueText.toUpperCase();
-            }
+				"id":	'receivingInspectionGrid4',
+            "alignment":        "center",
+            "dataField":        "heatCode",
+            "caption":          lang['HEAT_CODE'],
+            "allowEditing":     true,
+            "editCellTemplate": "keyDataHeatCodeEditTemplate"
         },
         {
-            "alignment":    "center",
-            "dataField":    "manufacturer",
-            "caption":      lang['MANUFACTURER'],
-            "allowEditing": true,
-            "cellTemplate": "manufacturerViewTemplate",
+				"id":	'receivingInspectionGrid5',
+            "alignment":        "center",
+            "dataField":        "manufacturer",
+            "caption":          lang['MANUFACTURER'],
+            "allowEditing":     true,
+            "cellTemplate":     "manufacturerViewTemplate",
+            "editCellTemplate": "keyDataManufacturerEditTemplate"
         },
         {
+				"id":	'receivingInspectionGrid6',
             "alignment":    "center",
             "dataField":    "manufacturerDesc",
             "caption":      lang['MANUFACTURER_DESCRIPTION'],

@@ -14,26 +14,31 @@ export class RiSkipLotGeneralListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'riSkipLotGeneralListGrid1',
             alignment: 'center',
             dataField: 'partGroup',
           caption: lang['PART_GROUP']
         },
         {
+				"id":	'riSkipLotGeneralListGrid2',
             alignment: 'center',
             dataField: 'skipFrequency',
             caption: lang['SKIP_FREQUENCY']
         },
         {
+				"id":	'riSkipLotGeneralListGrid3',
             alignment: 'center',
             dataField: 'overrideDays',
             caption: lang['OVERRIDE_DAYS']
         },
         {
+				"id":	'riSkipLotGeneralListGrid4',
             alignment: 'center',
             dataField: 'qualLotsReq',
             caption: lang['QUALIFYING_LOTS_REQUESTED']
         },
         {
+				"id":	'riSkipLotGeneralListGrid5',
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang['BUSINESS_UNIT']

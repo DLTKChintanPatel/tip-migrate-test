@@ -6,22 +6,22 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                <button id='projectButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='projectButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='projectButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='projectButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="!canAdd()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
+                <button id='projectButton5' class="btn" title="New" [disabled]="!canAdd()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
                     (click)="createNewProject()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!canDelete()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
+                <button id='projectButton6' class="btn" title="Delete" [disabled]="!canDelete()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
                     (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
+                <button id='projectButton7' class="btn" title="Save" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
                     (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
+                <button id='projectButton8' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
                     (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" [disabled]="domain.screenIsViewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivateSelectedRecord()">{{vari[0].REACTIVATE}}</button>
+                <button id='projectButton9' *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" [disabled]="domain.screenIsViewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivateSelectedRecord()">{{vari[0].REACTIVATE}}</button>
             </div>
         </div>
     </div>

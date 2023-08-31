@@ -6,5 +6,8 @@ import { MdRoutingComponent } from "./mdRouting.component";
 export const mdRoutingState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdrouting",
   url: "/mdrouting",
-  component: MdRoutingComponent
+  component: MdRoutingComponent,
+  params: {
+    "accessType":               null
+  }
 };

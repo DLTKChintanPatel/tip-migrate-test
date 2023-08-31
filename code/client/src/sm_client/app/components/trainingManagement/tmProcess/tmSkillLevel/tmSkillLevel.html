@@ -11,7 +11,7 @@
                     <label >{{ vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input type="text" [value]="domain.currentSelectedRecord?.skillLevel || ''" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'eaf5675917e11bc806422ce6e8b7d51ef3c759ce44c6a93e1ca4600fb408740f:0')">
+                    <input id='tmSkillLevel1' type="text" [value]="domain.currentSelectedRecord?.skillLevel || ''" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'eaf5675917e11bc806422ce6e8b7d51ef3c759ce44c6a93e1ca4600fb408740f:0')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -19,7 +19,7 @@
                     <label >{{ vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input type="text" [value]="domain.currentSelectedRecord?.businessUnit || ''" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'eaf5675917e11bc806422ce6e8b7d51ef3c759ce44c6a93e1ca4600fb408740f:1')">
+                    <input id='tmSkillLevel2' type="text" [value]="domain.currentSelectedRecord?.businessUnit || ''" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'eaf5675917e11bc806422ce6e8b7d51ef3c759ce44c6a93e1ca4600fb408740f:1')">
                 </div>
             </div>
         </div>
@@ -53,7 +53,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='tmSkillLevelButton1' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -71,6 +71,7 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
+import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -96,6 +97,7 @@ export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     isTaskPlanEnable?: boolean;
     addLineAuto?: boolean;
     childNc?: Nonconform;
+    responsibleUser?: string;
 };
 
 export interface NcTaskPlanExtended extends NcTaskPlanDTO {
@@ -200,6 +202,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    
+   
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
@@ -482,7 +486,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "moduleCode":   "NC"
             };
 
-            this.nonconformanceService.unlockNc(params, cleanup);
+            this.nonconformanceService.unlockNc(params, cleanup).subscribe();
             this.domain.lockedNcsn = 0;
         }
     }
@@ -527,9 +531,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
     
-    onNotificationArrived(data, setScreenViewOnlyMethod: Function) {
+    onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            setScreenViewOnlyMethod(true);
+            this.setScreenReadOnly();
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -539,11 +543,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
-                    setScreenViewOnlyMethod(true);
+                    this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -717,6 +718,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             if (selectedListRowItem) {
                 lodash.merge(selectedListRowItem, row);
                 this.domain.setSelectedListRow(selectedListRowItem);
+            }
+              //1965958/ 230426-000638 - handle case where user open NC using link in email. 
+              if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.transfer")) {
+                this.domain.setSelectedListRow(row);
             }
         }
     }
@@ -1921,7 +1926,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     reassignNc(event: ReassignFindFormReassignEvent): void {
-        if (!isNullOrEmpty(this.ncRecord.ncsn)) {
+        this.reassignFindForm.unloadComponent();
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        if (!isNullOrEmpty( this.ncRecord.ncsn)) {
             let validationParams = {
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    event.newWhoResp,
@@ -1968,6 +1975,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     cancelReassignModal(): void {
+        this.reassignFindForm.unloadComponent();
         this.unlockNc(this.domain.ncData.ncsn, false, false);
     }
 
@@ -1999,5 +2007,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
         return true;
+    }
+
+    setScreenReadOnly() {
+        this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
 }

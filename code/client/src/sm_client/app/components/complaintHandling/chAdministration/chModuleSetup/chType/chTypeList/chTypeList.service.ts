@@ -24,27 +24,32 @@ export class ChTypeListService {
     getChTypeListCurrentGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'chTypeListGrid1',
                 alignment: 'center',
                 dataField: 'chType',
                 caption: lang['CH_TYPE']
             },
             {
+				"id":	'chTypeListGrid2',
                 alignment: 'center',
                 dataField: 'typeDesc',
                 caption: lang['DESCRIPTION']
             },
             {
+				"id":	'chTypeListGrid3',
                 alignment: 'center',
                 dataField: 'typeRev',
                 caption: lang['REVISION'],
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
+				"id":	'chTypeListGrid4',
                 alignment: 'center',
                 dataField: 'typeAdmin',
                 caption: lang['ADMINISTRATOR']
             },
             {
+				"id":	'chTypeListGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT']

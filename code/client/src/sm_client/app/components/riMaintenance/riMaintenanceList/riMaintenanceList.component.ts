@@ -63,7 +63,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "val":     true
         };
         this.queryArg = {
-            "queryType":    'RI_M',
+            "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
             "autoLoad":     true,

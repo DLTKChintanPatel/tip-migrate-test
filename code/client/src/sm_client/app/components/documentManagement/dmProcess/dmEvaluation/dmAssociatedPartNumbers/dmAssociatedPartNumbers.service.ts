@@ -34,6 +34,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'dmAssociatedPartNumbersGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "dataType":  'string',
@@ -42,6 +43,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "editCellTemplate": "partNumberEditTemplate"
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid2',
                 "alignment":    'center',
                 "dataField":    'partDesc',
                 "dataType":     'string',
@@ -50,6 +52,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid3',
                 "alignment":    'center',
                 "dataField":    'designAuthority',
                 "dataType":     'string',
@@ -58,6 +61,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid4',
                 "alignment":    'center',
                 "dataField":    'partGroup',
                 "dataType":     'string',
@@ -66,6 +70,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid5',
                 "alignment":    'center',
                 "dataField":    'partCriticalityCode',
                 "dataType":     'string',
@@ -74,6 +79,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid6',
                 "alignment":    'center',
                 "dataField":    'commRefNum',
                 "dataType":     'string',
@@ -82,6 +88,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid7',
                 "alignment":    'center',
                 "dataField":    'partBuyer',
                 "dataType":     'string',
@@ -90,6 +97,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid8',
                 "alignment":    'center',
                 "dataField":    'partPlanner',
                 "dataType":     'string',
@@ -98,6 +106,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid9',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "dataType":     'date',
@@ -106,6 +115,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedPartNumbersGrid10',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "dataType":     'string',

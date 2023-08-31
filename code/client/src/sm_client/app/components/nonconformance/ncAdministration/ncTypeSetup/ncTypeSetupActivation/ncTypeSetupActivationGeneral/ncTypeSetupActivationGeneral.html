@@ -16,14 +16,14 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-6">
-                    <input type="text" class="form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="screenIsViewOnly" 
+                    <input id='ncTypeSetupActivationGeneral1' type="text" class="form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="screenIsViewOnly" 
                 (ngModelChange)="domain.setEditedNcType('typeDesc', domain.ncType.typeDesc);"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:1')" >
                 </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;"  attr.title="{{vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.typeSrClass" [disabled]="screenIsViewOnly" style="max-width:140px" 
+                <select id='ncTypeSetupActivationGeneralDropdown1' class="form-control" [(ngModel)]="domain.ncType.typeSrClass" [disabled]="screenIsViewOnly" style="max-width:140px" 
                 (ngModelChange)="typeSrClassEdit(domain.ncType.typeSrClass);"
                 (focus)="helpModalListener(vari[0].NCTYPE_TYPE_SR_CLASS, 'Production_or_Receiving', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:2')" >
                     <option *ngFor="let x of prcOptions" [value]="x.id">{{x.name}}</option>
@@ -31,19 +31,19 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;"  attr.title="{{vari[0].DISPLAY_ORDER}}">{{vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" validate-number step="1" class="form-control" [(ngModel)]="domain.ncType.typeOrder" min="1" max="9999999999" [disabled]="screenIsViewOnly"
+                <input id='ncTypeSetupActivationGeneral2' type="number" validate-number step="1" class="form-control" [(ngModel)]="domain.ncType.typeOrder" min="1" max="9999999999" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('typeOrder', domain.ncType.typeOrder);"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:3')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
-                <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.ncType.typeAdmin" [disabled]="screenIsViewOnly"
+                <input id='ncTypeSetupActivationGeneral3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.ncType.typeAdmin" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('typeAdmin', domain.ncType.typeAdmin);"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:4')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REPORT_TITLE}}">{{vari[0].REPORT_TITLE}}</label>
-                <input type="text" maxlength="70" class="form-control" [(ngModel)]="domain.ncType.typeSpecTitle" [disabled]="screenIsViewOnly"
+                <input id='ncTypeSetupActivationGeneral4' type="text" maxlength="70" class="form-control" [(ngModel)]="domain.ncType.typeSpecTitle" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('typeSpecTitle', domain.ncType.typeSpecTitle);"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REPORT_TITLE, 'Report_Title', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:5')" >
             </div>
@@ -89,15 +89,15 @@
             <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
-                <input type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeRev" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:12')">
+                <input id='ncTypeSetupActivationGeneral5' type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeRev" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:12')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.ncType.whoModified" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:13')">
+                <input id='ncTypeSetupActivationGeneral6' type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.ncType.whoModified" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:13')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" [disabled]="true" [(ngModel)]="revDate" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:14')">
+                <input id='ncTypeSetupActivationGeneral7' type="text" class="form-control" [disabled]="true" [(ngModel)]="revDate" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:14')">
             </div>
         </fieldset>
     </div>
@@ -187,7 +187,7 @@
             </div>
             <div class="equal-margin">
                 <label attr.title="{{vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.prevCloseNotCheckedIn" [disabled]="screenIsViewOnly"
+                <select id='ncTypeSetupActivationGeneralDropdown2' class="form-control" [(ngModel)]="domain.ncType.prevCloseNotCheckedIn" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('prevCloseNotCheckedIn', domain.ncType.prevCloseNotCheckedIn)" style="max-width:140px" 
                 (focus)="helpModalListener(vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN, 'Enhanced_NC_Section', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:27')">
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
@@ -298,7 +298,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}">{{vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.mustEnterTaskResults" style="max-width:140px" [disabled]="screenIsViewOnly"
+                <select id='ncTypeSetupActivationGeneralDropdown3' class="form-control" [(ngModel)]="domain.ncType.mustEnterTaskResults" style="max-width:140px" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('mustEnterTaskResults', domain.ncType.mustEnterTaskResults)"
                 (focus)="helpModalListener(vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS, 'Require_Text_in_Task_Planning', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:41')" >
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
@@ -318,7 +318,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
-                <select class="form-control" [(ngModel)]="domain.ncType.reqAssignBeforeComplete" style="max-width:140px" [disabled]="screenIsViewOnly"
+                <select id='ncTypeSetupActivationGeneralDropdown4' class="form-control" [(ngModel)]="domain.ncType.reqAssignBeforeComplete" style="max-width:140px" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('reqAssignBeforeComplete', domain.ncType.reqAssignBeforeComplete)"
                 (focus)="helpModalListener(vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE, 'Require_Task_Codes_to', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:44')" >
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
@@ -374,7 +374,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"  ng-click="preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ncTypeSetupActivationGeneralButton1' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"  ng-click="preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

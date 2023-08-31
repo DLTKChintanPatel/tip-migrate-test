@@ -82,9 +82,8 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     }
 
     ngAfterViewInit() {
+        this.outTransactionGridHelper = new GridHelper(this.angularDataService, this.outTransactionGridContainer, this.outTransactionGridGenericName, this.getGridInstance());
         this.outTransactionGridConfig = this.getListGridConfig();
-        this.outTransactionGridHelper = new GridHelper(this.angularDataService, this.outTransactionGridContainer, 
-            this.outTransactionGridGenericName, this.getGridInstance());
         this.setEditorConfig();    
     }
 
@@ -183,6 +182,10 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
                 e.cancel = true;
             }
         };
+
+        gridConfig.stateStoring = this.outTransactionGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.outTransactionGridHelper.getToolBarConfig(gridConfig.columns);
+
         return gridConfig;
     }
 

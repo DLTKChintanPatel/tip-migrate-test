@@ -26,7 +26,7 @@ import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -221,6 +221,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.fmeRecord);
@@ -326,6 +327,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     updateFmeType() {
         if (this.isWebAdminAndFromUiConfig()) {
+            this.setValidationTypeOffForAdminDrawerElements();
             this.updateCustomElementsValidations();
             this.fmeTypeDomain.recordEdited = true;
             this.fmeTypeDomain.saveDataDisable = false;
@@ -345,8 +347,11 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 }
             });
             this.setIsRequiredBasedOnPoNumber();
+            this.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.criticalView, this.partView, this.standardView]);
         }
     }
+
+
 
     setValidationTypeBasedOnPoNumber() {
         this.lookUpUIElementById.get('fmeLn').validationType = this.lookUpUIElementById.get('fmePo').validationType;
@@ -360,7 +365,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     loadUILayoutIdentification() {
         this.defaultUiFields();
-        if (!this.objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
+        if (!objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,
@@ -474,7 +479,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
             this.disableSortableOptions();
         }
     }
@@ -963,6 +968,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             "fmeSummary":     this.makeFmeTypeValidationFieldsObject(null, null, null, "forceFmeSummary"),
             "fmePo":          this.makeFmeTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
             "fmeLn":          this.makeFmeTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
+            "releaseNum":     this.makeFmeTypeValidationFieldsObject(null, "poNumberValidate", null),
             "fmeSupplier":    this.makeFmeTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
             "siteCode":       this.makeFmeTypeValidationFieldsObject("lockSiteCode", null, null),
             "fmePn":          this.makeFmeTypeValidationFieldsObject("lockPnFld", "pnValidate", null),
@@ -1641,6 +1647,15 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
+
+
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.criticalView);
+            uiLayoutUtils.disableValidationIcons(this.partView);
+            uiLayoutUtils.disableValidationIcons(this.standardView);
+        }
+
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
@@ -1649,7 +1664,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.fmeTypeDomain.isScreenReadOnly;
                     }
                 });
         }

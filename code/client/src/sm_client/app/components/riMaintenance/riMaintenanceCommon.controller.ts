@@ -77,6 +77,13 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 let params =lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 if (params.deliveryDateDetail) {
                     for (let deliveryDateDetail of params.deliveryDateDetail) {
+                        // converted scheduleDate and dateOrgPromised values into Date objects to prevent exceptipn because of invalid dates.
+                        if (deliveryDateDetail.scheduleDate != null && !(deliveryDateDetail.scheduleDate instanceof Date)) {
+                            deliveryDateDetail.scheduleDate = new Date(deliveryDateDetail.scheduleDate);
+                        }
+                        if (deliveryDateDetail.dateOrgPromised != null && !(deliveryDateDetail.dateOrgPromised instanceof Date)) {
+                            deliveryDateDetail.dateOrgPromised = new Date(deliveryDateDetail.dateOrgPromised);
+                        }
                         deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
                         deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
                     }
@@ -134,9 +141,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
-                            this.initializeRiRecordWithData( data );
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
+                            this.initializeRiRecordWithData( data );
                         }
                     });
                 } else {
@@ -146,9 +153,12 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
-                            this.initializeRiRecordWithData( data );
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
+                            this.initializeRiRecordWithData( data );
+                            if (this.objectIsEmpty(this.domain.currentSelectedRI)) {
+                                this.domain.currentSelectedRI = data.riRecord;
+                            }
                         }
                     });
                 }

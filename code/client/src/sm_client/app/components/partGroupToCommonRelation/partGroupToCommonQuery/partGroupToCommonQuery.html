@@ -12,8 +12,14 @@
                         <label>{{vari[0].PART_GROUP}}</label>    
                     </div> 
                     <div class="col-md-4 co-md-6">
-                        <input type="text" class="form-control" [(ngModel)]="domain.queryData.partGroup" capitalize="true" name="partGroup" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'e2d08a14b94cbbf0808db207816bf5bc87655b386222c6ba90765b66948c8d69:0')" >    
+                        <input id='partGroupToCommonQuery1' type="text" class="form-control" [(ngModel)]="domain.queryData.partGroup" maxlength="20" capitalize="true" name="partGroup" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'e2d08a14b94cbbf0808db207816bf5bc87655b386222c6ba90765b66948c8d69:0')" >
+                        <span
+                            (click)="openPartGroupFindForm()"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div> 
                 </div> 
                 <div class="row margin-btn-rows">
@@ -21,7 +27,7 @@
                         <label>{{vari[0].DESCRIPTION}}</label>    
                     </div> 
                     <div class="col-md-4 co-md-8">
-                        <input type="text" class="form-control" [(ngModel)]="domain.queryData.partGroupDesc" autocomplete="off"  name="partGroupDesc"
+                        <input id='partGroupToCommonQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.partGroupDesc" autocomplete="off"  name="partGroupDesc"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'e2d08a14b94cbbf0808db207816bf5bc87655b386222c6ba90765b66948c8d69:2')" />     
                     </div>   
                 </div> 
@@ -32,3 +38,4 @@
 </tip-code-maintenance-query>
 
 
+<tip-part-group-find-form [lang]="vari[0]" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>

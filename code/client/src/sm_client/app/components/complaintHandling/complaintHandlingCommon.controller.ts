@@ -104,7 +104,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     onInit() {
         super.onInit();
         this.currentStateName = this.stateInfoService.getCurrentState();
-        this.previousStateName = this.stateInfoService.getCurrentState();
+        this.previousStateName = this.stateInfoService.getPreviousState();
         this.domain.allAttachmentBarComponents = [];
         
         this.getPwadmin();
@@ -487,7 +487,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "chsn":         chsn,
             };
 
-            this.complainthandlingservice.unlockCh(params, cleanup);
+            this.complainthandlingservice.unlockCh(params, cleanup).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
     }
@@ -619,9 +619,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     setScreenViewOnlyMethod(true);
                     this.updateLockStatus(0, true);
@@ -741,6 +738,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(newChListRecord);
+            this.domain.selectedRows = [newChListRecord];
         }
     }
 
@@ -923,6 +921,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.isRequiredIconVisible = true;
 
         if (this.name == "chIdentification") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
@@ -931,6 +930,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
 
         if (this.domain.isFromChUIConfig) {
+            elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.domain.updateChType();
@@ -1210,6 +1210,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.lookUpUIElementById) {
             for (let value of this.lookUpUIElementById.values()) {
                 if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
                     if ( this.name == "chIdentification") {
                         if (value.orignalCanFlowOver != value.canFlowOver) {
                             value.orignalCanFlowOver = value.canFlowOver;
@@ -1464,6 +1468,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     reassignCh(event: ReassignFindFormReassignEvent): void {
+        this.domain.reassignFindFormComponent.unloadComponent();
         let chWhoResp: string = lodash.get(this, "chRecord.chWhoResp", null);
         let chsn: number = lodash.get(this, "chRecord.chsn", null);
         if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {

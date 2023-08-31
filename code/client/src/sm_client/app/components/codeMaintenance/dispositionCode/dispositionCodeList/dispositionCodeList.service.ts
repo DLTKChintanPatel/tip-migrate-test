@@ -12,21 +12,25 @@ export class DispositionCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'dispositionCodeListGrid1',
                 "alignment": 'center',
                 "dataField": 'disCode',
                 "caption":   lang['DISPOSITION_CODE'],
             },
             {
+				"id":	'dispositionCodeListGrid2',
                 "alignment": 'center',
                 "dataField": 'disLongDesc',
                 "caption":   lang['DESCRIPTION'],
             },
             {
+				"id":	'dispositionCodeListGrid3',
                 "alignment": 'center',
                 "dataField": 'mrpDisCode',
                 "caption":   lang['MRP_DISPOSITION_CODE'],
             },
             {
+				"id":	'dispositionCodeListGrid4',
                 "alignment":          'center',
                 "dataField":          'forceFailChain',
                 "caption":            lang['FORCE_FAILURE_CHAIN'],

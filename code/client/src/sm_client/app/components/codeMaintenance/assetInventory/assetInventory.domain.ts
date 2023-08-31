@@ -1,5 +1,6 @@
 // LINT_TAG E430E4B426973E380E4C57F1ED6D8D08DF469BD9FA25E323B43E41E13A3122F2
 'use strict';
+import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { Injectable } from '@angular/core';
 
@@ -29,11 +30,12 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     businessUnit: string;
     userData: any;
     queryData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string};
-    
+    mapSource: DataSource;
     
     constructor () {
         super();
         this.active = true;
+        this.mapSource = null;
         this.queryData = {
             "outEmployee": null,
             "supplier": null,

@@ -59,7 +59,8 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/com
 
 @Component({
     selector: 'test-inspect-create',
-    templateUrl: './testInspectCreate.html'
+    templateUrl: './testInspectCreate.html',
+    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 
@@ -297,10 +298,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     loadSnSetup(): void {
-        this.testInspectCreateService.getSnSetup().subscribe(results => {
-            let data = results;
+        this.testInspectCreateService.getSnSetup().subscribe(data => {
             if (data.snSetup) {
                 this.domain.snSetup = data.snSetup;
+                this.resultToggle("Pass");
             }
         });
     }
@@ -364,7 +365,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.toggleSerialWorkOrder(true);
         this.validations = this.testInspectCreateService.getValidationOjbect();
         this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
-        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' });
+        this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' };
         this.dataObject.defectCodeDesc = 'No Defect';
     }
 
@@ -395,7 +396,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     resultToggle(selected: string): void {
         if (selected === "Pass") {
-            this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+            this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
             this.dataObject.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
             this.dataObject.defectQty = null;
@@ -424,7 +425,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.dataObject.snSetup = data.snSetup;
             this.BOMulPartRev = data.snSetup.substPartRev;
             if (data.defectCodeList.length > 0) {
-                this.dataObject.selectedDefectCode = JSON.stringify(data.defectCodeList[0]);
+                this.dataObject.selectedDefectCode = lodash.cloneDeep(data.defectCodeList[0]);
                 this.selectDefectCode();
             } else {
                 this.setupRedborders();
@@ -641,23 +642,30 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 } else {
                     self.dataObject.defectCodeList = data.defectCodesList;
                     self.operation = data.gOperation;
-                    this.updateDataGripdDefectCodeDropDown();
-                    if (self.dataObject.defectCodeList.length > 0) {
-                        this.dataObject.selectedDefectCode = JSON.stringify(self.dataObject.defectCodeList[0]);
-                        this.selectDefectCode();
-                    } else {
-                        let params1: TestInspectCreateSetupRequestDTO = {
-                            'businessUnit': this.userData.businessUnit,
-                        };
-                        this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
-                            this.dataObject.defectCodeList = results.defectCodeList;
-                            if (results.defectCodeList.length > 0) {
-                                this.dataObject.selectedDefectCode = JSON.stringify(results.defectCodeList[0]);
-                                this.selectDefectCode();
-                            }
-                        });
-                    }
                     this.lastOperationCode = this.dataObject.operationCode;
+                    this.isOperationFail = self.operation.passFail === "F";
+                    if(this.isOperationFail && this.dataObject.snSetup.skipDefectNoPF === 'T') {
+                        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect' } ];
+                        self.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                        self.selectDefectCode();
+                    } else {
+                        this.updateDataGripdDefectCodeDropDown();
+                        if (self.dataObject.defectCodeList.length > 0) {
+                            this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                            this.selectDefectCode();
+                        } else {
+                            let params1: TestInspectCreateSetupRequestDTO = {
+                                'businessUnit': this.userData.businessUnit,
+                            };
+                            this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
+                                this.dataObject.defectCodeList = results.defectCodeList;
+                                if (results.defectCodeList.length > 0) {
+                                    this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                                    this.selectDefectCode();
+                                }
+                            });
+                        }
+                    }
                 }
             });
         }
@@ -833,7 +841,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let extendParms = {
             "loginId":             this.angularDataService.getUser().getLoginId(),
             "ncsn":                this.dataObject.ncsn,
-            "workCenter":          "",
+            "workCenter":          this.dataObject.workCenter,
             "specialInstructions": this.dataObject.specialInstructions,
             "snDefectPopupDTO":    this.dataObject.tIPopup,
             "isFailChain":         this.dataObject.isFailChain,
@@ -948,7 +956,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.hideWorkOrderPartRev = true;
                     } else {
                         if (this.domain.snSetup.clearAllTiFields == 'T') {
-                            this.clearAll();
+                            this.clearPartial();
                         } else {
                             this.clearComponents();
                             if (this.isAfterNcCreation) {
@@ -1137,7 +1145,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.stepOrderSub = null;
         this.dataObject.stepOrder = null;
         // this.operation = null;
-        this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.dataObject.selectedDefectCode = {}; //ng-change sets the codeDesc field
+        this.dataObject.workOrderpartRevision = "";
         this.selectDefectCode();
         this.dataObject.startingSerial = null;
         this.dataObject.endingSerial = null;
@@ -1171,6 +1180,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.isFailChain = false;
         this.dataObject.parentSerialNumber = null;
         this.dataObject.parentPartNumber = null;
+        this.dataObject.workOrderpartRevision = "";
         this.clearComponents();
     }
 
@@ -1185,7 +1195,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.componentDetails.supplier = null;
         this.componentDetails.siteCode = null;
         this.componentDetails.operatorResponsible = null;
-        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+        this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect' };
         this.dataObject.defectCodeDesc = 'No Defect';
         this.dataObject.defectQty = null;
         this.dataObject.component = [];
@@ -1203,8 +1213,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         } else {
             this.dataObject.defectCodeDesc = '';
         }
-
-        this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
+        if (tempCode.defectCode) {
+            this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
+        } else {
+            this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F";
+        }
         this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.recordIsViewOnly || this.inspectionViewOnly;
         this.setupRedborders(tempCode);
         if (tempCode) {
@@ -2834,9 +2847,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
+                let goingToState = transitionInfo.goingToState;
+                let goingToStateParams = transitionInfo.goingToStateParams;
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
+                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams)
                     });
                     return false;
                 } else {

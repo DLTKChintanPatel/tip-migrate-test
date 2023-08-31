@@ -15,18 +15,21 @@ export class LogEventsListService {
     getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'logEventsListGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "dataType":  'string',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'logEventsListGrid2',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "dataType":  'string',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'logEventsListGrid3',
                 "alignment":          'center',
                 "dataField":          'traceBySerialNumber',
                 "dataType":           'boolean',

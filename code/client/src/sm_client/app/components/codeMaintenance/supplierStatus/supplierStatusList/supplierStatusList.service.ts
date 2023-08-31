@@ -14,24 +14,28 @@ export class SupplierStatusListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'supplierStatusListGrid1',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'statusCode',
                 "caption":      lang['MRP_STATUS']
             },
             {
+				"id":	'supplierStatusListGrid2',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "caption":      lang['STATUS']
             },
             {
+				"id":	'supplierStatusListGrid3',
                 "allowEditing": false,
                 "alignment": 'center',
                 "dataField": 'statusDesc',
                 "caption":   lang['DESCRIPTION']
             },
             {
+				"id":	'supplierStatusListGrid4',
                 "alignment":          'center',
                 "dataField":          'appliesToSupplier',
                 "caption":            lang['APPLIES_TO_SUPPLIER'],

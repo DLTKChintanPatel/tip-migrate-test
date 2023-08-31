@@ -9,20 +9,20 @@
             <div class="row">
                 <div class="col-sm-4">
                     <div class="row">
-                        <button class="btn btn-md btn-default" type="button" ng-click="vm.addLogEvent()" ng-disabled="!vm.showGrid" ng-attr-title="{{vm.vari[0].LOG_EVENT}}">{{vm.vari[0].LOG_EVENT}}</button>
+                        <button id='tcManageIndentureEventHistoryButton1' class="btn btn-md btn-default" type="button" ng-click="vm.addLogEvent()" ng-disabled="!vm.showGrid" ng-attr-title="{{vm.vari[0].LOG_EVENT}}">{{vm.vari[0].LOG_EVENT}}</button>
                     </div>
                 </div>
                 <div class="col-sm-8">
                     <div class="row">
                         <div class="col-sm-12">
                             <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.selectedRow.partNumber" readonly name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureEventHistory1' type="text" class="form-control" ng-model="vm.selectedRow.partNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <label ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.selectedRow.serialNumber" readonly name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureEventHistory2' type="text" class="form-control" ng-model="vm.selectedRow.serialNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
@@ -60,8 +60,8 @@
                 </tipgrid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" ng-disabled="vm.eventTypeOkDisabled" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.selectEventType()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button id='tcManageIndentureEventHistoryButton2' type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button id='tcManageIndentureEventHistoryButton3' type="button" class="btn btn-primary" ng-disabled="vm.eventTypeOkDisabled" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.selectEventType()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
