@@ -186,7 +186,6 @@ import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataResponseDTO;
-import org.antlr.stringtemplate.StringTemplate;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -199,6 +198,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.stringtemplate.v4.ST;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -2022,11 +2022,11 @@ public class CustomDataCaptureService {
                         gNotificationCreateUpdateRequestDTOForEmail.setModuleName(moduleType);
 
                         if(snCustomData.getStartTime() != null && snCustomData.getEndTime() == null) {
-                            StringTemplate notificationTemplate = new StringTemplate(template);
-                            notificationTemplate.setAttribute("workOrder", workOrder);
-                            notificationTemplate.setAttribute("operationCode", operationCode);
-                            notificationTemplate.setAttribute("stepOrder", stepOrder);
-                            notificationTemplate.setAttribute("condDesc", format.getFormatName());
+                            ST notificationTemplate = new ST(template);
+                            notificationTemplate.add("workOrder", workOrder);
+                            notificationTemplate.add("operationCode", operationCode);
+                            notificationTemplate.add("stepOrder", stepOrder);
+                            notificationTemplate.add("condDesc", format.getFormatName());
 
                             gNotificationCreateUpdateRequestDTOForEmail.setMessageText(notificationTemplate.toString());
                             gNotificationCreateUpdateRequestDTOForEmail.setEnteredDatetime(enteredDate);
