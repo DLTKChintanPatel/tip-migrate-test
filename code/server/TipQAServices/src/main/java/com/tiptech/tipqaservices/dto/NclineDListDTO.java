@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
+
 import java.util.List;
 
 /**
@@ -19,6 +21,8 @@ public class NclineDListDTO extends NcBaseDTO{
     private List<NclineCls> ncLineCls;
     private boolean overWriteTaskPlan = false;
     private boolean fromInterface;
+
+    private List<NcLineDDTO> viewLetterList;
 
     public boolean isOverWriteTaskPlan() {
         return overWriteTaskPlan;
@@ -56,5 +60,12 @@ public class NclineDListDTO extends NcBaseDTO{
     public void setFromInterface(boolean fromInterface) {
         this.fromInterface = fromInterface;
     }
-    
+
+    public List<NcLineDDTO> getViewLetterList() {
+        return viewLetterList;
+    }
+
+    public void setViewLetterList(List<NcLineDDTO> viewLetterList) {
+        this.viewLetterList = viewLetterList;
+    }
 }

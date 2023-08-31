@@ -6484,6 +6484,10 @@ public class NonconformanceService {
             ncLineCls.setLetterAndLine(ncLineCls.getNcLetter() + String.valueOf(ncLineCls.getLineNumber()));
         });
 
+        // For updated Line/Letter details
+        List<NcLineDDTO> viewLetterList = nonconformanceDAO.getNclinesViewLetterList(req.getNcsn(), req.getBusinessUnit(), businessUnitList);
+
+        response.setViewLetterList(viewLetterList);
         response.setNcLineCls(nclinesCls);
         response.setNcLineDList(nclineDListResponse);
         return response;
