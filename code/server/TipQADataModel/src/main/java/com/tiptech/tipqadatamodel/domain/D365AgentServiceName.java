@@ -30,7 +30,7 @@ public class D365AgentServiceName {
 
     @JsonProperty("project")
     public String project = "TTProjectsEntity";
-    
+
     @JsonProperty("projectManagement")
     public String projectManagement = "TT_ProjectManagementTasks";
 
@@ -49,9 +49,11 @@ public class D365AgentServiceName {
     @JsonProperty("personnel")
     public String personnel = "eHRSet";
 
-    @JsonProperty("receiverOut")
-    public String receiverOut = "etreceivercreateSet";
+    @JsonProperty("receiverOutCreate")
+    public String receiverOutCreate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
 
+    @JsonProperty("receiverOutUpdate")
+    public String receiverOutUpdate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
     @JsonProperty("operationOut")
     public String operationOut = "etoperationconfirmationSet";
 
