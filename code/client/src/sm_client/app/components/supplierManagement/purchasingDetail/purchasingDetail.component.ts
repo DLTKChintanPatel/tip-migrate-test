@@ -307,23 +307,21 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 this.uiRouter.stateService.go('error', { "data": this.warningMessage });
             } else {
                 this.removePO();
+                this.navigateToListTab();
             }
         });
     }
 
     removePO () {
         this.purchasingDetailService.poLineList.splice(this.purchasingDetailService.poLineList.indexOf(this.purchasingDetailService.currentPOLine), 1);
+        this.purchasingDetailService.sortedFilteredGpoLineList.splice(this.purchasingDetailService.sortedFilteredGpoLineList.indexOf(this.purchasingDetailService.currentPOLine), 1);
         if (this.purchasingDetailService.opLineIndex == null) {
             this.purchasingDetailService.opLineIndex = 0;
         }
         if (this.purchasingDetailService.sortedFilteredGpoLineList.length > 0) {
             if (this.purchasingDetailService.opLineIndex > 0) {
                 this.purchasingDetailService.opLineIndex -= 1;
-            } else {
-                if(this.tipSharedService.stateInfoService.getCurrentState().indexOf('gridview') == -1) {
-                    this.purchasingDetailService.sortedFilteredGpoLineList.splice(0, 1);
-                }
-            }
+            } 
             this.domain.dispatchEvent('RECORD_DELETED');
             let rowData = this.purchasingDetailService.sortedFilteredGpoLineList[this.purchasingDetailService.opLineIndex];
             this.purchasingDetailService.opLineIndex = this.purchasingDetailService.sortedFilteredGpoLineList.indexOf(rowData);
@@ -336,7 +334,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.purchasingDetailService.origPoLine = lodash.cloneDeep(rowData);
             this.purchasingDetailService.currentPOLine = rowData;
             if(this.tipSharedService.stateInfoService.getCurrentState().indexOf('gridview') == -1) {
-                this.dataGrid.getGridInstance().selectRows(rowData, false);
+                this.dataGrid.getGridInstance().selectRows([rowData], false);
             }
         } else {
             this.purchasingDetailService.opLineIndex = 0;
@@ -346,7 +344,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             //this.purchasingDetailService.purchaseData.shipmentNumber = null;
             this.purchasingDetailService.purchaseData.businessUnit = null;
             this.purchasingDetailService.origPoLine = null;
-            this.purchasingDetailService.currentPOLine = null;
+            this.purchasingDetailService.currentPOLine = {};
         }
     }
     
