@@ -1031,9 +1031,6 @@ export class DmProcessCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.domain.screenViewOnly = true;
                     this.screenIsViewOnly = true;
