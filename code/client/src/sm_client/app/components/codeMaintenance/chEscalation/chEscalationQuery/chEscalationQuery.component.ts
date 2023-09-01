@@ -13,6 +13,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
 import { ComplaintFindFormComponent } from '../../../common/findFormAngular/complaintFindForm/complaintFindForm.component';
+import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
 
 
 @Component({
@@ -95,6 +96,10 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
                 this.domain.queryData[dateField] = null;
             });
         }
+    }
+
+    getfullDescription(item: ChType) {
+        return item.chType + (item.typeDesc ? ' - ' + item.typeDesc : "");
     }
 
     selectAllOpenStatus() {
