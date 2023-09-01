@@ -458,6 +458,19 @@ public class RiTransact  extends DomainBase {
         if(!TipUtils.dateEqual(this.shelfLifeExpire, other.getShelfLifeExpire())) {
             return false;
         }
+        if(!StringUtils.equals(this.inventoryItemNumber, other.getInventoryItemNumber())) {
+            return false;
+        }
+        if(!StringUtils.equals(this.custom1, other.getCustom1())) {
+            return false;
+        }
+        if(!StringUtils.equals(this.custom2, other.getCustom2())) {
+            return false;
+        }
+        if(!StringUtils.equals(this.custom3, other.getCustom3())) {
+            return false;
+        }
+
         return true;
     }
 
