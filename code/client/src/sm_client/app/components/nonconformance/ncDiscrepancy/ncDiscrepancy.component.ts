@@ -794,10 +794,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   this.ncType.activateDispositionManager === 'F',
-                "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
-                "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
-                "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
