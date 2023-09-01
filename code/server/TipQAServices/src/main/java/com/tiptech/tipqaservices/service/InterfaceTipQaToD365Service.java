@@ -88,7 +88,6 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
             D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
 
             D365RestService restService = getD365RestService(agentInfo);
-            //String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("RI"), "R", agentInfo.getBusinessUnit());
@@ -96,16 +95,24 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
+                boolean createOperation = gHostTrans.getInspId() == null ? true: false;
                 uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
-                JsonNode gHostTransJSONObject = prepareGHostTransRequestBodyForReceiverOut(gHostTrans);
+                JsonNode receiverOutJson = prepareGHostTransRequestBodyForReceiverOut(gHostTrans, createOperation);
                 String errorMsg = "";
                 List<GHostTransDisp> gHostTransDispList = gHostTransDispDAO.getGHostTransDispByGHostTrans(gHostTrans);
                 if(gHostTransDispList.isEmpty()) {  //non traceable receiver
                     gHostTransDispList = generateDispositionFromGHostTrans(gHostTrans);
                 }
                 for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
-                    JsonNode receiverOutJson = prepareGHostTransDispRequestBodyForReceiverOut(gHostTransDisp, gHostTransJSONObject);
-                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, gHostTransDisp.getDisposition());
+                    String disposition = gHostTransDisp.getDisposition();
+                    if("N".equals(disposition) && !createOperation) {
+                        continue;
+                    }
+                    if(createOperation) {
+                        receiverOutJson = prepareGHostTransDispRequestBodyForReceiverOut(gHostTransDisp, receiverOutJson);
+                    }
+
+                    updateReceiverOutQuantityInJSON((ObjectNode) receiverOutJson, gHostTrans, disposition);
                     logger.debug("Receiver Out Record :");
                     logger.debug(receiverOutJson.toString());
                     agentLog.addNextAgentLogSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
@@ -195,24 +202,27 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
     private String convertToKeyValuePair(String key, String value, boolean isString) {
         return "\""+key+"\"" + ":" + (isString? "\"" : "") + value + (isString? "\"" : "") + ",\n";
     }
-    private JsonNode prepareGHostTransRequestBodyForReceiverOut(GHostTrans gHostTrans) {
+    private JsonNode prepareGHostTransRequestBodyForReceiverOut(GHostTrans gHostTrans, boolean createOperation) {
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
-        gHostTransJSONObject.put("Order_Number" , convertToString(gHostTrans.getQaOrderNumber()));
-        gHostTransJSONObject.put("Warehouse" , convertToString(gHostTrans.getWarehouse()));
-        gHostTransJSONObject.put("DataAreaID" , convertToString(gHostTrans.getHostOrganization()));
-        gHostTransJSONObject.put("Line_Number" , convertToString(gHostTrans.getLineNumber() == null ? "" : gHostTrans.getLineNumber().toString()));
+        if(createOperation) {
+            gHostTransJSONObject.put("Order_Number" , convertToString(gHostTrans.getQaOrderNumber()));
+            gHostTransJSONObject.put("Warehouse" , convertToString(gHostTrans.getWarehouse()));
+            gHostTransJSONObject.put("DataAreaID" , convertToString(gHostTrans.getHostOrganization()));
+            gHostTransJSONObject.put("Line_Number" , convertToString(gHostTrans.getLineNumber() == null ? "" : gHostTrans.getLineNumber().toString()));
+            gHostTransJSONObject.put("Item_Number" , convertToString(gHostTrans.getPartNumber()));
+            gHostTransJSONObject.put("Location_MRB" , convertToString(gHostTrans.getLocationMrb()));
+            gHostTransJSONObject.put("QTY_Mrb", convertToString(BigDecimal.ZERO));
+        } else {
+            gHostTransJSONObject.put("Quality_Order", convertToString(gHostTrans.getInspId()));
+        }
         gHostTransJSONObject.put("Location_Accepted" , convertToString(gHostTrans.getLocationAccept()));
-        gHostTransJSONObject.put("Location_MRB" , convertToString(gHostTrans.getLocationMrb()));
         gHostTransJSONObject.put("Location_Rejected" , convertToString(gHostTrans.getLocationAccept()));
-        gHostTransJSONObject.put("Item_Number" , convertToString(gHostTrans.getPartNumber()));
         gHostTransJSONObject.put("Location_Scrap" , convertToString(gHostTrans.getLocationScrap()));
 
-
         //initially setting quantity to 0. quantity will be updated later.
-        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(convertToString(BigDecimal.ZERO)));
-        gHostTransJSONObject.put("QTY_REJECTED", convertToString(BigDecimal.ZERO));
-        gHostTransJSONObject.put("QTY_SCRAP", convertToString(BigDecimal.ZERO));
-        gHostTransJSONObject.put("QTY_MRB", convertToString(BigDecimal.ZERO));
+        gHostTransJSONObject.put("QTY_Accepted", convertToString(convertToString(BigDecimal.ZERO)));
+        gHostTransJSONObject.put("QTY_Rejected", convertToString(BigDecimal.ZERO));
+        gHostTransJSONObject.put("QTY_Scrap", convertToString(BigDecimal.ZERO));
 
         return gHostTransJSONObject;
     }
