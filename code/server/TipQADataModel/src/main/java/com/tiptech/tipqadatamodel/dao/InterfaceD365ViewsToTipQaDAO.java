@@ -197,38 +197,54 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkOrderRouteHeader;
     }
 
-    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, AgentInfoDTO agentInfo) {
-        StgBomUpper stgBomUpper = new StgBomUpper();
-
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setHostOrganization(bomUpperObject.get("MANUFACTUREDITEMNUMBER").asText());
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTCreatedDateTime_BOMVersion").asLong()));
-        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTModifiedDateTime_BOMVersion").asLong()));
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) throws ParseException {
+        stgBomUpper.generateDefaultValues(agentInfo);
+        // stgBomUpper.setAttachmentGrp(); //TODO: this is a required field, but api does not have anything for this
+        // stgBomUpper.setBomUpperId(bomUpperObject.get("BOMId").asLong()); // TODO: this is a numeric field, but api returns alphanumeric value
+        stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
+        stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
+        stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
+        stgBomUpper.setHostLastImportDate(getDateObjectFromHostRecord(bomUpperObject.get("TTCreatedDateTime_BOMVersion")));
+        stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_BOMVersion")));
         stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
 
         return stgBomUpper;
     }
 
-    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, AgentInfoDTO agentInfo) {
-        StgBomLower stgBomLower = new StgBomLower();
-
+    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, StgBomLower stgBomLower, AgentInfoDTO agentInfo, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
         stgBomLower.generateDefaultValues(agentInfo);
-
-        stgBomLower.setBomUpperId(bomLowerObject.get("BOMID").asLong());
-        stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LINECREATIONSEQUENCENUMBER").asDouble()));
-        stgBomLower.setLlPartNumber(bomLowerObject.get("ITEMNUMBER").asText());
-        stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("QUANTITY").asDouble()));
-        stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
-        stgBomLower.setTraceByLotCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
-        stgBomLower.setTraceByDateCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText()); // TODO: not sure
-        stgBomLower.setLlComponentType(bomLowerObject.get("LINETYPE").asText());
-        stgBomLower.setLlEffectStartDate(new Date(bomLowerObject.get("VALIDFROMDATE").asLong()));
-        stgBomLower.setLlEffectEndDate(new Date(bomLowerObject.get("VALIDTODATE").asLong()));
-        stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SOURCEBOMID").asText());
-        stgBomLower.setItemType(bomLowerObject.get("PRODUCTTYPE").asText());
-        stgBomLower.setStepOrder(bomLowerObject.get("ROUTEOPERATIONNUMBER").asLong());
+        // stgBomLower.setBomLowerId(); // TODO: required
+        // stgBomLower.setTraceByReceiverNumber();
+        // stgBomLower.setTraceByUid();
+        // stgBomLower.setTraceByHeatCode();
+        // stgBomLower.setTraceByShelfLife();
+        // stgBomLower.setTimeControlledItem();
+        // stgBomLower.setSoftwareRequired();
+        // stgBomLower.setItemType();
+        // stgBomLower.setSoftwareType();
+        // stgBomLower.setAttachmentGrp();
+        if(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3.equals(agentName)){
+            // stgBomLower.setBomUpperId(bomLowerObject.get("BOMId").asLong()); // TODO: bomId is string
+            stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LineCreationSequenceNumber").asDouble()));
+            stgBomLower.setLlPartNumber(bomLowerObject.get("ItemNumber").asText());
+            stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("Quantity").asDouble()));
+            stgBomLower.setLlComponentType(bomLowerObject.get("LineType").asText());
+            stgBomLower.setLlEffectStartDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidFromDate")));
+            stgBomLower.setLlEffectEndDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidToDate")));
+            stgBomLower.setStepOrder(bomLowerObject.get("RouteOperationNumber").asLong());
+        } else if(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2.equals(agentName)){
+            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setTraceByLotCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setTraceByDateCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setItemType(bomLowerObject.get("ProductType").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
+            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
+            stgBomLower.setTraceByLotCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
+            stgBomLower.setTraceByDateCode(bomLowerObject.get("InclExpectedDate").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS.equals(agentName)){
+            stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SourceBOMId").asText());
+        }
 
         return stgBomLower;
     }
