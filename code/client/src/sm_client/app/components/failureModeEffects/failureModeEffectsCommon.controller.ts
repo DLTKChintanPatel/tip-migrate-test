@@ -114,9 +114,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             this.handleRecordLockForSameUserOnNotificationArrived(data, "FME", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
@@ -380,7 +377,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "lockSN":       lockSn,
                 "moduleCode":   "FME"
             };
-            this.tipSharedService.angularDataService.unLockRecord(params, cleanup);
+            this.tipSharedService.angularDataService.unLockRecord(params, cleanup).subscribe();
             this.resetRecordLockInformation();
         }
     }

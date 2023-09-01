@@ -109,6 +109,7 @@ import {
     AssetNumberFindFormComponent, AssetNumberFindFormResponseType
 } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {FindFormAssetNumberRequestDTO} from "../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model";
+import { isNumericString } from "src/sm_client/app/utils/stringUtils";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -3481,7 +3482,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "dataSourceName":          "ncRecord",
             "bindValue":               "stepOrderSub",
             "ngClickEvent":            this.openStepOrderFindForm.bind(this),
-            "ngBlurEvent":             this.stepOrderModified.bind(this),
+            "ngBlurEvent":             this.subStepOrderModified.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
@@ -7699,6 +7700,74 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     stepOrderModified() {
-        this.getRouting().then(() => this.checkNcQuantity());
+        if(!this.ncRecord.stepOrder || !isNumericString(this.ncRecord.stepOrder)) {
+            return;
+        }
+
+        this.isValidStepOrder(false).then(isValid => {
+            if(isValid) {
+                this.getRouting().then(() => this.checkNcQuantity());
+            } else {
+                this.focusId = "stepOrder";
+                this.doFocus();
+            }
+        })
+    }
+
+    subStepOrderModified() {
+        if(!this.ncRecord.stepOrderSub || !isNumericString(this.ncRecord.stepOrderSub)) {
+            return;
+        }
+
+        this.isValidStepOrder(true).then(isValid => {
+            if(isValid) {
+                this.getRouting().then(() => this.checkNcQuantity());
+            } else {
+                this.focusId = "stepOrderSub";
+                this.doFocus();
+            }
+        })
+    }
+
+    isValidStepOrder(isSubStepOrder: boolean = false): Promise<boolean> {
+        if(!this.ncRecord.workOrder) {
+            let warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                return Promise.resolve(false);
+            })            
+        }
+
+        let params : GetGWorkOrderOperationStepsListRequestDTO = {
+            workOrder:             this.ncRecord.workOrder,
+            operationCode:         this.ncRecord.operationCode,
+            businessUnit:          this.userData.businessUnit,
+            fromWorkOrderHoldStep: false
+        };
+
+        return firstValueFrom(this.angularDataService.findWorkOrderOperationStepsListFormView(params)).then(data =>{
+            if (data?.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    return false;
+                })                
+            } else {
+                let code = null;
+                if(data?.operationCodeList.length > 0) {
+                    code = data.operationCodeList.find(oc => isSubStepOrder ? oc.stepOrderSub === +this.ncRecord.stepOrderSub : oc.stepOrder === +this.ncRecord.stepOrder);
+                }
+
+                if(code) {
+                    this.ncRecord.operationCode = code.operationCode;
+                    this.ncRecord.stepOrder = code.stepOrder;
+                    this.ncRecord.stepOrderSub = code.stepOrderSub;
+                    return true;
+                } else {
+                    let warningMessage = this.getVariMessage("NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP");
+                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return false;
+                    })                    
+                }
+            }
+        });
     }
 }

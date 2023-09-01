@@ -399,7 +399,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 "loginId":      this.userData.loginId,
                 "moduleCode":   "AM"
             };
-            this.auditProcessService.unlockAudit(params, false).subscribe();
+            this.auditProcessService.unlockAudit(params, false).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
     }

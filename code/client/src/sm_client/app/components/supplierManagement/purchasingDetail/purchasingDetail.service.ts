@@ -74,7 +74,7 @@ export class PurchasingDetailService {
     purchaseData: any;
     origPoLine: any;
     clauseValues: any[];
-    sortedFilteredGpoLineList: any[];
+    sortedFilteredGpoLineList: PurchasingDetailListResponseDTO[];
     currentPOLine: any;
     newRouteCode: any;
     newPlanningStatus: any; 
