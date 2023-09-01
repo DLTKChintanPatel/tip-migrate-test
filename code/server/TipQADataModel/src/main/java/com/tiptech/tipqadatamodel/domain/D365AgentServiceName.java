@@ -38,7 +38,7 @@ public class D365AgentServiceName {
     public String repairOrder = "etrepairorderSet";
 
     @JsonProperty("workCenter")
-    public String workCenter = "etworkcenterSet";
+    public String workCenter = "TTResources";
 
     @JsonProperty("routing")
     public String routing = "etrouteheaderSet";

@@ -36,7 +36,7 @@ public class InterfaceD365Service extends InterfaceERPService {
         return url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
     }
 
-    private String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
+    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
         D365AgentServiceName d365AgentServiceName = new D365AgentServiceName();
         String agentUrl = "";
         switch (agentName) {
@@ -68,7 +68,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.routing + "?sap-client=%SAP_CLIENT_ID%&$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
                 break;
             case WORK_CENTER:
-                agentUrl = d365AgentServiceName.workCenter + "?sap-client=%SAP_CLIENT_ID%&$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
+                agentUrl = "data/" + d365AgentServiceName.workCenter + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
                 break;
             case BOM:
                 agentUrl = d365AgentServiceName.bom + "?sap-client=%SAP_CLIENT_ID%&$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";

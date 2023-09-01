@@ -28,6 +28,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import static java.util.Objects.isNull;
@@ -36,6 +38,8 @@ import static java.util.Objects.isNull;
 public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
+    public SimpleDateFormat timeStampFormatterForHost = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
     public StgItemMaster populateItemMasterFromJSON(JsonNode itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
         StgItemMaster itemMaster = new StgItemMaster();
         populateDefaultValuesForItemMaster(itemMaster, agentInfo);
@@ -369,15 +373,26 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgPersonnel;
     }
 
-    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, AgentInfoDTO agentInfo) throws Exception {
-        StgWorkCenter stgWorkCenter = new StgWorkCenter();
+    private Date getDateObjectFromHostRecord(JsonNode nodeObj) throws ParseException {
+        Date date;
+        String dateTimeString = nodeObj.asText();
+        dateTimeString = dateTimeString.substring(0, dateTimeString.length()-1);
 
+        try {
+            date = timeStampFormatter.parse(dateTimeString);
+        } catch (Exception ex) {
+            date = timeStampFormatterForHost.parse(dateTimeString);
+        }
+        return date;
+    }
+
+    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter, AgentInfoDTO agentInfo) throws Exception {
         stgWorkCenter.generateDefaultValues(agentInfo);
-        stgWorkCenter.setWorkCenter(workCenterObject.get("WRKCTRID").asText());
-        stgWorkCenter.setWcDesc(workCenterObject.get("NAME").asText());
-        stgWorkCenter.setHostOrganization(workCenterObject.get("LEAGALENTITY").asText());
-        stgWorkCenter.setHostLastModifiedDate(new Date(workCenterObject.get("MODIFIED_DATE").asLong()));
-        stgWorkCenter.setHostLastImportDate(new Date(workCenterObject.get("CREATED_DATE").asLong()));
+        stgWorkCenter.setWorkCenter(workCenterObject.get("WrkCtrId").asText());
+        stgWorkCenter.setWcDesc(workCenterObject.get("Name").asText());
+        stgWorkCenter.setHostOrganization(workCenterObject.get("LegalEntity").asText());
+        stgWorkCenter.setHostLastModifiedDate(getDateObjectFromHostRecord(workCenterObject.get("ModifiDateTime")));
+//        stgWorkCenter.setHostLastImportDate(getDateObjectFromHostRecord(workCenterObject.get("CreatDateTime"))); // we are setting the current date in this field later
 
         return stgWorkCenter;
     }
