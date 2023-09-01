@@ -36,7 +36,7 @@ public class InterfaceD365Service extends InterfaceERPService {
         return url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
     }
 
-    private String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
+    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
         D365AgentServiceName d365AgentServiceName = new D365AgentServiceName();
         String agentUrl = "";
         switch (agentName) {
