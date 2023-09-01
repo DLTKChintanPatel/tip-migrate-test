@@ -1691,6 +1691,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             response = processOperation(interfaceAgentLogDTO);
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentOperation", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Operation", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -1699,53 +1701,57 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
+
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION", interfaceTimeZoneId);
+        Date lastRan = hostDateObj.getDateModified();
+        Date currentDate = null;
+        Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+        D365RestService restService = getD365RestService(agentInfo);
+        String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, lastRan, agentInfo);
 
         try {
-            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation filter 'companyID' is empty");
-                return false;
+            ArrayNode hostOperations = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
+            List<StgOperation> stgOperations = new ArrayList<>(hostOperations.size());
+            for (JsonNode operationJson : hostOperations) {
+                StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(
+                        operationJson,
+                        null,
+                        agentInfo
+                );
+                stgOperations.add(stgOperation);
             }
 
-            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
-            Date lastRan = hostDateObj.getDateModified();
-            Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
-            D365RestService restService = getD365RestService(agentInfo);
-            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, lastRan, agentInfo);
+            stgOperations.sort(this::compareStgOperationByHostLastModifiedDate);
 
-            try {
-                ArrayNode hostOperations = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
-                List<StgOperation> stgOperations = new ArrayList<>(hostOperations.size());
-                for (JsonNode operationJson : hostOperations) {
-                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(operationJson, null, agentInfo);
-                    stgOperations.add(stgOperation);
+            for (StgOperation stgOperation : stgOperations) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
                 }
-                stgOperations.sort((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate() , b.getHostLastModifiedDate()));
-                for (StgOperation stgOperation : stgOperations) {
-                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                        break;
-                    }
-                    stgOperation.generateDefaultValues(agentInfo);
-                    stgOperation.setHostLastImportDate(hostLastImportDate);
+                stgOperation.generateDefaultValues(agentInfo);
+                stgOperation.setHostLastImportDate(hostLastImportDate);
 
-                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationCode());
-                    response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
-                    if (stgOperation.getHostLastModifiedDate() != null) {
-                        currentDate = stgOperation.getHostLastModifiedDate();
-                    }
+                agentLog.addNextAgentLog(
+                        interfaceAgentLogDTO,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Operation record: " + stgOperation.getOperationCode()
+                );
+                response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+                if (stgOperation.getHostLastModifiedDate() != null) {
+                    currentDate = stgOperation.getHostLastModifiedDate();
                 }
-            }finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processOperation", interfaceAgentLogDTO);
         } finally {
-            completeAgentLogForAgent("Operation", interfaceAgentLogDTO);
+            interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
         }
         return response;
+    }
+
+    private int compareStgOperationByHostLastModifiedDate(StgOperation a, StgOperation b) {
+        return utilService.nullComparison(a.getHostLastModifiedDate() , b.getHostLastModifiedDate());
     }
 
     @Override

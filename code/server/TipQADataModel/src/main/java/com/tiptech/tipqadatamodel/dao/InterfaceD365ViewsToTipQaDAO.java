@@ -399,22 +399,21 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     public StgOperation populateOperationFromJSON(JsonNode operationObject, JsonNode ttQualityAssociationEntityJson, AgentInfoDTO agentInfo) throws Exception {
         StgOperation stgOperation = new StgOperation();
-
         stgOperation.setrStatus("A");
         stgOperation.setTransType("A");
         stgOperation.setHostMrpType(agentInfo.getMrpType());
         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
+        // stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); // TODO: This mapping does not make sense. The json has string.
         stgOperation.setHostOrganization((operationObject.get("dataAreaId")!=null) ? operationObject.get("dataAreaId").asText() : "");
-        stgOperation.setOperationCode((operationObject.get("OPERATIONID")!=null) ? operationObject.get("OPERATIONID").asText() : "");
-        stgOperation.setOperationDesc(operationObject.get("OPERATIONNAME").asText());
-        stgOperation.setStandardOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
-        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("Modified_Date").asLong())); //TODO
-        stgOperation.setHostLastImportDate(new Date(operationObject.get("Created_Date").asLong())); //TODO
-//        stgOperation.setOpControlInspection();//TODO: set using ttQualityAssociationEntityJson
-//        stgOperation.setOpControlManufacturing();
-//        stgOperation.setOpControlOsp();
-
+        stgOperation.setOperationCode((operationObject.get("OperationId")!=null) ? operationObject.get("OperationId").asText() : "");
+        stgOperation.setOperationDesc(operationObject.get("OperationName").asText());
+        // stgOperation.setStandardOperationId(operationObject.get("OperationId").asLong()); // TODO: This mapping does not make sense. The json has string.
+        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("TTModifiedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
+        stgOperation.setHostLastImportDate(new Date(operationObject.get("TTCreatedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
+        // TODO: set using ttQualityAssociationEntityJson
+        // stgOperation.setOpControlInspection();
+        // stgOperation.setOpControlManufacturing();
+        // stgOperation.setOpControlOsp();
         return stgOperation;
     }
 
