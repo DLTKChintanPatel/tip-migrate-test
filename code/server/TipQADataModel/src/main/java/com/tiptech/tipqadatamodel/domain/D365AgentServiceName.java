@@ -48,6 +48,14 @@ public class D365AgentServiceName {
 
     @JsonProperty("personnel")
     public String personnel = "eHRSet";
+    @JsonProperty("worker")
+    public String worker = "Workers";
+    @JsonProperty("userToPerson")
+    public String userToPerson = "PersonUsers";
+    @JsonProperty("userInformation")
+    public String userInformation = "SystemUsers";
+    @JsonProperty("employment")
+    public String employment = "EmploymentsV2";
 
     @JsonProperty("receiverOutCreate")
     public String receiverOutCreate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";

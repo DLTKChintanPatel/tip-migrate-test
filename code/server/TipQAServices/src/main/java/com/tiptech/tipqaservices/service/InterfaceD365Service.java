@@ -43,6 +43,18 @@ public class InterfaceD365Service extends InterfaceERPService {
             case PERSONNEL:
                 agentUrl = d365AgentServiceName.personnel + "?sap-client=%SAP_CLIENT_ID%&$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
                 break;
+            case WORKER:
+                agentUrl = "data/" + d365AgentServiceName.worker + "?cross-company=true&$filter=TTModifiedDateTime_HcmWorker gt %lastRanDate%Z";
+                break;
+            case USER_TO_PERSON:
+                agentUrl = "data/" + d365AgentServiceName.userToPerson + "?cross-company=true";
+                break;
+            case USER_INFORMATION:
+                agentUrl = "data/" + d365AgentServiceName.userInformation + "?cross-company=true";
+                break;
+            case EMPLOYMENT:
+                agentUrl = "data/" + d365AgentServiceName.employment + "?cross-company=true";
+                break;
             case ITEM_MASTER:
                 agentUrl = d365AgentServiceName.itemMaster + "?sap-client=%SAP_CLIENT_ID%&$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
                 break;
