@@ -26,7 +26,7 @@
                 </div>
                 <div class=" equal-margin has-feedback">
                     <label>{{vari[0].ROUTE_CODE }}</label>
-                    <input id='operationCodeDetails3' type="text" maxlength="32" [(ngModel)]="operationRecord.routeCode" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    <input id='operationCodeDetails3' type="text" maxlength="50" [(ngModel)]="operationRecord.routeCode" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                     [readonly]="screenIsViewOnly || isPlanApproved" (ngModelChange)="dataModified()"  capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:3')" />
                     <span (click)="!screenIsViewOnly && openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

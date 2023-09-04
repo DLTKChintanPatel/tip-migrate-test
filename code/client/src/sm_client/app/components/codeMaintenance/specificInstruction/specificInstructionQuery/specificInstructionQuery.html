@@ -20,7 +20,7 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ROUTE_CODE}}">{{vari[0].ROUTE_CODE}}</label>
-                <input id='specificInstructionQuery4' type="text" capitalize="true" maxlength="32" class="form-control" [(ngModel)]="domain.specificInstructionQuery.routeCode" name="routeCode" autocomplete="off"
+                <input id='specificInstructionQuery4' type="text" capitalize="true" maxlength="50" class="form-control" [(ngModel)]="domain.specificInstructionQuery.routeCode" name="routeCode" autocomplete="off"
                 (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:3')" >
                 <span (click)="openRouteCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
