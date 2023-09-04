@@ -5049,11 +5049,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.ncRecord && this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
             return true;
         }
-        let states = [ "NEW", "SPR", "WPD" ];
-        if (this.ncRecord && states.includes(this.ncRecord.ncStatus)) {
-            return true;
-        }
-
         return false;
     }
 
