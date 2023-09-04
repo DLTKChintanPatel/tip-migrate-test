@@ -71,7 +71,7 @@
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="routeCodeSn" type="string">
-      <column length="32" name="ROUTE_CODE_SN">
+      <column length="50" name="ROUTE_CODE_SN">
         <comment>Route Code: Alpha/numeric user-defined code for routings maintained within the SN module of TIPQA(TM).</comment>
       </column>
     </property>
