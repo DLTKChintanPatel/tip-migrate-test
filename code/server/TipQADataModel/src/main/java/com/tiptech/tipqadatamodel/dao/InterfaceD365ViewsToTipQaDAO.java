@@ -199,8 +199,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) throws ParseException {
         stgBomUpper.generateDefaultValues(agentInfo);
-        // stgBomUpper.setAttachmentGrp(); //TODO: this is a required field, but api does not have anything for this
-        // stgBomUpper.setBomUpperId(bomUpperObject.get("BOMId").asLong()); // TODO: this is a numeric field, but api returns alphanumeric value
+         stgBomUpper.setAttachmentGrp(0);
         stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
         stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
         stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
@@ -211,20 +210,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgBomUpper;
     }
 
-    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, StgBomLower stgBomLower, AgentInfoDTO agentInfo, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
-        stgBomLower.generateDefaultValues(agentInfo);
-        // stgBomLower.setBomLowerId(); // TODO: required
-        // stgBomLower.setTraceByReceiverNumber();
-        // stgBomLower.setTraceByUid();
-        // stgBomLower.setTraceByHeatCode();
-        // stgBomLower.setTraceByShelfLife();
-        // stgBomLower.setTimeControlledItem();
-        // stgBomLower.setSoftwareRequired();
-        // stgBomLower.setItemType();
-        // stgBomLower.setSoftwareType();
-        // stgBomLower.setAttachmentGrp();
+    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, StgBomLower stgBomLower, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
         if(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3.equals(agentName)){
-            // stgBomLower.setBomUpperId(bomLowerObject.get("BOMId").asLong()); // TODO: bomId is string
             stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LineCreationSequenceNumber").asDouble()));
             stgBomLower.setLlPartNumber(bomLowerObject.get("ItemNumber").asText());
             stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("Quantity").asDouble()));
@@ -238,8 +225,9 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgBomLower.setTraceByDateCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
             stgBomLower.setItemType(bomLowerObject.get("ProductType").asText());
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
-            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
-            stgBomLower.setTraceByLotCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
+            // TODO: these properties are already being fetched by ReleasedProductsV2 api, and same value
+            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("GroupName").asText());
+            stgBomLower.setTraceByLotCode(bomLowerObject.get("GroupName").asText());
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
             stgBomLower.setTraceByDateCode(bomLowerObject.get("InclExpectedDate").asText());
         } else if(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS.equals(agentName)){

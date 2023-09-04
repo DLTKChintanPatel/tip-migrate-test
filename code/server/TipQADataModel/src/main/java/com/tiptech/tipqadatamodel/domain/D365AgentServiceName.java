@@ -43,6 +43,9 @@ public class D365AgentServiceName {
     @JsonProperty("TTTrackingNumberGroupEntity")
     public String TTTrackingNumberGroupEntity = "TrackingNumberGroups";
 
+    @JsonProperty("TTTrackingDimensionGroups")
+    public String TTTrackingDimensionGroups = "TTTrackingDimensionGroups";
+
     @JsonProperty("project")
     public String project = "TTProjectsEntity";
 
