@@ -1,27 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
-import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
-import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -415,6 +395,16 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         // stgOperation.setOpControlManufacturing();
         // stgOperation.setOpControlOsp();
         return stgOperation;
+    }
+
+    public StgPersonnel populatePersonnelFromJSON (AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation, JsonNode employment) {
+        // TODO: 04 Sept 2023 populatePersonnelFromJSON
+        return new StgPersonnel();
+    }
+
+    public StgPersonnelBum populatePersonnelBumFromJSON (AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation) {
+        // TODO: 04 Sept 2023 populatePersonnelBumFromJSON
+        return new StgPersonnelBum();
     }
 
     public StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) {
