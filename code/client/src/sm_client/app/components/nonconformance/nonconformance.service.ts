@@ -170,7 +170,7 @@ export class NonconformanceService {
     }
 
     unlockNc(request: NonconformanceGetRequestDTO, cleanUp: boolean) {
-        this.angularDataService.unlockNc(request, cleanUp);
+        return this.angularDataService.unlockNc(request, cleanUp).pipe(map(result => result.body));
     }
 
     splitNcTraceable(request: NonconformSplitTraceRequestDTO) {

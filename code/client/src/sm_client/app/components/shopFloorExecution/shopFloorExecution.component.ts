@@ -1055,9 +1055,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.handleRecordLockForSameUserOnNotificationArrived(data, "SNB", {
                     "showPromptIfLockedInOtherSession": true,
                     "messageDialogBoxService":          this.messageDialogBoxService,
-                    "handleLockInSameSession":        () => {
-                        this.updateBatchLockStatus(data.lockSn, false);
-                    },
                     "handleLockInOtherSession":() => {
                         this.handleLockedBatch();
                     },
