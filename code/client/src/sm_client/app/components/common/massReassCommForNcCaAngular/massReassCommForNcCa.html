@@ -133,6 +133,38 @@
     </div>
 </div>
 
+<div class="modal" #validationReport tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 830px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{validationReportHeader}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    {{validationReporTitle}}
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid
+                            [gridContainer]="validationReportGridContainer"
+                            [gridConfig]="validationReportGridConfig"
+                            [results]="validationReportGridData">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='ncListButton11' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}" (click)="validationReportOkClicked()">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].OK}}</div>
+                </button>
+                <button id='ncListButton12' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].CANCEL}}" (click)="closeMassReassCommModal()">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tip-reassignee-find-form 
     [lang]="lang"
     [parentScope]="thisScope"

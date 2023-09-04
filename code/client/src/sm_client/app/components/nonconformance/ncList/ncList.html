@@ -10,6 +10,8 @@
                     <button id='ncListButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="unReleaseDisabled()" (click)="unReleaseSelected()">{{vari[0].UNRELEASE}}</button>
                     <button id='ncListButton5' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="createNcRecCopyAllowed()" (click)="createNcRecCopy()" [disabled]="!domain.userHasEditAccess|| !domain.relatedNcTypeAllowsEdit" >{{vari[0].COPY_NC}}</button>
                     <button id='ncListButton6' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massCommentsReassignEnable() || !domain.userHasEditAccess" (click)="openMassCommentReass()" >{{vari[0].MASS_COMMENTS_REASSIGN}}</button>
+                    <button id='ncListButton9' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massProcessEnable() || !domain.userHasEditAccess" (click)="openMassCommentReass('process')" >{{vari[0].MASS_PROCESS_FROM_NEW_OR_WCL}}</button>
+                    <button id='ncListButton10' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massReverseEnable() || !domain.userHasEditAccess" (click)="openMassCommentReass('reverse')" >{{vari[0].MASS_REVERSE_TO_NEW}}</button>
                 </div>
             </div>
             <div [hidden]="domain.isShopFloorNc">
@@ -171,7 +173,7 @@
 
 <tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" (onCancelClicked)="loginIdFindFormGridClickCancel()"></tip-login-id-find-form>
 
-<tip-mass-reass-comm-for-nc-ca [lang]="vari[0]" (onCancelClicked)="cancelMassReassComm()"
+<tip-mass-reass-comm-for-nc-ca [lang]="vari[0]" (onOkClicked)="massReassCommOkCliked()" (onCancelClicked)="cancelMassReassComm()"
  *ngIf="massReassCommForNcCa.componentLoaded"></tip-mass-reass-comm-for-nc-ca>
 
  <tip-copy-multi-nc-form [lang]="vari[0]" [parentScope]="currentScope" *ngIf="copyMultiNcForm.componentLoaded"></tip-copy-multi-nc-form>

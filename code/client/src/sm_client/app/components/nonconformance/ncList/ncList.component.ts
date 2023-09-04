@@ -904,7 +904,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-    openMassCommentReass(): void {
+    openMassCommentReass(additionalAction?: string): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let allSelectRows = this.ncListGrid.getGridInstance().getSelectedRowsData();
             let selectRows = this.arrayUnique(allSelectRows);
@@ -935,7 +935,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.paramsForRecLock.recordLokingList = recListForLockingRecord;
                 this.ncListService.massLockRecords(this.paramsForRecLock);
                 this.massReassCommForNcCa.loadComponent().then(element => {
-                    element.openMassReassCommForNcCa("NC", selectedRowData);
+                    element.openMassReassCommForNcCa("NC", selectedRowData, additionalAction);
                 });
             }
         }, 0);
@@ -943,6 +943,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     arrayUnique(arr: any[]): any[] {
         return arr.filter((item, index) => arr.indexOf(item) >= index);
+    }
+
+    massReassCommOkCliked() {
+        this.refreshData();
     }
 
     cancelMassReassComm() {
@@ -1120,5 +1124,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
         this.ncListGrid.getGridInstance().refresh();
+    }
+
+    massProcessEnable(): boolean {
+        return true;
+    }
+
+    massReverseEnable(): boolean {
+        return true;
     }
 }

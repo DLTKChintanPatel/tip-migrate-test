@@ -2,6 +2,7 @@
 
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import { map } from 'rxjs/operators'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -14,9 +15,13 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { makeModalResizableAndDraggable, showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { Enums } from '../enums-angular';
+import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { ReassigneeFindFormComponent, ReassignParams } from '../findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroup.model';
+import { MassReassignCommNcCaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massReassignCommNcCaRequestDTO.model';
+import { ValidationReportDTO } from 'src/sm_client/app/common/dataservice/dto/validationReportDTO.model';
+import { EditingStartEvent } from 'devextreme/ui/data_grid';
+import { MassReassCommNcCaRequestObj } from 'src/sm_client/app/common/dataservice/dto/massReassCommNcCaRequestObj.model';
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',
@@ -24,6 +29,7 @@ import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGr
   })
 export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
+    @Output() onOkClicked = new EventEmitter<any[]>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
     angularDataService: AngularDataService;
@@ -54,6 +60,14 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     fromModuleScreen: string;
     appGroup: GApprGroups;
     assigneeRowData: any;
+    isMassProcessing: boolean;
+    isMassReversing: boolean;
+    validationReportGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    validationReportHeader: string;
+    validationReporTitle: string;
+    validationReportGridConfig: TipGridConfig<ExtendedValidationReportDTO>;
+    validationReportGridData: ExtendedValidationReportDTO[];
+    @ViewChild('validationReport') validationReport: ElementRef;
     @ViewChild('massReassCommModal') massReassCommModal: ElementRef;
     @ViewChild('approvalLoginIds') approvalLoginIds: ElementRef;
     @ViewChild('documentsListGrid') documentsListGrid: GridComponent;
@@ -86,7 +100,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.setEditorConfigForHist();
         let ids = [
             this.massReassCommModal.nativeElement,
-            this.approvalLoginIds.nativeElement
+            this.approvalLoginIds.nativeElement,
+            this.validationReport.nativeElement
         ]
         for (let id of ids) {
             makeModalResizableAndDraggable(id);
@@ -95,7 +110,10 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
 
     initialize() {
         this.documentsListGridConfig = this.getDocumentsListGridConfig();
-        this.massCommentHeader = this.moduleType === "NC" ? this.lang.NC_MASS_COMMENT_REASSIGN : this.lang.CA_MASS_COMMENT_REASSIGN;
+        this.massCommentHeader = this.moduleType === "NC" ? 
+                                    this.isMassProcessing ? this.lang.NC_MASS_PROCESS_REASSIGN :
+                                    this.isMassReversing ? this.lang.NC_MASS_REVERSE_REASSIGN :
+                                    this.lang.NC_MASS_COMMENT_REASSIGN : this.lang.CA_MASS_COMMENT_REASSIGN;
         this.moduleDescLable = this.moduleType === "NC" ? this.lang.NC_DESC : this.lang.CA_DESC;
         this.defaultAllAssignedToLbl = this.lang.DEFAULT_ALL_ASSIGNED_TO;
         this.clearCommentLbl = this.lang.CLEAR_COMMENT;
@@ -103,6 +121,11 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.descText = "";
         this.defaultAssignedTo = "";
         this.tagType = "I";
+        this.validationReportHeader = this.isMassProcessing ? this.lang.MASS_PROCESS_VALIDATION_REPORT : this.lang.MASS_REVERSE_VALIDATION_REPORT;
+        this.validationReporTitle = this.isMassProcessing ? this.lang.MULTIPLE_NC_NOT_PROCESSED : this.lang.MULTIPLE_NC_NOT_REVERSED;
+        this.validationReportGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_VALIDATION_REPORT_GRID_CONTAINER;
+        this.validationReportGridConfig = this.getValidationReportGridConfig();
+        this.validationReportGridData = [];
     }
 
     assignDeafultValueToRecords() {
@@ -248,14 +271,17 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.isFromDefault = false;
     }
 
-    performMassUpdate() {
-        let params = {
-            "moduleDescText":     this.descText,
-            "actionHistText":     this.actionHistText,
-            "recordsToBeUpdated": this.documentsListData,
-            "moduleType":         this.moduleType,
-            "tagType":            this.tagType,
-            "businessUnit":       this.userData.businessUnit
+    performMassUpdate(recordsToBeUpdated?: MassReassCommNcCaRequestObj[]) {
+        let params: MassReassignCommNcCaRequestDTO = {
+            "moduleDescText":         this.descText,
+            "actionHistText":         this.actionHistText,
+            "recordsToBeUpdated":     lodash.size(recordsToBeUpdated) ? recordsToBeUpdated : this.documentsListData,
+            "moduleType":             this.moduleType,
+            "tagType":                this.tagType,
+            "businessUnit":           this.userData.businessUnit,
+            "isMassProcessing":       this.isMassProcessing,
+            "isMassReversing":        this.isMassReversing,
+            "isFromValidationReport": lodash.size(recordsToBeUpdated) > 0,
         };
 
         this.angularDataService.perfromNcMassReassCommUpdate(params)
@@ -265,13 +291,20 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.isSuccessful) {
-                    hideModal(this.massReassCommModal.nativeElement);
-                    this.warningMessage = this.lang.MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (lodash.size(data.validationReportList)) {
+                    this.validationReportGridData = data.validationReportList;
+                    this.validationReportGridData.forEach(record => record.continue = false);
+                    showModal(this.validationReport.nativeElement);
+                } else if (data.isSuccessful) {
+                    this.closeMassReassCommModal();
                 }
             }
         });
+    }
+
+    closeMassReassCommModal(): void {
+        hideModal(this.massReassCommModal.nativeElement);
+        this.onOkClicked.emit();
     }
 
     cancelMassReassComm() {
@@ -466,10 +499,82 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         setHtmlConfigToComponent(this.actionHistTextEditorComponent, editorConfig);
     }
 
-    openMassReassCommForNcCa(moduleType, selectedRecs) {
+    getValidationReportGridConfig(): TipGridConfig<ExtendedValidationReportDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.validationReportGridContainer);
+        gridConfig.columns = this.getValidationReportGridColumns(this.lang);
+        gridConfig.editing = {
+            "mode":          "cell",
+            "allowUpdating": true
+        };
+        gridConfig.selection = {
+            "mode": "none"
+        };
+        gridConfig.onEditingStart = (e: EditingStartEvent<ExtendedValidationReportDTO, ExtendedValidationReportDTO>) => {
+            $log.info('onEditingStart', e);
+            if (!e.data.takeConfirmation) {
+                e.cancel = true;
+            }
+        };
+        return gridConfig;
+    }
+
+    getValidationReportGridColumns(lang: Map<String, String>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                'alignment':    'center',
+                'dataField':    'ncNumber',
+                'caption':      lang['NC_NUMBER'],
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'message',
+                "caption":      lang['ERROR_MSG'],
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'continue',
+                "caption":      lang['CONTINUE_QUESTION_MARK'],
+                "allowEditing": true,
+                "dataType":     'boolean'
+            }
+        ];
+        return columns;
+    }
+
+    validationReportOkClicked(): void {
+        let recordsToBeUpdated: MassReassCommNcCaRequestObj[] = [];
+        this.validationReportGridData.forEach(row => {
+            if (row.continue) {
+                let index: number = recordsToBeUpdated.findIndex(record => record.ncNumber == row.ncNumber);
+                if (index == -1) {
+                    recordsToBeUpdated.push(this.documentsListData.find(record => record.ncNumber == row.ncNumber));
+                }
+            } else {
+                let index: number = recordsToBeUpdated.findIndex(record => record.ncNumber == row.ncNumber);
+                if (index != -1) {
+                    recordsToBeUpdated.splice(index, 1);
+                }
+            }
+        });
+        if (lodash.size(recordsToBeUpdated)) {
+            this.performMassUpdate(recordsToBeUpdated);
+        } else {
+            this.closeMassReassCommModal();
+        }
+    }
+
+    openMassReassCommForNcCa(moduleType, selectedRecs, additionalAction?: string): void {
         showModal(this.massReassCommModal.nativeElement);
         this.moduleType = moduleType;
         this.documentsListData = selectedRecs || [];
+        this.isMassProcessing = additionalAction == "process";
+        this.isMassReversing = additionalAction == "reverse";
         this.initialize();
     }
+}
+
+export interface ExtendedValidationReportDTO extends ValidationReportDTO {
+    continue?: boolean;
 }

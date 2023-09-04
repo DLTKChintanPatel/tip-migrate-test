@@ -2775,7 +2775,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     
     // Pass Or Fail Code Relation Grid 
     AM_TYPE_TO_PASS_OR_FAIL_CODE_REL_GRID_CONTAINER = 'amTypeToPassOrFailCodeRelGridContainer',
-    AM_TYPE_TO_PASS_OR_FAIL_CODE_REL_GRID_GENERIC_NAME = 'amTypeToPassOrFailCodeRelGridGenericName'
+    AM_TYPE_TO_PASS_OR_FAIL_CODE_REL_GRID_GENERIC_NAME = 'amTypeToPassOrFailCodeRelGridGenericName',
+
+  // Mass Process and Mass Reverse Validation Report Grid
+  MASS_VALIDATION_REPORT_GRID_CONTAINER = "massValidationReportGridContainer",
     
 }
 
