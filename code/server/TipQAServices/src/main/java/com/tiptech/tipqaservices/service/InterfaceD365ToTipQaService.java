@@ -1638,7 +1638,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
-                stgPersonnelBum.generateDefaultValues(agentInfo);
                 response = stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
                 agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Personnel Bum record: " + stgPersonnelBum.getPersonnelBumId());
             }

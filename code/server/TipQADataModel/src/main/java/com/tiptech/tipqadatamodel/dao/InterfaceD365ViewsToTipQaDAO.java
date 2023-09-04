@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Optional;
 
 import static java.util.Objects.isNull;
 
@@ -397,14 +398,25 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgOperation;
     }
 
+    private static String extractText(JsonNode jsonNode, String filedName, String defaultValue) {
+        return Optional.ofNullable(jsonNode)
+                       .map(node -> node.get(filedName))
+                       .map(JsonNode::asText)
+                       .orElse(defaultValue);
+    }
+
     public StgPersonnel populatePersonnelFromJSON (AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation, JsonNode employment) {
         // TODO: 04 Sept 2023 populatePersonnelFromJSON
         return new StgPersonnel();
     }
 
     public StgPersonnelBum populatePersonnelBumFromJSON (AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation) {
-        // TODO: 04 Sept 2023 populatePersonnelBumFromJSON
-        return new StgPersonnelBum();
+        StgPersonnelBum stgPersonnelBum = new StgPersonnelBum();
+        stgPersonnelBum.generateDefaultValues(agentInfo);
+        stgPersonnelBum.setLoginid(extractText(userInformation, "Alias", null));
+        stgPersonnelBum.setPersonnelTitle(extractText(worker, "PersonalTitle", null));
+        stgPersonnelBum.setPersonnelId(extractText(worker, "PersonnelNumber", null));
+        return stgPersonnelBum;
     }
 
     public StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) {
