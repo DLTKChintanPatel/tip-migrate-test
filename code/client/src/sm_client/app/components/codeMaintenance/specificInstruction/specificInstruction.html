@@ -123,7 +123,7 @@
                 </div>
                 <div class="equal-margin has-feedback" >
                     <label>{{ vari[0].ROUTE_CODE}}</label>
-                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" (ngModelChange)="domain.dataModified()" capitalize="true"
+                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="50" (ngModelChange)="domain.dataModified()" capitalize="true"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:12')" >
