@@ -81,7 +81,7 @@ documentReversalAskComments: boolean;
 documentReversalCommentModel: string;
 documentEditClosedCommentModel: string;
 documentReversalWarning: string;
-useOfMeasure:any = true;
+deltekUnitOfMeasure:boolean = true;
 @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
@@ -245,6 +245,8 @@ getDeltekAgentOptionInfo() {
         } else {
             let agentInfo = data.agentInfoList;
             let receiverAgent = agentInfo.filter(item =>  item.agentType == "Receiver");
+            let optionsKey = 'TDeltekToQAOptions.Data';
+            this.deltekUnitOfMeasure = receiverAgent[0].interfaceOptions[optionsKey].UnitOfMeasureControl
         }
     });
 }

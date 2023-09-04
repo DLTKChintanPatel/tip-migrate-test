@@ -212,7 +212,7 @@ export class ReceivingInspectionService {
     }
 
     getAgentInfo(params: AgentsInfoRequestDTO) {
-        return this.angularDataService.getAgentInfo(params).pipe(map(response => response.body));
+        return this.angularDataService.getAgentsInfo(params).pipe(map(response => response.body));
     }
 
 
