@@ -310,6 +310,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.previousStateName = this.tipSharedService.stateInfoService.getPreviousState();

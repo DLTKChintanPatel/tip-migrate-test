@@ -111,6 +111,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.siState = this.domain.getSiStateData();
