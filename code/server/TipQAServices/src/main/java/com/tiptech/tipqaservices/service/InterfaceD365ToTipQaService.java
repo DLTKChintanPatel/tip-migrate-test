@@ -1562,7 +1562,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             ArrayNode userToPersonList = getHostRecords(restService, userToPersonUrl, interfaceAgentLogDTO);
             Map<String, JsonNode> userToPersonByNameAlias =
                     StreamSupport.stream(userToPersonList.spliterator(), false)
-                                 .filter(userToPerson -> userToPerson.get("PersonNameAlias") == null)
+                                 .filter(userToPerson -> userToPerson.get("PersonNameAlias") != null)
                                  .collect(Collectors.toMap(
                                          userToPerson -> userToPerson.get("PersonNameAlias").asText(),
                                          Function.identity(),
@@ -1572,7 +1572,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             ArrayNode userInformationList = getHostRecords(restService, userInformationUrl, interfaceAgentLogDTO);
             Map<String, JsonNode> userInformationByUserId =
                     StreamSupport.stream(userInformationList.spliterator(), false)
-                                 .filter(userInformation -> userInformation.get("UserID") == null)
+                                 .filter(userInformation -> userInformation.get("UserID") != null)
                                  .collect(Collectors.toMap(
                                          userInformation -> userInformation.get("UserID").asText(),
                                          Function.identity(),
@@ -1582,7 +1582,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             ArrayNode employmentList = getHostRecords(restService, employmentUrl, interfaceAgentLogDTO);
             Map<String, JsonNode> employmentByPersonnelNumber =
                     StreamSupport.stream(employmentList.spliterator(), false)
-                                 .filter(employment -> employment.get("PersonnelNumber") == null)
+                                 .filter(employment -> employment.get("PersonnelNumber") != null)
                                  .collect(Collectors.toMap(
                                          employment -> employment.get("PersonnelNumber").asText(),
                                          Function.identity(),
