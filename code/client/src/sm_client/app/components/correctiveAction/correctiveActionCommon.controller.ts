@@ -1598,6 +1598,15 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.domain.clearPreviousStateData();
     }
 
+    refreshAndRepaintGrid(gridComponent: GridComponent): void{
+        if(gridComponent && gridComponent.getGridInstance()){
+            let gridInstance = gridComponent.getGridInstance();
+            gridInstance.refresh();
+            gridInstance.repaint();
+        }
+		
+    }
+
     // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
     //     $log.info( "cleanup eventType =" + eventType );
     //     var doLogout = true;

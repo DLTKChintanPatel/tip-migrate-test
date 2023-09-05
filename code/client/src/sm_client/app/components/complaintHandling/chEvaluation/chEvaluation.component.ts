@@ -185,6 +185,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.previousStateName = this.tipSharedService.stateInfoService.getPreviousState();
@@ -928,6 +929,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( ): void {
         if (this.chTypeDomain && !this.chTypeDomain.isScreenReadOnly) {
+            this.updateCustomElementValidations();
             this.chTypeObject.complaintValidate = this.lookUpUIElementById.get("complaintCode").validationType;
             this.chTypeObject.forceCostWorkType = this.lookUpUIElementById.get("costWorkType").forceRequired ? "T" : "F";
             this.chTypeObject.reqDefectCode = this.lookUpUIElementById.get("defectCode").forceRequired ? "T" : "F";
