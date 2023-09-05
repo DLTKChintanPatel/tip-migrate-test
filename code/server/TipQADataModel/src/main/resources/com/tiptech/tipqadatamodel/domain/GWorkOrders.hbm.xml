@@ -62,7 +62,7 @@
             </column>
         </property>
         <property name="templateRouteCodeUsed" type="string">
-            <column length="32" name="TEMPLATE_ROUTE_CODE_USED"/>
+            <column length="50" name="TEMPLATE_ROUTE_CODE_USED"/>
         </property>
         <property name="templateRouteRevUsed" type="java.lang.Long">
             <column name="TEMPLATE_ROUTE_REV_USED" precision="10" scale="0"/>
