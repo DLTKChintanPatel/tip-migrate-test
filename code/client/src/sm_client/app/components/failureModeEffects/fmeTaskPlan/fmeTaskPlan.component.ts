@@ -1259,4 +1259,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
 
     }
+
+    taskPlanDrilldownAssignedTo(drilldownValue: string): void {
+        this.viewInfoDrilldown(drilldownValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
 }

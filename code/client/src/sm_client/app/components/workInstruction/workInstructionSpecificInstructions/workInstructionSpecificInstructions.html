@@ -78,7 +78,7 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback" >
                     <label >{{ vari[0].ROUTE_CODE}}</label>
-                    <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="32" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" capitalize="true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.routeCode" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:7')">
+                    <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="50" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" capitalize="true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.routeCode" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:7')">
                     <span (click)="openRouteCodeFindForm()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

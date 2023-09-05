@@ -976,6 +976,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	updateTaskPlanText(): void {
+		this.refreshAndRepaintGrid(this.caTaskPlanGrid);
 		if (this.domain.lockedSn != this.caRecord.casn) {
 			this.lockCa(this.caRecord.casn);
 		}
