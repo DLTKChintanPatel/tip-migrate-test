@@ -129,7 +129,7 @@
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="taskPlanDrilldownAssignedTo(options.value)"></i>
         <i *ngIf="!isScreenReadOnly() && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openPersonApprovalGroupModal(options.rowIndex)">
         </i>
