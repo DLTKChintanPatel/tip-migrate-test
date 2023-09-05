@@ -10,12 +10,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
-import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.*;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
@@ -25,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.text.ParseException;
 import java.util.*;
 import java.util.function.Function;
@@ -65,6 +61,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     @Autowired
     StgWorkCenterDAO stgWorkCenterDAO;
 
+    @Autowired
+    private StgWorkOrderDAO stgWorkOrderDAO;
+    
     @Autowired
     UtilService utilService;
 
@@ -137,10 +136,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-    @Override
-    public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-        return processAgentWorkOrderPriorToSnAssign(interfaceAgentLogDTO, true);
-    }
+//    @Override
+//    public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
+//        return processAgentWorkOrderPriorToSnAssign(interfaceAgentLogDTO, true);
+//    }
 
     private Boolean processAgentWorkOrderPriorToSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO, Boolean isFromWOrkOrder) throws Exception {
         Boolean response;
@@ -1483,6 +1482,18 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return comparator;
     }
 
+    private Comparator<StgWorkOrder> compareFunctionForWorkOrder() {
+        Comparator<StgWorkOrder> comparator = new Comparator<StgWorkOrder>() {
+            @Override
+            public int compare(StgWorkOrder appr1, StgWorkOrder appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate() , appr2.getHostLastModifiedDate());
+                return comparison;
+            }
+        };
+
+        return comparator;
+    }
+
     @Override
     public Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
@@ -1945,5 +1956,232 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return (currentDate == null || hostRecordDate.before(currentDate)) ? hostRecordDate : currentDate;
     }
 
+    @Override
+    Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        int totalProcessedSn = 0;
+        try {
+            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+//            if(isNullorEmpty(d365ToQAOptions.workOrderAllowablePlants)) {
+//                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                        "Work Order Error: 'Plant Code' is empty");
+//                return false;
+//            }
+//            if(isNullorEmpty(d365ToQAOptions.workOrderOrderTypes)) {
+//                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                        "Work Order Error: 'Work Order Type' is empty");
+//                return false;
+//            }
+//            String[] plantCodes = d365ToQAOptions.workOrderAllowablePlants.split(";");
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            D365RestService restService = getD365RestService(agentInfo);
+            String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, lastRan, agentInfo);
+            String releaseProductsUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASE_PRODUCTS, lastRan, agentInfo);
+            String tTProductionOrderAttachmentUrl   = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_ATTACHMENT, lastRan, agentInfo);
+            String tTProductionCostEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY, lastRan, agentInfo);
+
+            productionOrdersUrl = addWareHouseFilter(d365ToQAOptions, productionOrdersUrl, "ProductionWarehouseId");
+
+
+            //int numberOfWORecInsertedOnStgTbl = 0;
+            try {
+                ArrayNode productionOrders = getHostRecords(restService, productionOrdersUrl, logDTO);
+                ArrayNode releaseProducts = getHostRecords(restService, releaseProductsUrl, logDTO);
+                ArrayNode tTProductionOrderAttachments = getHostRecords(restService, tTProductionOrderAttachmentUrl, logDTO);
+                ArrayNode tTProductionCostEntities = getHostRecords(restService, tTProductionCostEntityUrl, logDTO);
+                Map<String, StgWorkOrder> hostWorkOrderList = new HashMap<>();
+                Map<String, StgWorkOrder> hostWorkOrderItemNumberMap = new HashMap<>();
+
+                for (JsonNode productionOrder : productionOrders) {
+                    String productionOrderNumber = productionOrder.get("ProductionOrderNumber").asText();
+                    if (!hostWorkOrderList.containsKey(productionOrderNumber)) {
+                        StgWorkOrder stgWorkOrder = new StgWorkOrder();
+                        hostWorkOrderList.put(productionOrderNumber, stgWorkOrder);
+                    }
+                    StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(productionOrder, hostWorkOrderList.get(productionOrderNumber),
+                            EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS);
+
+                    hostWorkOrderList.put(productionOrderNumber, stgWorkOrder);
+                    if (!isNullorEmpty(stgWorkOrder.getPartNumber())) {
+                        hostWorkOrderItemNumberMap.put(stgWorkOrder.getPartNumber(), stgWorkOrder);
+                    }
+                }
+
+                for (JsonNode tTProductionOrderAttachment : tTProductionOrderAttachments) {
+                    String productionOrderNumber = tTProductionOrderAttachment.get("ProdId").asText();
+                    if (!hostWorkOrderList.containsKey(productionOrderNumber)) {
+                        continue;
+                    }
+
+                    StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(tTProductionOrderAttachment, hostWorkOrderList.get(productionOrderNumber),
+                            EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_ATTACHMENT);
+
+                    hostWorkOrderList.put(productionOrderNumber, stgWorkOrder);
+                    if (!isNullorEmpty(stgWorkOrder.getPartNumber())) {
+                        hostWorkOrderItemNumberMap.put(stgWorkOrder.getPartNumber(), stgWorkOrder);
+                    }
+                }
+
+                for (JsonNode tTProductionCostEntity : tTProductionCostEntities) {
+                    String productionOrderNumber = tTProductionCostEntity.get("TransRefId").asText();
+                    if (!hostWorkOrderList.containsKey(productionOrderNumber)) {
+                        continue;
+                    }
+
+                    StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(tTProductionCostEntity, hostWorkOrderList.get(productionOrderNumber),
+                            EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY);
+
+                    hostWorkOrderList.put(productionOrderNumber, stgWorkOrder);
+                    if (!isNullorEmpty(stgWorkOrder.getPartNumber())) {
+                        hostWorkOrderItemNumberMap.put(stgWorkOrder.getPartNumber(), stgWorkOrder);
+                    }
+                }
+
+                for (JsonNode releaseProduct : releaseProducts) {
+                    String itemNumber = releaseProduct.get("ItemNumber").asText();
+                    if (!hostWorkOrderItemNumberMap.containsKey(itemNumber)) {
+                        continue;
+                    }
+
+                    StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(releaseProduct, hostWorkOrderItemNumberMap.get(itemNumber),
+                            EnumTypes.D365_AGENT_TABLE.RELEASE_PRODUCTS);
+
+                    hostWorkOrderList.put(stgWorkOrder.getWorkOrder(), stgWorkOrder);
+                    if (!isNullorEmpty(stgWorkOrder.getPartNumber())) {
+                        hostWorkOrderItemNumberMap.put(stgWorkOrder.getPartNumber(), stgWorkOrder);
+                    }
+                }
+
+
+                List<StgWorkOrder> sortedHostWorkOrderList =
+                        hostWorkOrderList.entrySet().stream()
+                                .sorted(Map.Entry.comparingByValue(compareFunctionForWorkOrder()))
+                                .map(item->item.getValue()).collect(Collectors.toList());
+
+                for(StgWorkOrder stgWorkOrder: sortedHostWorkOrderList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
+                    stgWorkOrder.generateDefaultValues(agentInfo);
+                    stgWorkOrder.setWorkOrderType("P");
+                    response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logDTO.getLogs());
+
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Work Order record: " + stgWorkOrder.getWorkOrder());
+
+
+                    Date hostRecordDate = stgWorkOrder.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+//
+//
+//
+//
+//
+//
+//                Date maxDateForCurrentPlantCode = null;
+//
+//                maxDateForCurrentPlantCode = lastRan;
+//                String url = originalUrl.replace("%plantCode%", plantCode);
+//                ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
+//                List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
+//                for(JsonNode workOrderObject : hostWorkOrderList) {
+//                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+//                        break;
+//                    }
+//                    StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(workOrderObject, agentInfo);
+//                    stgWorkOrder.setHostOrganization(plantCode);
+//                    stgWorkOrder.setHostLastImportDate(hostLastImportDate);
+//
+//                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                            "Work Order record: " + stgWorkOrder.getWorkOrder() + "; Plant Code : " + plantCode);
+//
+//                    response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logDTO.getLogs());
+//
+//                    ArrayNode snAssignList = (ArrayNode) workOrderObject.get("NavWOAssociation").get("results");
+//                    processSubAgentSnAssign(snAssignList, stgWorkOrder, logDTO);
+//
+//                    if(d365ToQAOptions.activateWOCustomer != null && d365ToQAOptions.activateWOCustomer) {
+//                        processSubAgentWorkOrderCustomer(workOrderObject, stgWorkOrder, logDTO);
+//                    }
+//                    Date hostRecordDate = stgWorkOrder.getHostLastModifiedDate();
+//                    if (hostRecordDate != null) {
+//                        maxDateForCurrentPlantCode = hostRecordDate;
+//                    }
+//                    numberOfWORecInsertedOnStgTbl++;
+//                }
+//                currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+//
+//
+//                response = processWorkOrderSubAgents(logDTO);
+
+            } finally {
+//                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
+//                        EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WORK_ORDER.getValue(), numberOfWORecInsertedOnStgTbl);
+                //interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentWorkOrder", logDTO);
+        } finally {
+            completeAgentLogForAgent("Work Order", logDTO);
+            if (totalProcessedSn > 0) {
+                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_SNASSIGN.getValue(), totalProcessedSn);
+            }
+        }
+        return response;
+    }
+
+    private String addWareHouseFilter(D365ToQAOptions d365ToQAOptions, String url, String wareHouseFieldName) {
+        if (!ListUtils.isListNullOrEmpty(d365ToQAOptions.warehouses)) {
+            url = url + " and";
+            boolean isFirst = true;
+            for (WarehouseFilterItem warehouseFilterItem: d365ToQAOptions.warehouses) {
+                if (!isFirst) {
+                    url = url + " or";
+                }
+                url = url + " " + wareHouseFieldName + " eq '" + warehouseFilterItem.filterField + "'";
+                isFirst = false;
+            }
+        }
+        return url;
+    }
+
+    private StgWorkOrder populateWorkOrderFromJSON (JsonNode workOrderObject, StgWorkOrder stgWorkOrder, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if (EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS.equals(agentName)) {
+            stgWorkOrder.setWorkOrder(workOrderObject.get("ProductionOrderNumber").asText());
+            stgWorkOrder.setPartNumber(workOrderObject.get("ItemNumber").asText());
+            stgWorkOrder.setOrderQty(BigDecimal.valueOf(workOrderObject.get("ScheduledQuantity").asDouble()));
+            stgWorkOrder.setProject(workOrderObject.get("ProjId").asText());
+            stgWorkOrder.setJobDate(getDateObjectFromHostRecord(workOrderObject.get("ScheduledStartDate")));
+            stgWorkOrder.setBomConfigId(workOrderObject.get("SourceBOMId").asText());
+            stgWorkOrder.setWorkOrderStatus(workOrderObject.get("ProductionOrderStatus").asText());
+            stgWorkOrder.setWarehouse(workOrderObject.get("ProductionWarehouseId").asText());
+            stgWorkOrder.setHostLastModifiedDate(getDateObjectFromHostRecord(workOrderObject.get("TTModifiedDateTime_ProdTable")));
+            stgWorkOrder.setHostLastImportDate(getDateObjectFromHostRecord(workOrderObject.get("TTCreatedDateTime_ProdTable")));
+            stgWorkOrder.setHostOrganization(workOrderObject.get("dataAreaId").asText());
+            stgWorkOrder.setProjectId(workOrderObject.get("ProjId").asLong());
+            stgWorkOrder.setTaskId(workOrderObject.get("ActivityNumber").asLong());
+        } else if (EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_ATTACHMENT.equals(agentName)){
+            stgWorkOrder.setWorkOrderNoteMtsn(workOrderObject.get("Notes").asLong());
+        } else if (EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY.equals(agentName)) {
+            stgWorkOrder.setActualCost(BigDecimal.valueOf(workOrderObject.get("CostPricePcs").asDouble()));
+            stgWorkOrder.setPartStdCost(BigDecimal.valueOf(workOrderObject.get("CostPricePcs").asDouble()));
+        } else if (EnumTypes.D365_AGENT_TABLE.RELEASE_PRODUCTS.equals(agentName)) {
+            stgWorkOrder.setProductGroup(workOrderObject.get("ProductType").asText());
+        }
+        return stgWorkOrder;
+    }
 
 }

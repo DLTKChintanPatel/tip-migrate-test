@@ -70,4 +70,22 @@ public class D365AgentServiceName {
 
     @JsonProperty("materialTransaction")
     public String materialTransaction = "etmaterialtransactSet";
+
+    @JsonProperty("productionOrderHeaders")
+    public String productionOrderHeaders = "ProductionOrderHeaders";
+
+    @JsonProperty("productionOrderBillOfMaterialLines")
+    public String productionOrderBillOfMaterialLines = "ProductionOrderBillOfMaterialLines";
+
+    @JsonProperty("productionOrderRouteOperations")
+    public String productionOrderRouteOperations = "ProductionOrderRouteOperations";
+
+    @JsonProperty("prodOrderAttachments")
+    public String prodOrderAttachments = "TT_ProdOrderAttachments";
+
+    @JsonProperty("productionCost")
+    public String productionCost = "ProductionCosts";
+
+    @JsonProperty("releasedProductsV2")
+    public String releasedProducts = "ReleasedProductsV2";
 }

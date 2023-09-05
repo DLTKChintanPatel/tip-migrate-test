@@ -117,6 +117,25 @@ public class InterfaceD365Service extends InterfaceERPService {
                 break;
             case MATERIAL_TRANSACTIONS:
                 agentUrl = d365AgentServiceName.materialTransaction + "?sap-client=%SAP_CLIENT_ID%";
+                break;
+            case PRODUCTION_ORDERS:
+                agentUrl = "data/" + d365AgentServiceName.productionOrderHeaders + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
+                break;
+            case PRODUCTION_BILL_OF_MAT_LINES:
+                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
+                break;
+            case PRODUCTION_ROUTE_OPERATIONS:
+                agentUrl = "data/" + d365AgentServiceName.productionOrderRouteOperations + "?cross-company=true&$filter=TTModifiedDateTime_ProdRoute gt %lastRanDate%Z";
+                break;
+            case TT_PRODUCTION_ORDER_ATTACHMENT:
+                agentUrl = "data/" + d365AgentServiceName.prodOrderAttachments + "?cross-company=true";
+                break;
+            case TT_PRODUCTION_COST_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.productionCost + "?cross-company=true";
+                break;
+            case RELEASE_PRODUCTS:
+                agentUrl = "data/" + d365AgentServiceName.releasedProducts + "?cross-company=true&$filter=TTModifiedDateTime_InventTable gt %lastRanDate%Z";
+                break;
             default:
                 break;
         }

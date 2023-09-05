@@ -559,7 +559,14 @@ public final class EnumTypes {
         WORK_ORDER_BOM("WorkOrderBOM"),
         WORK_ORDER_PICKLIST("WorkOrderPickList"),
         WORK_ORDER_ROUTING("WorkOrderRouting"),
-        LABOR_DATA_SYNC("LaborDataSync");
+        LABOR_DATA_SYNC("LaborDataSync"),
+
+        PRODUCTION_ORDERS ("ProductionOrders"),
+        PRODUCTION_BILL_OF_MAT_LINES ("ProductionBillOfMatLines"),
+        PRODUCTION_ROUTE_OPERATIONS ("ProductionRouteOperations"),
+        TT_PRODUCTION_ORDER_ATTACHMENT ("TTProductionOrderAttachment"),
+        TT_PRODUCTION_COST_ENTITY("TTProductionCostEntity"),
+        RELEASE_PRODUCTS("ReleaseProducts");
         
         private final String value;
         
