@@ -146,8 +146,9 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     }
 
     triggerReport() {
+        this.domain.downloadReportScope = this;
         this.updateMRUs();
-        this.downloadReport();
+        this.openDownLoadWarningModal();
     }
 
     downloadReport () {
@@ -192,6 +193,7 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
             "actionLetter":        this.record.actionLetter == 'T' ? true : false,
             "includeImage":        this.record.includeImage,
             "businessUnit":        this.userData.businessUnit,
+            "exportType":          this.domain.reportType,
             "caSupPn":             this.record.caSupPn ? this.record.caSupPn : "",
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
@@ -230,6 +232,7 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
         this.record = {};
         this.record.actionLetter = 'F';
         this.record.includeImage = true;
+        this.domain.reportType = 'PDF';
     }
 
     openLocationFindForm() {
