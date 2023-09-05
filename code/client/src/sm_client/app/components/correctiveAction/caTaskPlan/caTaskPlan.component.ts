@@ -653,7 +653,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL") {
 			this.gridCanEdit = false;
 		}
-		if (this.caRecord.caStatus === "WA") { // Badri sent email to fix in NC and CA on WA status
+		if (this.caRecord.caStatus !== "WFL" && this.caRecord.caStatus !== "WCA") { // Badri sent email to fix in NC and CA on WA status
 			this.canCompleteReopen = false;
 			this.canAddFollowupComments = false;
 			this.followUpAttachSettings.isViewOnly = true;
@@ -976,6 +976,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	updateTaskPlanText(): void {
+		this.refreshAndRepaintGrid(this.caTaskPlanGrid);
 		if (this.domain.lockedSn != this.caRecord.casn) {
 			this.lockCa(this.caRecord.casn);
 		}

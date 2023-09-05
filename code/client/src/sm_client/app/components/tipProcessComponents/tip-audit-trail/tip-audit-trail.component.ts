@@ -321,7 +321,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     } else {
       let params = {
         "businessUnit": businessUnit,
-        "moduleType": this.auditTrailModule,
+        "moduleType": (this.auditTrailModule == "CA_SUPREC") ? "CA" : this.auditTrailModule,
         // "rStatus":      'A',         //Do not use R_STATUS for audit trails otherwise instruction will not be pulled
         "mtsn": value
       };

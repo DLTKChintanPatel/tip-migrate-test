@@ -671,6 +671,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return true;
     }
 
+    updatePhysicalQtyForLineLetterDetails(ncLineClsList: NclineCls[]): void {
+        ncLineClsList.forEach( element => {
+            for( let i = 0; i < this.domain.ncData.viewLetterList.length; i++ ) {
+                if(element.ncLetter == this.domain.ncData.viewLetterList[i].ncLetter && element.lineNumber == this.domain.ncData.viewLetterList[i].lineNumber) {
+                    this.domain.ncData.viewLetterList[i].physicalQty = element.physicalQty;
+                }
+            }
+        })
+    }
+
     saveData(cleanup: boolean = false): Promise<void> {
         let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
         return promise.then(() => {
@@ -706,6 +716,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineClsList);
+                        this.updatePhysicalQtyForLineLetterDetails(data.ncLineClsList);
 
                         this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                             this.ncData.nclinesCls = data.ncLineClsList;
