@@ -417,6 +417,26 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     public StgPersonnel populatePersonnelFromJSON(AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation, JsonNode employment) {
         StgPersonnel stgPersonnel = new StgPersonnel();
         stgPersonnel.generateDefaultValues(agentInfo);
+        stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
+        stgPersonnel.setTmAcRecord("T");
+        stgPersonnel.setShowStatus("F");
+        stgPersonnel.setReceiveAmEmail("F");
+        stgPersonnel.setReceiveCaEmail("F");
+        stgPersonnel.setReceiveChEmail("F");
+        stgPersonnel.setReceiveDmEmail("F");
+        stgPersonnel.setReceiveNcEmail("F");
+        stgPersonnel.setReceiveTmEmail("F");
+        stgPersonnel.setReceiveSprEmail("F");
+        stgPersonnel.setReceiveRiEmail("F");
+        stgPersonnel.setReceiveGtEmail("F");
+        stgPersonnel.setReceiveFmeEmail("F");
+        stgPersonnel.setReceiveRskEmail("F");
+        stgPersonnel.setReceiveCmEmail("F");
+        stgPersonnel.setReceiveApqEmail("F");
+        stgPersonnel.setReceiveSfeEmail("F");
+        stgPersonnel.setValidDl("F");
+        stgPersonnel.setDevPlanCreated("F");
+
         stgPersonnel.setPersonnelId(extractText(worker, "PersonnelNumber", null));
         stgPersonnel.setLoginid(extractText(userInformation, "Alias", null));
         stgPersonnel.setLoginidAlias(extractText(userInformation, "Alias", null));
@@ -430,12 +450,39 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnel.setHostOrganization(extractText(worker, "DataAreaId1", null));
         stgPersonnel.setHostLastModifiedDate(extractDate(worker, "TTModifiedDateTime_HcmWorker", null));
         stgPersonnel.setHostLastImportDate(extractDate(worker, "TTCreatedDateTime_HcmWorker", null));
+
         return stgPersonnel;
     }
 
     public StgPersonnelBum populatePersonnelBumFromJSON(AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation) {
         StgPersonnelBum stgPersonnelBum = new StgPersonnelBum();
-        stgPersonnelBum.generateDefaultValues(agentInfo);
+        stgPersonnelBum.setTransType("A");
+        stgPersonnelBum.setrStatus("A");
+        stgPersonnelBum.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgPersonnelBum.setAcAllowBuAccess("T");
+        stgPersonnelBum.setTmAllowBuAccess("T");
+        stgPersonnelBum.setInstructor("F");
+        stgPersonnelBum.setShowPartCost("F");
+        stgPersonnelBum.setProjectAccess("D");
+        stgPersonnelBum.setPrintPartCost("F");
+        stgPersonnelBum.setAcTrace("F");
+        stgPersonnelBum.setAmTrace("F");
+        stgPersonnelBum.setCaTrace("F");
+        stgPersonnelBum.setChTrace("F");
+        stgPersonnelBum.setDmTrace("F");
+        stgPersonnelBum.setGtTrace("F");
+        stgPersonnelBum.setIpTrace("F");
+        stgPersonnelBum.setNcTrace("F");
+        stgPersonnelBum.setPsTrace("F");
+        stgPersonnelBum.setRiTrace("F");
+        stgPersonnelBum.setSnTrace("F");
+        stgPersonnelBum.setSpcTrace("F");
+        stgPersonnelBum.setSrTrace("F");
+        stgPersonnelBum.setTmTrace("F");
+        stgPersonnelBum.setSprTrace("F");
+        stgPersonnelBum.setSfeTrace("F");
+        stgPersonnelBum.setTransType("A");
+
         stgPersonnelBum.setLoginid(extractText(userInformation, "Alias", null));
         stgPersonnelBum.setPersonnelTitle(extractText(worker, "PersonalTitle", null));
         stgPersonnelBum.setPersonnelId(extractText(worker, "PersonnelNumber", null));
