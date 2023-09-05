@@ -43,6 +43,18 @@ public class InterfaceD365Service extends InterfaceERPService {
             case PERSONNEL:
                 agentUrl = d365AgentServiceName.personnel + "?sap-client=%SAP_CLIENT_ID%&$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
                 break;
+            case WORKER:
+                agentUrl = "data/" + d365AgentServiceName.worker + "?cross-company=true&$filter=TTModifiedDateTime_HcmWorker gt %lastRanDate%Z";
+                break;
+            case USER_TO_PERSON:
+                agentUrl = "data/" + d365AgentServiceName.userToPerson + "?cross-company=true";
+                break;
+            case USER_INFORMATION:
+                agentUrl = "data/" + d365AgentServiceName.userInformation + "?cross-company=true";
+                break;
+            case EMPLOYMENT:
+                agentUrl = "data/" + d365AgentServiceName.employment + "?cross-company=true";
+                break;
             case ITEM_MASTER:
                 agentUrl = d365AgentServiceName.itemMaster + "?sap-client=%SAP_CLIENT_ID%&$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
                 break;
@@ -117,10 +129,29 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
                 break;
             case OPERATION:
-                agentUrl = d365AgentServiceName.operationOut + "?sap-client=%SAP_CLIENT_ID%";
+                agentUrl = "data/" + d365AgentServiceName.operationIn + "?cross-company=true&$filter=TTModifiedDateTime_RouteOprTable gt %lastRanDate%Z";
                 break;
             case MATERIAL_TRANSACTIONS:
                 agentUrl = d365AgentServiceName.materialTransaction + "?sap-client=%SAP_CLIENT_ID%";
+                break;
+            case PRODUCTION_ORDERS:
+                agentUrl = "data/" + d365AgentServiceName.productionOrderHeaders + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
+                break;
+            case PRODUCTION_BILL_OF_MAT_LINES:
+                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
+                break;
+            case PRODUCTION_ROUTE_OPERATIONS:
+                agentUrl = "data/" + d365AgentServiceName.productionOrderRouteOperations + "?cross-company=true&$filter=TTModifiedDateTime_ProdRoute gt %lastRanDate%Z";
+                break;
+            case TT_PRODUCTION_ORDER_ATTACHMENT:
+                agentUrl = "data/" + d365AgentServiceName.prodOrderAttachments + "?cross-company=true";
+                break;
+            case TT_PRODUCTION_COST_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.productionCost + "?cross-company=true";
+                break;
+            case RELEASE_PRODUCTS:
+                agentUrl = "data/" + d365AgentServiceName.releasedProducts + "?cross-company=true&$filter=TTModifiedDateTime_InventTable gt %lastRanDate%Z";
+                break;
             default:
                 break;
         }

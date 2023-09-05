@@ -533,6 +533,10 @@ public final class EnumTypes {
         ASL_OUT ("ASLOut"),
         RECEIVER_OUT_CREATE ("ReceiverOutCreate"),
         RECEIVER_OUT_UPDATE ("ReceiverOutUpdate"),
+        OPERATION_OUT_CREATE ("OperationOutCreate"),
+        OPERATION_OUT_UPDATE ("OperationOutUpdate"),
+        OPERATION_OUT_ROUTE_CLOSE_STEP ("OperationOutRouteCloseStep"),
+        OPERATION_OUT_WO_CLOSE ("OperationOutWoClose"),
         DEPARTMENT ("Department"),
         OPERATION ("Operation"),
         WORK_CENTER ("WorkCenter"),
@@ -541,6 +545,10 @@ public final class EnumTypes {
         DPM_RESULTS("DPM"),
         PODETAIL("PODETAIL"),
         PERSONNEL("Personnel"),
+        WORKER("Worker"),
+        USER_INFORMATION ("UserInformation"),
+        USER_TO_PERSON ("UserToPerson"),
+        EMPLOYMENT("EmploymentV2"),
         INVENTORY("Inventory"),
         MATERIAL_TRANSACTIONS("MaterialTransactions"),
         AUTOSAMP ("AUTOSAMP"),
@@ -557,7 +565,14 @@ public final class EnumTypes {
         WORK_ORDER_BOM("WorkOrderBOM"),
         WORK_ORDER_PICKLIST("WorkOrderPickList"),
         WORK_ORDER_ROUTING("WorkOrderRouting"),
-        LABOR_DATA_SYNC("LaborDataSync");
+        LABOR_DATA_SYNC("LaborDataSync"),
+
+        PRODUCTION_ORDERS ("ProductionOrders"),
+        PRODUCTION_BILL_OF_MAT_LINES ("ProductionBillOfMatLines"),
+        PRODUCTION_ROUTE_OPERATIONS ("ProductionRouteOperations"),
+        TT_PRODUCTION_ORDER_ATTACHMENT ("TTProductionOrderAttachment"),
+        TT_PRODUCTION_COST_ENTITY("TTProductionCostEntity"),
+        RELEASE_PRODUCTS("ReleaseProducts");
         
         private final String value;
         

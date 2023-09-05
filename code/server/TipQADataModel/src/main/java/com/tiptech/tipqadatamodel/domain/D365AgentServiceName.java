@@ -66,6 +66,14 @@ public class D365AgentServiceName {
 
     @JsonProperty("personnel")
     public String personnel = "eHRSet";
+    @JsonProperty("worker")
+    public String worker = "Workers";
+    @JsonProperty("userToPerson")
+    public String userToPerson = "PersonUsers";
+    @JsonProperty("userInformation")
+    public String userInformation = "SystemUsers";
+    @JsonProperty("employment")
+    public String employment = "EmploymentsV2";
 
     @JsonProperty("receiverOutCreate")
     public String receiverOutCreate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
@@ -75,6 +83,27 @@ public class D365AgentServiceName {
     @JsonProperty("operationOut")
     public String operationOut = "etoperationconfirmationSet";
 
+    @JsonProperty("operationIn")
+    public String operationIn = "Operations";
+
     @JsonProperty("materialTransaction")
     public String materialTransaction = "etmaterialtransactSet";
+
+    @JsonProperty("productionOrderHeaders")
+    public String productionOrderHeaders = "ProductionOrderHeaders";
+
+    @JsonProperty("productionOrderBillOfMaterialLines")
+    public String productionOrderBillOfMaterialLines = "ProductionOrderBillOfMaterialLines";
+
+    @JsonProperty("productionOrderRouteOperations")
+    public String productionOrderRouteOperations = "ProductionOrderRouteOperations";
+
+    @JsonProperty("prodOrderAttachments")
+    public String prodOrderAttachments = "TT_ProdOrderAttachments";
+
+    @JsonProperty("productionCost")
+    public String productionCost = "ProductionCosts";
+
+    @JsonProperty("releasedProductsV2")
+    public String releasedProducts = "ReleasedProductsV2";
 }

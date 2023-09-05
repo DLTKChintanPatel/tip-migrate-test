@@ -1,27 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
-import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
-import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +11,7 @@ import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Optional;
 
 import static java.util.Objects.isNull;
 
@@ -40,6 +21,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     private BusinessUnitDAO businessUnitDAO;
     public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     public SimpleDateFormat timeStampFormatterForHost = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+
     public StgItemMaster populateItemMasterFromJSON(JsonNode itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
         StgItemMaster itemMaster = new StgItemMaster();
         populateDefaultValuesForItemMaster(itemMaster, agentInfo);
@@ -61,9 +43,9 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         itemMaster.setInspRequired("X".equals(itemMasterObject.get("ITEMRELATION").asText()) ? "T" : "F"); // TODO:
         itemMaster.setCountryCode("ORIGINCOUNTRYREGIONID");
         itemMaster.setTraceByShelfLife(
-                (itemMaster.getShelfLife() != null && Long.compare(0L, itemMaster.getShelfLife()) < 0)? "T" : "F"); // "SHELFADVICEPERIODDAYS"
+                (itemMaster.getShelfLife() != null && Long.compare(0L, itemMaster.getShelfLife()) < 0) ? "T" : "F"); // "SHELFADVICEPERIODDAYS"
         itemMaster.setLifeCycleDuration(1L);//TODO SHELFADVICEPERIODDAYS
-        itemMaster.setTimeControlledItem("X".equals(itemMasterObject.get("Tempb").asText()) ? "T": "F"); // TODO
+        itemMaster.setTimeControlledItem("X".equals(itemMasterObject.get("Tempb").asText()) ? "T" : "F"); // TODO
         itemMaster.setMsdsNumber(itemMasterObject.get("DOCUMENTID").asText()); // TODO
         itemMaster.setProductSubgroup(itemMasterObject.get("Wrkst").asText());
         itemMaster.setItemType("PRODUCTTYPE");
@@ -87,7 +69,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgItemMaster.setTraceByUid("F");
         stgItemMaster.setTraceByWorkOrder("F");
         stgItemMaster.setConfigurationRequired("F");
-        if(!isNull(businessUnit) && "T".equals(businessUnit.getUsePrvntWoDfltInInt())) {
+        if (!isNull(businessUnit) && "T".equals(businessUnit.getUsePrvntWoDfltInInt())) {
             stgItemMaster.setPrvntWoCloseOpenIp(businessUnit.getPrvntWoCloseOpenIp());
             stgItemMaster.setPrvntWoCloseOpenNc(businessUnit.getPrvntWoCloseOpenNc());
             stgItemMaster.setPrvntWoCloseMissingConfig(businessUnit.getPrvntWoCloseMissingConfig());
@@ -340,7 +322,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgVendorSites;
     }
 
-    public StgProject getProject(){
+    public StgProject getProject() {
         StgProject stgProject = new StgProject();
         stgProject.setProject("PROJID");
         stgProject.setProjectDesc("NAME");
@@ -355,7 +337,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgProject;
     }
 
-    public StgRepairOrder getRepairOrder(){
+    public StgRepairOrder getRepairOrder() {
         StgRepairOrder stgRepairOrder = new StgRepairOrder();
         // todo: OrderId Data Type Long
         //stgRepairOrder.setRepairOrderId("PURCHASEORDERNUMBER");
@@ -372,7 +354,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgRepairOrder;
     }
 
-    public StgPersonnel getPersonnel(){
+    public StgPersonnel getPersonnel() {
         StgPersonnel stgPersonnel = new StgPersonnel();
         return stgPersonnel;
     }
@@ -380,7 +362,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     private Date getDateObjectFromHostRecord(JsonNode nodeObj) throws ParseException {
         Date date;
         String dateTimeString = nodeObj.asText();
-        dateTimeString = dateTimeString.substring(0, dateTimeString.length()-1);
+        dateTimeString = dateTimeString.substring(0, dateTimeString.length() - 1);
 
         try {
             date = timeStampFormatter.parse(dateTimeString);
@@ -403,23 +385,112 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     public StgOperation populateOperationFromJSON(JsonNode operationObject, JsonNode ttQualityAssociationEntityJson, AgentInfoDTO agentInfo) throws Exception {
         StgOperation stgOperation = new StgOperation();
-
         stgOperation.setrStatus("A");
         stgOperation.setTransType("A");
         stgOperation.setHostMrpType(agentInfo.getMrpType());
         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
-        stgOperation.setHostOrganization((operationObject.get("dataAreaId")!=null) ? operationObject.get("dataAreaId").asText() : "");
-        stgOperation.setOperationCode((operationObject.get("OPERATIONID")!=null) ? operationObject.get("OPERATIONID").asText() : "");
-        stgOperation.setOperationDesc(operationObject.get("OPERATIONNAME").asText());
-        stgOperation.setStandardOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
-        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("Modified_Date").asLong())); //TODO
-        stgOperation.setHostLastImportDate(new Date(operationObject.get("Created_Date").asLong())); //TODO
-//        stgOperation.setOpControlInspection();//TODO: set using ttQualityAssociationEntityJson
-//        stgOperation.setOpControlManufacturing();
-//        stgOperation.setOpControlOsp();
-
+        // stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); // TODO: This mapping does not make sense. The json has string.
+        stgOperation.setHostOrganization((operationObject.get("dataAreaId") != null) ? operationObject.get("dataAreaId").asText() : "");
+        stgOperation.setOperationCode((operationObject.get("OperationId") != null) ? operationObject.get("OperationId").asText() : "");
+        stgOperation.setOperationDesc(operationObject.get("OperationName").asText());
+        // stgOperation.setStandardOperationId(operationObject.get("OperationId").asLong()); // TODO: This mapping does not make sense. The json has string.
+        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("TTModifiedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
+        stgOperation.setHostLastImportDate(new Date(operationObject.get("TTCreatedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
+        // TODO: set using ttQualityAssociationEntityJson
+        // stgOperation.setOpControlInspection();
+        // stgOperation.setOpControlManufacturing();
+        // stgOperation.setOpControlOsp();
         return stgOperation;
+    }
+
+    private static String extractText(JsonNode jsonNode, String filedName, String defaultValue) {
+        return Optional.ofNullable(jsonNode)
+                       .map(node -> node.get(filedName))
+                       .map(JsonNode::asText)
+                       .orElse(defaultValue);
+    }
+
+    private static Date extractDate(JsonNode jsonNode, String filedName, Date defaultDate) {
+        return Optional.ofNullable(jsonNode)
+                       .map(node -> node.get(filedName))
+                       .map(JsonNode::asLong)
+                       .map(Date::new)
+                       .orElse(defaultDate);
+    }
+
+    public StgPersonnel populatePersonnelFromJSON(AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation, JsonNode employment) {
+        StgPersonnel stgPersonnel = new StgPersonnel();
+        stgPersonnel.generateDefaultValues(agentInfo);
+        stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
+        stgPersonnel.setTmAcRecord("T");
+        stgPersonnel.setShowStatus("F");
+        stgPersonnel.setReceiveAmEmail("F");
+        stgPersonnel.setReceiveCaEmail("F");
+        stgPersonnel.setReceiveChEmail("F");
+        stgPersonnel.setReceiveDmEmail("F");
+        stgPersonnel.setReceiveNcEmail("F");
+        stgPersonnel.setReceiveTmEmail("F");
+        stgPersonnel.setReceiveSprEmail("F");
+        stgPersonnel.setReceiveRiEmail("F");
+        stgPersonnel.setReceiveGtEmail("F");
+        stgPersonnel.setReceiveFmeEmail("F");
+        stgPersonnel.setReceiveRskEmail("F");
+        stgPersonnel.setReceiveCmEmail("F");
+        stgPersonnel.setReceiveApqEmail("F");
+        stgPersonnel.setReceiveSfeEmail("F");
+        stgPersonnel.setValidDl("F");
+        stgPersonnel.setDevPlanCreated("F");
+
+        stgPersonnel.setPersonnelId(extractText(worker, "PersonnelNumber", null));
+        stgPersonnel.setLoginid(extractText(userInformation, "Alias", null));
+        stgPersonnel.setLoginidAlias(extractText(userInformation, "Alias", null));
+        stgPersonnel.setFirstname(extractText(worker, "FirstName", null));
+        stgPersonnel.setMiddleInitial(extractText(worker, "MiddleName", null));
+        stgPersonnel.setLastname(extractText(worker, "LastName", null));
+        stgPersonnel.setPhone(extractText(worker, "PrimaryContactPhone", null));
+        stgPersonnel.setEmail(extractText(worker, "PrimaryContactEmail", null));
+        stgPersonnel.setPersonnelType(extractText(worker, "WorkerType", null));
+        stgPersonnel.setDateHired(extractDate(employment, "ValidFrom", null));
+        stgPersonnel.setHostOrganization(extractText(worker, "DataAreaId1", null));
+        stgPersonnel.setHostLastModifiedDate(extractDate(worker, "TTModifiedDateTime_HcmWorker", null));
+        stgPersonnel.setHostLastImportDate(extractDate(worker, "TTCreatedDateTime_HcmWorker", null));
+
+        return stgPersonnel;
+    }
+
+    public StgPersonnelBum populatePersonnelBumFromJSON(AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation) {
+        StgPersonnelBum stgPersonnelBum = new StgPersonnelBum();
+        stgPersonnelBum.setTransType("A");
+        stgPersonnelBum.setrStatus("A");
+        stgPersonnelBum.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgPersonnelBum.setAcAllowBuAccess("T");
+        stgPersonnelBum.setTmAllowBuAccess("T");
+        stgPersonnelBum.setInstructor("F");
+        stgPersonnelBum.setShowPartCost("F");
+        stgPersonnelBum.setProjectAccess("D");
+        stgPersonnelBum.setPrintPartCost("F");
+        stgPersonnelBum.setAcTrace("F");
+        stgPersonnelBum.setAmTrace("F");
+        stgPersonnelBum.setCaTrace("F");
+        stgPersonnelBum.setChTrace("F");
+        stgPersonnelBum.setDmTrace("F");
+        stgPersonnelBum.setGtTrace("F");
+        stgPersonnelBum.setIpTrace("F");
+        stgPersonnelBum.setNcTrace("F");
+        stgPersonnelBum.setPsTrace("F");
+        stgPersonnelBum.setRiTrace("F");
+        stgPersonnelBum.setSnTrace("F");
+        stgPersonnelBum.setSpcTrace("F");
+        stgPersonnelBum.setSrTrace("F");
+        stgPersonnelBum.setTmTrace("F");
+        stgPersonnelBum.setSprTrace("F");
+        stgPersonnelBum.setSfeTrace("F");
+        stgPersonnelBum.setTransType("A");
+
+        stgPersonnelBum.setLoginid(extractText(userInformation, "Alias", null));
+        stgPersonnelBum.setPersonnelTitle(extractText(worker, "PersonalTitle", null));
+        stgPersonnelBum.setPersonnelId(extractText(worker, "PersonnelNumber", null));
+        return stgPersonnelBum;
     }
 
     public StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) {
@@ -458,7 +529,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgSerialNum.setReceiverNum(serialNumberObject.get("PACKINGSLIPID").asText());
         stgSerialNum.setSerialNumber(serialNumberObject.get("INVENTSERIALID").asText());
         //stgSerialNum.setQuantity(getJsonNodeAsBigDecimal(serialNumberObject.get("Anzsn"))); //TODO
-        if(stgSerialNum.getQuantity() == null || BigDecimal.ZERO.compareTo(stgSerialNum.getQuantity()) == 0) {
+        if (stgSerialNum.getQuantity() == null || BigDecimal.ZERO.compareTo(stgSerialNum.getQuantity()) == 0) {
             stgSerialNum.setQuantity(BigDecimal.ONE);
         }
         stgSerialNum.setDateCode(serialNumberObject.get("DATEPHYSICAL").asText());
