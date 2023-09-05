@@ -42,7 +42,7 @@ import static java.util.Objects.isNull;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "10.0.0.16"; //NOPMD
+    public static final String TARGET_TIPQA_VERSION = "10.17.1"; //NOPMD
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -518,6 +518,7 @@ public class LicenseService {
         licenseResponseDTO.setExpiration(licenseInfo.getQaLicense().expiration);
         licenseResponseDTO.setInstanceID(licenseInfo.qaLicense.instanceID);
         licenseResponseDTO.setCm(licenseInfo.hasCMLicense());
+        licenseResponseDTO.setiD365(licenseInfo.hasID365License());
 
     }
     
