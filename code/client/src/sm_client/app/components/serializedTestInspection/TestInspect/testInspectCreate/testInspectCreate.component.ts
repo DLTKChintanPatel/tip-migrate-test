@@ -549,6 +549,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
+        this.getSelectedSerials();
     }
 
     clickSelectSite(): void {
@@ -1000,7 +1001,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getSelectedSerials(): void {
-        if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
+        if (((this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "") || this.dataObject?.isSerialOnly == false) && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
             let params: GetGSerialAssignRecordsRequestDTO = {
                 "workOrder":      this.dataObject.workOrder,
                 "businessUnit":   this.userData.businessUnit,
@@ -1017,8 +1018,16 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.warningMessage = data.message;
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 } else {
-                    if (data.gSerialSelectedList) {
-                        this.dataObject.selectedSerials = data.gSerialSelectedList;
+                    if (data.gSerialSelectedList || !this.dataObject.isSerialOnly) {
+
+                        if(!this.dataObject.isSerialOnly){
+                            let temp = [];
+                            data.gSerialAssignList.filter(item => temp.push(item.serialnum));
+                            this.dataObject.selectedSerials = temp;
+                        } else {
+                            this.dataObject.selectedSerials = data.gSerialSelectedList;
+                        }
+                        
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
                         if (!data.gSerialUnassigned) {
@@ -1027,8 +1036,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         if (!this.dataObject.selectedSerials) {
                             this.dataObject.selectedSerials = [];
                         }
-                        for (let i = 0; i < data.gSerialSelectedList.length; i++) {
-                            if (!data.gSerialUnassigned.includes(data.gSerialSelectedList[i])) {
+                        for (let i = 0; i < this.dataObject.selectedSerials.length; i++) {
+                            if (!data.gSerialUnassigned.includes(this.dataObject.selectedSerials[i])) {
                                 reinspect = true;
                             }
                         }
@@ -2661,6 +2670,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
                         this.getWoOpStep(false);
+                        this.getSelectedSerials();
                     }
                 });
         }
