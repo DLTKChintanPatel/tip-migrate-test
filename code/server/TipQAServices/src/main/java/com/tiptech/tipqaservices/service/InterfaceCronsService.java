@@ -1483,8 +1483,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         caStatusList.add("WA");
         caStatusList.add("WFL");
         caStatusList.add("WCL");
-        List<String> buList = new ArrayList<>();
-        buList.add(agentInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(agentInfo.getBusinessUnit());
         agentLog.addNextAgentLog(agentInfo, logId,
             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
             "Started Agent EscalationForCa.",
