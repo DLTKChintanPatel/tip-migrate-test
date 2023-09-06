@@ -43,6 +43,18 @@ public class InterfaceD365Service extends InterfaceERPService {
             case PERSONNEL:
                 agentUrl = d365AgentServiceName.personnel + "?sap-client=%SAP_CLIENT_ID%&$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
                 break;
+            case ROUTE_VERSION:
+                agentUrl = "data/" + d365AgentServiceName.routeVersion + "?cross-company=true&$filter=IsApproved eq Microsoft.Dynamics.DataEntities.NoYes'Yes' and ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case ROUTE_OPERATION:
+                agentUrl = "data/" + d365AgentServiceName.routeOperation + "?cross-company=true&$filter=TTModifiedDateTime_Route gt %lastRanDate%Z";
+                break;
+            case TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.ttRouteOperationPropertiesResourceRequirementEntity + "?cross-company=true&$filter=ModifiDate gt %lastRanDate%Z";
+                break;
+            case TT_RESOURCE_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.ttResourceEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
             case WORKER:
                 agentUrl = "data/" + d365AgentServiceName.worker + "?cross-company=true&$filter=TTModifiedDateTime_HcmWorker gt %lastRanDate%Z";
                 break;

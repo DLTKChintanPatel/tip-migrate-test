@@ -88,4 +88,16 @@ public class D365AgentServiceName {
 
     @JsonProperty("releasedProductsV2")
     public String releasedProducts = "ReleasedProductsV2";
+
+    @JsonProperty("routeVersion")
+    public String routeVersion = "TT_RouteVersionV2Entity";
+
+    @JsonProperty("routeOperation")
+    public String routeOperation = "RouteOperationsV2";
+
+    @JsonProperty("ttRouteOperationPropertiesResourceRequirementEntity")
+    public String ttRouteOperationPropertiesResourceRequirementEntity = "TTQMSRouteOperationPropertiesResourceRequirements";
+
+    @JsonProperty("ttResourceEntity")
+    public String ttResourceEntity = "TTResources";
 }
