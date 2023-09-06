@@ -1242,7 +1242,7 @@ public class NonconformanceService {
                 if(anNcType != null){
                     isStatusFound = "T".equals(anNcType.getActivateSpr());
                 }else{
-                    isStatusFound = "T".equals(ncPwadmin.getSprvsrApprReq())? "T".equals(ncTypeHist.getActivateSpr()): false;
+                    isStatusFound = "T".equals(ncTypeHist.getActivateSpr());
                 }
                 break;
             case WCA:
@@ -5042,11 +5042,15 @@ public class NonconformanceService {
         //TODO all other tasks to get to SPR
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             aNonconformance.setNcStatus("SPR");
-            if(!isNullorEmpty(request.getNcWhoResp()) && "F".equals(ncPwadmin.getSprvsrApprReq())){
+
+            String autoAssignTo = getConditionalAssignTo(aNonconformance, ncTypeHistObj.getAutoAssignAuthorSpr(),
+                ncTypeHistObj.getAutoAssignBuyerSpr(), ncTypeHistObj.getAutoAssignPlannerSpr(), ncTypeHistObj.getDfltSupvr());
+
+            if(!isNullorEmpty(autoAssignTo)){
                 aNonconformance.setNcWhoResp(request.getNcWhoResp());
             }
-            else {
-            aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            else if("T".equals(ncPwadmin.getSprvsrApprReq())){
+                aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
             }
 
             //Set next escalation date
