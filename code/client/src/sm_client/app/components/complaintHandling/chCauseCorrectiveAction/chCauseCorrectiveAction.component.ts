@@ -111,6 +111,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.siState = this.domain.getSiStateData();
@@ -1204,6 +1205,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(  ): void {
         // self.chType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+        this.updateCustomElementValidations();
         this.chTypeDomain.recordEdited = true;
     }
 

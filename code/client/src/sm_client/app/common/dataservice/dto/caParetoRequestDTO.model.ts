@@ -27,4 +27,5 @@ export interface CaParetoRequestDTO extends BaseRequestDTO {
     showBlank?: boolean;
     dateTo?: string;
     dateFrom?: string;
+    exportType?: string;
 }

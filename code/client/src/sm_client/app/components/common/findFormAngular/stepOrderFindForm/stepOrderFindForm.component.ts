@@ -92,7 +92,7 @@ export class StepOrderFindFormComponent implements OnInit {
             workOrder:             workOrder,
             operationCode:         operationCode,
             businessUnit:          this.userData.businessUnit,
-            fromWorkorderHoldStep: additionalParams.fromWorkorderHoldStep,
+            fromWorkOrderHoldStep: additionalParams.fromWorkorderHoldStep,
             appliesToIp: additionalParams?.appliesToIp === true ? 'T' : additionalParams?.appliesToIp === false ? 'F' : undefined,
             appliesToSn: additionalParams?.appliesToSn === true ? 'T' : additionalParams?.appliesToSn === false ? 'F' : undefined,
             ...apliesToFilter
