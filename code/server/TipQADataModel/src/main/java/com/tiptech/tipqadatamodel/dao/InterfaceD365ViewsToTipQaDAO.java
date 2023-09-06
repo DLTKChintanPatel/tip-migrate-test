@@ -285,14 +285,12 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         stgVendor.generateDefaultValues(agentInfo);
         stgVendor.setSubtierType("P");
-
-        stgVendor.setVNumber(vendorObject.get("VENDORACCOUNTNUMBER").asText());
-        stgVendor.setVName(vendorObject.get("VENDORORGANIZATIONNAME").asText()); // TODO: Field Name Given : NAME & TYPEID
-        stgVendor.setVType(vendorObject.get("VENDORGROUPID").asText()); // TODO: Field Name Given : NOTES & TYPEID
+        stgVendor.setVNumber(vendorObject.get("VendorAccountNumber").asText());
+        stgVendor.setVName(vendorObject.get("VendorOrganizationName").asText()); // TODO: Field Name Given : NAME & TYPEID
+        stgVendor.setVType(vendorObject.get("VendorGroupId").asText()); // TODO: Field Name Given : NOTES & TYPEID
         stgVendor.setHostOrganization(vendorObject.get("dataAreaId").asText());
-        stgVendor.setHostLastImportDate(new Date(vendorObject.get("TTCREATEDDATETIME_VENDTABLE").asLong()));
-        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("TTMODIFIEDDATETIME_VENDTABLE").asLong()));
-
+        stgVendor.setHostLastImportDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
+        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
         return stgVendor;
     }
 
@@ -301,19 +299,19 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         stgVendorSites.generateDefaultValues(agentInfo);
 
-        stgVendorSites.setvNumber(vendorSitesObject.get("VENDORACCOUNTNUMBER").asText());
-        stgVendorSites.setAdd1(vendorSitesObject.get("ADDRESSSTREET").asText());
-        stgVendorSites.setAdd2(vendorSitesObject.get("ADDRESSDESCRIPTION").asText());
-        stgVendorSites.setCity(vendorSitesObject.get("ADDRESSCITY").asText());
-        stgVendorSites.setState(vendorSitesObject.get("ADDRESSSTATEID").asText());
-        stgVendorSites.setZip(vendorSitesObject.get("ADDRESSZIPCODE").asText());
-        stgVendorSites.setFax(vendorSitesObject.get("PRIMARYFAXNUMBER").asText());
-        stgVendorSites.setProvince(vendorSitesObject.get("ADDRESSSTATEID").asText());
-        stgVendorSites.setCounty(vendorSitesObject.get("ADDRESSCOUNTYID").asText());
-        stgVendorSites.setCountry(vendorSitesObject.get("ADDRESSCOUNTRYREGIONISOCODE").asText());
-        stgVendorSites.setContact1Phone(vendorSitesObject.get("PRIMARYPHONENUMBER").asText());
-        stgVendorSites.setContact1Email(vendorSitesObject.get("PRIMARYEMAILADDRESS").asText());
-        stgVendorSites.setvName2(vendorSitesObject.get("VENDORSEARCHNAME").asText());
+        stgVendorSites.setvNumber(vendorSitesObject.get("VendorAccountNumber").asText());
+        stgVendorSites.setAdd1(vendorSitesObject.get("AddressStreet").asText());
+        stgVendorSites.setAdd2(vendorSitesObject.get("AddressDescription").asText());
+        stgVendorSites.setCity(vendorSitesObject.get("AddressCity").asText());
+        stgVendorSites.setState(vendorSitesObject.get("AddressStateId").asText());
+        stgVendorSites.setZip(vendorSitesObject.get("AddressZipCode").asText());
+        stgVendorSites.setFax(vendorSitesObject.get("PrimaryFaxNumber").asText());
+        stgVendorSites.setProvince(vendorSitesObject.get("AddressStateId").asText());
+        stgVendorSites.setCounty(vendorSitesObject.get("AddressCountyId").asText());
+        stgVendorSites.setCountry(vendorSitesObject.get("AddressCountryRegionISOCode").asText());
+        stgVendorSites.setContact1Phone(vendorSitesObject.get("PrimaryPhoneNumber").asText());
+        stgVendorSites.setContact1Email(vendorSitesObject.get("PrimaryEmailAddress").asText());
+        stgVendorSites.setvName2(vendorSitesObject.get("VendorSearchName").asText());
 
         return stgVendorSites;
     }
