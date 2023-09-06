@@ -88,4 +88,13 @@ public class D365AgentServiceName {
 
     @JsonProperty("releasedProductsV2")
     public String releasedProducts = "ReleasedProductsV2";
+
+    @JsonProperty("tTProductionOrderPickingListEntity")
+    public String tTProductionOrderPickingListEntity = "TTProductionOrderPickingLists";
+
+    @JsonProperty("tTPickingListInventoryTransactions")
+    public String tTPickingListInventoryTransactions  = "TTPickingListInventoryTransactions";
+
+    @JsonProperty("tTReportAsFinishedInventoryTrans")
+    public String tTReportAsFinishedInventoryTrans  = "TTReportAsFinishedInventoryTrans";
 }

@@ -566,7 +566,11 @@ public final class EnumTypes {
         PRODUCTION_ROUTE_OPERATIONS ("ProductionRouteOperations"),
         TT_PRODUCTION_ORDER_ATTACHMENT ("TTProductionOrderAttachment"),
         TT_PRODUCTION_COST_ENTITY("TTProductionCostEntity"),
-        RELEASE_PRODUCTS("ReleaseProducts");
+        RELEASE_PRODUCTS("ReleaseProducts"),
+
+        TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY ("TTProductionOrderPickingListEntity"),
+        TT_PICKING_LIST_INVENTORY_TRANSACTIONS ("TTPickingListInventoryTransactions"),
+        TT_REPORT_AS_FINISHED_INVENTORY_TRANS("TTReportAsFinishedInventoryTrans");
         
         private final String value;
         
