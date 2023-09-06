@@ -28,8 +28,26 @@ public class D365AgentServiceName {
     @JsonProperty("inventory")
     public String inventory = "etbatchinventorySet";
 
-    @JsonProperty("bom")
-    public String bom = "etbomheaderSet";
+    @JsonProperty("BillOfMaterialsVersions")
+    public String BillOfMaterialsVersions = "BillOfMaterialsVersionsV3";
+
+    @JsonProperty("ProductionBillOfMaterialsLines")
+    public String ProductionBillOfMaterialsLines = "ProductionBillOfMaterialsLines";
+
+    @JsonProperty("BillOfMaterialsLines")
+    public String BillOfMaterialsLines = "BillOfMaterialsLinesV3";
+
+    @JsonProperty("ProductionOrders")
+    public String ProductionOrders = "ProductionOrderHeaders";
+
+    @JsonProperty("ReleasedProducts")
+    public String ReleasedProducts = "ReleasedProductsV2";
+
+    @JsonProperty("TTTrackingNumberGroupEntity")
+    public String TTTrackingNumberGroupEntity = "TrackingNumberGroups";
+
+    @JsonProperty("TTTrackingDimensionGroups")
+    public String TTTrackingDimensionGroups = "TTTrackingDimensionGroups";
 
     @JsonProperty("project")
     public String project = "TTProjectsEntity";
