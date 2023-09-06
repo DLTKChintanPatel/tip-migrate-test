@@ -229,11 +229,16 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         stgRouting.setRouteCode(routeVersion.get("RouteId").asText());
         stgRouting.setOperationCode(routeOperation.get("OperationId").asText());
-        stgRouting.setWorkOrder(productionOrder.get("SourceRouteId").asText());
+        // This relation, productionOrder(SourceRouteId) <----> routeOperation(OperationId),
+        // routeOperation(OperationId) == productionOrder(SourceRouteId)
+        // so taking routeOperation(OperationId) instead of productionOrder(SourceRouteId) for now.
+        // TODO: confirm this
+        // stgRouting.setWorkOrder(productionOrder.get("SourceRouteId").asText());
+        stgRouting.setWorkOrder(routeOperation.get("OperationId").asText());
         stgRouting.setRouteDesc(routeVersion.get("VersionName").asText());
         stgRouting.setStepOrder(routeOperation.get("OperationNumber").asLong());
         stgRouting.setOperationDesc(operation.get("OperationName").asText());
-        stgRouting.setWorkCenter(routeOperationProperties.get("RequiredOperationsResourceId").asText()); /// TODO: Multiple Field given
+        stgRouting.setWorkCenter(routeOperationProperties.get("RequiredOperationsResourceId").asText()); // TODO: Multiple Field given
         stgRouting.setWhoModified(routeVersion.get("ModifiBy").asText());
         stgRouting.setDateModified(new Date(routeVersion.get("ModifiDateTime").asLong()));
         stgRouting.setStepOrderDesc(operation.get("OperationName").asText());
