@@ -226,6 +226,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgRouting.setSupersedePrev("F");
         stgRouting.setLaunchExternalType("N");
         stgRouting.setAltOperation("N");
+        stgRouting.setRouteType("S");
+        stgRouting.setRouteReleased("F");
 
         stgRouting.setRouteCode(routeVersion.get("RouteId").asText());
         stgRouting.setOperationCode(routeOperation.get("OperationId").asText());
