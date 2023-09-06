@@ -215,7 +215,10 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgBomLower;
     }
 
-    public StgRouting populateRoutingFromJSON(JsonNode routingObject, AgentInfoDTO agentInfo) {
+    public StgRouting populateRoutingFromJSON(
+            AgentInfoDTO agentInfo, JsonNode routeVersion, JsonNode routeOperation, JsonNode productionOrder,
+            JsonNode operation, JsonNode routeOperationProperties, JsonNode resourceEntity
+    ) {
         StgRouting stgRouting = new StgRouting();
 
         stgRouting.generateDefaultValues(agentInfo);
@@ -224,21 +227,21 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgRouting.setLaunchExternalType("N");
         stgRouting.setAltOperation("N");
 
-        stgRouting.setRouteCode(routingObject.get("ROUTEID").asText());
-        stgRouting.setOperationCode(routingObject.get("OPERATIONID").asText());
-        stgRouting.setWorkOrder(routingObject.get("SOURCEROUTEID").asText());
-        stgRouting.setRouteDesc(routingObject.get("VERSIONNAME").asText());
-        stgRouting.setStepOrder(routingObject.get("OPERATIONNUMBER").asLong());
-        stgRouting.setOperationDesc(routingObject.get("OPERATIONNAME").asText());
-        stgRouting.setWorkCenter(routingObject.get("REQUIREDOPERATIONSRESOURCEID").asText()); /// TODO: Multiple Field given
-        stgRouting.setWhoModified(routingObject.get("TTMODIFIEDBY_ROUTEVERSION").asText());
-        stgRouting.setDateModified(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setStepOrderDesc(routingObject.get("OPERATIONNAME").asText());
-        stgRouting.setHostLastModifiedDate(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setHostLastImportDate(new Date(routingObject.get("TTCREATEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setHostOrganization(routingObject.get("dataAreaId").asText());
-        stgRouting.setRoutingSequenceId(routingObject.get("NEXTROUTEOPERATIONNUMBER").asLong());
-        stgRouting.setRouteNumber(routingObject.get("ROUTEID").asLong());
+        stgRouting.setRouteCode(routeVersion.get("RouteId").asText());
+        stgRouting.setOperationCode(routeOperation.get("OperationId").asText());
+        stgRouting.setWorkOrder(productionOrder.get("SourceRouteId").asText());
+        stgRouting.setRouteDesc(routeVersion.get("VersionName").asText());
+        stgRouting.setStepOrder(routeOperation.get("OperationNumber").asLong());
+        stgRouting.setOperationDesc(operation.get("OperationName").asText());
+        stgRouting.setWorkCenter(routeOperationProperties.get("RequiredOperationsResourceId").asText()); /// TODO: Multiple Field given
+        stgRouting.setWhoModified(routeVersion.get("ModifiBy").asText());
+        stgRouting.setDateModified(new Date(routeVersion.get("ModifiDateTime").asLong()));
+        stgRouting.setStepOrderDesc(operation.get("OperationName").asText());
+        stgRouting.setHostLastModifiedDate(new Date(routeVersion.get("ModifiDateTime").asLong()));
+        stgRouting.setHostLastImportDate(new Date(routeVersion.get("CreatDateTime").asLong()));
+        stgRouting.setHostOrganization(routeVersion.get("dataAreaId").asText());
+        stgRouting.setRoutingSequenceId(routeOperation.get("NextRouteOperationNumber").asLong());
+        stgRouting.setRouteNumber(routeVersion.get("RouteId").asLong());
 
         return stgRouting;
     }

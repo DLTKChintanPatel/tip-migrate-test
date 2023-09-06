@@ -927,10 +927,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                         Date hostRecordDate = new Date(routeHeader.get("hostLastModifiedDate").asLong());
                         ArrayNode routeItems = (ArrayNode) routeHeader.get("RouteHeaderToItem").get("results");
                         for (JsonNode routing : routeItems) {
-
-                            ObjectMapper objectMapper = new ObjectMapper();
-                            JsonNode routingJson = objectMapper.createObjectNode(); // TODO: populate through API
-                            StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(routingJson, agentInfo);
+                            // TODO: populate through API
+                            JsonNode route = null, routeOperation = null, productionOrder = null;
+                            JsonNode operation = null, routeOperationProperties = null, resourceEntity = null;
+                            StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(
+                                    agentInfo, route, routeOperation, productionOrder, operation,
+                                    routeOperationProperties, resourceEntity
+                            );
 
                             stgRouting.setHostOrganization(plantCode);
                             stgRouting.setHostLastModifiedDate(hostRecordDate);
