@@ -14,7 +14,10 @@ public class D365AgentServiceName {
     public String customer = "etcustomermasterSet";
 
     @JsonProperty("vendor")
-    public String vendor = "etvendormasterSet";
+    public String vendor = "VendorsV2";
+
+    @JsonProperty("vendorSites")
+    public String vendorSites = "VendorsV2";
 
     @JsonProperty("POLine")
     public String POLine = "etpoitemmasterSet";
