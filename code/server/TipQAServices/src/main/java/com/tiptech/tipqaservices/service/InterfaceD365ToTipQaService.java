@@ -57,6 +57,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     StgProjectDAO stgProjectDAO;
 
     @Autowired
+    StgVendorDAO stgVendorDAO;
+
+    @Autowired
     StgOperationDAO stgOperationDAO;
 
     @Autowired
@@ -1190,64 +1193,45 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
-            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-//            if(isNullorEmpty(sapOptions.vendorAllowableCompanyCodes)) {
-//                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-//                        "Vendor agent Error: 'Company Code' is Empty");
-//                return false;
-//            }
-//            if(isNullorEmpty(sapOptions.vendorPurchasingOrganization)) {
-//                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-//                        "Vendor agent Error: 'Purchasing Organizations' is Empty");
-//                return false;
-//            }
-            String[] companyCodeList = null; // TODO: = d365ToQAOptions.vendorAllowableCompanyCodes.split(";");
-//            String [] purchasingOrgaziations = d365ToQAOptions.vendorPurchasingOrganization.split(";");
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
-            Date hostRecordDate = null;
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
-//            InterfaceRestService restService = getSAPRestService(agentInfo);
-//            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR, sapOptions.sapAgentServiceNames, lastRan, agentInfo);
-//            originalUrl = originalUrl.replace("%purchasingOrganization%", getMultiOrConditionalParamForAgentsRequestUrl("Ekorg", purchasingOrgaziations));
+            D365RestService restService = getD365RestService(agentInfo);
+            String vendorUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.VENDOR, lastRan, agentInfo);
             try {
-                Date maxDateForCurrentVendorOrg = null;
-                for (String companyCode : companyCodeList) {
+                ArrayNode hostVendors = getHostRecords(restService, vendorUrl, logDTO);
+                List<Pair<JsonNode, StgVendor>> hostVendorList = new ArrayList<>();
+
+                for (JsonNode vendorObject : hostVendors) {
+                    hostVendorList.add(new Pair<>(vendorObject, interfaceD365ViewsToTipQaDAO.populateVendorFromJSON(vendorObject, agentInfo)));
+                }
+
+                Collections.sort(hostVendorList, compareFunctionForVendor());
+
+                for (Pair<JsonNode, StgVendor> hostVendorPair : hostVendorList) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    maxDateForCurrentVendorOrg = lastRan;
-//                    String url = originalUrl.replace("%companyCode%", companyCode);
-//                    ArrayNode hostVendors = getHostRecords(restService, url, logDTO);
-                    List<JsonNode> hostVendorList = null; // TODO: = sortJSONByDate(hostVendors, "Updat", "Erdat");
-                    for (JsonNode vendor : hostVendorList) {
-                        if (AgentUtil.shouldForceStopAgent(agentInfo)) {
-                            break;
-                        }
-                        ObjectMapper objectMapper = new ObjectMapper();
-                        JsonNode vendorJson = objectMapper.createObjectNode(); // TODO: populate through API
-                        StgVendor stgVendor = interfaceD365ViewsToTipQaDAO.populateVendorFromJSON(vendorJson, agentInfo);
+                    StgVendor stgVendor = hostVendorPair.getRight();
+                    JsonNode vendorJsonNode = hostVendorPair.getLeft();
 
-                        stgVendor.setHostOrganization(companyCode);
-                        stgVendor.setHostLastImportDate(hostLastImportDate);
+                    stgVendor.setHostLastImportDate(hostLastImportDate);
 
-                        agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Vendor record: " + stgVendor.getVNumber());
-//                        response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logDTO.getLogs());
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Vendor record: " + stgVendor.getVName());
+                    response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logDTO.getLogs());
 
-                        JsonNode vendorSite = vendor.get("Etvaddress");
-                        response = processSubAgentVendorSites(vendorSite, logDTO);
+                    response = processSubAgentVendorSites(vendorJsonNode, logDTO);
 
-                        hostRecordDate = stgVendor.getHostLastModifiedDate();
-                        if (hostRecordDate != null) {
-                            maxDateForCurrentVendorOrg = hostRecordDate;
-                        }
+                    Date hostRecordDate = stgVendor.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
                     }
-//                    currentDate = getMinimumHostDate(currentDate, maxDateForCurrentVendorOrg);
                 }
+
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
@@ -1266,7 +1250,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Vendor Sites record: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode());
-//            response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+            response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processSubAgentVendorSites", logDTO);
             throw ex;
@@ -1853,6 +1837,16 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         };
 
+        return comparator;
+    }
+
+    private Comparator<Pair<JsonNode, StgVendor>> compareFunctionForVendor() {
+        Comparator<Pair<JsonNode, StgVendor>> comparator = new Comparator<Pair<JsonNode, StgVendor>>() {
+            @Override
+            public int compare(Pair<JsonNode, StgVendor> pair1, Pair<JsonNode, StgVendor> pair2) {
+                return utilService.nullComparison(pair1.getRight().getHostLastModifiedDate(), pair2.getRight().getHostLastModifiedDate());
+            }
+        };
         return comparator;
     }
 
