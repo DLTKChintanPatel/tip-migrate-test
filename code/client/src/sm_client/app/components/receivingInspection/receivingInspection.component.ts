@@ -81,7 +81,7 @@ documentReversalAskComments: boolean;
 documentReversalCommentModel: string;
 documentEditClosedCommentModel: string;
 documentReversalWarning: string;
-deltekUnitOfMeasure:boolean = true;
+deltekUnitOfMeasure:boolean = false;
 @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
@@ -1671,6 +1671,10 @@ setEditorConfigDocEdit(): void {
 
 onKeyDataValueChanged(e: ValueChangedEvent, options: any) {
     options.setValue(e.value ? e.value.toUpperCase() : '');
+}
+
+checkUOMForDeltekInterface() {
+    return this.deltekUnitOfMeasure==true && this.domain.modifiedRiIdentRec?.riRecord?.hostMrpType == 'DELTEK';
 }
 
 }
