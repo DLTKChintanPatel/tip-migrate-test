@@ -45,6 +45,7 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { objectIsEmpty } from '../../utils/objectUtils';
 import {ValueChangedEvent} from "devextreme/ui/text_box";
+import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -80,6 +81,7 @@ documentReversalAskComments: boolean;
 documentReversalCommentModel: string;
 documentEditClosedCommentModel: string;
 documentReversalWarning: string;
+deltekUnitOfMeasure:boolean = false;
 @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
@@ -194,6 +196,8 @@ super.onInit();
     this.isModifyKeyDataOkClicked = false;
     this.validMatchingSiWithReceiver = true;
     this.state = this.tipShardService.stateInfoService.getCurrentState();
+    this.getDeltekAgentOptionInfo();
+
     this.activate();
     this.subscribeToEventQueueService(this.domain, "SHOW_EDIT_CLOSED_COMMENT_MODAL", () => {
         this.showEditClosedCommentModal();
@@ -229,6 +233,24 @@ ngOnDestroy(): void {
 super.onDestroy();
 
 }
+getDeltekAgentOptionInfo() {
+    let params: AgentsInfoRequestDTO = {
+        "businessUnit": this.userData.businessUnit,
+        "serviceType": "DELTEK"
+        
+    }
+    firstValueFrom(this.receivingInspectionService.getAgentInfo(params)).then(data=>{
+        if (data.message){
+
+        } else {
+            let agentInfo = data.agentInfoList;
+            let receiverAgent = agentInfo.filter(item =>  item.agentType == "Receiver");
+            let optionsKey = 'TDeltekToQAOptions.Data';
+            this.deltekUnitOfMeasure = receiverAgent[0].interfaceOptions[optionsKey].UnitOfMeasureControl
+        }
+    });
+}
+
 
 disabledInitiate(){
    return this.domain.isScreenReadOnly 
@@ -1649,6 +1671,10 @@ setEditorConfigDocEdit(): void {
 
 onKeyDataValueChanged(e: ValueChangedEvent, options: any) {
     options.setValue(e.value ? e.value.toUpperCase() : '');
+}
+
+checkUOMForDeltekInterface() {
+    return this.deltekUnitOfMeasure==true && this.domain.modifiedRiIdentRec?.riRecord?.hostMrpType == 'DELTEK';
 }
 
 }
