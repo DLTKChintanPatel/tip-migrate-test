@@ -461,69 +461,49 @@
                     <platforms>osx</platforms>
                 </folder>
                 <folder>
+                    <description>TIP Web</description>
+                    <destination>${installdir}</destination>
+                    <name>TIPWEB</name>
+                    <platforms>all</platforms>
+                    <actionList>
+                        <runProgram>
+                            <program>icacls</program>
+                            <programArguments> "${installdir}" /reset /t /c</programArguments>
+                            <runAs>administrator</runAs>
+                            <wrapInScript>1</wrapInScript>
+                        </runProgram>
+                        <runProgram>
+                            <program>icacls</program>
+                            <programArguments> "${installdir}"  /inheritance:r /grant:r  ${serviceUsername}:F /t /grant:r Administrators:F /t</programArguments>
+                            <runAs>administrator</runAs>
+                            <wrapInScript>1</wrapInScript>
+                        </runProgram>
+                    </actionList>
+                </folder>
+                <folder>
                     <destination>${installdir}/dbupdater/</destination>
                     <name>dbupdater</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/dbupdater/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/dbupdater/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/sqlviewutility/</destination>
                     <name>sqlviewutility</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/sqlviewutility/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/sqlviewutilty/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/cleandbtool/</destination>
                     <name>cleandbtool</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/cleandbtool/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/cleandbtool/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/domainXmlFiles/</destination>
                     <name>domainXmlFiles</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/domainXmlFiles/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/domainXmlFiles/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/TipQAWeb/</destination>
                     <name>TipQAWeb</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/TipQAWeb/*" permissions="0771"/>
-                    </actionList>
                 </folder>
             </folderList>
             <startMenuShortcutList>
@@ -869,6 +849,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <files>${installdir}/*</files>
                     <recurseContainers>1</recurseContainers>
                     <recurseObjects>1</recurseObjects>
+                    <users>Administrators,${serviceUsername}</users>
                     <ruleList>
                         <isFalse>
                             <value>${onlyReplaceWarfile}</value>
@@ -2407,6 +2388,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <files>${installdir}/*</files>
             <recurseContainers>1</recurseContainers>
             <recurseObjects>1</recurseObjects>
+            <users>Administrators,${serviceUsername}</users>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
@@ -2596,25 +2578,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
         </runProgram>
         <runProgram>
-            <explanation>Change user for the service to run(1)</explanation>
-            <program>sc</program>
-            <programArguments> config TIPWEBAppServer obj=LocalSystem</programArguments>
-            <runAs>administrator</runAs>
-            <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>complete</value1>
-                    <value2>${autoInstall}</value2>
-                </compareValues>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-                <isFalse>
-                    <value>${doNotUseLocalSystem}</value>
-                </isFalse>
-            </ruleList>
-        </runProgram>
-        <runProgram>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>
             <programArguments> config TIPWEBAppServer obj=${serviceUsername} password=${servicePassword}</programArguments>
@@ -2627,10 +2590,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </compareValues>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-                <isFalse>
-                    <negate>1</negate>
-                    <value>${doNotUseLocalSystem}</value>
                 </isFalse>
             </ruleList>
         </runProgram>
@@ -4085,13 +4044,12 @@ No will abort this installation process.</text>
                 </isFalse>
             </ruleList>
         </parameterGroup>
-        <booleanParameterGroup>
+        <parameterGroup>
             <name>doNotUseLocalSystem</name>
             <title>Configure Windows Service</title>
-            <description>Do not log on as 'Local System' account</description>
             <explanation></explanation>
-            <value>0</value>
-            <default>false</default>
+            <value>1</value>
+            <default></default>
             <parameterList>
                 <stringParameter>
                     <name>serviceUsername</name>
@@ -4113,7 +4071,7 @@ No will abort this installation process.</text>
                     <width>20</width>
                 </passwordParameter>
             </parameterList>
-        </booleanParameterGroup>
+        </parameterGroup>
         <booleanParameter>
             <name>installHelpDoc</name>
             <title>TIPQA Help Documentation</title>
