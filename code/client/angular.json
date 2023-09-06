@@ -28,16 +28,56 @@
             "polyfills": "src/sm_client/polyfills.ts",
             "tsConfig": "tsconfig.json",
             "assets": [
-              {"glob": "login.html","input": "src/sm_client", "output": ""},
-              {"glob": "home.html","input": "src/sm_client", "output": ""},
-              {"glob": "favicon","input": "src/sm_client", "output": ""},
-              {"glob": "manifest.json","input": "src/sm_client", "output": ""},
-              {"glob": "**/*", "input": "src/sm_client/assets", "output": "assets/"},
-              {"glob": "**/*", "input": "src/sm_client/fonts", "output": "fonts/"},
-              {"glob": "**/*", "input": "src/sm_client/images", "output": "images/"},
-              {"glob": "**/*", "input": "src/sm_client/scripts", "output": "scripts/"},
-              {"glob": "**/*", "input": "src/sm_client/styles", "output": "styles/"},
-              {"glob": "**/*", "input": "src/sm_client/clock_assets", "output": "clock_assets/"}
+              {
+                "glob": "login.html",
+                "input": "src/sm_client",
+                "output": ""
+              },
+              {
+                "glob": "home.html",
+                "input": "src/sm_client",
+                "output": ""
+              },
+              {
+                "glob": "favicon",
+                "input": "src/sm_client",
+                "output": ""
+              },
+              {
+                "glob": "manifest.json",
+                "input": "src/sm_client",
+                "output": ""
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/assets",
+                "output": "assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/fonts",
+                "output": "fonts/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/images",
+                "output": "images/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/scripts",
+                "output": "scripts/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/styles",
+                "output": "styles/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/clock_assets",
+                "output": "clock_assets/"
+              }
             ],
             "styles": [
               "src/sm_client/styles/bootstrap.css",
@@ -54,8 +94,13 @@
             ],
             "allowedCommonJsDependencies": [
               "lodash",
-              "panzoom","stompjs", "exceljs", "tesseract.js", "qrcode" , "raf"
-           ]
+              "panzoom",
+              "stompjs",
+              "exceljs",
+              "tesseract.js",
+              "qrcode",
+              "raf"
+            ]
           },
           "configurations": {
             "production": {
@@ -88,17 +133,61 @@
               "sourceMap": true,
               "namedChunks": true,
               "assets": [
-                {"glob": "login.html","input": "src/sm_client", "output": ""},
-                {"glob": "home.html","input": "src/sm_client", "output": ""},
-                {"glob": "favicon","input": "src/sm_client", "output": ""},
-                {"glob": "manifest.json","input": "src/sm_client", "output": ""},
-                {"glob": "**/*", "input": "src/sm_client/assets", "output": "assets/"},
-                {"glob": "**/*", "input": "src/sm_client/fonts", "output": "fonts/"},
-                {"glob": "**/*", "input": "src/sm_client/images", "output": "images/"},
-                {"glob": "**/*", "input": "src/sm_client/scripts", "output": "scripts/"},
-                {"glob": "**/*", "input": "src/sm_client/styles", "output": "styles/"},
-                {"glob": "**/*", "input": "src/sm_client/clock_assets", "output": "clock_assets/"},
-                {"glob": "**/*", "input": "src/sm_client/sfe", "output": "sfe/"}
+                {
+                  "glob": "login.html",
+                  "input": "src/sm_client",
+                  "output": ""
+                },
+                {
+                  "glob": "home.html",
+                  "input": "src/sm_client",
+                  "output": ""
+                },
+                {
+                  "glob": "favicon",
+                  "input": "src/sm_client",
+                  "output": ""
+                },
+                {
+                  "glob": "manifest.json",
+                  "input": "src/sm_client",
+                  "output": ""
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/assets",
+                  "output": "assets/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/fonts",
+                  "output": "fonts/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/images",
+                  "output": "images/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/scripts",
+                  "output": "scripts/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/styles",
+                  "output": "styles/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/clock_assets",
+                  "output": "clock_assets/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/sfe",
+                  "output": "sfe/"
+                }
               ]
             }
           },
@@ -142,9 +231,21 @@
             ],
             "scripts": []
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
         }
       }
     }
   },
-  "defaultProject": "tipiframe"
+  "defaultProject": "tipiframe",
+  "cli": {
+    "defaultCollection": "@angular-eslint/schematics"
+  }
 }

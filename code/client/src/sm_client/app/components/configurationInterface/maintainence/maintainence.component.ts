@@ -33,6 +33,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     gridLabel: Map<string,string>;
     totalCountList: Map<string, number>;
     allSelected: boolean;
+    preventAutoSelectAll = false;
     editedGridRows: Map<string,number>;
     agentStatFilter: {fieldName: string, filterType: string}[];
     showPendingRecords: boolean;
@@ -1087,6 +1088,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.preventAutoSelectAll = true;
                 this.refreshGrids();
                 this.domain.recordEdited = false;
                 this.editedGridRows.clear();
@@ -1332,6 +1334,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         return this.getPaginatedAgentMaintenanceGridData(params);
                     } else {
                         if ("select" in loadOptions) {
+                            if (this.preventAutoSelectAll) {
+                                this.preventAutoSelectAll = false;
+                                return;
+                            }
                             let dataGrid = gridComponentList[i].getGridInstance();
 
                             if (this.allSelected) {

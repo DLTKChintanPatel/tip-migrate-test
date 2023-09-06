@@ -486,7 +486,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "moduleCode":   "NC"
             };
 
-            this.nonconformanceService.unlockNc(params, cleanup);
+            this.nonconformanceService.unlockNc(params, cleanup).subscribe();
             this.domain.lockedNcsn = 0;
         }
     }
@@ -543,9 +543,6 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenReadOnly();
                     this.updateLockStatus(0, true);

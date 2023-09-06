@@ -16,4 +16,5 @@ export interface CaLateLetterRequestDTO extends BaseRequestDTO {
     includeImage?: boolean;
     actionLetter?: boolean;
     caFactoryCode?: string;
+    exportType?: string;
 }

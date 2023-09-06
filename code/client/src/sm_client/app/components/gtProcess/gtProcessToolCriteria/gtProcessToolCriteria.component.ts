@@ -257,8 +257,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         (($( "#gtInspectionImageDiv" )) as any).draggable( {
             "handle": 'img',
         } );
+        self.attachmentBarSetup();
         self.getSkillLevelsForLoggedInUser().then(() => {
-            self.attachmentBarSetup();
             self.setScreenAccess(self);
         });
     }

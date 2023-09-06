@@ -1847,6 +1847,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.openPopup67();
                 }
 
+                if(data.viewLetterList) {
+                    this.domain.ncData.viewLetterList = data.viewLetterList;
+                }
+
                 this.setCustomElementsReadOnlyLogic(!data.ncLineDList || data.ncLineDList.length == 0);
                 let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineDList);
 
@@ -6120,10 +6124,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     disableTraceHist(): boolean {
         if (!this.ncRecord || (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F')) {
-            return true;
-        }
-        let states = [ "NEW", "SPR", "WPD" ];
-        if (states.includes(this.ncRecord.ncStatus)) {
             return true;
         }
 

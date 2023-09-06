@@ -761,7 +761,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "lockSN": lockSn,
                 "moduleCode": "APQ"
             };
-            this.tipSharedService.angularDataService.unLockRecord(params, cleanup);
+            this.tipSharedService.angularDataService.unLockRecord(params, cleanup).subscribe(() => {});
             this.resetRecordLockInformation();
         }
     }
@@ -940,9 +940,6 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "APQ", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession": () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },

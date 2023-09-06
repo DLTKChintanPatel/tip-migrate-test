@@ -642,24 +642,30 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 } else {
                     self.dataObject.defectCodeList = data.defectCodesList;
                     self.operation = data.gOperation;
-                    this.updateDataGripdDefectCodeDropDown();
-                    if (self.dataObject.defectCodeList.length > 0) {
-                        this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
-                        this.selectDefectCode();
-                    } else {
-                        let params1: TestInspectCreateSetupRequestDTO = {
-                            'businessUnit': this.userData.businessUnit,
-                        };
-                        this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
-                            this.dataObject.defectCodeList = results.defectCodeList;
-                            if (results.defectCodeList.length > 0) {
-                                this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
-                                this.selectDefectCode();
-                            }
-                        });
-                    }
                     this.lastOperationCode = this.dataObject.operationCode;
                     this.isOperationFail = self.operation.passFail === "F";
+                    if(this.isOperationFail && this.dataObject.snSetup.skipDefectNoPF === 'T') {
+                        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect' } ];
+                        self.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                        self.selectDefectCode();
+                    } else {
+                        this.updateDataGripdDefectCodeDropDown();
+                        if (self.dataObject.defectCodeList.length > 0) {
+                            this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                            this.selectDefectCode();
+                        } else {
+                            let params1: TestInspectCreateSetupRequestDTO = {
+                                'businessUnit': this.userData.businessUnit,
+                            };
+                            this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
+                                this.dataObject.defectCodeList = results.defectCodeList;
+                                if (results.defectCodeList.length > 0) {
+                                    this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                                    this.selectDefectCode();
+                                }
+                            });
+                        }
+                    }
                 }
             });
         }

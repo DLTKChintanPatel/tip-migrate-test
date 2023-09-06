@@ -73,22 +73,25 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='dmTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="saveAndNavBack()">{{vari[0].SAVE_CLOSE}}</button>
+                <button id='dmTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="saveAndNavBack()">{{vari[0].SAVE_CLOSE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="addDeleteDisable" (click)="openDmTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
+                <button id='dmTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
+                <button id='dmTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="addDeleteDisable" (click)="openDmTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='dmTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="completeOrReopenTasks()">{{vari[0].COMPLETE_REOPEN_TASKS}}</button>
+                <button id='dmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="reSeqDisable" (click)="reSequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
+                <button id='dmTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="completeOrReopenTasks()">{{vari[0].COMPLETE_REOPEN_TASKS}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='dmTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="reSeqDisable" (click)="reSequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
             </div>
         </div>
     </div>
