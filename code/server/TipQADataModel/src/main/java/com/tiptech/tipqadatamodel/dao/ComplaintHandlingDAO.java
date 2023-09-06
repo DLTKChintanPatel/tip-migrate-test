@@ -1782,7 +1782,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public List<ChIdentification> getChEscalationList(String chType, String chnumber, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedChStatus,
+    public List<ChIdentification> getChEscalationList(List<String> chType, String chnumber, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedChStatus,
                                                       List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1792,12 +1792,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
 
-        if (!isNullorEmpty(chType)) {
-            if (chType.contains("%") || chType.contains("_")) {
-                predicates.add(builder.like(root.get("chType"), chType));
-            } else {
-                predicates.add(builder.equal(root.get("chType"), chType));
-            }
+        if ( chType != null && !chType.isEmpty() ) {
+            predicates.add(builder.in(root.get("chType")).value(chType));
         }
 
         if (!isNullorEmpty(chnumber)) {
@@ -3288,7 +3284,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             sb.append("AND (CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom ) ");
         }
         if (request.getDateTo() != null) {
-            sb.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :dateTo) ");
+            sb.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT <= :dateTo) ");
         }
         if(StringUtils.isNotEmpty(request.getChnumber())) {
             sb.append("AND (CH_IDENTIFICATION.CHNUMBER = :chnumber) ");

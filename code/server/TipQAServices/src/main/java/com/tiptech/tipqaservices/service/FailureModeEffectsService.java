@@ -432,7 +432,7 @@ public class FailureModeEffectsService extends BaseDAO {
         screenNameList.add("fmeProcessing");
         screenNameList.add("fmeClosure");
 
-        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(fmeTypeHist.getType(), fmeTypeHist.getTypeRev(), businessUnit, screenNameList);
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(fmeTypeHist.getType(), fmeTypeHist.getTypeRev(), businessUnit, screenNameList, "adminDrawerView");
         this.validateFmeRecordIdentification(session, fmeRecord, fmeTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList, hiddenElementList);
         if(!fromIdentification) { // While creating there will be no owner field in identification
             this.validateFmeRecordAtNew(session, fmeRecord, fmeTypeHist, userAcceptAllWarning, fails, hiddenElementList);
@@ -482,7 +482,7 @@ public class FailureModeEffectsService extends BaseDAO {
         Date dateToConsider;
         switch (fmeRecord.getFmeStatus()) {
             case "WP":
-                dateToConsider = fmeRecord.getDueDate();
+                dateToConsider = fmeRecord.getFmeExtension() != null ? fmeRecord.getFmeExtension() : fmeRecord.getDueDate();
                 break;
             default:
                 dateToConsider = dateUtils.getCurrentUTCDate();
@@ -1509,7 +1509,7 @@ public class FailureModeEffectsService extends BaseDAO {
         // set new escalation date on assignedTo value change
         if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
                 (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && fmeType.getEscNotifyWp() != null) {
-            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+            Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
             taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
 

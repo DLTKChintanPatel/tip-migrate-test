@@ -564,6 +564,10 @@ public class TipQALicenseInfo {
     public boolean hasPSRLicense() {
         return this.qaLicense.spr;
     }
+    @JsonIgnore
+    public boolean hasID365License() {
+        return this.qaLicense.iD365;
+    }
 
 }
 

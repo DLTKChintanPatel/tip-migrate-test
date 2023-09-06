@@ -36,4 +36,13 @@ public class StgReceiverStock extends StgMasterBase{
     public void setQtyStocked(BigDecimal qtyStocked) {
         this.qtyStocked = qtyStocked;
     }
+
+    @Override
+    public String toString() {
+        return "StgReceiverStock{" +
+                "stgReceiverStockId=" + stgReceiverStockId +
+                ", receiverNum='" + receiverNum + '\'' +
+                ", qtyStocked=" + qtyStocked +
+                '}';
+    }
 }

@@ -297,7 +297,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{shelfExpiresAt}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{roomExpiresAt}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Transparent" x="360" y="-27" width="63" height="47" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="7ed132e7-99b8-4f23-b9ad-4ba005cf3df8"/>
@@ -307,7 +307,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{roomExpiresAt}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{shelfExpiresAt}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Transparent" x="490" y="-27" width="82" height="47" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="baebb7c9-76f4-4649-b51e-fbf1db40247c"/>

@@ -211,4 +211,32 @@ public class StgCustomerSites extends StgBase {
     public void setCustomerName2(String customerName2) {
         this.customerName2 = customerName2;
     }
+
+    @Override
+    public String toString() {
+        return "StgCustomerSites{" +
+                "customerSitesId=" + customerSitesId +
+                ", customerNumber='" + customerNumber + '\'' +
+                ", hostAddressId='" + hostAddressId + '\'' +
+                ", address1='" + address1 + '\'' +
+                ", address2='" + address2 + '\'' +
+                ", address3='" + address3 + '\'' +
+                ", address4='" + address4 + '\'' +
+                ", city='" + city + '\'' +
+                ", state='" + state + '\'' +
+                ", county='" + county + '\'' +
+                ", province='" + province + '\'' +
+                ", country='" + country + '\'' +
+                ", postalCode='" + postalCode + '\'' +
+                ", location='" + location + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
+                ", faxNumber='" + faxNumber + '\'' +
+                ", emailAddress='" + emailAddress + '\'' +
+                ", institution='" + institution + '\'' +
+                ", useForComplaintReport='" + useForComplaintReport + '\'' +
+                ", address5='" + address5 + '\'' +
+                ", address6='" + address6 + '\'' +
+                ", customerName2='" + customerName2 + '\'' +
+                '}';
+    }
 }

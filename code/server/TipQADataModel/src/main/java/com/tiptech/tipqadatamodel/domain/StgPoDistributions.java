@@ -115,4 +115,22 @@ public class StgPoDistributions extends StgBase{
     public void setHostLastModifiedDate(Date hostLastModifiedDate) {
         this.hostLastModifiedDate = hostLastModifiedDate;
     }
+
+    @Override
+    public String toString() {
+        return "StgPoDistributions{" +
+                "poDistributionsId=" + poDistributionsId +
+                ", receiverNum='" + receiverNum + '\'' +
+                ", poDistributionId=" + poDistributionId +
+                ", project='" + project + '\'' +
+                ", projectId=" + projectId +
+                ", taskId=" + taskId +
+                ", poNumber='" + poNumber + '\'' +
+                ", poLine=" + poLine +
+                ", quantityOrdered=" + quantityOrdered +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", hostLastModifiedDate=" + hostLastModifiedDate +
+                '}';
+    }
 }

@@ -171,6 +171,7 @@ public class StgBomDAO extends BaseDAO {
                         "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Record Detail:"  + bomLower, logs);
+
             }
             response = true;
         }
