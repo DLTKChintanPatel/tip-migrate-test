@@ -599,6 +599,36 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </setInstallerVariable>
+        <propertiesFileGet>
+            <file>${pre_installdir}\TipQAWebMisc\system.properties</file>
+            <key>USER_KEYSTRING</key>
+            <variable>defaultSecretKey</variable>
+            <ruleList>
+                <isTrue>
+                    <value>${previousInstallDetected}</value>
+                </isTrue>
+                <propertiesFileTest>
+                    <path>${pre_installdir}\TipQAWebMisc\system.properties</path>
+                    <key>USER_KEYSTRING</key>
+                    <logic>exists</logic>
+                </propertiesFileTest>
+            </ruleList>
+        </propertiesFileGet>
+        <setInstallerVariable>
+            <name>prevSecretKeyExist</name>
+            <value>Yes</value>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>prevSecretKeyExist</name>
+            <value>No</value>
+            <ruleList>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>equals</logic>
+                    <text>${defaultSecretKey}</text>
+                </compareTextLength>
+            </ruleList>
+        </setInstallerVariable>
     </preInstallationActionList>
     <readyToInstallActionList>
         <setInstallerVariable>
@@ -613,6 +643,17 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>installdir</name>
+            <value>${installdir}\tempForWarExtract</value>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>none</text>
+                    <value>${autoInstall}</value>
+                </compareText>
             </ruleList>
         </setInstallerVariable>
         <setInstallerVariable>
@@ -924,11 +965,21 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <explanation>Unzipping TipQAWeb</explanation>
             <zipFile>${installdir}\TipQAWeb.war</zipFile>
             <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>complete</value1>
-                    <value2>${autoInstall}</value2>
-                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
@@ -1849,6 +1900,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromRegEx>
@@ -1860,6 +1920,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -1871,6 +1940,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -1882,6 +1960,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -1893,6 +1980,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -1904,6 +2000,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -2580,6 +2685,32 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isTrue>
             </ruleList>
         </actionGroup>
+        <propertiesFileSet>
+            <file>${installdir}\TipQAWebMisc\system.properties</file>
+            <key>USER_KEYSTRING</key>
+            <value>${defaultSecretKey}</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${prevSecretKeyExist}</value>
+                </isFalse>
+            </ruleList>
+        </propertiesFileSet>
         <runProgram>
             <program>${tomcatDir}\bin\service.bat</program>
             <programArguments>install TIPWEBAppServer</programArguments>
@@ -2797,6 +2928,72 @@ The installer found Java at = ${javaw_executable}</text>
                 <copyFile>
                     <destination>${warFileDumpPath}\</destination>
                     <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.jar</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.bat</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.rtf</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.pdf</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\tipqa-help.zip</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\TipQAWeb\WEB-INF\database_scripts\</destination>
+                    <origin>${installdir}\TipQAWeb\WEB-INF\database_scripts\*</origin>
                     <ruleList>
                         <compareValues>
                             <logic>equals</logic>
@@ -3059,19 +3256,16 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>Complete Installation(Includes Web Server)</text>
                     <value>complete</value>
                 </option>
-
-                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
- <option>
+                <option>
                     <description></description>
                     <image></image>
                     <text>Save the war file to the filesystem</text>
                     <value>none</value>
-                </option> -->
+                </option>
 
             </optionList>
             <postShowPageActionList>
-                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
- <showQuestion>
+            <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Click "Yes" to stop windows service if it is already running and continue with update. 
@@ -3106,12 +3300,6 @@ Click "No" to continue for new installation.
                         </ruleGroup>
                     </ruleList>
                 </showQuestion> 
- Setting this variable false for 17 release only. Users need to do a fresh install to provide default security key. -->
-
-                <setInstallerVariable>
-                    <name>preserveSettings</name>
-                    <value>No</value>
-                </setInstallerVariable>
                 <setInstallerVariable>
                     <name>uninstallPreviousVersion</name>
                     <value>${preserveSettings}</value>
@@ -3123,6 +3311,24 @@ Click "No" to continue for new installation.
                         <isTrue>
                             <value>${preserveSettings}</value>
                         </isTrue>
+                    </ruleList>
+                </setInstallerVariable>
+                <setInstallerVariable>
+                    <name>defaultSecretKey</name>
+                    <value></value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${preserveSettings}</value>
+                        </isFalse>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>none</text>
+                            <value>${autoInstall}</value>
+                        </compareText>
                     </ruleList>
                 </setInstallerVariable>
                 <showQuestion>
@@ -3866,6 +4072,32 @@ No will abort this installation process.</text>
             <default></default>
             <allowEmptyValue>0</allowEmptyValue>
             <width>40</width>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isFalse>
+                            <value>${prevSecretKeyExist}</value>
+                        </isFalse>
+                        <ruleGroup>
+                            <ruleList>
+                                <isFalse>
+                                    <value>${preserveSettings}</value>
+                                </isFalse>
+                                <isFalse>
+                                    <value>${onlyReplaceWarfile}</value>
+                                </isFalse>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <value1>none</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
         </stringParameter>
         <booleanParameter>
             <name>useHttps</name>
