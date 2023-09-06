@@ -508,7 +508,13 @@ public final class EnumTypes {
     
     public static enum D365_AGENT_TABLE {
         ASL ("ASL"),
-        BOM ("BOM"),
+        BOMUPPERSVERSIONV3 ("BillOfMaterialsVersionsV3"),
+        PRODUCTIONBILLOFMATERIALSLINES("ProductionBillOfMaterialsLines"),
+        BOMLOWERLINESV3("BillOfMaterialsLinesV3"),
+        PRODUCTIONORDERS("ProductionOrders"),
+        RELEASEDPRODUCTSV2("ReleasedProductsV2"),
+        TRACKINGDIMENSIONGROUPS("TrackingDimensionGroups"),
+        TRACKINGNUMBERGROUPENTITY("TTrackingNumberGroupEntity"),
         COMMODITY ("Commodity"),
         CONTRACT ("Contract"),
         PROJECT ("Project"),

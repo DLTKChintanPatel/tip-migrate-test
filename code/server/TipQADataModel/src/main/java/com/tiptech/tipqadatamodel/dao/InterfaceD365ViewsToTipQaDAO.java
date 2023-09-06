@@ -182,38 +182,42 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkOrderRouteHeader;
     }
 
-    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, AgentInfoDTO agentInfo) {
-        StgBomUpper stgBomUpper = new StgBomUpper();
-
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setHostOrganization(bomUpperObject.get("MANUFACTUREDITEMNUMBER").asText());
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTCreatedDateTime_BOMVersion").asLong()));
-        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTModifiedDateTime_BOMVersion").asLong()));
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) throws ParseException {
+        stgBomUpper.generateDefaultValues(agentInfo);
+         stgBomUpper.setAttachmentGrp(0);
+        stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
+        stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
+        stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
+        stgBomUpper.setHostLastImportDate(getDateObjectFromHostRecord(bomUpperObject.get("TTCreatedDateTime_BOMVersion")));
+        stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_BOMVersion")));
         stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
 
         return stgBomUpper;
     }
 
-    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, AgentInfoDTO agentInfo) {
-        StgBomLower stgBomLower = new StgBomLower();
-
-        stgBomLower.generateDefaultValues(agentInfo);
-
-        stgBomLower.setBomUpperId(bomLowerObject.get("BOMID").asLong());
-        stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LINECREATIONSEQUENCENUMBER").asDouble()));
-        stgBomLower.setLlPartNumber(bomLowerObject.get("ITEMNUMBER").asText());
-        stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("QUANTITY").asDouble()));
-        stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
-        stgBomLower.setTraceByLotCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
-        stgBomLower.setTraceByDateCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText()); // TODO: not sure
-        stgBomLower.setLlComponentType(bomLowerObject.get("LINETYPE").asText());
-        stgBomLower.setLlEffectStartDate(new Date(bomLowerObject.get("VALIDFROMDATE").asLong()));
-        stgBomLower.setLlEffectEndDate(new Date(bomLowerObject.get("VALIDTODATE").asLong()));
-        stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SOURCEBOMID").asText());
-        stgBomLower.setItemType(bomLowerObject.get("PRODUCTTYPE").asText());
-        stgBomLower.setStepOrder(bomLowerObject.get("ROUTEOPERATIONNUMBER").asLong());
+    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, StgBomLower stgBomLower, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3.equals(agentName)){
+            stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LineCreationSequenceNumber").asDouble()));
+            stgBomLower.setLlPartNumber(bomLowerObject.get("ItemNumber").asText());
+            stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("Quantity").asDouble()));
+            stgBomLower.setLlComponentType(bomLowerObject.get("LineType").asText());
+            stgBomLower.setLlEffectStartDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidFromDate")));
+            stgBomLower.setLlEffectEndDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidToDate")));
+            stgBomLower.setStepOrder(bomLowerObject.get("RouteOperationNumber").asLong());
+        } else if(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2.equals(agentName)){
+            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setTraceByLotCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setTraceByDateCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setItemType(bomLowerObject.get("ProductType").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
+            // TODO: these properties are already being fetched by ReleasedProductsV2 api, and same value
+            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("GroupName").asText());
+            stgBomLower.setTraceByLotCode(bomLowerObject.get("GroupName").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
+            stgBomLower.setTraceByDateCode(bomLowerObject.get("InclExpectedDate").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS.equals(agentName)){
+            stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SourceBOMId").asText());
+        }
 
         return stgBomLower;
     }
@@ -288,14 +292,12 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         stgVendor.generateDefaultValues(agentInfo);
         stgVendor.setSubtierType("P");
-
-        stgVendor.setVNumber(vendorObject.get("VENDORACCOUNTNUMBER").asText());
-        stgVendor.setVName(vendorObject.get("VENDORORGANIZATIONNAME").asText()); // TODO: Field Name Given : NAME & TYPEID
-        stgVendor.setVType(vendorObject.get("VENDORGROUPID").asText()); // TODO: Field Name Given : NOTES & TYPEID
+        stgVendor.setVNumber(vendorObject.get("VendorAccountNumber").asText());
+        stgVendor.setVName(vendorObject.get("VendorOrganizationName").asText()); // TODO: Field Name Given : NAME & TYPEID
+        stgVendor.setVType(vendorObject.get("VendorGroupId").asText()); // TODO: Field Name Given : NOTES & TYPEID
         stgVendor.setHostOrganization(vendorObject.get("dataAreaId").asText());
-        stgVendor.setHostLastImportDate(new Date(vendorObject.get("TTCREATEDDATETIME_VENDTABLE").asLong()));
-        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("TTMODIFIEDDATETIME_VENDTABLE").asLong()));
-
+        stgVendor.setHostLastImportDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
+        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
         return stgVendor;
     }
 
@@ -304,19 +306,19 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         stgVendorSites.generateDefaultValues(agentInfo);
 
-        stgVendorSites.setvNumber(vendorSitesObject.get("VENDORACCOUNTNUMBER").asText());
-        stgVendorSites.setAdd1(vendorSitesObject.get("ADDRESSSTREET").asText());
-        stgVendorSites.setAdd2(vendorSitesObject.get("ADDRESSDESCRIPTION").asText());
-        stgVendorSites.setCity(vendorSitesObject.get("ADDRESSCITY").asText());
-        stgVendorSites.setState(vendorSitesObject.get("ADDRESSSTATEID").asText());
-        stgVendorSites.setZip(vendorSitesObject.get("ADDRESSZIPCODE").asText());
-        stgVendorSites.setFax(vendorSitesObject.get("PRIMARYFAXNUMBER").asText());
-        stgVendorSites.setProvince(vendorSitesObject.get("ADDRESSSTATEID").asText());
-        stgVendorSites.setCounty(vendorSitesObject.get("ADDRESSCOUNTYID").asText());
-        stgVendorSites.setCountry(vendorSitesObject.get("ADDRESSCOUNTRYREGIONISOCODE").asText());
-        stgVendorSites.setContact1Phone(vendorSitesObject.get("PRIMARYPHONENUMBER").asText());
-        stgVendorSites.setContact1Email(vendorSitesObject.get("PRIMARYEMAILADDRESS").asText());
-        stgVendorSites.setvName2(vendorSitesObject.get("VENDORSEARCHNAME").asText());
+        stgVendorSites.setvNumber(vendorSitesObject.get("VendorAccountNumber").asText());
+        stgVendorSites.setAdd1(vendorSitesObject.get("AddressStreet").asText());
+        stgVendorSites.setAdd2(vendorSitesObject.get("AddressDescription").asText());
+        stgVendorSites.setCity(vendorSitesObject.get("AddressCity").asText());
+        stgVendorSites.setState(vendorSitesObject.get("AddressStateId").asText());
+        stgVendorSites.setZip(vendorSitesObject.get("AddressZipCode").asText());
+        stgVendorSites.setFax(vendorSitesObject.get("PrimaryFaxNumber").asText());
+        stgVendorSites.setProvince(vendorSitesObject.get("AddressStateId").asText());
+        stgVendorSites.setCounty(vendorSitesObject.get("AddressCountyId").asText());
+        stgVendorSites.setCountry(vendorSitesObject.get("AddressCountryRegionISOCode").asText());
+        stgVendorSites.setContact1Phone(vendorSitesObject.get("PrimaryPhoneNumber").asText());
+        stgVendorSites.setContact1Email(vendorSitesObject.get("PrimaryEmailAddress").asText());
+        stgVendorSites.setvName2(vendorSitesObject.get("VendorSearchName").asText());
 
         return stgVendorSites;
     }
