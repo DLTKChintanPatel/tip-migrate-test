@@ -112,4 +112,14 @@ public class D365AgentServiceName {
 
     @JsonProperty("receiverStock")
     public String receiverStock = "TTVendPackingSlipLine";
+
+    @JsonProperty("tTProductionOrderPickingListEntity")
+    public String tTProductionOrderPickingListEntity = "TTProductionOrderPickingLists";
+
+    @JsonProperty("tTPickingListInventoryTransactions")
+    public String tTPickingListInventoryTransactions  = "TTPickingListInventoryTransactions";
+
+    @JsonProperty("tTReportAsFinishedInventoryTrans")
+    public String tTReportAsFinishedInventoryTrans  = "TTReportAsFinishedInventoryTrans";
+
 }

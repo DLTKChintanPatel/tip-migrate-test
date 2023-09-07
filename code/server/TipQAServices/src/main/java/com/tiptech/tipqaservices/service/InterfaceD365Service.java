@@ -154,6 +154,14 @@ public class InterfaceD365Service extends InterfaceERPService {
                 break;
             case RECEIVER_STOCK:
                 agentUrl = "data/" + d365AgentServiceName.receiverStock + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+            case TT_PICKING_LIST_INVENTORY_TRANSACTIONS:
+                agentUrl = "data/" + d365AgentServiceName.tTPickingListInventoryTransactions + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.tTProductionOrderPickingListEntity + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
+                break;
+            case TT_REPORT_AS_FINISHED_INVENTORY_TRANS:
+                agentUrl = "data/" + d365AgentServiceName.tTReportAsFinishedInventoryTrans + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
             default:
                 break;

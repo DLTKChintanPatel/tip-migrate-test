@@ -13,6 +13,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Optional;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "InterfaceD365ViewsToTipQaDAO")
@@ -121,17 +122,19 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkOrder;
     }
 
-    public StgSerialAssign populateSerialAssignFromJSON(JsonNode serialAssignObject, AgentInfoDTO agentInfo) throws Exception {
-        StgSerialAssign stgSerialAssign = new StgSerialAssign();
-
+    public StgSerialAssign populateSerialAssignFromJSON(JsonNode serialAssignObject, StgSerialAssign stgSerialAssign, AgentInfoDTO agentInfo, SnSetup snSetup) throws Exception {
         populateSnTranStampDefaultValues(stgSerialAssign, agentInfo);
 
-        stgSerialAssign.setSerialnum(serialAssignObject.get("INVENTSERIALID").asText());
-        stgSerialAssign.setPartNumber(serialAssignObject.get("ITEMID").asText());
-        stgSerialAssign.setWorkOrder(serialAssignObject.get("REFERENCECATEGORY").asText()); // TODO: REFERENCEID is also provided as field name
-        stgSerialAssign.setLotCode(serialAssignObject.get("INVENTBATCHID").asText());
+        String operation = snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig() :
+                EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue();
+
+        stgSerialAssign.setOperation(operation);
+        stgSerialAssign.setSerialnum(serialAssignObject.get("inventSerialId").asText());
+        stgSerialAssign.setPartNumber(serialAssignObject.get("ItemId").asText());
+        stgSerialAssign.setWorkOrder(serialAssignObject.get("ReferenceCategory").asText()); // TODO: REFERENCEID is also provided as field name
+        stgSerialAssign.setLotCode(serialAssignObject.get("inventBatchId").asText());
         stgSerialAssign.setHostOrganization(serialAssignObject.get("dataAreaId").asText());
-        stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("Created_DateTime").asLong()));
+        stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("TT_CreatedDateTime").asLong()));
         return stgSerialAssign;
     }
 
@@ -143,25 +146,25 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgSerialAssign.setrStatus("A");
     }
 
-    public StgWoPickList populatePickListRecordFromJSON(JsonNode pickListObject, AgentInfoDTO agentInfo) {
-        StgWoPickList stgWoPickList = new StgWoPickList();
+    public StgWoPickList populatePickListRecordFromJSON(JsonNode pickListObject, StgWoPickList stgWoPickList, EnumTypes.D365_AGENT_TABLE agentName) {
+        if (EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY.equals(agentName)) {
+            stgWoPickList.setWoPickListId(pickListObject.get("JournalId").asLong());
+            stgWoPickList.setWorkOrder(pickListObject.get("ProdId").asText());
+            stgWoPickList.setComponent(pickListObject.get("ItemId").asText());
+            stgWoPickList.setComponentDesc(pickListObject.get("ItemName").asText());
+            stgWoPickList.setQtyRequired(BigDecimal.valueOf(pickListObject.get("BOMProposal").asDouble()));
+            stgWoPickList.setQtyIssued(BigDecimal.valueOf(pickListObject.get("BOMConsump").asDouble()));
+            stgWoPickList.setDateCode(pickListObject.get("TransDate").asText());
+            stgWoPickList.setLlComponentBomConfigId(pickListObject.get("BOMId").asText());
+            stgWoPickList.setHostLastImportDate(new Date(pickListObject.get("TT_CreatedDateTime").asLong()));
+            stgWoPickList.setHostLastModifiedDate(new Date(pickListObject.get("TT_ModifiedDateTime").asLong()));
+            stgWoPickList.setHostOrganization(pickListObject.get("dataAreaId").asText());
+        } else {
+            stgWoPickList.setBatchLotCode(pickListObject.get("inventBatchId").asText());
+            stgWoPickList.setWarehouse(pickListObject.get("InventLocationId").asText());
+            stgWoPickList.setSerialNumber(pickListObject.get("inventSerialId").asText());
+        }
 
-        stgWoPickList.generateDefaultValues(agentInfo);
-
-        stgWoPickList.setWoPickListId(pickListObject.get("JOURNALID").asLong());
-        stgWoPickList.setWorkOrder(pickListObject.get("PRODID").asText());
-        stgWoPickList.setComponent(pickListObject.get("ITEMID").asText());
-        stgWoPickList.setComponentDesc(pickListObject.get("ITEMNAME").asText());
-        stgWoPickList.setWarehouse(pickListObject.get("INVENTLOCATIONID").asText());
-        stgWoPickList.setQtyRequired(BigDecimal.valueOf(pickListObject.get("BOMPROPOSAL").asDouble()));
-        stgWoPickList.setQtyIssued(BigDecimal.valueOf(pickListObject.get("BOMCONSUMP").asDouble()));
-        stgWoPickList.setBatchLotCode(pickListObject.get("INVENTBATCHID").asText()); //TODO: extra two field given : REFERENCECATEGORY, REFERENCEID
-        stgWoPickList.setDateCode(pickListObject.get("TRANSDATE").asText());
-        stgWoPickList.setSerialNumber(pickListObject.get("INVENTSERIALID").asText()); //TODO: extra two field given : REFERENCECATEGORY, REFERENCEID
-        stgWoPickList.setLlComponentBomConfigId(pickListObject.get("BOMID").asText());
-        stgWoPickList.setHostLastImportDate(new Date(pickListObject.get("Created_DateTime").asLong()));
-        stgWoPickList.setHostLastModifiedDate(new Date(pickListObject.get("Modified_DateTime").asLong()));
-        stgWoPickList.setHostOrganization(pickListObject.get("dataAreaId").asText());
         return stgWoPickList;
     }
 
