@@ -85,7 +85,7 @@ export class TipUidFormComponent implements OnInit {
         childScope = this;
     }
 
-    initialize (rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly) {
+    initialize (rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly, customerNumber) {
         this.form = {};
         this.userData = this.angularDataService.getUser().getUserData();
         if (!this.serialNumberListGridConfig) {
@@ -121,6 +121,9 @@ export class TipUidFormComponent implements OnInit {
         this.viewOnly = isScreenViewOnly || (rows && rows[0] && rows[0].isViewOnly);
         if (this.fromModule == 'RI') {
             this.getSupplier();
+        }
+        if (customerNumber) {
+            this.getCustomer(customerNumber);
         }
         this.setColumns();
         $('#scannedUid').focus();
@@ -159,9 +162,9 @@ export class TipUidFormComponent implements OnInit {
         }
     }
 
-    getCustomer() {
+    getCustomer(customerNumber) {
         let params = {
-            "customerNumber": this.form.customer,
+            "customerNumber": customerNumber,
             "businessUnit":   this.userData.businessUnit
         };
         return this.angularDataService.getCustomerData(params).pipe(map(response => response.body)).subscribe(data => {
@@ -618,7 +621,7 @@ export class TipUidFormComponent implements OnInit {
     customerFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.form.customer = selectedRows[0].customer;
-            this.getCustomer();
+            this.getCustomer(this.form.customer);
         }
        // angular.element('#customerQuery').modal('hide');
     }
@@ -652,11 +655,11 @@ export class TipUidFormComponent implements OnInit {
     //     this.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly);
     // }
 
-    openUidForm(pageScope, rows, allowConfirm = true, fromModule = null, riSupplier = null, riSiteCode = null, isScreenViewOnly = false) {
+    openUidForm(pageScope, rows, allowConfirm = true, fromModule = null, riSupplier = null, riSiteCode = null, isScreenViewOnly = false, customerNumber = null) {
         // angular.element('#uidForm').modal('show');
          showModal('#uidForm');
          parentScope = pageScope;
-         this.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly);
+         this.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly, customerNumber);
      }
 }
 
