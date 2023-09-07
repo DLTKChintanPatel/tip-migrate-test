@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -2000,24 +2001,44 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate());
     }
 
-    private List<StgReceiver> getReceivers(Date lastRan, D365RestService restService, AgentInfoDTO agentInfo) {
-        //String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC, lastRan, agentInfo);
-        return null;
+    private void getReceivers(D365RestService restService, AgentInfoDTO agentInfo, InterfaceAgentLogDTO interfaceAgentLogDTO, ReceiverD365ViewToStgDTO viewToStgDTO) throws Exception {
+       try {
+           String urlOfVendorReceipt = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode vendorReceipt = getHostRecords(restService, urlOfVendorReceipt, interfaceAgentLogDTO);
+           String urlOfVendorReceiptLine = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT_LINES, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode vendorReceiptLine = getHostRecords(restService, urlOfVendorReceiptLine, interfaceAgentLogDTO);
+           String urlOfPurchaseOrderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_LINE_V2, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode purchaseOrderLineV2 = getHostRecords(restService, urlOfPurchaseOrderLineV2, interfaceAgentLogDTO);
+           String urlOfPurchaseHeaderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_HEADER_V2, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode purchaseOrderHeaderLineV2 = getHostRecords(restService, urlOfPurchaseHeaderLineV2, interfaceAgentLogDTO);
+           String urlOfTraceabilityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_TRANSACTION_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode traceabilityInfo = getHostRecords(restService, urlOfTraceabilityInfo, interfaceAgentLogDTO);
+           String urlOfQualityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode qualityInfo = getHostRecords(restService, urlOfQualityInfo, interfaceAgentLogDTO);
+       } catch(Exception ex) {
+           logger.error(ex);
+           throw ex;
+       }
+        return;
     }
     @Override
     Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        ReceiverD365ViewToStgDTO viewToStgDTO = new ReceiverD365ViewToStgDTO();
         long logId = interfaceAgentLogDTO.getLogId();
         try {
             D365ToQAOptions d365Options = agentInfo.getInterfaceOptions().d365ToQAOptions;
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            D365RestService restService = getD365RestService(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            viewToStgDTO.setLastRan(lastRan);
+            getReceivers(restService, agentInfo, interfaceAgentLogDTO, viewToStgDTO);
 
             try {
                 Date maxDateForCurrentPlantCode = null;

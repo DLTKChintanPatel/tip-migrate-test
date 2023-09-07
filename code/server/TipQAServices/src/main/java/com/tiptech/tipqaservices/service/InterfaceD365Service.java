@@ -196,6 +196,24 @@ public class InterfaceD365Service extends InterfaceERPService {
             case TT_REPORT_AS_FINISHED_INVENTORY_TRANS:
                 agentUrl = "data/" + d365AgentServiceName.tTReportAsFinishedInventoryTrans + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
+            case REC_PUR_LINE_V2:
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
+                break;
+            case REC_PUR_HEADER_V2:
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
+                break;
+            case REC_TRANSACTION_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.productReceiptTransactions + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
+                break;
+            case REC_QUALITY_ASSO_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.qualityAssociations + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case REC_VEND_RECEIPT_LINES:
+                agentUrl = "data/" + d365AgentServiceName.tTVendPackingSlipLine + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case REC_VEND_RECEIPT:
+                agentUrl = "data/" + d365AgentServiceName.tTVendPackingSlipJours + "?cross-company=true&$filter=ModifiedDateTime_VendPackingSlipJour gt %lastRanDate%Z";
+                break;
             default:
                 break;
         }
