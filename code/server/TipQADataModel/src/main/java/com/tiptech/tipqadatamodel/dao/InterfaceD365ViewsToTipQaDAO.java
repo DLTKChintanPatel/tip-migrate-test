@@ -222,7 +222,10 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgBomLower;
     }
 
-    public StgRouting populateRoutingFromJSON(JsonNode routingObject, AgentInfoDTO agentInfo) {
+    public StgRouting populateRoutingFromJSON(
+            AgentInfoDTO agentInfo, JsonNode routeVersion, JsonNode routeOperation, JsonNode productionOrder,
+            JsonNode operation, JsonNode routeOperationProperties, JsonNode resourceEntity
+    ) {
         StgRouting stgRouting = new StgRouting();
 
         stgRouting.generateDefaultValues(agentInfo);
@@ -230,22 +233,29 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgRouting.setSupersedePrev("F");
         stgRouting.setLaunchExternalType("N");
         stgRouting.setAltOperation("N");
+        stgRouting.setRouteType("S");
+        stgRouting.setRouteReleased("F");
 
-        stgRouting.setRouteCode(routingObject.get("ROUTEID").asText());
-        stgRouting.setOperationCode(routingObject.get("OPERATIONID").asText());
-        stgRouting.setWorkOrder(routingObject.get("SOURCEROUTEID").asText());
-        stgRouting.setRouteDesc(routingObject.get("VERSIONNAME").asText());
-        stgRouting.setStepOrder(routingObject.get("OPERATIONNUMBER").asLong());
-        stgRouting.setOperationDesc(routingObject.get("OPERATIONNAME").asText());
-        stgRouting.setWorkCenter(routingObject.get("REQUIREDOPERATIONSRESOURCEID").asText()); /// TODO: Multiple Field given
-        stgRouting.setWhoModified(routingObject.get("TTMODIFIEDBY_ROUTEVERSION").asText());
-        stgRouting.setDateModified(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setStepOrderDesc(routingObject.get("OPERATIONNAME").asText());
-        stgRouting.setHostLastModifiedDate(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setHostLastImportDate(new Date(routingObject.get("TTCREATEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setHostOrganization(routingObject.get("dataAreaId").asText());
-        stgRouting.setRoutingSequenceId(routingObject.get("NEXTROUTEOPERATIONNUMBER").asLong());
-        stgRouting.setRouteNumber(routingObject.get("ROUTEID").asLong());
+        stgRouting.setRouteCode(extractText(routeVersion, "RouteId", null));
+        stgRouting.setOperationCode(extractText(routeOperation, "OperationId", null));
+        // This relation, productionOrder(SourceRouteId) <----> routeOperation(OperationId),
+        // routeOperation(OperationId) == productionOrder(SourceRouteId)
+        // so taking routeOperation(OperationId) instead of productionOrder(SourceRouteId) for now.
+        // TODO: confirm this
+        // stgRouting.setWorkOrder(productionOrder.get("SourceRouteId").asText());
+        stgRouting.setWorkOrder(extractText(routeOperation, "OperationId", null));
+        stgRouting.setRouteDesc(extractText(routeVersion, "VersionName", null));
+        stgRouting.setStepOrder(extractLong(routeOperation, "OperationNumber", 0L));
+        stgRouting.setOperationDesc(extractText(operation, "OperationName", null));
+        stgRouting.setWorkCenter(extractText(routeOperationProperties, "RequiredOperationsResourceId", null)); // TODO: Multiple Field given
+        stgRouting.setWhoModified(extractText(routeVersion, "ModifiBy", null));
+        stgRouting.setDateModified(extractDate(routeVersion, "ModifiDateTime", null));
+        stgRouting.setStepOrderDesc(extractText(operation, "OperationName", null));
+        stgRouting.setHostLastModifiedDate(extractDate(routeVersion, "ModifiDateTime", null));
+        stgRouting.setHostLastImportDate(extractDate(routeVersion, "CreatDateTime", null));
+        stgRouting.setHostOrganization(extractText(routeVersion, "dataAreaId", null));
+        stgRouting.setRoutingSequenceId(extractLong(routeOperation, "NextRouteOperationNumber", 0L));
+        stgRouting.setRouteNumber(extractLong(routeVersion, "RouteId", 0L));
 
         return stgRouting;
     }
@@ -425,6 +435,13 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                        .map(JsonNode::asLong)
                        .map(Date::new)
                        .orElse(defaultDate);
+    }
+
+    private static Long extractLong(JsonNode jsonNode, String filedName, Long defaultLong) {
+        return Optional.ofNullable(jsonNode)
+                       .map(node -> node.get(filedName))
+                       .map(JsonNode::asLong)
+                       .orElse(defaultLong);
     }
 
     public StgPersonnel populatePersonnelFromJSON(AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation, JsonNode employment) {
