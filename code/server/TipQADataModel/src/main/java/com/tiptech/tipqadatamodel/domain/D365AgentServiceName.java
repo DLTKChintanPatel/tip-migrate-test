@@ -10,6 +10,27 @@ public class D365AgentServiceName {
     @JsonProperty("itemMaster")
     public String itemMaster = "etitemmasterSet";
 
+    @JsonProperty("itemMasterReleasedProductsV2")
+    public String itemMasterReleasedProductsV2 = "ReleasedProductsV2";
+
+    @JsonProperty("itemMasterProductDefaultOrderSettingsV3")
+    public String itemMasterProductDefaultOrderSettingsV3 = "ProductSpecificOrderSettingsV3";
+
+    @JsonProperty("itemMasterTrackingDimensionGroups")
+    public String itemMasterTrackingDimensionGroups = "TTTrackingDimensionGroups";
+
+    @JsonProperty("itemMasterTrackingNumberGroupEntity")
+    public String itemMasterTrackingNumberGroupEntity = "TrackingNumberGroups";
+
+    @JsonProperty("itemMasterProductCategoryEntity")
+    public String itemMasterProductCategoryEntity = "TTProductCategories";
+
+    @JsonProperty("itemMasterProductSafetyDataSheetEntity")
+    public String itemMasterProductSafetyDataSheetEntity = "ProductSafetyDataSheets";
+
+    @JsonProperty("itemMasterQualityAssociationEntity")
+    public String itemMasterQualityAssociationEntity = "QualityAssociations";
+
     @JsonProperty("customer")
     public String customer = "etcustomermasterSet";
 
