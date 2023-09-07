@@ -207,13 +207,19 @@ public class InfoDrilldownService {
                 List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
                 
                 for (APPROVAL_GROUP_LOGIN_REL module : APPROVAL_GROUP_LOGIN_REL.values()) {
-                    response.put(module.getValue() + "_EMAIL", "");
+                    String concatLogInIdFirstNameAndLastName = "";
                     approvalGroupToLogins = findpersonOrApprGrpDAO.getApprovalGroupToLogins(null, gApprGroups.getApprovalGroup(), module.getValue(), req.getBusinessUnit(), false, true);
                     if (Objects.nonNull(approvalGroupToLogins)) {
                         for (ApprovalGroupToLoginDTO dto : approvalGroupToLogins) {
-                            response.put(String.valueOf(response.size()), dto.getLoginId().concat(" - ").concat(dto.getFirstName().concat(" ").concat(dto.getLastName())));
-                        }   
-                    }   
+                            String temp =  dto.getLoginId().concat(" - ").concat(dto.getFirstName().concat(" ").concat(dto.getLastName()));
+                            if (concatLogInIdFirstNameAndLastName.equals("")) {
+                                concatLogInIdFirstNameAndLastName += temp;
+                            } else {
+                                concatLogInIdFirstNameAndLastName = concatLogInIdFirstNameAndLastName + "<br>" + temp;
+                            }
+                        }
+                    }
+                    response.put(module.getValue() + "_EMAIL", concatLogInIdFirstNameAndLastName);
                     
                 }                
             }
