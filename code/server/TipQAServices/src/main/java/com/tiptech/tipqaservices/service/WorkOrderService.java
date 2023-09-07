@@ -2808,6 +2808,7 @@ public class WorkOrderService {
         requestDTO.setBusinessUnit(workOrderRecord != null ? workOrderRecord.getBusinessUnit() : null);
         requestDTO.setGOperationHistPk(operationStepsRecord.getGOperationHistPk());
         requestDTO.setIsFromSFEInstruction(true);
+        requestDTO.setChangeEventNumber(workOrderRecord.getChangeEventNum());
         return requestDTO;
     }
 
