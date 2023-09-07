@@ -972,7 +972,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     // JsonNode productionOrder = productionOrderBySourceRouteId.get(operationId);
                     JsonNode routeOperationProperties = routeOperationPropertiesByRouteId.get(routeId);
                     // Not used to build data for now. May be needed after feedback.
-                    // if (routeOperationProperties == null) continue;
                     // String requiredOperationsResourceId = routeOperationProperties.get("RequiredOperationsResourceId").asText();
                     // JsonNode resourceEntity = resourceEntityByWrkCtrId.get(requiredOperationsResourceId);
                     StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(
