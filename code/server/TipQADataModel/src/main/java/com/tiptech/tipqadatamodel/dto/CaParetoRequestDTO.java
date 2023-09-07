@@ -58,6 +58,7 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
 //    private String includeInactive;
     private String dateTo;
     private String dateFrom;
+    private String exportType;
 
     public List<String> getCaType() {
         return caType;
@@ -283,4 +284,11 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
         this.dateFrom = dateFrom;
     }
 
+    public String getExportType() {
+        return exportType;
+    }
+
+    public void setExportType(String exportType) {
+        this.exportType = exportType;
+    }
 }

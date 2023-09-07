@@ -1643,7 +1643,12 @@ public class CorrectiveActionReportService {
                 new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
+
+        if ("PDF".equals(request.getExportType())) {
+            reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
+        } else if ("EXCEL".equals(request.getExportType())) {
+            reportService.exportToExcel(jasperPrint, response, "CA Pareto.xls");
+        }
 
         return response;
     }
@@ -1861,7 +1866,12 @@ public class CorrectiveActionReportService {
                 new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+
+        if ("PDF".equals(request.getExportType())) {
+            reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        } else if ("EXCEL".equals(request.getExportType())) {
+            reportService.exportToExcel(jasperPrint, response, "CA Late Letter.xls");
+        }
 
         return response;
     }
