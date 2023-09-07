@@ -444,8 +444,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgItemMaster.setHazmatControlled(itemMasterObject.get("HMIMIndicator").asText());
             stgItemMaster.setItemType(itemMasterObject.get("ProductType").asText());
             stgItemMaster.setCotsItem(itemMasterObject.get("AverageCostPrice").asText());
-            stgItemMaster.setHostLastImportDate(new Date(itemMasterObject.get("TTCreatedDateTime_InventTable").asLong()));
-            stgItemMaster.setHostLastModifiedDate(new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong()));
+            stgItemMaster.setHostLastImportDate(getDateObjectFromHostRecord(itemMasterObject.get("TTCreatedDateTime_InventTable")));
+            stgItemMaster.setHostLastModifiedDate(getDateObjectFromHostRecord(itemMasterObject.get("TTModifiedDateTime_InventTable")));
             stgItemMaster.setHostOrganization(itemMasterObject.get("dataAreaId").asText());
         } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3.equals(agentName)) {
             stgItemMaster.setWarehouse(String.valueOf(itemMasterObject.get("ProcurementWarehouseId")));
