@@ -508,7 +508,13 @@ public final class EnumTypes {
     
     public static enum D365_AGENT_TABLE {
         ASL ("ASL"),
-        BOM ("BOM"),
+        BOMUPPERSVERSIONV3 ("BillOfMaterialsVersionsV3"),
+        PRODUCTIONBILLOFMATERIALSLINES("ProductionBillOfMaterialsLines"),
+        BOMLOWERLINESV3("BillOfMaterialsLinesV3"),
+        PRODUCTIONORDERS("ProductionOrders"),
+        RELEASEDPRODUCTSV2("ReleasedProductsV2"),
+        TRACKINGDIMENSIONGROUPS("TrackingDimensionGroups"),
+        TRACKINGNUMBERGROUPENTITY("TTrackingNumberGroupEntity"),
         COMMODITY ("Commodity"),
         CONTRACT ("Contract"),
         PROJECT ("Project"),
@@ -573,7 +579,14 @@ public final class EnumTypes {
         PRODUCTION_ROUTE_OPERATIONS ("ProductionRouteOperations"),
         TT_PRODUCTION_ORDER_ATTACHMENT ("TTProductionOrderAttachment"),
         TT_PRODUCTION_COST_ENTITY("TTProductionCostEntity"),
-        RELEASE_PRODUCTS("ReleaseProducts");
+        RELEASE_PRODUCTS("ReleaseProducts"),
+        ROUTE_VERSION("RouteVersion"),
+        ROUTE_OPERATION("RouteOperation"),
+        TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY("TTRouteOperationPropertiesResourceRequirementEntity"),
+        TT_RESOURCE_ENTITY("TTResourceEntity"),
+        TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY ("TTProductionOrderPickingListEntity"),
+        TT_PICKING_LIST_INVENTORY_TRANSACTIONS ("TTPickingListInventoryTransactions"),
+        TT_REPORT_AS_FINISHED_INVENTORY_TRANS("TTReportAsFinishedInventoryTrans");
         
         private final String value;
         

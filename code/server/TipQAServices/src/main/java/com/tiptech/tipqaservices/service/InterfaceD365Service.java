@@ -43,6 +43,18 @@ public class InterfaceD365Service extends InterfaceERPService {
             case PERSONNEL:
                 agentUrl = d365AgentServiceName.personnel + "?sap-client=%SAP_CLIENT_ID%&$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
                 break;
+            case ROUTE_VERSION:
+                agentUrl = "data/" + d365AgentServiceName.routeVersion + "?cross-company=true&$filter=IsApproved eq Microsoft.Dynamics.DataEntities.NoYes'Yes' and ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case ROUTE_OPERATION:
+                agentUrl = "data/" + d365AgentServiceName.routeOperation + "?cross-company=true&$filter=TTModifiedDateTime_Route gt %lastRanDate%Z";
+                break;
+            case TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.ttRouteOperationPropertiesResourceRequirementEntity + "?cross-company=true&$filter=ModifiDate gt %lastRanDate%Z";
+                break;
+            case TT_RESOURCE_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.ttResourceEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
             case WORKER:
                 agentUrl = "data/" + d365AgentServiceName.worker + "?cross-company=true&$filter=TTModifiedDateTime_HcmWorker gt %lastRanDate%Z";
                 break;
@@ -86,7 +98,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.customer + "?sap-client=%SAP_CLIENT_ID%&$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
                 break;
             case VENDOR:
-                agentUrl = d365AgentServiceName.vendor + "?sap-client=%SAP_CLIENT_ID%&$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' %purchasingOrganization% &";
+                agentUrl = "data/" + d365AgentServiceName.vendor + "?cross-company=true$filter=TTCreatedDateTime_VendTable gt %lastRanDate%Z";
                 break;
             case PO_LINE:
                 agentUrl = d365AgentServiceName.POLine + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %companyCode% %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
@@ -103,8 +115,24 @@ public class InterfaceD365Service extends InterfaceERPService {
             case WORK_CENTER:
                 agentUrl = "data/" + d365AgentServiceName.workCenter + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
                 break;
-            case BOM:
-                agentUrl = d365AgentServiceName.bom + "?sap-client=%SAP_CLIENT_ID%&$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
+            case BOMUPPERSVERSIONV3:
+                agentUrl =  "data/" + d365AgentServiceName.BillOfMaterialsVersions + "?cross-company=true&$filter=IsApproved eq Microsoft.Dynamics.DataEntities.NoYes'Yes' and TTModifiedDateTime_BOMVersion gt %lastRanDate%Z";
+                break;
+            case BOMLOWERLINESV3:
+                agentUrl =  "data/" + d365AgentServiceName.BillOfMaterialsLines + "?cross-company=true&$filter=TTModifiedDateTime_BOM gt %lastRanDate%Z";
+                break;
+            case PRODUCTIONORDERS:
+                agentUrl =  "data/" + d365AgentServiceName.ProductionOrders + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
+                break;
+            case RELEASEDPRODUCTSV2:
+                agentUrl =  "data/" + d365AgentServiceName.ReleasedProducts + "?cross-company=true&$filter=TTModifiedDateTime_InventTable gt %lastRanDate%Z";
+                break;
+            case TRACKINGNUMBERGROUPENTITY:
+                agentUrl =  "data/" + d365AgentServiceName.TTTrackingNumberGroupEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case TRACKINGDIMENSIONGROUPS:
+                // the Modified_Date field is a virtual field, and MD does not allow filtering on virtual fields
+                agentUrl =  "data/" + d365AgentServiceName.TTTrackingDimensionGroups + "?cross-company=true"; // &$filter=Modified_Date gt %lastRanDate%Z
                 break;
             case INVENTORY:
                 agentUrl = d365AgentServiceName.inventory + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' &$expand=NavInventory&";
@@ -156,6 +184,17 @@ public class InterfaceD365Service extends InterfaceERPService {
                 break;
             case RELEASE_PRODUCTS:
                 agentUrl = "data/" + d365AgentServiceName.releasedProducts + "?cross-company=true&$filter=TTModifiedDateTime_InventTable gt %lastRanDate%Z";
+                break;
+            case RECEIVER_STOCK:
+                agentUrl = "data/" + d365AgentServiceName.receiverStock + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+            case TT_PICKING_LIST_INVENTORY_TRANSACTIONS:
+                agentUrl = "data/" + d365AgentServiceName.tTPickingListInventoryTransactions + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.tTProductionOrderPickingListEntity + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
+                break;
+            case TT_REPORT_AS_FINISHED_INVENTORY_TRANS:
+                agentUrl = "data/" + d365AgentServiceName.tTReportAsFinishedInventoryTrans + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
             default:
                 break;

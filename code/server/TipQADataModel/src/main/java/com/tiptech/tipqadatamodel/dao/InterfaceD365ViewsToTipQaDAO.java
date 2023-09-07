@@ -13,6 +13,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Optional;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "InterfaceD365ViewsToTipQaDAO")
@@ -121,17 +122,19 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkOrder;
     }
 
-    public StgSerialAssign populateSerialAssignFromJSON(JsonNode serialAssignObject, AgentInfoDTO agentInfo) throws Exception {
-        StgSerialAssign stgSerialAssign = new StgSerialAssign();
-
+    public StgSerialAssign populateSerialAssignFromJSON(JsonNode serialAssignObject, StgSerialAssign stgSerialAssign, AgentInfoDTO agentInfo, SnSetup snSetup) throws Exception {
         populateSnTranStampDefaultValues(stgSerialAssign, agentInfo);
 
-        stgSerialAssign.setSerialnum(serialAssignObject.get("INVENTSERIALID").asText());
-        stgSerialAssign.setPartNumber(serialAssignObject.get("ITEMID").asText());
-        stgSerialAssign.setWorkOrder(serialAssignObject.get("REFERENCECATEGORY").asText()); // TODO: REFERENCEID is also provided as field name
-        stgSerialAssign.setLotCode(serialAssignObject.get("INVENTBATCHID").asText());
+        String operation = snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig() :
+                EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue();
+
+        stgSerialAssign.setOperation(operation);
+        stgSerialAssign.setSerialnum(serialAssignObject.get("inventSerialId").asText());
+        stgSerialAssign.setPartNumber(serialAssignObject.get("ItemId").asText());
+        stgSerialAssign.setWorkOrder(serialAssignObject.get("ReferenceCategory").asText()); // TODO: REFERENCEID is also provided as field name
+        stgSerialAssign.setLotCode(serialAssignObject.get("inventBatchId").asText());
         stgSerialAssign.setHostOrganization(serialAssignObject.get("dataAreaId").asText());
-        stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("Created_DateTime").asLong()));
+        stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("TT_CreatedDateTime").asLong()));
         return stgSerialAssign;
     }
 
@@ -143,25 +146,25 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgSerialAssign.setrStatus("A");
     }
 
-    public StgWoPickList populatePickListRecordFromJSON(JsonNode pickListObject, AgentInfoDTO agentInfo) {
-        StgWoPickList stgWoPickList = new StgWoPickList();
+    public StgWoPickList populatePickListRecordFromJSON(JsonNode pickListObject, StgWoPickList stgWoPickList, EnumTypes.D365_AGENT_TABLE agentName) {
+        if (EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY.equals(agentName)) {
+            stgWoPickList.setWoPickListId(pickListObject.get("JournalId").asLong());
+            stgWoPickList.setWorkOrder(pickListObject.get("ProdId").asText());
+            stgWoPickList.setComponent(pickListObject.get("ItemId").asText());
+            stgWoPickList.setComponentDesc(pickListObject.get("ItemName").asText());
+            stgWoPickList.setQtyRequired(BigDecimal.valueOf(pickListObject.get("BOMProposal").asDouble()));
+            stgWoPickList.setQtyIssued(BigDecimal.valueOf(pickListObject.get("BOMConsump").asDouble()));
+            stgWoPickList.setDateCode(pickListObject.get("TransDate").asText());
+            stgWoPickList.setLlComponentBomConfigId(pickListObject.get("BOMId").asText());
+            stgWoPickList.setHostLastImportDate(new Date(pickListObject.get("TT_CreatedDateTime").asLong()));
+            stgWoPickList.setHostLastModifiedDate(new Date(pickListObject.get("TT_ModifiedDateTime").asLong()));
+            stgWoPickList.setHostOrganization(pickListObject.get("dataAreaId").asText());
+        } else {
+            stgWoPickList.setBatchLotCode(pickListObject.get("inventBatchId").asText());
+            stgWoPickList.setWarehouse(pickListObject.get("InventLocationId").asText());
+            stgWoPickList.setSerialNumber(pickListObject.get("inventSerialId").asText());
+        }
 
-        stgWoPickList.generateDefaultValues(agentInfo);
-
-        stgWoPickList.setWoPickListId(pickListObject.get("JOURNALID").asLong());
-        stgWoPickList.setWorkOrder(pickListObject.get("PRODID").asText());
-        stgWoPickList.setComponent(pickListObject.get("ITEMID").asText());
-        stgWoPickList.setComponentDesc(pickListObject.get("ITEMNAME").asText());
-        stgWoPickList.setWarehouse(pickListObject.get("INVENTLOCATIONID").asText());
-        stgWoPickList.setQtyRequired(BigDecimal.valueOf(pickListObject.get("BOMPROPOSAL").asDouble()));
-        stgWoPickList.setQtyIssued(BigDecimal.valueOf(pickListObject.get("BOMCONSUMP").asDouble()));
-        stgWoPickList.setBatchLotCode(pickListObject.get("INVENTBATCHID").asText()); //TODO: extra two field given : REFERENCECATEGORY, REFERENCEID
-        stgWoPickList.setDateCode(pickListObject.get("TRANSDATE").asText());
-        stgWoPickList.setSerialNumber(pickListObject.get("INVENTSERIALID").asText()); //TODO: extra two field given : REFERENCECATEGORY, REFERENCEID
-        stgWoPickList.setLlComponentBomConfigId(pickListObject.get("BOMID").asText());
-        stgWoPickList.setHostLastImportDate(new Date(pickListObject.get("Created_DateTime").asLong()));
-        stgWoPickList.setHostLastModifiedDate(new Date(pickListObject.get("Modified_DateTime").asLong()));
-        stgWoPickList.setHostOrganization(pickListObject.get("dataAreaId").asText());
         return stgWoPickList;
     }
 
@@ -179,43 +182,50 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkOrderRouteHeader;
     }
 
-    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, AgentInfoDTO agentInfo) {
-        StgBomUpper stgBomUpper = new StgBomUpper();
-
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setHostOrganization(bomUpperObject.get("MANUFACTUREDITEMNUMBER").asText());
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
-        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTCreatedDateTime_BOMVersion").asLong()));
-        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTModifiedDateTime_BOMVersion").asLong()));
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) throws ParseException {
+        stgBomUpper.generateDefaultValues(agentInfo);
+         stgBomUpper.setAttachmentGrp(0);
+        stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
+        stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
+        stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
+        stgBomUpper.setHostLastImportDate(getDateObjectFromHostRecord(bomUpperObject.get("TTCreatedDateTime_BOMVersion")));
+        stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_BOMVersion")));
         stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
 
         return stgBomUpper;
     }
 
-    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, AgentInfoDTO agentInfo) {
-        StgBomLower stgBomLower = new StgBomLower();
-
-        stgBomLower.generateDefaultValues(agentInfo);
-
-        stgBomLower.setBomUpperId(bomLowerObject.get("BOMID").asLong());
-        stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LINECREATIONSEQUENCENUMBER").asDouble()));
-        stgBomLower.setLlPartNumber(bomLowerObject.get("ITEMNUMBER").asText());
-        stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("QUANTITY").asDouble()));
-        stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
-        stgBomLower.setTraceByLotCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
-        stgBomLower.setTraceByDateCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText()); // TODO: not sure
-        stgBomLower.setLlComponentType(bomLowerObject.get("LINETYPE").asText());
-        stgBomLower.setLlEffectStartDate(new Date(bomLowerObject.get("VALIDFROMDATE").asLong()));
-        stgBomLower.setLlEffectEndDate(new Date(bomLowerObject.get("VALIDTODATE").asLong()));
-        stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SOURCEBOMID").asText());
-        stgBomLower.setItemType(bomLowerObject.get("PRODUCTTYPE").asText());
-        stgBomLower.setStepOrder(bomLowerObject.get("ROUTEOPERATIONNUMBER").asLong());
+    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, StgBomLower stgBomLower, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3.equals(agentName)){
+            stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LineCreationSequenceNumber").asDouble()));
+            stgBomLower.setLlPartNumber(bomLowerObject.get("ItemNumber").asText());
+            stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("Quantity").asDouble()));
+            stgBomLower.setLlComponentType(bomLowerObject.get("LineType").asText());
+            stgBomLower.setLlEffectStartDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidFromDate")));
+            stgBomLower.setLlEffectEndDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidToDate")));
+            stgBomLower.setStepOrder(bomLowerObject.get("RouteOperationNumber").asLong());
+        } else if(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2.equals(agentName)){
+            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setTraceByLotCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setTraceByDateCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
+            stgBomLower.setItemType(bomLowerObject.get("ProductType").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
+            // TODO: these properties are already being fetched by ReleasedProductsV2 api, and same value
+            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("GroupName").asText());
+            stgBomLower.setTraceByLotCode(bomLowerObject.get("GroupName").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
+            stgBomLower.setTraceByDateCode(bomLowerObject.get("InclExpectedDate").asText());
+        } else if(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS.equals(agentName)){
+            stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SourceBOMId").asText());
+        }
 
         return stgBomLower;
     }
 
-    public StgRouting populateRoutingFromJSON(JsonNode routingObject, AgentInfoDTO agentInfo) {
+    public StgRouting populateRoutingFromJSON(
+            AgentInfoDTO agentInfo, JsonNode routeVersion, JsonNode routeOperation, JsonNode productionOrder,
+            JsonNode operation, JsonNode routeOperationProperties, JsonNode resourceEntity
+    ) {
         StgRouting stgRouting = new StgRouting();
 
         stgRouting.generateDefaultValues(agentInfo);
@@ -223,22 +233,29 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgRouting.setSupersedePrev("F");
         stgRouting.setLaunchExternalType("N");
         stgRouting.setAltOperation("N");
+        stgRouting.setRouteType("S");
+        stgRouting.setRouteReleased("F");
 
-        stgRouting.setRouteCode(routingObject.get("ROUTEID").asText());
-        stgRouting.setOperationCode(routingObject.get("OPERATIONID").asText());
-        stgRouting.setWorkOrder(routingObject.get("SOURCEROUTEID").asText());
-        stgRouting.setRouteDesc(routingObject.get("VERSIONNAME").asText());
-        stgRouting.setStepOrder(routingObject.get("OPERATIONNUMBER").asLong());
-        stgRouting.setOperationDesc(routingObject.get("OPERATIONNAME").asText());
-        stgRouting.setWorkCenter(routingObject.get("REQUIREDOPERATIONSRESOURCEID").asText()); /// TODO: Multiple Field given
-        stgRouting.setWhoModified(routingObject.get("TTMODIFIEDBY_ROUTEVERSION").asText());
-        stgRouting.setDateModified(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setStepOrderDesc(routingObject.get("OPERATIONNAME").asText());
-        stgRouting.setHostLastModifiedDate(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setHostLastImportDate(new Date(routingObject.get("TTCREATEDDATETIME_ROUTEVERSION").asLong()));
-        stgRouting.setHostOrganization(routingObject.get("dataAreaId").asText());
-        stgRouting.setRoutingSequenceId(routingObject.get("NEXTROUTEOPERATIONNUMBER").asLong());
-        stgRouting.setRouteNumber(routingObject.get("ROUTEID").asLong());
+        stgRouting.setRouteCode(extractText(routeVersion, "RouteId", null));
+        stgRouting.setOperationCode(extractText(routeOperation, "OperationId", null));
+        // This relation, productionOrder(SourceRouteId) <----> routeOperation(OperationId),
+        // routeOperation(OperationId) == productionOrder(SourceRouteId)
+        // so taking routeOperation(OperationId) instead of productionOrder(SourceRouteId) for now.
+        // TODO: confirm this
+        // stgRouting.setWorkOrder(productionOrder.get("SourceRouteId").asText());
+        stgRouting.setWorkOrder(extractText(routeOperation, "OperationId", null));
+        stgRouting.setRouteDesc(extractText(routeVersion, "VersionName", null));
+        stgRouting.setStepOrder(extractLong(routeOperation, "OperationNumber", 0L));
+        stgRouting.setOperationDesc(extractText(operation, "OperationName", null));
+        stgRouting.setWorkCenter(extractText(routeOperationProperties, "RequiredOperationsResourceId", null)); // TODO: Multiple Field given
+        stgRouting.setWhoModified(extractText(routeVersion, "ModifiBy", null));
+        stgRouting.setDateModified(extractDate(routeVersion, "ModifiDateTime", null));
+        stgRouting.setStepOrderDesc(extractText(operation, "OperationName", null));
+        stgRouting.setHostLastModifiedDate(extractDate(routeVersion, "ModifiDateTime", null));
+        stgRouting.setHostLastImportDate(extractDate(routeVersion, "CreatDateTime", null));
+        stgRouting.setHostOrganization(extractText(routeVersion, "dataAreaId", null));
+        stgRouting.setRoutingSequenceId(extractLong(routeOperation, "NextRouteOperationNumber", 0L));
+        stgRouting.setRouteNumber(extractLong(routeVersion, "RouteId", 0L));
 
         return stgRouting;
     }
@@ -285,14 +302,12 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         stgVendor.generateDefaultValues(agentInfo);
         stgVendor.setSubtierType("P");
-
-        stgVendor.setVNumber(vendorObject.get("VENDORACCOUNTNUMBER").asText());
-        stgVendor.setVName(vendorObject.get("VENDORORGANIZATIONNAME").asText()); // TODO: Field Name Given : NAME & TYPEID
-        stgVendor.setVType(vendorObject.get("VENDORGROUPID").asText()); // TODO: Field Name Given : NOTES & TYPEID
+        stgVendor.setVNumber(vendorObject.get("VendorAccountNumber").asText());
+        stgVendor.setVName(vendorObject.get("VendorOrganizationName").asText()); // TODO: Field Name Given : NAME & TYPEID
+        stgVendor.setVType(vendorObject.get("VendorGroupId").asText()); // TODO: Field Name Given : NOTES & TYPEID
         stgVendor.setHostOrganization(vendorObject.get("dataAreaId").asText());
-        stgVendor.setHostLastImportDate(new Date(vendorObject.get("TTCREATEDDATETIME_VENDTABLE").asLong()));
-        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("TTMODIFIEDDATETIME_VENDTABLE").asLong()));
-
+        stgVendor.setHostLastImportDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
+        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("TTCreatedDateTime_VendTable").asLong()));
         return stgVendor;
     }
 
@@ -301,19 +316,19 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         stgVendorSites.generateDefaultValues(agentInfo);
 
-        stgVendorSites.setvNumber(vendorSitesObject.get("VENDORACCOUNTNUMBER").asText());
-        stgVendorSites.setAdd1(vendorSitesObject.get("ADDRESSSTREET").asText());
-        stgVendorSites.setAdd2(vendorSitesObject.get("ADDRESSDESCRIPTION").asText());
-        stgVendorSites.setCity(vendorSitesObject.get("ADDRESSCITY").asText());
-        stgVendorSites.setState(vendorSitesObject.get("ADDRESSSTATEID").asText());
-        stgVendorSites.setZip(vendorSitesObject.get("ADDRESSZIPCODE").asText());
-        stgVendorSites.setFax(vendorSitesObject.get("PRIMARYFAXNUMBER").asText());
-        stgVendorSites.setProvince(vendorSitesObject.get("ADDRESSSTATEID").asText());
-        stgVendorSites.setCounty(vendorSitesObject.get("ADDRESSCOUNTYID").asText());
-        stgVendorSites.setCountry(vendorSitesObject.get("ADDRESSCOUNTRYREGIONISOCODE").asText());
-        stgVendorSites.setContact1Phone(vendorSitesObject.get("PRIMARYPHONENUMBER").asText());
-        stgVendorSites.setContact1Email(vendorSitesObject.get("PRIMARYEMAILADDRESS").asText());
-        stgVendorSites.setvName2(vendorSitesObject.get("VENDORSEARCHNAME").asText());
+        stgVendorSites.setvNumber(vendorSitesObject.get("VendorAccountNumber").asText());
+        stgVendorSites.setAdd1(vendorSitesObject.get("AddressStreet").asText());
+        stgVendorSites.setAdd2(vendorSitesObject.get("AddressDescription").asText());
+        stgVendorSites.setCity(vendorSitesObject.get("AddressCity").asText());
+        stgVendorSites.setState(vendorSitesObject.get("AddressStateId").asText());
+        stgVendorSites.setZip(vendorSitesObject.get("AddressZipCode").asText());
+        stgVendorSites.setFax(vendorSitesObject.get("PrimaryFaxNumber").asText());
+        stgVendorSites.setProvince(vendorSitesObject.get("AddressStateId").asText());
+        stgVendorSites.setCounty(vendorSitesObject.get("AddressCountyId").asText());
+        stgVendorSites.setCountry(vendorSitesObject.get("AddressCountryRegionISOCode").asText());
+        stgVendorSites.setContact1Phone(vendorSitesObject.get("PrimaryPhoneNumber").asText());
+        stgVendorSites.setContact1Email(vendorSitesObject.get("PrimaryEmailAddress").asText());
+        stgVendorSites.setvName2(vendorSitesObject.get("VendorSearchName").asText());
 
         return stgVendorSites;
     }
@@ -368,6 +383,14 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return date;
     }
 
+    public StgReceiverStock populateReceiverStockFromJSON(JsonNode receiverStockObject, StgReceiverStock stgReceiverStock) throws Exception {
+        stgReceiverStock.setReceiverNum(receiverStockObject.get("PackingSlipId").asText());
+        stgReceiverStock.setQtyStocked(receiverStockObject.get("Qty").decimalValue());
+        stgReceiverStock.setHostLastModifiedDate(getDateObjectFromHostRecord(receiverStockObject.get("ModifiDateTime")));
+        // stgReceiverStock.setHostLastImportDate(getDateObjectFromHostRecord(receiverStockObject.get("CreatDateTime")));
+        stgReceiverStock.setHostOrganization(receiverStockObject.get("dataAreaId").asText());
+        return stgReceiverStock;
+    }
     public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter, AgentInfoDTO agentInfo) throws Exception {
         stgWorkCenter.generateDefaultValues(agentInfo);
         stgWorkCenter.setWorkCenter(workCenterObject.get("WrkCtrId").asText());
@@ -412,6 +435,13 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                        .map(JsonNode::asLong)
                        .map(Date::new)
                        .orElse(defaultDate);
+    }
+
+    private static Long extractLong(JsonNode jsonNode, String filedName, Long defaultLong) {
+        return Optional.ofNullable(jsonNode)
+                       .map(node -> node.get(filedName))
+                       .map(JsonNode::asLong)
+                       .orElse(defaultLong);
     }
 
     public StgPersonnel populatePersonnelFromJSON(AgentInfoDTO agentInfo, JsonNode worker, JsonNode userInformation, JsonNode employment) {
