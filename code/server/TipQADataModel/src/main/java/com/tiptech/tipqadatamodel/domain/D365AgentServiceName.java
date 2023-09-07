@@ -110,6 +110,9 @@ public class D365AgentServiceName {
     @JsonProperty("releasedProductsV2")
     public String releasedProducts = "ReleasedProductsV2";
 
+    @JsonProperty("receiverStock")
+    public String receiverStock = "TTVendPackingSlipLine";
+
     @JsonProperty("tTProductionOrderPickingListEntity")
     public String tTProductionOrderPickingListEntity = "TTProductionOrderPickingLists";
 
@@ -118,4 +121,5 @@ public class D365AgentServiceName {
 
     @JsonProperty("tTReportAsFinishedInventoryTrans")
     public String tTReportAsFinishedInventoryTrans  = "TTReportAsFinishedInventoryTrans";
+
 }

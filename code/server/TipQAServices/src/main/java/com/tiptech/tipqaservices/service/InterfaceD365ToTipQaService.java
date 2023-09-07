@@ -86,6 +86,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
 
+    @Autowired
+    StgReceiverStockDAO stgReceiverStockDAO;
+
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceD365ViewsToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.D365);
         return super.processAgentOnce(request);
@@ -1411,6 +1414,63 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processPersonnel", interfaceAgentLogDTO);
         } finally {
             interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+        }
+        return response;
+    }
+
+    //@Override
+    public Boolean processAgentReceiverStock(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverStock");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_STOCK", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            D365RestService restService = getD365RestService(agentInfo);
+            String receiverStockUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_STOCK, lastRan, agentInfo);
+
+            try {
+                ArrayNode hostReceiverStocks = getHostRecords(restService, receiverStockUrl, interfaceAgentLogDTO);
+                List<StgReceiverStock> hostReceiverStockList = new ArrayList<>();
+
+                for (JsonNode receiverStockObject: hostReceiverStocks) {
+                    StgReceiverStock stgReceiverStock = new StgReceiverStock();
+                    stgReceiverStock.generateDefaultValues(agentInfo);
+                    stgReceiverStock.setHostLastImportDate(hostLastImportDate);
+                    stgReceiverStock = interfaceD365ViewsToTipQaDAO.populateReceiverStockFromJSON(receiverStockObject, stgReceiverStock);
+                    hostReceiverStockList.add(stgReceiverStock);
+                }
+
+                hostReceiverStockList.sort((entry1, entry2) -> utilService.nullComparison(
+                        entry1.getHostLastModifiedDate(),
+                        entry2.getHostLastModifiedDate()
+                ));
+
+                for(StgReceiverStock stgReceiverStock: hostReceiverStockList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
+                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Stock record: " + stgReceiverStock.getReceiverNum());
+                    response = stgReceiverStockDAO.saveStgReceiverStock(stgReceiverStock, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+
+                    Date hostRecordDate = stgReceiverStock.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+        } catch (Exception exception) {
+            logExceptionForAgent(exception, "InterfaceD365ToTipQaService.processAgentReceiverStock", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Receiver Stock", interfaceAgentLogDTO);
         }
         return response;
     }

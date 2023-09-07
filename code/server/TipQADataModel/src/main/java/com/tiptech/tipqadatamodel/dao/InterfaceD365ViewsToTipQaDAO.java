@@ -373,6 +373,14 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return date;
     }
 
+    public StgReceiverStock populateReceiverStockFromJSON(JsonNode receiverStockObject, StgReceiverStock stgReceiverStock) throws Exception {
+        stgReceiverStock.setReceiverNum(receiverStockObject.get("PackingSlipId").asText());
+        stgReceiverStock.setQtyStocked(receiverStockObject.get("Qty").decimalValue());
+        stgReceiverStock.setHostLastModifiedDate(getDateObjectFromHostRecord(receiverStockObject.get("ModifiDateTime")));
+        // stgReceiverStock.setHostLastImportDate(getDateObjectFromHostRecord(receiverStockObject.get("CreatDateTime")));
+        stgReceiverStock.setHostOrganization(receiverStockObject.get("dataAreaId").asText());
+        return stgReceiverStock;
+    }
     public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter, AgentInfoDTO agentInfo) throws Exception {
         stgWorkCenter.generateDefaultValues(agentInfo);
         stgWorkCenter.setWorkCenter(workCenterObject.get("WrkCtrId").asText());
