@@ -1813,6 +1813,12 @@ export class DashboardComponent
             this.approvalGroupAssginedGridContainter
         );
         let columns = this.dashboardService.getActionCountGridColumnsAppr(self);
+        /*if(this.userData.moduleId != this.enums.MODULE_NAME.SFE){
+            const indexToRemove = columns.findIndex(item => item.dataField === 'sfeWitnessCount');
+            if (indexToRemove !== -1) {
+                columns.splice(indexToRemove, 1);
+            }
+        }*/
         gridConfig.columns = this.getValidColumns(columns);
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
