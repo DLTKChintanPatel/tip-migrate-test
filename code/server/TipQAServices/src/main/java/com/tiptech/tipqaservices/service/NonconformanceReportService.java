@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -59,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -270,6 +272,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private UiLayoutService uiLayoutService;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -427,7 +432,7 @@ public class NonconformanceReportService {
         if("N".equals(ncProcessReport.getNcRptIntExt()) && ncRecord.getNcSupplier() != null) {
             supplierData = new ArrayList<>();
             GVendorSites siteDB = null;
-            GVendor vendor = gVendorDAO.getGVendor(session, ncRecord.getNcSupplier(), buList);
+            GVendor vendor = getGVendor(ncRecord.getNcSupplier(), request.getBusinessUnit());
             if(!isNull(vendor)) {
                 if (!isNullorEmpty(ncRecord.getSiteCode())) {
                     siteDB = gVendorSitesDAO.getVendorDetails(session, vendor.getBusinessUnit(), ncRecord.getSiteCode(), ncRecord.getNcSupplier());
@@ -704,6 +709,29 @@ public class NonconformanceReportService {
         reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
         
         return response;
+    }
+
+    public GVendor getGVendor(String supplier, String businessUnit) {
+
+         GVendor gVendorFromParentBu = null;
+         List<String> businessUnitList = new ArrayList<>(Arrays.asList(businessUnit));
+         GBusinessUnit buDetail = businessUnitDAO.getGBusinessUnit(businessUnit);
+         if(!isNullorEmpty(buDetail.getParentBu())) {
+             businessUnitList.add(buDetail.getParentBu());
+         }
+         List<GVendor>  vendorList = gVendorDAO.getGVendorList(supplier, businessUnitList);
+
+         if(vendorList != null) {
+             for(GVendor vendor: vendorList) {
+                 if(vendor.getBusinessUnit().equals(businessUnit)) {
+                      return vendor;
+                 } else if(!isNullorEmpty(buDetail.getParentBu()) && vendor.getBusinessUnit().equals(buDetail.getParentBu())) {
+                     gVendorFromParentBu = vendor;
+                 }
+             }
+         }
+
+         return gVendorFromParentBu;
     }
 
     public boolean skipNcReport(NcKeyDataDTO request){

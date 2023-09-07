@@ -573,7 +573,10 @@ public final class EnumTypes {
         TT_PRODUCTION_ORDER_ATTACHMENT ("TTProductionOrderAttachment"),
         TT_PRODUCTION_COST_ENTITY("TTProductionCostEntity"),
         RELEASE_PRODUCTS("ReleaseProducts"),
-
+        ROUTE_VERSION("RouteVersion"),
+        ROUTE_OPERATION("RouteOperation"),
+        TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY("TTRouteOperationPropertiesResourceRequirementEntity"),
+        TT_RESOURCE_ENTITY("TTResourceEntity"),
         TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY ("TTProductionOrderPickingListEntity"),
         TT_PICKING_LIST_INVENTORY_TRANSACTIONS ("TTPickingListInventoryTransactions"),
         TT_REPORT_AS_FINISHED_INVENTORY_TRANS("TTReportAsFinishedInventoryTrans");
