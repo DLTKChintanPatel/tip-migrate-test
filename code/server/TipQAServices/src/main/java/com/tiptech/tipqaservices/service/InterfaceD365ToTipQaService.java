@@ -5,13 +5,48 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
-import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -91,6 +126,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     @Autowired
     StgReceiverStockDAO stgReceiverStockDAO;
 
+    @Autowired
+    StgItemMasterDAO stgItemMasterDAO;
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceD365ViewsToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.D365);
         return super.processAgentOnce(request);
@@ -125,26 +162,226 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Boolean response = false;
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
-                return false;
-            }
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ItemMaster", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            D365RestService restService = getD365RestService(agentInfo);
+            String itemMasterReleasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2, lastRan, agentInfo);
+            String itemMasterProductDefaultOrderSettingsV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3, lastRan, agentInfo);
+            String itemMasterTrackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS, lastRan, agentInfo);
+            String itemMasterTrackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY, lastRan, agentInfo);
+            String itemMasterProductCategoryEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_CATEGORY_ENTITY, lastRan, agentInfo);
+            String itemMasterProductSafetyDataSheetEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY, lastRan, agentInfo);
+            String itemMasterQualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY, lastRan, agentInfo);
 
-            SessionFactory sessionFactoryDel = null;
+            try {
+                ArrayNode hostItemMasterReleasedProductsV2 = getHostRecords(restService, itemMasterReleasedProductsV2Url, logDTO);
+                ArrayNode hostItemMasterProductDefaultOrderSettingsV3 = getHostRecords(restService, itemMasterProductDefaultOrderSettingsV3Url, logDTO);
+                ArrayNode hostItemMasterTrackingDimensionGroups = getHostRecords(restService, itemMasterTrackingDimensionGroupsUrl, logDTO);
+                ArrayNode hostItemMasterTrackingNumberGroupEntity = getHostRecords(restService, itemMasterTrackingNumberGroupEntityUrl, logDTO);
+                ArrayNode hostItemMasterProductCategoryEntity = getHostRecords(restService, itemMasterProductCategoryEntityUrl, logDTO);
+                ArrayNode hostItemMasterProductSafetyDataSheetEntity = getHostRecords(restService, itemMasterProductSafetyDataSheetEntityUrl, logDTO);
+                ArrayNode hostItemMasterQualityAssociationEntity = getHostRecords(restService, itemMasterQualityAssociationEntityUrl, logDTO);
+                Map<String, StgItemMaster> hostItemMasterReleasedProductsV2List = new HashMap<>();
+                Map<String, StgItemMaster> hostItemMasterProductDefaultOrderSettingsV3List = new HashMap<>();
+                Map<String, StgItemMaster> hostItemMasterTrackingDimensionGroupsList = new HashMap<>();
+                Map<String, StgItemMaster> hostItemMasterTrackingNumberGroupEntityList = new HashMap<>();
+                Map<String, StgItemMaster> hostItemMasterProductCategoryEntityList = new HashMap<>();
+                Map<String, StgItemMaster> hostItemMasterProductSafetyDataSheetEntityList = new HashMap<>();
+                Map<String, StgItemMaster> hostItemMasterQualityAssociationEntityList = new HashMap<>();
 
-            if (!isNull(sessionFactoryDel)) {
-                try {
-                    ObjectMapper objectMapper = new ObjectMapper();
-                    JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
-                    StgItemMaster stgItemMaster = interfaceD365ViewsToTipQaDAO.populateItemMasterFromJSON(itemJson, agentInfo);
-                } finally {
+                Map<String, Date> hostItemMasterReleasedProductsV2ModifiedDates = new HashMap<>();
+                Map<String, Date> hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates = new HashMap<>();
+                Map<String, Date> hostItemMasterTrackingDimensionGroupsModifiedDates = new HashMap<>();
+                Map<String, Date> hostItemMasterTrackingNumberGroupEntityModifiedDates = new HashMap<>();
+                Map<String, Date> hostItemMasterProductCategoryEntityModifiedDates = new HashMap<>();
+                Map<String, Date> hostItemMasterProductSafetyDataSheetEntityModifiedDates = new HashMap<>();
+                Map<String, Date> hostItemMasterQualityAssociationEntityModifiedDates = new HashMap<>();
 
+                for(JsonNode itemMasterObject: hostItemMasterProductDefaultOrderSettingsV3) {
+                    String itemMasterId = itemMasterObject.get("ItemNumber").asText();
+                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    if(hostItemMasterProductDefaultOrderSettingsV3List.containsKey(itemMasterId) &&
+                            (newModifiedDate.compareTo(hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.get(itemMasterId)) < 0)) {
+                        continue;
+                    } else {
+                        hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.put(itemMasterId, newModifiedDate);
+                    }
+                    StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, new StgItemMaster(),
+                            EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3);
+                    hostItemMasterProductDefaultOrderSettingsV3List.put(itemMasterId, stgItemMaster);
                 }
+
+                for(JsonNode itemMasterObject: hostItemMasterTrackingDimensionGroups) {
+                    String itemMasterId = itemMasterObject.get("GroupName").asText();
+                    Date newModifiedDate = new Date(itemMasterObject.get("Modified_Date").asLong());
+                    if(hostItemMasterTrackingDimensionGroupsList.containsKey(itemMasterId) &&
+                            (newModifiedDate.compareTo(hostItemMasterTrackingDimensionGroupsModifiedDates.get(itemMasterId)) < 0)) {
+                        continue;
+                    } else {
+                        hostItemMasterTrackingDimensionGroupsModifiedDates.put(itemMasterId, newModifiedDate);
+                    }
+                    StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, new StgItemMaster(),
+                            EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS);
+                    hostItemMasterTrackingDimensionGroupsList.put(itemMasterId, stgItemMaster);
+                }
+
+                for(JsonNode itemMasterObject: hostItemMasterTrackingNumberGroupEntity) {
+                    String itemMasterId = itemMasterObject.get("NumGroupId").asText();
+                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    if(hostItemMasterTrackingNumberGroupEntityList.containsKey(itemMasterId) &&
+                            (newModifiedDate.compareTo(hostItemMasterTrackingNumberGroupEntityModifiedDates.get(itemMasterId)) < 0)) {
+                        continue;
+                    } else {
+                        hostItemMasterTrackingNumberGroupEntityModifiedDates.put(itemMasterId, newModifiedDate);
+                    }
+                    StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, new StgItemMaster(),
+                            EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY);
+                    hostItemMasterTrackingNumberGroupEntityList.put(itemMasterId, stgItemMaster);
+                }
+
+                for(JsonNode itemMasterObject: hostItemMasterProductCategoryEntity) {
+                    String itemMasterId = itemMasterObject.get("ItemId").asText();
+                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    if(hostItemMasterProductCategoryEntityList.containsKey(itemMasterId) &&
+                            (newModifiedDate.compareTo(hostItemMasterProductCategoryEntityModifiedDates.get(itemMasterId)) < 0)) {
+                        continue;
+                    } else {
+                        hostItemMasterProductCategoryEntityModifiedDates.put(itemMasterId, newModifiedDate);
+                    }
+                    StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, new StgItemMaster(),
+                            EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_CATEGORY_ENTITY);
+                    hostItemMasterProductCategoryEntityList.put(itemMasterId, stgItemMaster);
+                }
+
+                for(JsonNode itemMasterObject: hostItemMasterProductSafetyDataSheetEntity) {
+                    String itemMasterId = itemMasterObject.get("ItemId").asText();
+                    if(hostItemMasterProductSafetyDataSheetEntityList.containsKey(itemMasterId)) {
+                        continue;
+                    }
+                    StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, new StgItemMaster(),
+                            EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY);
+                    hostItemMasterProductSafetyDataSheetEntityList.put(itemMasterId, stgItemMaster);
+                }
+
+                for(JsonNode itemMasterObject: hostItemMasterQualityAssociationEntity) {
+                    String itemMasterId = itemMasterObject.get("ItemRelation").asText();
+                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    if(hostItemMasterQualityAssociationEntityList.containsKey(itemMasterId) &&
+                            (newModifiedDate.compareTo(hostItemMasterQualityAssociationEntityModifiedDates.get(itemMasterId)) < 0)) {
+                        continue;
+                    } else {
+                        hostItemMasterQualityAssociationEntityModifiedDates.put(itemMasterId, newModifiedDate);
+                    }
+                    StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, new StgItemMaster(),
+                            EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY);
+                    hostItemMasterQualityAssociationEntityList.put(itemMasterId, stgItemMaster);
+                }
+
+                for(JsonNode itemMasterObject: hostItemMasterReleasedProductsV2) {
+                    String itemMasterId = itemMasterObject.get("ItemNumber").asText();
+                    Date newModifiedDate = new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong());
+                    if(hostItemMasterReleasedProductsV2List.containsKey(itemMasterId) &&
+                            (newModifiedDate.compareTo(hostItemMasterReleasedProductsV2ModifiedDates.get(itemMasterId)) < 0)) {
+                        continue;
+                    } else {
+                        hostItemMasterReleasedProductsV2ModifiedDates.put(itemMasterId, newModifiedDate);
+                    }
+                    StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, new StgItemMaster(),
+                            EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2);
+                    if(hostItemMasterProductDefaultOrderSettingsV3List.containsKey(itemMasterObject.get("ItemNumber").asText())) {
+                        StgItemMaster sourceStgItemMaster = hostItemMasterProductDefaultOrderSettingsV3List.get(itemMasterObject.get("ItemNumber").asText());
+                        BeanUtils.copyProperties(sourceStgItemMaster, stgItemMaster, PropertyHelper.getNullPropertyNames(sourceStgItemMaster));
+                    }
+
+                    if(hostItemMasterTrackingDimensionGroupsList.containsKey(itemMasterObject.get("TrackingDimensionGroupName").asText())) {
+                        StgItemMaster sourceStgItemMaster = hostItemMasterTrackingDimensionGroupsList.get(itemMasterObject.get("TrackingDimensionGroupName").asText());
+                        BeanUtils.copyProperties(sourceStgItemMaster, stgItemMaster, PropertyHelper.getNullPropertyNames(sourceStgItemMaster));
+                    }
+
+                    if(hostItemMasterTrackingNumberGroupEntityList.containsKey(itemMasterObject.get("BatchNumberGroupCode").asText())) {
+                        StgItemMaster sourceStgItemMaster = hostItemMasterTrackingNumberGroupEntityList.get(itemMasterObject.get("BatchNumberGroupCode").asText());
+                        BeanUtils.copyProperties(sourceStgItemMaster, stgItemMaster, PropertyHelper.getNullPropertyNames(sourceStgItemMaster));
+                    }
+
+                    if(hostItemMasterProductCategoryEntityList.containsKey(itemMasterObject.get("ItemNumber").asText())) {
+                        StgItemMaster sourceStgItemMaster = hostItemMasterProductCategoryEntityList.get(itemMasterObject.get("ItemNumber").asText());
+                        BeanUtils.copyProperties(sourceStgItemMaster, stgItemMaster, PropertyHelper.getNullPropertyNames(sourceStgItemMaster));
+                    }
+
+                    if(hostItemMasterProductSafetyDataSheetEntityList.containsKey(itemMasterObject.get("ItemNumber").asText())) {
+                        StgItemMaster sourceStgItemMaster = hostItemMasterProductSafetyDataSheetEntityList.get(itemMasterObject.get("ItemNumber").asText());
+                        BeanUtils.copyProperties(sourceStgItemMaster, stgItemMaster, PropertyHelper.getNullPropertyNames(sourceStgItemMaster));
+                    }
+
+                    if(hostItemMasterQualityAssociationEntityList.containsKey(itemMasterObject.get("ItemNumber").asText())) {
+                        StgItemMaster sourceStgItemMaster = hostItemMasterQualityAssociationEntityList.get(itemMasterObject.get("ItemNumber").asText());
+                        BeanUtils.copyProperties(sourceStgItemMaster, stgItemMaster, PropertyHelper.getNullPropertyNames(sourceStgItemMaster));
+                    }
+                    hostItemMasterReleasedProductsV2List.put(itemMasterId, stgItemMaster);
+                }
+
+                List<StgItemMaster> sortedHostItemMasterList = hostItemMasterReleasedProductsV2List.entrySet().stream()
+                        .sorted(Map.Entry.comparingByValue(compareFunctionForItemMaster()))
+                        .map(item->item.getValue()).collect(Collectors.toList());
+
+                for(StgItemMaster stgItemMaster: sortedHostItemMasterList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
+                    stgItemMaster.generateDefaultValues(agentInfo);
+                    stgItemMaster.setTraceByReceiverNumber("F");
+                    stgItemMaster.setItemMake("F");
+                    stgItemMaster.setItemBuy("F");
+                    stgItemMaster.setRiPlanningRequired("F");
+                    stgItemMaster.setTraceByHeatCode("F");
+                    stgItemMaster.setTraceByTraceCode("F");
+                    stgItemMaster.setAutoGenSerialNumber("O");
+                    stgItemMaster.setItemCfeGfe("F");
+                    stgItemMaster.setProprietary("F");
+                    stgItemMaster.setTraceByUid("F");
+                    stgItemMaster.setTraceByWorkOrder("F");
+                    stgItemMaster.setConfigurationRequired("F");
+                    stgItemMaster.setPrvntWoCloseOpenIp("F");
+                    stgItemMaster.setPrvntWoCloseOpenNc("F");
+                    stgItemMaster.setPrvntWoCloseMissingConfig("F");
+                    stgItemMaster.setPrvntWoCloseIncompConfig("F");
+                    stgItemMaster.setPrvntWoCloseDeviceConfig("F");
+                    stgItemMaster.setPrvntWoCloseRoutedQty("F");
+                    stgItemMaster.setSoftwareRequired("F");
+                    stgItemMaster.setSoftwareType("N");
+                    stgItemMaster.setLineReplaceableUnit("F");
+                    stgItemMaster.setMslLevel("1");
+                    stgItemMaster.setExternallyManaged("F");
+                    stgItemMaster.setTransType("A");
+
+                    /*TODO: these will be removed after feedbacks are provided from Alex*/
+                    stgItemMaster.setInspRequired("F");
+                    stgItemMaster.setTraceByDateCode("F");
+                    stgItemMaster.setTraceByShelfLife("F");
+                    stgItemMaster.setLifeCycleDuration(1000L);
+                    stgItemMaster.setTimeControlledItem("F");
+                    stgItemMaster.setMsdsNumber("ANY_NUM");
+
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Project record: " + stgItemMaster.getItemMasterId());
+
+                    response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logDTO.getLogs());
+
+                    Date hostRecordDate = stgItemMaster.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processItemMaster", interfaceAgentLogDTO);
@@ -154,10 +391,57 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-//    @Override
-//    public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
-//        return processAgentWorkOrderPriorToSnAssign(interfaceAgentLogDTO, true);
-//    }
+    private StgItemMaster populateItemMasterFromJSON (JsonNode itemMasterObject, StgItemMaster stgItemMaster, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2.equals(agentName)) {
+            if(!isNullorEmpty(itemMasterObject.get("TTProductName").asText())) {
+                stgItemMaster.setPartNumber(itemMasterObject.get("TTProductName").asText());
+            } else {
+                stgItemMaster.setPartNumber("dummyPartNumber");
+            }
+            stgItemMaster.setPartDesc(itemMasterObject.get("Description").asText());
+            stgItemMaster.setCommRefNum(itemMasterObject.get("CommodityCodeId").asText());
+            stgItemMaster.setPartDesc2(itemMasterObject.get("ProductSearchName").asText());
+            stgItemMaster.setPartStdCost( new BigDecimal(itemMasterObject.get("AverageCostPrice").asText()));
+            stgItemMaster.setPartBuyer(itemMasterObject.get("BuyerGroupId").asText());
+            stgItemMaster.setProdGroup(itemMasterObject.get("ProductGroupId").asText());
+            stgItemMaster.setShelfLife(itemMasterObject.get("ShelfLifePeriodDays").asLong());
+            if(!isNullorEmpty(itemMasterObject.get("TrackingDimensionGroupName").asText())) {
+                stgItemMaster.setTraceBySerialNumber(itemMasterObject.get("TrackingDimensionGroupName").asText());
+                stgItemMaster.setTraceByLotCode(itemMasterObject.get("TrackingDimensionGroupName").asText());
+            } else {
+                stgItemMaster.setTraceBySerialNumber("F");
+                stgItemMaster.setTraceByLotCode("F");
+            }
+            stgItemMaster.setTraceByDateCode(itemMasterObject.get("TrackingDimensionGroupName").asText());
+            stgItemMaster.setUnitOfMeasure(itemMasterObject.get("InventoryUnitSymbol").asText());
+            stgItemMaster.setCountryCode(itemMasterObject.get("OriginCountryRegionId").asText());
+            stgItemMaster.setHazmatControlled(itemMasterObject.get("HMIMIndicator").asText());
+            stgItemMaster.setItemType(itemMasterObject.get("ProductType").asText());
+            stgItemMaster.setCotsItem(itemMasterObject.get("AverageCostPrice").asText());
+            stgItemMaster.setHostLastImportDate(new Date(itemMasterObject.get("TTCreatedDateTime_InventTable").asLong()));
+            stgItemMaster.setHostLastModifiedDate(new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong()));
+            stgItemMaster.setHostOrganization(itemMasterObject.get("dataAreaId").asText());
+        } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3.equals(agentName)) {
+            stgItemMaster.setWarehouse(String.valueOf(itemMasterObject.get("ProcurementWarehouseId")));
+        } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_CATEGORY_ENTITY.equals(agentName)) {
+            stgItemMaster.setClassCode(itemMasterObject.get("CategoryHierarchyName").asText());
+        } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY.equals(agentName)) {
+//            stgItemMaster.setInspRequired(itemMasterObject.get("").asText());
+        }
+        return stgItemMaster;
+    }
+
+    private Comparator<StgItemMaster> compareFunctionForItemMaster() {
+        Comparator<StgItemMaster> comparator = new Comparator<StgItemMaster>() {
+            @Override
+            public int compare(StgItemMaster appr1, StgItemMaster appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate() , appr2.getHostLastModifiedDate());
+                return comparison;
+            }
+        };
+
+        return comparator;
+    }
 
 
     private String[] getOrganizationIDFilters(D365ToQAOptions agentOptions) {
@@ -2007,7 +2291,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             } finally {
 //                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
 //                        EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WORK_ORDER.getValue(), numberOfWORecInsertedOnStgTbl);
-                //interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
 
         } catch (Exception ex) {
@@ -2069,7 +2353,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         }
 
          //WO SN Assign
-        if (d365ToQAOptions != null && d365ToQAOptions.activateWorkOrderSNAssign != null && d365ToQAOptions.activateWorkOrderSNAssign) {
+        if (d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment) {
             processSubAgentWoSNAssign(interfaceAgentLogDTO, hostWorkOrderList);
             logger.trace("Done reviewing and processing WO Subagent as for SN Assignments");
         }
@@ -2144,8 +2428,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     }
                 }
             } finally {
-                int numberOfPickListRecordInsertedOnStgTbl = 0;
-                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberOfPickListRecordInsertedOnStgTbl);
+                //int numberOfPickListRecordInsertedOnStgTbl = 0;
+                //utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberOfPickListRecordInsertedOnStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
 

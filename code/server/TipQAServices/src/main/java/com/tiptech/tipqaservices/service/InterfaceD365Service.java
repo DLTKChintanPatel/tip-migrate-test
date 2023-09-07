@@ -70,6 +70,27 @@ public class InterfaceD365Service extends InterfaceERPService {
             case ITEM_MASTER:
                 agentUrl = d365AgentServiceName.itemMaster + "?sap-client=%SAP_CLIENT_ID%&$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
                 break;
+            case ITEM_MASTER_RELEASED_PRODUCTS_V2:
+                agentUrl = "data/" + d365AgentServiceName.itemMasterReleasedProductsV2 + "?cross-company=true&$filter=TTModifiedDateTime_InventTable gt %lastRanDate%Z";
+                break;
+            case ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3:
+                agentUrl = "data/" + d365AgentServiceName.itemMasterProductDefaultOrderSettingsV3 + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case ITEM_MASTER_TRACKING_DIMENSION_GROUPS:
+                agentUrl  = "data/" + d365AgentServiceName.itemMasterTrackingDimensionGroups + "?cross-company=true";
+                break;
+            case ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.itemMasterTrackingNumberGroupEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case ITEM_MASTER_PRODUCT_CATEGORY_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.itemMasterProductCategoryEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.itemMasterProductSafetyDataSheetEntity + "?cross-company=true";
+                break;
+            case ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.itemMasterQualityAssociationEntity + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
             case COMMODITY:
                 agentUrl = d365AgentServiceName.commodity + "?sap-client=%SAP_CLIENT_ID%&$filter= %materialFilter% Spras eq '%language%'&";
                 break;
