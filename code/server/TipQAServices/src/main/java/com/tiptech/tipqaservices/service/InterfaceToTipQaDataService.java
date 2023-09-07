@@ -9,155 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
-import com.tiptech.tipqadatamodel.domain.GAltItem;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.GCustomerSites;
-import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationExt;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
-import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
-import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
-import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.GtCalResult;
-import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
-import com.tiptech.tipqadatamodel.domain.GtCalStdUsed;
-import com.tiptech.tipqadatamodel.domain.GtCalStdUsedHist;
-import com.tiptech.tipqadatamodel.domain.GtCategory;
-import com.tiptech.tipqadatamodel.domain.GtCommCode;
-import com.tiptech.tipqadatamodel.domain.GtLocation;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtTstStation;
-import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
-import com.tiptech.tipqadatamodel.domain.Identifiable;
-import com.tiptech.tipqadatamodel.domain.ImCustomData;
-import com.tiptech.tipqadatamodel.domain.IpCriteria;
-import com.tiptech.tipqadatamodel.domain.NcType;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.NclineC;
-import com.tiptech.tipqadatamodel.domain.NclineCls;
-import com.tiptech.tipqadatamodel.domain.NclineD;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
-import com.tiptech.tipqadatamodel.domain.RiCriteria;
-import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
-import com.tiptech.tipqadatamodel.domain.RiPriority;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiSerial;
-import com.tiptech.tipqadatamodel.domain.RiSetup;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SAPOptions;
-import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
-import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.SrQicWeights;
-import com.tiptech.tipqadatamodel.domain.SrReceiver;
-import com.tiptech.tipqadatamodel.domain.SrStatChange;
-import com.tiptech.tipqadatamodel.domain.SrValidStatus;
-import com.tiptech.tipqadatamodel.domain.SrVendorType;
-import com.tiptech.tipqadatamodel.domain.StgAltItem;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgAslStatus;
-import com.tiptech.tipqadatamodel.domain.StgBase;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgCommon;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
-import com.tiptech.tipqadatamodel.domain.StgDepartment;
-import com.tiptech.tipqadatamodel.domain.StgGageMaster;
-import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
-import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
-import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
-import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
-import com.tiptech.tipqadatamodel.domain.StgNcDetail;
-import com.tiptech.tipqadatamodel.domain.StgNcHeader;
-import com.tiptech.tipqadatamodel.domain.StgNcSerial;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
-import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
-import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
-import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
-import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgSnConfig;
-import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.domain.TmJobCode;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -2818,11 +2670,12 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean shouldRunPickList(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                      DeltekToQAOptions deltekToQAOptions, HostToQAOptions hostToQaOptions, SAPOptions sapOptions) {
+                                      DeltekToQAOptions deltekToQAOptions, HostToQAOptions hostToQaOptions, SAPOptions sapOptions, D365ToQAOptions d365ToQAOptions) {
         return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWorkOrderPickList != null && oracleAgentOptions.activateWorkOrderPickList)
                 || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderPickList != null && deltekToQAOptions.activateWorkOrderPickList)
                 || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOPickList != null && hostToQaOptions.activateWOPickList)
-                || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && sapOptions != null && sapOptions.activateWorkOrderPickList != null && sapOptions.activateWorkOrderPickList);
+                || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && sapOptions != null && sapOptions.activateWorkOrderPickList != null && sapOptions.activateWorkOrderPickList) ||
+                (EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) && d365ToQAOptions != null &&  d365ToQAOptions.activateWorkOrderPickList!= null && d365ToQAOptions.activateWorkOrderPickList);
     }
 
     private boolean shouldRunWoCustomer(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions) {
@@ -2832,19 +2685,21 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean shouldRunWoRouting(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                       HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions) {
+                                       HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions, D365ToQAOptions d365ToQAOptions) {
         return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWORouting != null && deltekToQAOptions.activateWORouting) ||
                 (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting) ||
                 (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null &&  hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting) ||
-                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null &&  sapOptions.activateWORouting != null && sapOptions.activateWORouting );
+                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null &&  sapOptions.activateWORouting != null && sapOptions.activateWORouting ) ||
+                (EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) && d365ToQAOptions != null &&  d365ToQAOptions.activateWORouting != null && d365ToQAOptions.activateWORouting );
     }
 
     private boolean shouldRunWoBom(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                   HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions) {
+                                   HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions, D365ToQAOptions d365ToQAOptions) {
         return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWOBOM != null && deltekToQAOptions.activateWOBOM) ||
                 (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM) ||
                 (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM != null && hostToQaOptions.activateWOBOM) ||
-                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null && sapOptions.activateWOBOM != null && sapOptions.activateWOBOM );
+                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null && sapOptions.activateWOBOM != null && sapOptions.activateWOBOM ) ||
+                (EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) && d365ToQAOptions != null &&  d365ToQAOptions.activateWOBOM!= null && d365ToQAOptions.activateWOBOM);
     }
 
     private boolean shouldRunWoOperations(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
@@ -2908,6 +2763,7 @@ public class InterfaceToTipQaDataService {
             DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
@@ -3040,12 +2896,12 @@ public class InterfaceToTipQaDataService {
             }
 
             // WO Routing
-            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions);
+            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
             if (shouldProcessWoRouting) {
                 response = processSubAgentWoOrderRouting(interfaceAgentLogDTO, workOrderUpdateList);
             }
 
-            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions);
+            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
             /*Work Order BOM*/
             if (shouldProcessWoBom) {
 //                response = processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
@@ -3062,7 +2918,9 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))  ||
-                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
+            || ((agentInfo.getMrpType().equals(
+                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment))) {
                 for (Pair<StgWorkOrder,Boolean> stgWorkOrderBooleanPair : stgWorkOrdersPairForSn) {
                     processSubAgentWoProcessSn(stgWorkOrderBooleanPair.getLeft(), stgWorkOrderBooleanPair.getRight(), interfaceAgentLogDTO);
                 }
@@ -3070,14 +2928,16 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
-                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
+            || (agentInfo.getMrpType().equals(
+                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment == true)) {
                 // Commented out this log as per discussion that we need to remove excessive logging
 //                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
 //                        "0 Records have been processed by the Work Order SN Agent");
             }
 
             // WO Pick List
-            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions, sapOptions);
+            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions, sapOptions, d365ToQAOptions);
             if (shouldProcessPickList) {
                 response = processSubAgentWOPickList(businessUnitObject, interfaceAgentLogDTO);
             }

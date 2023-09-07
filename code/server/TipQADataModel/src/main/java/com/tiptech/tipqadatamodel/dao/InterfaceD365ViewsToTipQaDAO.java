@@ -135,6 +135,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgSerialAssign.setLotCode(serialAssignObject.get("inventBatchId").asText());
         stgSerialAssign.setHostOrganization(serialAssignObject.get("dataAreaId").asText());
         stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("TT_CreatedDateTime").asLong()));
+        stgSerialAssign.setHostLastModifiedDate(new Date(serialAssignObject.get("TT_ModifiedDateTime").asLong()));
         return stgSerialAssign;
     }
 

@@ -1902,7 +1902,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             } finally {
 //                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(),
 //                        EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WORK_ORDER.getValue(), numberOfWORecInsertedOnStgTbl);
-                //interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
 
         } catch (Exception ex) {
@@ -1964,7 +1964,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         }
 
          //WO SN Assign
-        if (d365ToQAOptions != null && d365ToQAOptions.activateWorkOrderSNAssign != null && d365ToQAOptions.activateWorkOrderSNAssign) {
+        if (d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment) {
             processSubAgentWoSNAssign(interfaceAgentLogDTO, hostWorkOrderList);
             logger.trace("Done reviewing and processing WO Subagent as for SN Assignments");
         }
@@ -2039,8 +2039,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     }
                 }
             } finally {
-                int numberOfPickListRecordInsertedOnStgTbl = 0;
-                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberOfPickListRecordInsertedOnStgTbl);
+                //int numberOfPickListRecordInsertedOnStgTbl = 0;
+                //utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_PICKLIST.getValue(), numberOfPickListRecordInsertedOnStgTbl);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
 
