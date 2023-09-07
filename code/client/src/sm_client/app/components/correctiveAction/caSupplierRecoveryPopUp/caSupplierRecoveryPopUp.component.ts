@@ -30,6 +30,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { ContentReadyEvent } from 'devextreme/ui/data_grid';
 
 type DateType = "dateModified" | "dateCompleted";
 interface ExtdCaSuprecPopHeader extends Omit<CaSuprecPopHeader, DateType> {
@@ -529,12 +531,17 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if(this.caSupplierRecoveryDetailGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !this.newRec) {
@@ -755,12 +762,28 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     }
     // these all method is used in html but no implemented in componenet. so we add these placeholder methods
     viewHeaderHistory(){}
-    allowPrev(){ return false; }
-    allowNext(){ return false; }
-    firstRecord(){}
-    prevRecord(){}
-    nextRecord(){}
-    lastRecord(){}
+    allowPrev(){ 
+        return !this.recordEdited && this.selectedRecordIndex > 0;
+    }
+    allowNext(){ 
+        return !this.recordEdited && this.caSupplierRecoveryDetailGridData && (this.selectedRecordIndex < this.caSupplierRecoveryDetailGridData.length - 1); 
+    }
+    firstRecord(){
+        this.selectedRecordIndex = 0;
+        this.setRecord(this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex]);
+    }
+    prevRecord(){
+        this.selectedRecordIndex--;
+        this.setRecord(this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex]);
+    }
+    nextRecord(){
+        this.selectedRecordIndex++;
+        this.setRecord(this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex]);
+    }
+    lastRecord(){
+        this.selectedRecordIndex = this.caSupplierRecoveryDetailGridData.length - 1;
+        this.setRecord(this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex]);
+    }
 
     showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
@@ -913,5 +936,19 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.summaryRemarks = null;
         this.configure();
     }
+
+    setRecord(record: any) {
+        this.selectedRecord = record;
+        //this.getPopupData();
+        let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
+        dataGrid.selectRows(record, false);
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: any) {
+        this.selectedRecord = currentSelectedRecord;
+    }
+
 }
+
+
 

@@ -76,7 +76,8 @@
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.receiverNum}}</label>
             </div>
             <div class="col-sm-2">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].QUANTITY_RECEIVED, 'Quantity_Received', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:1')" >{{vari[0].QUANTITY_RECEIVED}}/{{vari[0].PURCHASING_UOM}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(vari[0].QUANTITY_RECEIVED, 'Quantity_Received', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:1')" >
+                    {{vari[0].QUANTITY_RECEIVED}}/{{checkUOMForDeltekInterface() ? vari[0].INVENTORY_UOM : vari[0].PURCHASING_UOM }} :</label>
             </div>
             <div class="col-sm-1">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.lotQty}}/{{domain.modifiedRiIdentRec?.riRecord?.purchasingUom}}</label>

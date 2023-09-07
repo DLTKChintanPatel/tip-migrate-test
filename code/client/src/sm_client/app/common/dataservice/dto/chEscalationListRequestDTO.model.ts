@@ -2,7 +2,7 @@ import { BaseRequestDTO } from "./baseRequestDTO.model";
 
 
 export interface ChEscalationListRequestDTO extends BaseRequestDTO {
-     chType?: string;
+     chType?: string[];
      chnumber?: string;
      nextEscDateFrom?: Date;
      nextEscDateTo?: Date;

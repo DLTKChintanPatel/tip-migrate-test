@@ -774,7 +774,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 "lockSN":       risn,
                 "moduleCode":   "RI"
             };
-           this.receivingInspectionService.unLockRecord( params, cleanup );
+           this.receivingInspectionService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -869,9 +869,6 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RI", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":         this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);

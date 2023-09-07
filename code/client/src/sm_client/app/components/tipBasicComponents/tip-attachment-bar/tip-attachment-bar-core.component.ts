@@ -152,7 +152,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
         || this.attachmentGrpList)) {
       let request: AttachmentRequestDTO = {};
 
-      request.moduleType = this.moduleType;
+      request.moduleType = (this.moduleType == "CA_SUPREC") ? "CA" : this.moduleType;
       request.businessUnit = this.businessUnit;
       request.attachmentGrp = this.attachmentGrp;
       request.rStatus = "A";

@@ -169,7 +169,7 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
 
 
 interface queryType {
-    chType?: string;
+    chType?: string[];
     typeDesc?: string;
     chnumber?: string;
     nextEscDateFrom?: Date;

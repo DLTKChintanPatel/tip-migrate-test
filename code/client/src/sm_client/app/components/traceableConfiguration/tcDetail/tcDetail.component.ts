@@ -5016,7 +5016,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "lockSN":       ulsn,
                 "moduleCode":   "SN"
             };
-            this.tipSharedService.angularDataService.unLockRecord( params, cleanup );
+            this.tipSharedService.angularDataService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -5115,9 +5115,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.handleRecordLockForSameUserOnNotificationArrived(data, "SN", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly();
                     this.updateLockStatus(0, true);

@@ -1050,7 +1050,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "lockSN": casn,
                 "moduleCode": "CA"
             };
-            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel);
+            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel).subscribe(() => {});
             this.domain.setSelectedViewOnlyStatus(true);
             this.setReassignButton();
             this.updateLockStatus(0, false);
@@ -1274,9 +1274,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession": () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
@@ -1599,6 +1596,15 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult', params);
         }
         this.domain.clearPreviousStateData();
+    }
+
+    refreshAndRepaintGrid(gridComponent: GridComponent): void{
+        if(gridComponent && gridComponent.getGridInstance()){
+            let gridInstance = gridComponent.getGridInstance();
+            gridInstance.refresh();
+            gridInstance.repaint();
+        }
+		
     }
 
     // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

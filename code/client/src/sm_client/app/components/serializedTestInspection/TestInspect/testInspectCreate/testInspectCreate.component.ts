@@ -549,6 +549,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
+        this.getSelectedSerials();
     }
 
     clickSelectSite(): void {
@@ -642,24 +643,30 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 } else {
                     self.dataObject.defectCodeList = data.defectCodesList;
                     self.operation = data.gOperation;
-                    this.updateDataGripdDefectCodeDropDown();
-                    if (self.dataObject.defectCodeList.length > 0) {
-                        this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
-                        this.selectDefectCode();
-                    } else {
-                        let params1: TestInspectCreateSetupRequestDTO = {
-                            'businessUnit': this.userData.businessUnit,
-                        };
-                        this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
-                            this.dataObject.defectCodeList = results.defectCodeList;
-                            if (results.defectCodeList.length > 0) {
-                                this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
-                                this.selectDefectCode();
-                            }
-                        });
-                    }
                     this.lastOperationCode = this.dataObject.operationCode;
                     this.isOperationFail = self.operation.passFail === "F";
+                    if(this.isOperationFail && this.dataObject.snSetup.skipDefectNoPF === 'T') {
+                        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect' } ];
+                        self.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                        self.selectDefectCode();
+                    } else {
+                        this.updateDataGripdDefectCodeDropDown();
+                        if (self.dataObject.defectCodeList.length > 0) {
+                            this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                            this.selectDefectCode();
+                        } else {
+                            let params1: TestInspectCreateSetupRequestDTO = {
+                                'businessUnit': this.userData.businessUnit,
+                            };
+                            this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
+                                this.dataObject.defectCodeList = results.defectCodeList;
+                                if (results.defectCodeList.length > 0) {
+                                    this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
+                                    this.selectDefectCode();
+                                }
+                            });
+                        }
+                    }
                 }
             });
         }
@@ -994,7 +1001,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getSelectedSerials(): void {
-        if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
+        if (((this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "") || this.dataObject?.isSerialOnly == false) && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
             let params: GetGSerialAssignRecordsRequestDTO = {
                 "workOrder":      this.dataObject.workOrder,
                 "businessUnit":   this.userData.businessUnit,
@@ -1011,8 +1018,16 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.warningMessage = data.message;
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 } else {
-                    if (data.gSerialSelectedList) {
-                        this.dataObject.selectedSerials = data.gSerialSelectedList;
+                    if (data.gSerialSelectedList || !this.dataObject.isSerialOnly) {
+
+                        if(!this.dataObject.isSerialOnly){
+                            let temp = [];
+                            data.gSerialAssignList.filter(item => temp.push(item.serialnum));
+                            this.dataObject.selectedSerials = temp;
+                        } else {
+                            this.dataObject.selectedSerials = data.gSerialSelectedList;
+                        }
+                        
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
                         if (!data.gSerialUnassigned) {
@@ -1021,8 +1036,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         if (!this.dataObject.selectedSerials) {
                             this.dataObject.selectedSerials = [];
                         }
-                        for (let i = 0; i < data.gSerialSelectedList.length; i++) {
-                            if (!data.gSerialUnassigned.includes(data.gSerialSelectedList[i])) {
+                        for (let i = 0; i < this.dataObject.selectedSerials.length; i++) {
+                            if (!data.gSerialUnassigned.includes(this.dataObject.selectedSerials[i])) {
                                 reinspect = true;
                             }
                         }
@@ -2655,6 +2670,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
                         this.getWoOpStep(false);
+                        this.getSelectedSerials();
                     }
                 });
         }
