@@ -204,6 +204,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             String itemMasterProductSafetyDataSheetEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY, lastRan, agentInfo);
             String itemMasterQualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY, lastRan, agentInfo);
 
+            itemMasterProductDefaultOrderSettingsV3Url = addWareHouseFilter(agentInfo.getInterfaceOptions().d365ToQAOptions, itemMasterProductDefaultOrderSettingsV3Url, "ProcurementWarehouseId");
+
             try {
                 ArrayNode hostItemMasterReleasedProductsV2 = getHostRecords(restService, itemMasterReleasedProductsV2Url, logDTO);
                 ArrayNode hostItemMasterProductDefaultOrderSettingsV3 = getHostRecords(restService, itemMasterProductDefaultOrderSettingsV3Url, logDTO);
