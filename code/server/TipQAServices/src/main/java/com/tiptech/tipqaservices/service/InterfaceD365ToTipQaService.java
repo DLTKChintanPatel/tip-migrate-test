@@ -930,15 +930,16 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                                              Function.identity(),
                                              (e1, e2) -> e2
                                      ));
-                ArrayNode productionOrderList = getHostRecords(restService, productionOrderUrl, interfaceAgentLogDTO);
-                Map<String, JsonNode> productionOrderBySourceRouteId =
-                        StreamSupport.stream(productionOrderList.spliterator(), false)
-                                     .filter(productionOrder -> productionOrder.get("SourceRouteId") != null)
-                                     .collect(Collectors.toMap(
-                                             productionOrder -> productionOrder.get("SourceRouteId").asText(),
-                                             Function.identity(),
-                                             (e1, e2) -> e2
-                                     ));
+                // Not used to build data for now. May be needed after feedback.
+                // ArrayNode productionOrderList = getHostRecords(restService, productionOrderUrl, interfaceAgentLogDTO);
+                // Map<String, JsonNode> productionOrderBySourceRouteId =
+                //        StreamSupport.stream(productionOrderList.spliterator(), false)
+                //                     .filter(productionOrder -> productionOrder.get("SourceRouteId") != null)
+                //                     .collect(Collectors.toMap(
+                //                             productionOrder -> productionOrder.get("SourceRouteId").asText(),
+                //                             Function.identity(),
+                //                             (e1, e2) -> e2
+                //                     ));
                 ArrayNode routeOperationPropertiesList = getHostRecords(restService, routeOperationPropertiesUrl, interfaceAgentLogDTO);
                 Map<String, JsonNode> routeOperationPropertiesByRouteId =
                         StreamSupport.stream(routeOperationPropertiesList.spliterator(), false)
@@ -948,15 +949,16 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                                              Function.identity(),
                                              (e1, e2) -> e2
                                      ));
-                ArrayNode resourceEntityList = getHostRecords(restService, resourceEntityUrl, interfaceAgentLogDTO);
-                Map<String, JsonNode> resourceEntityByWrkCtrId =
-                        StreamSupport.stream(resourceEntityList.spliterator(), false)
-                                     .filter(resourceEntity -> resourceEntity.get("WrkCtrId") != null)
-                                     .collect(Collectors.toMap(
-                                             resourceEntity -> resourceEntity.get("WrkCtrId").asText(),
-                                             Function.identity(),
-                                             (e1, e2) -> e2
-                                     ));
+                // Not used to build data for now. May be needed after feedback.
+                // ArrayNode resourceEntityList = getHostRecords(restService, resourceEntityUrl, interfaceAgentLogDTO);
+                // Map<String, JsonNode> resourceEntityByWrkCtrId =
+                //         StreamSupport.stream(resourceEntityList.spliterator(), false)
+                //                      .filter(resourceEntity -> resourceEntity.get("WrkCtrId") != null)
+                //                      .collect(Collectors.toMap(
+                //                              resourceEntity -> resourceEntity.get("WrkCtrId").asText(),
+                //                              Function.identity(),
+                //                              (e1, e2) -> e2
+                //                      ));
 
                 ArrayNode routeVersions = getHostRecords(restService, routeVersionUrl, interfaceAgentLogDTO);
                 List<StgRouting> stgRoutingList = new ArrayList<>(routeVersions.size());
@@ -966,14 +968,16 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     if (routeOperation == null) continue;
                     String operationId = routeOperation.get("OperationId").asText();
                     JsonNode operation = operationByOperationId.get(operationId);
-                    JsonNode productionOrder = productionOrderBySourceRouteId.get(operationId);
+                    // Not used to build data for now. May be needed after feedback.
+                    // JsonNode productionOrder = productionOrderBySourceRouteId.get(operationId);
                     JsonNode routeOperationProperties = routeOperationPropertiesByRouteId.get(routeId);
-                    if (routeOperationProperties == null) continue;
-                    String requiredOperationsResourceId = routeOperationProperties.get("RequiredOperationsResourceId").asText();
-                    JsonNode resourceEntity = resourceEntityByWrkCtrId.get(requiredOperationsResourceId);
+                    // Not used to build data for now. May be needed after feedback.
+                    // if (routeOperationProperties == null) continue;
+                    // String requiredOperationsResourceId = routeOperationProperties.get("RequiredOperationsResourceId").asText();
+                    // JsonNode resourceEntity = resourceEntityByWrkCtrId.get(requiredOperationsResourceId);
                     StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(
-                            agentInfo, routeVersion, routeOperation, productionOrder, operation,
-                            routeOperationProperties, resourceEntity
+                            agentInfo, routeVersion, routeOperation, null /* productionOrder */, operation,
+                            routeOperationProperties, null /* resourceEntity */
                     );
                     stgRoutingList.add(stgRouting);
                 }
