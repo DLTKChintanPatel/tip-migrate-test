@@ -14,7 +14,10 @@ public class D365AgentServiceName {
     public String customer = "etcustomermasterSet";
 
     @JsonProperty("vendor")
-    public String vendor = "etvendormasterSet";
+    public String vendor = "VendorsV2";
+
+    @JsonProperty("vendorSites")
+    public String vendorSites = "VendorsV2";
 
     @JsonProperty("POLine")
     public String POLine = "etpoitemmasterSet";
@@ -25,8 +28,26 @@ public class D365AgentServiceName {
     @JsonProperty("inventory")
     public String inventory = "etbatchinventorySet";
 
-    @JsonProperty("bom")
-    public String bom = "etbomheaderSet";
+    @JsonProperty("BillOfMaterialsVersions")
+    public String BillOfMaterialsVersions = "BillOfMaterialsVersionsV3";
+
+    @JsonProperty("ProductionBillOfMaterialsLines")
+    public String ProductionBillOfMaterialsLines = "ProductionBillOfMaterialsLines";
+
+    @JsonProperty("BillOfMaterialsLines")
+    public String BillOfMaterialsLines = "BillOfMaterialsLinesV3";
+
+    @JsonProperty("ProductionOrders")
+    public String ProductionOrders = "ProductionOrderHeaders";
+
+    @JsonProperty("ReleasedProducts")
+    public String ReleasedProducts = "ReleasedProductsV2";
+
+    @JsonProperty("TTTrackingNumberGroupEntity")
+    public String TTTrackingNumberGroupEntity = "TrackingNumberGroups";
+
+    @JsonProperty("TTTrackingDimensionGroups")
+    public String TTTrackingDimensionGroups = "TTTrackingDimensionGroups";
 
     @JsonProperty("project")
     public String project = "TTProjectsEntity";
@@ -100,4 +121,16 @@ public class D365AgentServiceName {
 
     @JsonProperty("ttResourceEntity")
     public String ttResourceEntity = "TTResources";
+
+    @JsonProperty("receiverStock")
+    public String receiverStock = "TTVendPackingSlipLine";
+
+    @JsonProperty("tTProductionOrderPickingListEntity")
+    public String tTProductionOrderPickingListEntity = "TTProductionOrderPickingLists";
+
+    @JsonProperty("tTPickingListInventoryTransactions")
+    public String tTPickingListInventoryTransactions  = "TTPickingListInventoryTransactions";
+
+    @JsonProperty("tTReportAsFinishedInventoryTrans")
+    public String tTReportAsFinishedInventoryTrans  = "TTReportAsFinishedInventoryTrans";
 }
