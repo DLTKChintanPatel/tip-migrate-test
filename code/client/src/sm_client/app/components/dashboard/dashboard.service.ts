@@ -2445,7 +2445,6 @@ export class DashboardService {
                 "alignment":    'center',
                 "dataField":    'sfeWitnessCount',
                 "caption":      lang.SFE_WITNESS,
-                "visible":      self.userData.moduleId == self.enums.MODULE_NAME.SFE? true : false,
                 "cellTemplate": (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.sfeWitnessCount);
