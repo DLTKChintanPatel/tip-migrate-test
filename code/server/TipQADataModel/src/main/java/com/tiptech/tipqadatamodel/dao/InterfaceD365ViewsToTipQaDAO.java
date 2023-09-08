@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
@@ -397,6 +398,9 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Date getDateObjectFromHostRecord(JsonNode nodeObj) throws ParseException {
+        if(nodeObj == null) {
+            return  null;
+        }
         Date date;
         String dateTimeString = nodeObj.asText();
         dateTimeString = dateTimeString.substring(0, dateTimeString.length() - 1);
@@ -546,35 +550,40 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public StgReceiver populateReceiverFromJSON(String receiverNumber, AgentInfoDTO agentInfo, ReceiverD365ViewToStgDTO viewToStgDTO) throws  Exception {
-        String purchaseOrderInfo = viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ORIGPURCHID").asText();
-        String itemId = viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ITEMID").asText();
+        JsonNode receipt = viewToStgDTO.getVendorReceipts().get(receiverNumber);
+        JsonNode receiptLine = viewToStgDTO.getVendorReceiptsLine().get(receiverNumber);
+        List<JsonNode> traceInfo = viewToStgDTO.getTraceabilityInfo().get(receiverNumber);
+        String purchaseOrderInfo = viewToStgDTO.getVendorReceipts().get(receiverNumber).get("PurchId").asText();
+        JsonNode purchaseLine = viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo);
+        String itemId = receiptLine == null ? null : receiptLine.get("ItemId").asText();
+        JsonNode qualityAssociation = isNullorEmpty(itemId) ? null : viewToStgDTO.getQualityAssociationEntity().get(itemId); // TODO : Will be used Later Insp_Qty
         Date hostLastImportDate = dateUtils.getCurrentUTCDate();
         StgReceiver stgReceiver = new StgReceiver();
         stgReceiver.generateDefaultValues(agentInfo);
         stgReceiver.setReceiverNum(receiverNumber);
-        stgReceiver.setPartNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ITEMID").asText());
-        stgReceiver.setSupplier(viewToStgDTO.getVendorReceipts().get(receiverNumber).get("ORDERACCOUNT").asText());
-        stgReceiver.setProject(viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo).get("PROJECTID").asText());
-        stgReceiver.setPoNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ORIGPURCHID").asText());
-        stgReceiver.setLineNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("LINENUM").asLong());
+        stgReceiver.setPartNumber(itemId);
+        stgReceiver.setSupplier(receipt.get("OrderAccount").asText());
+        stgReceiver.setProject( purchaseLine != null && purchaseLine.get("ProjectId") != null ? purchaseLine.get("ProjectId").asText() : null);
+        stgReceiver.setPoNumber(purchaseOrderInfo);
+        stgReceiver.setLineNumber(receiptLine != null && receiptLine.get("LineNum") != null ? receiptLine.get("LineNum").asLong() : null);
         stgReceiver.setInspRequired("F"); /// TODO Q Asked
-        stgReceiver.setLotQty(getJsonNodeAsBigDecimal(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("QTY")));
-        stgReceiver.setDateRec(getDateObjectFromHostRecord(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("DELIVERYDATE")));
-        stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo).get("PURCHASEPRICE")));
-        stgReceiver.setLocation(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("INVENTSITEID").asText()); // TODO : Same As Location code. Need to popualte in Subagent.
-        stgReceiver.setWarehouse(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("INVENTLOCATIONID").asText());
-        stgReceiver.setDateCompleted(getDateObjectFromHostRecord(viewToStgDTO.getVendorReceipts().get(receiverNumber).get("CREATEDDATETIME_VENDPACKINGSLIPJOUR")));
-        stgReceiver.setUnitOfMeasure(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("PURCHUNIT").asText());
-        stgReceiver.setSupplierPartNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("EXTERNALITEMID").asText());
-        stgReceiver.setReceiptLine(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("LINENUM").asLong()); // TODO check whether conversion is done properly
-        stgReceiver.setLotNumber(extractLotCode(viewToStgDTO.getTraceabilityInfo().get(receiverNumber)));
+        stgReceiver.setLotQty(receiptLine != null ? getJsonNodeAsBigDecimal(receiptLine.get("Qty")): null);
+        stgReceiver.setDateRec(receiptLine != null ? getDateObjectFromHostRecord(receiptLine.get("DeliveryDate")) : null);
+        stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(purchaseLine.get("PurchasePrice")));
+        stgReceiver.setLocation(receiptLine != null && receiptLine.get("InventSiteId") != null ? receiptLine.get("InventSiteId").asText() : null); // TODO : Same As Location code. Need to popualte in Subagent.
+        stgReceiver.setWarehouse(receiptLine != null && receiptLine.get("InventLocationId") != null ? receiptLine.get("InventLocationId").asText() : null);
+        stgReceiver.setDateCompleted(getDateObjectFromHostRecord(receipt.get("CreatedDateTime_VendPackingSlipJour")));
+        stgReceiver.setUnitOfMeasure(receiptLine != null && receiptLine.get("PurchUnit") != null ? receiptLine.get("PurchUnit").asText() : null);
+        stgReceiver.setSupplierPartNumber(receiptLine != null && receiptLine.get("ExternalItemId") != null ? receiptLine.get("ExternalItemId").asText() : null);
+        stgReceiver.setReceiptLine(receiptLine != null && receiptLine.get("LineNum") != null ? receiptLine.get("LineNum").asLong() : null); // TODO check whether conversion is done properly
+        stgReceiver.setLotNumber(extractLotCode(traceInfo));
         stgReceiver.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
         stgReceiver.setShipmentNum(1L);
         stgReceiver.setAttachmentOnlyUpdate("F");
         stgReceiver.setHostLastImportDate(hostLastImportDate);
-        stgReceiver.setHostOrganization(viewToStgDTO.getVendorReceipts().get(receiverNumber).get("dataAreaId").asText());
-        stgReceiver.setHostLastModifiedDate(getDateObjectFromHostRecord(viewToStgDTO.getTraceabilityInfo().get(receiverNumber).get(0).get("TT_ModifiedDateTime")));
-        stgReceiver.setProjectId(viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo).get("PROJECTID").asLong());
+        stgReceiver.setHostOrganization(receipt.get("dataAreaId") != null ? receipt.get("dataAreaId").asText() : null);
+        stgReceiver.setHostLastModifiedDate(getDateObjectFromHostRecord( (traceInfo != null && traceInfo.size() > 0 ) ? traceInfo.get(0).get("TT_ModifiedDateTime") : null));
+        stgReceiver.setProjectId(purchaseLine != null && purchaseLine.get("ProjectId") != null ? purchaseLine.get("ProjectId").asLong() : null);
         return stgReceiver;
     }
 
@@ -597,30 +606,50 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     public StgSerialNum populateReceiverSerialNumberFromJSON(JsonNode serialNumberObject, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
         StgSerialNum stgSerialNum = new StgSerialNum();
         stgSerialNum.generateDefaultValues(agentInfo);
-        stgSerialNum.setReceiverNum(serialNumberObject.get("PACKINGSLIPID").asText());
-        stgSerialNum.setSerialNumber(serialNumberObject.get("INVENTSERIALID").asText());
-        //stgSerialNum.setQuantity(getJsonNodeAsBigDecimal(serialNumberObject.get("Anzsn"))); //TODO
+        stgSerialNum.setReceiverNum(stgReceiver.getReceiverNum());
+        stgSerialNum.setSerialNumber(serialNumberObject.get("inventSerialId") != null ? serialNumberObject.get("inventSerialId").asText() : null);
+        stgSerialNum.setQuantity(stgReceiver.getLotQty());
         if (stgSerialNum.getQuantity() == null || BigDecimal.ZERO.compareTo(stgSerialNum.getQuantity()) == 0) {
             stgSerialNum.setQuantity(BigDecimal.ONE);
         }
-        stgSerialNum.setDateCode(serialNumberObject.get("DATEPHYSICAL").asText());
-        stgSerialNum.setLotCode(serialNumberObject.get("INVENTBATCHID").asText());
+        stgSerialNum.setDateCode(serialNumberObject.get("DatePhysical") != null ? serialNumberObject.get("DatePhysical").asText() : null);
+        stgSerialNum.setLotCode(serialNumberObject.get("inventBatchId") != null ? serialNumberObject.get("inventBatchId").asText() : null);
         stgSerialNum.setHostLastImportDate(stgReceiver.getHostLastImportDate());
         stgSerialNum.setHostOrganization(stgReceiver.getHostOrganization());
+        stgSerialNum.setHostOrderNumber(serialNumberObject.get("OrigPurchid") != null ? serialNumberObject.get("OrigPurchid").asText() : null);
         return stgSerialNum;
 
     }
 
-    public StgReceiverDates populateReceiverDatesFromJSON(JsonNode receiverDateObject, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
+    public StgReceiverDates populateReceiverDatesFromJSON(ReceiverD365ViewToStgDTO viewToStgDTO, StgReceiver stgReceiver, AgentInfoDTO agentInfo) throws Exception {
         StgReceiverDates stgReceiverDates = new StgReceiverDates();
+        JsonNode receiptLine = viewToStgDTO.getVendorReceiptsLine().get(stgReceiver.getReceiptNum());
+        String purchaseOrderInfo = viewToStgDTO.getVendorReceipts().get(stgReceiver.getReceiverNum()).get("PurchId").asText();
+        JsonNode purchaseHeader = viewToStgDTO.getGetPurchaseOrderHeaderV2().get(purchaseOrderInfo);
         stgReceiverDates.generateDefaultValues(agentInfo);
-        stgReceiverDates.setReceiverNum(stgReceiver.getReceiverNum());//PACKINGSLIPID
-//        stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("CONFIRMEDDELIVERYDATE").asText()));
-//        stgReceiverDates.setScheduleDate(parseDateFromJSON(receiverDateObject.get("DELIVERYDATE").asText()));
-//        stgReceiverDates.setLotQty(getJsonNodeAsBigDecimal(receiverDateObject.get("QTY")));
+        stgReceiverDates.setReceiverNum(stgReceiver.getReceiverNum());
+        stgReceiverDates.setDateOrgPromised(purchaseHeader != null ? getDateObjectFromHostRecord(purchaseHeader.get("ConfirmedDeliveryDate")) : null ); // TODO: Server Sending a very Old Date
+        stgReceiverDates.setScheduleDate(receiptLine != null ? getDateObjectFromHostRecord(receiptLine.get("DeliveryDate")) : null);
+        stgReceiverDates.setLotQty(stgReceiver.getLotQty());
         stgReceiverDates.setShipmentNum(1L);
         stgReceiverDates.setHostLastImportDate(stgReceiver.getHostLastImportDate());
         return stgReceiverDates;
+    }
+
+    public StgPoDistributions populatePoDistributionFromJSON(ReceiverD365ViewToStgDTO viewToStgDTO, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
+        StgPoDistributions stgPoDistributions = new StgPoDistributions();
+        String purchaseOrderInfo = viewToStgDTO.getVendorReceipts().get(stgReceiver.getReceiverNum()).get("PurchId").asText();
+        JsonNode purchaseLine = viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo);
+        stgPoDistributions.generateDefaultValues(agentInfo);
+        stgPoDistributions.setReceiverNum(stgReceiver.getReceiverNum());
+        stgPoDistributions.setPoNumber(stgReceiver.getPoNumber());
+        stgPoDistributions.setPoLine(stgReceiver.getLineNumber());
+        stgPoDistributions.setQuantityOrdered(purchaseLine != null ? getJsonNodeAsBigDecimal(purchaseLine.get("OrderedPurchaseQuantity")) : null);
+        stgPoDistributions.setProject(stgReceiver.getProject());
+        stgPoDistributions.setProjectId(stgReceiver.getProjectId());
+        stgPoDistributions.setHostLastImportDate(stgReceiver.getHostLastImportDate());
+        stgPoDistributions.setHostOrganization(stgReceiver.getHostOrganization());
+        return  stgPoDistributions;
     }
 
 }

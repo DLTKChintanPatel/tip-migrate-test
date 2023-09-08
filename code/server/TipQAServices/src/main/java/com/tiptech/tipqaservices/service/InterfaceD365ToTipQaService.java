@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
@@ -158,6 +159,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     
     @Autowired
     private StgPoLineDAO stgPoLineDAO;
+
+    @Autowired
+    private StgPoDistributionsDAO stgPoDistributionsDAO;
     
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceD365ViewsToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.D365);
@@ -2108,33 +2112,34 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             viewToStgDTO.setLastRan(lastRan);
-
+            viewToStgDTO.setHostLastImportDate(hostLastImportDate);
 
             try {
                 Date maxDateForCurrentPlantCode = null;
                 maxDateForCurrentPlantCode = lastRan;
 
                 populateStgReceiver(restService, agentInfo, interfaceAgentLogDTO, viewToStgDTO);
+
                 for (StgReceiver stgReceiver : viewToStgDTO.getOriginalStgReceiverList()) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
 
-
                     agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Receiver record: " + stgReceiver.getReceiverNum());
-
+                    response = processReceiverSubAgents(viewToStgDTO, stgReceiver, logDTO);
                     Date hostRecordDate = stgReceiver.getHostLastModifiedDate();
                     if (hostRecordDate != null) {
                         maxDateForCurrentPlantCode = hostRecordDate;
                     }
                 }
-                currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+                currentDate = null;//getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
             } finally {
+                lastRan = null;
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentReceiver", logDTO);
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processAgentReceiver", logDTO);
         } finally {
             completeAgentLogForAgent("Receiver", logDTO);
         }
@@ -2274,68 +2279,61 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         }
     }
 
-    private Boolean processReceiverSubAgents(JsonNode hostReceiver, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+    private Boolean processReceiverSubAgents(ReceiverD365ViewToStgDTO viewToStgDTO, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
         if (!isNullorEmpty(stgReceiver.getLocation())) {
             processSubAgentShipmentLocation(stgReceiver, logDTO);
         }
-
-        ArrayNode serialNumbers = (ArrayNode) hostReceiver.get("NavReceiverTrace").get("results");
-        processSubAgentSerialNumbers(serialNumbers, stgReceiver, logDTO);
-
-        processSubAgentReceiverDates(hostReceiver, stgReceiver, logDTO);
-//
-//        processSubAgentPoDistribution(hostReceiver, stgReceiver, logDTO);
+        processSubAgentSerialNumbers(viewToStgDTO, stgReceiver, logDTO);
+        processSubAgentReceiverDates(viewToStgDTO, stgReceiver, logDTO);
+        processSubAgentPoDistribution(viewToStgDTO, stgReceiver, logDTO);
         return true;
     }
 
-    private Boolean processSubAgentSerialNumbers(ArrayNode serialNumberList, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+    private Boolean processSubAgentSerialNumbers(ReceiverD365ViewToStgDTO viewToStgDTO, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
         Boolean response = true;
         try {
-            for (JsonNode serialNumbers : serialNumberList) {
+            if(viewToStgDTO.getTraceabilityInfo().get(stgReceiver.getReceiverNum()) == null || viewToStgDTO.getTraceabilityInfo().get(stgReceiver.getReceiverNum()).size() == 0) {
+                return true;
+            }
+            for (JsonNode serialNumbers : viewToStgDTO.getTraceabilityInfo().get(stgReceiver.getReceiverNum())) {
                 StgSerialNum stgSerialNum = interfaceD365ViewsToTipQaDAO.populateReceiverSerialNumberFromJSON(serialNumbers, stgReceiver, logDTO.getAgentInfo());
                 agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Serial Number record,  Receiver Number: " + stgSerialNum.getReceiverNum() + " Serial Number: " + stgSerialNum.getSerialNumber());
                 response = stgSerialNumDAO.saveSerialNum(stgSerialNum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
             }
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentSerialNumbers", logDTO);
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processSubAgentSerialNumbers", logDTO);
             throw ex;
         }
         return response;
     }
 
-    private Boolean processSubAgentPoDistribution(JsonNode hostPoDistribution, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+    private Boolean processSubAgentPoDistribution(ReceiverD365ViewToStgDTO viewToStgDTO, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
         Boolean response = true;
         try {
-            StgPoDistributions stgPoDistributions = null;//populatePoDistributionFromJSON(hostPoDistribution, stgReceiver, logDTO.getAgentInfo());
+            StgPoDistributions stgPoDistributions = interfaceD365ViewsToTipQaDAO.populatePoDistributionFromJSON(viewToStgDTO, stgReceiver, logDTO.getAgentInfo());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Receiver Po Distribution record,  Receiver Number: " + stgPoDistributions.getReceiverNum() +
                     " Po  Number: " + stgPoDistributions.getPoNumber());
-            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "Project fields coming from SAP:  " +
-                    " Prctr : " + hostPoDistribution.get("Prctr").asText() +
-                    " PsPspPnr : " + hostPoDistribution.get("PsPspPnr").asText() +
-                    " Nplnr : " + hostPoDistribution.get("Nplnr").asText() +
-                    " Project Used for TIPQA :" + stgPoDistributions.getProject());
 
-            response = null;//stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+            response = stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentPoDistribution", logDTO);
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processSubAgentPoDistribution", logDTO);
             throw ex;
         }
         return response;
 
     }
 
-    private Boolean processSubAgentReceiverDates(JsonNode receiverDate, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+    private Boolean processSubAgentReceiverDates(ReceiverD365ViewToStgDTO viewToStgDTO, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
         Boolean response = true;
         try {
-            StgReceiverDates stgReceiverDates = interfaceD365ViewsToTipQaDAO.populateReceiverDatesFromJSON(receiverDate, stgReceiver, logDTO.getAgentInfo());
+            StgReceiverDates stgReceiverDates = interfaceD365ViewsToTipQaDAO.populateReceiverDatesFromJSON(viewToStgDTO, stgReceiver, logDTO.getAgentInfo());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "receiver Dates record,  Receiver Number: " + stgReceiverDates.getReceiverNum() + " Shipmnet  Number: " + stgReceiverDates.getShipmentNum());
             response = receiverDAO.saveReceiverDates(stgReceiverDates, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentReceiverDates", logDTO);
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processSubAgentReceiverDates", logDTO);
             throw ex;
         }
         return response;
@@ -2346,10 +2344,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             StgLocationCodes stgLocationCodes = new StgLocationCodes();
             BeanUtils.copyProperties(stgReceiver, stgLocationCodes);
             stgLocationCodes.setLocationCode(stgReceiver.getLocation());
-            stgLocationCodes.setAppliesToRi("T"); // ASK Q
+            stgLocationCodes.setAppliesToRi("T");
             stgLocationCodesDAO.saveLocationCodes(stgLocationCodes, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentShipmentLocation", logDTO);
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processSubAgentShipmentLocation", logDTO);
             throw ex;
         }
     }
