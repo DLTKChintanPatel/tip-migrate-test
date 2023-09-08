@@ -232,9 +232,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterProductDefaultOrderSettingsV3) {
                     String itemMasterId = itemMasterObject.get("ItemNumber").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterProductDefaultOrderSettingsV3List.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.put(itemMasterId, newModifiedDate);
@@ -246,9 +246,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterTrackingDimensionGroups) {
                     String itemMasterId = itemMasterObject.get("GroupName").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("Modified_Date").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("Modified_Date"));
                     if(hostItemMasterTrackingDimensionGroupsList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterTrackingDimensionGroupsModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterTrackingDimensionGroupsModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterTrackingDimensionGroupsModifiedDates.put(itemMasterId, newModifiedDate);
@@ -260,9 +260,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterTrackingNumberGroupEntity) {
                     String itemMasterId = itemMasterObject.get("NumGroupId").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterTrackingNumberGroupEntityList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterTrackingNumberGroupEntityModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterTrackingNumberGroupEntityModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterTrackingNumberGroupEntityModifiedDates.put(itemMasterId, newModifiedDate);
@@ -274,9 +274,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterProductCategoryEntity) {
                     String itemMasterId = itemMasterObject.get("ItemId").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterProductCategoryEntityList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterProductCategoryEntityModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterProductCategoryEntityModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterProductCategoryEntityModifiedDates.put(itemMasterId, newModifiedDate);
@@ -298,9 +298,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterQualityAssociationEntity) {
                     String itemMasterId = itemMasterObject.get("ItemRelation").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterQualityAssociationEntityList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterQualityAssociationEntityModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterQualityAssociationEntityModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterQualityAssociationEntityModifiedDates.put(itemMasterId, newModifiedDate);
@@ -312,9 +312,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterReleasedProductsV2) {
                     String itemMasterId = itemMasterObject.get("ItemNumber").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("TTModifiedDateTime_InventTable"));
                     if(hostItemMasterReleasedProductsV2List.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterReleasedProductsV2ModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterReleasedProductsV2ModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterReleasedProductsV2ModifiedDates.put(itemMasterId, newModifiedDate);
