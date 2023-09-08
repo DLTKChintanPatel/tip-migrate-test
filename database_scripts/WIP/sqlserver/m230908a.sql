@@ -4,7 +4,7 @@
    mods by: Enosis Solutions
    date: 09/08/2023
    versions: 10.0.0.17
-   issue: 1980011
+   issue: 1980511
    desc:  Update G_OPERATION_EXT set ALLOW_PROCESS_PRERELEASE_TCM to 'F' where ALLOW_PROCESS_PRERELEASE_TCM is null
 */ 
 
