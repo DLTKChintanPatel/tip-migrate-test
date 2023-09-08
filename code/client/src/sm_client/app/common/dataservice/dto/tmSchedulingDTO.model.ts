@@ -27,4 +27,5 @@ export interface TmSchedulingDTO {
     dateSkillObtained?: Date;
     dateSkillExpires?: Date;
     dateExtended?: Date;
+    memoText?: string;
 }
