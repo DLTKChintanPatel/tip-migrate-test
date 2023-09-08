@@ -2333,6 +2333,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     processChildNc(): void {
         hideModal("#allocateDeallocate");
+        this.domain.previousStateToReturn = this.domain.stateToReturn;
+       
         setTimeout(() => {
             this.domain.dispositionNeedsToBeSaved = true;
             if (this.ncType.childDocType != null && this.ncType.childDocType != "") {

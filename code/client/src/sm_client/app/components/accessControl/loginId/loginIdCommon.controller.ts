@@ -870,7 +870,8 @@ export class LoginIdCommonController extends BaseComponentController {
                 window.localStorage.setItem('loginIdToChangePassword', this.modifyPassword.loginIdToChangePassword);
                 hideModal("#modifyPassword");
                 window.open("../saml/login", '_blank');
-                showModal("#newuserDetectMessage");
+                //User should be the same and we now allow user to stayed logged in with multiple sessions
+                //showModal("#newuserDetectMessage");
             } else {
                 this.modifyPassword.loginId = "";
                 this.angularDataService.changeOtherPassword(this.modifyPassword).subscribe(result => {

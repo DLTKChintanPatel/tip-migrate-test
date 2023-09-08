@@ -400,6 +400,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.alwProcOpenActionItem = "N";
         this.operationRecord.witnessEmailTemplt = "Shop Floor Witness Notification";
         this.operationRecord.actionItemEmailTemplt = "Shop Floor Inspection Notification";
+        this.operationRecord.allowProcessPreReleaseTcm = "F";
         this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")

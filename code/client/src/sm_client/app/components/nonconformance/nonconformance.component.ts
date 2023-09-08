@@ -2031,7 +2031,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
                     }
                     this.tipSharedService.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
-                    this.domain.stateToReturn = null;
+                    if(this.domain.previousStateToReturn) {
+                        this.domain.stateToReturn = this.domain.previousStateToReturn;
+                    } else {
+                        this.domain.stateToReturn = null;
+                    }
+                    this.domain.previousStateToReturn = null;
                     this.domain.previousState = null;
                     this.domain.siState = null;
                 }
@@ -2067,6 +2072,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let stateToGo = this.domain.stateToReturn;
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
+            this.domain.previousStateToReturn = null;
             this.domain.previousState = null;
             this.domain.siState = null;
         } else {

@@ -95,6 +95,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     sfeOperation: ShopFloorOperationInfo;
     sfeClockState: SfeClock;
     stateToReturn: string;
+    previousStateToReturn: string = null;
     parentncsn: number;
     ncRecordSaved: Nonconform;
     isNcHoldOrRelUpdating: boolean;

@@ -95,8 +95,6 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 	dmTaskCodeList: GTaskCode[];
 	dmTaskPlanGridConfig: TipGridConfig<GTaskPlanDTO>;
 	dmTaskPlanGridData: GTaskPlanDTO[] = [];
-	doNavBack: boolean;
-	validFail: boolean;
 	selectedRowIndex: number;
 	taskPlanText: string;
 	resultsText: string;
@@ -421,37 +419,45 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
     }
 
-    saveAndNavBack(): void {
+    saveButtonClick(): void {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             this.uiRouter.stateService.go(this.fromState);
         }
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans(false, true).then(() => {
-                if (this.validFail == false) {
-                    if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-                        let request: DmRecordGetRequestDTO = {
-                            "dmsn":         this.dmData.dmRecord.dmsn,
-                            "rowBu":        this.dmData.dmRecord.businessUnit,
-                            "businessUnit": this.userData.businessUnit,
-                        };
-                        this.dmProcessService.getDmRecord(request)
-                            .subscribe(data => {
-                                if (!data.message || data.messageType === 'INFO') {
-                                    this.domain.setDmData(data);
-									this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease');
-                                }
-                            });
-                    } else {
-                        this.uiRouter.stateService.go(this.fromState);
-                    }
+            this.saveTaskPlans(false).then(() => {
+                if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
+                    let request: DmRecordGetRequestDTO = {
+                        "dmsn":         this.dmData.dmRecord.dmsn,
+                        "rowBu":        this.dmData.dmRecord.businessUnit,
+                        "businessUnit": this.userData.businessUnit,
+                    };
+                    this.dmProcessService.getDmRecord(request)
+                        .subscribe(data => {
+                            if (!data.message || data.messageType === 'INFO') {
+                                this.domain.setDmData(data);
+				            }
+                        });
                 }
             });
         });
     }
 
     cancelAndNavBack(): void {
+        this.isRowUpdated = false;
         this.uiRouter.stateService.go(this.fromState);
+    }
+
+    closeAndNavBack(): void {
+        if (this.isRowUpdated) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
+                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease');
+            } else {
+                this.uiRouter.stateService.go(this.fromState);
+            }
+        }
     }
 
     setEditorConfigForTaskPlan(): void {
@@ -525,10 +531,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
     }
 
-    saveTaskPlans(hideLoadPanel: boolean = false, doNavBack: boolean = false): Promise<void> {
-        this.validFail = false;
-        this.doNavBack = doNavBack;
-
+    saveTaskPlans(hideLoadPanel: boolean = false): Promise<void> {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             return Promise.resolve();
         }
@@ -558,6 +561,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 						this.reSeqDisable = true;
 					}
 					this.dmTaskPlanGridData = data.gtaskPlans;
+                    this.isRowUpdated = false;
 					this.resetRevisionFlag();
 					this.updateViews();
 					this.fillMemoText();
@@ -601,6 +605,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         if (row != null) {
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = lodash.cloneDeep(this.taskPlanText);
+            this.isRowUpdated = true;
         }
     }
 
@@ -614,6 +619,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         if (row != null) {
             row.isTaskResultTextRevised = 'T';
             row.resultsText = lodash.cloneDeep(this.resultsText);
+            this.isRowUpdated = true;
         }
     }
 
@@ -1032,6 +1038,10 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                                 }
                             });
                         return false;
+                    }
+                    if (this.isRowUpdated) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+					    return false;
                     }
                 }
                 super.cleanup();
