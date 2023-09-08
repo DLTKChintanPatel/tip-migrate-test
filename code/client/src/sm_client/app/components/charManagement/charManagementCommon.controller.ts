@@ -437,7 +437,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     validateHeader(record) : boolean {
         let fields = [ "drawingNo", "drawingRev" ];
-        let displayKey = [ "DRAWING_NO", "DRAWING_REV" ];
+        let displayKey = [ "DRAWING_NO_NUMBER", "DRAWING_REV" ];
         for (let i = 0; i < fields.length; i++) {
             if (isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
