@@ -10,14 +10,15 @@ import java.util.List;
 
 public class ReceiverD365ViewToStgDTO {
     Date lastRan;
+    Date hostLastImportDate;
     List<StgReceiver> originalStgReceiverList;
     HashMap<String, StgReceiver> wipReceiverList; // Original Hashmap to Build Stg table.
-    HashMap<String, List<JsonNode>> traceabilityInfo; // For traceable. TT product receipt transaction entity
-    HashMap<String, JsonNode> vendorReceipts;
-    HashMap<String, JsonNode> vendorReceiptsLine;
-    HashMap<String, JsonNode> purchaseOrderLineV2;
-    HashMap<String, JsonNode> purchaseOrderHeaderV2;
-    HashMap<String, JsonNode> qualityAssociationEntity;
+    HashMap<String, List<JsonNode>> traceabilityInfo; // For traceable. TT product receipt transaction entity. Key Receiver
+    HashMap<String, JsonNode> vendorReceipts; // Key receiver Num
+    HashMap<String, JsonNode> vendorReceiptsLine; // Key Receiver Num
+    HashMap<String, JsonNode> purchaseOrderLineV2; // Key PURCHASEORDERNUMBER
+    HashMap<String, JsonNode> purchaseOrderHeaderV2; // Key PURCHASEORDERNUMBER
+    HashMap<String, JsonNode> qualityAssociationEntity; // Key Itemid
     HashMap<String, String> purchIdToReceiverKey;
     HashMap<String, String> itemNumberToPurchId;
 
@@ -120,5 +121,21 @@ public class ReceiverD365ViewToStgDTO {
 
     public void setOriginalStgReceiverList(List<StgReceiver> originalStgReceiverList) {
         this.originalStgReceiverList = originalStgReceiverList;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public HashMap<String, JsonNode> getPurchaseOrderHeaderV2() {
+        return purchaseOrderHeaderV2;
+    }
+
+    public void setPurchaseOrderHeaderV2(HashMap<String, JsonNode> purchaseOrderHeaderV2) {
+        this.purchaseOrderHeaderV2 = purchaseOrderHeaderV2;
     }
 }

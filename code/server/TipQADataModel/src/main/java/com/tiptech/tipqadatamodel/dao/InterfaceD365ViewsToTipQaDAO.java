@@ -1,8 +1,32 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -11,6 +35,7 @@ import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -520,34 +545,53 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgPersonnelBum;
     }
 
-    public StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) {
+    public StgReceiver populateReceiverFromJSON(String receiverNumber, AgentInfoDTO agentInfo, ReceiverD365ViewToStgDTO viewToStgDTO) throws  Exception {
+        String purchaseOrderInfo = viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ORIGPURCHID").asText();
+        String itemId = viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ITEMID").asText();
+        Date hostLastImportDate = dateUtils.getCurrentUTCDate();
         StgReceiver stgReceiver = new StgReceiver();
         stgReceiver.generateDefaultValues(agentInfo);
-        stgReceiver.setReceiverNum(receiverObject.get("PACKINGSLIPID").asText());
-        stgReceiver.setPartNumber(receiverObject.get("ITEMID").asText());
-        stgReceiver.setPartRevision(receiverObject.get("Revlv").asText()); // TODO
-        stgReceiver.setSupplier(receiverObject.get("ORDERACCOUNT").asText());
-        stgReceiver.setProject("PROJECTID");
-        stgReceiver.setPoNumber(receiverObject.get("ORIGPURCHID").asText());
-        stgReceiver.setLineNumber(receiverObject.get("LINENUM").asLong());
-        stgReceiver.setCommRefNum(receiverObject.get("ITEMRELATION").asText()); // TODO
-        stgReceiver.setInspRequired(receiverObject.get("Qmatv").asText());
-        //stgReceiver.setLotQty(getJsonNodeAsBigDecimal(receiverObject.get("QTY"))); TODO
-        //stgReceiver.setDateRec(parseDateFromJSON(receiverObject.get("DELIVERYDATE").asText()));
-        //stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(receiverObject.get("PURCHASEPRICE")));
-        stgReceiver.setLocation(receiverObject.get("INVENTSITEID").asText()); // TODO : Same As Location code. Need to popualte in Subagent.
-        stgReceiver.setWarehouse("INVENTLOCATIONID");
-        //stgReceiver.setDateCompleted("CREATEDDATETIME_VENDPACKINGSLIPJOUR");
-        stgReceiver.setUnitOfMeasure(receiverObject.get("PURCHUNIT").asText());
-        stgReceiver.setSupplierPartNumber("EXTERNALITEMID");
-        //stgReceiver.setReceiptLine("LINENUM");
-        stgReceiver.setLotNumber("INVENTBATCHID");
-        stgReceiver.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue()); // TODO
+        stgReceiver.setReceiverNum(receiverNumber);
+        stgReceiver.setPartNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ITEMID").asText());
+        stgReceiver.setSupplier(viewToStgDTO.getVendorReceipts().get(receiverNumber).get("ORDERACCOUNT").asText());
+        stgReceiver.setProject(viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo).get("PROJECTID").asText());
+        stgReceiver.setPoNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("ORIGPURCHID").asText());
+        stgReceiver.setLineNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("LINENUM").asLong());
+        stgReceiver.setInspRequired("F"); /// TODO Q Asked
+        stgReceiver.setLotQty(getJsonNodeAsBigDecimal(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("QTY")));
+        stgReceiver.setDateRec(getDateObjectFromHostRecord(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("DELIVERYDATE")));
+        stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo).get("PURCHASEPRICE")));
+        stgReceiver.setLocation(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("INVENTSITEID").asText()); // TODO : Same As Location code. Need to popualte in Subagent.
+        stgReceiver.setWarehouse(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("INVENTLOCATIONID").asText());
+        stgReceiver.setDateCompleted(getDateObjectFromHostRecord(viewToStgDTO.getVendorReceipts().get(receiverNumber).get("CREATEDDATETIME_VENDPACKINGSLIPJOUR")));
+        stgReceiver.setUnitOfMeasure(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("PURCHUNIT").asText());
+        stgReceiver.setSupplierPartNumber(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("EXTERNALITEMID").asText());
+        stgReceiver.setReceiptLine(viewToStgDTO.getVendorReceiptsLine().get(receiverNumber).get("LINENUM").asLong()); // TODO check whether conversion is done properly
+        stgReceiver.setLotNumber(extractLotCode(viewToStgDTO.getTraceabilityInfo().get(receiverNumber)));
+        stgReceiver.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
         stgReceiver.setShipmentNum(1L);
-        //stgReceiver.setProjectId("PROJECTID");
         stgReceiver.setAttachmentOnlyUpdate("F");
-        stgReceiver.setHostLastModifiedDate(new Date(receiverObject.get("MODIFIED_DATETIME").asLong()));
+        stgReceiver.setHostLastImportDate(hostLastImportDate);
+        stgReceiver.setHostOrganization(viewToStgDTO.getVendorReceipts().get(receiverNumber).get("dataAreaId").asText());
+        stgReceiver.setHostLastModifiedDate(getDateObjectFromHostRecord(viewToStgDTO.getTraceabilityInfo().get(receiverNumber).get(0).get("TT_ModifiedDateTime")));
+        stgReceiver.setProjectId(viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo).get("PROJECTID").asLong());
         return stgReceiver;
+    }
+
+    String extractLotCode(List<JsonNode> traceabilityList) {
+        if(traceabilityList == null || traceabilityList.size() == 0) {
+            return "";
+        }
+        for(JsonNode node: traceabilityList) {
+            if(!isNullorEmpty(node.get("INVENTBATCHID").asText())) {
+                return node.get("INVENTBATCHID").asText();
+            }
+        }
+        return "";
+    }
+
+    private BigDecimal getJsonNodeAsBigDecimal(JsonNode node) {
+        return node == null || node.isNull() || isNullorEmpty(node.asText()) ? null : BigDecimal.valueOf(node.asDouble());
     }
 
     public StgSerialNum populateReceiverSerialNumberFromJSON(JsonNode serialNumberObject, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
