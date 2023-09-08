@@ -3371,6 +3371,7 @@ DPM_RESULTS=DPM Results
 DRAG_A_COLUMN_HEADER_HARE_TO_GROUP_BY_THAT_COLUMN=Darg a column header here to group by that column
 DRAWING_NO=Drawing No
 DRAWING_NUMBER=Drawing Number
+DRAWING_NO_NUMBER=Drawing No. (Number)
 DRAWING_NUMBER_VALIDATION=Drawing Number Validation
 DRAWING_REQUIRES_AT_LEAST_ONE_PART_NUMBER=Drawing requires at least one Part Number.
 DRAWING_REV=Drawing Rev
