@@ -11711,3 +11711,5 @@ UPPER_LEVEL_PART_NUMBER_IS_NOT_ACTIVE = Upper Level Part Number is no longer act
 TIP_LICENSE_VERSION=TIP License Version
 INVENTORY_UOM = Inventory UOM
 INVALID_REASSIGNMENT=The Login ID selected does not have a matching Supplier / Site Code combination with the record, and cannot be assigned to this user.
+PLEASE_CONFIRM_THE_FOLLOWING_DEFECT_CODE_IS_CORRECT = Please confirm the following Defect code is correct
+DEFECT_CONFIRMATION=Defect Confirmation
