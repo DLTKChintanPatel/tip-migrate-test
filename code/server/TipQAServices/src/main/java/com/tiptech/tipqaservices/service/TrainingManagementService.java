@@ -79,34 +79,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
-import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
-import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
-import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
-import com.tiptech.tipqaservices.dto.PersonnelIdWithExpiredSkillRequestDTO;
-import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationSaveUpdateDelRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
-import com.tiptech.tipqaservices.dto.SkillLevelHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.SkillRelationListByPersonnelCommonRequestDTO;
-import com.tiptech.tipqaservices.dto.TmCourseTemplateResponseDTO;
-import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
-import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
-import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
-import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
-import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
-import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
-import com.tiptech.tipqaservices.dto.ValidationResponse;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.io.IOUtils;
@@ -917,6 +890,7 @@ public class TrainingManagementService {
                   tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
                   tmClassSchedule.setWhoModified(userInfo.getLoginId());
                   tmClassSchedule.setDateModified(dateUtils.getCurrentUTCDate());
+                  tmClassSchedule.setCsMtsn(memoService.saveMemo("TM", result.getBusinessUnit(), result.getMemoText(), 0L));
                   trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
                   if(sendAbsenceMail || sendMinAttnedanceMail || sendClassScheduleConfirmationMail) {
                       TmNotificationTemplateFieldsDTO templateFieldsDTO  = new TmNotificationTemplateFieldsDTO();
@@ -2184,6 +2158,18 @@ public class TrainingManagementService {
 
         for(TmClassScheduleDTO dto : list){
             List<TmSchedulingDTO> scheduleResult= trainingManagementDAO.getTrainingScheduleQueryResult(dto.getTrainingClassSn(), dto.getSkillLevel(), dto.getBusinessUnit());
+
+            for(TmSchedulingDTO schedulingDto: scheduleResult) {
+                if (schedulingDto.getCsMtsn() != 0) {
+                    MemoRequestDTO memoReq = new MemoRequestDTO();
+                    memoReq.setModuleType("TM");
+                    memoReq.setMtsn(schedulingDto.getCsMtsn());
+                    memoReq.setrStatus("A");
+                    memoReq.setBusinessUnit(userInfo.getBusinessUnit());
+                    MemoResponseDTO memoText = memoService.getMemoText(memoReq, schedulingDto.getBusinessUnit());
+                    schedulingDto.setMemoText(memoText.getText());
+                }
+            }
             dto.setTmSchedulingDTO(scheduleResult);
         }
 
