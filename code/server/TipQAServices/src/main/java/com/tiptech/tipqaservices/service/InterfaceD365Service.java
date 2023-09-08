@@ -215,6 +215,15 @@ public class InterfaceD365Service extends InterfaceERPService {
             case REC_VEND_RECEIPT:
                 agentUrl = "data/" + d365AgentServiceName.tTVendPackingSlipJours + "?cross-company=true&$filter=ModifiedDateTime_VendPackingSlipJour gt %lastRanDate%Z";
                 break;
+            case PURCHASE_ORDER_HEADER_V2:
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
+                break;
+            case PURCHASE_ORDER_LINE_V2:
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                break;
+            case TT_QUALITY_ASSOCIATION_ENTITY:
+                agentUrl = "data/" + d365AgentServiceName.tTQualityAssociationEntity + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
+                break;
             default:
                 break;
         }

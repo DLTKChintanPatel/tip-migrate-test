@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.TtQualityAssociationEntityDTO;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -150,9 +152,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     @Autowired
     StgReceiverStockDAO stgReceiverStockDAO;
-
+    
     @Autowired
     StgItemMasterDAO stgItemMasterDAO;
+    
+    @Autowired
+    private StgPoLineDAO stgPoLineDAO;
+    
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceD365ViewsToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.D365);
         return super.processAgentOnce(request);
@@ -971,32 +977,106 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
 
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
-
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if (agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line filter 'companyID' is empty");
-                return false;
+    
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            Date currentDate = null;
+            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            D365RestService restService = getD365RestService(agentInfo);
+            String purchaseOrderHeaderV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2, lastRan, agentInfo);
+            String purchaseOrderlineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, lastRan, agentInfo);
+            String tTQualityAssociationEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY, lastRan, agentInfo);
+    
+            purchaseOrderHeaderV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderHeaderV2Url, "DefaultReceivingWarehouseId");
+            purchaseOrderlineV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderlineV2Url, "ReceivingWarehouseId");
+            try {
+                ArrayNode hostpurchaseOrderHeaders = getHostRecords(restService, purchaseOrderHeaderV2Url, logDTO);
+                ArrayNode hostPurchaseOrderlines = getHostRecords(restService, purchaseOrderlineV2Url, logDTO);
+                ArrayNode hostTTQualityAssociationEntities = getHostRecords(restService, tTQualityAssociationEntityUrl, logDTO);
+                Map<String, StgPoLineItem> hostPoLineList = new HashMap<>();
+                Map<String, TtQualityAssociationEntityDTO> itemRelationMap = new HashMap<>();
+        
+                for (JsonNode poHeaderObject : hostpurchaseOrderHeaders) {
+                    String purchaseOrderNumber = poHeaderObject.get("PurchaseOrderNumber").asText();
+                    if (!hostPoLineList.containsKey(purchaseOrderNumber)) {
+                        StgPoLineItem stgPoLineItem = new StgPoLineItem();
+                        hostPoLineList.put(purchaseOrderNumber, stgPoLineItem);
+                    }
+                    StgPoLineItem stgPoLineItem = populatePoLineFromJSON(poHeaderObject, hostPoLineList.get(purchaseOrderNumber),
+                            EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2);
+            
+                    hostPoLineList.put(purchaseOrderNumber, stgPoLineItem);
+                }
+        
+                for (JsonNode poLineObject : hostPurchaseOrderlines) {
+                    String purchaseOrderNumber = poLineObject.get("PurchaseOrderNumber").asText();
+                    if (!hostPoLineList.containsKey(purchaseOrderNumber)) {
+                        // Since We are filtering base on HostLastModifiedDate value from the Task Management table,
+                        // we are only joining data with reference to that table
+                        continue;
+                    }
+                    
+                    StgPoLineItem stgPoLineItem = populatePoLineFromJSON(poLineObject, hostPoLineList.get(purchaseOrderNumber),
+                            EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2);
+            
+                    hostPoLineList.put(purchaseOrderNumber, stgPoLineItem);
+                    itemRelationMap.putIfAbsent(stgPoLineItem.getPartNumber(), new TtQualityAssociationEntityDTO());
+                }
+    
+                for (JsonNode qualityAssociationObj : hostTTQualityAssociationEntities) {
+                    String itemRelation = qualityAssociationObj.get("ItemRelation").asText();
+                    if (!itemRelationMap.containsKey(itemRelation)) {
+                        // Since We are filtering base on HostLastModifiedDate value from the Task Management table,
+                        // we are only joining data with reference to that table
+                        continue;
+                    }
+    
+                    TtQualityAssociationEntityDTO associationEntityDTO = populateTtQualityAssociationEntityFromJSON(
+                            qualityAssociationObj, new TtQualityAssociationEntityDTO());
+    
+                    itemRelationMap.put(itemRelation, associationEntityDTO);
+                }
+        
+                List<StgPoLineItem> sortedHostPoLineList =
+                        hostPoLineList.entrySet().stream()
+                                .sorted(Map.Entry.comparingByValue(compareFunctionForPoLine()))
+                                .map(item -> item.getValue()).collect(Collectors.toList());
+        
+                for (StgPoLineItem stgPoLineItem : sortedHostPoLineList) {
+                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+            
+                    stgPoLineItem.generateDefaultValues(agentInfo);
+//                    stgPoLineItem.setInspRequired(itemRelationMap.get(stgPoLineItem.getPartNumber()).getItemRelation());  //TODO: Feedback needed
+                    stgPoLineItem.setReleaseNum(0L);
+                    stgPoLineItem.setShipmentNum(1L);
+                    stgPoLineItem.setPurchaseType("O");
+                    stgPoLineItem.setHostLastImportDate(hostLastImportDate);
+    
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "POLine record: " + stgPoLineItem.getPoNumber());
+                    
+                    response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logDTO.getLogs());
+            
+                    Date hostRecordDate = stgPoLineItem.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+        
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
-            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_PO_LINE_ITEM_V";
-            String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
-            String viewStrClause = "TIPQA_PO_LINE_CLAUSE_V";
-            String viewNameForClause = getFullyQualifiedViewName(viewStrClause, getSchemaName(sessionFactoryDel));
-//            Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
-
-//            if (!isMainViewPresent) {
-//                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
-//                return false;
-//            }
-
-            response = processSubTaskPoLineItem(agentInfo, logId, viewName, agentOptions, sessionFactoryDel, logs);
-            response &= insertItemClauseRelatedToQualityClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel, logs);
 
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentPoLine", interfaceAgentLogDTO);
@@ -1489,7 +1569,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 List<StgProject> sortedHostProjectList =
                         hostProjectList.entrySet().stream()
-                                       .sorted(Map.Entry.comparingByValue(compareFunction()))
+                                       .sorted(Map.Entry.comparingByValue(compareFunctionForProject()))
                                        .map(item -> item.getValue()).collect(Collectors.toList());
 
                 for (StgProject stgProject : sortedHostProjectList) {
@@ -1552,16 +1632,11 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return date;
     }
 
-    private Comparator<StgProject> compareFunction() {
+    private Comparator<StgProject> compareFunctionForProject() {
         Comparator<StgProject> comparator = new Comparator<StgProject>() {
             @Override
             public int compare(StgProject appr1, StgProject appr2) {
                 int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate(), appr2.getHostLastModifiedDate());
-
-//                System.out.format("appr1 asmntOrder: %d type: %d presp: %s appr2 asmntOrder: %d type: %d presp: %s
-//                comparison: %d\n",
-//                        appr1.getLeft().getAsmntOrder(), appr1.getRight(), appr1.getLeft().getPresp(),
-//                        appr2.getLeft().getAsmntOrder(), appr2.getRight(), appr2.getLeft().getPresp(), comparison);
                 return comparison;
             }
         };
@@ -1923,6 +1998,18 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 return utilService.nullComparison(pair1.getRight().getHostLastModifiedDate(), pair2.getRight().getHostLastModifiedDate());
             }
         };
+        return comparator;
+    }
+    
+    private Comparator<StgPoLineItem> compareFunctionForPoLine() {
+        Comparator<StgPoLineItem> comparator = new Comparator<StgPoLineItem>() {
+            @Override
+            public int compare(StgPoLineItem appr1, StgPoLineItem appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate(), appr2.getHostLastModifiedDate());
+                return comparison;
+            }
+        };
+        
         return comparator;
     }
 
@@ -2600,5 +2687,33 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         }
         return response;
     }
+    
+    private StgPoLineItem populatePoLineFromJSON(JsonNode poLineItemObject, StgPoLineItem stgPoLineItem, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2.equals(agentName)) {
+            stgPoLineItem.setSupplier(poLineItemObject.get("OrderVendorAccountNumber").asText());
+            stgPoLineItem.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
+            stgPoLineItem.setHostLastImportDate(new Date(poLineItemObject.get("TTCreatedDateTime_PurchTable").asLong()));
+            stgPoLineItem.setHostLastModifiedDate(new Date(poLineItemObject.get("TTModifiedDateTime_PurchTable").asLong()));
+        } else {
+            stgPoLineItem.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
+            stgPoLineItem.setPoLine(poLineItemObject.get("LineNumber").asLong());
+    //        stgPoLineItem.setShipmentQty(poLineItemObject.get("OrderedPurchaseQuantity").asLong());
+            stgPoLineItem.setScheduleDate(getDateObjectFromHostRecord(poLineItemObject.get("DeliveryDate")));
+            stgPoLineItem.setDateOrgPromised(getDateObjectFromHostRecord(poLineItemObject.get("ConfirmedDeliveryDate")));
+            stgPoLineItem.setPartNumber(poLineItemObject.get("ItemNumber").asText());
+            stgPoLineItem.setSupplierPartNumber(poLineItemObject.get("ExternalItemNumber").asText());
+            stgPoLineItem.setPoLineStatus(poLineItemObject.get("PurchaseOrderLineStatus").asText());
+        }
+    
+        return stgPoLineItem;
+    }
+    
+    private TtQualityAssociationEntityDTO populateTtQualityAssociationEntityFromJSON(JsonNode qualityAssociationObject, TtQualityAssociationEntityDTO associationEntityDTO) throws ParseException {
+        
+        associationEntityDTO.setItemRelation(qualityAssociationObject.get("ItemRelation").asText());
+        
+        return associationEntityDTO;
+    }
+    
 
 }

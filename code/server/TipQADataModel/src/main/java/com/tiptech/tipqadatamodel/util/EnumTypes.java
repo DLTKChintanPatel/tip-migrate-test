@@ -592,7 +592,11 @@ public final class EnumTypes {
         REC_TRANSACTION_ENTITY("ProductReceiptTransactions"),
         REC_QUALITY_ASSO_ENTITY("QualityAssociations"),
         REC_VEND_RECEIPT_LINES("TTVendPackingSlipLine"),
-        REC_VEND_RECEIPT("TTVendPackingSlipJours");
+        REC_VEND_RECEIPT("TTVendPackingSlipJours"),
+        PURCHASE_ORDER_HEADER_V2("PurchaseOrderHeaderV2"),
+        PURCHASE_ORDER_LINE_V2("PurchaseOrderLineV2"),
+        TT_QUALITY_ASSOCIATION_ENTITY("TTQualityAssociationEntity");
+        
         private final String value;
         
         private static final Map<String, D365_AGENT_TABLE> ENUM_MAP;
