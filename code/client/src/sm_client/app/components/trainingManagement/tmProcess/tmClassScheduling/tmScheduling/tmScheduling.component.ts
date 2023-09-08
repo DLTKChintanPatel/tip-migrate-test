@@ -65,11 +65,9 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     tmSchedulingAttachmentSettings: TipAttachmentSettings;
     memoText: string;
     readOnly: boolean;
-    commentTextUpdated: boolean;
     
     constructor(public tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
         super('tmScheduling', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
-        this.memoText = "";
     }
 
     ngOnInit(): void {
@@ -81,6 +79,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         this.newlyCreatedTmClassSchedulingListData = [];
         this.newRelation = false;
         this.selectedRelationKey = {};
+        this.memoText = "";
 
         this.getAttachmentSettings();
         this.setMemoAndAttachment();
@@ -255,7 +254,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             if (!this.domain.recordEdited) {
                 let key: TmSchedulingDTO = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : {};
                 this.selectedRelationKey = key;
-                this.memoText = key.memoText? key.memoText : null;
+                this.memoText = key.memoText;
                 this.setMemoAndAttachment();
             } else {
                 e.component.selectRowsByIndexes([this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)]);
@@ -301,7 +300,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             "classScheduleSn": 0,
             "reasonModified":  "I",
             "revision":        0,
-            "memoText":        this.memoText ? this.memoText : null
+            "memoText":        this.memoText
         };
         this.tmClassSchedulingListData.push(entry);
         this.newlyCreatedTmClassSchedulingListData.push(entry);
@@ -338,11 +337,11 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 for (let i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
                         repeatCount++;
+                        this.tmClassSchedulingListData[i].memoText = this.memoText;
                     }
                     if (this.tmClassSchedulingListData[i].attendance == 'P' && !isNullOrEmpty(this.tmClassSchedulingListData[i].reasonForAbsence)) {
                         personnelPresentWithReasonForAbsence = true;
                     }
-                    this.tmClassSchedulingListData[i].memoText = this.memoText? this.memoText : null;
                 }
                 if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "") {
                     if (personnelPresentWithReasonForAbsence) {
@@ -573,28 +572,27 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     memoTextModified() {
-        this.commentTextUpdated = true;
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
 
     setMemoAndAttachment() : void {
         // this.getMemo();
-        this.tmSchedulingAttachmentSettings.isViewOnly = this.readOnly || this.domain.isRecordEdited();
-        this.tmSchedulingAttachmentSettings.businessUnit = lodash.get(this.selectedRelationKey, 'businessUnit', '');
+        this.tmSchedulingAttachmentSettings.isViewOnly = this.isScreenReadOnly() || this.domain.isRecordEdited();
+        this.tmSchedulingAttachmentSettings.businessUnit = lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit);
         this.tmSchedulingAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelationKey, 'attachmentGrp', 0);
         this.memoText = lodash.get(this.selectedRelationKey, 'memoText', '');
     }
 
     getAttachmentSettings() {
         this.tmSchedulingAttachmentSettings = {
-            isViewOnly:          this.readOnly || this.domain.isRecordEdited(),
+            isViewOnly:          this.isScreenReadOnly() || this.domain.isRecordEdited(),
             moduleType:          "TM",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
             allowProprietary:    false,
             canShowProprietary:  true,
-            businessUnit:        lodash.get(this.selectedRelationKey, 'businessUnit', ''),
+            businessUnit:        lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit),
             attachmentGrp:       lodash.get(this.selectedRelationKey, 'attachmentGrp', 0),
             viewingDoc:          false
         };
