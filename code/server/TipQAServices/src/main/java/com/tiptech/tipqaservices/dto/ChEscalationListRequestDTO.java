@@ -7,13 +7,13 @@ import java.util.List;
 
 
 public class ChEscalationListRequestDTO extends BaseRequestDTO{
-    private String chType;
+    private List<String> chType;
     private String chnumber;
     private Date nextEscDateFrom;
     private Date nextEscDateTo;
     private List<String> selectedChStatus;
 
-    public void setChType(String chType) {
+    public void setChType(List<String>  chType) {
         this.chType = chType;
     }
 
@@ -33,7 +33,7 @@ public class ChEscalationListRequestDTO extends BaseRequestDTO{
         this.selectedChStatus = selectedChStatus;
     }
 
-    public String getChType() {
+    public List<String>  getChType() {
         return chType;
     }
 

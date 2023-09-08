@@ -11710,3 +11710,4 @@ DUPLICATE_PASS_OR_FAIL_CODE_REL_EXIST = A duplicate Pass Or Fail Code Relation a
 PLEASE_ENTER_AT_LEAST_ONE_HEADER_CRITERIA_TO_CONTINUE_WITH_THIS_MASS_UPDATE=Please enter at least one header criteria to continue with this mass update.
 UPPER_LEVEL_PART_NUMBER_IS_NOT_ACTIVE = Upper Level Part Number is no longer active.
 TIP_LICENSE_VERSION=TIP License Version
+INVENTORY_UOM = Inventory UOM
