@@ -586,8 +586,13 @@ public final class EnumTypes {
         TT_RESOURCE_ENTITY("TTResourceEntity"),
         TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY ("TTProductionOrderPickingListEntity"),
         TT_PICKING_LIST_INVENTORY_TRANSACTIONS ("TTPickingListInventoryTransactions"),
-        TT_REPORT_AS_FINISHED_INVENTORY_TRANS("TTReportAsFinishedInventoryTrans");
-        
+        TT_REPORT_AS_FINISHED_INVENTORY_TRANS("TTReportAsFinishedInventoryTrans"),
+        REC_PUR_LINE_V2("PurchaseOrderLinesV2"),
+        REC_PUR_HEADER_V2("PurchaseOrderHeadersV2"),
+        REC_TRANSACTION_ENTITY("ProductReceiptTransactions"),
+        REC_QUALITY_ASSO_ENTITY("QualityAssociations"),
+        REC_VEND_RECEIPT_LINES("TTVendPackingSlipLine"),
+        REC_VEND_RECEIPT("TTVendPackingSlipJours");
         private final String value;
         
         private static final Map<String, D365_AGENT_TABLE> ENUM_MAP;

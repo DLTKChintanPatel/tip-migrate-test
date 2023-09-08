@@ -4,7 +4,24 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.StgBomDAO;
+import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
+import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
+import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -36,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -46,7 +64,6 @@ import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,7 +74,14 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.text.ParseException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -180,6 +204,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             String itemMasterProductSafetyDataSheetEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY, lastRan, agentInfo);
             String itemMasterQualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY, lastRan, agentInfo);
 
+            itemMasterProductDefaultOrderSettingsV3Url = addWareHouseFilter(agentInfo.getInterfaceOptions().d365ToQAOptions, itemMasterProductDefaultOrderSettingsV3Url, "ProcurementWarehouseId");
+
             try {
                 ArrayNode hostItemMasterReleasedProductsV2 = getHostRecords(restService, itemMasterReleasedProductsV2Url, logDTO);
                 ArrayNode hostItemMasterProductDefaultOrderSettingsV3 = getHostRecords(restService, itemMasterProductDefaultOrderSettingsV3Url, logDTO);
@@ -206,9 +232,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterProductDefaultOrderSettingsV3) {
                     String itemMasterId = itemMasterObject.get("ItemNumber").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterProductDefaultOrderSettingsV3List.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterProductDefaultOrderSettingsV3LastModifiedDates.put(itemMasterId, newModifiedDate);
@@ -220,9 +246,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterTrackingDimensionGroups) {
                     String itemMasterId = itemMasterObject.get("GroupName").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("Modified_Date").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("Modified_Date"));
                     if(hostItemMasterTrackingDimensionGroupsList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterTrackingDimensionGroupsModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterTrackingDimensionGroupsModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterTrackingDimensionGroupsModifiedDates.put(itemMasterId, newModifiedDate);
@@ -234,9 +260,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterTrackingNumberGroupEntity) {
                     String itemMasterId = itemMasterObject.get("NumGroupId").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterTrackingNumberGroupEntityList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterTrackingNumberGroupEntityModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterTrackingNumberGroupEntityModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterTrackingNumberGroupEntityModifiedDates.put(itemMasterId, newModifiedDate);
@@ -248,9 +274,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterProductCategoryEntity) {
                     String itemMasterId = itemMasterObject.get("ItemId").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterProductCategoryEntityList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterProductCategoryEntityModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterProductCategoryEntityModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterProductCategoryEntityModifiedDates.put(itemMasterId, newModifiedDate);
@@ -272,9 +298,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterQualityAssociationEntity) {
                     String itemMasterId = itemMasterObject.get("ItemRelation").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("ModifiDateTime").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("ModifiDateTime"));
                     if(hostItemMasterQualityAssociationEntityList.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterQualityAssociationEntityModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterQualityAssociationEntityModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterQualityAssociationEntityModifiedDates.put(itemMasterId, newModifiedDate);
@@ -286,9 +312,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                 for(JsonNode itemMasterObject: hostItemMasterReleasedProductsV2) {
                     String itemMasterId = itemMasterObject.get("ItemNumber").asText();
-                    Date newModifiedDate = new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong());
+                    Date newModifiedDate = getDateObjectFromHostRecord(itemMasterObject.get("TTModifiedDateTime_InventTable"));
                     if(hostItemMasterReleasedProductsV2List.containsKey(itemMasterId) &&
-                            (newModifiedDate.compareTo(hostItemMasterReleasedProductsV2ModifiedDates.get(itemMasterId)) < 0)) {
+                            (newModifiedDate.compareTo(hostItemMasterReleasedProductsV2ModifiedDates.get(itemMasterId)) <= 0)) {
                         continue;
                     } else {
                         hostItemMasterReleasedProductsV2ModifiedDates.put(itemMasterId, newModifiedDate);
@@ -418,8 +444,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgItemMaster.setHazmatControlled(itemMasterObject.get("HMIMIndicator").asText());
             stgItemMaster.setItemType(itemMasterObject.get("ProductType").asText());
             stgItemMaster.setCotsItem(itemMasterObject.get("AverageCostPrice").asText());
-            stgItemMaster.setHostLastImportDate(new Date(itemMasterObject.get("TTCreatedDateTime_InventTable").asLong()));
-            stgItemMaster.setHostLastModifiedDate(new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong()));
+            stgItemMaster.setHostLastImportDate(getDateObjectFromHostRecord(itemMasterObject.get("TTCreatedDateTime_InventTable")));
+            stgItemMaster.setHostLastModifiedDate(getDateObjectFromHostRecord(itemMasterObject.get("TTModifiedDateTime_InventTable")));
             stgItemMaster.setHostOrganization(itemMasterObject.get("dataAreaId").asText());
         } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3.equals(agentName)) {
             stgItemMaster.setWarehouse(String.valueOf(itemMasterObject.get("ProcurementWarehouseId")));
@@ -1977,20 +2003,44 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate());
     }
 
+    private void getReceivers(D365RestService restService, AgentInfoDTO agentInfo, InterfaceAgentLogDTO interfaceAgentLogDTO, ReceiverD365ViewToStgDTO viewToStgDTO) throws Exception {
+       try {
+           String urlOfVendorReceipt = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode vendorReceipt = getHostRecords(restService, urlOfVendorReceipt, interfaceAgentLogDTO);
+           String urlOfVendorReceiptLine = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT_LINES, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode vendorReceiptLine = getHostRecords(restService, urlOfVendorReceiptLine, interfaceAgentLogDTO);
+           String urlOfPurchaseOrderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_LINE_V2, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode purchaseOrderLineV2 = getHostRecords(restService, urlOfPurchaseOrderLineV2, interfaceAgentLogDTO);
+           String urlOfPurchaseHeaderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_HEADER_V2, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode purchaseOrderHeaderLineV2 = getHostRecords(restService, urlOfPurchaseHeaderLineV2, interfaceAgentLogDTO);
+           String urlOfTraceabilityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_TRANSACTION_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode traceabilityInfo = getHostRecords(restService, urlOfTraceabilityInfo, interfaceAgentLogDTO);
+           String urlOfQualityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+           ArrayNode qualityInfo = getHostRecords(restService, urlOfQualityInfo, interfaceAgentLogDTO);
+       } catch(Exception ex) {
+           logger.error(ex);
+           throw ex;
+       }
+        return;
+    }
     @Override
     Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        ReceiverD365ViewToStgDTO viewToStgDTO = new ReceiverD365ViewToStgDTO();
         long logId = interfaceAgentLogDTO.getLogId();
         try {
             D365ToQAOptions d365Options = agentInfo.getInterfaceOptions().d365ToQAOptions;
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            D365RestService restService = getD365RestService(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            viewToStgDTO.setLastRan(lastRan);
+            getReceivers(restService, agentInfo, interfaceAgentLogDTO, viewToStgDTO);
 
             try {
                 Date maxDateForCurrentPlantCode = null;

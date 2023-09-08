@@ -154,4 +154,22 @@ public class D365AgentServiceName {
 
     @JsonProperty("tTReportAsFinishedInventoryTrans")
     public String tTReportAsFinishedInventoryTrans  = "TTReportAsFinishedInventoryTrans";
+
+    @JsonProperty("purchaseOrderLinesV2")
+    public String purchaseOrderLinesV2  = "PurchaseOrderLinesV2";
+
+    @JsonProperty("purchaseOrderHeadersV2")
+    public String purchaseOrderHeadersV2  = "PurchaseOrderHeadersV2";
+
+    @JsonProperty("productReceiptTransactions")
+    public String productReceiptTransactions  = "ProductReceiptTransactions";
+
+    @JsonProperty("qualityAssociations")
+    public String qualityAssociations  = "QualityAssociations";
+
+    @JsonProperty("tTVendPackingSlipLine")
+    public String tTVendPackingSlipLine  = "TTVendPackingSlipLine";
+
+    @JsonProperty("tTVendPackingSlipJours")
+    public String tTVendPackingSlipJours  = "TTVendPackingSlipJours";
 }
