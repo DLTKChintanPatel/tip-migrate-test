@@ -33,6 +33,7 @@ import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanSaveRequestDTO.model';
 import { RskTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -285,6 +286,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             if (e.rowType != 'data') {
                 return;
             }
+        };
+
+        gridConfig.onRowUpdating = ( e ) =>{
+            $log.info( 'onRowUpdating', e );
+            this.isModified = true;
         };
 
         gridConfig.onCellClick = (e) => {
@@ -862,6 +868,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                             ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
                         this.resequence();
                         this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
+                        this.originalRskTaskPlanGridData = lodash.cloneDeep(this.rskTaskPlanGridData);
                         return true;
                     }
                 });
@@ -871,16 +878,20 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         });
     }
 
-    saveAndNavBack(): void {
+    saveButtonClick(): void {
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans().then((data) => {
-                if (data) {
-                    this.navBackToRskProcessing();
-                }
-            });
+            this.saveTaskPlans();
         });
     }
+
+    closeAndNavBack() {
+		if (this.isModified) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+		} else {
+			this.navBackToRskProcessing();
+		}
+	}
 
     cancelAndNavBack(): void {
         this.isModified = false;
@@ -1127,5 +1138,24 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 this.taskDescText = data?.text;
             });
         }
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.isModified) {
+                    this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

@@ -724,12 +724,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
-    saveAndNavBack(continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
+    saveButtonClick(continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
         if (!this.recordIsViewOnly) {
             this.performActionBasedOnSetup = true;
             let dataGrid = this.ncTaskPlanGrid.getGridInstance();
             dataGrid.saveEditData().then(() => {
-                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo, true).then(() => {
+                this.saveTaskPlans(false, false, continueWithoutResultComment, continueWithoutAssignTo).then(() => {
                     if (this.validFail == false) {
                         if (this.ncRecord.ncStatus == 'CLS') {
                             let params = {
@@ -739,35 +739,43 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             this.ncTaskPlanService.getNcData(params).subscribe(result =>{
                                 this.domain.setNcData(result);
                                 this.updateWithNcRecord(result.ncRecord);
-                                let params = {
-                                    "currentNumber": this.currentNumber
-                                };
-                                super.navigateToPage('ncclosure', params);
                             });
-                        } else {
-                            if (this.fromState == "app.nonconformance.ncclosure") {
-                                let params = {
-                                    "currentNumber":     this.currentNumber,
-                                    "validationMessage": this.validationMessage ? this.validationMessage : null
-                                };
-                                super.navigateToPage('ncclosure', params);
-                            } else {
-                                let params = {
-                                    "currentNumber": this.currentNumber,
-                                };
-                                this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
-                            }
                         }
                     }
                 });
             });
-        } else {
-            this.tipSharedService.uiRouter.stateService.go(this.fromState);
         }
     }
 
+    closeAndNavBack() {
+		if (this.isRowUpdated) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+		} else {
+			if (this.ncRecord.ncStatus == 'CLS') {
+                let params = {
+                    "currentNumber": this.currentNumber
+                };
+                super.navigateToPage('ncclosure', params);
+            } else {
+                if (this.fromState == "app.nonconformance.ncclosure") {
+                    let params = {
+                        "currentNumber":     this.currentNumber,
+                        "validationMessage": this.validationMessage ? this.validationMessage : null
+                    };
+                    super.navigateToPage('ncclosure', params);
+                } else {
+                    let params = {
+                        "currentNumber": this.currentNumber,
+                    };
+                    this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
+                }
+            }
+		}
+	}
+
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
+            this.isRowUpdated = false;
             this.tipSharedService.uiRouter.stateService.go(this.fromState);
         });
     }
@@ -831,7 +839,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false, 
-            continueWithoutAssignTo: boolean = false, doNavBack: boolean = false, skipDateActionDueValidation: boolean = false): Promise<void> {
+            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false): Promise<void> {
         let self = this;
         this.validFail = false;
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
@@ -856,7 +864,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if ((this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T')) {
                     if (this.ncType.reqAssignBeforeComplete == "M" && !continueWithoutAssignTo) {
                         this.warningMessage = this.vari[0].TASKS_NOT_ASSIGNED_TO_WARN;
-                        this.showWarningEmptyAssignToOrComment(this.vari[0].TASKS_NOT_ASSIGNED_TO_WARN, doNavBack, continueWithoutResultComment, true);
+                        this.showWarningEmptyAssignToOrComment(this.vari[0].TASKS_NOT_ASSIGNED_TO_WARN, continueWithoutResultComment, true);
                         return Promise.resolve();
                     } else if (this.ncType.reqAssignBeforeComplete == "P") {
                         this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ASSIGN_THE_BEFORE_COMPLETING, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -871,7 +879,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if ((this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T') || (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T')) {
                     if (this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment) {
                         this.validFail = true;
-                        this.showWarningEmptyAssignToOrComment(this.vari[0].RESULT_COMMENT_BLANK, doNavBack, true, continueWithoutAssignTo);
+                        this.showWarningEmptyAssignToOrComment(this.vari[0].RESULT_COMMENT_BLANK, true, continueWithoutAssignTo);
                          return Promise.resolve();
                     } else if (this.ncType.mustEnterTaskResults == "P") {
                         this.warningMessage = this.vari[0].ENTER_TASK_CODE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
@@ -1064,6 +1072,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (row != null) {
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = lodash.cloneDeep(this.taskPlanText);
+            this.isRowUpdated = true;
         }
     }
 
@@ -1076,6 +1085,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (row != null) {
             row.isResultTextRevised = 'T';
             row.resultsText = lodash.cloneDeep(this.resultsText);
+            this.isRowUpdated = true;
         }
     }
 
@@ -1455,6 +1465,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
+                    if (this.isRowUpdated) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
@@ -1626,13 +1640,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		}
     }
 
-    showWarningEmptyAssignToOrComment(message: string, doNavBack: boolean, continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
+    showWarningEmptyAssignToOrComment(message: string, continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
         message = message + '\n' + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    doNavBack ? this.saveAndNavBack(continueWithoutResultComment, continueWithoutAssignTo) : 
-                        this.saveTaskPlans(true, false, continueWithoutResultComment, continueWithoutAssignTo);
+                    this.saveTaskPlans(true, false, continueWithoutResultComment, continueWithoutAssignTo);
                 }
             });
     }

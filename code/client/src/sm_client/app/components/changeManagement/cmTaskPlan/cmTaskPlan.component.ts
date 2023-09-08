@@ -699,16 +699,20 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         setHtmlConfigToComponent(this.cmTaskCodeTextComponent, editorConfig);
     }
 
-    saveAndNavBack(): void {
+    saveButtonClick(): void {
         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans().then((data) => {
-                if (data) {
-                    this.navBackToCmProcessing();
-                }
-            });
+            this.saveTaskPlans();
         });
     }
+
+    closeAndNavBack() {
+		if (this.isModified) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+		} else {
+			this.navBackToCmProcessing();
+		}
+	}
 
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
@@ -1230,7 +1234,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isModified) {
-                    this.showWarningMessage("SAVE_DATA_WARNING");
+                    this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                     return false;
                 }
                 break;
