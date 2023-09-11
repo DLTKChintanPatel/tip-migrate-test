@@ -77,14 +77,14 @@ export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     causeCodeList?: GCauseCodes[];
-    ncPreDispCodes?: GDispCodes[];
-    dispositions?: GDispCodes[];
-    ncCauseCodes?: GCauseCodes[];
-    correctCodeList?:  GCaCode[];
-    ncDefectCodes?:  GDefectCodes[];
-    ncDefectLocations?:  string[];
-    ncProcessCodes?:  GProcessCodes[];
-    subtierSupplierList?: string[];
+    ncPreDispCodes?: GDispCodesExtended[];
+    dispositions?: GDispCodesExtended[];
+    ncCauseCodes?: GCauseCodesExtended[];
+    correctCodeList?:  GCaCodeExtended[];
+    ncDefectCodes?:  GDefectCodesExtended[];
+    ncDefectLocations?:  ExtendedStringCodes[];
+    ncProcessCodes?:  GProcessCodesExtended[];
+    subtierSupplierList?: ExtendedStringCodes[];
     serials?: string[];
     complainCode?: string;
     causeCodeDescription?: string;
@@ -99,6 +99,32 @@ export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     childNc?: Nonconform;
     responsibleUser?: string;
 };
+
+export type GDispCodesExtended = GDispCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GCauseCodesExtended = GCauseCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GProcessCodesExtended = GProcessCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GDefectCodesExtended = GDefectCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GCaCodeExtended = GCaCode & {
+    isItemDeleted?: boolean;
+}
+
+export type ExtendedStringCodes = {
+    name?: string;
+    id?: string;
+    isItemDeleted?: boolean;
+}
 
 export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     inspectCompleteBool?: boolean;

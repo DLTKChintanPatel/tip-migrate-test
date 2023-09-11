@@ -38,6 +38,7 @@ import { FmeTypeHist } from 'src/sm_client/app/common/dataservice/domain/fmeType
 import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 
 @Component({
     selector: 'fme-task-plan',
@@ -951,6 +952,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.isModified = false;
                 this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...(data.fmeTaskPlanList ? data.fmeTaskPlanList : []));
                 this.resequence();
+                this.originalFmeTaskPlanGridData = lodash.cloneDeep(this.fmeTaskPlanGridData);
                 return true;
             }
         });
@@ -998,16 +1000,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         });
     }
 
-    saveAndNavBack() {
+    saveButtonClick() {
         let dataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
         dataGrid.saveEditData().then(() => {
             this.validateDateActionDue().then(success => {
                 if (success) {
-                    this.saveTaskPlans().then((data) => {
-                        if (data) {
-                            this.navBackToFmeProcessing();
-                        }
-                    });
+                    this.saveTaskPlans();
                 }
             });
         });
@@ -1026,6 +1024,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.navBackToFmeProcessing();
         });
     }
+
+    closeAndNavBack() {
+		if (this.isModified) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+		} else {
+			this.navBackToFmeProcessing();
+		}
+	}
 
     getLastSequence() {
         let lastSequence = 0;
@@ -1258,5 +1264,28 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             options.setValue(e.value);
         }
 
+    }
+
+    taskPlanDrilldownAssignedTo(drilldownValue: string): void {
+        this.viewInfoDrilldown(drilldownValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.isModified) {
+                    this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

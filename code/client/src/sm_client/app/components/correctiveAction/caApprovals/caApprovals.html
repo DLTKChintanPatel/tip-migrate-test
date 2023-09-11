@@ -4,9 +4,9 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
                 <button id='caApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || caPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button id='caApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || caPwadmin.apprOverride == 'F'" (click)="markNotAppli()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button id='caApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button id='caApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='caApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev) || caPwadmin.apprOverride == 'F'" (click)="markNotAppli()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='caApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev)" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='caApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev)" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
                 <button id='caApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || commentsReadOnly" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>

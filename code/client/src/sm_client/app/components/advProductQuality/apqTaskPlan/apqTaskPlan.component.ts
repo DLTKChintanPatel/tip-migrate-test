@@ -891,16 +891,20 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         setHtmlConfigToComponent(this.apqTaskCodeTextComponent, editorConfig);
     }
 
-    saveAndNavBack() {
+    saveButtonClick() {
         let dataGrid = this.apqTaskCodeGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans().then((data) => {
-                if (data) {
-                    this.navBackToApqProcessing();
-                }
-            });
+            this.saveTaskPlans();
         });
     }
+
+    closeAndNavBack() {
+		if (this.isModified) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+		} else {
+			this.navBackToApqProcessing();
+		}
+	}
 
     cancelAndNavBack() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {

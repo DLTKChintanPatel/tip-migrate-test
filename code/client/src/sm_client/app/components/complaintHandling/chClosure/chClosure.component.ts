@@ -105,6 +105,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -285,6 +286,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(  ): void {
+        this.updateCustomElementValidations();
         this.chTypeDomain.recordEdited = true;
     }
 
@@ -331,6 +333,19 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 super.lockCh(this.chRecord.chsn);
             }
         }
+    }
+
+    
+    /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
+    uiConfigSetup(): void {
+        this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent(): void {
+        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
+        uiLayoutUtils.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateChType.bind(this) );
     }
 
     drilldownRevisedBy() {
@@ -1053,7 +1068,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.chLineItem.chLetter);
                 } else {
-                    this.setScreenViewOnly();
+                    this.uiConfigSetup()
                 }
                 // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
                 // $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
