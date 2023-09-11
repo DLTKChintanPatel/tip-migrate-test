@@ -2164,7 +2164,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.D365TOQA.getValue(), conn, creationDate);
 
         String[] agentType= {"ItemMaster", "Vendor", "WorkOrder", "POLine",
-                "Receiver", "BOM", "Routing", "RepairOrder", "Contract", "WorkCenter", "Personnel", "Operation" };
+                "Receiver", "ReceiverStock", "BOM", "Routing", "RepairOrder", "Contract", "WorkCenter", "Personnel", "Operation" };
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                 "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         NativeQuery query = session.createNativeQuery(sb.toString());
