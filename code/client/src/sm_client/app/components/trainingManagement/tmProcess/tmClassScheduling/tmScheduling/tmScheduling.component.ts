@@ -322,6 +322,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 }
                 if (objectIsEmpty(this.newlyCreatedTmClassSchedulingListData)) {
                     this.domain.currentSelectedRecord.tmSchedulingDTO = [ this.selectedRelationKey ];
+                    this.domain.currentSelectedRecord.tmSchedulingDTO[0].memoText = this.memoText;
                 } else {
                     this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
                 }
@@ -337,7 +338,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 for (let i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
                         repeatCount++;
-                        this.tmClassSchedulingListData[i].memoText = this.memoText;
                     }
                     if (this.tmClassSchedulingListData[i].attendance == 'P' && !isNullOrEmpty(this.tmClassSchedulingListData[i].reasonForAbsence)) {
                         personnelPresentWithReasonForAbsence = true;
