@@ -88,6 +88,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     locationFormFrom: string;
     currentDate: Date;
     currentScope: NcListComponent;
+    massProcessEnable: boolean;
+    massReverseEnable: boolean;
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
     }
@@ -272,6 +274,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.ncTypeKeyList.set(code.typeCode, code);
                         if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(this.domain.allSelectedListRows)) {
                             this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
                         }
                     });
                 }
@@ -465,6 +468,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
             this.setPhysAcctButtons(this.domain.allSelectedListRows);
+            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
             this.listGridSelect(e.currentSelectedRowKeys[0], false);
         };
         gridConfig.onRowClick = (e) => {
@@ -1125,12 +1129,28 @@ export class NcListComponent extends NonconformanceCommonController implements O
     formatConditionsUpdated(e: ConditionFormatEvent) {
         this.ncListGrid.getGridInstance().refresh();
     }
-
-    massProcessEnable(): boolean {
-        return true;
-    }
-
-    massReverseEnable(): boolean {
-        return true;
+    
+    setMassProcessAndReverseButtons(rows: NcSQMListDTO[]): void {
+        let isNew: boolean = rows.every(row => row.ncStatus == "NEW");
+        let isWcl: boolean = rows.every(row => row.ncStatus == "WCL");
+        let screenPermNew: boolean = lodash.get(this, "userData.menuAccessMap.NCtsCreatePreNew349.accessType") == 'E';
+        let screenPermWcl: boolean = lodash.get(this, "userData.menuAccessMap.NCtsClosure349.accessType") == 'E';
+        this.massProcessEnable = this.domain.pwAdmin.allowMassProcess == "T" && ((isNew && screenPermNew) || (isWcl && screenPermWcl)) && !this.isShopFloorNcViewOnly();
+        this.massReverseEnable = this.domain.pwAdmin.allowMassReverse == "T" && isWcl && !this.isShopFloorNcViewOnly();
+        rows.forEach(row => {
+            // TODO: check "lockedbyother".
+            // Need to fetch "recordLockStatus" for all ncRecord during query or after query.
+            if (row.ncHold == "T") {
+                this.massProcessEnable = false;
+                this.massReverseEnable = false;
+            }
+            let type = this.ncTypeKeyList.get(row.ncType);
+            if (!type || type.appliesToMassProcess != "T") {
+                this.massProcessEnable = false;
+            }
+            if (!type || type.appliesToMassReverse != "T") {
+                this.massReverseEnable = false;
+            }
+        });
     }
 }

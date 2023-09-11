@@ -811,17 +811,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else  if (data.messageType == 'WARNING') {
+                        let warningMessage: string = "";
+                        let messages: string[] = data.message.split("%split%");
+                        messages.forEach(msg => {
+                            if (!isNullOrEmpty(warningMessage)) {
+                                warningMessage = warningMessage.concat("\n");
+                            }
+                            warningMessage = warningMessage.concat(this.getVariMessage(msg));
+                        });
+                        this.showNcClosureWarningYesNo();
                     } else {
                         this.userAcceptedAllWarnings = false;
                         this.warningMessage = this.vari[0][data.message];
                         if (isNullOrEmpty(this.warningMessage)) {
                             this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         }
-                        if (data.messageType == 'WARNING') {
-                            this.showNcClosureWarningYesNo();
-                        } else {
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED") {

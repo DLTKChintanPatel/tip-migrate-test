@@ -22,6 +22,7 @@ import { MassReassignCommNcCaRequestDTO } from 'src/sm_client/app/common/dataser
 import { ValidationReportDTO } from 'src/sm_client/app/common/dataservice/dto/validationReportDTO.model';
 import { EditingStartEvent } from 'devextreme/ui/data_grid';
 import { MassReassCommNcCaRequestObj } from 'src/sm_client/app/common/dataservice/dto/massReassCommNcCaRequestObj.model';
+import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',
@@ -280,8 +281,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             "tagType":                this.tagType,
             "businessUnit":           this.userData.businessUnit,
             "isMassProcessing":       this.isMassProcessing,
-            "isMassReversing":        this.isMassReversing,
-            "isFromValidationReport": lodash.size(recordsToBeUpdated) > 0,
+            "isMassReversing":        this.isMassReversing
         };
 
         this.angularDataService.perfromNcMassReassCommUpdate(params)
@@ -293,7 +293,10 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             } else {
                 if (lodash.size(data.validationReportList)) {
                     this.validationReportGridData = data.validationReportList;
-                    this.validationReportGridData.forEach(record => record.continue = false);
+                    this.validationReportGridData.forEach(record => {
+                        record.continue = false;
+                        record.message = this.lang[record.message] ? this.lang[record.message] : record.message;
+                    });
                     showModal(this.validationReport.nativeElement);
                 } else if (data.isSuccessful) {
                     this.closeMassReassCommModal();
@@ -549,7 +552,12 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             if (row.continue) {
                 let index: number = recordsToBeUpdated.findIndex(record => record.ncNumber == row.ncNumber);
                 if (index == -1) {
-                    recordsToBeUpdated.push(this.documentsListData.find(record => record.ncNumber == row.ncNumber));
+                    let ncRecord: MassReassCommNcCaRequestObj = this.documentsListData.find(record => record.ncNumber == row.ncNumber);
+                    if (row.message == this.lang.THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED) {
+                        ncRecord.autoClose = true;
+                    }
+                    ncRecord.userAcceptedAllWarnings = true;
+                    recordsToBeUpdated.push(ncRecord);
                 }
             } else {
                 let index: number = recordsToBeUpdated.findIndex(record => record.ncNumber == row.ncNumber);

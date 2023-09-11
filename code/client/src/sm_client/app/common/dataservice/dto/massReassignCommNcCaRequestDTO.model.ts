@@ -8,5 +8,4 @@ export interface MassReassignCommNcCaRequestDTO {
     businessUnit?: string;
     isMassProcessing?: boolean;
     isMassReversing?: boolean;
-    isFromValidationReport?: boolean;
 }

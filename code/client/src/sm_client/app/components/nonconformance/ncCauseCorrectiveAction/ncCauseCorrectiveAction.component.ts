@@ -1012,14 +1012,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         hideModal('#loginIdModal');
     }
 
-    processToNextStatus(): void {
+    processToNextStatus(userAcceptedAllWarnings?: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
             "locateCode":                 this.ncRecord.ncLocation,
             "loginId":                    this.userData.loginId,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp
+            "ncWhoResp":                  this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings":    userAcceptedAllWarnings
         };
         this.ncCaCoService.processToNextNcStatus(params)
             .subscribe(data => {
@@ -1032,6 +1033,20 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                     this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message && data.messageType == "WARNING") {
+                    let warningMessage: string = "";
+                    let messages: string[] = data.message.split("%split%");
+                    messages.forEach(msg => {
+                        if (!isNullOrEmpty(warningMessage)) {
+                            warningMessage = warningMessage.concat("\n");
+                        }
+                        warningMessage = warningMessage.concat(this.getVariMessage(msg));
+                    });
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.processToNextStatus(true);
+                        }
+                    });
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.tipSharedService.messageDialogBoxService.show(this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

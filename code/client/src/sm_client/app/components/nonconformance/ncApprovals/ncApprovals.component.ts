@@ -617,12 +617,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.approveStatus = "";
     }
 
-    processToNextStatus(): void {
+    processToNextStatus(userAcceptedAllWarnings?: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "ncWhoResp":    this.ncRecord.ncWhoResp
+            "ncsn":                    this.ncRecord.ncsn,
+            "businessUnit":            this.userData.businessUnit,
+            "loginId":                 this.userData.loginId,
+            "ncWhoResp":               this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
         this.ncApprovalsService.processToNextNcStatus(params)
             .subscribe(data =>{
@@ -635,6 +636,20 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.warningMessage = data.message;
 						this.showNcApprovalsWarning();
+                    } else if (data.message && data.messageType == "WARNING") {
+                        let warningMessage: string = "";
+                        let messages: string[] = data.message.split("%split%");
+                        messages.forEach(msg => {
+                            if (!isNullOrEmpty(warningMessage)) {
+                                warningMessage = warningMessage.concat("\n");
+                            }
+                            warningMessage = warningMessage.concat(this.getVariMessage(msg));
+                        });
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.processToNextStatus(true);
+                            }
+                        });
                     } else {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
 						this.showNcApprovalsWarning();

@@ -680,7 +680,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSource":              this.ncLineItem,
                 "bindValue":               "responsibleUser",
                 "ngClickEvent":            this.openResponsibleUserFindForm.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngChangeEvent":           this.responsibleUserChanged.bind(this),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
@@ -898,7 +898,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "ngBlurEvent":             this.validatePartNum.bind(this),
                 "bindValue":               "dispPn",
                 "ngClickEvent":            this.insertPartNumber.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngChangeEvent":           this.partNumberChanged.bind(this),
                 "ngEnterEvent":            this.handleNcLineItemPartNumberBarcode.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -2361,7 +2361,22 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                 $("#responsibleUser").trigger("focus");
                             }
                         })
-                    }else {
+                    } else if (data.messageType == "WARNING") {
+                        let warningMessage: string = "";
+                        let messages: string[] = data.message.split("%split%");
+                        messages.forEach(msg => {
+                            if (!isNullOrEmpty(warningMessage)) {
+                                warningMessage = warningMessage.concat("\n");
+                            }
+                            warningMessage = warningMessage.concat(this.getVariMessage(msg));
+                        });
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.acceptedWarning = true;
+                                this.processToNextStatus(isAutoClose);
+                            }
+                        });
+                    } else {
                         let warningMessage = this.vari[0][data.message];
                         if (!warningMessage) {
                             warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -3799,6 +3814,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
                 "ncWhoResp":                  newWhoResp,
+                "userAcceptedAllWarnings":    this.acceptedWarning
 
             };
             this.createApproval(params).then(data => {
@@ -5569,5 +5585,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncLineItem.responsibleUser = rows[0].loginId;
         this.dataModified();
     }
-    
+
+    responsibleUserChanged(): void {
+        this.dataModified();
+        this.acceptedWarning = false;
+    }
+
+    partNumberChanged(): void {
+        this.dataModified();
+        this.acceptedWarning = false;
+    }
 }
