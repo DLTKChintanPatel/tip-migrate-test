@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedStringCodes, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -1245,6 +1245,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncLineItem.ncProcessCodes.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
                 this.ncLineItem.ncProcessCodes.unshift({"processCode": ""});
             }
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncProcessCodes', 'processCode', ['processCode']);
 
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
@@ -1253,6 +1254,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
                 this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
             }
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncCauseCodes', 'causeCode', ['causeCode']);
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
@@ -1261,16 +1263,24 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncLineItem.ncPreDispCodes.unshift({"disCode": ""});
             }
 
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncPreDispCodes', 'disposition', ['disCode']);
+
             this.ncLineItem.ncDefectLocations = [];
             if (this.ncData.ncDefectLocation) {
-                let defectLocationData = [];
+                let defectLocationData : ExtendedStringCodes[] = [];
+                let obj : ExtendedStringCodes = {};
                 for (let i = 0; i < this.ncData.ncDefectLocation.length; i++) {
-                    defectLocationData.push(this.ncData.ncDefectLocation[i].defectLocation);
+                    obj.name = obj.id = this.ncData.ncDefectLocation[i].defectLocation;
+                    defectLocationData.push(obj);
                 }
                 this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
-                this.ncLineItem.ncDefectLocations.sort();
-                this.ncLineItem.ncDefectLocations.unshift("");
+                this.ncLineItem.ncDefectLocations.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                obj.name = obj.id = "";
+                this.ncLineItem.ncDefectLocations.unshift(obj);
             }
+            
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['name', 'id'])
+
         }
     }
 
@@ -5098,6 +5108,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
             this.ncLineItem.ncDefectCodes.unshift({"defectCode": ""});
         }
+
+        this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectCodes', 'defectCode', ['defectCode']);
+         
     }
 
     updateDefectCodeIfInactive(): Promise<void> {

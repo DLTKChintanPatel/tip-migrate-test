@@ -32,7 +32,7 @@ import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { SFEToolUsageDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model";
 import { ComponentPartFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMRequestDTO.model";
 import { ComponentRefDesFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model";
-import { CellPreparedEvent } from "devextreme/ui/data_grid";
+import { CellPreparedEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { ValidatePNReqestDTO } from "src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { Observable } from "rxjs";
@@ -56,6 +56,8 @@ import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipI
 import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
 import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { NcTypeSetupHistoryModule } from "../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupHistory/ncTypeSetupHistory.module";
+import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
 
 @Component({
     selector: 'test-inspect-create',
@@ -171,6 +173,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     BOMPartNumber: any;
     partNumberList: any;
     workOrderList: any;
+    selectedDefectOnModal: GDefectCodes;
+    defectCodeRowValue: string;
+    defectCodeRowData: any;
+    preDefCode: GDefectCodes;
+    addNewDefCode: boolean;
+    copyNewDefCode: boolean;
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindFormComponent.componentSetter(element);
@@ -254,6 +262,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
         
         this.loadSnSetup();
+        this.addNewDefCode = false;
+        this.copyNewDefCode = false;
     }
 
     ngOnDestroy(): void {
@@ -549,6 +559,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
+        this.getSelectedSerials();
     }
 
     clickSelectSite(): void {
@@ -1000,7 +1011,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getSelectedSerials(): void {
-        if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
+        if (((this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "") || this.dataObject?.isSerialOnly == false) && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
             let params: GetGSerialAssignRecordsRequestDTO = {
                 "workOrder":      this.dataObject.workOrder,
                 "businessUnit":   this.userData.businessUnit,
@@ -1017,8 +1028,16 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.warningMessage = data.message;
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 } else {
-                    if (data.gSerialSelectedList) {
-                        this.dataObject.selectedSerials = data.gSerialSelectedList;
+                    if (data.gSerialSelectedList || !this.dataObject.isSerialOnly) {
+
+                        if(!this.dataObject.isSerialOnly){
+                            let temp = [];
+                            data.gSerialAssignList.filter(item => temp.push(item.serialnum));
+                            this.dataObject.selectedSerials = temp;
+                        } else {
+                            this.dataObject.selectedSerials = data.gSerialSelectedList;
+                        }
+                        
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
                         if (!data.gSerialUnassigned) {
@@ -1027,8 +1046,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         if (!this.dataObject.selectedSerials) {
                             this.dataObject.selectedSerials = [];
                         }
-                        for (let i = 0; i < data.gSerialSelectedList.length; i++) {
-                            if (!data.gSerialUnassigned.includes(data.gSerialSelectedList[i])) {
+                        for (let i = 0; i < this.dataObject.selectedSerials.length; i++) {
+                            if (!data.gSerialUnassigned.includes(this.dataObject.selectedSerials[i])) {
                                 reinspect = true;
                             }
                         }
@@ -1790,24 +1809,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             //e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
                 e.editorOptions.onValueChanged = (args) => {
-                let key = e.row.data;
-                //getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
-                for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
-                    if (this.dataObject.defectCodeList[i].defectCode == args.value) {
-                        key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
-                        key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                        key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                        key.defectCode = args.value;
-                    }
-                }
-                if (e.row) {
-                    if (e.row.data.ncRequired == true) {
-                        e.component.columnOption("isNcRequired", "allowEditing", false);
-                        //e.row.data.isNcRequired = true;
-                    } else {
-                        e.component.columnOption("isNcRequired", "allowEditing", true);
-                    }
-                }
+                this.confirmDefectInGrid(e, args);               
             };
         }
 
@@ -1923,9 +1925,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.multiDefectDataGrid.getGridInstance().selectRows(this.multiDefectDataGrid.getGridInstance().keyOf(item), false);
     }
 
-    clickDefectPlus(): void {
+    clickDefectPlus(defectCode: string): void {
         //this.saveGridRowChanges();
-        this.addRowToGrid(this.newCopiedItem(this.componentItem));
+        let newDefObj: any = this.newCopiedItem(this.componentItem);
+        newDefObj.defectCode = defectCode;
+        this.setDefectGridRow(newDefObj, defectCode);
+        this.addRowToGrid(newDefObj);
     }
 
     validatePartNumber(e?: CellPreparedEvent<any, any>): Promise<any> {
@@ -2163,11 +2168,30 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     copyDefectButtonClick(): void {
         $log.info("copyDefectButtonClick");
-        this.saveGridRowChanges();
         let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
-        if (keys[0]) {
-            this.addRowToGrid(this.newCopiedItem(keys[0]));
+        if(keys.length === 0) {
+            return ;
+        } 
+        if(this.dataObject.snSetup.reqCnfmDfctInfo == "T") {
+            this.copyNewDefCode = true;
+            this.selectedDefectOnModal = this.getDefectCodeObject(keys[0].defectCode);
+            showModal("#defectCofirmationModal");
+        } else {
+            this.addCopiedDefectCodeObj(keys[0].defectCode);
+           
         }
+    }
+
+    addCopiedDefectCodeObj(defectCode: string) {
+        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+        this.saveGridRowChanges();
+        if (keys[0]) {
+            let copiedDefObj: any = this.newCopiedItem(keys[0])
+            copiedDefObj.defectCode = defectCode;
+            this.setDefectGridRow(copiedDefObj, defectCode);
+            this.addRowToGrid(copiedDefObj);
+        }
+
     }
 
     saveGridRowChanges(): void {
@@ -2661,6 +2685,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.workOrderList = data.list;
                         this.populateWorkOrderFields();
                         this.getWoOpStep(false);
+                        this.getSelectedSerials();
                     }
                 });
         }
@@ -2840,6 +2865,95 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     setStepQty(stepQty: number) {
         this.domain.stepQty = stepQty ? stepQty : this.workOrder ? this.workOrder.orderQty : null;
     }
+
+    defectCodeChanged(value: GDefectCodes) {
+       
+        if(this.dataObject.snSetup.reqCnfmDfctInfo === "T") {
+            this.preDefCode = this.dataObject.selectedDefectCode;
+            this.selectedDefectOnModal = value;
+            showModal("#defectCofirmationModal");
+        } else {
+            this.dataObject.selectedDefectCode = value;
+            this.selectDefectCode();
+        }
+    }
+
+    defectConfirmYes() {
+        if(!this.isMultiple) {
+            this.dataObject.selectedDefectCode = this.selectedDefectOnModal;
+            this.selectDefectCode();
+        } else {
+            if(this.addNewDefCode) {
+                this.clickDefectPlus(this.selectedDefectOnModal.defectCode);
+                this.addNewDefCode = false;
+            } else if(this.copyNewDefCode) {
+                this.addCopiedDefectCodeObj(this.selectedDefectOnModal.defectCode);
+                this.copyNewDefCode = false;
+            } else {
+               this.defectCodeRowValue = this.selectedDefectOnModal.defectCode;
+               this.setDefectGridRow(this.defectCodeRowData, this.defectCodeRowValue);
+            }
+           
+        }
+        
+        hideModal("#defectCofirmationModal")
+    }
+
+    defectConfirmNo() {
+        if(!this.isMultiple) {
+            this.dataObject.selectedDefectCode = this.preDefCode;
+        } else {
+            this.addNewDefCode = false;
+            this.copyNewDefCode = false;
+        }
+    }
+
+    confirmDefectInGrid(e: EditorPreparingEvent, args) {
+        if(this.dataObject.snSetup.reqCnfmDfctInfo === "T") {
+            this.defectCodeRowValue = args.value;
+            this.defectCodeRowData = e.row.data;
+            this.selectedDefectOnModal = this.getDefectCodeObject(args.value);
+            showModal("#defectCofirmationModal");
+        } else {
+            this.setDefectGridRow(e.row.data, args.value);
+        }
+
+    }
+
+    setDefectGridRow(key, defectCode: string) {
+        for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
+            if (this.dataObject.defectCodeList[i].defectCode == defectCode) {
+                key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
+                key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
+                key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
+                key.defectCode = defectCode;
+            }
+        }
+        if (key) {
+            if (key.ncRequired == true) {
+                this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", false);
+            } else {
+                this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", true);
+            }
+        }
+    }
+
+    confirmAddNewDefectCode() {
+        if(this.dataObject.snSetup.reqCnfmDfctInfo === "T") {
+            this.addNewDefCode = true;
+            this.selectedDefectOnModal = this.getDefectCodeObject("0");
+            showModal("#defectCofirmationModal");
+        } else {
+            this.clickDefectPlus("0");
+        }
+    }
+
+    getDefectCodeObject(defectCode: string) {
+        return this.dataObject.defectCodeList.filter(defect => {
+            return   defect.defectCode == defectCode;
+         })[0]
+    }
+
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
         $log.info( "cleanup eventType =" + eventType );

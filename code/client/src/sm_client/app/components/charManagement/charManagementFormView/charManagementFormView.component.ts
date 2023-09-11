@@ -3470,6 +3470,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         criteriaScope.initializeCustomDataVariables();
         criteriaScope.emptyDescriptionFields();
         criteriaScope.loadDataOnScreen(true);
+        criteriaScope.getAttachmentSettings();
     }
 
     prepareRiDomain(criteriaScope) {

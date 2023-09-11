@@ -73,10 +73,13 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='dmTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="saveAndNavBack()">{{vari[0].SAVE_CLOSE}}</button>
+                <button id='dmTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='dmTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='dmTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='dmTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="addDeleteDisable" (click)="openDmTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
@@ -215,7 +218,7 @@
                 <br/>
             </div>
             <div class="modal-footer">
-                <button id='dmTaskPlanButton12' class="btn btn-primary" type="button" data-dismiss="modal" (click)="doNavBack ? saveAndNavBack() : saveTaskPlans(true)" [attr.title]="vari[0].YES"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
+                <button id='dmTaskPlanButton12' class="btn btn-primary" type="button" data-dismiss="modal" (click)="saveTaskPlans(true)" [attr.title]="vari[0].YES"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
                 <button id='dmTaskPlanButton13' class="btn btn-primary" type="button" data-dismiss="modal" [attr.title]="vari[0].NO"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
             </div>
         </div>
