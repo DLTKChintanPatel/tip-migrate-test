@@ -3002,7 +3002,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public List<CaVoidDTO> getCaVoidData(Map<String, Set<String>> supplierSiteCodeMap, List<String> buList,
-                                         BetterQueryOptionsDTO qOptions) {
+                                         BetterQueryOptionsDTO qOptions, List<String> caTypesToView) {
         List<CaVoidDTO> result = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
 
@@ -3083,6 +3083,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         
         sql.append("WHERE CORRECT.BUSINESS_UNIT = :busUnit \n");
+        if (!isNull(caTypesToView) && !caTypesToView.isEmpty()) {
+            sql.append(" AND CA_TYPE IN (:caTypesToView)");
+        }
         for (Map.Entry<String, String> crit : qOptions.getCriteria().entrySet()) {
             if(crit.getValue().contains("%") || crit.getValue().contains("_")) {
                 sql.append("AND ");
@@ -3140,7 +3143,10 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
+        if (!isNull(caTypesToView) && !caTypesToView.isEmpty()) {
+            query.setParameterList("caTypesToView", caTypesToView);
+        }
         query.setParameter("busUnit", buList.get(0));
         if ( sql.indexOf("buList") > -1 ) {
             query.setParameterList("buList", buList);

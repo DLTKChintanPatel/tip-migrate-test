@@ -1575,4 +1575,103 @@ public class TemperatureControlledMaterialService {
             }
         }
     }
+
+    public GetInventoryRecordListForTransactionRequestDTO reqParamForTcmTransactionValidation(GetInventoryRecordForTransactionOutRequestDTO req) {
+        GetInventoryRecordListForTransactionRequestDTO reqParam = new GetInventoryRecordListForTransactionRequestDTO();
+        reqParam.setTransactionType(req.getTransactionType());
+        List<GetInventoryRecordForTransactionOutRequestDTO> reqList = new ArrayList<>();
+        reqList.add(req);
+        reqParam.setRecordsToFetchInventoryList(reqList);
+        reqParam.setBusinessUnit(req.getBusinessUnit());
+        return reqParam;
+    }
+
+    public GetInventoryRecordListForTransactionResponseDTO isTransactionOutValid(GetInventoryRecordForTransactionOutResponseDTO req) throws Exception {
+        GetInventoryRecordListForTransactionResponseDTO response = new GetInventoryRecordListForTransactionResponseDTO();
+        for (IMInventoryTransactionRecordDTO imInventoryTransactionRecordDTO: req.getInventoryList()) {
+            GetInventoryRecordListForTransactionRequestDTO reqParamForValidation = reqParamForTcmTransactionValidation(
+                    new GetInventoryRecordForTransactionOutRequestDTO(imInventoryTransactionRecordDTO.getInventoryItemNumber(),
+                            imInventoryTransactionRecordDTO.getWorkOrder(), req.getTransactionType(), imInventoryTransactionRecordDTO.getPartNumber(),
+                             req.getBusinessUnit()));
+            response = getInventoryRecordForTransactionOut(reqParamForValidation);
+            if (!isNullorEmpty(response.getMessage())) {
+                return response;
+            }
+        }
+        return response;
+    }
+
+    public GetInventoryRecordListForTransactionResponseDTO isTransactionInValid(SaveTcmTransactionInRecordRequestDTO req) throws Exception {
+        GetInventoryRecordListForTransactionResponseDTO response = new GetInventoryRecordListForTransactionResponseDTO();
+        for (IMInventoryTransactionRecordDTO imInventoryTransactionRecordDTO: req.getInventoryList()) {
+            GetInventoryRecordListForTransactionRequestDTO reqParamForValidation = reqParamForTcmTransactionValidation(
+                    new GetInventoryRecordForTransactionOutRequestDTO(imInventoryTransactionRecordDTO.getInventoryItemNumber(),
+                            imInventoryTransactionRecordDTO.getWorkOrder(), req.getTransactionType(),
+                            imInventoryTransactionRecordDTO.getPartNumber(),
+                             req.getBusinessUnit()));
+            response = getInventoryRecordForTransactionIn(reqParamForValidation);
+            if (!isNullorEmpty(response.getMessage())) {
+                return response;
+            }
+        }
+        return response;
+    }
+
+    public String getActualMessage(GetInventoryRecordForTransactionOutResponseDTO data) {
+        String message = data.getMessage();
+        message = PropertyUtil.getString(message);
+        if ("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
+            message = message.replace("%1%", "(" + data.getRemainingRoomMinutes() + ")");
+            message = message.replace("%2%", "(" + data.getRoomLifeWarningMinutes() + ")");
+        } else if ("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
+            message = message.replace("%1%", "(" + data.getRemainingCoolerMinutes() + ")");
+            message = message.replace("%2%", "(" + data.getCoolerLifeWarningMinutes() + ")");
+        } else {
+            message = message.replace("%1%", "(" + data.getErrorValue() + ")");
+        }
+        return message;
+    }
+
+    public TcmTransactionSnListResponseDTO getInvalidTransactionInMessage(SaveTcmTransactionInRecordRequestDTO req) throws Exception {
+        TcmTransactionSnListResponseDTO response = new TcmTransactionSnListResponseDTO();
+        GetInventoryRecordListForTransactionResponseDTO isTransactionInValid = isTransactionInValid(req);
+        if (!isNullorEmpty(isTransactionInValid.getMessage())) {
+            response.setMessage(PropertyUtil.getString(isTransactionInValid.getMessage()));
+            return response;
+        }
+        String message = prepareInvalidMessage(isTransactionInValid);
+        if (!isNullorEmpty(message)) {
+            response.setMessage(message);
+        }
+        return response;
+    }
+
+    public TcmTransactionSnListResponseDTO getInvalidTransactionOutMessage(GetInventoryRecordForTransactionOutResponseDTO req) throws Exception {
+        TcmTransactionSnListResponseDTO response = new TcmTransactionSnListResponseDTO();
+        GetInventoryRecordListForTransactionResponseDTO isTransactionOutValid = isTransactionOutValid(req);
+        if (!isNullorEmpty(isTransactionOutValid.getMessage())) {
+            response.setMessage(PropertyUtil.getString(isTransactionOutValid.getMessage()));
+            return response;
+        }
+
+        String message = prepareInvalidMessage(isTransactionOutValid);
+        if (!isNullorEmpty(message)) {
+            response.setMessage(message);
+        }
+
+        return response;
+    }
+
+    public String prepareInvalidMessage(GetInventoryRecordListForTransactionResponseDTO data) {
+        String message = null;
+        if (!ListUtils.isListNullOrEmpty(data.getInvalidInventoryList())) {
+            message = "";
+            for (GetInventoryRecordForTransactionOutResponseDTO inventoryRecordForTransactionOutResponseDTO: data.getInvalidInventoryList()) {
+                String actualMessage = getActualMessage(inventoryRecordForTransactionOutResponseDTO);
+                message = message.concat(actualMessage);
+                message = message.concat("\n");
+            }
+        }
+        return message;
+    }
 }

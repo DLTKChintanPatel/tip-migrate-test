@@ -1183,8 +1183,9 @@ public class NonconformanceListService {
 
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         buildQuery(req, qOptions);
-
-        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions, req.getSupplierSiteCodeMap());
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions, req.getSupplierSiteCodeMap(), ncTypesToView);
 
         response.setList(list);
 

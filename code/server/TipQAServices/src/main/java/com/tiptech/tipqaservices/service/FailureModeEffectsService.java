@@ -752,7 +752,9 @@ public class FailureModeEffectsService extends BaseDAO {
         //List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(userInfo.getBusinessUnit());
-        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> fmeTypesToView = allowDenyMap.get("FMETypesView");
+        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req, fmeTypesToView);
         response.setList(list);
 
         return response;

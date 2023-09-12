@@ -640,6 +640,7 @@ public class TrainingManagementDAO extends BaseDAO {
             record.setLoginid((String) element[20]);
             record.setLastname((String) element[21]);
             record.setFirstname((String) element[22]);
+            record.setMemoText((String) element[23]);
             record.setSupervisor((String) element[24]);
             record.setDateSkillObtained((Date) element[25]);
             record.setDateSkillExpires((Date) element[26]);

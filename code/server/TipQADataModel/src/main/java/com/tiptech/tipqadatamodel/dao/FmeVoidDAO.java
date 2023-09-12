@@ -22,12 +22,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "FmeVoidDAO")
 @Transactional
 public class FmeVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(FmeVoidDAO.class);
 
-    public List<FmeVoidDTO> getFmeVoidDataList(List<String> businessUnitList, FmeVoidDataRequestDTO req) {
+    public List<FmeVoidDTO> getFmeVoidDataList(List<String> businessUnitList, FmeVoidDataRequestDTO req, List<String> fmeTypesToView) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT DISTINCT \n");
         sql.append(" 	arc.FMESN, \n");
@@ -68,6 +70,9 @@ public class FmeVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.FME_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
         sql.append(" 	OR (arc.FME_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.FME_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
+        if (!isNull(fmeTypesToView) && !fmeTypesToView.isEmpty()) {
+            sql.append(" AND arc.FME_TYPE IN (:fmeTypesToView)");
+        }
 
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "arc", "FME_SUPPLIER", "SITE_CODE"));
         Session session = sessionFactory.getCurrentSession();
@@ -87,6 +92,9 @@ public class FmeVoidDAO extends BaseDAO {
         }
         if (req.getFmeLn() != null) {
             query.setParameter("fmeLn", req.getFmeLn());
+        }
+        if (!isNull(fmeTypesToView) && !fmeTypesToView.isEmpty()) {
+            query.setParameterList("fmeTypesToView", fmeTypesToView);
         }
 
         List<Object[]> fmeDataList = query.list();

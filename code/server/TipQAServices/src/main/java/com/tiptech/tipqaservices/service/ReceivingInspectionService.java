@@ -6052,7 +6052,7 @@ public class ReceivingInspectionService {
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
         // inspect attachment?
-        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning) {
+        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning && !isFromInterface) {
             resultPair = new ResultAndMessage();
             long attachGroup = riRecord.getAttachmentGrp();
             if(attachGroup == 0) {

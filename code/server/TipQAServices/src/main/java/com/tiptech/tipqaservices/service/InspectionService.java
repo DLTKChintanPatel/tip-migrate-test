@@ -3353,6 +3353,9 @@ public class InspectionService {
             record.setDateModified(dateUtils.getCurrentUTCDate());
             record.setRevision(record.getRevision() + 1);
             inspectionDAO.saveIpRecord(record);
+            if(("I").equals(record.getRStatus())) {
+                spcDAO.deleteSpcSessionList(record.getBusinessUnit(), record.getIpsn(),"IP");
+            }
         } else {
             response.setMessage("RECORD_NOT_FOUND");
         }
