@@ -182,8 +182,10 @@ public class DatabaseConnection {
             }
         }
 
-        delayMin.updateDelayMin(connectionSettings);
-        executeConvertRiResult(connectionSettings);
+        if("Update".equals(directoryName)) {
+            delayMin.updateDelayMin(connectionSettings);
+            executeConvertRiResult(connectionSettings);
+        }
 
         long endTime = System.nanoTime();
 

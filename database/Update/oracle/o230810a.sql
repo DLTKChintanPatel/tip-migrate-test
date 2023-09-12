@@ -8,6 +8,7 @@
        desc: Inserting default notification template for each active Business Unit.
 */
 
+set define off;
 
 DECLARE 
   filename varchar(10);
