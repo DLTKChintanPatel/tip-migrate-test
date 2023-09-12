@@ -39,6 +39,7 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.setAccess();
+        this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else if(this.domain.newRecord && !this.record) {

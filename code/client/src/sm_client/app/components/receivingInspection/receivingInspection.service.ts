@@ -33,6 +33,7 @@ import { UpdateAssociatedInventoriesRequestDTO } from "../../common/dataservice/
 import { UpdateSiRecordTotalQtyRequestDTO } from "../../common/dataservice/dto/updateSiRecordTotalQtyRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
+import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -208,6 +209,10 @@ export class ReceivingInspectionService {
 
     getSnSetup() {
         return this.angularDataService.getSnSetup().pipe(map(response => response.body));
+    }
+
+    getAgentInfo(params: AgentsInfoRequestDTO) {
+        return this.angularDataService.getAgentsInfo(params).pipe(map(response => response.body));
     }
 
 

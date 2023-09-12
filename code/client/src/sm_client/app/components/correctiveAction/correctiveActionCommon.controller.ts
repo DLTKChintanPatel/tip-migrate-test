@@ -1156,7 +1156,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         caRecord.dateModified = frmtDateToDate(data.dateModified);
         caRecord.revision = data.revision;
         caRecord.nextEscDate = frmtDateToDate(data.nextEscDate);
-        caRecord.lastEscLoginId = data.lastEscLoginId;
+        caRecord.lastEscLoginId = data.lastEscLoginid;
         caRecord.caWhoResp = data.caWhoResp;
         caRecord.correctPk = data.correctPk;
         this.domain.setCaRecord( caRecord );

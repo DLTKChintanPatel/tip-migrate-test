@@ -24,11 +24,15 @@
         <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
             <div class="div-display-inline">
                 <button id='fmeTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="saveAndNavBack()">{{vari[0].SAVE}}</button>
+                    (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='fmeTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button"
                     (mousedown)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='fmeTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button"
+                    (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='fmeTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!canCreateCa()"
@@ -129,7 +133,7 @@
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="taskPlanDrilldownAssignedTo(options.value)"></i>
         <i *ngIf="!isScreenReadOnly() && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openPersonApprovalGroupModal(options.rowIndex)">
         </i>

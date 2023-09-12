@@ -69,6 +69,9 @@ export class UserService {
         // - "Invalid license"" based on Modbit in licenseString for pre-7.8 version since there is no encryption
         return new Promise((resolve, reject) => {
             if ((this.userData.message) && (this.userData.messageType == "ERROR")) {
+                // Adding in Validation Modal to inform user of failure in login (invalid saml user ID)
+                showModal('#UserValidationMessage');
+                $('#UserValidationMessage').find('#body').html(this.userData.message);
                 reject(this.userData.message);
             }
     
