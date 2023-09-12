@@ -83,6 +83,10 @@ public class TcmInventoryController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     req.setFromAPI(true);
+                    response = temperatureControlledMaterialService.getInvalidTransactionInMessage(req);
+                    if (!StringHelper.isNullorEmpty(response.getMessage())) {
+                        return response;
+                    }
                     response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, true);
                 }
             }else{
@@ -106,6 +110,10 @@ public class TcmInventoryController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
+                    response = temperatureControlledMaterialService.getInvalidTransactionOutMessage(req);
+                    if (!StringHelper.isNullorEmpty(response.getMessage())) {
+                        return response;
+                    }
                     response = temperatureControlledMaterialService.saveTcmTransactionOutRecord(req);
                 }
             }else{

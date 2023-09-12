@@ -917,6 +917,7 @@ public class TrainingManagementService {
                   tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
                   tmClassSchedule.setWhoModified(userInfo.getLoginId());
                   tmClassSchedule.setDateModified(dateUtils.getCurrentUTCDate());
+                  tmClassSchedule.setCsMtsn(memoService.saveMemo("TM", result.getBusinessUnit(), result.getMemoText(), 0L));
                   trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
                   if(sendAbsenceMail || sendMinAttnedanceMail || sendClassScheduleConfirmationMail) {
                       TmNotificationTemplateFieldsDTO templateFieldsDTO  = new TmNotificationTemplateFieldsDTO();
