@@ -22,6 +22,7 @@ import { IpInspectResultComponent } from '../../ipInspect/ipInspectResult/ipInsp
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { TcDetail } from './tcDetail.component';
+import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 @Injectable({
     providedIn: 'root' 
 })
@@ -3040,6 +3041,10 @@ export class TcDetailService {
     getWorkOrderForPNSN(params: SfeFindWorkOrderListRequestDTO) {
    
        return this.angularDataService.findWorkOrderList(params);
+    }
+
+    getWorkOrderDetails(params: WorkOrderQueryRequestDTO) {
+        return this.angularDataService.getWOQueryResult(params).pipe(map(response => response.body));
     }
 
     /** Convert date object into mm/dd/yyyy format */

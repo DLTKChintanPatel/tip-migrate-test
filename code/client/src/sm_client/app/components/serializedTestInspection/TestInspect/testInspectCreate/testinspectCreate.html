@@ -255,7 +255,7 @@
                         </div>
                         <label for="defCode" class="control-label col-sm-2 text-right">{{vari[0].DEFECT_CODE}}</label>
                         <div [hidden]="dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail" class="col-sm-2">
-                            <select class="form-control input-sm" id="defCode" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
+                            <select  class="form-control input-sm" id="defCode" (ngModelChange)="defectCodeChanged($event)" [(ngModel)]="dataObject.selectedDefectCode" 
                                     [disabled]="recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
                                 <option *ngFor="let option of dataObject.defectCodeList" [ngValue]="option" title="{{option?.defLongDesc}}">{{option?.defectCode}}</option>
                             </select>
@@ -367,7 +367,7 @@
                                 <button class="btn btn-md btn-sm btn-primary" type="submit" (click)="copyDefectButtonClick()">{{vari[0].COPY_DEFECT}}</button>
                             </div>
                             <div class="col-sm-4">
-                                <button type="button" class="btn btn-default btn-sm" (click)="clickDefectPlus()">
+                                <button type="button" class="btn btn-default btn-sm" (click)="confirmAddNewDefectCode()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                                 <button class="btn btn-default btn-sm" (click)="clickDefectMinus()">
@@ -834,3 +834,40 @@
 <nc-work-flow-hold-status-prompt [lang]="vari" *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
+
+
+
+<!-- Defect Confirmation Modal  -->
+<div class="modal" id="defectCofirmationModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].DEFECT_CONFIRMATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                 <div class="col-sm-12">
+                    <h5>{{vari[0].PLEASE_CONFIRM_THE_FOLLOWING_DEFECT_CODE_IS_CORRECT}}</h5>
+                 </div>   
+               </div>  
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label for="txtToolNumber">{{vari[0].DEFECT_CODE }}:</label>
+                    </div>
+                    <div  class="col-sm-4">
+                        <select class="form-control input-sm" id="defCode" [(ngModel)]="selectedDefectOnModal">
+                            <option *ngFor="let option of dataObject.defectCodeList" [ngValue]="option" title="{{option?.defLongDesc}}">{{option?.defectCode}}</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <input id="testInspectCreate15" type="text" class="form-control input-sm" readonly [value]="selectedDefectOnModal?.defLongDesc" name="none" autocomplete="off">
+                    </div>    
+             </div>  
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="defectConfirmNo()">{{vari[0].NO}}</button>
+            <button type="button" class="btn btn-sm btn-primary" (click)="defectConfirmYes()" >{{vari[0].YES}}</button>
+        </div>
+    </div>
+</div>
