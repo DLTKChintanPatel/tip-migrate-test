@@ -2127,6 +2127,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                     agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Receiver record: " + stgReceiver.getReceiverNum());
+                    response = receiverDAO.saveReceiver(stgReceiver, true, logId, agentInfo, logDTO.getLogs());
                     response = processReceiverSubAgents(viewToStgDTO, stgReceiver, logDTO);
                     Date hostRecordDate = stgReceiver.getHostLastModifiedDate();
                     if (hostRecordDate != null) {
@@ -2311,7 +2312,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     private Boolean processSubAgentPoDistribution(ReceiverD365ViewToStgDTO viewToStgDTO, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
         Boolean response = true;
         try {
-            StgPoDistributions stgPoDistributions = interfaceD365ViewsToTipQaDAO.populatePoDistributionFromJSON(viewToStgDTO, stgReceiver, logDTO.getAgentInfo());
+            String purchaseOrderInfo = viewToStgDTO.getVendorReceipts().get(stgReceiver.getReceiverNum()).get("PurchId").asText();
+            JsonNode purchaseLine = viewToStgDTO.getPurchaseOrderLineV2().get(purchaseOrderInfo);
+            if(purchaseLine == null) {
+                return true;
+            }
+            StgPoDistributions stgPoDistributions = interfaceD365ViewsToTipQaDAO.populatePoDistributionFromJSON(viewToStgDTO, stgReceiver, logDTO.getAgentInfo(), purchaseLine);
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Receiver Po Distribution record,  Receiver Number: " + stgPoDistributions.getReceiverNum() +
                     " Po  Number: " + stgPoDistributions.getPoNumber());

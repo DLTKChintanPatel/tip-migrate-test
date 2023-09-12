@@ -6327,7 +6327,8 @@ public class InterfaceToTipQaDataService {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
-                                EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) ||
+                                        EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) ) {
                                 processSubAgentReceiverDates(businessUnit, stgReceiver, uniqueIdentifier, interfaceAgentLogDTO);
                             }
                         }
