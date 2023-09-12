@@ -55,6 +55,8 @@ import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
+import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
+import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 
 @Component({
 	selector: 'tc-detail',
@@ -5189,8 +5191,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.findFormLoaded.uid = true;
             setTimeout(() => {
                 //openUidForm(this, [ row ], true, null, null, null, this.isScreenViewOnly);
-                this.uidForm.loadComponent().then(element=>{
-                    element.openUidForm(this, [ row ], true, null, null, null, this.isScreenViewOnly);
+                this.getWorkOrderDetails(row.workOrder, this.userData.businessUnit).then(wo => {
+                    this.uidForm.loadComponent().then(element=>{
+                        element.openUidForm(this, [ row ], true, null, null, null, this.isScreenViewOnly, wo?.customerId);
+                    })
                 })
             }, 0);
         } else {
@@ -5213,6 +5217,21 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }, 0);
             }
         }
+    }
+
+    getWorkOrderDetails(workOrder: string, businessUnit: string): Promise<WorkOrderQueryResult> {
+        let params: WorkOrderQueryRequestDTO = {
+            "businessUnit": businessUnit,
+            "workOrder": workOrder
+        };
+
+        return firstValueFrom(this.tcDetailService.getWorkOrderDetails(params)).then(data => {
+            if(data.message || !data.workOrderQueryResult || data.workOrderQueryResult.length == 0) {
+                return null;
+            } else {
+                return data.workOrderQueryResult[0];
+            }            
+        });
     }
 
     uidFormGridClickOK () {

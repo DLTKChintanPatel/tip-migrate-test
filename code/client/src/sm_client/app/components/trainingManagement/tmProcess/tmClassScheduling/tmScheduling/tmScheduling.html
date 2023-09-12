@@ -30,6 +30,24 @@
             </tip-grid>
         </div>
     </div>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{vari[0].COMMENTS}}</legend>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12" id="commentsContainer">
+                <dx-html-editor id='tmSchedulingHTMLEditor1' #tmSchedulingHtmlEditor [(value)]="memoText" [readOnly]="isScreenReadOnly() || domain.currentSelectedRecord.businessUnit != userData.businessUnit"></dx-html-editor>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12">
+                <tip-attachment-bar 
+                    #tmSchedulingAttachment
+                    [vari]="vari"
+                    [(settings)]="tmSchedulingAttachmentSettings"
+                    (saveAttachmentGrp)="tmSchedulingAttachmentSaveEvent($event)"
+                ></tip-attachment-bar>
+            </div>
+        </div>
+    </fieldset>
 </div>
 
 <ng-template #personnelIdViewTemplate let-options="options">

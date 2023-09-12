@@ -638,7 +638,7 @@
 				[disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-					<option *ngFor="let temp of getDropDownList()" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id">
+					<option *ngFor="let temp of getDropDownList()" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id"  [hidden]="temp.isItemDeleted">
 						{{checkifFieldIsNullOrUndefined(temp.name) ? temp: temp.name}}
 					</option>
 			</select>
@@ -708,7 +708,7 @@
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
-				<option *ngFor="let temp of getDropDownList()" [value]="temp[element.codePropertyName]">
+				<option *ngFor="let temp of getDropDownList()" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
 					{{((temp[element.codePropertyName] ? temp[element.codePropertyName] + ' - ' : '') + (temp[element.descriptionPropertyName] ? temp[element.descriptionPropertyName] : ''))}}
 				</option>
 			</select>

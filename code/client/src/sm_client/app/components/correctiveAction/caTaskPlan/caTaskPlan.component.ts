@@ -668,30 +668,31 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		// }
 	}
 
-	saveAndNavBack() {
-		/*if ( !this.isModified ) {
-			this.changeStateOnSaveOrCancel();
-		} else {*/
+	saveButtonClick() {
 		if (this.validateRequiredFields()) {
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
 			dataGrid.saveEditData().then(() => {
-				this.saveTaskPlans().then(() => {
-					if (!this.validFail) {
-						this.changeStateOnSaveOrCancel();
-					}
-				});
+				this.saveTaskPlans();
 			});
 		}
-		//}
+	}
+
+	closeAndNavBack() {
+		if (this.isModified) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+		} else {
+			this.changeStateOnCloseOrCancel();
+		}
 	}
 
 	cancelAndNavBack() {
 		TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
-			this.changeStateOnSaveOrCancel();
+			this.isModified = false;
+			this.changeStateOnCloseOrCancel();
 		});
 	}
 
-	changeStateOnSaveOrCancel() {
+	changeStateOnCloseOrCancel() {
 		if (this.fromState == "app.correctiveaction.cacausecorrectiveaction") {
 			this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cacausecorrectiveaction', { "caTaskPlanSaved": this.caTaskPlanSaved });
 		} else if (this.fromState == "app.correctiveaction.cafollowup") {
@@ -1211,6 +1212,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
+				if (this.isModified) {
+					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+					return false;
+				}
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();

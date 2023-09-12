@@ -36,6 +36,7 @@ import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tm
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.record = {};
         this.setAccess();
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);

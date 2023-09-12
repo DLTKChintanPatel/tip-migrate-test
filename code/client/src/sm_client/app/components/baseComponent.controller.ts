@@ -1913,7 +1913,27 @@ class BaseComponentController {
         }
         return true;
     }
-
+    
+   /**
+    * The method add selected item to dropdown list if selected item is deleted.
+    * E.g: If we create a NCR with a process code (say A) from Discrepancy tab. And then delete this process code(A). Then go back to NC to see the process code.
+    * @param  objName  parent object of dropdown list. E.g: ncLineItem
+    * @param  listName  dropdown list name. E.g.: ncProcessCodes (ncLineItem.ncProcessCodes)
+    * @param  itemName  selected item that is deleted. E.g: processCode (ncLineItem.processCode)
+    * @param  listProp  property of dropdown new added item. E.g: {"processCode": ncLineItem.processCode}
+    */
+    addDeletedItemToListIfSelected(objName: any, listName: string, itemName: string, listProp: string[]): void {
+        if (objName[itemName]) {
+            let hasDisCode = objName[listName].some(element => element[listProp[0]] === objName[itemName]);
+            if (!hasDisCode) {
+                let newItem = {isItemDeleted: true};
+                for (let i = 0; i < listProp.length; i++) {
+                    newItem[listProp[i]] = objName[itemName];
+                }
+                objName[listName].push(newItem);
+            }
+        }
+    }
 }
 
 export default BaseComponentController;

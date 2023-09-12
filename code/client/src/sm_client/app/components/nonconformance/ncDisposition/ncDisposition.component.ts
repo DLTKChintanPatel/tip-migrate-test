@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { ExtendedNonconform, ExtendedNonconformanceDTO, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -1328,6 +1328,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
             }
 
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncCauseCodes', 'causeCode', ['causeCode']);
+
             this.ncLineItem.dispositions = [];
             if (this.ncData.ncPreDispCodes) {
                 this.ncLineItem.dispositions = lodash.cloneDeep(this.ncData.ncPreDispCodes);
@@ -1335,16 +1337,23 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.ncLineItem.dispositions.unshift({"disCode": ""});
             }
 
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'dispositions', 'disposition', ['disCode']);
+
             this.ncLineItem.subtierSupplierList = [];
             if (this.ncDomainData && this.ncDomainData.subtierSuppliers) {
-                let subtierSupplierData = [];
-                subtierSupplierData.push("");
+                let subtierSupplierData : ExtendedStringCodes[] = [];
+                let obj : ExtendedStringCodes = {};
+                obj.id = obj.name = "";
+                subtierSupplierData.push(obj);
                 for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                    subtierSupplierData.push(this.ncDomainData.subtierSuppliers[i]);
+                    obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
+                    subtierSupplierData.push(obj);
                 }
                 this.ncLineItem.subtierSupplierList = lodash.cloneDeep(subtierSupplierData);
-                this.ncLineItem.subtierSupplierList.sort();
+                this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
             }
+
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
         }
     }
 
