@@ -1344,4 +1344,32 @@ public class SpcDAO extends BaseDAO {
             throw e;
         }
     }
+
+    public void deleteSpcSessionList(String businessUnit, Long modLinkSn, String modLinkFrom) {
+
+         List<QueryCondition> conditions = new ArrayList<>();
+
+         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+         conditions.add(new QueryCondition(ConditionType.EQ, "modLinkSn", modLinkSn));
+         conditions.add(new QueryCondition(ConditionType.EQ, "modLinkFrom", modLinkFrom));
+
+         List<SpcSession> spcSessions = queryList(SpcSession.class, conditions);
+         List<Object> deleteObjectList = new ArrayList<>();
+         deleteObjectList.addAll(spcSessions);
+         for(SpcSession spcSession: spcSessions) {
+             List<QueryCondition> conditions1 = new ArrayList<>();
+             conditions1.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+             conditions1.add(new QueryCondition(ConditionType.EQ, "sessionSn", spcSession.getSessionSn()));
+             List<SpcNumResult>  numResults = queryList(SpcNumResult.class, conditions1);
+             List<SpcResult> results = queryList(SpcResult.class, conditions1);
+             List<SpcWecoResult> wecoResults = queryList(SpcWecoResult.class, conditions1);
+             deleteObjectList.addAll(numResults);
+             deleteObjectList.addAll(results);
+             deleteObjectList.addAll(wecoResults);
+         }
+
+         deleteObjects(deleteObjectList);
+    }
+
+
 }
