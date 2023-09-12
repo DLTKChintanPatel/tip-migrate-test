@@ -174,7 +174,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 if (!this.domain.recordEdited && index != this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)) {
                 } else if (e.data) {
                     this.selectedRelationKey = e.data;
-                    this.memoText = e.data.memoText;
                     e.component.selectRows(e.data, false);
                 }
                 if (this.gridcanedit == true) {
@@ -240,7 +239,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     }
                     if (this.domain.recordEdited == false) {
                         this.selectedRelationKey = e.row.data;
-                        this.memoText = e.row.data.memoText;
                         e.component.selectRows([this.selectedRelationKey], false);
                     }
                     this.domain.recordEdited = true;
@@ -265,7 +263,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             this.domain.saveDataDisable = false;
             this.selectedRelationKey = {};
             this.deleteRelation(e.data);
-            this.memoText = "";
         };
         gridConfig.stateStoring = this.tmClassSchedulingListGridHelper.initGridStateStoring(this.domain.gridSettings);
         gridConfig.toolbar = this.tmClassSchedulingListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -296,19 +293,21 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             "trainingClassSn": this.domain.currentSelectedRecord.trainingClassSn,
             "scheduled":       "F",
             "confirmed":       "F",
-            "attachmentGrp":   this.selectedRelationKey.attachmentGrp,
+            "attachmentGrp":   0,
             "classScheduleSn": 0,
             "reasonModified":  "I",
             "revision":        0,
-            "memoText":        this.memoText
+            "memoText":        ""
         };
         this.tmClassSchedulingListData.push(entry);
         this.newlyCreatedTmClassSchedulingListData.push(entry);
         this.selectedRelationKey = entry;
+        this.memoText = "";
         this.newRelation = true;
         this.domain.recordIsEdited();
         let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
-        dataGrid.selectRowsByIndexes([this.tmClassSchedulingListData.length - 1]);
+        dataGrid.selectRowsByIndexes([this.tmClassSchedulingListData.length - 1]); 
+        this.setMemoAndAttachment();
     }
 
     saveData(): void {
@@ -325,6 +324,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.domain.currentSelectedRecord.tmSchedulingDTO[0].memoText = this.memoText;
                 } else {
                     this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
+                    this.domain.currentSelectedRecord.tmSchedulingDTO[0].memoText = this.memoText;
                 }
                 this.domain.currentSelectedRecord.numRegistered = this.tmClassSchedulingListData.length;
                 this.domain.currentSelectedRecord.newRelationInserted = this.newRelation;
@@ -578,7 +578,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     setMemoAndAttachment() : void {
         // this.getMemo();
-        this.tmSchedulingAttachmentSettings.isViewOnly = this.isScreenReadOnly() || this.domain.isRecordEdited();
+        this.tmSchedulingAttachmentSettings.isViewOnly = this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation );
         this.tmSchedulingAttachmentSettings.businessUnit = lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit);
         this.tmSchedulingAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelationKey, 'attachmentGrp', 0);
         this.memoText = lodash.get(this.selectedRelationKey, 'memoText', '');
@@ -586,7 +586,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     getAttachmentSettings() {
         this.tmSchedulingAttachmentSettings = {
-            isViewOnly:          this.isScreenReadOnly() || this.domain.isRecordEdited(),
+            isViewOnly:          this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ),
             moduleType:          "TM",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
