@@ -38,8 +38,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private BigDecimal qtyScrap;
      private BigDecimal qtyMrb;
      private String inspBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateRec;
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
