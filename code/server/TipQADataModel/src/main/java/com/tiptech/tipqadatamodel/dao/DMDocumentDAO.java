@@ -2484,7 +2484,7 @@ public class DMDocumentDAO extends BaseDAO {
         return response;
     }
     
-    public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+    public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req, List<String> dmTypesToView) {
 
         StringBuilder sql = new StringBuilder(3000);
         boolean clean = false;
@@ -2570,6 +2570,9 @@ public class DMDocumentDAO extends BaseDAO {
         if((req.getDmTypeList() != null) && req.getDmTypeList().size() > 0) {
             sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN :dmTypeList \n");
         }
+        if (!isNull(dmTypesToView) && !dmTypesToView.isEmpty()) {
+            sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (:dmTypesToView)");
+        }
         sql.append(" ORDER BY DM_DOCUMENT.DMSN ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -2621,6 +2624,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(req.getLoginId()) && !StringHelper.isNullorEmpty(cond) && !clean) {
             query.setParameter("loginId", req.getLoginId());
+        }
+        if (!isNull(dmTypesToView) && !dmTypesToView.isEmpty()) {
+            query.setParameterList("dmTypesToView", dmTypesToView);
         }
 
         List<DmDocument> response = query.list();

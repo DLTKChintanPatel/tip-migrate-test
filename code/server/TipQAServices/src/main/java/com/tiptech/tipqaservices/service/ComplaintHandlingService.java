@@ -4040,7 +4040,9 @@ public class ComplaintHandlingService {
         if(!isNull(userInfo.getRestrictCustomer())) {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
         }
-        response.setComplaintList(complaintHandlingDAO.getChVoidComplaintList(request, businessUnitList));
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+        response.setComplaintList(complaintHandlingDAO.getChVoidComplaintList(request, businessUnitList, chTypesToView));
         return response;
     }
 

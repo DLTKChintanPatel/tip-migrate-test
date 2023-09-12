@@ -1627,7 +1627,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chProcessReport;
     }
 
-    public List<ChVoidComplaintResponseDTO> getChVoidComplaintList(GetChVoidComplaintRequestDTO request, List<String> businessUnitList) {
+    public List<ChVoidComplaintResponseDTO> getChVoidComplaintList(GetChVoidComplaintRequestDTO request, List<String> businessUnitList, List<String> chTypesToView) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT CH_IDENTIFICATION.CHSN,");
         sql.append("	CH_IDENTIFICATION.BUSINESS_UNIT,");
@@ -1727,6 +1727,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
         if (request.getDateOfIncidentTo() != null) {
             sql.append(" AND (CH_COMPLAINT.DATE_OF_INCIDENT < :dateOfIncidentTo)");
         }
+        if (!isNull(chTypesToView) && !chTypesToView.isEmpty()) {
+            sql.append(" AND CH_IDENTIFICATION.CH_TYPE IN (:chTypesToView)");
+        }
 
         sql.append("ORDER  BY CH_IDENTIFICATION.chsn");
 
@@ -1770,6 +1773,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
         if (request.getDateOfIncidentTo() != null) {
             query.setParameter("dateOfIncidentTo", request.getDateOfIncidentTo());
+        }
+        if (!isNull(chTypesToView) && !chTypesToView.isEmpty()) {
+            query.setParameterList("chTypesToView", chTypesToView);
         }
 
         List<Object[]> queryList = query.list();

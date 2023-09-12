@@ -831,7 +831,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return sql.toString();
     }
 
-    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap) {
+    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap, List<String> ncTypesToView) {
         List<NcVoidDTO> result = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
 
@@ -878,6 +878,9 @@ public class NonconformanceListDAO extends BaseDAO {
         }
 
         sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        if(!isNull(ncTypesToView) && !ncTypesToView.isEmpty()) {
+            sql.append("AND NC_TYPE IN (:ncTypesToView) \n");
+        }
         for (String crit : qOptions.getCriteria()) {
             sql.append(crit);
             sql.append("\n");
@@ -892,6 +895,9 @@ public class NonconformanceListDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("busUnit", buList.get(0));
+        if (!isNull(ncTypesToView) && !ncTypesToView.isEmpty()) {
+            query.setParameterList("ncTypesToView", ncTypesToView);
+        }
         if ( sql.indexOf("buList") > -1 ) {
             query.setParameterList("buList", buList);
         }

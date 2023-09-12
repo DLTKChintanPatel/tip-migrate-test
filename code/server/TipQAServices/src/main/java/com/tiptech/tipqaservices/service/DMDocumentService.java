@@ -1026,7 +1026,9 @@ public class DMDocumentService {
     public GEscalationResponseDTO fetchDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
         GEscalationResponseDTO response = new GEscalationResponseDTO();
         req.setLoginId(userInfo.getLoginId());
-        List<DmDocument> tlist = dmDocumentDAO.getDmVoidDocumentList(req);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
+        List<DmDocument> tlist = dmDocumentDAO.getDmVoidDocumentList(req, dmTypesToView);
         List<DmDocument> resultList = new ArrayList<>();
         
         for(DmDocument doc: tlist){

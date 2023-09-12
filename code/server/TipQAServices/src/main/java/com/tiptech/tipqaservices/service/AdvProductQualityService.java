@@ -734,7 +734,9 @@ public class AdvProductQualityService extends BaseDAO {
     public ApqVoidDataResponseDTO getApqVoidData(ApqVoidDataRequestDTO req) {
         ApqVoidDataResponseDTO response = new ApqVoidDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<ApqVoidDTO> list = apqVoidDAO.getApqVoidDataList(businessUnitList, req);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
+        List<ApqVoidDTO> list = apqVoidDAO.getApqVoidDataList(businessUnitList, req, apqTypesToView);
         response.setList(list);
 
         return response;
