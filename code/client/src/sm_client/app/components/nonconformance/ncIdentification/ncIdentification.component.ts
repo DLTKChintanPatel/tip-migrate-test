@@ -388,6 +388,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ncSerialListGridConfig: TipGridConfig<NcSerialList>;
     ncSerialListGridHelper: GridHelper;
     disableValidateSerial: boolean = false;
+    oldPoNumber: string;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -2995,6 +2996,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     workOrderModified(): void {
+        if(this.workOrder && this.workOrder.workOrder === this.ncRecord.workOrder){
+            return ;
+        }
         if (!this.dataLoading && !this.getIsStatusViewOnly()) {
             if (this.ncRecord.workOrder && this.ncRecord.modLinkFrom != "IP") {
                 let params: WorkOrderRequestDTO = {
@@ -3139,6 +3143,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     poModified(): void {
+        /*
         if (this.ncRecord.ncPo == "" && (isNullOrEmpty(this.ncRecord.ncRecNum))) {
             this.ncRecord.ncLn = null;
             this.ncRecord.releaseNum = null;
@@ -3165,6 +3170,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.ncBuyer = "";
 
         }
+        */
         this.dataModified();
     }
 
@@ -4684,6 +4690,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     lookUpPO(): void {
+        if(!this.ncRecord.ncPo ){
+            this.oldPoNumber = this.ncRecord.ncPo;
+            return ;
+        }
+        if(this.oldPoNumber && this.oldPoNumber === this.ncRecord.ncPo){
+            return;
+        }
         this.isPoValid = true;
         console.log('ngblur');
 
@@ -4758,6 +4771,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     poValidationSuccess(data: PartNumberResponseDTO): void {
         // this.isSaveDisable = false;
+        this.oldPoNumber = data.poNumber;
         this.ncRecord.ncPn = data.partNumber;
         this.ncRecord.ncPnDesc = data.partDesc;
         this.ncRecord.mfgPartNumber = data.mfgPartNumber;
@@ -5532,8 +5546,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncLn = selectedRow[0].poLine;
         this.ncRecord.releaseNum = selectedRow[0].releaseNum;
         this.lookUpPO();
-        this.ncRecord.ncPn = selectedRow[0].partNumber;
-        this.ncRecord.ncSupplier = selectedRow[0].supplier;
+        if(selectedRow[0].partNumber && selectedRow[0].partNumber !== this.ncRecord.ncPn){
+            this.ncRecord.ncPn = selectedRow[0].partNumber;
+        }
+        if(selectedRow[0].supplier && selectedRow[0].supplier !== this.ncRecord.ncSupplier){
+            this.ncRecord.ncSupplier = selectedRow[0].supplier;
+        }
      //   this.ncRecord.ncSiteCode = 
         if(selectedRow[0].siteCode){
             this.ncRecord.siteCode = selectedRow[0].siteCode;
