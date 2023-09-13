@@ -1422,9 +1422,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         }
                     }
                     //Mod linked NC
-                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
-                        result = false;
-                    }
+                    // if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                    //     result = false;
+                    // }
                 } else {
                     result = false;
                 }
