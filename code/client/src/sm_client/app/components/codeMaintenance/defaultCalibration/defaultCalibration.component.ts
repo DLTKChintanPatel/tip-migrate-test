@@ -9,6 +9,7 @@ import { DefaultCalibrationService } from './defaultCalibration.service';
 import { DefaultCalibrationCommonController } from './defaultCalibrationCommon.controller';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
+import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'default-calibration',
@@ -62,7 +63,10 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
         this.updateButtons();
     }
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {      
+    removeHeadAndBodyTagsFromHTML ( memoText ) {  
+        if (isNullOrEmptyZeroAsNotNull(memoText)) {
+            return null;
+        }    
         let htmlText = memoText;
         $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
