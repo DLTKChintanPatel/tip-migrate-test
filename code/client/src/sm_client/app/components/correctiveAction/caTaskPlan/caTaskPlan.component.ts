@@ -100,6 +100,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	targetRow: null;
 	caRowData: any;
 	selectedRowIndex: number;
+	gridToBeRefreshed: boolean;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -159,6 +160,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.currentLetter = this.stateParams.currentLetter;
 		this.domain.setProcessEnabled(false);
 		this.screenReadOnly = this.stateParams.screenReadOnly;
+		this.gridToBeRefreshed = true;
 
 		this.taskElement = {
 			"id": "taTask",
@@ -977,7 +979,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	updateTaskPlanText(): void {
-		this.refreshAndRepaintGrid(this.caTaskPlanGrid);
+		if(this.gridToBeRefreshed){
+			this.refreshAndRepaintGrid(this.caTaskPlanGrid);
+			this.gridToBeRefreshed = false;
+		}
 		if (this.domain.lockedSn != this.caRecord.casn) {
 			this.lockCa(this.caRecord.casn);
 		}
