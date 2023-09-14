@@ -364,6 +364,11 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
+                case "ID365" :
+                if(licenseInfo.hasID365License()){
+                    isAccessAllowed = true;
+                }
+                break;
                 case "SFS" :
                     if(licenseInfo.hasSfsLicense()){
                         isAccessAllowed = true;
