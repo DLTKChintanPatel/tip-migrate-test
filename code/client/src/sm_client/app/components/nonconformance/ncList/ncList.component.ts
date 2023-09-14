@@ -940,7 +940,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     recListForLockingRecord.push(rec2);
                 }
                 this.paramsForRecLock.recordLokingList = recListForLockingRecord;
-                this.ncListService.massLockRecords(this.paramsForRecLock);
+                this.ncListService.massLockRecords(this.paramsForRecLock).subscribe();
                 this.massReassCommForNcCa.loadComponent().then(element => {
                     element.openMassReassCommForNcCa("NC", selectedRowData, additionalAction);
                 });
