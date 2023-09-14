@@ -24,6 +24,7 @@ import { CellClickEvent, EditingStartEvent, RowUpdatingEvent } from 'devextreme/
 import { MassReassCommNcCaRequestObj } from 'src/sm_client/app/common/dataservice/dto/massReassCommNcCaRequestObj.model';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',
@@ -69,6 +70,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     validationReporTitle: string;
     validationReportGridConfig: TipGridConfig<ExtendedValidationReportDTO>;
     validationReportGridData: ExtendedValidationReportDTO[];
+    updatedNcList: NonconformanceDTO[];
     @ViewChild('validationReport') validationReport: ElementRef;
     @ViewChild('massReassCommModal') massReassCommModal: ElementRef;
     @ViewChild('approvalLoginIds') approvalLoginIds: ElementRef;
@@ -128,6 +130,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.validationReportGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_VALIDATION_REPORT_GRID_CONTAINER;
         this.validationReportGridConfig = this.getValidationReportGridConfig();
         this.validationReportGridData = [];
+        this.updatedNcList = [];
     }
 
     assignDeafultValueToRecords() {
@@ -288,6 +291,9 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (lodash.size(data.updatedNcList)) {
+                    this.updatedNcList = this.updatedNcList.concat(data.updatedNcList);
+                }
                 if (lodash.size(data.validationReportList)) {
                     this.validationReportGridData = data.validationReportList;
                     this.validationReportGridData.forEach(record => {
@@ -304,7 +310,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
 
     closeMassReassCommModal(): void {
         hideModal(this.massReassCommModal.nativeElement);
-        this.onOkClicked.emit();
+        this.onOkClicked.emit(this.updatedNcList);
     }
 
     cancelMassReassComm() {
@@ -583,3 +589,5 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
 export interface ExtendedValidationReportDTO extends ValidationReportDTO {
     continue?: boolean;
 }
+
+export type MassReassCommForNcCaEvent = NonconformanceDTO[];

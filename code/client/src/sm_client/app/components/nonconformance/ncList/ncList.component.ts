@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
+import { MassReassCommForNcCaComponent, MassReassCommForNcCaEvent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcForm/copyMultiNcForm.component';
@@ -38,6 +38,7 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 
 @Component({
     templateUrl: './ncList.html',
@@ -950,10 +951,23 @@ export class NcListComponent extends NonconformanceCommonController implements O
         return arr.filter((item, index) => arr.indexOf(item) >= index);
     }
 
-    massReassCommOkCliked() {
+    massReassCommOkCliked(updatedNcList: MassReassCommForNcCaEvent): void {
         this.paramsForRecLock.operationType = "UNLOCK";
         this.ncListService.massLockRecords(this.paramsForRecLock).subscribe();
-        this.refreshData();
+        updatedNcList.forEach(ncData => {
+            let ncRecord: Nonconform = ncData.ncRecord;
+            let ncList: NcSQMListDTO[] = this.domain.getNcList();
+            let row: NcSQMListDTO = ncList.find(item => item.ncsn == ncRecord.ncsn && item.businessUnit == ncRecord.businessUnit);
+            if (row) {
+                lodash.merge(row, ncRecord);
+            }
+        });
+        if (lodash.size(this.ncListGridData)) {
+            let selectedRows: NcSQMListDTO[] = this.ncListGridData.filter(row => {
+                return this.domain.allSelectedListRows.find(item => item.ncsn == row.ncsn && item.businessUnit == row.businessUnit);
+            });
+            this.ncListGrid.getGridInstance().selectRows(selectedRows, false);
+        }
     }
 
     cancelMassReassComm() {
