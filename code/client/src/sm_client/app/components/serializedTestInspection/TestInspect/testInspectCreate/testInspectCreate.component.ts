@@ -179,6 +179,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     preDefCode: GDefectCodes;
     addNewDefCode: boolean;
     copyNewDefCode: boolean;
+    isDateCodeEntryVisible: boolean;
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindFormComponent.componentSetter(element);
@@ -451,6 +452,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             // this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
             this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
             this.hideDateCodeEntry = !(data.snSetup.allowDateCodeEntry === "T");
+            this.isDateCodeEntryVisible = (data.snSetup.allowDateCodeEntry === "T" && data.snSetup.reqCnfmDfctInfo === "T");
             this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
             this.multiDefectGridConfig = this.getGridConfiguration();
             this.setupAttachBars(this.resultAttachSettings);
