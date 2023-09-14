@@ -8,7 +8,7 @@ import { CommonCalibrationDomain } from '../commonCalibration.domain';
 import { CommonCalibrationService } from '../commonCalibration.svc';
 import { CommonCalibrationCommonController } from '../commonCalibrationCommon.controller';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -733,7 +733,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
     saveDataToDb(useHist?: string): void {
         $log.info("saveDataToDb");
-        this.critRecord.instText = removeHeadAndBodyTagsFromHTML(this.critRecord.instText);
+        this.critRecord.instText = !isNullOrEmptyZeroAsNotNull(this.critRecord.instText) ? removeHeadAndBodyTagsFromHTML(this.critRecord.instText) : null;
         let params: GtCommCritRequestDTO = lodash.cloneDeep(this.critRecord);
         params.isNew = params.critSn == 0;
         params.useHist = useHist;
