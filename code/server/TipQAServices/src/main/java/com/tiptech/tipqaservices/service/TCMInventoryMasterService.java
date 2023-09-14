@@ -1451,6 +1451,7 @@ public class TCMInventoryMasterService {
                     gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                     gHostTrans.setInvAbbrev(gLotTransResponse.gLotTransactions.getInvAbbr());
                     gHostTrans.setInspBy(userInfo.getLoginId());
+                    gHostTrans.setLineNumber(snLowerLevel == null ? null : TipUtils.convertStringToLong(snLowerLevel.getLlComponentBomConfigId()));
                     if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(gLotTransResponse.gLotTransactions.getHostMrpType())) {
                         timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
                     }
