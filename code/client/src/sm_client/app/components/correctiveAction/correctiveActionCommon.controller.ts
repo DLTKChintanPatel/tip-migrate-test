@@ -470,7 +470,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList?: any) {
         for (let i = 0; i < elementIdList.length; i++) {
-            for (let key in this.lookUpUIElementById) {
+            this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
                         case 'input':
@@ -503,7 +503,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                             break;
                     }
                 }
-            }
+            });
         }
     }
 
@@ -515,7 +515,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 if (caLetter && caLetter != dataFromDb[i].caLetter) {
                     continue;
                 }
-                for (let value of this.lookUpUIElementById.values()) {
+                this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
                     if (dataFromDb[i].elementId == value.elementId) {
                         switch (value.elementType) {
                             case 'input':
@@ -575,7 +575,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                 break;
                         }
                     }
-                }
+                });
             }
         }
 
@@ -1009,8 +1009,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         };
     }
 
-    tipUiDataModified() {
+    tipUiDataModified(attachmentGrp: number, element: TipQaUiElement) {
         // separate method because dataModified expect a boolean as first param and current tipui will always send an event in that place
+        element.attachmentSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
 
