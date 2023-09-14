@@ -139,7 +139,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.getModuleSetupData();
     }
 
-    listAllowedMRPTypes(editMRP) {
+    listAllowedMRPTypes(editMRP?: string) {
         var allowedMrpTypes = [];
         const mapForMrps = {
             "ORACLE":      "iOracle",
@@ -151,7 +151,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "TIPQA":       "iGeneric"
         };
         var selectedMrps = this.interfaceProfiles.map(currentMrpTypes => currentMrpTypes.mrpType);
-        var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA") || (!this.isNullOrEmpty(editMRP) && editMRP != "TIPQA"));
+        var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA") || (!isNullOrEmpty(editMRP) && editMRP != "TIPQA"));
         var canCreateAnyGeneric = (selectedMrps.length == 0 || !selectedMrps.includes("TIPQA") || (!isNullOrEmpty(editMRP) && editMRP == "TIPQA"));
 
         if (canCreateAnyMRP) {
