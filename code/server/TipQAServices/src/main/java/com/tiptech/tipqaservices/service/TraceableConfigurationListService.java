@@ -1764,6 +1764,7 @@ public class TraceableConfigurationListService {
         parentTree.setParentId(0L);
         parentTree.setIndenturedData();
         tempTree.add(parentTree);
+        String traceableIndenturedTreeViewIntervalControlledItem = null;
         if(!isNullorEmpty(upperLevel.getUlPartNumber())) {
             GItemMaster ulItemMaster = itemDAO.getItemMaster(upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit());
             if(ulItemMaster != null) {
@@ -1775,6 +1776,7 @@ public class TraceableConfigurationListService {
                 parentTree.setTraceByReceiverNumber(ulItemMaster.getTraceByReceiverNumber());
                 if(ext != null) {
                     parentTree.setTraceByInventoryItemNumber(ext.getTraceByInventoryItemNumber());
+                    traceableIndenturedTreeViewIntervalControlledItem = ext.getIntervalControlledItem();
                 }
             }
         }
@@ -1814,13 +1816,16 @@ public class TraceableConfigurationListService {
                         view.setHoursWarnAt(controlTypeHours.getWarnAt());
                         view.setHoursLifeLimit(controlTypeHours.getLifeLimit());
                         view.setHoursLifeLimitWarnAt(controlTypeHours.getLifeLimitWarnAt());
+                        view.setHoursLifeLimited(controlTypeHours.getLifeLimited());
                     }
                     if (!isNull(controlTypeUse)) {
                         view.setUseInterval(controlTypeUse.getInterval());
                         view.setUseWarnAt(controlTypeUse.getWarnAt());
                         view.setUseLifeLimit(controlTypeUse.getLifeLimit());
                         view.setUseLifeLimitWarnAt(controlTypeUse.getLifeLimitWarnAt());
+                        view.setUseLifeLimited(controlTypeUse.getLifeLimited());
                     }
+                    view.setIntervalControlledItem(traceableIndenturedTreeViewIntervalControlledItem);
                 }
             }
         }
