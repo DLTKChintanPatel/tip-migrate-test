@@ -13,6 +13,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 @Component({
 	selector: 'device-approval',
     templateUrl: './deviceApproval.html'
@@ -42,11 +43,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     ulPartNumber:string;
     warningMessageYesNo: string;
     deviceApprHistGridConfig: TipGridConfig<any>;
-
-    @ViewChild('warningYesNoModalDeviceAppr', { static: false }) warningYesNoModalDeviceAppr: ElementRef;
-    @ViewChild('warningModalDeviceAppr', { static: false }) warningModalDeviceAppr: ElementRef;
-    @ViewChild('upperLevelHistoryModal', { static: false }) upperLevelHistoryModal: ElementRef;
-    @ViewChild('preventModalDeviceAppr', { static: false }) preventModalDeviceAppr: ElementRef;
 
      itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     @ViewChild(ItemMasterControlFindFormComponent) set  ItemMasterControlFormFormInit(e: ItemMasterControlFindFormComponent) {
@@ -235,12 +231,11 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         this.preventMessageDeviceAppr = "";
         this.manageWarningOrExceptions();
         if (this.warningMessageYesNo) {
-            
-            ($(this.warningYesNoModalDeviceAppr.nativeElement) as any).modal('show');
+            showModal('#warningYesNoModalDeviceAppr');
             
         } else if (this.preventMessageDeviceAppr) {
          
-            ($(this.preventModalDeviceAppr.nativeElement) as any).modal('show');
+            showModal('#preventModalDeviceAppr');
         }
     }
 
@@ -309,7 +304,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             this.hasUnacceptedIpDispWarningVisited = true;
         }
        
-        ($(this.warningYesNoModalDeviceAppr.nativeElement) as any).modal('hide');
+        hideModal('#warningYesNoModalDeviceAppr');
         if (this.warningMessageYesNo != this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
             this.displayWarning();
         }
@@ -328,7 +323,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             this.hasUnacceptedIpDispWarningVisited = true;
         }
     
-        ($(this.warningYesNoModalDeviceAppr.nativeElement) as any).modal('hide');
+        hideModal('#warningYesNoModalDeviceAppr');
         this.displayWarning();
     }
 
@@ -341,7 +336,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             this.hasUnacceptedNcDispWarningVisited = true;
         }
        
-        ($(this.preventModalDeviceAppr.nativeElement) as any).modal('hide');
+        hideModal('#preventModalDeviceAppr');
         this.displayWarning();
     }
 
@@ -400,10 +395,10 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             if (data.message) {
                 this.warningMessageDeviceAppr = data.message;
               
-               ($(this.warningModalDeviceAppr.nativeElement) as any).modal('show');
+                showModal('#warningModalDeviceAppr');
             } else {
                 
-                ($(this.upperLevelHistoryModal.nativeElement) as any).modal('show');
+                showModal('#upperLevelHistoryModal');
                 this.deviceApprHistGridConfig = this.getDeviceApprHistGridConfig();
                 this.deviceApprHistGridData = data.snUpperLevelHistList;
             }
