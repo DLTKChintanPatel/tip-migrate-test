@@ -602,7 +602,7 @@ public class UpdateDelayMin {
         Date now = getDBCurrentDate();
         StringBuilder sql = new StringBuilder(1024);
         sql.append("INSERT INTO SQL_UPDATE (UPDATE_FILENAME, VERSION, STARTED, COMPLETED) \n");
-        sql.append("VALUES (:checkUpdateFilename, '10.0.0.17', :now, :now)");
+        sql.append("VALUES (:checkUpdateFilename, '10.17', :now, :now)");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("checkUpdateFilename", getCheckUpdateFilename(dbType));
         query.setParameter("now", now);

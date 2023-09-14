@@ -311,8 +311,9 @@ public class MainMenu extends JFrame {
     public String checkVersion(boolean showErrorMessage, boolean showDirectoryWarning) {
         boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", showDirectoryWarning);
         if(hasTipQADirectory && checkConnection()) {
-            String databaseVersion = "10.0.0.16";//getSQLUpdateVersion();
-            String tipqaVersion = "10.0.0.16.01";//getTipQaVersion();
+            String databaseVersion = getSQLUpdateVersion();
+            String tipqaVersion = getTipQaVersion();
+
             if (tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
                 int input = -1;
                 if (showErrorMessage) {
@@ -320,8 +321,10 @@ public class MainMenu extends JFrame {
                             "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to " + tipqaVersion,
                             "Warning!", JOptionPane.OK_CANCEL_OPTION);
                 }
+
                 updateDatabaseButton.setText("Update to: " + tipqaVersion);
                 updateDatabaseButton.setEnabled(true);
+
                 if (input == 0) {
                     updateDatabaseButton.doClick();
                 }
@@ -387,21 +390,14 @@ public class MainMenu extends JFrame {
 
     private String extractCurretnVersionFromBuildNumber(String buildNumber) {
         if(buildNumber != null) {
-            buildNumber = "10.0.0-TIP.16.01Dev";
-            int indexOfTipWeb = buildNumber.indexOf("-TIP");
-            //10 has been used considering 7 chars for "TIPWEB" string, then a dot(.)
-            //and then 2 chars for the version number and after that there will either be a dot(.) for any subversion
-            //or any other string if no subversion is available
-            int baseIndexToFindOutTheVersion = indexOfTipWeb + 10;
-            int indexExtension = 10;
-            if(baseIndexToFindOutTheVersion < buildNumber.length() && buildNumber.charAt(baseIndexToFindOutTheVersion) == '.') {
-                //we have a sub-version available, need to include them also in the current version
-                //3 chars mean a dot followed by 2 digit sub-version
-                indexExtension += 3;
+            String extractedBuildNumber = "";
+            for(int i=0; i<buildNumber.length(); i++) {
+                if(buildNumber.charAt(i) == '.' || (buildNumber.charAt(i) >= '0' && buildNumber.charAt(i) <= '9')) {
+                    extractedBuildNumber += buildNumber.charAt(i);
+                }
             }
-            int endIndex = indexOfTipWeb + indexExtension;
-            buildNumber = buildNumber.substring(0, endIndex); // endIndex is exclusive
-            buildNumber = buildNumber.replaceAll("-TIP", "");
+
+            buildNumber = extractedBuildNumber;
         }
         return buildNumber;
     }
