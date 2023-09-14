@@ -6041,7 +6041,7 @@ public class ReceivingInspectionService {
         return opStatMap;
     }
 
-    private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req, boolean isFromInterface) throws Throwable {
+    private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req, boolean isFromInterface, boolean isFromSkipRiInspect) throws Throwable {
         ResultAndMessage resultPair;
 
         boolean isFromNC = !isNull(req.getIsFromNC()) && req.getIsFromNC();
@@ -6052,7 +6052,7 @@ public class ReceivingInspectionService {
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
         // inspect attachment?
-        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning && !isFromInterface) {
+        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning && !isFromInterface && !isFromSkipRiInspect) {
             resultPair = new ResultAndMessage();
             long attachGroup = riRecord.getAttachmentGrp();
             if(attachGroup == 0) {
@@ -6263,7 +6263,7 @@ public class ReceivingInspectionService {
         // validate
         if(req.isCompleteInspection()) {
 
-            Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req, false);
+            Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req, false, false);
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 response.setMessage(tempMessage.trim());
@@ -6977,7 +6977,7 @@ public class ReceivingInspectionService {
         if( StringUtils.isNotEmpty(req.getLocation())) {
             riRecord.setLocation(req.getLocation());
         }
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false);
+        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
         if(fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             response.setMessage(tempMessage.trim());
@@ -9297,7 +9297,7 @@ public class ReceivingInspectionService {
         riRequest.setTransactList(null);
         riRequest.setUpdatedQtyFromNc(false);
         riRequest.setUserAcceptedAllWarnings(false);
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, isFromInterface);
+        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, isFromInterface, false);
         if (fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             if(tempMessage.contains("INSPECT_REMARKS_SOFT")) {   //No need to display "Do you wish to continue?"
