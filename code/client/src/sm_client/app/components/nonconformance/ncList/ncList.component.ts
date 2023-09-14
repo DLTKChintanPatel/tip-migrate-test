@@ -37,6 +37,7 @@ import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicCompo
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './ncList.html',
@@ -950,6 +951,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     massReassCommOkCliked() {
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.ncListService.massLockRecords(this.paramsForRecLock).subscribe();
         this.refreshData();
     }
 
@@ -1131,24 +1134,21 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
     
     setMassProcessAndReverseButtons(rows: NcSQMListDTO[]): void {
-        let isNew: boolean = rows.every(row => row.ncStatus == "NEW");
-        let isWcl: boolean = rows.every(row => row.ncStatus == "WCL");
+        let isNew: boolean = lodash.size(rows) && rows.every(row => row.ncStatus == "NEW");
+        let isWcl: boolean =  lodash.size(rows) && rows.every(row => row.ncStatus == "WCL");
         let screenPermNew: boolean = lodash.get(this, "userData.menuAccessMap.NCtsCreatePreNew349.accessType") == 'E';
         let screenPermWcl: boolean = lodash.get(this, "userData.menuAccessMap.NCtsClosure349.accessType") == 'E';
         this.massProcessEnable = this.domain.pwAdmin.allowMassProcess == "T" && ((isNew && screenPermNew) || (isWcl && screenPermWcl)) && !this.isShopFloorNcViewOnly();
         this.massReverseEnable = this.domain.pwAdmin.allowMassReverse == "T" && isWcl && !this.isShopFloorNcViewOnly();
         rows.forEach(row => {
-            // TODO: check "lockedbyother".
-            // Need to fetch "recordLockStatus" for all ncRecord during query or after query.
-            if (row.ncHold == "T") {
+            if (row.ncHold == "T" || (!isNullOrEmpty(row.lockedBy) && row.lockedBy != this.userData.loginId)) {
                 this.massProcessEnable = false;
                 this.massReverseEnable = false;
             }
-            let type = this.ncTypeKeyList.get(row.ncType);
-            if (!type || type.appliesToMassProcess != "T") {
+            if (row.appliesToMassProcess != "T") {
                 this.massProcessEnable = false;
             }
-            if (!type || type.appliesToMassReverse != "T") {
+            if (row.appliesToMassReverse != "T") {
                 this.massReverseEnable = false;
             }
         });

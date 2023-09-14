@@ -128,6 +128,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     savedDataWarningMsgs: string[][];
     headerMessage: string;
     isDoneButtonClicked: boolean;
+    splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -628,7 +629,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     return false;
                 } else if (this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments) {
                     this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.ncData.nclinesCls[i].letterAndLine + ". ";
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.validateNcLinesData(true);
+                        }
+                    });
                     return false;
                 }
             }
@@ -811,16 +817,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else  if (data.messageType == 'WARNING') {
-                        let warningMessage: string = "";
-                        let messages: string[] = data.message.split("%split%");
-                        messages.forEach(msg => {
-                            if (!isNullOrEmpty(warningMessage)) {
-                                warningMessage = warningMessage.concat("\n");
-                            }
-                            warningMessage = warningMessage.concat(this.getVariMessage(msg));
-                        });
-                        this.showNcClosureWarningYesNo();
+                    } else if (data.messageType == "WARNING") {
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
                     } else {
                         this.userAcceptedAllWarnings = false;
                         this.warningMessage = this.vari[0][data.message];
@@ -1973,7 +1972,29 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
         this.dataModified();
     }
-	
+
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.processToNextStatus();
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
 
     // addDataSegment(): void {
     //     this.dataSegmentFindForm.loadComponent()

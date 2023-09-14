@@ -20,9 +20,10 @@ import { ReassigneeFindFormComponent, ReassignParams } from '../findFormAngular/
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroup.model';
 import { MassReassignCommNcCaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massReassignCommNcCaRequestDTO.model';
 import { ValidationReportDTO } from 'src/sm_client/app/common/dataservice/dto/validationReportDTO.model';
-import { EditingStartEvent } from 'devextreme/ui/data_grid';
+import { CellClickEvent, EditingStartEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { MassReassCommNcCaRequestObj } from 'src/sm_client/app/common/dataservice/dto/massReassCommNcCaRequestObj.model';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',
@@ -61,8 +62,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     fromModuleScreen: string;
     appGroup: GApprGroups;
     assigneeRowData: any;
-    isMassProcessing: boolean;
-    isMassReversing: boolean;
+    massProcessing: boolean;
+    massReversing: boolean;
     validationReportGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     validationReportHeader: string;
     validationReporTitle: string;
@@ -112,8 +113,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     initialize() {
         this.documentsListGridConfig = this.getDocumentsListGridConfig();
         this.massCommentHeader = this.moduleType === "NC" ? 
-                                    this.isMassProcessing ? this.lang.NC_MASS_PROCESS_REASSIGN :
-                                    this.isMassReversing ? this.lang.NC_MASS_REVERSE_REASSIGN :
+                                    this.massProcessing ? this.lang.NC_MASS_PROCESS_REASSIGN :
+                                    this.massReversing ? this.lang.NC_MASS_REVERSE_REASSIGN :
                                     this.lang.NC_MASS_COMMENT_REASSIGN : this.lang.CA_MASS_COMMENT_REASSIGN;
         this.moduleDescLable = this.moduleType === "NC" ? this.lang.NC_DESC : this.lang.CA_DESC;
         this.defaultAllAssignedToLbl = this.lang.DEFAULT_ALL_ASSIGNED_TO;
@@ -122,8 +123,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.descText = "";
         this.defaultAssignedTo = "";
         this.tagType = "I";
-        this.validationReportHeader = this.isMassProcessing ? this.lang.MASS_PROCESS_VALIDATION_REPORT : this.lang.MASS_REVERSE_VALIDATION_REPORT;
-        this.validationReporTitle = this.isMassProcessing ? this.lang.MULTIPLE_NC_NOT_PROCESSED : this.lang.MULTIPLE_NC_NOT_REVERSED;
+        this.validationReportHeader = this.massProcessing ? this.lang.MASS_PROCESS_VALIDATION_REPORT : this.lang.MASS_REVERSE_VALIDATION_REPORT;
+        this.validationReporTitle = this.massProcessing ? this.lang.MULTIPLE_NC_NOT_PROCESSED : this.lang.MULTIPLE_NC_NOT_REVERSED;
         this.validationReportGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_VALIDATION_REPORT_GRID_CONTAINER;
         this.validationReportGridConfig = this.getValidationReportGridConfig();
         this.validationReportGridData = [];
@@ -164,15 +165,20 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             e.component.selectRowsByIndexes([recIndex]);
         };
         
-        gridConfig.onRowUpdating = ( e ) => {
+        gridConfig.onRowUpdating = (e: RowUpdatingEvent<MassReassCommNcCaRequestObj, MassReassCommNcCaRequestObj>) => {
             $log.info( 'onRowUpdating', e );
+            if ((this.moduleType == "NC" && isNullOrEmpty(e.newData.ncWhoResp)) || (this.moduleType == "CA" && isNullOrEmpty(e.newData.caWhoResp))) {
+                this.warningMessage = this.lang.ENTER_VALID_LOGINID_OR_APPROVAL_GROUP;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                e.cancel = Promise.reject(this.warningMessage);
+            }
             if ( ( this.moduleType == "NC" && ( e.oldData.ncWhoResp != e.newData.ncWhoResp ) && e.newData.ncWhoResp ) ||
                 ( this.moduleType == "CA" && ( e.oldData.caWhoResp != e.newData.caWhoResp ) && e.newData.caWhoResp )) {
                 let params = {
                     "loginId":      this.moduleType == "NC" ? e.newData.ncWhoResp : e.newData.caWhoResp,
                     "businessUnit": this.userData.businessUnit
                 };
-                firstValueFrom(this.angularDataService.validateAssignToData( params )).then( data =>{
+                e.cancel = firstValueFrom(this.angularDataService.validateAssignToData( params )).then( data =>{
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
@@ -183,7 +189,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                             this.warningMessage = this.lang.ENTER_VALID_APPROVAL_GROUP;
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
-                        return Promise.reject();
+                        return Promise.reject(this.warningMessage);
                     } else {
                         if (this.moduleType == "NC") {
                             e.key.ncWhoResp = e.newData.ncWhoResp;
@@ -194,7 +200,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                     }
                 } );
             } else {
-               return Promise.resolve();
+                e.cancel = Promise.resolve();
             }
         };
         return gridConfig;
@@ -226,15 +232,6 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         ];
 
         return columns;
-    }
-
-
-    onWhoRespChanged(e: ValueChangedEvent) {
-        if (this.moduleType == "NC") {
-            this.gridKey.ncWhoResp = e.value;
-        } else {
-            this.gridKey.caWhoResp = e.value;
-        }
     }
 
     defaultAssignToFfOpen() {
@@ -274,14 +271,14 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
 
     performMassUpdate(recordsToBeUpdated?: MassReassCommNcCaRequestObj[]) {
         let params: MassReassignCommNcCaRequestDTO = {
-            "moduleDescText":         this.descText,
-            "actionHistText":         this.actionHistText,
-            "recordsToBeUpdated":     lodash.size(recordsToBeUpdated) ? recordsToBeUpdated : this.documentsListData,
-            "moduleType":             this.moduleType,
-            "tagType":                this.tagType,
-            "businessUnit":           this.userData.businessUnit,
-            "isMassProcessing":       this.isMassProcessing,
-            "isMassReversing":        this.isMassReversing
+            "moduleDescText":     this.descText,
+            "actionHistText":     this.actionHistText,
+            "recordsToBeUpdated": lodash.size(recordsToBeUpdated) ? recordsToBeUpdated : this.documentsListData,
+            "moduleType":         this.moduleType,
+            "tagType":            this.tagType,
+            "businessUnit":       this.userData.businessUnit,
+            "massProcessing":     this.massProcessing,
+            "massReversing":      this.massReversing
         };
 
         this.angularDataService.perfromNcMassReassCommUpdate(params)
@@ -298,7 +295,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                         record.message = this.lang[record.message] ? this.lang[record.message] : record.message;
                     });
                     showModal(this.validationReport.nativeElement);
-                } else if (data.isSuccessful) {
+                } else {
                     this.closeMassReassCommModal();
                 }
             }
@@ -577,8 +574,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         showModal(this.massReassCommModal.nativeElement);
         this.moduleType = moduleType;
         this.documentsListData = selectedRecs || [];
-        this.isMassProcessing = additionalAction == "process";
-        this.isMassReversing = additionalAction == "reverse";
+        this.massProcessing = additionalAction == "process";
+        this.massReversing = additionalAction == "reverse";
         this.initialize();
     }
 }

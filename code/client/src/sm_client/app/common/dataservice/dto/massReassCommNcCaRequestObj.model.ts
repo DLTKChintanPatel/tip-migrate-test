@@ -9,5 +9,5 @@ export interface MassReassCommNcCaRequestObj {
     caWhoResp?: string;
     userAcceptedAllWarnings?: boolean;
     autoClose?: boolean;
-    isNcWhoRespChanged?: boolean;
+    ncWhoRespChanged?: boolean;
 }

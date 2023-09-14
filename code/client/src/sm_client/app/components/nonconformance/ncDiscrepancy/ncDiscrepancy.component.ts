@@ -284,6 +284,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     readOnlyForSupplierRestrictedUser: boolean;
     thisContext: NcDiscrepancyComponent;
     isCreateApprovalGroup: boolean;
+    splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -2334,49 +2335,26 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .subscribe(data =>{
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.acceptedWarning = true;
-                                this.processToNextStatus(isAutoClose);
-                            }
-                        });
-                    } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                    if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }else if(data.message && data.message == "RESPONSIBLE_USER_REQUIRED"){
+                    } else if (data.message && data.message == "RESPONSIBLE_USER_REQUIRED") {
                         this.warningMessage = this.vari[0].RESPONSIBLE_USER_REQUIRED;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                                 $("#responsibleUser").trigger("focus");
                             }
                         });
-                    }else if(data.message && data.message == "RESPONSIBLE_USER_INVALID"){
-                        this.warningMessage = this.vari[0].RESPONSIBLE_USER_INVALID;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.acceptedWarning = true;
-                                this.processToNextStatus(isAutoClose);
-                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                                $("#responsibleUser").trigger("focus");
+                    } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
+                        this.warningMessage = this.vari[0].SUBASSY_COMPONENT_PART_NUMBER_INVALID;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                $("#dispPn").trigger("focus");
                             }
-                        })
+                        });
                     } else if (data.messageType == "WARNING") {
-                        let warningMessage: string = "";
-                        let messages: string[] = data.message.split("%split%");
-                        messages.forEach(msg => {
-                            if (!isNullOrEmpty(warningMessage)) {
-                                warningMessage = warningMessage.concat("\n");
-                            }
-                            warningMessage = warningMessage.concat(this.getVariMessage(msg));
-                        });
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.acceptedWarning = true;
-                                this.processToNextStatus(isAutoClose);
-                            }
-                        });
-                    } else {
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
+                    }  else {
                         let warningMessage = this.vari[0][data.message];
                         if (!warningMessage) {
                             warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -5594,5 +5572,38 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     partNumberChanged(): void {
         this.dataModified();
         this.acceptedWarning = false;
+    }
+
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.acceptedWarning = true;
+            this.processToNextStatus();
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            } else {
+                this.clickSplittedWarningNo();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
+
+    clickSplittedWarningNo(): void {
+        if (this.warningMessage == "RESPONSIBLE_USER_INVALID") {
+            $("#responsibleUser").trigger("focus");
+        } else if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
+            $("#dispPn").trigger("focus");
+        }
     }
 }

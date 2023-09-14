@@ -82,6 +82,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     loginIdGridData: GApprGroupsToLoginRel[];
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     zoomElement: TipQaUiElement;
+    splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -1034,19 +1035,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message && data.messageType == "WARNING") {
-                    let warningMessage: string = "";
-                    let messages: string[] = data.message.split("%split%");
-                    messages.forEach(msg => {
-                        if (!isNullOrEmpty(warningMessage)) {
-                            warningMessage = warningMessage.concat("\n");
-                        }
-                        warningMessage = warningMessage.concat(this.getVariMessage(msg));
-                    });
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.processToNextStatus(true);
-                        }
-                    });
+                    this.splittedWarningMsgs = data.message.split("%split%");
+                    this.showNextSplittedWarningMessage();
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.tipSharedService.messageDialogBoxService.show(this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1542,5 +1532,27 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             return false;
         }
         return true;
+    }
+
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.processToNextStatus(true);
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
     }
 }

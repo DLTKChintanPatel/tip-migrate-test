@@ -332,6 +332,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     thisContext: any;
     readOnlyForSupplierRestrictedUser: boolean;
     dispositionManagerIndex: number;
+    splittedWarningMsgs: string[];
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -2798,20 +2799,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.warningMessage = data.message;
                     this.displayErrorMessage(this.warningMessage);
                 } else if (data.message && data.messageType == "WARNING") {
-                    let warningMessage: string = "";
-                    let messages: string[] = data.message.split("%split%");
-                    messages.forEach(msg => {
-                        if (!isNullOrEmpty(warningMessage)) {
-                            warningMessage = warningMessage.concat("\n");
-                        }
-                        warningMessage = warningMessage.concat(this.getVariMessage(msg));
-                    });
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.acceptedWarning = true;
-                            this.processToNextStatus();
-                        }
-                    });
+                    this.splittedWarningMsgs = data.message.split("%split%");
+                    this.showNextSplittedWarningMessage();
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.displayErrorMessage(data.message);
@@ -6250,4 +6239,26 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             });
     }
 
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.acceptedWarning = true;
+            this.processToNextStatus();
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
 }

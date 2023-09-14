@@ -87,22 +87,24 @@
     </div>
 </ng-template>
 
-<ng-template #ncWhoRespEditTemplate let-options="options" class="cell-findform-editbox">
+<ng-template #ncWhoRespEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.ncWhoResp" [maxLength]="8" 
-            (onValueChanged)="onWhoRespChanged($event)">
+            (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v pull-right cell-findform"
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
     </div>
 </ng-template>
 
-<ng-template #caWhoRespEditTemplate let-options="options" class="cell-findform-editbox">
+<ng-template #caWhoRespEditTemplate let-options="options" >
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.caWhoResp" [maxLength]="8" 
-            (onValueChanged)="onWhoRespChanged($event)">
+            (onValueChanged)="options.setValue($event.value)">
         </dx-text-box> 
-        <i class="fa fa-ellipsis-v pull-right cell-findform"
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
     </div>
 </ng-template>

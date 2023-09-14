@@ -6,6 +6,6 @@ export interface MassReassignCommNcCaRequestDTO {
     moduleType?: string;
     tagType?: string;
     businessUnit?: string;
-    isMassProcessing?: boolean;
-    isMassReversing?: boolean;
+    massProcessing?: boolean;
+    massReversing?: boolean;
 }

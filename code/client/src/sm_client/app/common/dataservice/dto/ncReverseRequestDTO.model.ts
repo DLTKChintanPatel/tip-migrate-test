@@ -13,4 +13,5 @@ export interface NcReverseRequestDTO extends NcBaseDTO {
     isInternalUser?:  boolean,
     isCreateApprovalGroup?:   boolean,
     ncWhoResp?:   string,
+    massReversing?: boolean,
 }
