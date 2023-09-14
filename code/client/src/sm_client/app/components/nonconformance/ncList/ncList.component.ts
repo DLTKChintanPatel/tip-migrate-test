@@ -39,6 +39,7 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 
 @Component({
     templateUrl: './ncList.html',
@@ -966,7 +967,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
             let selectedRows: NcSQMListDTO[] = this.ncListGridData.filter(row => {
                 return this.domain.allSelectedListRows.find(item => item.ncsn == row.ncsn && item.businessUnit == row.businessUnit);
             });
-            this.ncListGrid.getGridInstance().selectRows(selectedRows, false);
+            if (lodash.size(selectedRows)) {
+                let updatedNcData: NonconformanceDTO = updatedNcList.find(item => item.ncsn == selectedRows[0].ncsn && item.businessUnit == selectedRows[0].businessUnit);
+                if (updatedNcData) {
+                    this.domain.setNcData(updatedNcData);
+                }
+                super.setHeaderInfo(selectedRows[0]);
+                this.ncListGrid.getGridInstance().selectRows(selectedRows, false);
+            }
         }
     }
 
