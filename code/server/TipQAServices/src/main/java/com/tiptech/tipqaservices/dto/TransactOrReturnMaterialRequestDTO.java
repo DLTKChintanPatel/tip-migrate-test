@@ -50,10 +50,11 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private Long taskId;
     private String rack;
     private String subinventory;
-    private Long locatorId;
+    private String locatorId;
     private String locator;
     private String planningGroup;
     private String transactedBy;
+    private String llComponentBomConfigId;
 
     @Override
     public String getBusinessUnit() {
@@ -241,11 +242,11 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.subinventory = subinventory;
     }
 
-    public Long getLocatorId() {
+    public String getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(Long locatorId) {
+    public void setLocatorId(String locatorId) {
         this.locatorId = locatorId;
     }
 
@@ -271,5 +272,13 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
 
     public void setTransactedBy(String transactedBy) {
         this.transactedBy = transactedBy;
+    }
+
+    public String getLlComponentBomConfigId() {
+        return llComponentBomConfigId;
+    }
+
+    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+        this.llComponentBomConfigId = llComponentBomConfigId;
     }
 }

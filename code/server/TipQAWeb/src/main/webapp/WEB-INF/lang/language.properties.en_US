@@ -11716,3 +11716,4 @@ INVENTORY_UOM = Inventory UOM
 INVALID_REASSIGNMENT=The Login ID selected does not have a matching Supplier / Site Code combination with the record, and cannot be assigned to this user.
 PLEASE_CONFIRM_THE_FOLLOWING_DEFECT_CODE_IS_CORRECT = Please confirm the following Defect code is correct
 DEFECT_CONFIRMATION=Defect Confirmation
+DO_NOT_UPDATE_THE_FIELDS_IF_SSO_SAML_AUTHENTICATION_IS_BEING_USED=Do not update the fields if SSO/SAML authentication is being used. Updating the password requirements in TIP will prevent SSO/SAML users from logging in.

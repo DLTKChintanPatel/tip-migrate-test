@@ -1764,6 +1764,7 @@ public class TraceableConfigurationListService {
         parentTree.setParentId(0L);
         parentTree.setIndenturedData();
         tempTree.add(parentTree);
+        String traceableIndenturedTreeViewIntervalControlledItem = null;
         if(!isNullorEmpty(upperLevel.getUlPartNumber())) {
             GItemMaster ulItemMaster = itemDAO.getItemMaster(upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit());
             if(ulItemMaster != null) {
@@ -1775,6 +1776,7 @@ public class TraceableConfigurationListService {
                 parentTree.setTraceByReceiverNumber(ulItemMaster.getTraceByReceiverNumber());
                 if(ext != null) {
                     parentTree.setTraceByInventoryItemNumber(ext.getTraceByInventoryItemNumber());
+                    traceableIndenturedTreeViewIntervalControlledItem = ext.getIntervalControlledItem();
                 }
             }
         }
@@ -1814,13 +1816,16 @@ public class TraceableConfigurationListService {
                         view.setHoursWarnAt(controlTypeHours.getWarnAt());
                         view.setHoursLifeLimit(controlTypeHours.getLifeLimit());
                         view.setHoursLifeLimitWarnAt(controlTypeHours.getLifeLimitWarnAt());
+                        view.setHoursLifeLimited(controlTypeHours.getLifeLimited());
                     }
                     if (!isNull(controlTypeUse)) {
                         view.setUseInterval(controlTypeUse.getInterval());
                         view.setUseWarnAt(controlTypeUse.getWarnAt());
                         view.setUseLifeLimit(controlTypeUse.getLifeLimit());
                         view.setUseLifeLimitWarnAt(controlTypeUse.getLifeLimitWarnAt());
+                        view.setUseLifeLimited(controlTypeUse.getLifeLimited());
                     }
+                    view.setIntervalControlledItem(traceableIndenturedTreeViewIntervalControlledItem);
                 }
             }
         }
@@ -5176,24 +5181,9 @@ public class TraceableConfigurationListService {
                     }
                 }
 
-                boolean lowerLevelRecordFound = false;
-                LowerLevelResponseDTO lowerLevelRecordToUpdate = null;
-                for(LowerLevelResponseDTO tcLowerLevel: lowerLevelConfigurations) {
-                    if(tcLowerLevel.getLlPartNumber().equals(requestDTO.getLowerLevelPartNumber()) &&
-                            (isNullorEmpty(tcLowerLevel.getLlSerialNumber()) || tcLowerLevel.getLlSerialNumber().equals(requestDTO.getLowerLevelSerialNumber())) &&
-                            (tcLowerLevel.getStepOrder() == null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder())) &&
-                            (tcLowerLevel.getLlRefDesignator() == null || tcLowerLevel.getLlRefDesignator().equals(requestDTO.getLowerLevelRefDesignator()))) {
-                        tcLowerLevel.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
-                        tcLowerLevel.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
-                        tcLowerLevel.setContainer(tcmInventory.getContainer());
-                        tcLowerLevel.setShelfLifeExpiration(tcmInventory.getShelfLifeExpirationDate());
-                        tcLowerLevel.setShelfLifeWipExpiration(tcmInventory.getShelfLifeWipExpirationDate());
-                        tcLowerLevel.setLotCode(tcmInventory.getLotCode());
-                        lowerLevelRecordFound = true;
-                        lowerLevelRecordToUpdate = tcLowerLevel;
-                        break;
-                    }
-                }
+                LowerLevelResponseDTO lowerLevelRecordToUpdate = updateLowerLevelForTransactionFromApi(lowerLevelConfigurations,
+                        requestDTO, tcmInventory);
+                boolean lowerLevelRecordFound = lowerLevelRecordToUpdate != null;
                 if(!lowerLevelRecordFound) {
                     response.setMessage("No matching lower level record found based on the inputs.");
                     return response;
@@ -5253,6 +5243,8 @@ public class TraceableConfigurationListService {
                 }
                 tcSaveRequestDTO.setLowerConfigurationList(lowerConfigurationDTOList);
                 tcSaveRequestDTO.setTransactionDate(now);
+                tcSaveRequestDTO.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
+                tcSaveRequestDTO.setgLotLocatorId(requestDTO.getLocatorId());
 
                 TraceableConfigurationUpdateLowerLevelResponseDTO rcSaveResponse = traceableConfigurationListService.updateLowerLevel(tcSaveRequestDTO);
                 if(!isNullorEmpty(rcSaveResponse.getMessage())) {
@@ -5300,6 +5292,7 @@ public class TraceableConfigurationListService {
                     outboundCreateReq.setTransactionType(allocationStatusObj.getTransactionType());
                     outboundCreateReq.setTransactionTypeId(allocationStatusObj.getHostTransactionTypeId());
                     outboundCreateReq.setTransactionDate(requestDTO.getTransactionDate());
+                    outboundCreateReq.setLineNumber(lowerLevelRecordToUpdate.getLlComponentBomConfigId());
                     shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
                     //----------------G_HOST_TRANS update ends---------------//
                 }
@@ -5508,6 +5501,63 @@ public class TraceableConfigurationListService {
         List<String> lotCodes = lowerLevelWithPickList.stream().filter(row -> row.getLlsn() == lowerLevel.getLlsn()).map(LowerLevelResponseWithPickListDTO::getBatchLotCode).sorted().toList();
         lowerLevel.setLotCodeList(lotCodes);
 
+    }
+
+    private LowerLevelResponseDTO updateLowerLevelForTransactionFromApi(List<LowerLevelResponseDTO> lowerLevelConfigurations,
+                                                                        TransactOrReturnMaterialRequestDTO requestDTO,
+                                                                        TcmInventory tcmInventory) {
+        LowerLevelResponseDTO lowerLevelRecordToUpdate = null;
+        BigDecimal totalIssuesQty = BigDecimal.ZERO;
+        for(LowerLevelResponseDTO tcLowerLevel: lowerLevelConfigurations) {
+            if(tcLowerLevel.getLlPartNumber().equals(requestDTO.getLowerLevelPartNumber()) &&
+                    (isNullorEmpty(tcLowerLevel.getLlSerialNumber()) || tcLowerLevel.getLlSerialNumber().equals(requestDTO.getLowerLevelSerialNumber())) &&
+                    (tcLowerLevel.getStepOrder() == null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder())) &&
+                    (tcLowerLevel.getLlRefDesignator() == null || tcLowerLevel.getLlRefDesignator().equals(requestDTO.getLowerLevelRefDesignator()))) {
+                if ((tcLowerLevel.getLlComponentBomConfigId() == null || tcLowerLevel.getLlComponentBomConfigId().equals(requestDTO.getLlComponentBomConfigId())) &&
+                        (tcLowerLevel.getIssuedQuantity() == null || tcLowerLevel.getIssuedQuantity().compareTo(BigDecimal.ZERO) == 0)) {
+                    if (lowerLevelRecordToUpdate != null) {
+                        lowerLevelRecordToUpdate = null;
+                        break;
+                    }
+                    tcLowerLevel.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                    tcLowerLevel.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
+                    tcLowerLevel.setContainer(tcmInventory.getContainer());
+                    tcLowerLevel.setShelfLifeExpiration(tcmInventory.getShelfLifeExpirationDate());
+                    tcLowerLevel.setShelfLifeWipExpiration(tcmInventory.getShelfLifeWipExpirationDate());
+                    tcLowerLevel.setLotCode(tcmInventory.getLotCode());
+                    lowerLevelRecordToUpdate = tcLowerLevel;
+
+                }
+                totalIssuesQty = totalIssuesQty.add(tcLowerLevel.getIssuedQuantity());
+            }
+        }
+        if (lowerLevelRecordToUpdate != null && totalIssuesQty.compareTo(lowerLevelRecordToUpdate.getLlQuantity()) < 0) {
+            lowerLevelConfigurations.add(prepareBlankLowerLevelRowForTransactionFromAPI(lowerLevelRecordToUpdate));
+        }
+        return lowerLevelRecordToUpdate;
+    }
+
+    private LowerLevelResponseDTO prepareBlankLowerLevelRowForTransactionFromAPI(LowerLevelResponseDTO existingRow) {
+        LowerLevelResponseDTO newLowerLevel = new LowerLevelResponseDTO();
+        copyProperties(existingRow, newLowerLevel);
+        newLowerLevel.setIsModified(false);
+        newLowerLevel.setIsInserted(true);
+        newLowerLevel.setSnLowerLevelPk(0);
+        newLowerLevel.setReceiverNumber(null);
+        newLowerLevel.setLlSerialNumber(null);
+        newLowerLevel.setIssuedQuantity(null);
+        newLowerLevel.setInventoryItemNumber("");
+        newLowerLevel.setShelfLifeExpiration(null);
+        newLowerLevel.setShelfLifeWipExpiration(null);
+        newLowerLevel.setLotCode("");
+        newLowerLevel.setDateCode("");
+        newLowerLevel.setHeatCode("");
+        newLowerLevel.setTraceCode("");
+        newLowerLevel.setContainer("");
+        newLowerLevel.setQaConfirmed("F");
+        newLowerLevel.setWhoQaConfirmed(null);
+        newLowerLevel.setDateQaConfirmed(null);
+        return newLowerLevel;
     }
 }
 
