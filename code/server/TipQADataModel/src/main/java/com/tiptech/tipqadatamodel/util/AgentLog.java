@@ -538,6 +538,7 @@ public class AgentLog {
         mrpTypes.add(EnumTypes.MRP_TYPE.DELTEK);
         mrpTypes.add(EnumTypes.MRP_TYPE.TIPQA);
         mrpTypes.add(EnumTypes.MRP_TYPE.SAP);
+        mrpTypes.add(EnumTypes.MRP_TYPE.D365);
         return mrpTypes;
     }
 

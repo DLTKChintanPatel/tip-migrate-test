@@ -29,8 +29,11 @@ import java.util.Set;
 import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -877,6 +880,30 @@ public class DateUtils {
     public Date atStartOfDay() {
         LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
         return Timestamp.valueOf(startOfDay);
+    }
+    
+    public Date getMaxDate(Date date1, Date date2) {
+        if(date1 == null && date2 == null) {
+            return null;
+        } else if(date1 == null) {
+            return date2;
+        } else if(date2 == null) {
+            return date1;
+        }
+        return date1.after(date2) ? date1 : date2;
+    }
+    
+    public Date parseDateFromJSON(String dateString) {
+        if(isNullorEmpty(dateString)) {
+            return null;
+        }
+        Date date = null;
+        Pattern pattern = Pattern.compile("\\d+");
+        Matcher matcher = pattern.matcher(dateString);
+        if(matcher.find()) {
+            date = new Date(Long.valueOf(matcher.group()));
+        }
+        return date;
     }
 
 }

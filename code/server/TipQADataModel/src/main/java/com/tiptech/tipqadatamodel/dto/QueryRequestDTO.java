@@ -21,6 +21,7 @@ public class QueryRequestDTO extends RequestDTO {
     private String queryType;
     private String conditions;
     private String rStatus;
+    private Boolean queryLbu;
     private boolean showRouteOperations;
     private Boolean ignoreSupplierRestriction;
     private Boolean showLine;
@@ -358,6 +359,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setIsActionItemQueryForApprovalGroup(boolean actionItemQueryForApprovalGroup) {
         this.isActionItemQueryForApprovalGroup = actionItemQueryForApprovalGroup;
+    }
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
     }
 
     @Override

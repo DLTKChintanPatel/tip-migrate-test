@@ -362,7 +362,9 @@ public final class EnumTypes {
         REPORTS ("REPORTS"),
         CRONS ("CRONS"),
         MSDAXTOQA ("MSDAXTOQA"),
-        QATOMSDAX ("QATOMSDAX");
+        QATOMSDAX ("QATOMSDAX"),
+        D365TOQA("D365TOQA"),
+        QATOD365("QATOD365");
 
         private final String value;
         private INTERFACE_TYPE(String value) {
@@ -500,6 +502,122 @@ public final class EnumTypes {
         }
 
         public static BACKGROUND_AGENT getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
+    
+    public static enum D365_AGENT_TABLE {
+        ASL ("ASL"),
+        BOMUPPERSVERSIONV3 ("BillOfMaterialsVersionsV3"),
+        PRODUCTIONBILLOFMATERIALSLINES("ProductionBillOfMaterialsLines"),
+        BOMLOWERLINESV3("BillOfMaterialsLinesV3"),
+        PRODUCTIONORDERS("ProductionOrders"),
+        RELEASEDPRODUCTSV2("ReleasedProductsV2"),
+        TRACKINGDIMENSIONGROUPS("TrackingDimensionGroups"),
+        TRACKINGNUMBERGROUPENTITY("TTrackingNumberGroupEntity"),
+        COMMODITY ("Commodity"),
+        CONTRACT ("Contract"),
+        PROJECT ("Project"),
+        PROJECT_MANAGEMENT("ProjectManagement"),
+        CUSTOMER ("Customer"),
+        ITEM_MASTER ("ItemMaster"),
+        ITEM_MASTER_RELEASED_PRODUCTS_V2 ("ItemMasterReleasedProductsV2"),
+        ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3 ("ItemMasterProductDefaultOrderSettingsV3"),
+        ITEM_MASTER_TRACKING_DIMENSION_GROUPS ("ItemMasterTrackingDimensionGroups"),
+        ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY ("ItemMasterTrackingNumberGroupEntity"),
+        ITEM_MASTER_PRODUCT_CATEGORY_ENTITY ("ItemMasterProductCategoryEntity"),
+        ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY ("ItemMasterProductSafetyDataSheetEntity"),
+        ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY ("ItemMasterQualityAssociationEntity"),
+        PO_LINE ("POLine"),
+        RECEIVER ("Receiver"),
+        REPAIR_ORDER ("RepairOrder"),
+        RI_ROUTINGS ("RIROUTINGS"),
+        RIWARNING ("RIWARNING"),
+        ROUTING ("Routing"),
+        SN_ASSIGN ("SNAssign"),
+        VENDOR ("Vendor"),
+        WORK_ORDER ("WorkOrder"),
+        ASL_OUT ("ASLOut"),
+        RECEIVER_OUT_CREATE ("ReceiverOutCreate"),
+        RECEIVER_OUT_UPDATE ("ReceiverOutUpdate"),
+        OPERATION_OUT_CREATE ("OperationOutCreate"),
+        OPERATION_OUT_UPDATE ("OperationOutUpdate"),
+        OPERATION_OUT_ROUTE_CLOSE_STEP ("OperationOutRouteCloseStep"),
+        OPERATION_OUT_WO_CLOSE ("OperationOutWoClose"),
+        DEPARTMENT ("Department"),
+        OPERATION ("Operation"),
+        WORK_CENTER ("WorkCenter"),
+        SR_MONTHLY_RESULT("SRMNTHRSLT"),
+        ESCALATION("ESCALATION"),
+        DPM_RESULTS("DPM"),
+        PODETAIL("PODETAIL"),
+        PERSONNEL("Personnel"),
+        WORKER("Worker"),
+        USER_INFORMATION ("UserInformation"),
+        USER_TO_PERSON ("UserToPerson"),
+        EMPLOYMENT("EmploymentV2"),
+        INVENTORY("Inventory"),
+        MATERIAL_TRANSACTIONS("MaterialTransactions"),
+        AUTOSAMP ("AUTOSAMP"),
+        VENDOR_APPROVAL ("VendorApproval"),
+        RECEIVER_STOCK ("ReceiverStock"),
+        NONCONFORMANCE ("NC"),
+        SPECIFIC_CRITERIA("SpecificCriteria"),
+        GT_CALIBRATION ("GtCalibration"),
+        SN_ASSING_OUT ("SNAssignOut"),
+        SN_CONFIG ("SNConfig"),
+        GT_MASTER ("Gage"),
+        PO_CLAUSE ("POClause"),
+        SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
+        WORK_ORDER_BOM("WorkOrderBOM"),
+        WORK_ORDER_PICKLIST("WorkOrderPickList"),
+        WORK_ORDER_ROUTING("WorkOrderRouting"),
+        LABOR_DATA_SYNC("LaborDataSync"),
+
+        PRODUCTION_ORDERS ("ProductionOrders"),
+        PRODUCTION_BILL_OF_MAT_LINES ("ProductionBillOfMatLines"),
+        PRODUCTION_ROUTE_OPERATIONS ("ProductionRouteOperations"),
+        TT_PRODUCTION_ORDER_ATTACHMENT ("TTProductionOrderAttachment"),
+        TT_PRODUCTION_COST_ENTITY("TTProductionCostEntity"),
+        RELEASE_PRODUCTS("ReleaseProducts"),
+        ROUTE_VERSION("RouteVersion"),
+        ROUTE_OPERATION("RouteOperation"),
+        TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY("TTRouteOperationPropertiesResourceRequirementEntity"),
+        TT_RESOURCE_ENTITY("TTResourceEntity"),
+        TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY ("TTProductionOrderPickingListEntity"),
+        TT_PICKING_LIST_INVENTORY_TRANSACTIONS ("TTPickingListInventoryTransactions"),
+        TT_REPORT_AS_FINISHED_INVENTORY_TRANS("TTReportAsFinishedInventoryTrans"),
+        REC_PUR_LINE_V2("PurchaseOrderLinesV2"),
+        REC_PUR_HEADER_V2("PurchaseOrderHeadersV2"),
+        REC_TRANSACTION_ENTITY("ProductReceiptTransactions"),
+        REC_QUALITY_ASSO_ENTITY("QualityAssociations"),
+        REC_VEND_RECEIPT_LINES("TTVendPackingSlipLine"),
+        REC_VEND_RECEIPT("TTVendPackingSlipJours"),
+        PURCHASE_ORDER_HEADER_V2("PurchaseOrderHeaderV2"),
+        PURCHASE_ORDER_LINE_V2("PurchaseOrderLineV2"),
+        TT_QUALITY_ASSOCIATION_ENTITY("TTQualityAssociationEntity");
+        
+        private final String value;
+        
+        private static final Map<String, D365_AGENT_TABLE> ENUM_MAP;
+        
+        private D365_AGENT_TABLE(String value) {
+            this.value = value;
+        }
+        
+        public String getValue() {
+            return value;
+        }
+        
+        static {
+            Map<String, D365_AGENT_TABLE> map = new ConcurrentHashMap<String, D365_AGENT_TABLE>();
+            for (D365_AGENT_TABLE instance : D365_AGENT_TABLE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+        
+        public static D365_AGENT_TABLE getType(String value) {
             return ENUM_MAP.get(value);
         }
     };

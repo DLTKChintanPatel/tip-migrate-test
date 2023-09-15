@@ -30,7 +30,7 @@ public class UTCDateDeserializer extends JsonDeserializer<Date> {
                 date = (timeZoneInfo == null ? date : dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC"));
             } catch (Exception ex) {
                 try {
-                    date = new SimpleDateFormat("MM/dd/yyyy").parse(jsonParser.getText());
+                    date = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").parse(jsonParser.getText());
                     date = ((timeZoneInfo == null || timeZoneInfo.getTimeZone() == null) ? date : dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC"));
                 } catch (Exception nextedException) {
                     throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), nextedException);

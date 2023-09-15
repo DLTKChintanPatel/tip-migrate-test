@@ -5679,6 +5679,9 @@ public class InspectionService {
     }
 
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception, Throwable  {
+        if(request.getIsFromApi()) {
+            validationService.validateIPCommCritInput(request);
+        }
         List<String> businessUnitList =  businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         IpCommCritWithText requestData = request.getCritRecord();

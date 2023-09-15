@@ -43,6 +43,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         SaveDeleteRiSpecCritRequestDTO response = null;
         try {
             if(request.validate()){
+                request.setIsFromApi(true);
                 response = riCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(request, false);
             }
         } catch (Exception e) {
@@ -77,6 +78,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         SaveDeleteRiCommonCritRequestDTO response = null;
         try {
             if(request.validate()){
+                request.setIsFromApi(true);
                 response = riCodeMaintenanceService.saveDeleteRiCommonCriteria(request);
             }
         } catch (Exception e) {
