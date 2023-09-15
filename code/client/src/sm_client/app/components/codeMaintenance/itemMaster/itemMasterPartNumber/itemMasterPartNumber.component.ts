@@ -1641,7 +1641,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "bindValue": "routeCodeSn",
                 "ngChangeEvent": this.dataChanged.bind(this),
                 "ngClickEvent": this.openRouteFindForm.bind(this),
-                "maxlength": 32,
+                "maxlength": 50,
                 //"helpName":                "Route_Code",
                 "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
