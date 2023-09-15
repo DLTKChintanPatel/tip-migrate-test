@@ -179,6 +179,23 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         console.warn("MOAZ navigateToLinkedDocument");
         console.warn("rowIndex=", rowIndex);
         console.warn("spcSubgroupDTO=", spcSubgroupDTO);
+        switch(spcSubgroupDTO.modLinkFrom) {
+            case "IP":
+                this.uiRouter.stateService.go(
+                    'app.ipinspect.ipinspectident', 
+                    { "ipsn": spcSubgroupDTO.modLinkSn, "stateToReturn": this.uiRouter.globals.current.name }
+                );
+                break;
+            case "RI":
+                this.uiRouter.stateService.go(
+                    'app.receivinginspection.receivinginspectionidentification', 
+                    { "risn": spcSubgroupDTO.modLinkSn, "stateToReturn": this.uiRouter.globals.current.name }
+                );
+                break;
+            default:
+                console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
+                return;
+        }
     }
 }
 
