@@ -6480,7 +6480,7 @@ public class ReceivingInspectionService {
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
         } else {
-            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
+            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord); // !:
         }
 
         return response;

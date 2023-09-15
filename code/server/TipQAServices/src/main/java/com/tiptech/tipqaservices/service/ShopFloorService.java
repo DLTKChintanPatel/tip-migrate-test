@@ -4501,7 +4501,7 @@ public class ShopFloorService {
                                     updateToolUsageForAssetNumber(request, session);
                                     //Update Batch record
                                     logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
-                                    if (request.getCompletionQty() > 0) {
+                                    if (request.getCompletionQty() > 0 || isStepReversedEarlier) {
                                         batchRecord.setStatus("C");
                                     }
                                     batchRecord.setWhoModified(userInfo.getLoginId());
@@ -6450,6 +6450,7 @@ public class ShopFloorService {
                 hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
                 hostTrans.setInspBy(userInfo.getLoginId());
+                hostTrans.setLineNumber(TipUtils.convertStringToLong(request.getLineNumber()));
                 if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
                     timeZoneConvertService.convertTimeZoneForGHostTrans(hostTrans);
                 }

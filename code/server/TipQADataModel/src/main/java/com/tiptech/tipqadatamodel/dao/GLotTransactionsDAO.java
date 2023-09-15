@@ -323,15 +323,16 @@ public class GLotTransactionsDAO extends BaseDAO {
     }
 
     public GLotTransactions getGLotTransaction(String lotCode, Long taskId, Long projectId,
-                                               String warehouse, String partNumber, String row, String rack, String bin, String subinventory, Long locatorId, String locator, String planningGroup, String businessUnit) {
+                                               String warehouse, String partNumber, String row, String rack, String bin,
+                                               String subinventory, String locatorId, String locator, String planningGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",businessUnit));
 
-        if(lotCode != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "lotNumber", lotCode));
-        }
+//        if(lotCode != null) {
+//            conditions.add(new QueryCondition(ConditionType.EQ, "lotNumber", lotCode));
+//        }
 
         if(warehouse != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouse));
