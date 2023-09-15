@@ -160,7 +160,8 @@ export class SpcPastResultsListService {
 				"id":	'spcPastResultsListGrid24',
                 "alignment": 'center',
                 "dataField": 'modLinkSn',
-                "caption":   lang["INSPECTION_SN"]
+                "caption":   lang["INSPECTION_SN"],
+                "cellTemplate": "inspectionSnTemplate"
             },
             // {
             //     alignment: 'center',

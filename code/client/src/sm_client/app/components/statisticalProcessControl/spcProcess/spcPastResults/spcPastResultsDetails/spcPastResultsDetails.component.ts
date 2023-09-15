@@ -14,6 +14,7 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import {SpcPastResultsComponent} from '../spcPastResults.component';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
+import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 
 let standaloneController:any = null;
 
@@ -1187,7 +1188,11 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.selectedSubgroupData = lodash.cloneDeep(e.target.tag);
         showModal("#xbarSubgroupInfo");
     }
-    
+
+    navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
+        console.warn("MOAZ navigateToLinkedDocument");
+        console.warn("spcSubgroupDTO=", spcSubgroupDTO);
+    }    
 }
 
 

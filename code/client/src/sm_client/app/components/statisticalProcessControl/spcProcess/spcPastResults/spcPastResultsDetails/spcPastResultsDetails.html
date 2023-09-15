@@ -274,7 +274,11 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].INSPECTION_SN}}</label>: {{selectedSubgroupData.modLinkSn ? selectedSubgroupData.modLinkSn : ''}}
+                        <label>{{vari[0].INSPECTION_SN}}</label>: 
+                        <span *ngIf="selectedSubgroupData.modLinkSn">
+                            {{selectedSubgroupData.modLinkSn}}
+                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
+                        </span>
                     </div>
                 </div>
                 <div class="row">

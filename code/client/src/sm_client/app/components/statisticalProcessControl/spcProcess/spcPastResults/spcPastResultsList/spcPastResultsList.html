@@ -8,8 +8,18 @@
                 [results]="domain.gridData"
                 [stateGenericName]="spcPastResultsGridGenericName"
                 [lang]="vari[0]"
-                >
+                [templates]="[
+                    { templateName: 'inspectionSnTemplate', template: inspectionSnTemplate }
+                ]"
+            >
             </tip-grid>
         </div>
     </div>
 </div>
+
+<ng-template #inspectionSnTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" class="fa fa-external-link pull-right cell-external-link" (click)="navigateToLinkedDocument(options.rowIndex, options.data)"></i>
+    </div>
+</ng-template>

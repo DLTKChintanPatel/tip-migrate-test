@@ -12,6 +12,7 @@ import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsListService } from './spcPastResultsList.service';
+import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 
 @Component({
     selector: 'spc-past-results-list',
@@ -172,6 +173,12 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         };
         dataGrid.selectRows([key], false);
         dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+    }
+
+    navigateToLinkedDocument(rowIndex: number, spcSubgroupDTO: SpcSubgroupDTO) {
+        console.warn("MOAZ navigateToLinkedDocument");
+        console.warn("rowIndex=", rowIndex);
+        console.warn("spcSubgroupDTO=", spcSubgroupDTO);
     }
 }
 
