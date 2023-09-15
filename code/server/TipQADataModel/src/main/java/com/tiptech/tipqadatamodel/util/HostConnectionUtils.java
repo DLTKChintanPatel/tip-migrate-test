@@ -77,6 +77,10 @@ public final class HostConnectionUtils {
                     }
                     interfaceProfilesForERP.put(sessionFactoryKey, interfaceProfile);
                     response = true;
+                } else if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.D365.getValue())
+                            && !isNullorEmpty(interfaceProfile.getDbConnUrl())) {
+                    interfaceProfilesForERP.put(sessionFactoryKey, interfaceProfile);
+                    response = true;
                 } else if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
                     interfaceProfilesForERP.put(sessionFactoryKey, interfaceProfile);
                     response = true;

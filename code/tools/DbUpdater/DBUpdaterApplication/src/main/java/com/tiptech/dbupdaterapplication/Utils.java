@@ -17,16 +17,19 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 public class Utils {
     public static void saveDirectory(String directory) {
         try {
             String dbUpdaterFolderPath = getAppdataDirectory();
             File dbUpdaterFolder = new File(dbUpdaterFolderPath);
-          //  System.out.println(dbUpdaterFolderPath);
+            //  System.out.println(dbUpdaterFolderPath);
             if(!dbUpdaterFolder.exists()) {
                 boolean created = dbUpdaterFolder.mkdir();
                 if(!created) {
@@ -38,7 +41,7 @@ public class Utils {
             if(os.toLowerCase().contains("linux")) {
                 directoryFilePath = dbUpdaterFolderPath+"/directory.inf";
             } else {
-                 directoryFilePath = dbUpdaterFolderPath+"\\directory.inf";
+                directoryFilePath = dbUpdaterFolderPath+"\\directory.inf";
             }
 
 
@@ -57,7 +60,7 @@ public class Utils {
 
             String dbUpdaterFolderPath = getAppdataDirectory();
             File dbUpdaterFolder = new File(dbUpdaterFolderPath);
-          //  System.out.println(dbUpdaterFolderPath);
+            //  System.out.println(dbUpdaterFolderPath);
             if(!dbUpdaterFolder.exists()) {
                 return "";
             }
@@ -86,32 +89,41 @@ public class Utils {
     }
 
     public static int compareVersion(String databaseVersion, String tipQaversion) {
-
-
-        String dbVersion[] = databaseVersion.split("\\.");
-        String tipVersion[] = tipQaversion.split("\\.");
+        String dbVersion[] = getVersionNumbersWithoutZero(databaseVersion);
+        String tipVersion[] = getVersionNumbersWithoutZero(tipQaversion);
         int minLength = Math.min(dbVersion.length, tipVersion.length);
         int result = 0;
-        for(int i = 0; i<minLength; i++) {
 
-            int aa = Integer.parseInt(dbVersion[i]);
-            int bb = Integer.parseInt(tipVersion[i]);
-            if( aa < bb) {
+        for(int i = 0; i<minLength; i++) {
+            int db = Integer.parseInt(dbVersion[i]);
+            int tip = Integer.parseInt(tipVersion[i]);
+
+            if( db < tip) {
                 result = -1;
-            } else if(aa > bb) {
+                break;
+            } else if(db > tip) {
                 result = 1;
+                break;
             }
         }
-        if(result != 0 && dbVersion.length < tipVersion.length) {
-            result = -1;
-        } else if(dbVersion.length > tipVersion.length ) {
-            result = 1;
+
+        if(result == 0) {
+            if(dbVersion.length < tipVersion.length) {
+                result = -1;
+            } else if(dbVersion.length > tipVersion.length ) {
+                result = 1;
+            }
         }
         return  result;
     }
 
+    private static String[] getVersionNumbersWithoutZero(String version) {
+        String splittedVersionNums[] = version.split("\\.");
+        return Arrays.stream(splittedVersionNums).filter((v) -> Integer.parseInt(v) != 0).toArray(elem -> new String[elem]);
+    }
+
     public static String getAppdataDirectory () {
-      //  System.out.println(System.getProperty("user.home"));
+        //  System.out.println(System.getProperty("user.home"));
         String os = Settings.os;
         String dbUpdaterFolderPath;
         dbUpdaterFolderPath = Settings.currentDirectory + File.separator + "dbupdater";

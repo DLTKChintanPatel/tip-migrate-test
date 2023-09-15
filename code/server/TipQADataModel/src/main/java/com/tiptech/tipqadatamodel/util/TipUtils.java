@@ -171,4 +171,12 @@ public final class TipUtils {
         if(obj == null) return 0;
         return convertObjectToLong(obj);
     }
+
+    public static Long convertStringToLong(String str) {
+        try {
+            return Long.parseLong(str);
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

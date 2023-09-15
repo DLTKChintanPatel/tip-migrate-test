@@ -2170,6 +2170,7 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
                 if (escNotifyWCA != null && date != null) {
+                    correctObj.setLastEscLoginid("");
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(date, escNotifyWCA, req.getBusinessUnit()));
                 } else {
                     correctObj.setLastEscLoginid("");
