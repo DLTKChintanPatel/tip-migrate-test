@@ -45,7 +45,7 @@ export class TraceableBOMService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params).pipe(
+        return this.angularDataService.getMemoText(params).pipe(
             map(response => response.body)
         )
     }

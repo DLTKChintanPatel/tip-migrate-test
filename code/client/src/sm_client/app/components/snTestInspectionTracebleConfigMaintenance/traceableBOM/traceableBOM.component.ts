@@ -184,8 +184,9 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.currentSelectedUpperHistoryRecord = e.selectedRowsData[0];
+            this.ulHistoryMemoText = "";
+            this.llHistoryMemoText = "";
             if (this.currentSelectedUpperHistoryRecord) {
-                this.ulHistoryMemoText = "";
                 this.ulHistoryCommentsAttachSettings.attachmentGrp = this.currentSelectedUpperHistoryRecord.attachmentGrp;
                 this.loadUlHistoryMemoText();
                 this.loadLowerHistoryData();
@@ -205,10 +206,12 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.llHistoryMemoText = "";
             this.currentSelectedLowerHistoryRecord = e.selectedRowsData[0];
-            this.llHistoryCommentsAttachSettings.attachmentGrp = this.currentSelectedLowerHistoryRecord.attachmentGrp;
-            this.loadLlHistoryMemoText();
+            this.llHistoryMemoText = "";
+            if(this.currentSelectedLowerHistoryRecord) {
+                this.llHistoryCommentsAttachSettings.attachmentGrp = this.currentSelectedLowerHistoryRecord.attachmentGrp;
+                this.loadLlHistoryMemoText();
+            }
         };
 
         gridConfig.stateStoring = this.traceableBOMLowerHistoryGridHelper.initGridStateStoring()
@@ -250,7 +253,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         // crit instruction
         let memoTextReqDto: MemoRequestDTO  = {
             "moduleType":   "SN",
-            "rStatus":      "A",
             "mtsn":         this.currentSelectedUpperHistoryRecord.ulBomMtsn,
             "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit
         };
@@ -277,7 +279,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         // crit instruction
         let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "SN",
-            "rStatus":      "A",
             "mtsn":         this.currentSelectedLowerHistoryRecord.llCustMtsn,
             "businessUnit": this.currentSelectedLowerHistoryRecord.businessUnit
         };
@@ -491,7 +492,8 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             const params = {
                 "ulsn":         this.currentSelectedUpperHistoryRecord.ulsn,
                 "rev":          this.currentSelectedUpperHistoryRecord.ulRev,
-                "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit
+                "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit,
+                "rStatus":      this.currentSelectedUpperHistoryRecord.rstatus
             };
 
             return this.traceableBOMService.getTraceableBOM(params).subscribe(data => {
