@@ -8,4 +8,5 @@ export interface OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
     transactionType?: string;
     transactionMaterialList?: OutboundRecordCreationNonTcmDTO[];
     hostMrpType?: string;
+    lineNumber?: string;
 }
