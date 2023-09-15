@@ -69,8 +69,9 @@ public class DepartmentDAO extends BaseDAO {
     
     public List<GDepartments> getDepartmentList(List<String> businessUnitList, CodeMaintenanceDepartmentListRequestDTO req){
         List<QueryCondition> conditions = new ArrayList<>();
-
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(businessUnitList != null){
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getrStatus()));
 
         if(!StringHelper.isNullorEmpty(req.getDeptCode())){
