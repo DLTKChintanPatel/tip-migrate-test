@@ -51,6 +51,12 @@ public class AgentScheduleExecutor implements Runnable {
     private InterfaceTipQaToDeltekService interfaceTipQaToDeltekService;
 
     @Autowired
+    private InterfaceD365ToTipQaService interfaceD365ToTipQaService;
+
+    @Autowired
+    private InterfaceTipQaToD365Service interfaceTipQaToD365Service;
+
+    @Autowired
     private InterfaceCronsService interfaceCronsService;
     
     @Autowired
@@ -188,6 +194,10 @@ public class AgentScheduleExecutor implements Runnable {
                     processAgent = new AgentETLScheduler(interfaceReportsService, agent, c);
                 } else if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agent.getMrpType())) {
                     processAgent = new AgentETLScheduler(interfaceToTipqaService, agent, c);
+                } else if (EnumTypes.MRP_TYPE.D365.getValue().equals(agent.getMrpType()) && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue())){
+                    processAgent = new AgentETLScheduler(interfaceD365ToTipQaService, agent, c);
+                } else if (EnumTypes.MRP_TYPE.D365.getValue().equals(agent.getMrpType()) && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOD365.getValue())){
+                    processAgent = new AgentETLScheduler(interfaceTipQaToD365Service, agent, c);
                 } else {
                     continue;
                 }

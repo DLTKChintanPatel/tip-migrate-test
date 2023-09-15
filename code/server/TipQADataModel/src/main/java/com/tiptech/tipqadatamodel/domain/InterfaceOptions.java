@@ -37,6 +37,11 @@ public class InterfaceOptions {
     @JsonProperty("TQAToDeltekOptions.Data")
     public QAToDeltekOptions qAToDeltekOptions;
 
+    @JsonProperty("TD365ToQAOptions.Data")
+    public D365ToQAOptions d365ToQAOptions;
+
+    @JsonProperty("TQAToD365Options.Data")
+    public QAToD365Options qaToD365Options;
     public InterfaceOptions() {
     }
     
