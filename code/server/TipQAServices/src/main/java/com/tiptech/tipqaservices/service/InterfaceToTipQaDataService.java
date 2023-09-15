@@ -4914,7 +4914,7 @@ public class InterfaceToTipQaDataService {
                                     gVendor.getSrCategory());
                         }
     
-                        boolean addressChanged = newRecord || checkVendorSiteFieldChange(vendorSites, stgSites);
+                        boolean addressChanged = checkVendorSiteFieldChange(vendorSites, stgSites);
                         boolean updateSrStatChng = modSupStatChng && addressChanged;
                         
                         if (updateSrStatChng) {
@@ -4927,7 +4927,7 @@ public class InterfaceToTipQaDataService {
                             }
                         }
 
-                        if ("T".equals(ASBSC) && addressChanged) {
+                        if ("T".equals(ASBSC) && (newRecord || addressChanged)) {
                             supStatus = "U";
                         }
 
@@ -5006,11 +5006,13 @@ public class InterfaceToTipQaDataService {
                             List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(
                                     stgSites.getvNumber(), stgSites.getBusinessUnit());
                             for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
-                                gVendorByParentNumber.setVStatus(srUnapporovedStatus.getStatusCode());
-                                gVendorByParentNumber.setSupplierStatus(srUnapporovedStatus.getSupplierStatus());
+                                if (updateSrStatChng) {
+                                    gVendorByParentNumber.setVStatus(srUnapporovedStatus.getStatusCode());
+                                    gVendorByParentNumber.setSupplierStatus(srUnapporovedStatus.getSupplierStatus());
+                                }
                                 if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
                                     updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
-                                } else if (updateSrStatChng){
+                                } else if (updateSrStatChng) {
                                     updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
                                 }
                             }
