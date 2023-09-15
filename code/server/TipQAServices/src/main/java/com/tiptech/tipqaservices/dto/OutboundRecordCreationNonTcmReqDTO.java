@@ -16,6 +16,8 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
     private List<OutboundRecordCreationNonTcmDTO> transactionMaterialList;
     private String hostMrpType;
 
+    private String lineNumber;
+
     public String getWorkOrder() {
         return workOrder;
     }
@@ -90,5 +92,13 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
         result = true;
 
         return result;
+    }
+
+    public String getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(String lineNumber) {
+        this.lineNumber = lineNumber;
     }
 }

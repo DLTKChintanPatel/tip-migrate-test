@@ -152,6 +152,9 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.validator.EmailValidator;
@@ -3807,5 +3810,164 @@ public class ValidationService {
         }
 
         return resultPair;
+    }
+
+    public void validateRISpecificCritInput(SaveDeleteRiSpecCritRequestDTO request) throws Exception {
+        if(isNullorEmpty(request.getCritRecord().getCritCode())) {
+            throw new Exception("Criteria code input must be provided.");
+        }
+        if(request.getCritRecord().getCritCode().contains("%")) {
+            throw new Exception("Criteria code input must not have invalid characters - %, ', ~.");
+        }
+        if(isNullorEmpty(request.getBusinessUnit())) {
+            throw new Exception("Business Unit input must be provided.");
+        }
+        if(isNullorEmpty(request.getrStatus())) {
+            throw new Exception("Record Status must be provided. A - Create or update active record, I - delete request");
+        }
+        if(!"I".equals(request.getrStatus())) {
+            if(isNullorEmpty(request.getCritRecord().getPlanCode())) {
+                throw new Exception("Sampling Method must be provided");
+            }
+            if(request.getCritRecord().getPercentQty() == null && (!request.getrStatus().equals("I"))) {
+                throw new Exception("Sampling quantity or Percent value must be provided.");
+            }
+            if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
+                throw new Exception("AQL level must be specified for the given sampling method.");
+            }
+            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+                throw new Exception("Inspection level must be specified for the given sampling method.");
+            }
+            Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
+            if(minDecimalPrecision != null && (minDecimalPrecision < 1 || minDecimalPrecision > 6)) {
+                throw new Exception("Minimum decimal precision value must be between 1 and 6.");
+            }
+            if(request.getCritRecord().getSpecMin() != null && (!validateToleranceCharacteristics(request.getCritRecord().getSpecMin()))) {
+                throw new Exception("Minimum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getNegativeTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getNegativeTolerance()))) {
+                throw new Exception("Negative Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getTarget() != null && (!validateToleranceCharacteristics(request.getCritRecord().getTarget()))) {
+                throw new Exception("Target characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getBilateralTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getBilateralTolerance()))) {
+                throw new Exception("Bilateral tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getSpecMax() != null && (!validateToleranceCharacteristics(request.getCritRecord().getSpecMax()))) {
+                throw new Exception("Maximum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getPositiveTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getPositiveTolerance()))) {
+                throw new Exception("Positive Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+        }
+    }
+
+    public void validateRICommCritInput(SaveDeleteRiCommonCritRequestDTO request) throws Exception {
+        if(isNullorEmpty(request.getCritRecord().getCritCode())) {
+            throw new Exception("Criteria code input must be provided.");
+        }
+        if(request.getCritRecord().getCritCode().contains("%")) {
+            throw new Exception("Criteria code input must not have invalid characters - %, ', ~.");
+        }
+        if(isNullorEmpty(request.getBusinessUnit())) {
+            throw new Exception("Business Unit input must be provided.");
+        }
+        if(isNullorEmpty(request.getrStatus())) {
+            throw new Exception("Record Status must be provided. A - Create or update active record, I - delete request");
+        }
+        if(!"I".equals(request.getrStatus())) {
+            if(isNullorEmpty(request.getCritRecord().getPlanCode())) {
+                throw new Exception("Sampling Method must be provided");
+            }
+            if(request.getCritRecord().getPercentQty() == null && (!request.getrStatus().equals("I"))) {
+                throw new Exception("Sampling quantity or Percent value must be provided.");
+            }
+            if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
+                throw new Exception("AQL level must be specified for the given sampling method.");
+            }
+            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+                throw new Exception("Inspection level must be specified for the given sampling method.");
+            }
+            Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
+            if(minDecimalPrecision != null && (minDecimalPrecision < 1 || minDecimalPrecision > 6)) {
+                throw new Exception("Minimum decimal precision value must be between 1 and 6.");
+            }
+            if(request.getCritRecord().getSpecMin() != null && (!validateToleranceCharacteristics(request.getCritRecord().getSpecMin()))) {
+                throw new Exception("Minimum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getNegativeTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getNegativeTolerance()))) {
+                throw new Exception("Negative Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getTarget() != null && (!validateToleranceCharacteristics(request.getCritRecord().getTarget()))) {
+                throw new Exception("Target characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getBilateralTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getBilateralTolerance()))) {
+                throw new Exception("Bilateral tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getSpecMax() != null && (!validateToleranceCharacteristics(request.getCritRecord().getSpecMax()))) {
+                throw new Exception("Maximum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getCritRecord().getPositiveTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getPositiveTolerance()))) {
+                throw new Exception("Positive Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+        }
+    }
+
+    public void validateIPCommCritInput(SaveIpCommonCriteriaRequestDTO request) throws Exception {
+        if(isNullorEmpty(request.getCritRecord().getCritCode())) {
+            throw new Exception("Criteria code input must be provided.");
+        }
+        if(request.getCritRecord().getCritCode().contains("%")) {
+            throw new Exception("Criteria code input must not have invalid characters - %, ', ~.");
+        }
+        if(isNullorEmpty(request.getrStatus())) {
+            throw new Exception("Record Status must be provided. A - Create or update active record, I - delete request");
+        }
+        if(isNullorEmpty(request.getCritRecord().getPlanCode())) {
+            throw new Exception("Sampling Method must be provided");
+        }
+        if(request.getCritRecord().getPercentQty() == null && (!request.getrStatus().equals("I"))) {
+            throw new Exception("Sampling quantity or Percent value must be provided.");
+        }
+        if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
+            throw new Exception("AQL level must be specified for the given sampling method.");
+        }
+        if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+            throw new Exception("Inspection level must be specified for the given sampling method.");
+        }
+        Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
+        if(minDecimalPrecision != null && (minDecimalPrecision < 1 || minDecimalPrecision > 6)) {
+            throw new Exception("Minimum decimal precision value must be between 1 and 6.");
+        }
+        if(request.getCritRecord().getSpecMin() != null && (!validateToleranceCharacteristics(request.getCritRecord().getSpecMin()))) {
+            throw new Exception("Minimum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+        }
+        if(request.getCritRecord().getNegativeTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getNegativeTolerance()))) {
+            throw new Exception("Negative Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+        }
+        if(request.getCritRecord().getTarget() != null && (!validateToleranceCharacteristics(request.getCritRecord().getTarget()))) {
+            throw new Exception("Target characteristic must have a value between -9999999.999999 & 9999999.999999.");
+        }
+        if(request.getCritRecord().getBilateralTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getBilateralTolerance()))) {
+            throw new Exception("Bilateral tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+        }
+        if(request.getCritRecord().getSpecMax() != null && (!validateToleranceCharacteristics(request.getCritRecord().getSpecMax()))) {
+            throw new Exception("Maximum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+        }
+        if(request.getCritRecord().getPositiveTolerance() != null && (!validateToleranceCharacteristics(request.getCritRecord().getPositiveTolerance()))) {
+            throw new Exception("Positive Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+        }
+    }
+
+    private static boolean validateToleranceCharacteristics(BigDecimal inputVal) {
+        BigDecimal minimumValue = BigDecimal.valueOf(-9999999.999999);
+        BigDecimal maximumValue = BigDecimal.valueOf(9999999.999999);
+        boolean isValidValue=false;
+        if(inputVal != null) {
+            isValidValue = (inputVal.compareTo(minimumValue) >= 0 &&
+                    inputVal.compareTo(maximumValue) <= 0);
+        }
+        return isValidValue;
     }
 }

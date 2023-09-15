@@ -40,6 +40,21 @@ public class StgVendorDAO extends BaseDAO {
 
     @Autowired
     private DateUtils dateUtils;
+    
+    public List<StgVendor> getVendors(String businessUnit, String vNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", vNumber));
+//        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+    
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "vendorId"));
+        
+        return queryList(StgVendor.class, conditions, session);
+    }
 
     public List<StgVendor> getVendors(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();

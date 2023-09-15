@@ -252,6 +252,10 @@ public class GlobalProductSetupService {
         }
         long val = moduleListToLong(modList);
         newSetup.setClientEnabledModules(val);
+
+        if (newSetup.getPasswdMinAge() == null) {
+            newSetup.setPasswdMinAge((byte) 0);
+        }
         
         //Update the revision
         newSetup.setGsetupSn(newRevision);
