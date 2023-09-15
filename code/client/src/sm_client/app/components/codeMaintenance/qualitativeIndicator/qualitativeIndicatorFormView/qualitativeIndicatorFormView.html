@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].QUALITATIVE_CODE}}</label>
+                    <label class="wrap-lablel">{{vari[0].QUALITATIVE_INDICATOR}}</label>
                     <input id='qualitativeIndicatorFormView1' type="text" maxlength="10" [disabled]="isQualityIndicatorFieldDisabled()"
                            class="form-control uppercase" [(ngModel)]="record.qicCode" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].QUALITATIVE_CODE, 'QUALITATIVE_CODE', '3d5fe7dc24f00c3a2aef444cea69df62caab9e1375b620f407e41973f9ca9896:0')" >

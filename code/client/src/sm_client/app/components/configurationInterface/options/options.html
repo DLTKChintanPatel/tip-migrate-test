@@ -1404,6 +1404,61 @@
             </div>
         </div>
     </div>
+    <div class="row" *ngIf="queryData.mrpType == 'D365'">
+        <div class="col-md-12">
+            <div *ngIf="queryData.agentType == 'WorkOrder'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].WORK_ORDER_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-3">
+                            <label attr.title="{{vari[0].WO_ROUTING}}">{{vari[0].WO_ROUTING}}
+                                <input id='mdworouting'
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_ROUTING}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWORouting"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label attr.title="{{vari[0].WO_BOM}}">{{vari[0].WO_BOM}}
+                                <input id='mdwobom'
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_BOM}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWOBOM"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label attr.title="{{vari[0].WO_PICK_LIST}}">{{vari[0].WO_PICK_LIST}}
+                                <input id='mdwopicklist'
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_PICK_LIST}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWorkOrderPickList"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label attr.title="{{vari[0].TRACEABILITY_ASSIGNMENT}}">{{vari[0].TRACEABILITY_ASSIGNMENT}}
+                                <input id='mdtraceabilityassignment'
+                                    type="checkbox"
+                                    attr.title="{{vari[0].TRACEABILITY_ASSIGNMENT}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.TraceabilityAssignment"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
 </div>
 
 
