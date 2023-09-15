@@ -4501,7 +4501,7 @@ public class ShopFloorService {
                                     updateToolUsageForAssetNumber(request, session);
                                     //Update Batch record
                                     logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
-                                    if (request.getCompletionQty() > 0) {
+                                    if (request.getCompletionQty() > 0 || isStepReversedEarlier) {
                                         batchRecord.setStatus("C");
                                     }
                                     batchRecord.setWhoModified(userInfo.getLoginId());
