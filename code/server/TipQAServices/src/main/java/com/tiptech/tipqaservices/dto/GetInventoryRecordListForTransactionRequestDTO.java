@@ -9,6 +9,8 @@ public class GetInventoryRecordListForTransactionRequestDTO extends BaseRequestD
     
     private List<GetInventoryRecordForTransactionOutRequestDTO> recordsToFetchInventoryList;
     private String transactionType;
+
+    private String loginId;
     
     public GetInventoryRecordListForTransactionRequestDTO() {
     }
@@ -27,5 +29,13 @@ public class GetInventoryRecordListForTransactionRequestDTO extends BaseRequestD
 
     public void setRecordsToFetchInventoryList(List<GetInventoryRecordForTransactionOutRequestDTO> recordsToFetchInventoryList) {
         this.recordsToFetchInventoryList = recordsToFetchInventoryList;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 }
