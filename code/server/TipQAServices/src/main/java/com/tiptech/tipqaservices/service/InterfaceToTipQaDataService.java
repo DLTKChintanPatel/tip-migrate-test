@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
@@ -69,6 +70,7 @@ import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
@@ -258,6 +260,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private ConfigurationService configurationService;
 
     private String errorSeparator = "___";
 
@@ -654,17 +659,26 @@ public class InterfaceToTipQaDataService {
         }
         return false;
     }
-
+    
     private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode) throws Exception {
+        updateSrStateChange(sites, newRecord, siteCode, null);
+    }
+
+    private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode, SrValidStatus srValidStatus) throws Exception {
         SrStatChange srStatChange = new SrStatChange();
         srStatChange.setSiteCode(siteCode);
-        srStatChange.setNewStatus("U");
-        srStatChange.setSupplierStatus("U");
+        if (isNull(srValidStatus)) {
+            srStatChange.setNewStatus("U");
+            srStatChange.setSupplierStatus("U");
+        } else {
+            srStatChange.setNewStatus(srValidStatus.getStatusCode());
+            srStatChange.setSupplierStatus(srValidStatus.getSupplierStatus());
+        }
         srStatChange.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         srStatChange.setVNumber(sites.getvNumber());
         srStatChange.setCDatetime(dateUtils.getDateTime());
         srStatChange.setBusinessUnit(sites.getBusinessUnit());
-        srStatChange.setCReason(newRecord ? "New Vendor / Site" : "'Vendor Address Change");
+        srStatChange.setCReason(newRecord ? "New Vendor / Site" : "Vendor Address Change");
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(srStatChange.getVNumber(), srStatChange.getBusinessUnit());
         try {
             supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange, latestSupplierRevision);
@@ -674,16 +688,26 @@ public class InterfaceToTipQaDataService {
     }
 
     //private String getHostStatusDesc()
-
-    private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) throws Exception {
+    
+    private void updateHostVendorStatus(GVendor gVendor, String siteCode, String masterBusinessUnit) throws Exception {
+        updateHostVendorStatus(gVendor, siteCode, masterBusinessUnit, null);
+    }
+    
+    private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit, SrValidStatus srValidStatus) throws Exception {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         ZNextId zNextIdGHostVendorStatus = itemDAO.getNext("G_HOST_VENDOR_STATUS", gVendor.getBusinessUnit(),
                 "TRANS_ID");
         gHostVendorStatus.setTransId(zNextIdGHostVendorStatus.getNextId());
         gHostVendorStatus.setVNumber(gVendor.getVNumber());
         gHostVendorStatus.setSiteCode(SiteCode);
-        gHostVendorStatus.setVStatus("U");
-        gHostVendorStatus.setSupplierStatus("U");
+        if (isNull(srValidStatus)) {
+            gHostVendorStatus.setVStatus("U");
+            gHostVendorStatus.setSupplierStatus("U");
+        } else {
+            gHostVendorStatus.setVStatus(srValidStatus.getStatusCode());
+            gHostVendorStatus.setSupplierStatus(srValidStatus.getSupplierStatus());
+        }
+        
         gHostVendorStatus.setCReason("Vendor Address Change");
         gHostVendorStatus.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         gHostVendorStatus.setTranstat("R");
@@ -4861,11 +4885,14 @@ public class InterfaceToTipQaDataService {
                 try {
                     List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                     Map<String, Boolean> siteCodeExistForSupplier = new HashMap<>();
+                    boolean modSupStatChng = "T".equals(gBusinessUnit.getModSupStatChng());
+                    SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
+                    
                     for (StgVendorSites stgSites : stgVendorSites) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
                         }
-                        uniqueIdentifier = "VendorSites record: " + stgSites.getvNumber();
+                        uniqueIdentifier = "VendorSites record: " + stgSites.getvNumber() + " - " + stgSites.getSiteCode();
                         String errorMessage = null;
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
 
@@ -4886,8 +4913,21 @@ public class InterfaceToTipQaDataService {
                             updateChildVendorsSites(businessUnit, vendorSites.getVNumber(), stgSites.getSiteCode(),
                                     gVendor.getSrCategory());
                         }
+    
+                        boolean addressChanged = newRecord || checkVendorSiteFieldChange(vendorSites, stgSites);
+                        boolean updateSrStatChng = modSupStatChng && addressChanged;
+                        
+                        if (updateSrStatChng) {
+                            if (isNull(srUnapporovedStatus)) {
+                                handleMissingUnapprovedVendorStatusError(stgSites, uniqueIdentifier, agentInfo, interfaceAgentLogDTO, logId, logs);
+                                continue;
+                            } else if (!gVendor.getVStatus().equals(srUnapporovedStatus.getStatusCode())) {
+                                gVendor.setVStatus(srUnapporovedStatus.getStatusCode());
+                                gVendor.setSupplierStatus(srUnapporovedStatus.getSupplierStatus());
+                            }
+                        }
 
-                        if ("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites, stgSites))) {
+                        if ("T".equals(ASBSC) && addressChanged) {
                             supStatus = "U";
                         }
 
@@ -4897,11 +4937,9 @@ public class InterfaceToTipQaDataService {
                                 gVendor.setVStatus("U");
                                 gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
                             }
-                            String siteCode = "T".equals(
-                                    ASBSC) ? stgSites.getSiteCode() :
-                                    gBusinessUnit.getDefaultSiteCode();
-                            updateSrStateChange(stgSites, newRecord, siteCode);
-                            updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
+                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                        } else if (updateSrStatChng){
+                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
                         }
                         vendorSites.setRStatus("A");
                         if ("D".equals(stgSites.getTransType())) {
@@ -4968,13 +5006,12 @@ public class InterfaceToTipQaDataService {
                             List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(
                                     stgSites.getvNumber(), stgSites.getBusinessUnit());
                             for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
+                                gVendorByParentNumber.setVStatus(srUnapporovedStatus.getStatusCode());
+                                gVendorByParentNumber.setSupplierStatus(srUnapporovedStatus.getSupplierStatus());
                                 if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
-                                    String siteCode = "T".equals(
-                                            ASBSC) ? stgSites.getSiteCode() :
-                                            gBusinessUnit.getDefaultSiteCode();
-                                    updateSrStateChange(stgSites, newRecord, siteCode);
-                                    updateHostVendorStatus(gVendorByParentNumber, siteCode,
-                                            gBusinessUnit.getParentBu());
+                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                                } else if (updateSrStatChng){
+                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
                                 }
                             }
                         } catch (Exception ex) {
@@ -4994,6 +5031,59 @@ public class InterfaceToTipQaDataService {
         }
 
         return response;
+    }
+    
+    private void handleMissingUnapprovedVendorStatusError(StgVendorSites stgSites, String uniqueIdentifier,
+                                                          AgentInfoDTO agentInfo, InterfaceAgentLogDTO interfaceAgentLogDTO,
+                                                          long logId, List<AgentLogDTO> logs) throws Exception {
+        String msg = "Could not update Supplier Status to unapproved due to a recent address change. " +
+                             "Please ensure you have at least one Unapproved Status code available and reprocess this record.";
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                msg, logs);
+        stgSites.setrStatus("E");
+        ErrorHandler.handleError(ErrorHandler.getStat(false), msg, stgSites);
+        interfaceAgentNotificationService.handleAgentNotifications(stgSites, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
+    
+        List<StgVendor> stgVendors = stgVendorDAO.getVendors(agentInfo.getBusinessUnit(), stgSites.getvNumber());
+        StgVendor stgVendor = stgVendors.get(0);
+    
+        stgVendor.setrStatus("E");
+        ErrorHandler.setStgTableError(EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED, stgVendor);
+        interfaceAgentNotificationService.handleAgentNotifications(stgVendor, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
+    }
+    
+    private SrValidStatus getUnapprovedVendorStatusForAddressChangedVendorSite(String businessUnit) {
+        SrValidStatus srValidStatus = null;
+        CodeRequestDTO req = new CodeRequestDTO();
+        req.setBusinessUnit(businessUnit);
+        req.setStatusCodeType(EnumTypes.STATUS_CODE_TYPE.SUPPLIER);
+        req.setAppliesToSupplier("T");
+        req.setRStatus("A");
+        req.setMrp("U");
+    
+        SupplierStatusCodesListResponseDTO supplierStatusResponse = configurationService.getSupplierStatusList(req);
+    
+        List<SrValidStatus> srValidStatusList = supplierStatusResponse.getSupplierStatusCodes();
+        if (!isNull(srValidStatusList) && srValidStatusList.size() > 0) {
+            srValidStatus = srValidStatusList.get(0);
+        }
+        
+        return srValidStatus;
+    }
+    
+    private void updateVendorSiteChanges(StgVendorSites stgSites, GVendor gVendor, GBusinessUnit gBusinessUnit,
+                                          String ASBSC, boolean newRecord, boolean updatesrStatChng) throws Exception {
+        if (updatesrStatChng) {
+            gVendorDAO.updateSmRecord(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
+        }
+        
+        String siteCode = "T".equals(
+                ASBSC) ? stgSites.getSiteCode() :
+                                  gBusinessUnit.getDefaultSiteCode();
+        updateSrStateChange(stgSites, newRecord, siteCode);
+        updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
     }
 
     public <S extends StgCommon, G extends Identifiable> void processAgent(String businessUnit, AgentInfoDTO agentInfo,
