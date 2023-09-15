@@ -7,6 +7,7 @@ import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { CodeMaintenanceDepartmentListRequestDTO } from '../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -57,6 +58,10 @@ export class DocumentViewerQueryService {
           },
       ];
       return columns;
+  }
+
+  getDepartmentNumberList(params: CodeMaintenanceDepartmentListRequestDTO){
+    return this.angularDataService.getDepartmentListForCodeMaintenance(params).pipe(map(result => result.body));
   }
 
 }
