@@ -92,6 +92,7 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseRequestDTO  {
         this.useHistory = useHistory;
     }
 
+    private boolean isFromApi;
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
@@ -118,5 +119,13 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseRequestDTO  {
 
     public CustomElementCreateRequestDTO getCustomElement() {
         return customElement;
+    }
+
+    public boolean getIsFromApi() {
+        return isFromApi;
+    }
+
+    public void setIsFromApi(boolean isFromApi) {
+        this.isFromApi = isFromApi;
     }
 }
