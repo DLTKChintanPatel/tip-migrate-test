@@ -18,7 +18,7 @@ export class QualitativeIndicatorListService {
                 "allowEditing":         false,
                 "alignment":            'center',
                 "dataField":            'qicCode',
-                "caption":              lang['QUALITATIVE_CODE']
+                "caption":              lang['QUALITATIVE_INDICATOR']
             },
             {
 				"id":	'qualitativeIndicatorListGrid2',
