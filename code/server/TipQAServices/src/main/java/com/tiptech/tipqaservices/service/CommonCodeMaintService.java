@@ -3114,12 +3114,13 @@ public class CommonCodeMaintService {
     public CodeMaintenanceDepartmentListResponseDTO getDepartmentList(CodeMaintenanceDepartmentListRequestDTO request) {
         CodeMaintenanceDepartmentListResponseDTO response = new CodeMaintenanceDepartmentListResponseDTO();
         List<String> businessUnitList = null;
-        if(request.isIncludeChild()) {
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(request.getBusinessUnit())) {
+            if (request.isIncludeChild()) {
+                businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            } else {
+                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            }
         }
-
         List<GDepartments> departmentList = departmentDAO.getDepartmentList(businessUnitList, request);
         response.setDepartmentList(departmentList);
 
