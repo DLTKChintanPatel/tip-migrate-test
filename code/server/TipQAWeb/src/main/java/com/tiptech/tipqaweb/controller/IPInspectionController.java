@@ -199,9 +199,10 @@ public class IPInspectionController {
         String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121", "RIfrmRIInspect2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    response = inspectionService.getIPInspectDetail(req);
+                if (req == null) {
+                    throw new IllegalStateException("IPInspectDetailRequestDTO is missing");
                 }
+                response = inspectionService.getIPInspectDetail(req);
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }

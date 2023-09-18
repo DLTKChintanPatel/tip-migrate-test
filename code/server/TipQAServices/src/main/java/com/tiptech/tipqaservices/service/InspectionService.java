@@ -525,7 +525,13 @@ public class InspectionService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
 
         if(req.getIpRecordPk() == null || req.getIpRecordPk() == 0){
-            IpRecord rec = inspectionDAO.getIpRecord( req.getBusinessunit(), req.getIpsn() );
+            if (req.getIpsn() == null || req.getIpsn() == 0) {
+                logger.error("Both ipRecordPk and ipsn missing");
+                response.setMessage("Both ipRecordPk and ipsn missing");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            IpRecord rec = inspectionDAO.getIpRecord( req.getBusinessUnit(), req.getIpsn() );
             req.setIpRecordPk(rec.getIpRecordPk());
         }
 
@@ -6991,7 +6997,7 @@ public class InspectionService {
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInProcessInspectionReport" + File.separator + "IPInProcessInspectionReport.jasper";
         IPInspectDetailRequestDTO request = new IPInspectDetailRequestDTO();
         request.setIpsn(ipsn);
-        request.setBusinessunit(businessUnit);
+        request.setBusinessUnit(businessUnit);
         request.setLockRecord(false);
         response = this.fillRiReport(compiledReportFilePath, request, attachmentList);
         return response;
@@ -7109,7 +7115,7 @@ public class InspectionService {
                 IPInspectDetailRequestDTO ipInspectReq = new IPInspectDetailRequestDTO();
                 ipInspectReq.setIpsn(request.getIpsnList().get(i));
                 ipInspectReq.setIpRecordPk(request.getIpRecordPkList().get(i));
-                ipInspectReq.setBusinessunit(request.getBusinessUnit());
+                ipInspectReq.setBusinessUnit(request.getBusinessUnit());
                 ipInspectReq.setLockRecord(false);
                 try {
                     ipResponseList.add(getIPInspectDetail(ipInspectReq));
