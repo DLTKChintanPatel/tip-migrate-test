@@ -200,7 +200,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     ngOnInit(): void {
         super.onInit();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.domain.ipsn = this.stateParams.ipsn != null ? this.stateParams.ipsn : null;
+        this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         
         this.domain.inspectDetails.ipRec = {};
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
@@ -296,7 +297,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     getData () {
-        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
+        const canPoupulateData = (
+            (this.domain.ipsn != null || (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk))
+            && !this.domain.getIsStateFromIpUIConfig()
+        );
+        if (canPoupulateData) {
             var self = this;
             // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
             //     this.loadUiLayout(self);
@@ -304,7 +309,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
             this.getInspectionData().then(data => {
                 $log.info("getData: ", data);
-
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
                         this.loadUiLayOutAandSetEnumTypes();

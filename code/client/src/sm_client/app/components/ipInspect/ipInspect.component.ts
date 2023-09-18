@@ -2640,6 +2640,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 {}
             );
             this.domain.stateToReturn = null;
+            this.domain.ipsn = null;
+            this.domain.ipSelectRow = null;
         }
     }
 }
