@@ -46,8 +46,8 @@
                 <div class="has-feedback">
                     <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
                     <select id='documentViewerQueryDropdown2' *ngIf="!userData" [(ngModel)]="domain.queryData.departmentNumber" name="departmentNumber" class="form-control current-query">
-                        <option *ngFor="let temp of domain.departmentNumbers" [value]="temp.deptNumber">
-                            {{temp.deptNumber}}
+                        <option *ngFor="let temp of domain.departmentNumbersBu" [value]="temp.deptNumber">
+                            {{temp.name}}
                         </option>
                     </select>
                     <input id='documentViewerQuery7' *ngIf="userData" class="form-control input-sm" [(ngModel)]="domain.queryData.departmentNumber" name="departmentNumber" maxlength="20" capitalize="true">

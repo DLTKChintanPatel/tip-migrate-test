@@ -582,6 +582,14 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     if(data.departmentList){
                         this.domain.departmentNumbers = data.departmentList.filter(row => row.appliesToDmViewer === "T");
                     }  
+                    if(this.domain.departmentNumbers){
+                        this.domain.departmentNumbersBu = lodash.map(this.domain.departmentNumbers, (row) => {
+                            return {
+                                "deptNumber" : row.deptNumber,
+                                "name": row.deptNumber + " - " + row.businessUnit
+                            };
+                        });
+                    }
                 }
             });
         }
