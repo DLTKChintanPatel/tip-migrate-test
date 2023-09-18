@@ -470,40 +470,42 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList?: any) {
         for (let i = 0; i < elementIdList.length; i++) {
-            this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
-                if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
-                    switch (this.lookUpUIElementById.get(key).elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
-                            this.customElementData[elementIdList[i]] = '';
-                            break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
-
-                            this.customElementData[elementIdList[i]] = "";
-                            if (this.lookUpUIElementById.get(key).attachmentSettings) {
-                                this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
-                            }
-                            break;
-                        case 'number':
-                            this.customElementData[elementIdList[i]] = "";
-                            break;
-                        case 'date':
-                        case 'datetime':
-                            this.customElementData[elementIdList[i]] = "";
-                            break;
-                        case 'timeControlled':
-                            this.customElementData[elementIdList[i]] = "";
-                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
-                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
-                            break;
-                        default:
-                            break;
+            if(this.lookUpUIElementById) {
+                this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
+                    if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
+                        switch (this.lookUpUIElementById.get(key).elementType) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[elementIdList[i]] = '';
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+    
+                                this.customElementData[elementIdList[i]] = "";
+                                if (this.lookUpUIElementById.get(key).attachmentSettings) {
+                                    this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[elementIdList[i]] = "";
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[elementIdList[i]] = "";
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[elementIdList[i]] = "";
+                                this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                                this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                                break;
+                            default:
+                                break;
+                        }
                     }
-                }
-            });
+                });
+            }
         }
     }
 
@@ -515,67 +517,69 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 if (caLetter && caLetter != dataFromDb[i].caLetter) {
                     continue;
                 }
-                this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
-                    if (dataFromDb[i].elementId == value.elementId) {
-                        switch (value.elementType) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
-                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
-                                break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':  
-                                if ( dataFromDb[i].textMtsn ) {
-                                    if (validationOnly) {
-                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                if(this.lookUpUIElementById) {
+                    this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
+                        if (dataFromDb[i].elementId == value.elementId) {
+                            switch (value.elementType) {
+                                case 'input':
+                                case 'checkbox':
+                                case 'dropdown':
+                                case 'radiogroup':
+                                    customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                    break;
+                                case 'textarea':
+                                case 'attachmentbarWithTextarea':  
+                                    if ( dataFromDb[i].textMtsn ) {
+                                        if (validationOnly) {
+                                            customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                        } else {
+                                            if (isfromOtherModule) {
+                                                this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn, moduleName).then( data => {
+                                                    value.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
+                                                    customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                });
+                                            } else {
+                                                this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
+                                                    customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                    value.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
+                                                });
+                                            }
+                                        }
                                     } else {
-                                        if (isfromOtherModule) {
-                                            this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn, moduleName).then( data => {
-                                                value.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
-                                                customElementData[ dataFromDb[i].elementId ] = data.text;
-                                            });
-                                        } else {
-                                            this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
-                                                customElementData[ dataFromDb[i].elementId ] = data.text;
-                                                value.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
-                                            });
+                                        customElementData[ dataFromDb[i].elementId ] = "";
+                                    }
+                                    if ( dataFromDb[i].attachmentGrp ) {
+                                        if ( !validationOnly ) {
+                                            if (isfromOtherModule) {
+                                                this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                    "CA", this.userData.businessUnit).then(data => {
+                                                        value.attachmentSettings.attachmentGrp = data;
+                                                });
+                                            } else {
+                                                value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                            }
                                         }
                                     }
-                                } else {
-                                    customElementData[ dataFromDb[i].elementId ] = "";
-                                }
-                                if ( dataFromDb[i].attachmentGrp ) {
-                                    if ( !validationOnly ) {
-                                        if (isfromOtherModule) {
-                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
-                                                "CA", this.userData.businessUnit).then(data => {
-                                                    value.attachmentSettings.attachmentGrp = data;
-                                            });
-                                        } else {
-                                            value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
-                                        }
-                                    }
-                                }
-                                break;
-                            case 'number':
-                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
-                                break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
-                                customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
-                                break;
-                            case 'timeControlled':
-                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
-                                customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
-                                break;
-                            default:
-                                break;
+                                    break;
+                                case 'number':
+                                    customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                    break;
+                                case 'date':
+                                case 'datetime':
+                                case 'datetimewithstamp':
+                                    customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
+                                    break;
+                                case 'timeControlled':
+                                    customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                    customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
+                                    customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
+                                    break;
+                                default:
+                                    break;
+                            }
                         }
-                    }
-                });
+                    });
+                }
             }
         }
 
@@ -829,7 +833,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.tipUiDataModifiedAttachment.bind(this);
         }
         return elementToView;
     }
@@ -1009,7 +1013,12 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         };
     }
 
-    tipUiDataModified(attachmentGrp: number, element: TipQaUiElement) {
+    tipUiDataModified() {
+        // separate method because dataModified expect a boolean as first param and current tipui will always send an event in that place
+        this.dataModified();
+    }
+
+    tipUiDataModifiedAttachment(attachmentGrp: number, element: TipQaUiElement) {
         // separate method because dataModified expect a boolean as first param and current tipui will always send an event in that place
         element.attachmentSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
