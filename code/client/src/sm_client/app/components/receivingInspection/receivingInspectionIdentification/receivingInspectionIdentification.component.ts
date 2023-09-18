@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { StateParams } from "@uirouter/core";
 
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
@@ -144,6 +145,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
+    stateParams: StateParams;
+
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
         public riParametersDomain: RiParametersDomain) {
@@ -157,6 +160,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     ngOnInit(): void {
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         this.parentScope = this;
         this.isFromRiUIConfig = false;
         this.findFormLoaded = {};

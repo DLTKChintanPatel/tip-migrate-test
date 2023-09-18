@@ -4,6 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { StateParams } from "@uirouter/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -187,6 +188,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             element.handleAdminUIPaneOpenClose('ipInspectIdentParentId', false);
         }
     }
+    stateParams: StateParams;
+
     constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
        super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
         this.name = "ipInspectIdent";
@@ -196,6 +199,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        
         this.domain.inspectDetails.ipRec = {};
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
 

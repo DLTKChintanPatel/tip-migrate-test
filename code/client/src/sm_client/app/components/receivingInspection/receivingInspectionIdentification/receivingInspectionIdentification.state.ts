@@ -5,5 +5,9 @@ import { ReceivingInspectionIdentification } from "./receivingInspectionIdentifi
 export const ReceivingInspectionIdentificationState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
     name: "app.receivinginspection.receivinginspectionidentification",
     url: "/receivinginspectionidentification",
-    component: ReceivingInspectionIdentification
+    component: ReceivingInspectionIdentification,
+    params: {
+        "risn": null,
+        "stateToReturn": null,
+    }
 };
