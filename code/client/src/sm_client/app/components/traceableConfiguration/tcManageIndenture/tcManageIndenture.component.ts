@@ -24,7 +24,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { IconClickEvent, NodeClickEvent, TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ToolbarItemComponent } from 'devextreme/common';
 import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
 import { TraceableIndenturedTreeView } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedTreeView.model';
@@ -663,33 +663,16 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     filterTreeViewForTracebaleItems(): void {
-        let traceableItemsOnlyFilter: any = null;
-        if (this.traceableItemsOnly) {
-            traceableItemsOnlyFilter = [
-                [ "traceByDateCode", true ],
-                "or",
-                [ "traceByHeatCode", true ],
-                "or",
-                [ "traceByLotCode", true ],
-                "or",
-                [ "traceByReceiverNumber", true ],
-                "or",
-                [ "traceBySerialNumber", true ],
-                "or",
-                [ "traceByShelfLife", true ],
-                "or",
-                [ "traceByTraceCode", true ],
-                "or",
-                [ "traceByUid", true ],
-                "or",
-                [ "traceByWorkOrder", true ]
-            ];
-        }
+        let self = this;
         let treeList: dxTreeList = this.treeListComponent.getTreeListInstance();
         treeList.clearFilter();
-        if (traceableItemsOnlyFilter) {
-            treeList.filter(traceableItemsOnlyFilter);
-        }
+        treeList.filter((item: TcIndentureGridDTO) => {
+            if (self.traceableItemsOnly) {
+                return (self.showNc == "show" && !isNullOrUndefined(item.ncnumber));
+            } else {
+                return (self.showNc == "show" || !item.ncnumber);
+            }
+        });
     }
 
     doesUserHaveSfeLicense(): boolean {
