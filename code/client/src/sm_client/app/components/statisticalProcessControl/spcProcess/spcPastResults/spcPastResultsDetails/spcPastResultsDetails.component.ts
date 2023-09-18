@@ -7,7 +7,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
-import { showModal } from '../../../../../utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
 import BaseComponentController from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -1192,6 +1192,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         console.warn("MOAZ navigateToLinkedDocument");
         console.warn("spcSubgroupDTO=", spcSubgroupDTO);
+        hideModal("#xbarSubgroupInfo");
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
                 this.uiRouter.stateService.go(
