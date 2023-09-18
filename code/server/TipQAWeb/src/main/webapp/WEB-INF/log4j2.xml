@@ -820,11 +820,11 @@
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.UserInfo" level="ERROR">
+        <Logger name="com.tiptech.tipqaservices.service.UserInfo" level="DEBUG">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.UserService" level="ERROR">
+        <Logger name="com.tiptech.tipqaservices.service.UserService" level="DEBUG">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
 
