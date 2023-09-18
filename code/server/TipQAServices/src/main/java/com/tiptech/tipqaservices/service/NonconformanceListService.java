@@ -3,6 +3,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
@@ -12,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -27,6 +29,7 @@ import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -85,6 +88,12 @@ public class NonconformanceListService {
 
     @Autowired
     private QueryDAO queryDAO;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private NcTypeDAO ncTypeDAO;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -1077,7 +1086,18 @@ public class NonconformanceListService {
         while (max > 0 && ncRecords.size() > max) {
             ncRecords.remove(max);
         }
-
+        ncRecords.forEach(ncRecord -> {
+            try {
+                RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(ncRecord.getNcsn(),
+                        "NC", userInfo.getLoginId(), userInfo.getBusinessUnit(), false);
+                ncRecord.setLockedBy(recordLockStatus.getLockedBy());
+                NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                ncRecord.setAppliesToMassProcess(ncTypeObj.getAppliesToMassProcess());
+                ncRecord.setAppliesToMassReverse(ncTypeObj.getAppliesToMassReverse());
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
         response.setNcList(ncRecords); 
         logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
         
