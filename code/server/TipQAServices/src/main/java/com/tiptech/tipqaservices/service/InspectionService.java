@@ -2694,7 +2694,7 @@ public class InspectionService {
                 throw new IllegalArgumentException( message.toString() );
             }
         } else {
-            criteriaDTOList = removeDuplicates( criteriaDTOList );
+//            criteriaDTOList = removeDuplicates( criteriaDTOList );
             criteriaDTOList = sortCriteria( criteriaDTOList );
         }
 
@@ -2928,7 +2928,7 @@ public class InspectionService {
                     inspectionResponseDTO.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
                 }
             } else {
-                criteriaDTOList = removeDuplicates( criteriaDTOList );
+//                criteriaDTOList = removeDuplicates( criteriaDTOList );
                 criteriaDTOList = sortCriteria( criteriaDTOList );
             }
 
@@ -3259,6 +3259,8 @@ public class InspectionService {
             sb.append( inspectionCriteriaDTO.getCritCode() );
             sb.append( "-" );
             sb.append( inspectionCriteriaDTO.getBusinessUnit() );
+            sb.append( "-" );
+            sb.append( inspectionCriteriaDTO.getCritType() );
             criteriaMap.put( sb.toString(), inspectionCriteriaDTO );
         }
         List<InspectionCriteriaDTO> cleanList = new ArrayList( criteriaMap.values() );
@@ -4317,15 +4319,15 @@ public class InspectionService {
             }
         }
 
-        List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
-
-        for(IpResult result : ipResultList) {
-            if(result.getCritCode().equals(crit.getCritCode()) && result.getCritSn() == 0L && result.getCritType().equals("I")) {
-                response.setMessage("DUPLICATE_COMMON_CRITERIA");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return response;
-            }
-        }
+//        List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
+//
+//        for(IpResult result : ipResultList) {
+//            if(result.getCritCode().equals(crit.getCritCode()) && result.getCritSn() == 0L && result.getCritType().equals("I")) {
+//                response.setMessage("DUPLICATE_COMMON_CRITERIA");
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                return response;
+//            }
+//        }
 
         IpResult ipResult = new IpResult();
         copyProperties( crit, ipResult );
@@ -7496,7 +7498,7 @@ public class InspectionService {
                         gWorkOrderOperationSteps.setOperationStatus("C");
                         isOpStepCompleting = true;
                         opStepForEmailSending = shopFloorService.checkAndGetOpStepForCallBoardIncrement(gWorkOrderOperationSteps.getWorkOrder(),
-                                gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
+                                gWorkOrderOperationSteps.getBusinessUnit(),
                                 gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                                 gWorkOrderOperationSteps.getStepOrderSub(), true);
                         dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
