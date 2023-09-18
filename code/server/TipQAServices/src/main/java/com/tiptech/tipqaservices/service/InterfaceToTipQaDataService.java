@@ -4563,7 +4563,7 @@ public class InterfaceToTipQaDataService {
 
                         // Send Email for Inspection Operation Step
                         GWorkOrderOperationSteps nextOpStep = shopFloorService.checkAndGetOpStepForCallBoardIncrement(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
-                                woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
+                                woOpStep.getOperationCode(), woOpStep.getStepOrder(),
                                 woOpStep.getStepOrderSub(), true);
 
                         dashboardService.decreaseCallBoardCount(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),

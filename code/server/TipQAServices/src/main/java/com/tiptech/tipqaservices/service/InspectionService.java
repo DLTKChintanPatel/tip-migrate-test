@@ -7496,7 +7496,7 @@ public class InspectionService {
                         gWorkOrderOperationSteps.setOperationStatus("C");
                         isOpStepCompleting = true;
                         opStepForEmailSending = shopFloorService.checkAndGetOpStepForCallBoardIncrement(gWorkOrderOperationSteps.getWorkOrder(),
-                                gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
+                                gWorkOrderOperationSteps.getBusinessUnit(),
                                 gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                                 gWorkOrderOperationSteps.getStepOrderSub(), true);
                         dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
