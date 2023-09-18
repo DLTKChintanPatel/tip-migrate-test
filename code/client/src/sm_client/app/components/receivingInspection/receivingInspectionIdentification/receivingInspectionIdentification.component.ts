@@ -162,17 +162,20 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     ngOnInit(): void {
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        if (this.stateParams.risn != null) {
+            this.domain.currentSelectedRI.risn = this.stateParams.risn;
+        }
         this.parentScope = this;
         this.isFromRiUIConfig = false;
         this.findFormLoaded = {};
         this.savedManufacturer = null;
         this.state = this.tipSharedService.stateInfoService.stateInfo.currentState;
-        
+
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
-
+        
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         
 
