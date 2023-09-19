@@ -40,6 +40,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     parentDmNumber: number = 0;
     supplierRestrictionObj: SupplierRestrictionObj;
     businessUnitList: BusinessUnitDTO[];
+    departmentNumbersBu: any[];
 
     constructor () {
         super();
@@ -62,6 +63,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     clear(unAuthorized: boolean = false) {
         this.dmTypes = [];
         this.departmentNumbers = [];
+        this.departmentNumbersBu = [];
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;

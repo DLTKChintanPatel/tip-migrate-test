@@ -88,6 +88,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     loginIdFindFormClickIndex: number;
     rowIndexForTaskCodeFindForm: number;
     thisContext: CmTaskPlanComponent = this;
+    navigatingBackToProcessing: boolean;
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     dmTaskCodeFindForm = new LazyLoadedChildHelper<DmTaskCodeFindFormComponent>();
@@ -161,7 +162,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         
 
         if (this.gridCanEdit && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
-            this.lockCm(this.cmRecord.cmsn);
+            if (!this.navigatingBackToProcessing) {
+                this.lockCm(this.cmRecord.cmsn);
+            }
             this.subscribeCmRecord();
         }
 
@@ -951,6 +954,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     navBackToCmProcessing(): void {
+        this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {
             this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
         });
@@ -1237,6 +1241,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                     return false;
                 }
+                this.unlockCm(this.cmRecord?.cmsn);
                 break;
             case "unloadHandler":
             case "tip:logout":
