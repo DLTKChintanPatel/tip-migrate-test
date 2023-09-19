@@ -355,6 +355,7 @@ public class UserService {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
                     userLoginResponseDTO.setMessage("Invalid login id or password");
+                    logger.debug("Invalid login id or password");
                     businessUnitDAO.setLoginSuccess(loginId, false);
                     return userLoginResponseDTO;
                 }
@@ -687,6 +688,7 @@ public class UserService {
         if(acIds == null) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id");
+            logger.debug("Invalid login id");
             return userLoginResponseDTO;
         }
 
@@ -1024,7 +1026,7 @@ public class UserService {
                 //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }
-            if(strPwErrorMessage == null && (!StringHelper.isNullorEmpty(acIds.getPasswd()) && (acIds.getChgPwNextLogin() == null || "F".equals(acIds.getChgPwNextLogin()))) && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
+            if(strPwErrorMessage == null && (!StringHelper.isNullorEmpty(acIds.getPasswd()) && (acIds.getChgPwNextLogin() == null || "F".equals(acIds.getChgPwNextLogin()))) && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
                 Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
                     Date today = dateUtils.getCurrentUTCDate();

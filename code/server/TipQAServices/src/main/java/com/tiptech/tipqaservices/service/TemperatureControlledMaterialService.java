@@ -219,8 +219,14 @@ public class TemperatureControlledMaterialService {
         buList.add(req.getBusinessUnit());
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
+        TcmPwadmin pwadmin  = null;
         GetInventoryRecordListForTransactionResponseDTO response = new GetInventoryRecordListForTransactionResponseDTO();
-        TcmPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TcmPwadmin.class);
+        if (userInfo == null || userInfo.getSecurityGroups() == null) {
+            pwadmin = securityDAO.getPwadmin(getSecurityGroups(req.getLoginId(), req.getBusinessUnit()), req.getBusinessUnit(), TcmPwadmin.class);
+        } else {
+            pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TcmPwadmin.class);
+        }
+
         GWorkOrders workOrder = null;
         if ("WorkOrder".equals(req.getTransactionType())) {
             for(GetInventoryRecordForTransactionOutRequestDTO record: req.getRecordsToFetchInventoryList()) {
@@ -616,7 +622,12 @@ public class TemperatureControlledMaterialService {
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
         GetInventoryRecordListForTransactionResponseDTO response = new GetInventoryRecordListForTransactionResponseDTO();
-        TcmPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TcmPwadmin.class);
+        TcmPwadmin pwadmin = null;
+        if (userInfo == null || userInfo.getSecurityGroups() == null) {
+            pwadmin = securityDAO.getPwadmin(getSecurityGroups(req.getLoginId(), req.getBusinessUnit()), req.getBusinessUnit(), TcmPwadmin.class);
+        } else {
+            pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TcmPwadmin.class);
+        }
         GWorkOrders workOrder = null;
         if ("WorkOrder".equals(req.getTransactionType())) {
             for(GetInventoryRecordForTransactionOutRequestDTO record: req.getRecordsToFetchInventoryList()) {
@@ -1576,13 +1587,14 @@ public class TemperatureControlledMaterialService {
         }
     }
 
-    public GetInventoryRecordListForTransactionRequestDTO reqParamForTcmTransactionValidation(GetInventoryRecordForTransactionOutRequestDTO req) {
+    public GetInventoryRecordListForTransactionRequestDTO reqParamForTcmTransactionValidation(GetInventoryRecordForTransactionOutRequestDTO req, String loginId) {
         GetInventoryRecordListForTransactionRequestDTO reqParam = new GetInventoryRecordListForTransactionRequestDTO();
         reqParam.setTransactionType(req.getTransactionType());
         List<GetInventoryRecordForTransactionOutRequestDTO> reqList = new ArrayList<>();
         reqList.add(req);
         reqParam.setRecordsToFetchInventoryList(reqList);
         reqParam.setBusinessUnit(req.getBusinessUnit());
+        reqParam.setLoginId(loginId);
         return reqParam;
     }
 
@@ -1592,7 +1604,7 @@ public class TemperatureControlledMaterialService {
             GetInventoryRecordListForTransactionRequestDTO reqParamForValidation = reqParamForTcmTransactionValidation(
                     new GetInventoryRecordForTransactionOutRequestDTO(imInventoryTransactionRecordDTO.getInventoryItemNumber(),
                             imInventoryTransactionRecordDTO.getWorkOrder(), req.getTransactionType(), imInventoryTransactionRecordDTO.getPartNumber(),
-                             req.getBusinessUnit()));
+                             req.getBusinessUnit()), req.getLoginId());
             response = getInventoryRecordForTransactionOut(reqParamForValidation);
             if (!isNullorEmpty(response.getMessage())) {
                 return response;
@@ -1608,7 +1620,7 @@ public class TemperatureControlledMaterialService {
                     new GetInventoryRecordForTransactionOutRequestDTO(imInventoryTransactionRecordDTO.getInventoryItemNumber(),
                             imInventoryTransactionRecordDTO.getWorkOrder(), req.getTransactionType(),
                             imInventoryTransactionRecordDTO.getPartNumber(),
-                             req.getBusinessUnit()));
+                             req.getBusinessUnit()), req.getLoginId());
             response = getInventoryRecordForTransactionIn(reqParamForValidation);
             if (!isNullorEmpty(response.getMessage())) {
                 return response;
@@ -1619,15 +1631,14 @@ public class TemperatureControlledMaterialService {
 
     public String getActualMessage(GetInventoryRecordForTransactionOutResponseDTO data) {
         String message = data.getMessage();
-        message = PropertyUtil.getString(message);
         if ("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
-            message = message.replace("%1%", "(" + data.getRemainingRoomMinutes() + ")");
-            message = message.replace("%2%", "(" + data.getRoomLifeWarningMinutes() + ")");
+            message = message.replace("1", "(" + data.getRemainingRoomMinutes() + ")");
+            message = message.replace("2", "(" + data.getRoomLifeWarningMinutes() + ")");
         } else if ("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
-            message = message.replace("%1%", "(" + data.getRemainingCoolerMinutes() + ")");
-            message = message.replace("%2%", "(" + data.getCoolerLifeWarningMinutes() + ")");
+            message = message.replace("1", "(" + data.getRemainingCoolerMinutes() + ")");
+            message = message.replace("2", "(" + data.getCoolerLifeWarningMinutes() + ")");
         } else {
-            message = message.replace("%1%", "(" + data.getErrorValue() + ")");
+            message = message.replace("1", "(" + data.getErrorValue() + ")");
         }
         return message;
     }
@@ -1673,5 +1684,10 @@ public class TemperatureControlledMaterialService {
             }
         }
         return message;
+    }
+
+    private List<String> getSecurityGroups(String loginId, String businessUnit) {
+        return securityDAO.getSecurityGroups(loginId, businessUnit)
+                .stream().map(rec -> rec.getSecurityGroup()).collect(Collectors.toList());
     }
 }

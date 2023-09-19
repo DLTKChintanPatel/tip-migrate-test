@@ -619,4 +619,20 @@ public class UtilService {
             }
         }
     }
+    
+    public int nullComparison(Comparable o1, Comparable o2) {
+        if (isNull(o1)) {
+            if (isNull(o2)) {
+                return 0;
+            } else {
+                return 1;
+            }
+        } else {
+            if (isNull(o2)) {
+                return -1;
+            } else {
+                return o1.compareTo(o2);
+            }
+        }
+    }
 }

@@ -47,6 +47,7 @@ public class IPInspectionController {
         SaveIpCommonCriteriaRequestDTO response = null;
         try {
             if ( request != null && request.validate() ) {
+                request.setIsFromApi(true);
                 response = inspectionService.saveIpCommonCriteriaForMaintenanceScreen(request);
             }
         } catch ( Exception e ) {
