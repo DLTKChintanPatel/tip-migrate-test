@@ -24,6 +24,7 @@ public class SaveIpCommonCriteriaRequestDTO extends BaseRequestDTO {
     private List<String> userAcceptedWarnings;
     private List<IpCritRequiredTools> requiredToolsList;
     private CustomElementCreateRequestDTO customElement;
+    private boolean isFromApi;
 
     public IpCommCritWithText getCritRecord () {
         return critRecord;
@@ -81,4 +82,11 @@ public class SaveIpCommonCriteriaRequestDTO extends BaseRequestDTO {
         return customElement;
     }
 
+    public boolean getIsFromApi() {
+        return isFromApi;
+    }
+
+    public void setIsFromApi(boolean isFromApi) {
+        this.isFromApi = isFromApi;
+    }
 }

@@ -562,7 +562,13 @@ public class SupplierMasterService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qOptions, req, maxplus);
+        List<String> businessUnits = new ArrayList<>();
+        String businessUnit = userInfo.getBusinessUnit();
+        businessUnits.add(businessUnit);
+        if (Boolean.TRUE.equals(req.getQueryLbu())) {
+            businessUnits.addAll(businessUnitService.getChildBusinessUnits(businessUnit));
+        }
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req, maxplus);
         List<SupplierListResultDTO> supList = new ArrayList<>();
 
         for ( SupplierListResultDTO result : temp ) {

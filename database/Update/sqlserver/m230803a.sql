@@ -56,14 +56,14 @@ Begin
     begin
         DROP INDEX GT_STOCK_ROOM_EXT.PK_GT_STOCK_ROOM_EXT;
     end;
+
+    set @ex = dbo.indexExists('GT_STOCK_ROOM_EXT', 'GT_STOCK_ROOM_EXT_PK');
+        if @ex > 0
+    begin
+        DROP INDEX GT_STOCK_ROOM_EXT.GT_STOCK_ROOM_EXT_PK;
+    end;
     
     Alter table GT_STOCK_ROOM_EXT ADD CONSTRAINT GT_STOCK_ROOM_EXT_PK PRIMARY KEY NONCLUSTERED (BUSINESS_UNIT, STOCK_ROOM);
-    
-    set @ex = dbo.indexExists('GT_STOCK_ROOM_EXT', 'GT_STOCK_ROOM_EXT_PK');
-    if @ex < 1
-    begin
-        CREATE UNIQUE INDEX GT_STOCK_ROOM_EXT_PK ON GT_STOCK_ROOM_EXT (BUSINESS_UNIT, STOCK_ROOM);
-    end;
 
 	set @ex = dbo.indexExists('CM_PROCESS_REPORT', 'CM_PROCESS_REPORT1');
 	if @ex > 0

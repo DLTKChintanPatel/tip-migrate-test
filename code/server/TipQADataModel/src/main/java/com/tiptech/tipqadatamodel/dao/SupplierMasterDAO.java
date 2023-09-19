@@ -170,12 +170,11 @@ public class SupplierMasterDAO extends BaseDAO{
 //
 //    }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req, int limit){
+    public List<SupplierListResultDTO> getSupplierList(List<String> businessUnits, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req, int limit){
         
         List<SelectDTO> selects = qOptions.getSelects();
-        List<String> buList = new ArrayList<>();
-        buList.add(businessUnit);
-        if ( buInfo.getParentBU() != null ) {
+        List<String> buList = new ArrayList<>(businessUnits);
+        if (buInfo.getParentBU() != null) {
             buList.add(buInfo.getParentBU());
         }
         StringBuilder sql = new StringBuilder(8192);
