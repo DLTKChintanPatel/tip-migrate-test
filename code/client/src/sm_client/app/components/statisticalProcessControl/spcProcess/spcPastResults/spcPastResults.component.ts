@@ -424,19 +424,25 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     }
 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
-        console.warn("MOAZ navigateToLinkedDocument");
-        console.warn("spcSubgroupDTO=", spcSubgroupDTO);
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
                 this.uiRouter.stateService.go(
                     'app.ipinspect.ipinspectident', 
-                    { "ipsn": spcSubgroupDTO.modLinkSn, "stateToReturn": this.uiRouter.globals.current.name }
+                    { 
+                        "ipsn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
                 );
                 break;
             case "RI":
                 this.uiRouter.stateService.go(
                     'app.receivinginspection.receivinginspectionidentification', 
-                    { "risn": spcSubgroupDTO.modLinkSn, "stateToReturn": this.uiRouter.globals.current.name }
+                    { 
+                        "risn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
                 );
                 break;
             default:

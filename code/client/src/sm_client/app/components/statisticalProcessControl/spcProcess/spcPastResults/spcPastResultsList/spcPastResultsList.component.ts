@@ -175,21 +175,26 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
     }
 
-    navigateToLinkedDocument(rowIndex: number, spcSubgroupDTO: SpcSubgroupDTO) {
-        console.warn("MOAZ navigateToLinkedDocument");
-        console.warn("rowIndex=", rowIndex);
-        console.warn("spcSubgroupDTO=", spcSubgroupDTO);
+    navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
                 this.uiRouter.stateService.go(
                     'app.ipinspect.ipinspectident', 
-                    { "ipsn": spcSubgroupDTO.modLinkSn, "stateToReturn": this.uiRouter.globals.current.name }
+                    { 
+                        "ipsn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
                 );
                 break;
             case "RI":
                 this.uiRouter.stateService.go(
                     'app.receivinginspection.receivinginspectionidentification', 
-                    { "risn": spcSubgroupDTO.modLinkSn, "stateToReturn": this.uiRouter.globals.current.name }
+                    { 
+                        "risn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
                 );
                 break;
             default:

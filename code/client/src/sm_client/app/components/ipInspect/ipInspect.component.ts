@@ -2637,11 +2637,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (this.domain.stateToReturn) {
             this.tipSharedService.uiRouter.stateService.go(
                 this.domain.stateToReturn, 
-                {}
+                {"sessionSn": this.domain.sessionSn},
             );
             this.domain.stateToReturn = null;
             this.domain.ipsn = null;
             this.domain.ipSelectRow = null;
+            this.domain.sessionSn = null;
         }
     }
 }

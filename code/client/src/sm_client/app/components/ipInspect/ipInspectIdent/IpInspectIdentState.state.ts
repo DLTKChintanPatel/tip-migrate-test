@@ -8,5 +8,6 @@ export const IpInspectIdentState: Ng2StateDeclaration = { // declares that 'cont
     params: {
         "ipsn": null,
         "stateToReturn": null,
+        "sessionSn": null,
     }
 };

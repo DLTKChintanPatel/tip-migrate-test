@@ -69,6 +69,7 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
   })
 export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspectionDomainEventTypes, any> implements DomainInterface{
     stateToReturn: string;
+    sessionSn: number;
     isScreenReadOnly: boolean;
     riSetup: RiSetup;
     riPwAdmin:any;

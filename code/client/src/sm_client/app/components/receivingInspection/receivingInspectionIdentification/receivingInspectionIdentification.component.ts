@@ -161,7 +161,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     ngOnInit(): void {
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
+        this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
         if (this.stateParams.risn != null) {
             this.domain.currentSelectedRI.risn = this.stateParams.risn;
         }

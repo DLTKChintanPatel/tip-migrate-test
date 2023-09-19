@@ -202,6 +202,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.ipsn = this.stateParams.ipsn != null ? this.stateParams.ipsn : null;
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
+        this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
         
         this.domain.inspectDetails.ipRec = {};
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );

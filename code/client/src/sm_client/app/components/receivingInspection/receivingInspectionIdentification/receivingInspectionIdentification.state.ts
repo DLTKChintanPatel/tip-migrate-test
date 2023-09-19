@@ -9,5 +9,6 @@ export const ReceivingInspectionIdentificationState: Ng2StateDeclaration = { // 
     params: {
         "risn": null,
         "stateToReturn": null,
+        "sessionSn": null,
     }
 };
