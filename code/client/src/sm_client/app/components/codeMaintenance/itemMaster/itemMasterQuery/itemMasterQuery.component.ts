@@ -1136,7 +1136,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "dataSource": this.domain.queryData,
                 "bindValue": "routeCodeSn",
                 "ngClickEvent": this.openRouteFindForm.bind(this),
-                "maxlength": 32,
+                "maxlength": 50,
                 //"helpName":                "Route_Code",
                 "ngEnterEvent": this.handleEnterKey.bind(this),
                 "isLockIconVisible": false,

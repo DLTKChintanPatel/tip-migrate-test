@@ -53,7 +53,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
     validationCheck() {
         if (isNullOrUndefined(this.record.qicCode) || isNullOrEmptyString(this.record.qicCode)) {
-            let warningMessage = this.getVariMessage("PLEASE_ENTER_A_QUALITATIVE_CODE");
+            let warningMessage = this.getVariMessage("PLEASE_ENTER_A_QUALITATIVE_INDICATOR");
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }

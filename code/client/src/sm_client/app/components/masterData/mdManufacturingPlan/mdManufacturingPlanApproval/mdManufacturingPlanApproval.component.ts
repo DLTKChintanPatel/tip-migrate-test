@@ -774,5 +774,10 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updatecommentsAttachSettings);
     }
+
+    canApprovePlan() {
+        return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
+            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
+    }
 }
 

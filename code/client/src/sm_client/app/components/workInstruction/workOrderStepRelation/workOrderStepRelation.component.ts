@@ -2525,4 +2525,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.opRecordedEdited = true;
         this.domain.recordEdited = true;
     }
+
+    isCopyStepsDisabled() {
+        return this.domain.recordEdited == true || this.domain.active == false || this.domain.screenIsViewOnly == true 
+            || this.domain.workInstructions.selectedWo.planNumber == 0 || (this.domain.workInstructions.selectedWo.planApprovalStatus 
+            && this.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || this.hasChangeEventParent();
+    }
 }
