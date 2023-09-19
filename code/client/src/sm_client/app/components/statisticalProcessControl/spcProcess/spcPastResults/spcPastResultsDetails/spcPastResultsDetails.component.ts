@@ -1191,6 +1191,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         hideModal("#xbarSubgroupInfo");
+        hideModal("#rangeSubgroupInfo");
+        hideModal("#pointInfo");
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
                 this.uiRouter.stateService.go(
