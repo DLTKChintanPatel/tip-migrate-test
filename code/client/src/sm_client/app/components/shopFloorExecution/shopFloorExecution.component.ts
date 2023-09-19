@@ -6705,7 +6705,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 row.llRefDesignator == lowerRecord.llRefDesignator &&
                 row.llQuantity == lowerRecord.llQuantity &&
                 row.businessUnit == lowerRecord.businessUnit &&
-                row.componentId == lowerRecord.componentId;
+                row.componentId == lowerRecord.componentId &&
+                row.llComponentBomConfigId == lowerRecord.llComponentBomConfigId;
         });
     }
 
@@ -6803,6 +6804,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "transactionQuantity":     this.transactMaterialPartQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
             "hostMrpType":             this.currentSelectedTransactionModalRecord.hostMrpType,
+            "lineNumber":              lowerRecord.llComponentBomConfigId,
             "transactionMaterialList": transactionMaterialList.map(item => {
                 item = lodash.cloneDeep(item);
                 item.expirationDate = frmtDateToDate(item.expirationDate);
@@ -6923,6 +6925,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             && x.llUlsn == lowerRecord.llUlsn
             && x.snLowerLevelPk != lowerRecord.snLowerLevelPk
             && x.componentId == lowerRecord.componentId
+            && x.llComponentBomConfigId == lowerRecord.llComponentBomConfigId
             && (x.lotCode == null || x.lotCode == '')
             && (x.llSerialNumber == null || x.llSerialNumber == ''));
 

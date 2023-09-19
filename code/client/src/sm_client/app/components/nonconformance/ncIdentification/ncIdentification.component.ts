@@ -1191,7 +1191,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                 super.ncDataWasSaved();
                                 if (this.domain.isShopFloorNc) {
                                     this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                                    this.domain.externalDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
+                                    this.domain.externalDomain.dispatchEvent('UPDATE_OP_STATUS');
                                 } else {
                                     if (this.stateParams.isCreateFromOtherMod) {
                                         this.handleCreatedNcRecordFromOtherMods();

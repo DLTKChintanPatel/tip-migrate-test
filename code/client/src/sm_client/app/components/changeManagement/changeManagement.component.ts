@@ -672,6 +672,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                             this.domain.setSelectedListRow(data.cmData.cmRecord);
                             this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
                             this.domain.setHeaderInfo(data.cmData.cmRecord);
+                            this.domain.doNotCheckRecordLockStatus = true;
                             this.domain.dispatchEvent("CM_RECORD_CHANGED");
                         }
                         this.cancelReassignModal();

@@ -1351,7 +1351,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             } else {
                 customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
+
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+            // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
+            // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.
+            if(!parentSummernoteEditorElement) {
+                parentSummernoteEditorElement = $('.note-editable')[0];
+            }
             addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "specificInstructions");
             //  html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
             //  if (isNaN(fillElementId)) {
