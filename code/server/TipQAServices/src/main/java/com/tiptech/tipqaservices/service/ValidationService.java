@@ -2033,6 +2033,7 @@ public class ValidationService {
         if(acIds == null) {
             resultPair.isSuccessful = false;
             resultPair.message = "Invalid login id or password";
+            logger.debug("Invalid login id or password");
         }
 
         return acIds;
