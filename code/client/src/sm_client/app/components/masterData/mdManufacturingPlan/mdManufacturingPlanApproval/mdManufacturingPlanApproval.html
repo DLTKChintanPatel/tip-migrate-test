@@ -50,7 +50,7 @@
             [disabled]=" sfeSetup.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved && !isAllNotPlanItemSelected)"
             (click)="markApprovalAs('N/A')">{{vari[0].MARK_NOT_APPLICABLE}}</button>
         <button id='mdManufacturingPlanApprovalButton5' class="btn btn-primary" type="button" name="button"
-            [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved && !isAllNotPlanItemSelected)"
+            [disabled]="canApprovePlan()"
             (click)="validateApproval('ACC')">{{vari[0].MARK_AS_APPROVED}}</button>
         <button id='mdManufacturingPlanApprovalButton6' class="btn btn-primary" type="button" name="button"
             [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'"

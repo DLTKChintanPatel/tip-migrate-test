@@ -770,10 +770,16 @@ export class ChangemanagementCommonController extends BaseComponentController {
                         this.subscribeCmRecord();
                     }
                 });
+        } else {
+            this.domain.doNotCheckRecordLockStatus = false;
         }
     }
 
-    checkRecordLockStatus(lockSn, showInfoMessageIfLockedByOther) {
+    checkRecordLockStatus(lockSn, showInfoMessageIfLockedByOther): Promise<RecordLockStatusDTO> {
+        if (this.domain.doNotCheckRecordLockStatus) {
+            this.domain.doNotCheckRecordLockStatus = false;
+            return Promise.resolve(null);
+        }
         this.resetRecordLockInformation();
         let params = {
             "businessUnit": this.userData.businessUnit,

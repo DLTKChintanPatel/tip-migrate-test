@@ -5,4 +5,5 @@ export interface CodeMaintenanceDepartmentListRequestDTO {
     rStatus?: string;
     businessUnit?: string;
     includeChild?: boolean;
+    fromDmViewer?: boolean;
 }

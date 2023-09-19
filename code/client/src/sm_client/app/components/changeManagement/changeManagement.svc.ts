@@ -16,6 +16,8 @@ import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmReq
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { Observable } from "rxjs";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -123,7 +125,7 @@ export class ChangeManagementService {
         return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 s
-    recordLockStatus(request: RecordLockingRequestDTO) {
+    recordLockStatus(request: RecordLockingRequestDTO): Observable<RecordLockStatusDTO> {
         return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
     }
     

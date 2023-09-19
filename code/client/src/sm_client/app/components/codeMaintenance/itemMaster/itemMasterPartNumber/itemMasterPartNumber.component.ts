@@ -1641,7 +1641,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "bindValue": "routeCodeSn",
                 "ngChangeEvent": this.dataChanged.bind(this),
                 "ngClickEvent": this.openRouteFindForm.bind(this),
-                "maxlength": 32,
+                "maxlength": 50,
                 //"helpName":                "Route_Code",
                 "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
@@ -2688,7 +2688,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "dataField": 'lifeLimited',
                 "allowEditing": true,
                 "dataType": 'boolean',
-                "caption": lang['LIFE_LIMITED']
+                "caption": lang['LIFE_LIMITED'],
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.lifeLimited == 'T' || data.lifeLimited == true) ? true : false;
+                    return cellvalue;
+                }
             },
             {
                 "alignment": 'center',
@@ -2698,7 +2702,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "caption": lang['LIFE_LIMIT'],
                 "cellTemplate": (container, options) => {
                     if (!options.data.lifeLimited) {
-                        container.css('readonly');
+                        $(container).css('readonly');
                     }
                     container.append(`${options.data.lifeLimit || options.data.lifeLimit == 0 ? options.data.lifeLimit : ''}`);
                 }
@@ -2711,7 +2715,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "caption": lang['LIFE_LIMIT_WARN_AT'],
                 "cellTemplate": (container, options) => {
                     if (!options.data.lifeLimited) {
-                        container.css('readonly');
+                        $(container).css('readonly');
                     }
                     container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
                 }

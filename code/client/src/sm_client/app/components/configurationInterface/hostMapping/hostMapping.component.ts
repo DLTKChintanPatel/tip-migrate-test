@@ -10,6 +10,9 @@ import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { HostMappingService } from "./hostMapping.service";
+import { WarehouseFilterItem } from "src/sm_client/app/common/dataservice/domain/warehouseFilterItem.model";
+import { OrganizationFilterItem } from "src/sm_client/app/common/dataservice/domain/organizationFilterItem.model";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 
 @Component({
@@ -31,11 +34,11 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     outboundTransactionHelpMsg: string;
     WarehouseID: string;
     CompanyID: string;
-    organizations: any;
-    warehouses: any;
+    organizations: OrganizationFilterItem[];
+    warehouses: WarehouseFilterItem[];
     masterOrganizationCode: any;
-    organizationList: any;
-    warehouseList: any;
+    organizationList: OrganizationFilterItem[];
+    warehouseList: WarehouseFilterItem[];
     gridAgentOrganizationConfig: TipGridConfig<any>;
     gridAgentWarehouseConfig: TipGridConfig<any>;
 
@@ -92,6 +95,10 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
             case 'SAP':
                 this.inboundOptionsDataKey = 'TSAPOptions.Data';
                 break;
+            case 'D365':
+                this.inboundOptionsDataKey = 'TD365ToQAOptions.Data';
+                this.outboundOptionsDataKey = 'TQAToD365Options.Data';
+                break;
             default:
                 break;
         }
@@ -113,8 +120,8 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         this.masterOrganizationCode = options.MasterItemOrganization;
         this.plantCodes = options.plantCodes;
         this.transactionOwner = outboundOptions.TransactionOwner;
-        if (agent.mrpType == 'DELTEK') {
-            this.loadGridForDeltek();
+        if (agent.mrpType == 'DELTEK' || agent.mrpType == 'D365') {
+            this.loadGridForDeltekOrD365();
         }
     }
 
@@ -129,7 +136,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         return options;
     }
 
-    loadGridForDeltek() {
+    loadGridForDeltekOrD365() {
         this.organizations = this.organizations ? this.organizations : [];
         this.warehouses = this.warehouses ? this.warehouses : [];
         this.organizationList = cloneDeep(this.organizations.filter(row => row.RSTATUS != 'I'));
@@ -139,6 +146,39 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     }
 
     setDataFromGridForDeltek() {
+    }
+
+    setDataForD365(agent: AgentInfoDTO) {
+        let agentOptionsString = agent.interfaceOptionsString;
+        let agentOptionsJson = JSON.parse(agentOptionsString);
+
+        let agentOption: any = {};
+        if (agentOptionsJson[this.inboundOptionsDataKey]) {
+            agentOption = agentOptionsJson[this.inboundOptionsDataKey];
+        } else if (agentOptionsJson[this.outboundOptionsDataKey]) {
+            agentOption = agentOptionsJson[this.outboundOptionsDataKey];
+        }
+        agentOption.Organizations = this.organizationList.map(row => {
+            return {
+                "FilterField": row.FilterField,
+                "RSTATUS":     'A',
+            };
+        });
+        agentOption.Organizations.push(...this.organizations.filter(row => row.RSTATUS == 'I'));
+        agentOption.Warehouses = this.warehouseList.map(row => {
+            return {
+                "FilterField": row.FilterField,
+                "RSTATUS":     'A',
+            };
+        });
+        agentOption.Warehouses.push(...this.warehouses.filter(row => row.RSTATUS == 'I'));
+        agentOption.CompanyID = this.CompanyID;
+        agentOption.NLCharsForOrgFilter = this.NLCharsForOrgFilter;
+
+        return {
+            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsString": JSON.stringify(agentOptionsJson)
+        };
     }
 
     setDataForOracle(agent: AgentInfoDTO) {
@@ -257,6 +297,8 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
                     return this.setDataForDeltek(agent);
                 case 'SAP':
                     return this.setDataForSAP(agent);
+                case 'D365':
+                    return this.setDataForD365(agent);
                 default:
                     break;
             }

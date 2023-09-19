@@ -40,6 +40,7 @@ import { KeywordFindFormComponent, KeywordFindFormEvent } from '../../common/fin
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { CodeMaintenanceDepartmentListRequestDTO } from '../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 
 @Component({
 	selector: 'document-viewer-query',
@@ -141,6 +142,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
             this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         }
         this.getDmTypeListForDMViewerQuery();
+        this.getDepartmentNumberListForDMViewerQuery();
     }
 
     ngOnDestroy(): void {
@@ -561,4 +563,36 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
+
+    getDepartmentNumberListForDMViewerQuery(): void{
+        if(!this.userData && lodash.isEmpty(this.domain.departmentNumbers)){
+            let params: CodeMaintenanceDepartmentListRequestDTO = {
+                "deptCode": "",
+                "deptName": "",
+                "deptNumber": "",
+                "rStatus": "A",
+                "businessUnit": "",
+                "includeChild": false,
+                "fromDmViewer" : true
+            };
+            this.documentViewerQueryService.getDepartmentNumberList(params).subscribe(data => {
+                if(data.message){
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                }else{
+                    if(data.departmentList){
+                        this.domain.departmentNumbers = data.departmentList.filter(row => row.appliesToDmViewer === "T");
+                    }  
+                    if(this.domain.departmentNumbers){
+                        this.domain.departmentNumbersBu = lodash.map(this.domain.departmentNumbers, (row) => {
+                            return {
+                                "deptNumber" : row.deptNumber,
+                                "name": row.deptNumber + " - " + row.businessUnit
+                            };
+                        });
+                    }
+                }
+            });
+        }
+    }
+
 }
