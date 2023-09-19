@@ -1182,6 +1182,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     gotoAddress(): void {
         this.smRecord = lodash.cloneDeep(this.addressList[this.addressIdx]);
+        this.domain.currentSiteCode = this.smRecord.siteCode;
         this.smRecord.isSmUpdating = "T";
         this.smRecord.isSmCreating = "F";
         this.domain.dataEdited = false;
