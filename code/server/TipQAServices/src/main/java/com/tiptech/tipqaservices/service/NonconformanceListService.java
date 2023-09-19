@@ -1086,18 +1086,6 @@ public class NonconformanceListService {
         while (max > 0 && ncRecords.size() > max) {
             ncRecords.remove(max);
         }
-        ncRecords.forEach(ncRecord -> {
-            try {
-                RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(ncRecord.getNcsn(),
-                        "NC", userInfo.getLoginId(), userInfo.getBusinessUnit(), false);
-                ncRecord.setLockedBy(recordLockStatus.getLockedBy());
-                NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-                ncRecord.setAppliesToMassProcess(ncTypeObj.getAppliesToMassProcess());
-                ncRecord.setAppliesToMassReverse(ncTypeObj.getAppliesToMassReverse());
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        });
         response.setNcList(ncRecords); 
         logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
         

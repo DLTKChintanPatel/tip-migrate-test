@@ -8783,7 +8783,7 @@ public class NonconformanceService {
         return switch (ncRecord.getNcStatus()) {
             case "NEW" -> validateNcInNewStatus(ncRecord, ncType, userAcceptedAllWarnings);
             case "WCL" -> validateNcInWCLStatus(ncRecord, ncType, userAcceptedAllWarnings);
-            default -> List.of(new ValidationReportDTO(ncRecord.getNcnumber(), "CAN_NOT_PROCESS", false));
+            default -> List.of(new ValidationReportDTO(ncRecord.getNcnumber(), "CAN_NOT_MASS_PROCESS_NC", false));
         };
     }
 
@@ -9062,7 +9062,7 @@ public class NonconformanceService {
                 if (!isNullorEmpty(message)) {
                     return List.of(new ValidationReportDTO(ncRecord.getNcnumber(), message, false));
                 } else if (!isNull(response.getLoginIdList()) && !response.getLoginIdList().isEmpty()) {
-                    return List.of(new ValidationReportDTO(ncRecord.getNcnumber(), "CAN_NOT_PROCESS", false));
+                    return List.of(new ValidationReportDTO(ncRecord.getNcnumber(), "CAN_NOT_MASS_PROCESS_NC", false));
                 } else {
                     ncProcessReq.setNcWhoResp(response.getApprovalGroup());
                     return processToNextStatus(ncProcessReq, ncRecord);
@@ -9077,7 +9077,7 @@ public class NonconformanceService {
         List<ValidationReportDTO> validationReportList = new ArrayList<>();
         NcProcessToNextStatusResponseDTO response = processToNextNcState(ncProcessReq, false);
         if (!isNull(response.getIsCreateApprovalGroup()) && response.getIsCreateApprovalGroup()) {
-            return List.of(new ValidationReportDTO(ncRecord.getNcnumber(), "CAN_NOT_PROCESS", false));
+            return List.of(new ValidationReportDTO(ncRecord.getNcnumber(), "CAN_NOT_MASS_PROCESS_NC", false));
         }
         String message = response.getMessage();
         if (!isNullorEmpty(message)) {
