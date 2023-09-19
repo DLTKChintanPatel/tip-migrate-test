@@ -220,7 +220,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{conformingCount}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.00#;(#,###.00#-)">
+			<textField pattern="#,##0.00#;(#,###.00#-)">
 				<reportElement positionType="Float" x="360" y="3" width="90" height="15" uuid="30fa5097-8a63-4bae-b0b2-0ca7798f635d"/>
 				<box>
 					<pen lineWidth="1.0"/>
@@ -322,7 +322,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$V{conformingCountVari}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.00#;(#,###.00#-)">
+			<textField pattern="#,##0.00#;(#,###.00#-)">
 				<reportElement positionType="Float" x="360" y="4" width="90" height="15" uuid="d5b6f18c-3cda-4fde-b725-4f443b3af6a0"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Double"/>

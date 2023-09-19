@@ -36,7 +36,7 @@
             <column length="20" name="PLAN_ITEM" not-null="true"/>
         </property>
         <property name="itemValue" type="string">
-            <column length="32" name="ITEM_VALUE" not-null="true"/>
+            <column length="50" name="ITEM_VALUE" not-null="true"/>
         </property>
         <property name="planNumber" type="long">
             <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true"/>

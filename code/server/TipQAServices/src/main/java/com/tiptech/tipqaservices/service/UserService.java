@@ -355,6 +355,7 @@ public class UserService {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
                     userLoginResponseDTO.setMessage("Invalid login id or password");
+                    logger.debug("Invalid login id or password");
                     businessUnitDAO.setLoginSuccess(loginId, false);
                     return userLoginResponseDTO;
                 }
@@ -687,6 +688,7 @@ public class UserService {
         if(acIds == null) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id");
+            logger.debug("Invalid login id");
             return userLoginResponseDTO;
         }
 
