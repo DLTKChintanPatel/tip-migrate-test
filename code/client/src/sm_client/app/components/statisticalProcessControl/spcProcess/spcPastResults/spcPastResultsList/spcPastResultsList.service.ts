@@ -156,6 +156,13 @@ export class SpcPastResultsListService {
                 "dataField": 'workCenter',
                 "caption":   lang["WORK_CENTER"]
             },
+            {
+				"id":	'spcPastResultsListGrid24',
+                "alignment": 'center',
+                "dataField": 'modLinkSn',
+                "caption":   lang["INSPECTION_SN"],
+                "cellTemplate": "inspectionSnTemplate"
+            },
             // {
             //     alignment: 'center',
             //     dataField: 'chartType',

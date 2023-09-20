@@ -1,7 +1,7 @@
 // LINT_TAG 59C662251C5D8686D8CB92877D1C48018107D4A8C4182365DA0F513539CE8DA0
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { UIRouter, StateParams } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
@@ -42,6 +42,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
     @ViewChild(WorkCenterFindFormComponent) workCenterFindForm: WorkCenterFindFormComponent;
     opFindParams: any;
+    stateParams: StateParams;
 
     
     constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
@@ -64,6 +65,10 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
 
     ngOnInit(): void {
         super.onInit();
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (this.stateParams.sessionSn != null) {
+            this.query();
+        }
     }
 
     clearQuery() {
@@ -87,6 +92,10 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
         let params = lodash.cloneDeep(this.domain.query);
         params.businessUnit = this.userData.businessUnit;
         params.sessionDate = params.sessionDate ? dateToFrmtDate(params.sessionDate) : null;
+        if (this.stateParams.sessionSn != null) {
+            params.sessionSn = this.stateParams.sessionSn;
+            this.stateParams.sessionSn = null;
+        }
         this.spcPastResultsQueryService.listSpcSubgroups(params).subscribe(data => {
             $log.info('spcPastResultList: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {

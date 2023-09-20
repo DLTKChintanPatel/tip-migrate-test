@@ -50,6 +50,11 @@
                     (click)="canEditIP() && reverseIP()">
                     {{ vari[0].REVERSE }}
                 </button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        (click)="onDoneClick()" 
+                        *ngIf="canClickDone()">
+                    {{vari[0].DONE}}
+                </button>
                 <button id='ipInspectButton14' class="btn" title="Report" (click)="openReportModal()">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>

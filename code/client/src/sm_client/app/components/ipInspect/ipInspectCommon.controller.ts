@@ -38,6 +38,7 @@ import { map } from "rxjs/operators";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { WorkCenterFindFormEvent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { IPInspectDetailRequestDTO } from "../../common/dataservice/dto/iPInspectDetailRequestDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -873,12 +874,18 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     getInspectionData () {
-        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk ) {
-            let params = {
-                "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
-                "lockRecord": this.canEditIP()
+        const hasIdentifier = this.domain.ipsn != null || (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk);
+        if (hasIdentifier) {
+            let params: IPInspectDetailRequestDTO = {
+                "lockRecord": this.canEditIP(),
+                "businessUnit": this.userData.businessUnit,
             };
-            return this.getIPInspectDTO( params ).then( data => {
+            if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk) {
+                params.ipRecordPk = this.domain.ipSelectRow.ipRecordPk;
+            } else {
+                params.ipsn = this.domain.ipsn;
+            }
+            return this.getIPInspectDTO(params).then(data => {
                 $log.info( "getInspectionData: ", data );
                 if ( data.message ) {
                     this.setIpInspectMessage( this.getVariMessage( data.message ) );
@@ -888,16 +895,18 @@ export class IpInspectCommonController extends BaseComponentController {
                         });
                 } else {
                     this.domain.inspectDetails = data;
+                    if (params.ipRecordPk == null) {
+                        this.domain.ipSelectRow = lodash.cloneDeep(this.domain.inspectDetails.ipRec);
+                    }
                     this.domain.inspectDetails.ipRec.orderDate = lodash.get( this.domain.inspectDetails.ipRec,"orderDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString(): null;
                     this.domain.inspectDetails.ipRec.dueDate = lodash.get( this.domain.inspectDetails.ipRec,"dueDate",null) != null ? frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString(): null;
                     this.domain.origDetails  = lodash.cloneDeep( this.domain.inspectDetails);
                     this.domain.ipDto = this.domain.inspectDetails;
                     this.domain.ipDtoOrig = this.domain.origDetails;
                     this.domain.setFlagChange( false );
-
                 }
                 return Promise.resolve([]);
-            } );
+            });
         } else {
             return Promise.resolve([]);
         }
@@ -927,7 +936,7 @@ export class IpInspectCommonController extends BaseComponentController {
         })
     }
 
-    getIPInspectDTO ( params ) {
+    getIPInspectDTO (params: IPInspectDetailRequestDTO) {
         return firstValueFrom(this.ipInspectService.getIpInspectionDetails( params )).then( data => data );
     }
 

@@ -2628,4 +2628,21 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             return true;
         } 
     }
+
+    canClickDone(): boolean {
+        return Boolean(this.domain.stateToReturn);
+    }
+
+    onDoneClick() {
+        if (this.domain.stateToReturn) {
+            this.tipSharedService.uiRouter.stateService.go(
+                this.domain.stateToReturn, 
+                {"sessionSn": this.domain.sessionSn},
+            );
+            this.domain.stateToReturn = null;
+            this.domain.ipsn = null;
+            this.domain.ipSelectRow = null;
+            this.domain.sessionSn = null;
+        }
+    }
 }

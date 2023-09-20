@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { StateParams } from "@uirouter/core";
 
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
@@ -144,6 +145,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
+    stateParams: StateParams;
+
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
         public riParametersDomain: RiParametersDomain) {
@@ -157,17 +160,23 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     ngOnInit(): void {
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
+        this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
+        if (this.stateParams.risn != null) {
+            this.domain.currentSelectedRI.risn = this.stateParams.risn;
+        }
         this.parentScope = this;
         this.isFromRiUIConfig = false;
         this.findFormLoaded = {};
         this.savedManufacturer = null;
         this.state = this.tipSharedService.stateInfoService.stateInfo.currentState;
-        
+
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
-
+        
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         
 

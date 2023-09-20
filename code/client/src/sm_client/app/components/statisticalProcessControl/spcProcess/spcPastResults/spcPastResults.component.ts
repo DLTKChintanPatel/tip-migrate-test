@@ -20,6 +20,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { SpcPastResultsDomain } from './spcPastResults.domain';
 import { SpcPastResultsService } from './spcPastResults.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 
 
 @Component({
@@ -420,6 +421,34 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             }
         };
         return gridConfig;
+    }
+
+    navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
+        switch(spcSubgroupDTO.modLinkFrom) {
+            case "IP":
+                this.uiRouter.stateService.go(
+                    'app.ipinspect.ipinspectident', 
+                    { 
+                        "ipsn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
+                );
+                break;
+            case "RI":
+                this.uiRouter.stateService.go(
+                    'app.receivinginspection.receivinginspectionidentification', 
+                    { 
+                        "risn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
+                );
+                break;
+            default:
+                console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
+                return;
+        }
     }
 }
 

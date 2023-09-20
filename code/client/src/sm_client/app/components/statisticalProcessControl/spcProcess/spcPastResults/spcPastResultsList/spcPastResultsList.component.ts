@@ -12,6 +12,7 @@ import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsListService } from './spcPastResultsList.service';
+import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 
 @Component({
     selector: 'spc-past-results-list',
@@ -172,6 +173,34 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         };
         dataGrid.selectRows([key], false);
         dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+    }
+
+    navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
+        switch(spcSubgroupDTO.modLinkFrom) {
+            case "IP":
+                this.uiRouter.stateService.go(
+                    'app.ipinspect.ipinspectident', 
+                    { 
+                        "ipsn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
+                );
+                break;
+            case "RI":
+                this.uiRouter.stateService.go(
+                    'app.receivinginspection.receivinginspectionidentification', 
+                    { 
+                        "risn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
+                );
+                break;
+            default:
+                console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
+                return;
+        }
     }
 }
 
