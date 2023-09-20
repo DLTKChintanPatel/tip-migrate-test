@@ -8929,6 +8929,13 @@ public class ShopFloorService {
 
     private void setMrpObject(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
                               WorkOrderOperationsResponseDTO operation, WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        setMrpObject(mrpObject, operation, request, false);
+    }
+
+    private void setMrpObject(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
+                              WorkOrderOperationsResponseDTO operation,
+                              WoOperationStepCompletionQtyUpdateRequestDTO request,
+                              boolean isUsingDeltekInterface) {
         mrpObject.setWorkOrder(operation.getWorkOrder());
         mrpObject.setOperationCode(operation.getOperationCode());
         mrpObject.setOperationStatus(operation.getOperationStatus());
@@ -8937,11 +8944,22 @@ public class ShopFloorService {
         mrpObject.setStepOrderSub(operation.getStepOrderSub());
         mrpObject.setBusinessUnit(operation.getBusinessUnit());
         mrpObject.setRouteRev(operation.getRouteRev());
-        // mrpObject.setMfgQty(operation.getQtyMfg().longValue());
-        mrpObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty() - request.getCurrentWoOperationStep().getQtyMfg().longValue() );
+        // Current Deltek interface implementation does not support outbound record creation for partial qty.
+        // Hence, When the step completes and outbound record is created, using the full quantity
+        if (isUsingDeltekInterface) {
+            mrpObject.setMfgQty(operation.getQtyMfg().longValue());
+        } else {
+            mrpObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty() - request.getCurrentWoOperationStep().getQtyMfg().longValue() );
+        }
         mrpObject.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
         mrpObject.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
-        mrpObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
+        // Current Deltek interface implementation does not support outbound record creation for partial qty.
+        // Hence, When the step completes and outbound record is created, using the full quantity 
+        if (isUsingDeltekInterface) {
+            mrpObject.setDateCodeQuantity(operation.getStepQty().longValue());
+        } else {
+            mrpObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
+        }
         mrpObject.setHostOrganization(request.getWorkOrderOperationStep().getHostOrganization());
         mrpObject.setStoredUID(request.getWorkOrderOperationStep().getStoredUID());
         mrpObject.setConcatenatedUID(request.getWorkOrderOperationStep().getConcatenatedUID());
@@ -8962,6 +8980,7 @@ public class ShopFloorService {
         return !serialNumbers.isEmpty() || !isSerializedWo;
     }
 
+    // Being called for Deltek Interface processing only
     private void processPerviouslySuppressedStepsToPerformMrbUpload(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request,
                                                                     List <WorkOrderOperationsResponseDTO> operationList) throws Exception {
         for (WorkOrderOperationsResponseDTO operation : operationList) {
@@ -9150,6 +9169,7 @@ public class ShopFloorService {
         return opStepList.stream().anyMatch(operation -> "F".equals(operation.getFromHost()) && !"C".equals(operation.getOperationStatus()));
     }
 
+    // Being called for Deltek Interface processing only
     public void processToCreateOutboundRecord(Session session, WoOperationStepCompletionQtyUpdateRequestDTO request,
                                               WorkOrderOperationsResponseDTO operationStep,
                                               List<WorkOrderOperationsResponseDTO> opStepListSegment,
@@ -9182,11 +9202,12 @@ public class ShopFloorService {
         return serialNumbers;
     }
 
+    // Being called for Deltek Interface processing only
     public void setAndCreateOutboundRecord(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
                                             WorkOrderOperationsResponseDTO opStep,
                                             WoOperationStepCompletionQtyUpdateRequestDTO request,
                                             List<String> serialNumbers, Session session) throws Exception {
-        setMrpObject(mrpObject, opStep, request);
+        setMrpObject(mrpObject, opStep, request, true);
         doMrbUploadCreate(session, mrpObject, serialNumbers);
     }
 
