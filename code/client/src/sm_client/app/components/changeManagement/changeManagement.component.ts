@@ -451,6 +451,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.showWarningMessage(message);
                 } else {
                     this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                    this.domain.doNotCheckRecordLockStatus = true;
                     this.domain.dispatchEvent( "CM_RECORD_CHANGED" );
                     this.navigateToTabBasedOnStatus();
                 }
@@ -859,6 +860,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                this.domain.doNotCheckRecordLockStatus = true;
                 this.domain.dispatchEvent('CM_RECORD_CHANGED');
             }
         });
