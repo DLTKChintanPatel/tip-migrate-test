@@ -600,7 +600,10 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("G_PROJECT.PROJECT_DESC, \n");
             sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
             sql.append("NONCONFORM.NC_MODEL_NUMBER, \n" );
-            sql.append("NC_HOLD_REL.IS_ON_HOLD \n" );
+            sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" );
+            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_PROCESS, \n");
+            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
+            sql.append("G_LOCK_FILE.LOCK_BY \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -631,6 +634,11 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
             sql.append("LEFT JOIN NC_HOLD_REL ON NC_HOLD_REL.NCSN = NONCONFORM.NCSN AND NC_HOLD_REL.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n" );
+            sql.append("LEFT JOIN G_LOCK_FILE ON \n");
+            sql.append("        G_LOCK_FILE.LOCK_SN = NONCONFORM.NCSN \n");
+            sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
+            sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
+            sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
             if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
                 sql.append("LEFT JOIN NCLINE_D ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
             }
@@ -795,6 +803,9 @@ public class NonconformanceListDAO extends BaseDAO {
                 } else {
                     ncRecord.setNcHold("F");
                 }
+                ncRecord.setAppliesToMassProcess((String) item[86]);
+                ncRecord.setAppliesToMassReverse((String) item[87]);
+                ncRecord.setLockedBy((String) item[88]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {

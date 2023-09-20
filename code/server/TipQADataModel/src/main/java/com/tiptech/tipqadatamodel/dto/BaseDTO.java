@@ -8,7 +8,14 @@ public class BaseDTO {
     String message;
     private MESSAGE_TYPE messageType;
 
-    
+    public BaseDTO() {
+    }
+
+    public BaseDTO(String message, MESSAGE_TYPE messageType) {
+        this.message = message;
+        this.messageType = messageType;
+    }
+
     public MESSAGE_TYPE getMessageType() {
         if(messageType == null) {
             //TODO - Remove this block after setting the 
