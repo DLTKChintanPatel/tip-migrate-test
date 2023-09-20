@@ -2713,6 +2713,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <program>sc</program>
             <programArguments> privs TIPWEBAppServer SeServiceLogonRight=${serviceUsername}</programArguments>
             <runAs>administrator</runAs>
+			<wrapInScript>1</wrapInScript>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
