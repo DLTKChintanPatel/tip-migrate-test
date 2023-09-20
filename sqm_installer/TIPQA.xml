@@ -1287,7 +1287,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} "${defaultSecretKey}"</execArgs>
             <name>storePassword</name>
             <ruleList>
                 <isFalse>
@@ -1297,7 +1297,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} "${defaultSecretKey}"</execArgs>
             <name>aliasPassword</name>
             <ruleList>
                 <isFalse>
@@ -1875,7 +1875,7 @@ saml.keystore.alias.password = ${aliasPassword}
         </deleteFile>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} "${defaultSecretKey}"</execArgs>
             <name>dbPassword</name>
             <ruleList>
                 <isFalse>
@@ -2697,6 +2697,23 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <program>${tomcatDir}\bin\service.bat</program>
             <programArguments>install TIPWEBAppServer</programArguments>
             <runAs>administrator</runAs>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </runProgram>
+		<runProgram>
+            <explanation>Give user the service as a logon right</explanation>
+            <program>sc</program>
+            <programArguments> privs TIPWEBAppServer SeServiceLogonRight=${serviceUsername}</programArguments>
+            <runAs>administrator</runAs>
+			<wrapInScript>1</wrapInScript>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>

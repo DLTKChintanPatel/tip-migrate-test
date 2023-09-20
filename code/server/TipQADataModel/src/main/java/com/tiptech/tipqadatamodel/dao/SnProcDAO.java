@@ -2687,7 +2687,7 @@ public class SnProcDAO extends BaseDAO {
         sql.append("AND TRANS_TYPE = 'A' \n");
         sql.append("AND LAST_OPERATION = :opType  \n");
         sql.append("AND HOST_ORGANIZATION in :hostOrganization \n");
-        sql.append("ORDER BY WORK_ORDER \n");
+        sql.append("ORDER BY WORK_ORDER, G_HOST_SERIAL_ASSIGNMENTS_PK \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), GHostSerialAssignments.class);

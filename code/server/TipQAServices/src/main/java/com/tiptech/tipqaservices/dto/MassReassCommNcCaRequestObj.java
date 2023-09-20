@@ -18,6 +18,9 @@ public class MassReassCommNcCaRequestObj {
     private long casn;
     private String caNumber;
     private String caWhoResp;
+    private boolean autoClose;
+    private boolean userAcceptedAllWarnings;
+    private boolean ncWhoRespChanged;
 
     public long getNcsn() {
         return ncsn;
@@ -74,6 +77,28 @@ public class MassReassCommNcCaRequestObj {
     public void setCaWhoResp(String caWhoResp) {
         this.caWhoResp = caWhoResp;
     }
-    
-    
+
+    public boolean isAutoClose() {
+        return autoClose;
+    }
+
+    public void setAutoClose(boolean autoClose) {
+        this.autoClose = autoClose;
+    }
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public boolean isNcWhoRespChanged() {
+        return ncWhoRespChanged;
+    }
+
+    public void setNcWhoRespChanged(boolean ncWhoRespChanged) {
+        this.ncWhoRespChanged = ncWhoRespChanged;
+    }
 }

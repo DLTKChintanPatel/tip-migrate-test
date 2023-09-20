@@ -18,6 +18,8 @@ public class MassReassignCommNcCaRequestDTO {
     private String moduleType;
     private String tagType;
     private String businessUnit;
+    private boolean massProcessing;
+    private boolean massReversing;
 
     public List<MassReassCommNcCaRequestObj> getRecordsToBeUpdated() {
         return recordsToBeUpdated;
@@ -66,7 +68,20 @@ public class MassReassignCommNcCaRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
-    
+
+    public boolean isMassProcessing() {
+        return massProcessing;
+    }
+
+    public void setMassProcessing(boolean massProcessing) {
+        this.massProcessing = massProcessing;
+    }
+
+    public boolean isMassReversing() {
+        return massReversing;
+    }
+
+    public void setMassReversing(boolean massReversing) {
+        this.massReversing = massReversing;
+    }
 }

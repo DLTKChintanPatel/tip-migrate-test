@@ -271,7 +271,8 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" NC_SERIAL_MASTER.DATE_CODE, NC_SERIAL_MASTER.HEAT_CODE,");
         queryBuff.append(" NC_SERIAL_MASTER.LOT_CODE, NC_SERIAL_MASTER.TRACE_CODE,");
         queryBuff.append(" NC_SERIAL_MASTER.STORED_UID, NC_SERIAL_MASTER.CONCATENATED_UID,");
-        queryBuff.append(" NC_SERIAL_MASTER.RAW_UID");
+        queryBuff.append(" NC_SERIAL_MASTER.RAW_UID,");
+        queryBuff.append(" NC_SERIAL_MASTER.MOD_LINK_TRANSACT_SN");
         queryBuff.append(" FROM NC_SERIAL_CLS, NC_SERIAL_MASTER");
         queryBuff.append(" WHERE ");
         queryBuff.append(" (NC_SERIAL_CLS.NCSN = :NCSN)");
@@ -306,6 +307,7 @@ public class NonconformanceLineDao extends BaseDAO {
             ncSerialData.setStoredUid((String) queryRow[11]);
             ncSerialData.setConcatenatedUid((String) queryRow[12]);
             ncSerialData.setRawUid((String) queryRow[13]);
+            ncSerialData.setModLinkTransactSn((BigDecimal) queryRow[14]);
             ncSerialClsList.add(ncSerialData);
         }
         return ncSerialClsList;

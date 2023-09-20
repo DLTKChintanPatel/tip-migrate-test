@@ -1409,14 +1409,15 @@ public class RiskManagementService extends BaseDAO {
             List<RskTaskPlan> taskPlansToDelete = new ArrayList<>();
             for (int i = 0; i < rskTaskPlansFromDB.size(); ++i) {
                 boolean isFound = false;
-                for (int j = 0; j < rskTaskPlans.size() && !isFound && rskTaskPlans.get(j).getTpsn() != 0; ++j) {
-                    if (rskTaskPlansFromDB.get(i).getTpsn() == rskTaskPlans.get(j).getTpsn()) {
+                for (int j = 0; j < rskTaskPlans.size(); ++j) {
+                    if (rskTaskPlans.get(j).getTpsn() != 0 && rskTaskPlansFromDB.get(i).getTpsn() == rskTaskPlans.get(j).getTpsn()) {
                         isFound = true;
                         rskTaskPlans.get(j).setIndex(i);
                         rskTaskPlans.get(j).setExistInDb("T");
+                        break;
                     }
                 }
-                if (isFound == false) {
+                if (!isFound) {
                     taskPlansToDelete.add(rskTaskPlansFromDB.get(i));
                 }
             }

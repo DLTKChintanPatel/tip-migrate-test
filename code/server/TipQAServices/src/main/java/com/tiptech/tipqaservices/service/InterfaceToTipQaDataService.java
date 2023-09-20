@@ -129,6 +129,9 @@ public class InterfaceToTipQaDataService {
 
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDataService.class);
 
+    final int MAX_RETRY = 3;
+    final String LOCK_ACQUISITION_EXP = "LockAcquisitionException";
+
     @Autowired
     private DateUtils dateUtils;
 
@@ -838,8 +841,23 @@ public class InterfaceToTipQaDataService {
                     if (!isWOSubAgent && isNullorEmpty(workOrderForSnBomUpper)) {
                         workOrderForSnBomUpper = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
                     }
-                    SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), workOrderForSnBomUpper, stgBomUpper.getBomConfigId(), businessUnit);
-
+                    SnBomUpper snBomUpper = new SnBomUpper();
+                    int retry = 0;
+                    while(retry < 5) {
+                        try {
+                            snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), workOrderForSnBomUpper, stgBomUpper.getBomConfigId(), businessUnit);
+                            break;
+                        } catch (RuntimeException e) {
+                            if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                                retry++;
+                                if(retry >= MAX_RETRY) {
+                                    throw e;
+                                }
+                            } else {
+                                throw e;
+                            }
+                        }
+                    }
                     Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
 
                 String[] propertiesToSkip = null;
@@ -1046,7 +1064,24 @@ public class InterfaceToTipQaDataService {
             templateBomUpper = itemDAO.getsnBomUpper(snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), templateWorkOrder,
                     businessUnit, businessUnitList, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
         }
-        List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+
+        List<StgBomLower> stgBomLowers = new ArrayList<>();
+        int retry = 0;
+        while(retry<5){
+            try {
+                stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+                break;
+            } catch (RuntimeException e) {
+                if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                    retry++;
+                    if(retry >= MAX_RETRY) {
+                        throw e;
+                    }
+                } else {
+                    throw e;
+                }
+            }
+        }
         stgBomLowers.sort((a, b) -> {
             if (a.getLlComponentBomConfigId() == null) return 1;
             else if (b.getLlComponentBomConfigId() == null) return -1;
@@ -1103,13 +1138,46 @@ public class InterfaceToTipQaDataService {
             }
     
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
-            snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
-                    stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlComponentBomConfigId());
-            
-            List<SnBomLower> snBomLowerList = itemDAO.getSnBomLowersWithSameLLMatch(
-                    snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
-                    stgBomlower.getLlOrder(), businessUnit, hostItemId, stgBomlower.getLlComponentBomConfigId());
+
+            retry = 0;
+            while(retry<5){
+            try {
+                snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                        refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlComponentBomConfigId());
+                break;
+            } catch (RuntimeException e) {
+                if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                    retry++;
+                    if(retry >= MAX_RETRY) {
+                        throw e;
+                    }
+                } else {
+                    throw e;
+                }
+            }
+        }
+
+            retry = 0;
+            List<SnBomLower> snBomLowerList = new ArrayList<>();
+            while(retry<5){
+                try {
+                    snBomLowerList = itemDAO.getSnBomLowersWithSameLLMatch(
+                            snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
+                            stgBomlower.getLlOrder(), businessUnit, hostItemId, stgBomlower.getLlComponentBomConfigId());
+                    break;
+                } catch (RuntimeException e) {
+                    if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                        retry++;
+                        if(retry >= MAX_RETRY) {
+                            throw e;
+                        }
+                    } else {
+                        throw e;
+                    }
+                }
+            }
+
             
             if ("D".equals(stgBomlower.getTransType()) && isWOSubAgent) {
                 for (SnBomLower lower : snBomLowerList) {
@@ -1196,11 +1264,25 @@ public class InterfaceToTipQaDataService {
         if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && shouldExplodeBom) {
             explodeBomForDeltekMap.put(countingKey, true);
         }
-    
+        int retry = 0;
         if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
-            snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
-                    stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    "N/A", hostItemId, stgBomlower.getLlComponentBomConfigId());
+            while(retry < 5) {
+            try {
+                snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                        "N/A", hostItemId, stgBomlower.getLlComponentBomConfigId());
+                break;
+            } catch (RuntimeException e) {
+                if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                    retry++;
+                    if(retry >= MAX_RETRY) {
+                        throw e;
+                    }
+                } else {
+                    throw e;
+                }
+            }
+        }
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
             snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
             String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
