@@ -61,7 +61,7 @@
                 <!-- <span class="required">*</span> -->
             </div>
             <div class="row">
-                <input [disabled]="disableFldBasedOnCondition() || record.receiverNumber || poNumChanged || domain.partNumberOnly || domain.supplierRestricted" id="woInput"
+                <input [disabled]="disableFldBasedOnCondition() || record.receiverNumber || !isNullOrEmpty(record.poNumber) || domain.partNumberOnly || domain.supplierRestricted" id="woInput"
                         (ngModelChange)="dataChanged();clearWorkOrderFields();" class="form-control" type="text"
                         [(ngModel)]="record.workOrder"  maxlength="50"
                         (blur)="findWoOnBlur()"

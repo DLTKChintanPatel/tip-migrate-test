@@ -33,7 +33,7 @@
                         </div>  
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <div style="padding-bottom: 10px" class="pull-right">
-                                <button id='workOrderStepRelationButton4' class="btn btn-md btn-primary" [disabled]="domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || domain.workInstructions.selectedWo.planNumber == 0 || (domain.workInstructions.selectedWo.planApprovalStatus && domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
+                                <button id='workOrderStepRelationButton4' class="btn btn-md btn-primary" [disabled]="isCopyStepsDisabled()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
                                 <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
                                 <button id='workOrderStepRelationButton5' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
                                 <button id='workOrderStepRelationButton6' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (click)="applyRequest()">{{vari[0].APPLY}}</button>
