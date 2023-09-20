@@ -14,19 +14,19 @@ public class IPInspectDetailRequestDTO {
 
     private Long ipRecordPk;
     private Boolean lockRecord;
-    private String businessunit;
+    private String businessUnit;
     private Long ipsn;
 
-    public IPInspectDetailRequestDTO(Boolean lockRecord, String businessunit, Long ipsn) {
+    public IPInspectDetailRequestDTO(Boolean lockRecord, String businessUnit, Long ipsn) {
         this.lockRecord = lockRecord;
-        this.businessunit = businessunit;
+        this.businessUnit = businessUnit;
         this.ipsn = ipsn;
     }
 
-    public IPInspectDetailRequestDTO(Long ipRecordPk, Boolean lockRecord, String businessunit, Long ipsn) {
+    public IPInspectDetailRequestDTO(Long ipRecordPk, Boolean lockRecord, String businessUnit, Long ipsn) {
         this.ipRecordPk = ipRecordPk;
         this.lockRecord = lockRecord;
-        this.businessunit = businessunit;
+        this.businessUnit = businessUnit;
         this.ipsn = ipsn;
     }
     
@@ -34,12 +34,12 @@ public class IPInspectDetailRequestDTO {
     public IPInspectDetailRequestDTO () {
     }
 
-    public String getBusinessunit() {
-        return businessunit;
+    public String getBusinessUnit() {
+        return businessUnit;
     }
 
-    public void setBusinessunit(String businessunit) {
-        this.businessunit = businessunit;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public Long getIpsn() {

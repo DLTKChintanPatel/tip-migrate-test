@@ -11735,3 +11735,4 @@ PROCESSED_VIA_MASS_REVERSE = Processed via Mass NC Reverse Action
 CAN_NOT_MASS_PROCESS_NC = Can not process via Mass NC Process Action. Please process manually.
 SUBASSY_COMPONENT_PART_NUMBER_INVALID = Please enter a valid Subassy/Component Part Number
 SUBASSY_COMPONENT_PART_NUMBER_WARN = The Subassy/Component Part Number entered is not valid. Do you wish to continue?
+INSPECTION_SN=Inspection SN
