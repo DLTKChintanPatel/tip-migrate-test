@@ -8948,18 +8948,13 @@ public class ShopFloorService {
         // Hence, When the step completes and outbound record is created, using the full quantity
         if (isUsingDeltekInterface) {
             mrpObject.setMfgQty(operation.getQtyMfg().longValue());
+            mrpObject.setDateCodeQuantity(operation.getStepQty().longValue());
         } else {
             mrpObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty() - request.getCurrentWoOperationStep().getQtyMfg().longValue() );
+            mrpObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
         }
         mrpObject.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
         mrpObject.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
-        // Current Deltek interface implementation does not support outbound record creation for partial qty.
-        // Hence, When the step completes and outbound record is created, using the full quantity 
-        if (isUsingDeltekInterface) {
-            mrpObject.setDateCodeQuantity(operation.getStepQty().longValue());
-        } else {
-            mrpObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
-        }
         mrpObject.setHostOrganization(request.getWorkOrderOperationStep().getHostOrganization());
         mrpObject.setStoredUID(request.getWorkOrderOperationStep().getStoredUID());
         mrpObject.setConcatenatedUID(request.getWorkOrderOperationStep().getConcatenatedUID());
