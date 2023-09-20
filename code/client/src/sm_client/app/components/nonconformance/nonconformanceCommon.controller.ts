@@ -759,6 +759,8 @@ export class NonconformanceCommonController extends BaseComponentController {
         row.ncNumber = ncRecord.ncnumber;
         row.ncPartNumber = ncRecord.ncPn;
         row.isNcViewOnly = false;
+        row.appliesToMassProcess = lodash.get(this, "domain.ncData.ncTypeObject.appliesToMassProcess");
+        row.appliesToMassReverse = lodash.get(this, "domain.ncData.ncTypeObject.appliesToMassReverse");
         return row;
     }
 

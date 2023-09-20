@@ -87,22 +87,24 @@
     </div>
 </ng-template>
 
-<ng-template #ncWhoRespEditTemplate let-options="options" class="cell-findform-editbox">
+<ng-template #ncWhoRespEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.ncWhoResp" [maxLength]="8" 
-            (onValueChanged)="onWhoRespChanged($event)">
+            (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v pull-right cell-findform"
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
     </div>
 </ng-template>
 
-<ng-template #caWhoRespEditTemplate let-options="options" class="cell-findform-editbox">
+<ng-template #caWhoRespEditTemplate let-options="options" >
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.caWhoResp" [maxLength]="8" 
-            (onValueChanged)="onWhoRespChanged($event)">
+            (onValueChanged)="options.setValue($event.value)">
         </dx-text-box> 
-        <i class="fa fa-ellipsis-v pull-right cell-findform"
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupFF(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -133,11 +135,43 @@
     </div>
 </div>
 
+<div class="modal" #validationReport tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 830px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{validationReportHeader}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        {{validationReporTitle}}
+                    </div>
+                    <div class="col-sm-12">
+                        <tip-grid
+                            [gridContainer]="validationReportGridContainer"
+                            [gridConfig]="validationReportGridConfig"
+                            [results]="validationReportGridData">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='ncListButton11' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}" (click)="validationReportOkClicked()">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].OK}}</div>
+                </button>
+                <button id='ncListButton12' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].CANCEL}}" (click)="closeMassReassCommModal()">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tip-reassignee-find-form 
     [lang]="lang"
     [parentScope]="thisScope"
     [fromModuleScreen]="fromModuleScreen"
-    (onReassign)="setAssignToValue($event)"
+    (onReassign)="reassigneeFindFormClickOk($event)"
 >
 </tip-reassignee-find-form>
 

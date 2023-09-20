@@ -84,4 +84,7 @@ export class NcSQMListDTO {
     typeSrRate?: string;
     ncProjectDesc?: string;
     ncHold?: string;
+    lockedBy?: string;
+    appliesToMassProcess?: string;
+    appliesToMassReverse?: string;
 }

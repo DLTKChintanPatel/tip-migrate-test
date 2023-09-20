@@ -332,6 +332,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     thisContext: any;
     readOnlyForSupplierRestrictedUser: boolean;
     dispositionManagerIndex: number;
+    splittedWarningMsgs: string[];
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -2797,6 +2798,16 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                     this.warningMessage = data.message;
                     this.displayErrorMessage(this.warningMessage);
+                } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
+                    this.warningMessage = this.vari[0].SUBASSY_COMPONENT_PART_NUMBER_INVALID;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            $("#dispPn").trigger("focus");
+                        }
+                    });
+                } else if (data.message && data.messageType == "WARNING") {
+                    this.splittedWarningMsgs = data.message.split("%split%");
+                    this.showNextSplittedWarningMessage();
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.displayErrorMessage(data.message);
@@ -6235,4 +6246,32 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             });
     }
 
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.acceptedWarning = true;
+            this.processToNextStatus();
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
+
+    clickSplittedWarningNo(): void {
+        if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
+            $("#dispPn").trigger("focus");
+        }
+    }
 }

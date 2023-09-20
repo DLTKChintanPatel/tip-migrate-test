@@ -138,6 +138,7 @@ export class ApprovalIdsComponent implements OnInit {
     }
 
     approvalIdsOkClick() {
+        this.findFormComponent.hideFindForm();
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 

@@ -82,6 +82,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	nextOrder: number;
 	ApprPassword: string;
 	thisContext: any;
+    splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, 
@@ -617,12 +618,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.approveStatus = "";
     }
 
-    processToNextStatus(): void {
+    processToNextStatus(userAcceptedAllWarnings?: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "ncWhoResp":    this.ncRecord.ncWhoResp
+            "ncsn":                    this.ncRecord.ncsn,
+            "businessUnit":            this.userData.businessUnit,
+            "loginId":                 this.userData.loginId,
+            "ncWhoResp":               this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
         this.ncApprovalsService.processToNextNcStatus(params)
             .subscribe(data =>{
@@ -635,6 +637,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.warningMessage = data.message;
 						this.showNcApprovalsWarning();
+                    } else if (data.message && data.messageType == "WARNING") {
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
                     } else {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
 						this.showNcApprovalsWarning();
@@ -1322,4 +1327,26 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				}
 			});
 	}
+
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.processToNextStatus(true);
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
 }
