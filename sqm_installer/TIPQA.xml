@@ -2708,6 +2708,22 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
+		<runProgram>
+            <explanation>Give user the service as a logon right</explanation>
+            <program>sc</program>
+            <programArguments> privs TIPWEBAppServer SeServiceLogonRight=${serviceUsername}</programArguments>
+            <runAs>administrator</runAs>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </runProgram>
         <runProgram>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>

@@ -28,6 +28,7 @@ public class NcReverseRequestDTO extends NcBaseDTO {
 
     private String locateCode;
     Boolean isInternalUser;
+    private boolean massReversing;
 
 
 
@@ -126,5 +127,13 @@ public class NcReverseRequestDTO extends NcBaseDTO {
 
     public void setIsInternalUser(Boolean isInternalUser) {
         this.isInternalUser = isInternalUser;
+    }
+
+    public boolean isMassReversing() {
+        return massReversing;
+    }
+
+    public void setMassReversing(boolean massReversing) {
+        this.massReversing = massReversing;
     }
 }

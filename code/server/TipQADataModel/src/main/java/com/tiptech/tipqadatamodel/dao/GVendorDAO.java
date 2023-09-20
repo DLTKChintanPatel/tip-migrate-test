@@ -574,8 +574,8 @@ public class GVendorDAO extends BaseDAO{
                         " G_VENDOR.TOOL_MFG_ONLY, \n" +
                         " G_VENDOR.SUBTIER_TYPE, \n" +
                         " G_VENDOR.SUPPLIER_STATUS, \n" +
-                        " G_VENDOR.G_VENDOR_PK \n" +
-                      //  " G_VENDOR_SITES.SITE_CODE \n" +
+                        " G_VENDOR.G_VENDOR_PK, \n" +
+                        " G_VENDOR_SITES.SITE_CODE \n" +
                         " FROM G_VENDOR \n" +
                         "   LEFT JOIN G_VENDOR_SURVEY \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +

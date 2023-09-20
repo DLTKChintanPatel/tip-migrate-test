@@ -31,7 +31,10 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String apprGroup;
     private boolean fromInterface;
     private boolean autoClose;
-    private boolean warningAccepted;
+    private boolean massProcessing;
+    private boolean whoRespChangedFromMassReassModal;
+    private String actionHistText;
+    private boolean onlyValidating;
 
     public String getApprGroup() {
         return apprGroup;
@@ -177,12 +180,36 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         this.autoClose = autoClose;
     }
 
-    public boolean isWarningAccepted() {
-        return warningAccepted;
+    public boolean isMassProcessing() {
+        return massProcessing;
     }
 
-    public void setWarningAccepted(boolean warningAccepted) {
-        this.warningAccepted = warningAccepted;
+    public void setMassProcessing(boolean massProcessing) {
+        this.massProcessing = massProcessing;
+    }
+
+    public boolean isWhoRespChangedFromMassReassModal() {
+        return whoRespChangedFromMassReassModal;
+    }
+
+    public void setWhoRespChangedFromMassReassModal(boolean whoRespChangedFromMassReassModal) {
+        this.whoRespChangedFromMassReassModal = whoRespChangedFromMassReassModal;
+    }
+
+    public String getActionHistText() {
+        return actionHistText;
+    }
+
+    public void setActionHistText(String actionHistText) {
+        this.actionHistText = actionHistText;
+    }
+
+    public boolean isOnlyValidating() {
+        return onlyValidating;
+    }
+
+    public void setOnlyValidating(boolean onlyValidating) {
+        this.onlyValidating = onlyValidating;
     }
 
     @Override
