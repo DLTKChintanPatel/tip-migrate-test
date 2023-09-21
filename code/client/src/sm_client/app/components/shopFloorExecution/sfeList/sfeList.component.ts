@@ -17,7 +17,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import moment from 'moment';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import DataSource from "devextreme/data/data_source";
-import dxDataGrid, { RowPreparedEvent } from "devextreme/ui/data_grid";
+import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
 import { ShopFloorWorkOrderItem } from "../shopFloorExecution.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
@@ -389,11 +389,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         };
 
-        gridConfig.onSelectionChanged = (e) => {
+        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<ShopFloorWorkOrderItem, ShopFloorWorkOrderItem>) => {
             $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData) > 0) {
                 if (this.domain.showGroupOperationList) {
                     this.domain.selectedGroupOperationListRows = lodash.cloneDeep(e.selectedRowsData);
+                    this.deselectDuplicateRows(e);
                 } else {
                     if (e.selectedRowsData.length > 1) {
                         if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
@@ -608,7 +609,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             dataGrid.option("selection.mode", "multiple");
         } else {
             this.domain.showGroupOperationList = false;
-            dataGrid.option("selection.mode", "singlle");
+            dataGrid.option("selection.mode", "single");
         }
         this.queryPromise = firstValueFrom((this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<any>>).pipe(map(response => response.body)));
         return this.queryResultPromise = this.queryPromise.then(data => {
@@ -1393,6 +1394,20 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             if (!lodash.isEmpty(this.domain.current.lastQuery)) {
                 this.executeQuery(this.domain.current.lastQuery);
             }
+        }
+    }
+
+    deselectDuplicateRows(e: SelectionChangedEvent<ShopFloorWorkOrderItem, ShopFloorWorkOrderItem>): void {
+        let duplicateRows: ShopFloorWorkOrderItem[] = [];
+        e.selectedRowKeys.forEach((item1, index1) => {
+            let duplicateRow: ShopFloorWorkOrderItem = e.selectedRowKeys.find((item2, index2) => 
+                index1 < index2 && item1.workOrder == item2.workOrder && item1.gworkOrderOperStepsPk == item2.gworkOrderOperStepsPk);
+            if (duplicateRow) {
+                duplicateRows.push(item1);
+            }
+        });
+        if (lodash.size(duplicateRows)) {
+            e.component.deselectRows(duplicateRows);
         }
     }
 
