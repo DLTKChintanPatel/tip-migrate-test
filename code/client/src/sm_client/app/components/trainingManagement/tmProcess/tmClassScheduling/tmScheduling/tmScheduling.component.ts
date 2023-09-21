@@ -354,6 +354,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     .saveAttachmentBars([this.tmSchedulingAttachment])
                     .then(() => {
                         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
+                            this.setMemoAndAttachment();
                             if (data.message) {
                                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                                 if (data.message != 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
