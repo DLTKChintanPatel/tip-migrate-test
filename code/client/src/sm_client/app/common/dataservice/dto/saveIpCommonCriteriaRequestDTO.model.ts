@@ -10,4 +10,5 @@ export interface SaveIpCommonCriteriaRequestDTO extends BaseRequestDTO {
     userAcceptedWarnings?: string[];
     requiredToolsList?: IpCritRequiredTools[];
     customElement?: CustomElementCreateRequestDTO;
+    isFromApi?: boolean;
 }
