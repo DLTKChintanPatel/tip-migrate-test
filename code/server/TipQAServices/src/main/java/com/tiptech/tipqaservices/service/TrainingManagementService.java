@@ -748,7 +748,7 @@ public class TrainingManagementService {
         return response;
     }
 
-    public TmClassListResponseDTO getTmClassSchedulingList(TmClassListRequestDTO req){
+    public TmClassListResponseDTO getTmClassSchedulingList(TmClassListRequestDTO req) throws Exception {
         TmClassListResponseDTO response = new TmClassListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<TmClassScheduleDTO>  trainingClassQueryResult = trainingManagementDAO.getTrainingClassQueryResult(req, buList);
@@ -2254,7 +2254,7 @@ public class TrainingManagementService {
         return response;
     }
 
-    public UpdatePersonnelToSkillRecordsResponseDTO updatePersonnelToSkillRecords(UpdatePersonnelToSkillRecordsRequestDTO req) {
+    public UpdatePersonnelToSkillRecordsResponseDTO updatePersonnelToSkillRecords(UpdatePersonnelToSkillRecordsRequestDTO req) throws Exception {
         UpdatePersonnelToSkillRecordsResponseDTO response = new UpdatePersonnelToSkillRecordsResponseDTO();
         TmClassScheduleDTO tmClassScheduleDTO = req.getTmClassScheduleDTO();
         List <String> failedPersonnelIds = new ArrayList<>();
