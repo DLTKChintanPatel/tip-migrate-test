@@ -810,8 +810,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     checkMultipleRecordsWithSameSupplierSelected() {
-        return this.domain.allSelectedListRows.length > 1 &&
-            !this.domain.allSelectedListRows.some(record =>
+        return !this.domain.allSelectedListRows.some(record =>
                 record.caSupplier != this.domain.allSelectedListRows[0].caSupplier
                 || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
     }
