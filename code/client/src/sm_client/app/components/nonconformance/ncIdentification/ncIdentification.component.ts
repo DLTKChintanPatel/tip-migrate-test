@@ -389,6 +389,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ncSerialListGridHelper: GridHelper;
     disableValidateSerial: boolean = false;
     oldPoNumber: string;
+    oldWorkOrder: string;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -503,6 +504,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
+        }
+
+        if(this.ncRecord.workOrder){
+            this.oldWorkOrder = this.ncRecord.workOrder;
+        }
+
+        if(this.ncRecord.ncPo){
+            this.oldPoNumber = this.ncRecord.ncPo;
         }
     }
 
@@ -2996,7 +3005,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     workOrderModified(): void {
-        if(this.workOrder && this.workOrder.workOrder === this.ncRecord.workOrder){
+        if(this.oldWorkOrder && this.oldWorkOrder === this.ncRecord.workOrder){
             return ;
         }
         if (!this.dataLoading && !this.getIsStatusViewOnly()) {
@@ -3045,6 +3054,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     populateWorkOrderFields(woData: GWorkOrders): void {
+        this.oldWorkOrder = woData.workOrder;
         this.ncRecord.workOrder = woData.workOrder;
         this.ncRecord.ncPn = woData.partNumber;
         this.ncRecord.ncProject = woData.project;
