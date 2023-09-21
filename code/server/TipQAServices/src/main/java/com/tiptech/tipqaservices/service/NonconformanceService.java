@@ -4722,7 +4722,7 @@ public class NonconformanceService {
                             finalStatus);
                 }
                 if (!isNullorEmpty(validDispCode.getMessage())) {
-                    setMessage(response, validateResponsibleUserDTO);
+                    setMessage(response, validDispCode);
                 } else {
                     nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncCauseCodes, isFromInterface);
                     if (isNullorEmpty(response.getMessage()) && !req.isOnlyValidating()) {
