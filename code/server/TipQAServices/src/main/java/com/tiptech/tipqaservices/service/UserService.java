@@ -313,7 +313,7 @@ public class UserService {
         defaultAcIdSupplierRel = isNull(defaultAcIdSupplierRel) ? alterDefaultAcIdSupplierRel : defaultAcIdSupplierRel;
         if (defaultAcIdSupplierRel != null) {
             GVendor gVendor = gVendorDAO.getActiveGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits);
-            GVendorSites gVendorSites = gVendorSitesDAO.getActiveVendorSite(defaultAcIdSupplierRel.getSupplierNumber(), defaultAcIdSupplierRel.getSiteCode(), businessUnits);
+            GVendorSites gVendorSites = gVendorSitesDAO.getActiveVendorSite(defaultAcIdSupplierRel.getSupplierNumber(), defaultAcIdSupplierRel.getSiteCode(), businessUnits, businessUnitName);
             if (gVendor == null || gVendorSites == null) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
