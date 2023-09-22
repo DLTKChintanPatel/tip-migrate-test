@@ -2110,6 +2110,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 } else {
                     hideModal('#findAssigneeModel');
                     this.caData.caResults = data.caRecord;
+                    this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                    this.domain.setSelectedListRow(this.caData.caResults);
                     this.domain.setHeaderInfo( this.caData.caResults);
                     this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
                 }
