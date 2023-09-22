@@ -34,6 +34,7 @@ import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFi
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { CaTaskPlanTemplateDTO } from "../../../common/dataservice/dto/CaTaskPlanTemplateDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { CAToAMRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/cAToAMRelationRequestDTO.model";
 
 @Component({
 	selector: 'ca-task-plan',
@@ -100,7 +101,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	targetRow: null;
 	caRowData: any;
 	selectedRowIndex: number;
-	gridToBeRefreshed: boolean;
+	taskPlanTextChanged: boolean = false;
+	followUpTextChanged: boolean = false;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -160,7 +162,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.currentLetter = this.stateParams.currentLetter;
 		this.domain.setProcessEnabled(false);
 		this.screenReadOnly = this.stateParams.screenReadOnly;
-		this.gridToBeRefreshed = true;
 
 		this.taskElement = {
 			"id": "taTask",
@@ -337,7 +338,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			if (keys.length == 0) {
 				e.component.selectRowsByIndexes([0]);
 				this.caRowData = e.component.getSelectedRowsData()[0];
-			}
+			} else {
+                let row: CaTaskPlanDTO = this.caTaskPlanGridData.find(x => x.tpsn == keys[0].tpsn);
+                if (row != keys[0] || this.taskPlanTextChanged || this.followUpTextChanged) {
+                    e.component.selectRows([row], false);
+                    this.taskPlanTextChanged = false;
+                    this.followUpTextChanged = false;
+                }
+            }
 			// if (this.caPwadmin.allowTaskPlanSequence === "T") {
 			// 	this.initDragging(e.element);
 			// }
@@ -599,6 +607,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.resetRevisionFlag();
 								let self = this;
 								setTimeout(() => {
+									//TODO: Might be faulty code. Needs to be investigated
 									self.caTaskPlanGrid.getGridInstance().selectRowsByIndexes([0]);
 									self.updateViews();
 									self.fillMemoText();
@@ -979,16 +988,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	updateTaskPlanText(): void {
-		if(this.gridToBeRefreshed){
-			this.refreshAndRepaintGrid(this.caTaskPlanGrid);
-			this.gridToBeRefreshed = false;
-		}
 		if (this.domain.lockedSn != this.caRecord.casn) {
 			this.lockCa(this.caRecord.casn);
 		}
 		$log.info('updateTaskPlanText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
+			this.taskPlanTextChanged = true;
 			this.isModified = true;
 			row.isTaskPlanTextRevised = 'T';
 			row.taskPlanText = this.taskPlanText;
@@ -1002,6 +1008,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		$log.info('updateFollowupText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
+			this.followUpTextChanged = true;
 			this.isModified = true;
 			row.isFollowupTextRevised = 'T';
 			row.followupText = this.followupText;

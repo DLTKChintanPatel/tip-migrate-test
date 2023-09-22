@@ -119,6 +119,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>;
     gridKey: NcTaskPlanExtended;
     thisContext: any;
+    taskPlanTextChanged: boolean = false;
+    resultTextChanged: boolean = false;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, 
@@ -353,8 +355,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 e.component.selectRowsByIndexes([0]);
             } else {
                 let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => x.tpsn == keys[0].tpsn);
-                if (row != keys[0]) {
+                if (row != keys[0] || this.taskPlanTextChanged || this.resultTextChanged) {
                     e.component.selectRows([row], false);
+                    this.taskPlanTextChanged = false;
+                    this.resultTextChanged = false;
                 }
             }
         };
@@ -1070,6 +1074,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         $log.info('updateTaskPlanText ');
         let row = this.getSelectedRow();
         if (row != null) {
+            this.taskPlanTextChanged = true;
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = lodash.cloneDeep(this.taskPlanText);
             this.isRowUpdated = true;
@@ -1083,6 +1088,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         $log.info('updateResultText ');
         let row = this.getSelectedRow();
         if (row != null) {
+            this.resultTextChanged = true;
             row.isResultTextRevised = 'T';
             row.resultsText = lodash.cloneDeep(this.resultsText);
             this.isRowUpdated = true;
