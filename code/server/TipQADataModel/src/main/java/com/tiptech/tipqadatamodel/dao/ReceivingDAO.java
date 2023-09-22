@@ -2096,7 +2096,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
-        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER\n");
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER,\n");
+        sql.append("RI_TRANSACT.CUSTOM1,\n");   //38
+        sql.append("RI_TRANSACT.CUSTOM2,\n");
+        sql.append("RI_TRANSACT.CUSTOM3\n");
         sql.append("FROM RI_TRANSACT \n");
         if(!isNull(buList)) {
             sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
@@ -2188,6 +2191,9 @@ public class ReceivingDAO extends BaseDAO {
             dto.setManufacturerDesc((String)item[35]);
             dto.setConfigCreated(!isNull(item[36]) ? item[36].toString() : null);
             dto.setInventoryItemNumber((String) item[37]);
+            dto.setCustom1((String) item[38]);
+            dto.setCustom2((String) item[39]);
+            dto.setCustom3((String) item[40]);
             result.add(dto);
         }
 
@@ -2256,7 +2262,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
         sql.append(") AS CONFIG_CREATED,\n");
-        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER\n");
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER,\n");
+        sql.append("RI_TRANSACT.CUSTOM1,\n");   //38
+        sql.append("RI_TRANSACT.CUSTOM2,\n");
+        sql.append("RI_TRANSACT.CUSTOM3\n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
@@ -2336,6 +2345,9 @@ public class ReceivingDAO extends BaseDAO {
             dto.setManufacturerDesc((String)item[35]);
             dto.setConfigCreated(!isNull(item[36]) ? item[36].toString() : null);
             dto.setInventoryItemNumber((String) item[37]);
+            dto.setCustom1((String) item[38]);
+            dto.setCustom2((String) item[39]);
+            dto.setCustom3((String) item[40]);
             result.add(dto);
         }
 

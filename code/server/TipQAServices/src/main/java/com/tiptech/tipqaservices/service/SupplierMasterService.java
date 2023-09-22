@@ -1679,6 +1679,9 @@ public class SupplierMasterService {
                 gHostVendorPartStatus.setHostMrpType(part.getHostMrpType());
             }
             isNewRecord = true;
+        } else if( "A".equals(gHostVendorPartStatus.getTransType())) {
+            gHostVendorPartStatus.setGHostVendorPartStatusPk(0);
+            gHostVendorPartStatus.setTransId(0);
         }
         BeanUtils.copyProperties( partStatus, gHostVendorPartStatus );
         gHostVendorPartStatus.setHostOrganizationAsl( partStatus.getHostOrganization() );

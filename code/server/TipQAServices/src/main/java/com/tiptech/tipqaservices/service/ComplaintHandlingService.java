@@ -3081,11 +3081,11 @@ public class ComplaintHandlingService {
         fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
         if (updateEscalation) {
-            if (!isNull(updates.getNextEscDate())) {
+            if (isNull(updates.getNextEscDate())) {
                 fetched.setNextEscDate(null);
             }
-            if (!isNullorEmpty(updates.getLastEscLoginid())) {
-                fetched.setLastEscLoginid(null);
+            if (isNullorEmpty(updates.getLastEscLoginid())) {
+                fetched.setLastEscLoginid("");
             }
         }
 
@@ -3839,6 +3839,8 @@ public class ComplaintHandlingService {
                 req.getReassignComntText(), req.getCcLoginId());*/
         if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
             chRecord.setChWhoResp(req.getNewChWhoResp());
+            chRecord.setNextEscDate(null);
+            chRecord.setLastEscLoginid("");
         }
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
