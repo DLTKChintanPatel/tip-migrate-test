@@ -4,6 +4,8 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 
@@ -22,6 +24,8 @@ public class TransactOrReturnMaterialApiRelatedData {
     List<LowerLevelResponseDTO> matchingLowerLevels;
     BigDecimal totalIssuedQuantity;
     boolean sendTransactionEmailNotification;
+    TCMAllocationStatus allocationStatusObj;
+    SnUpperLevel upperLevel;
 
     public TransactOrReturnMaterialRequestDTO getRequestDTO() {
         return requestDTO;
@@ -128,11 +132,27 @@ public class TransactOrReturnMaterialApiRelatedData {
         return gLotTransactions != null ? gLotTransactions.getHostMrpType() : gSnTransactions != null ? gSnTransactions.getHostMrpType() : null;
     }
 
-    public boolean getSendTransactionEmailNotification() {
+    public boolean isSendTransactionEmailNotification() {
         return sendTransactionEmailNotification;
     }
 
     public void setSendTransactionEmailNotification(boolean sendTransactionEmailNotification) {
         this.sendTransactionEmailNotification = sendTransactionEmailNotification;
+    }
+
+    public TCMAllocationStatus getAllocationStatusObj() {
+        return allocationStatusObj;
+    }
+
+    public void setAllocationStatusObj(TCMAllocationStatus allocationStatusObj) {
+        this.allocationStatusObj = allocationStatusObj;
+    }
+
+    public SnUpperLevel getUpperLevel() {
+        return upperLevel;
+    }
+
+    public void setUpperLevel(SnUpperLevel upperLevel) {
+        this.upperLevel = upperLevel;
     }
 }
