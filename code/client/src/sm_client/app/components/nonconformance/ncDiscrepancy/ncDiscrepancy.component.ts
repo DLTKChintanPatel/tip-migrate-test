@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { ExtendedStringCodes, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -65,7 +65,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcCaCoLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCaCoLetterRequestDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { NcTraceableHistObj } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistObj.model";
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
 import { UpdateTraceableQtyRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateTraceableQtyRequestDTO.model";
@@ -1247,6 +1247,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncLineItem.ncProcessCodes.unshift({"processCode": ""});
             }
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncProcessCodes', 'processCode', ['processCode']);
+            let selectedProcessCode: GProcessCodesExtended = this.ncLineItem.ncProcessCodes.find(x => x.processCode == this.ncLineItem.processCode);
+            if (selectedProcessCode && isNullOrUndefined(selectedProcessCode.processDesc)) {
+                selectedProcessCode.processDesc = this.ncData.allNcProcessCodes?.find(x => x.processCode == this.ncLineItem.processCode)?.processDesc;
+            }
 
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
@@ -1256,6 +1260,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
             }
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncCauseCodes', 'causeCode', ['causeCode']);
+            let selectedCauseCode: GCauseCodesExtended = this.ncLineItem.ncCauseCodes.find(x => x.causeCode == this.ncLineItem.causeCode);
+            if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
+                selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
+            }
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
@@ -1265,6 +1273,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
 
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncPreDispCodes', 'disposition', ['disCode']);
+            let selectedPreDispCode: GDispCodesExtended = this.ncLineItem.ncPreDispCodes.find(x => x.disCode == this.ncLineItem.disposition);
+            if (selectedPreDispCode && isNullOrUndefined(selectedPreDispCode.disLongDesc)) {
+                selectedPreDispCode.disLongDesc = this.ncData.allNcDispCodes?.find(x => x.disCode == this.ncLineItem.disposition)?.disLongDesc;
+            }
 
             this.ncLineItem.ncDefectLocations = [];
             if (this.ncData.ncDefectLocation) {
@@ -1272,7 +1284,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 let obj : ExtendedStringCodes = {};
                 for (let i = 0; i < this.ncData.ncDefectLocation.length; i++) {
                     obj.name = obj.id = this.ncData.ncDefectLocation[i].defectLocation;
-                    defectLocationData.push(obj);
+                    defectLocationData.push(lodash.cloneDeep(obj));
                 }
                 this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
                 this.ncLineItem.ncDefectLocations.sort((a, b) => (a.name > b.name) ? 1 : -1);
@@ -1280,7 +1292,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncLineItem.ncDefectLocations.unshift(obj);
             }
             
-            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['name', 'id'])
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['name', 'id']);
 
         }
     }
@@ -5104,7 +5116,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
 
         this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectCodes', 'defectCode', ['defectCode']);
-         
+        let selectedDefectCode: GDefectCodesExtended = this.ncLineItem.ncDefectCodes.find(x => x.defectCode == this.ncLineItem.defectCode);
+        if (selectedDefectCode && isNullOrUndefined(selectedDefectCode.defLongDesc)) {
+            selectedDefectCode.defLongDesc = this.ncData.allNcDefectCodes?.find(x => x.defectCode == this.ncLineItem.defectCode)?.defLongDesc;
+        }
     }
 
     updateDefectCodeIfInactive(): Promise<void> {
