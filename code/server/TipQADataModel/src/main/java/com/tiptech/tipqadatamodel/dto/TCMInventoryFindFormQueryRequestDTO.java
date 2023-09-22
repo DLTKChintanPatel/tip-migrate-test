@@ -24,6 +24,7 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     Map<String, Set<String>> supplierSiteCodeMap;
     private Boolean disableRStatusFilter;
     private String rStatus;
+    private String businessUnit;
     
     public TCMInventoryFindFormQueryRequestDTO() {
     
@@ -131,6 +132,14 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     @Override
