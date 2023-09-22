@@ -3703,6 +3703,20 @@ public class NonconformanceService {
         ncResponse.setReceiverList(receiverList);
         ncResponse.setWorkOrderList(workOrderList);
 
+        ncCaCodes = gCaCodeDAO.getGCaCodes(businessUnits, "ncTrace", null);
+        ncCauseCodes = gCauseCodesDAO.getGCauseCodes(businessUnits, null);
+        ncDefectCodes = defectCodesDAO.getGDefectCodes(businessUnits, "appliesToNc", null);
+        ncPreDispoCodes =  dispositionCodesDAO.getGDispCodes(businessUnits, null);
+        ncProcessCodes = gProcessCodesDAO.getGProcessCodes(businessUnits, "appliesToNcCreate", null);
+        partCriticalityList = partCriticalityDAO.getGPartCriticalities(businessUnits, null);
+
+        ncResponse.setAllNcCaCodes(ncCaCodes);
+        ncResponse.setAllNcCauseCodes(ncCauseCodes);
+        ncResponse.setAllNcDefectCodes(ncDefectCodes);
+        ncResponse.setAllNcDispCodes(ncPreDispoCodes);
+        ncResponse.setAllNcProcessCodes(ncProcessCodes);
+        ncResponse.setAllPartCriticalities(partCriticalityList);
+
         if ( nonconformance != null ) {
             GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
             if (nonNull(part)) {
