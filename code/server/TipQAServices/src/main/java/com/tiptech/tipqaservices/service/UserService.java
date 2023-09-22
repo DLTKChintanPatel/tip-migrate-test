@@ -97,6 +97,7 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import static java.util.Objects.isNull;
+import javax.servlet.http.HttpSession;
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -173,6 +174,9 @@ public class UserService {
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
 
+    @Autowired
+    private HttpSession httpSession;
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -211,15 +215,18 @@ public class UserService {
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
         AcIds acIds = businessUnitDAO.getLoginAlias(loginId);
         if(acIds != null) {
+            httpSession.setAttribute("ssoLogin", acIds.getLoginid());
             loginId = acIds.getLoginid();
         } else {
             acIds = businessUnitDAO.getAcIds(loginId);
             if(acIds == null) {
+                httpSession.setAttribute("ssoLogin", loginId);
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
                 logger.debug("Invalid login id or Password");
                 return userLoginResponseDTO;
             }
+            httpSession.setAttribute("ssoLogin", acIds.getLoginid());
         }
 
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
