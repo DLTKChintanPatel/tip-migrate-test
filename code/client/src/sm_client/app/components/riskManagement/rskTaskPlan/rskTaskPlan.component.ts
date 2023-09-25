@@ -955,7 +955,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             let currentGrid = lodash.cloneDeep(this.rskTaskPlanGridData);
             taskObject.taskSequence = currentGrid[this.selectedRskTaskPlanRowIndex].taskSequence + 1;
             this.selectedRskTaskPlanRowIndex++;                   
-            this.incrementTaskSequeceNumberForTaskPlans(this.selectedRskTaskPlanRowIndex + 1, currentGrid);
+            this.incrementTaskSequeceNumberForTaskPlans(this.selectedRskTaskPlanRowIndex, currentGrid);
             currentGrid.splice(this.selectedRskTaskPlanRowIndex, 0, taskObject);
             this.rskTaskPlanGridData = lodash.cloneDeep(currentGrid);
         }        

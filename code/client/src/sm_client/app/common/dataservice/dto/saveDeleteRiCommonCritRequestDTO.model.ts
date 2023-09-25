@@ -13,4 +13,5 @@ export interface SaveDeleteRiCommonCritRequestDTO extends BaseRequestDTO {
     userAcceptedWarnings?: string[];
     requiredToolsList?: RiCritRequiredTools[];
     customElement?: CustomElementCreateRequestDTO;
+    isFromApi?: boolean;
 }

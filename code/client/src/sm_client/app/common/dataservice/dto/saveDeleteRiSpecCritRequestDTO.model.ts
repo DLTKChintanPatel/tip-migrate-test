@@ -13,4 +13,5 @@ export interface SaveDeleteRiSpecCritRequestDTO extends BaseRequestDTO {
     requiredToolsList?: RiCritRequiredTools[];
     customElement?: CustomElementCreateRequestDTO;
     isFromQIF?: boolean;
+    isFromApi?: boolean;
 }

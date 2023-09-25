@@ -16,8 +16,8 @@
                                 <label>{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation1' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation1' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" (input)="convertToNonnegativeInteger(domain.currentSelectedRecord, 'escNotifyNew')" 
                                 (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:0')" >
                             </div>
                         </div>
@@ -28,8 +28,8 @@
                                 <label>{{vari[0].WCA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation2' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWca" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation2' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0"class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWca" 
                                 (focus)="helpModalListener(vari[0].WCA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:1')" >
                             </div>
                         </div>
@@ -42,8 +42,8 @@
                                 <label>{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation3' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation3' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" (input)="convertToNonnegativeInteger(domain.currentSelectedRecord, 'escNotifyWa')" 
                                 (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:2')" >
                             </div>
                         </div>
@@ -54,8 +54,8 @@
                                 <label>{{vari[0].WFL_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation4' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation4' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWfl"  
                                 (focus)="helpModalListener(vari[0].WFL_STAR, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:3')" >
                             </div>
                         </div>
@@ -68,8 +68,8 @@
                                 <label>{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation5' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation5' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" (input)="convertToNonnegativeInteger(domain.currentSelectedRecord, 'escNotifyWcl')" 
                                 (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:4')" >
                             </div>
                         </div>
@@ -109,8 +109,8 @@
                                 <label>{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation7' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation7' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" (input)="convertToNonnegativeInteger(domain.currentSelectedRecord, 'escOverdueNew')" 
                                 (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:7')" >
                             </div>
                         </div>
@@ -121,8 +121,8 @@
                                 <label>{{vari[0].WCA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation8' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWca" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation8' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWca" (input)="convertToNonnegativeInteger(domain.currentSelectedRecord, 'escOverdueWca')" 
                                 (focus)="helpModalListener(vari[0].WCA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:8')" >
                             </div>
                         </div>
@@ -135,8 +135,8 @@
                                 <label>{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation9' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation9' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" (input)="convertToNonnegativeInteger(domain.currentSelectedRecord, 'escOverdueWa')" 
                                 (focus)="helpModalListener(vari[0].WA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:9')" >
                             </div>
                         </div>
@@ -147,8 +147,8 @@
                                 <label>{{vari[0].WFL_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation10' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation10' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWfl" 
                                 (focus)="helpModalListener(vari[0].WFL_STAR, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:10')" >
                             </div>
                         </div>
@@ -161,8 +161,8 @@
                                 <label>{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='escalation11' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
+                                <input id='escalation11' type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="0" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" (input)="convertToNonnegativeInteger(domain.currentSelectedRecord, 'escOverdueWcl')" 
                                 (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:11')" >
                             </div>
                         </div>

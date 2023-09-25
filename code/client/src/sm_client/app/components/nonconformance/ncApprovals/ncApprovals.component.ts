@@ -1027,13 +1027,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
                                     window.localStorage.setItem('approvalStatus', 'REJ');
                                     window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
+                                    window.localStorage.setItem('asmntOrder', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
                                     window.localStorage.setItem('revision', this.selectedRowData.revision);
                                     window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
                                     window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
                                     window.localStorage.setItem('userChanged', "true");
                                     window.localStorage.setItem('moduleName', 'NC');
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
+                                    window.localStorage.setItem('ncsn', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
