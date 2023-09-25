@@ -147,7 +147,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "INFOR":       "iInfor",
             "MANUGISTICS": "iManu",
             "SAP":         "iSAP",
-            "D365":        "iD365",
+            // "D365":        "iD365",
             "TIPQA":       "iGeneric"
         };
         var selectedMrps = this.interfaceProfiles.map(currentMrpTypes => currentMrpTypes.mrpType);
