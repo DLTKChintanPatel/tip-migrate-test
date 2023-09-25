@@ -312,4 +312,15 @@ public class GCauseCodesDAO extends BaseDAO {
         }
         return queryList(GCauseCodes.class, conditions);
     }
+
+    public List<GCauseCodes> getGCauseCodes(List<String> businessUnitList, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        List<GCauseCodes> gCauseCodes = queryList(GCauseCodes.class, conditions, session);
+        return gCauseCodes;
+    }
 }

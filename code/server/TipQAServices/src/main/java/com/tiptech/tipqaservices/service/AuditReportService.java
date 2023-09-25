@@ -321,8 +321,10 @@ public class AuditReportService {
                 }  
             }
             summaryGroup.setTotalCriteria(Long.valueOf(auditList.size()));
-            summaryGroup.setConformingPercent(((double)summaryGroup.getConformingCount() / summaryGroup.getTotalCriteria()) * 100);
-            summaryGroup.setNonconformingPercent(((double)summaryGroup.getNonconformingCount() / summaryGroup.getTotalCriteria()) * 100);
+            double value = Long.valueOf(0).equals(summaryGroup.getTotalCriteria()) ? 0 : ((double)summaryGroup.getConformingCount() / summaryGroup.getTotalCriteria());
+            summaryGroup.setConformingPercent(value * 100);
+            value = Long.valueOf(0).equals(summaryGroup.getTotalCriteria()) ? 0 : ((double)summaryGroup.getNonconformingCount() / summaryGroup.getTotalCriteria());
+            summaryGroup.setNonconformingPercent(value * 100);
             summaryGroup.setGroupByType(groupByType);
             response.add(summaryGroup);
             

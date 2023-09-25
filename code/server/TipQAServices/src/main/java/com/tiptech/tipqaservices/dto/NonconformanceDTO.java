@@ -70,6 +70,12 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<NcMultipleReceivers> receiverList;
     private boolean updateWoOperationStep;
     private BigDecimal stepQty;
+    private List<GProcessCodes> allNcProcessCodes;
+    private List<GDefectCodes> allNcDefectCodes;
+    private List<GCauseCodes> allNcCauseCodes;
+    private List<GDispCodes> allNcDispCodes;
+    private List<GCaCode> allNcCaCodes;
+    private List<GPartCriticality> allPartCriticalities;
 
     public NonconformanceDTO() {
     }
@@ -320,6 +326,54 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setStepQty(BigDecimal stepQty) {
         this.stepQty = stepQty;
+    }
+
+    public List<GProcessCodes> getAllNcProcessCodes() {
+        return allNcProcessCodes;
+    }
+
+    public void setAllNcProcessCodes(List<GProcessCodes> allNcProcessCodes) {
+        this.allNcProcessCodes = allNcProcessCodes;
+    }
+
+    public List<GDefectCodes> getAllNcDefectCodes() {
+        return allNcDefectCodes;
+    }
+
+    public void setAllNcDefectCodes(List<GDefectCodes> allNcDefectCodes) {
+        this.allNcDefectCodes = allNcDefectCodes;
+    }
+
+    public List<GCauseCodes> getAllNcCauseCodes() {
+        return allNcCauseCodes;
+    }
+
+    public void setAllNcCauseCodes(List<GCauseCodes> allNcCauseCodes) {
+        this.allNcCauseCodes = allNcCauseCodes;
+    }
+
+    public List<GDispCodes> getAllNcDispCodes() {
+        return allNcDispCodes;
+    }
+
+    public void setAllNcDispCodes(List<GDispCodes> allNcDispCodes) {
+        this.allNcDispCodes = allNcDispCodes;
+    }
+
+    public List<GCaCode> getAllNcCaCodes() {
+        return allNcCaCodes;
+    }
+
+    public void setAllNcCaCodes(List<GCaCode> allNcCaCodes) {
+        this.allNcCaCodes = allNcCaCodes;
+    }
+
+    public List<GPartCriticality> getAllPartCriticalities() {
+        return allPartCriticalities;
+    }
+
+    public void setAllPartCriticalities(List<GPartCriticality> allPartCriticalities) {
+        this.allPartCriticalities = allPartCriticalities;
     }
 
     @Override

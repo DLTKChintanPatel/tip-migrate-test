@@ -352,7 +352,8 @@ public class TCMInventoryMasterService {
 
     public TCMInventoryListFindFormResponseDTO queryTcmInventoryListFindForm(TCMInventoryFindFormQueryRequestDTO req) throws Throwable {
         TCMInventoryListFindFormResponseDTO response = new TCMInventoryListFindFormResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList((userInfo == null || isNullorEmpty(userInfo.getBusinessUnit())) ?
+                req.getBusinessUnit() : userInfo.getBusinessUnit());
         List<TCMInventoryListFindFormRecordDTO> tList = null;
         if (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0 ) {
             tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req);
@@ -3133,8 +3134,10 @@ public class TCMInventoryMasterService {
 
     public BaseDTO checkWorkOrderAllocationStatus(TcmInventoryWorkOrderDataDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        Boolean doNonOutAllocationExist = tcmInventoryDAO.checkWorkOrderAllocationStatus(req.getWorkOrder(), userInfo.getBusinessUnit(), buList);
+        List<String> buList = businessUnitService.getBusinessUnitList((userInfo == null || isNullorEmpty(userInfo.getBusinessUnit())) ?
+                req.getBusinessUnit() : userInfo.getBusinessUnit());
+        Boolean doNonOutAllocationExist = tcmInventoryDAO.checkWorkOrderAllocationStatus(req.getWorkOrder(),
+                userInfo == null ? req.getBusinessUnit() : userInfo.getBusinessUnit(), buList);
 
         if(doNonOutAllocationExist) {
             response.setMessage("WORK_ORDER_CONTAINS_NON_OUT_TRANSACTIONS");
