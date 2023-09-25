@@ -504,7 +504,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                     resolve(false);
                 });
             } else if(this.domain.gtSetup.certificateReq == 'M' && hasInvalidData) {
-                let warningMessage = this.getVariMessage('CERTIFICATE_NUMBER_MISSING_PREVENT_WARNING');
+                let warningMessage = this.getVariMessage('CERTIFICATE_NUMBER_MISSING_SOFT_WARNING');
     
                 this.messageDialogBoxService.show(warningMessage.replace('%1%', message), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if(res == MESSAGE_DIALOG_BOX.NO) {
@@ -536,7 +536,10 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             }
             
             let dueDatesOk: boolean = await this.validateCheckInTransactionDueDate();
-            let certificatesOk:boolean = dueDatesOk && await this.validateCheckInTransactionCertificate();
+            let certificatesOk:boolean = true;
+            if (this.domain.screenName === "FromSupplier") {
+                certificatesOk = await this.validateCheckInTransactionCertificate();
+            }
 
             if(!dueDatesOk || !certificatesOk) {
                 this.resetScreenData();
