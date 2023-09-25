@@ -607,8 +607,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.resetRevisionFlag();
 								let self = this;
 								setTimeout(() => {
-									//TODO: Might be faulty code. Needs to be investigated
-									self.caTaskPlanGrid.getGridInstance().selectRowsByIndexes([0]);
 									self.updateViews();
 									self.fillMemoText();
 								}, 400);
