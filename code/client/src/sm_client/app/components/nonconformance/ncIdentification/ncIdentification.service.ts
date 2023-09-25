@@ -43,6 +43,8 @@ import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineLi
 import { NonconformanceLinkedCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceLinkedCreateRequestDTO.model";
 import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
 import { Observable } from 'rxjs';
+import { FracasIdentifierListResponseDTO } from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListResponseDTO.model";
+import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -111,7 +113,7 @@ export class NcIdentificationService {
         return this.angularDataService.getSupplierList(params).pipe(map(result => result.body));
     }
 
-    validateSupplier(params: SupplierNameRequestDTO) {
+    validateSupplier(params: SupplierNameRequestDTO): Observable<SupplierNameResponseDTO> {
         return this.angularDataService.getSupplierName(params).pipe(map(result => result.body));
     }
 
@@ -179,7 +181,7 @@ export class NcIdentificationService {
         return this.angularDataService.getGTMasterRecord(request).pipe(map(result => result.body));
     }
 
-    getFracasIdentifierList(request: BaseRequestDTO) {
+    getFracasIdentifierList(request: BaseRequestDTO): Observable<FracasIdentifierListResponseDTO> {
         return this.angularDataService.getFracasIdentifierList(request).pipe(map(result => result.body));
     }
 

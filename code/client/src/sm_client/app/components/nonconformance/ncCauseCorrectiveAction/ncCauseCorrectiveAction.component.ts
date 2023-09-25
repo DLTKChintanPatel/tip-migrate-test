@@ -16,14 +16,14 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
-import { ExtendedNonconformanceDTO, ExtendedStringCodes, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcCauseCorrectiveActionService } from "./ncCauseCorrectiveAction.service";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { NclineCListDTO } from "src/sm_client/app/common/dataservice/dto/nclineCListDTO.model";
 import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
@@ -484,7 +484,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.ncLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
             this.ncLineItem.causeCodeList.unshift({"causeCode": ""});
         
-            this.addDeletedItemToListIfSelected(this.ncLineItem, 'causeCodeList', 'caCode', ['causeCode'])}
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'causeCodeList', 'caCode', ['causeCode']);
+            let selectedCauseCode: GCauseCodesExtended = this.ncLineItem.causeCodeList.find(x => x.causeCode == this.ncLineItem.caCode);
+            if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
+                selectedCauseCode.causeLongDesc = this.ncDomainData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.caCode)?.causeLongDesc;
+            }
+        }
 
         this.ncLineItem.correctCodeList = [];
         if (this.ncDomainData.ncCaCodes) {
@@ -493,7 +498,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.ncLineItem.correctCodeList.unshift({"correctCode": ""});
         }
 
-        this.addDeletedItemToListIfSelected(this.ncLineItem, 'correctCodeList', 'corrCode', ['correctCode'])
+        this.addDeletedItemToListIfSelected(this.ncLineItem, 'correctCodeList', 'corrCode', ['correctCode']);
+        let selectedCaCode: GCaCodeExtended = this.ncLineItem.correctCodeList.find(x => x.correctCode == this.ncLineItem.corrCode);
+        if (selectedCaCode && isNullOrUndefined(selectedCaCode.correctLongDesc)) {
+            selectedCaCode.correctLongDesc = this.ncDomainData.allNcCaCodes?.find(x => x.correctCode == this.ncLineItem.corrCode)?.correctLongDesc;
+        }
 
         this.ncLineItem.subtierSupplierList = [];
         if (this.ncDomainData.subtierSuppliers) {
