@@ -3839,8 +3839,9 @@ public class ComplaintHandlingService {
                 req.getReassignComntText(), req.getCcLoginId());*/
         if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
             chRecord.setChWhoResp(req.getNewChWhoResp());
-            chRecord.setNextEscDate(null);
-            chRecord.setLastEscLoginid("");
+            if("T".equals(chTypeObj.getResetEscIfReassign())){
+                setCHEscalationInfo(null, chTypeObj, chRecord);
+            }
         }
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
