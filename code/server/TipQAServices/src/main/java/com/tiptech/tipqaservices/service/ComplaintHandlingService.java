@@ -85,36 +85,7 @@ import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChListDTO;
-import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
-import com.tiptech.tipqadatamodel.dto.ChProductDTO;
-import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
-import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeCaTypeDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToComplaintDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToProductGroupDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToProductSubgroupDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToProgramCodeDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
-import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
-import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
-import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -406,6 +377,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private AccessControlService accessControlService;
 
     @Autowired
     private HttpSession httpSession;
@@ -3080,6 +3054,7 @@ public class ComplaintHandlingService {
         fetched.setRevision(revision);
         fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
+        fetched.setChDeptResp(updates.getChDeptResp());
         if (updateEscalation) {
             if (isNull(updates.getNextEscDate())) {
                 fetched.setNextEscDate(null);
@@ -3841,6 +3816,10 @@ public class ComplaintHandlingService {
             chRecord.setChWhoResp(req.getNewChWhoResp());
             chRecord.setNextEscDate(null);
             chRecord.setLastEscLoginid("");
+            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
+            loginIdRequestDTO.setLoginid(req.getNewChWhoResp());
+            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
+            chRecord.setChDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
         }
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
