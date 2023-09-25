@@ -6620,11 +6620,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     $('#workingQty').focus();
                 });
             } else {
-                if (this.domain.tcmSetup.defaultTotalQtyToAllocate === "Z") {
-                    this.transactMaterialModalTransactionQuantity = 0;
-                } else {
-                    this.transactMaterialModalTransactionQuantity = getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
-                }
+                this.calculateTotalQtyToAllocate();
             }
         } else {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, MESSAGE_DIALOG_BOX.OK).then(() => {

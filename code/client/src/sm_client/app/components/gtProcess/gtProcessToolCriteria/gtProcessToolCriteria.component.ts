@@ -359,7 +359,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             this.gridInstance = this.gtToolCriteriaGrid.getGridInstance();
             if (this.gtToolCriteriaGridData && this.gtToolCriteriaGridData.length > 0) {
                 //var keys = this.gridInstance.getSelectedRowKeys();
-                if ( !this.selectedCriteria || !this.selectedRowIndex ) {
+                if ( !this.selectedCriteria || !this.selectedRowIndex || this.selectedRowIndex < 0) {
                     this.selectedCriteria = this.gtToolCriteriaGridData[0];
                     e.component.selectRowsByIndexes( [0]);
                     this.selectedRowIndex = 0;
@@ -385,7 +385,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0 && this.selectedCriteria && (e.selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != e.selectedRowsData[0].critType)) {
                 if (this.domain.recordEdited) {
-                    this.futureRowIndex = this.gtToolCriteriaGridData.indexOf( e.selectedRowsData[0] );
+                    this.futureRowIndex = this.getIndexOfCriteriaInGrid(e.selectedRowsData[0]);
                     if (this.checkPassFail() && this.checkResultText()) {
                         this.saveCritRows().then( () => {
                             this.selectedCriteria = lodash.cloneDeep(this.gtToolCriteriaGridData[this.futureRowIndex]);
@@ -409,7 +409,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     }
                 } else {
                     this.selectedCriteria = e.selectedRowsData[0];
-                    this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( this.selectedCriteria );
+                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
                     this.loadInspectionData();
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
                         let params = {
@@ -428,7 +428,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     if (e.selectedRowsData.length > 0) {
                         this.selectedCriteria = e.selectedRowsData[0];
                     }
-                    this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( this.selectedCriteria );
+                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
                     this.loadInspectionData();
                 }
             }
@@ -460,7 +460,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     e.cancel = true;
                 }
             }
-            let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
+            let currentRow = this.getIndexOfCriteriaInGrid(e.data);
             e.component.selectRowsByIndexes( [currentRow] );
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -1091,7 +1091,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
                         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                        if (!this.selectedRowIndex) {
+                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) { //TODO: 
                             this.selectedRowIndex = 0;
                         }
                         this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
@@ -1303,7 +1303,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
                         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                        if (!this.selectedRowIndex) {
+                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) {
                             this.selectedRowIndex = 0;
                         }
                         this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
@@ -1683,6 +1683,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             .then(element => {
                 element.showAuditTrail('GT_CAL_RESULT', this.selectedCriteria.gtCalResultPk, this.selectedCriteria.businessUnit);
             });
+    }
+
+    getIndexOfCriteriaInGrid(criteiraRow) {
+        return this.gtToolCriteriaGridData.findIndex(item => criteiraRow.gtNumResultPk + '#' + criteiraRow.gtCalResultPk == item.gtNumResultPk + '#' + item.gtCalResultPk);
     }
 
 }
