@@ -465,20 +465,6 @@
                     <destination>${installdir}</destination>
                     <name>TIPWEB</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <runProgram>
-                            <program>icacls</program>
-                            <programArguments> "${installdir}" /reset /t /c</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                        <runProgram>
-                            <program>icacls</program>
-                            <programArguments> "${installdir}"  /inheritance:r /grant:r  ${serviceUsername}:F /t /grant:r Administrators:F /t</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/dbupdater/</destination>
@@ -885,18 +871,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                         </fileExists>
                     </ruleList>
                 </actionGroup>
-                <setWindowsACL>
-                    <action>allow</action>
-                    <files>${installdir}/*</files>
-                    <recurseContainers>1</recurseContainers>
-                    <recurseObjects>1</recurseObjects>
-                    <users>Administrators,${serviceUsername}</users>
-                    <ruleList>
-                        <isFalse>
-                            <value>${onlyReplaceWarfile}</value>
-                        </isFalse>
-                    </ruleList>
-                </setWindowsACL>
                 <deleteFile>
                     <path>${installDir}\apache-tomcat</path>
                 </deleteFile>
@@ -2488,18 +2462,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </substitution>
             </substitutionList>
         </substitute>
-        <setWindowsACL>
-            <action>allow</action>
-            <files>${installdir}/*</files>
-            <recurseContainers>1</recurseContainers>
-            <recurseObjects>1</recurseObjects>
-            <users>Administrators,${serviceUsername}</users>
-            <ruleList>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-            </ruleList>
-        </setWindowsACL>
         <actionGroup>
             <explanation>Restore configuration from backup</explanation>
             <actionList>
@@ -2773,6 +2735,48 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
+		<setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
+
+        <!-- Clear windows acl to subdirs -->
+
+        <clearWindowsACL abortOnError="0" showMessageOnError="0">
+            <files>${tomcatDir}\*</files>
+        </clearWindowsACL>
+
+        <!-- Enforce permissions to user -->
+
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}\*</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
+
+        <!-- Clear windows acl to topdir -->
+
+        <clearWindowsACL>
+            <files>${tomcatDir}</files>
+        </clearWindowsACL>
+
+        <!-- Enforce it to you account only -->
+
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
         <startWindowsService>
             <delay>15000</delay>
             <displayName></displayName>
