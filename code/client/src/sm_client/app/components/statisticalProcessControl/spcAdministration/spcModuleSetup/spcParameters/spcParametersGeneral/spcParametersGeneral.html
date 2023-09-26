@@ -57,20 +57,6 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="row equal-margin">
-                                <div class="col-sm-8 text-right">
-                                    <label>{{vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
-                                </div>
-                                <div class="col-sm-4">
-                                    <select id='spcParametersGeneralDropdown2' class="form-control" [disabled]="isFieldReadOnly()"
-                                            [(ngModel)]="domain.currentSelectedRecord.removeRsltForFromip"
-                                            style="width:auto; display:inline"
-                                            (focus)="helpModalListener(vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:4')">
-                                        <option *ngFor="let temp of nmpOptions"
-                                                value="{{temp.id}}">{{temp.id + " - " + temp.name}}</option>
-                                    </select>
-                                </div>
-                            </div>
                         </fieldset>
                     </div>
                 </div>

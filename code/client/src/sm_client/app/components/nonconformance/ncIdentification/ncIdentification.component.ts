@@ -110,6 +110,7 @@ import {
 } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {FindFormAssetNumberRequestDTO} from "../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model";
 import { isNumericString } from "src/sm_client/app/utils/stringUtils";
+import { GFracasIdentifier } from "src/sm_client/app/common/dataservice/domain/gFracasIdentifier.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -389,6 +390,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     ncSerialListGridHelper: GridHelper;
     disableValidateSerial: boolean = false;
     oldPoNumber: string;
+    oldWorkOrder: string;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -503,6 +505,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
+        }
+
+        if(this.ncRecord.workOrder){
+            this.oldWorkOrder = this.ncRecord.workOrder;
+        }
+
+        if(this.ncRecord.ncPo){
+            this.oldPoNumber = this.ncRecord.ncPo;
         }
     }
 
@@ -2996,7 +3006,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     workOrderModified(): void {
-        if(this.workOrder && this.workOrder.workOrder === this.ncRecord.workOrder){
+        if(this.oldWorkOrder && this.oldWorkOrder === this.ncRecord.workOrder){
             return ;
         }
         if (!this.dataLoading && !this.getIsStatusViewOnly()) {
@@ -3045,6 +3055,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     populateWorkOrderFields(woData: GWorkOrders): void {
+        this.oldWorkOrder = woData.workOrder;
         this.ncRecord.workOrder = woData.workOrder;
         this.ncRecord.ncPn = woData.partNumber;
         this.ncRecord.ncProject = woData.project;
@@ -4632,7 +4643,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         let self = this;
         if (this.ncType.validateFracasIdentifier != 'V') {
-            this.ncRecord.fracasIdentifierList = [ "" ];
+            this.ncRecord.fracasIdentifierList = [ {name: "", id: ""} ];
         } else {
             this.ncRecord.fracasIdentifierList = [];
         }
@@ -4656,14 +4667,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 });
                 this.ncRecord.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
             }
+            this.addDeletedItemToListIfSelected(this.ncRecord, 'partCriticalityList', 'ncPartCriticality', ['id']);
+            let selectedPartCriticality = this.ncRecord.partCriticalityList.find(x => x.id == this.ncRecord.ncPartCriticality);
+            if (selectedPartCriticality && isNullOrUndefined(selectedPartCriticality.name)) {
+                selectedPartCriticality.name = this.ncData?.allPartCriticalities?.find(x => 
+                    x.partCriticalityCode == this.ncRecord.ncPartCriticality)?.partCriticalityDesc;
+            }
         });
 
         if (!super.objectIsEmpty(this.ncData)) {
             if (this.ncData.gfracasIdentifierList) {
-                this.ncData.gfracasIdentifierList.forEach((code) => {
-                    self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
-                });
-                self.ncRecord.fracasIdentifierList.sort();
+                let fracasIdentifierStringList: string[] = this.ncData.gfracasIdentifierList.map(code => code.fracasIdentifier);
+                this.prepareBasicDropdownList(fracasIdentifierStringList, 'fracasIdentifierList', 'fracasIdentifier');
             }
         } else {
             let params: BaseRequestDTO = {
@@ -4674,14 +4689,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    self.ncRecord.fracasIdentifierList = [];
-                    data.fracasIdentifierStringList.forEach((code) => {
-                        self.ncRecord.fracasIdentifierList.push(code);
-                    });
+                    this.prepareBasicDropdownList(data.fracasIdentifierStringList, 'fracasIdentifierList', 'fracasIdentifier');
                 }
             });
         }
         this.updateSiteCode(lookUpArrayIsReady);
+    }
+
+    prepareBasicDropdownList(propertyList: string[], dropdownListName: string, propertyName: string): void {
+        propertyList?.forEach(x => this.ncRecord[dropdownListName].push({name: x, id: x}));
+        this.ncRecord[dropdownListName].sort((a, b) => (a.name > b.name) ? 1 : -1);
+        this.addDeletedItemToListIfSelected(this.ncRecord, dropdownListName, propertyName, ['name', 'id']);
     }
 
     getCurrentDate(): Date {

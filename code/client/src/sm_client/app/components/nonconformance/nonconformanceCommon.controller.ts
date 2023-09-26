@@ -139,7 +139,7 @@ export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
     supplierList?: string[];
     docPriorityList?: string[];
-    fracasIdentifierList?: string[];
+    fracasIdentifierList?: ExtendedStringCodes[];
     partCriticalityList?: {id?:string; name?:string}[];
     modLinkTransactSn?: number;
     lotCode?: string;
@@ -156,7 +156,7 @@ export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
     supplierList?: string[];
     docPriorityList?: string[];
-    fracasIdentifierList?: string[];
+    fracasIdentifierList?: ExtendedStringCodes[];
     partCriticalityList?: {id?:string; name?:string}[];
     modLinkTransactSn?: number;
     lotCode?: string;

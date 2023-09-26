@@ -3968,7 +3968,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (element.elementType === 'input' || element.elementType === 'number') {
             return element.isReadOnly;
         } else if (element.elementType === 'spcDataEntry') {
-            let dataGrid = element.dataGrid.getGridInstance();
+            let dataGrid = element.dataGrid?.getGridInstance();
             if (dataGrid) {
                 let selectedRows = dataGrid.getSelectedRowsData();
                 return element.isReadOnly || !(selectedRows && selectedRows.length > 0);
@@ -4462,11 +4462,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.isInactiveInventoryItemNumber) {
             this.transactMaterialModalTransactionQuantity = this.sumOfIssuedQuantity;
         } else {
-            if (this.domain.tcmSetup.defaultTotalQtyToAllocate === "Z") {
-                this.transactMaterialModalTransactionQuantity = 0;
-            } else {
-                this.transactMaterialModalTransactionQuantity = getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
-            }
+            this.calculateTotalQtyToAllocate();
         }
         showModal("#transactMaterialModal");
     }
@@ -6671,6 +6667,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let workOrderOperationStep: UpdateWorkOrderOperationStepsRequestDTO = {
             "workOrder":                  workOrderObj.workOrder,
             "operationCode":              operationStepObj.operationCode,
+            "operationStatus":            operationStepObj.operationStatus,
             "whoModifiedStep":            this.userData.loginId,
             "stepOrder":                  operationStepObj.stepOrder,
             "stepOrderSub":               operationStepObj.stepOrderSub,
@@ -9240,4 +9237,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return string;
     }
 
+    calculateTotalQtyToAllocate() {
+        if (this.domain.tcmSetup.defaultTotalQtyToAllocate === "Z") {
+            this.transactMaterialModalTransactionQuantity = 0;
+        } else if (!this.domain.workOrderSerializable && this.getStepQty() > 1) {
+            this.transactMaterialModalTransactionQuantity = getToFixedOrIntegerValue(this.llQuantity * this.totalQtyRequired, 4);
+        } else {
+            this.transactMaterialModalTransactionQuantity = getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
+        }
+    }
 }

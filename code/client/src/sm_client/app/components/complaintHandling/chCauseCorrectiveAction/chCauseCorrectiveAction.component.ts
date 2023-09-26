@@ -79,6 +79,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     insertPaText: boolean;
     inserCaText: boolean;
     insertCauseText: boolean;
+    validData: boolean;
 
     sortableOptionsGeneralView : TipUiSortableOptions;
     sortableOptionsAdminDrawerView: TipUiSortableOptions;
@@ -174,7 +175,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData( this.chLineItem.chLetter );
-            this.saveData();
+            this.saveDataAfterValidation();
         })
 
         //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
@@ -350,6 +351,56 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 super.lockCh(this.chRecord.chsn);
             }
         }
+    }
+
+    saveDataAfterValidation(): void {
+        if (this.validateRequiredFields()){
+            this.saveData();
+        }
+    }
+
+    isElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+
+        if (element.isRequired &&
+            ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.chRecord[element.id])) ||
+                (
+                    !element.isCustomElement && element.elementType == 'number' &&
+                    (
+                        ((element.minimum == null || element.minimum == undefined) && (this.chRecord[element.bindValue] == undefined || this.chRecord[element.bindValue] <= 0)) ||
+                        (typeof element.minimum === 'number' && this.chRecord[element.bindValue] < element.minimum)
+                    )))) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
+    validateRequiredFields(): boolean {
+        this.validData = true;
+        this.focusId = "";
+
+        this.generalView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        if (!this.validData) {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 
     drilldownRevisedBy() {
@@ -870,11 +921,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     process (): void {
         this.processClick = true;
         this.saveCustomElementsData( this.chLineItem.chLetter );
-        this.saveData().then( () => {
-            if ( this.validateChLinesCaCo() ) {
-                this.processToNextChStatus();
-            }
-        } );
+        if(this.validateRequiredFields()){
+            this.saveData().then( () => {
+                if ( this.validateChLinesCaCo() ) {
+                    this.processToNextChStatus();
+                }
+            } );
+        } 
     }
 
     doFocus (): void {

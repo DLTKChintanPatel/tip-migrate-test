@@ -9,6 +9,7 @@ import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
 import { CaEscalationService } from './escalation.service';
+import { convertToNonnegativeInteger } from 'src/sm_client/app/utils/numberUtils';
 
 @Component({
 	selector: 'escalation',
@@ -48,5 +49,9 @@ export class CaEscalation extends CaTypeCommonController implements OnInit, OnDe
             this.domain.currentSelectedRecord.caTypeExt[this.templateFindFormDataField] = template.description;
             this.dataModified();
         }
+    }
+
+    convertToNonnegativeInteger(object: any, fieldName: string) {
+        object[fieldName] = convertToNonnegativeInteger(object[fieldName]);
     }
 }

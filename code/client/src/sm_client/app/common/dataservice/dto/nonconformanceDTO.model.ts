@@ -55,4 +55,10 @@ export interface NonconformanceDTO extends BaseNonconformanceDTO {
     receiverList?: NcMultipleReceivers[];
     updateWoOperationStep?: boolean;
     stepQty?: number;
+    allNcProcessCodes?: GProcessCodes[];
+    allNcDefectCodes?: GDefectCodes[];
+    allNcCauseCodes?: GCauseCodes[];
+    allNcDispCodes?: GDispCodes[];
+    allNcCaCodes?: GCaCode[];
+    allPartCriticalities?: GPartCriticality[];
 }
