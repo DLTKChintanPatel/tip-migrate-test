@@ -151,7 +151,7 @@ public class TIPEncryptor {
 			//System.out.println(decryptedString);
 
         } else {
-            System.out.println("USAGE: java AES string-to-encrypt [secretKey]");
+            System.out.println("USAGE: java AES \"string-to-encrypt\" \"[secretKey]\"");
         }
     }
 

@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -56,7 +57,11 @@ public class CalineCaCoDAO extends BaseDAO {
         sql.append("SELECT * FROM CALINE_CA_CO \n");
         sql.append("WHERE BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND CASN = :casn \n");
-        sql.append("ORDER BY LEN(CA_LETTER) ASC, CA_LETTER ASC");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("ORDER BY LEN(CA_LETTER) ASC, CA_LETTER ASC");
+        } else {
+            sql.append("ORDER BY LENGTH(CA_LETTER) ASC, CA_LETTER ASC");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
