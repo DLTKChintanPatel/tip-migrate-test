@@ -134,7 +134,9 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         let params: TmPersonnelMasterSaveUpdateDTO = {
             "isNew":          false,
             "tmPersonnelDTO": recordToDelete,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit,
+            "isNewBuRecord":  false,
+            "bypassValidation":  true
         };
         params.tmPersonnelDTO.RStatus = "I";
 
@@ -179,7 +181,9 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                     let params: TmPersonnelMasterSaveUpdateDTO = {
                         "isNew":          false,
                         "tmPersonnelDTO": recordToReactivate,
-                        "businessUnit":   this.userData.businessUnit
+                        "businessUnit":   this.userData.businessUnit,
+                        "isNewBuRecord":  false,
+                        "bypassValidation":  true
                     };
                     params.tmPersonnelDTO.RStatus = "A";
 
