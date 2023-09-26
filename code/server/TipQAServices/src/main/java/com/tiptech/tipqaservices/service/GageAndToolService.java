@@ -2131,6 +2131,13 @@ public class GageAndToolService {
 //                gtToolUse.setInSecondaryLocContact(gLocationCodes.getSecondaryLocationContact());
 //                gtToolUse.setInAlternateLocContact(gLocationCodes.getAlternateLocationContact());
 
+                String locationCodeValue = gtMaster.getLocationCode();
+                GLocationCodes locationCode = locationDao.getLocation(locationCodeValue, businessUnitList);
+                if(locationCode != null) {
+                    gtToolUse.setInPrimaryLocContact(locationCode.getPrimaryLocationContact());
+                    gtToolUse.setInSecondaryLocContact(locationCode.getSecondaryLocationContact());
+                    gtToolUse.setInAlternateLocContact(locationCode.getAlternateLocationContact());
+                }
                 GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
                 if(gtLocation != null) {
