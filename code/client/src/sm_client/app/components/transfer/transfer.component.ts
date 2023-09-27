@@ -223,6 +223,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         this.angularDataService.changeOtherPassword(modifyPassword).subscribe(result => {
                             let message = result.message;
                             console.log(message);
+                            // Users are getting into a loop of Password change successful or failed every login
+                            window.localStorage.removeItem('moduleName');
                             if (message == "SUCCESS") {
                                 this.warningMessage = this.vari[0].PW_CHANGE_SUCCESS;
 								showModal('#ssoLoginChangeAcc');

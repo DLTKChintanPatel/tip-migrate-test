@@ -9,7 +9,7 @@ import BaseComponentController from '../baseComponent.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
 import { CustomerFindFormEvent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { ManufacturerFindFormEvent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
@@ -242,7 +242,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {"savePartNumberRelList": null, "partNumberRelList": null,"partNumberListUpdateCallback": null},compareDrawings?: Function) {
         let self = this;
-        if (this.validateHeader(record)) {
+        if (this.validateHeader(record, partNumberRelList)) {
             if (savePartNumberRelList && partNumberRelList && partNumberRelList.length > 0) {
                 this.updatePartRevBeforeSave(record.inspectionType, partNumberRelList);
             }
@@ -435,7 +435,7 @@ export class CharManagementCommonController extends BaseComponentController {
         this.domain.isReactivating = false;
     }
 
-    validateHeader(record) : boolean {
+    validateHeader(record, partNumberRelList) : boolean {
         let fields = [ "drawingNo", "drawingRev" ];
         let displayKey = [ "DRAWING_NO_NUMBER", "DRAWING_REV" ];
         for (let i = 0; i < fields.length; i++) {
@@ -446,6 +446,13 @@ export class CharManagementCommonController extends BaseComponentController {
                 return false;
             }
         }
+        if (isObjectNullOrEmpty(partNumberRelList)) {
+            let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
+            message = message.replace("%1%", this.getVariMessage("ASSOCIATED_PART_NUMBERS"));
+            this.showWarningMessage(message);
+            return false;
+        }
+
         return true;
     }
 

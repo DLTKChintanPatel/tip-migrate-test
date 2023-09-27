@@ -35,7 +35,7 @@ import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/a
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString } from "../../utils/objectUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/tip-email-report.component";
@@ -1507,6 +1507,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     getVendorContactAndSend() {
+        if (isNullOrEmptyString(this.domain.allSelectedListRows[0].caSupplier)) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
         let params = {
             "supplier":     this.domain.allSelectedListRows[0].caSupplier,
             "siteCode":     this.domain.allSelectedListRows[0].siteCode,
