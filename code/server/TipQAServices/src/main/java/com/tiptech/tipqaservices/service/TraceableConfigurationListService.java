@@ -5550,10 +5550,10 @@ public class TraceableConfigurationListService {
         if (!ListUtils.isListNullOrEmpty(validateLowerTcForSingleUseItemNumber(validateDuplicateInventoryReq).getDuplicateInventoryForSingleUseItemNumberList())) {
             return "A duplicate entry exists for the Single Use Inventory Item Number found in Traceable Configuration listed.";
         }
-        if (now.after(tcmInventory.getShelfLifeExpirationDate())) {
+        if (!isNull(tcmInventory.getShelfLifeExpirationDate()) && now.after(tcmInventory.getShelfLifeExpirationDate())) {
             return "Inventory Item Number Shelf Life Days Expiration Date have expired.";
         }
-        if (now.after(tcmInventory.getShelfLifeWipExpirationDate())) {
+        if (!isNull(tcmInventory.getShelfLifeWipExpirationDate()) && now.after(tcmInventory.getShelfLifeWipExpirationDate())) {
             return "Inventory Item Number Shelf Life WIP Days Expiration Date have expired.";
         }
         return null;
