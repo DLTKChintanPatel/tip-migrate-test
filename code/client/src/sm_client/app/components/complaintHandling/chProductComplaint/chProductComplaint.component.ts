@@ -732,6 +732,62 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         });
     }
 
+
+    isElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+
+        if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
+    validateRequiredFields(): boolean {
+        this.validData = true;
+        this.focusId = "";
+
+        this.generalView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.complaintView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.productInfoView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.productCommentView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.problemDescriptionView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+        
+
+
+        if (!this.validData) {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
+    }
+
     defaultUiFields (): void {
         this.CHDrawerView = [
             {
@@ -2131,6 +2187,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 }
             }
 
+
             if ( this.lookUpUIElementById.get("eventProblemDescription").isVisible ) {
                 if ( this.isRequired( "eventProblemDescription", this.chProductComplaint.complaint.eventProblemDescription, this.vari[0].CH_EVENT_PROBLEM_DESC_REQUIRED ) ) {
                     reject( "chProductComplaint validation failed" );
@@ -2149,6 +2206,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                         return;
                     }
                 }
+            }
+
+            if(!this.validateRequiredFields()){
+                reject("chProductComplaint validation failed");
+                return ;
             }
 
             this.validateChProductComplaintRequired( index + 1, resolve, reject );

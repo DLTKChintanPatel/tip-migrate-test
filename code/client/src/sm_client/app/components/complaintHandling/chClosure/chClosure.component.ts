@@ -75,6 +75,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     assignToTemp: string;
     closureTextElement: TipQaUiElement;
     letterListGridContainer: string;
+    validData: boolean;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
@@ -517,6 +518,47 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         }
     }
 
+    isElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+
+        if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
+    validateCustomFields(): boolean {
+        this.validData = true;
+        this.focusId = "";
+
+        this.generalView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.standardView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        if (!this.validData) {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
+    }
+
     zoomMemoEvent(e: Event, element: TipQaUiElement) {
         this.openZoomMemoForm(element);
     }
@@ -588,6 +630,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         //         }
         //     }
         // }
+
+        if(!this.validateCustomFields()){
+            return false;
+        }
+
         this.processToNextChStatus();
     }
 
