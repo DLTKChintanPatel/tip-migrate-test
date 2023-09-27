@@ -2695,7 +2695,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
         <runProgram>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>
-            <programArguments> config TIPWEBAppServer obj=${serviceUsername} password="${servicePassword}"</programArguments>
+            <programArguments> config TIPWEBAppServer obj=${serviceUsername} password=${servicePassword}</programArguments>
             <runAs>administrator</runAs>
             <ruleList>
                 <compareValues>
