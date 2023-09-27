@@ -103,6 +103,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	selectedRowIndex: number;
 	taskPlanTextChanged: boolean = false;
 	followUpTextChanged: boolean = false;
+	canEditTextBox: boolean;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -162,10 +163,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.currentLetter = this.stateParams.currentLetter;
 		this.domain.setProcessEnabled(false);
 		this.screenReadOnly = this.stateParams.screenReadOnly;
+		this.canEditTextBox = true;
 
 		this.taskElement = {
 			"id": "taTask",
-			"isReadOnly": this.caRecord.caStatus !== 'WCA' || this.screenReadOnly,
+			"isReadOnly": this.caRecord.caStatus !== 'WCA' || this.screenReadOnly || !this.canEditTextBox,
 			"dataSource": this,
 			"bindValue": "taskPlanText",
 			"ngChangeEvent": this.updateTaskPlanText.bind(this)
@@ -173,7 +175,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		this.followElement = {
 			"id": "taFollow",
-			"isReadOnly": this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly,
+			"isReadOnly": this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly || !this.canEditTextBox,
 			"dataSource": this,
 			"bindValue": "followupText",
 			"ngChangeEvent": this.updateFollowupText.bind(this)
@@ -382,6 +384,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			$log.info('onSelectionChanged', e);
 			//On grid data update this event is getting fired with null selected data
 			if (e.selectedRowsData.length > 0) {
+				this.capaAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false;
+				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false;
+				this.canEditTextBox = true;
 				let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
 				if ((this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
 					e.component.saveEditData().then(() => {
@@ -413,6 +418,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						}
 					});
 				}
+			} else {
+				this.canEditTextBox = false;
+				this.capaAttachSettings.isViewOnly = true;
+				this.followUpAttachSettings.isViewOnly = true;
+				this.taskPlanText = "";
+				this.followupText = "";
+				this.selectedRowIndex = -1;
 			}
 		};
 		gridConfig.onRowRemoved = (e) => {
