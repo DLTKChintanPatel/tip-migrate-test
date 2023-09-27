@@ -41,7 +41,24 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     private String isStepReversedFromComplete;
     private Long mfgPercentageCmplt;
     private String launchExternalType;
-    
+
+    public UpdateWorkOrderOperationStepsRequestDTO() {
+    }
+
+    public UpdateWorkOrderOperationStepsRequestDTO(String workOrder, String operationStatus, String operationCode, String whoModifiedStep,
+                                                   long stepOrder, long stepOrderSub, long routeRev, String partNumber, String altOperation, String businessUnit) {
+        this.workOrder = workOrder;
+        this.operationStatus = operationStatus;
+        this.operationCode = operationCode;
+        this.whoModifiedStep = whoModifiedStep;
+        this.stepOrder = stepOrder;
+        this.stepOrderSub = stepOrderSub;
+        this.routeRev = routeRev;
+        this.partNumber = partNumber;
+        this.altOperation = altOperation;
+        this.setBusinessUnit(businessUnit);
+    }
+
     public String getWorkOrder() {
         return workOrder;
     }

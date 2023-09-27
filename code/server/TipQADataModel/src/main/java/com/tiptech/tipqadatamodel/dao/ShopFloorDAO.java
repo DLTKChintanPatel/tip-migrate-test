@@ -1473,6 +1473,9 @@ public class ShopFloorDAO extends BaseDAO {
         logger.error("TWJ-8760: Starting getSnIdentHist  ");
         List<QueryCondition> conditions = new ArrayList<>();
 
+        List<OrderCondition> orders = new ArrayList<>();
+
+
         if (!isNullorEmpty(req.getPartNumber())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
         } else {
@@ -1487,8 +1490,9 @@ public class ShopFloorDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "snsn"));
 
-        List<SnTransHist> response = queryList(SnTransHist.class, conditions, session);
+        List<SnTransHist> response = queryList(SnTransHist.class, conditions, orders, session);
         logger.error("TWJ-8760: End of getSnIdentHist " + response);
         return response;
     }

@@ -4772,6 +4772,7 @@ public class ShopFloorService {
                 parentOperationObject.setMfgQty(request.getMfgQty());
                 parentOperationObject.setDateCodeQuantity(request.getMfgQty());
                 if(stepComplete) {
+                    startParentOperation(parentOperationObject);
                     parentOperationObject.setOperationStatus("C");
                     GWorkOrderOperationSteps nextOpStep = checkAndGetOpStepForCallBoardIncrement(parentOperationObject.getWorkOrder(),
                             parentOperationObject.getBusinessUnit(),
@@ -4784,7 +4785,9 @@ public class ShopFloorService {
                         writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
                     }
                 } else {
+                    startParentOperation(parentOperationObject);
                     parentOperationObject.setOperationStatus("S");
+
                     GWorkOrderOperationSteps opStep = session != null ? workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
                             String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "", session)
                             : workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
@@ -9463,6 +9466,16 @@ public class ShopFloorService {
         }
 
         return fieldLabelAndValueList;
+    }
+
+    private void startParentOperation(UpdateWorkOrderOperationStepsRequestDTO parentOperationObject) throws Exception {
+        if ("W".equals(parentOperationObject.getOperationStatus())) {
+            UpdateWorkOrderOperationStepsRequestDTO startParentOpeationReq = new UpdateWorkOrderOperationStepsRequestDTO(parentOperationObject.getWorkOrder(),
+                    parentOperationObject.getOperationStatus(), parentOperationObject.getOperationCode(), userInfo.getLoginId(),
+                    parentOperationObject.getStepOrder(), parentOperationObject.getStepOrderSub(), parentOperationObject.getRouteRev(),
+                    parentOperationObject.getPartNumber(), parentOperationObject.getAltOperation(), userInfo.getBusinessUnit());
+            startWorkOrderOperation(startParentOpeationReq, null, null);
+        }
     }
 }
 
