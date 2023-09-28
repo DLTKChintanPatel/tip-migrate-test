@@ -3261,6 +3261,9 @@ Click "No" to continue for new installation.
                         <isTrue>
                             <value>${previousInstallDetected}</value>
                         </isTrue>
+						<isTrue>
+							<value>${prevSecretKeyExist}</value>
+						</isTrue>
                         <compareValues>
                             <logic>equals</logic>
                             <value1>complete</value1>
