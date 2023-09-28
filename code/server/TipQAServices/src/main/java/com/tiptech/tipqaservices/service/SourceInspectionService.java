@@ -302,7 +302,7 @@ public class SourceInspectionService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-        List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(request.getSupplierSiteCodeMap(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);
+        List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(request.getSupplierSiteCodeMap(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions, userInfo.isActivateSupplierBySiteCode());
         List<RiRecordListDTO> siResults = new ArrayList<>();
                         
         for(RiRecordListDTO results : tempSiResults){

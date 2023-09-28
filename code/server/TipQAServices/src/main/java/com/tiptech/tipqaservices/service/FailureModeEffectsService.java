@@ -754,7 +754,7 @@ public class FailureModeEffectsService extends BaseDAO {
         businessUnitList.add(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> fmeTypesToView = allowDenyMap.get("FMETypesView");
-        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req, fmeTypesToView);
+        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req, fmeTypesToView, userInfo.isActivateSupplierBySiteCode());
         response.setList(list);
 
         return response;
@@ -861,7 +861,8 @@ public class FailureModeEffectsService extends BaseDAO {
         parameters.put("businessUnit", req.getBusinessUnit());
         parameters.put("companyLogo", reportService.getCompanyLogo());
 
-        List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req, activeBySiteCode);
         JRBeanCollectionDataSource fmeRecord = new JRBeanCollectionDataSource(fmeRecordList);
 
         long start = System.currentTimeMillis();

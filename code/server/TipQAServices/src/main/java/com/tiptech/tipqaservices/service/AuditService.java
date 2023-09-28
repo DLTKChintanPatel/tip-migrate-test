@@ -3924,9 +3924,9 @@ public class AuditService {
                 return response;
             }
         }
-
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
         List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),
-                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap(), editAllowedTypeList);
+                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap(), editAllowedTypeList, activeBySiteCode);
 
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {

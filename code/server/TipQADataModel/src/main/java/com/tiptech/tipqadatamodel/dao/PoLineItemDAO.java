@@ -33,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class PoLineItemDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(PoLineItemDAO.class);
     
-    public List<RiPoLineItemDTO> getPoNumberPerModule(List<String> buList, FindFormPoListRequestDTO req){
+    public List<RiPoLineItemDTO> getPoNumberPerModule(List<String> buList, FindFormPoListRequestDTO req, boolean activeBySiteCode){
       
         List<RiPoLineItemDTO> response = new ArrayList<>();
          StringBuilder sql = new StringBuilder(512);
@@ -113,7 +113,7 @@ public class PoLineItemDAO extends BaseDAO{
                  sql.append("  AND (RI_PO_LINE_ITEM.SITE_CODE = :siteCode) \n");
              }
          }
-         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
+         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE", activeBySiteCode));
          sql.append(" ORDER BY RI_PO_LINE_ITEM.PO_NUMBER ASC \n");
          
          Session session = sessionFactory.getCurrentSession();

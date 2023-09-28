@@ -333,6 +333,7 @@ public class TCMInventoryMasterService {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
 
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
@@ -340,7 +341,7 @@ public class TCMInventoryMasterService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus, req.getSupplierSiteCodeMap());
+        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus, req.getSupplierSiteCodeMap(), activeBySiteCode);
         if (tList != null && max > 0 && tList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -356,7 +357,7 @@ public class TCMInventoryMasterService {
                 req.getBusinessUnit() : userInfo.getBusinessUnit());
         List<TCMInventoryListFindFormRecordDTO> tList = null;
         if (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0 ) {
-            tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req);
+            tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req, userInfo.isActivateSupplierBySiteCode());
         } else {
             tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
         }

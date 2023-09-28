@@ -662,7 +662,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n" );
                 sql.append(" OR (NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + "))\n");
                 sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", siteCodeActivated));
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
@@ -842,7 +842,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return sql.toString();
     }
 
-    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap, List<String> ncTypesToView) {
+    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap, List<String> ncTypesToView, boolean activeBySiteCode) {
         List<NcVoidDTO> result = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
 
@@ -896,7 +896,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode ));
         sql.append("ORDER BY NONCONFORM.NCSN");
 
 

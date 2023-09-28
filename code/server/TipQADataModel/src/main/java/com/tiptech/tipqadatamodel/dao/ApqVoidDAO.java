@@ -33,7 +33,7 @@ public class ApqVoidDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
 
-    public List<ApqVoidDTO> getApqVoidDataList(List<String> businessUnitList, ApqVoidDataRequestDTO req, List<String> apqTypesToView) {
+    public List<ApqVoidDTO> getApqVoidDataList(List<String> businessUnitList, ApqVoidDataRequestDTO req, List<String> apqTypesToView, boolean siteCodeManaged) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	arc.APQSN, \n");
@@ -71,7 +71,7 @@ public class ApqVoidDAO extends BaseDAO {
             sql.append("AND arc.APQ_TYPE IN (:apqTypesToView) \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "APQ_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "APQ_SUPPLIER", "SITE_CODE", siteCodeManaged));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

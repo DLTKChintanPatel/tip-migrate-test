@@ -227,7 +227,7 @@ public class RiskManagementDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("RSK_RECORD", "RSK_TASK_PLAN", "RSKSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE"));
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE", siteCodeActivated));
             }
 
 
@@ -346,7 +346,7 @@ public class RiskManagementDAO extends BaseDAO {
         return paddedRsksn;
     }
 
-    public List<RskTrackingReportResultDTO> getRskRecordsForTrackingReport(List<String> buList, RskTrackingReportRequestDTO req) {
+    public List<RskTrackingReportResultDTO> getRskRecordsForTrackingReport(List<String> buList, RskTrackingReportRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(512);
 
         sql.append("SELECT RSK_RECORD.RSKNUMBER, \n");
@@ -535,7 +535,7 @@ public class RiskManagementDAO extends BaseDAO {
             }
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         String groupBy = req.getGroupBy();

@@ -3724,7 +3724,7 @@ public class CorrectiveActionService extends BaseDAO {
         buildQuery(req, qOptions);
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
-        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions, caTypesToView);
+        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions, caTypesToView, userInfo.isActivateSupplierBySiteCode());
 
         response.setList(list);
 

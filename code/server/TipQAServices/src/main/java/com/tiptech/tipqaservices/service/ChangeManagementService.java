@@ -1670,7 +1670,8 @@ public class ChangeManagementService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
         List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
-        List<CmVoidDTO> cmVoidRecords = changeManagementDAO.getCmVoidList(request,cmTypesToView);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<CmVoidDTO> cmVoidRecords = changeManagementDAO.getCmVoidList(request,cmTypesToView, activeBySiteCode);
         HashSet<String> cmTypesAvailableToViewOnly = new HashSet<>();
         cmTypesAvailableToViewOnly.addAll(cmTypesToView);
         cmTypesAvailableToViewOnly.removeAll(cmTypesToEdit);
@@ -1916,8 +1917,8 @@ public class ChangeManagementService {
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
         }
-
-        List<CmTrackingReportResultDTO> cmRecordList = changeManagementDAO.getCmRecordsForTrackingReport(buList, req);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<CmTrackingReportResultDTO> cmRecordList = changeManagementDAO.getCmRecordsForTrackingReport(buList, req, activeBySiteCode);
         JRBeanCollectionDataSource cmRecord = new JRBeanCollectionDataSource(cmRecordList);
 
         long start = System.currentTimeMillis();

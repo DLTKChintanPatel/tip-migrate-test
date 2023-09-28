@@ -29,7 +29,7 @@ import static java.util.Objects.isNull;
 public class FmeVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(FmeVoidDAO.class);
 
-    public List<FmeVoidDTO> getFmeVoidDataList(List<String> businessUnitList, FmeVoidDataRequestDTO req, List<String> fmeTypesToView) {
+    public List<FmeVoidDTO> getFmeVoidDataList(List<String> businessUnitList, FmeVoidDataRequestDTO req, List<String> fmeTypesToView, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT DISTINCT \n");
         sql.append(" 	arc.FMESN, \n");
@@ -74,7 +74,7 @@ public class FmeVoidDAO extends BaseDAO {
             sql.append(" AND arc.FME_TYPE IN (:fmeTypesToView)");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "arc", "FME_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "arc", "FME_SUPPLIER", "SITE_CODE", activeBySiteCode));
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 

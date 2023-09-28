@@ -1193,7 +1193,7 @@ public class NonconformanceListService {
         buildQuery(req, qOptions);
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
-        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions, req.getSupplierSiteCodeMap(), ncTypesToView);
+        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions, req.getSupplierSiteCodeMap(), ncTypesToView, userInfo.isActivateSupplierBySiteCode());
 
         response.setList(list);
 

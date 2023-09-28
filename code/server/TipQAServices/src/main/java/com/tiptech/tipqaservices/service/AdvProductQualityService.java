@@ -736,7 +736,7 @@ public class AdvProductQualityService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
-        List<ApqVoidDTO> list = apqVoidDAO.getApqVoidDataList(businessUnitList, req, apqTypesToView);
+        List<ApqVoidDTO> list = apqVoidDAO.getApqVoidDataList(businessUnitList, req, apqTypesToView, userInfo.isActivateSupplierBySiteCode());
         response.setList(list);
 
         return response;
@@ -815,7 +815,7 @@ public class AdvProductQualityService extends BaseDAO {
             parameters.put("companyLogo", image);
         }
 
-        List<ApqTrackingReportResultDTO> apqRecordList = advProductQualityDAO.getApqRecordsForTrackingReport(buList, req);
+        List<ApqTrackingReportResultDTO> apqRecordList = advProductQualityDAO.getApqRecordsForTrackingReport(buList, req, userInfo.isActivateSupplierBySiteCode());
         JRBeanCollectionDataSource apqRecord = new JRBeanCollectionDataSource(apqRecordList);
 
         long start = System.currentTimeMillis();

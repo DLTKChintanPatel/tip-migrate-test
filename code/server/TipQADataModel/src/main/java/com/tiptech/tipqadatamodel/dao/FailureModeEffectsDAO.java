@@ -221,7 +221,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("FME_RECORD", "FME_TASK_PLAN", "FMESN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FME_RECORD", "FME_SUPPLIER", "SITE_CODE", siteCodeActivated));
             }
 
             sql.append(" ORDER BY FME_RECORD.FMESN \n");
@@ -328,7 +328,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
         return paddedFmesn;
     }
 
-    public List<FmeTrackingReportResultDTO> getFmeRecordsForTrackingReport(List<String> buList, FmeTrackingReportRequestDTO req) {
+    public List<FmeTrackingReportResultDTO> getFmeRecordsForTrackingReport(List<String> buList, FmeTrackingReportRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(512);
 
         sql.append("SELECT FME_RECORD.FMENUMBER, \n");
@@ -527,7 +527,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 sql.append("AND FME_RECORD.FME_PRIORITY = :fmePriority \n");
             }
         }
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "FME_RECORD", "FME_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         String groupBy = req.getGroupBy();

@@ -123,7 +123,8 @@ public class AuditReportService {
         List<AmToCaRelationDTO> relationData = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
-        relationData = auditDAO.AmTypesForCaRelation(request, businessUnits);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        relationData = auditDAO.AmTypesForCaRelation(request, businessUnits, activeBySiteCode);
         for(AmToCaRelationDTO temp : relationData){
             List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits);
             timeZoneConvertService.convertTimeZoneForCorrect(caList);
@@ -200,7 +201,7 @@ public class AuditReportService {
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(),
-                businessUnits, userInfo.getLoginId());
+                businessUnits, userInfo.getLoginId(), userInfo.isActivateSupplierBySiteCode());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionDetailGroupsDTO amsnResult = new AuditCompletionDetailGroupsDTO();
@@ -306,7 +307,7 @@ public class AuditReportService {
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(),
-                businessUnits, userInfo.getLoginId());
+                businessUnits, userInfo.getLoginId(), userInfo.isActivateSupplierBySiteCode());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionSummaryGroupsDTO summaryGroup = new AuditCompletionSummaryGroupsDTO();
@@ -414,7 +415,7 @@ public class AuditReportService {
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(req.getBusinessUnit());
         GBusinessUnit buInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
-        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo);
+        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo, userInfo.isActivateSupplierBySiteCode());
         for (auditScheduleDataDTO item : response) {
             timeZoneConvertService.convertTimeZoneForAuditScheduleDataDTO(item);
         }
@@ -499,7 +500,7 @@ public class AuditReportService {
         List<auditScheduleCalendarDataDTO> response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(req.getBusinessUnit());
-        response = auditDAO.auditScheduleCalendarReport(req, businessUnits, userInfo.getLoginId());
+        response = auditDAO.auditScheduleCalendarReport(req, businessUnits, userInfo.getLoginId(), userInfo.isActivateSupplierBySiteCode());
         for (auditScheduleCalendarDataDTO item : response) {
             timeZoneConvertService.convertTimeZoneForAuditScheduleCalendarDataDTO(item);
         }

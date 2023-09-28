@@ -2361,7 +2361,7 @@ public class AuditDAO extends BaseDAO{
         return result;
     }
     
-    public List<AmToCaRelationDTO> AmTypesForCaRelation(AmToCaRelReportDTO req, List<String> businessUnitList){
+    public List<AmToCaRelationDTO> AmTypesForCaRelation(AmToCaRelReportDTO req, List<String> businessUnitList, boolean activeBySiteCode){
         
         StringBuilder sql = new StringBuilder(512);
         sql.append("Select DISTINCT am.amsn, am.AUDIT_TYPE, am.SUPPLIER \n");
@@ -2500,7 +2500,7 @@ public class AuditDAO extends BaseDAO{
             sql.append(" and am.DATE_STARTED > :dateFrom \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "am", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "am", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
          Session session = sessionFactory.getCurrentSession();
          NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2810,7 +2810,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, String businessUnit,
-                                                List<String> businessUnitList, String loginId){
+                                                List<String> businessUnitList, String loginId, boolean activeBySiteCode){
         
         StringBuilder sql = new StringBuilder(512);
         if(req.getGroupBy().equals("A")){
@@ -2854,7 +2854,7 @@ public class AuditDAO extends BaseDAO{
                 " AND (AM_RECORD.AUDIT_STATUS = 'C') \n" +
                 " AND (AM_RECORD.R_STATUS = 'A') \n");
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         if(req.getGroupBy().equals("A")){
@@ -3017,7 +3017,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList,
-                                                          String loginId, GBusinessUnit buInfo) {
+                                                          String loginId, GBusinessUnit buInfo, boolean activeBySiteCode) {
         
         StringBuilder sql = new StringBuilder(512);
 
@@ -3162,7 +3162,7 @@ public class AuditDAO extends BaseDAO{
             sql.append(" and SR_STAT.NEW_STATUS <> :excludeStatus \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
@@ -3228,7 +3228,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<auditScheduleCalendarDataDTO> auditScheduleCalendarReport(AuditScheduleCalendarReportRequestDTO req,
-                                              List<String> businessUnitList, String loginId){
+                                              List<String> businessUnitList, String loginId, boolean activeBySiteCode){
         
         StringBuilder sql = new StringBuilder(512);
         
@@ -3359,7 +3359,7 @@ public class AuditDAO extends BaseDAO{
             sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
@@ -4074,7 +4074,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmEscalationDTO> getEscalationList(String bu, String auditType, Long amsn, Date fromDate, Date toDate,
-                                                   Map<String, Set<String>> supplierSiteCodeMap, List<String> editAllowedType) {
+                                                   Map<String, Set<String>> supplierSiteCodeMap, List<String> editAllowedType, boolean activeBySiteCode) {
         Date fd = null;
         Date td = null;
         if(fromDate != null) {
@@ -4118,7 +4118,7 @@ public class AuditDAO extends BaseDAO{
             sql.append("AND AM_RECORD.NEXT_ESC_DATE < :td \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         sql.append("ORDER BY AM_RECORD.AMSN ");
         
