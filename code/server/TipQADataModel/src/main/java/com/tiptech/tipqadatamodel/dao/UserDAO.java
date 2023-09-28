@@ -84,7 +84,7 @@ public class UserDAO extends BaseDAO {
         sql.append("SELECT * \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
         sql.append("WHERE ((LOGINID = :loginId) \n");
-        sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId))) \n");
+        sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId AND TM_PERSONNEL.R_STATUS = 'A'))) \n");
         sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
