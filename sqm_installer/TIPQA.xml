@@ -613,7 +613,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariable>
         <setInstallerVariable>
             <name>installdir</name>
-            <value>${installdir}\tempForWarExtract</value>
+            <value>${warFileDumpPath}\tempForWarExtract</value>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -3560,6 +3560,12 @@ No will abort this installation process.</text>
                 <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                     <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </directoryParameter>
         <choiceParameter>
@@ -4348,6 +4354,14 @@ No will abort this installation process.</text>
                     <width>20</width>
                 </passwordParameter>
             </parameterList>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                     <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
         </parameterGroup>
         <booleanParameter>
             <name>installHelpDoc</name>
