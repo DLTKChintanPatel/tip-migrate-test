@@ -360,7 +360,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		};
 		gridConfig.onCellClick = (e) => {
 			$log.info('onCellClick ', e);
-			if (e.columnIndex != 0) { //Exclude multi select checkbox
+			if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
 				e.component.selectRows(e.key, false);
 			}
 		};
