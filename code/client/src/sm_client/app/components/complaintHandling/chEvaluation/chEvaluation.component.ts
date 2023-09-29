@@ -283,9 +283,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData(this.chEvaluation.chLetter);
             this.saveData();
-            this.validateChEvaluationData().then( () => {   //Uncommented in current commit
-                this.saveData();
-            }, () => { } );
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
@@ -1167,8 +1164,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     return;
                 }
             }
-
-            this.validateRequiredFields();
+            if(!this.validateRequiredFields()){
+                reject( "chEvaluation validation failed" );
+                return;
+            }
 
             this.validateChEvaluationRequired( index + 1, resolve, reject );
         } else {
