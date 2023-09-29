@@ -3817,8 +3817,6 @@ public class ComplaintHandlingService {
             if("T".equals(chTypeObj.getResetEscIfReassign())){
                 setCHEscalationInfo(null, chTypeObj, chRecord);
             }
-            chRecord.setNextEscDate(null);
-            chRecord.setLastEscLoginid("");
             LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
             loginIdRequestDTO.setLoginid(req.getNewChWhoResp());
             LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
