@@ -167,6 +167,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             });
         }
         this.conditionFormatComponent.setupConditionFormat()
+        if(this.domain.isFromDashboard == true) {
+            this.refreshData();
+        }
     }
 
     initializeGridHelper(): void {
