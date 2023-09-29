@@ -2686,7 +2686,7 @@ public class SupplierMasterService {
             buList.add(buInfo.getParentBU());
         }
         
-        VendorContactDTO result = null;
+        VendorContactDTO result = new VendorContactDTO();
         // try provided site code first
         boolean hasAddress = false;
         VendorContactDTO res = null;
