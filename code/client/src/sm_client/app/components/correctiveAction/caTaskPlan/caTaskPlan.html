@@ -40,7 +40,7 @@
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor1' #taskPlanComments
                             [(value)]="taskPlanText"
-                            [readOnly]="caRecord?.caStatus !== 'WCA' || screenReadOnly"
+                            [readOnly]="caRecord?.caStatus !== 'WCA' || screenReadOnly || !this.canEditTextBox"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
@@ -59,7 +59,7 @@
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor2' #followUpComments
                             [(value)]="followupText"
-                            [readOnly]="caRecord?.caStatus !== 'WFL' || !canAddFollowupComments || screenReadOnly"
+                            [readOnly]="caRecord?.caStatus !== 'WFL' || !canAddFollowupComments || screenReadOnly || !this.canEditTextBox"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #followUpAttachment
