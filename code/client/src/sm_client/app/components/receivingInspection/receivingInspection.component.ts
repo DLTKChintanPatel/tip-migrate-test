@@ -1677,6 +1677,11 @@ checkUOMForDeltekInterface() {
     return this.deltekUnitOfMeasure==true && this.domain.modifiedRiIdentRec?.riRecord?.hostMrpType == 'DELTEK';
 }
 
+    getHeaderUOM() {
+        return this.checkUOMForDeltekInterface() ? this.domain.modifiedRiIdentRec?.riRecord?.inventoryUom 
+            : this.domain.modifiedRiIdentRec?.riRecord?.purchasingUom;
+    }
+
     canClickDone(): boolean {
         return Boolean(this.domain.stateToReturn);
     }
