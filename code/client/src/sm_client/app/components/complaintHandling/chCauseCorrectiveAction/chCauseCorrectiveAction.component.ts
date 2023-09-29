@@ -362,15 +362,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     isElementValid(element: TipQaUiElement): void {
         $log.info("isElementValid --> " + element);
 
-        if (element.isRequired &&
-            ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
-                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.chRecord[element.id])) ||
-                (
-                    !element.isCustomElement && element.elementType == 'number' &&
-                    (
-                        ((element.minimum == null || element.minimum == undefined) && (this.chRecord[element.bindValue] == undefined || this.chRecord[element.bindValue] <= 0)) ||
-                        (typeof element.minimum === 'number' && this.chRecord[element.bindValue] < element.minimum)
-                    )))) {
+        if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
