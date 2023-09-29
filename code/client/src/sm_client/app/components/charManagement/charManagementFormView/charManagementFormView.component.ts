@@ -3477,6 +3477,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
+        criteriaScope.domain.riSetup = this.domain.riSetup;
         criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
@@ -3484,6 +3485,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
+        criteriaScope.domain.ipSetup = this.domain.ipSetup;
         criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
