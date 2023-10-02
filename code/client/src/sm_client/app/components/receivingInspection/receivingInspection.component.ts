@@ -1670,8 +1670,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     getHeaderUOM() {
-        return this.checkUOMForDeltekInterface() ? this.domain.modifiedRiIdentRec?.riRecord?.inventoryUom 
+        let uomValue = this.checkUOMForDeltekInterface() ? this.domain.modifiedRiIdentRec?.riRecord?.inventoryUom 
             : this.domain.modifiedRiIdentRec?.riRecord?.purchasingUom;
+        return uomValue ? uomValue : this.domain.modifiedRiIdentRec?.riRecord?.unitOfMeasure;
     }
 
     canClickDone(): boolean {
