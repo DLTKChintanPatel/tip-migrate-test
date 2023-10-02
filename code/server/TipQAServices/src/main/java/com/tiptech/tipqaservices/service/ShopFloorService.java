@@ -2574,7 +2574,6 @@ public class ShopFloorService {
                 : shopFloorDAO.getSnIdentHist( request.getPartNumber(), request.getStepOrder(),
                     request.getStepOrderSub(), request.getWorkOrder(), request.getBusinessUnit(), session);
         if(transHist == null || transHist.isEmpty() || transHist.size() == 0) {
-            WoOperationStepCompletionQtyUpdateRequestDTO req = new WoOperationStepCompletionQtyUpdateRequestDTO();
             if (!workOrderLoaded) {
                 if (session == null) {
                     wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
@@ -2588,17 +2587,7 @@ public class ShopFloorService {
                             request.getBusinessUnit(), "", session);
                 }
             }
-            WorkOrderOperationsResponseDTO currentStep = new WorkOrderOperationsResponseDTO();
-            PropertyHelper.copyProperties( opStep, currentStep );
-            req.setCurrentWoOperationStep(currentStep);
-            req.setNextWoOperationStep(currentStep);
-            UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep = new UpdateWorkOrderOperationStepsRequestDTO();
-            PropertyHelper.copyProperties( opStep, workOrderOperationStep );
-            req.setWorkOrderOperationStep(workOrderOperationStep);
-            req.getWorkOrderOperationStep().setPartNumber(wo.getPartNumber());
-            req.getWorkOrderOperationStep().setPartRevision(wo.getPartRevision());
-            // need to save transaction to lock data segments and instructions
-            req.getWorkOrderOperationStep().setDateCodeQuantity(0L);
+            WoOperationStepCompletionQtyUpdateRequestDTO req = getWoOperationStepCompletionReq(wo, opStep);
             saveSnTransHistRecordForWo(new SnTransHist(), req, "", null, session);
             updateSnTransToSpecificInstructionRelation(req, true, session);
         }
@@ -4983,7 +4972,7 @@ public class ShopFloorService {
         }
     }
 
-    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, boolean ignoreTransHistRelation, Session session) throws Exception {
+    public void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, boolean ignoreTransHistRelation, Session session) throws Exception {
         List<String> buList = session != null
                 ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit() )
                 : businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
@@ -9477,6 +9466,23 @@ public class ShopFloorService {
                     parentOperationObject.getPartNumber(), parentOperationObject.getAltOperation(), userInfo.getBusinessUnit());
             startWorkOrderOperation(startParentOpeationReq, null, null);
         }
+    }
+
+    public WoOperationStepCompletionQtyUpdateRequestDTO getWoOperationStepCompletionReq(GWorkOrders wo,
+    GWorkOrderOperationSteps opStep) {
+        WoOperationStepCompletionQtyUpdateRequestDTO req = new WoOperationStepCompletionQtyUpdateRequestDTO();
+        WorkOrderOperationsResponseDTO currentStep = new WorkOrderOperationsResponseDTO();
+        PropertyHelper.copyProperties( opStep, currentStep );
+        req.setCurrentWoOperationStep(currentStep);
+        req.setNextWoOperationStep(currentStep);
+        UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep = new UpdateWorkOrderOperationStepsRequestDTO();
+        PropertyHelper.copyProperties( opStep, workOrderOperationStep );
+        req.setWorkOrderOperationStep(workOrderOperationStep);
+        req.getWorkOrderOperationStep().setPartNumber(wo.getPartNumber());
+        req.getWorkOrderOperationStep().setPartRevision(wo.getPartRevision());
+        // need to save transaction to lock data segments and instructions
+        req.getWorkOrderOperationStep().setDateCodeQuantity(0L);
+        return req;
     }
 }
 
