@@ -1907,7 +1907,8 @@ public class ShopFloorService {
             opStep = workOrderDAO.getGWorkOrderOperationStep(req.getWorkOrder(), req.getOperationCode(),
                     String.valueOf(req.getStepOrder()), String.valueOf(req.getSubStepOrder()),req.getBusinessUnit(), "");
         }
-        if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (isBeforeOpStarted || (!isNull(opStep) && "W".equals(opStep.getOperationStatus()))))) {
+        if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (isBeforeOpStarted ||
+                (!isNull(opStep) && ("W".equals(opStep.getOperationStatus()) || "A".equals(opStep.getOperationStatus())))))) {
             if(checkChangeEventNumber) {
                 req.setWorkOrder(snSetup.getSubstWorkOrder()); // to handle work order's change event separately, will reset again after the block
             }
