@@ -553,7 +553,7 @@ public class LoggingAspect {
         BeanUtils.copyProperties(purchasingDetailRequestInfo, result);   
         
         logData.setPoNumber(purchasingDetailRequestInfo.getPoNumber());
-        logData.setPoLine(purchasingDetailRequestInfo.getPoLine());
+        logData.setPoLine((purchasingDetailRequestInfo.getPoLine() == null)? 0L: purchasingDetailRequestInfo.getPoLine());
         logData.setModuleType("PD");
         
         return logData;

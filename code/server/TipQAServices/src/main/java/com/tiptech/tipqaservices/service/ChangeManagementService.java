@@ -1714,7 +1714,9 @@ public class ChangeManagementService {
         Session session = sessionFactory.getCurrentSession();
         try {
             CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
-            GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(cmRecord.getPlanNumber(), cmRecord.getPlanRevision(),businessUnitList, null);
+            long planNumber = ((cmRecord.getPlanNumber() == null) ? 0L: cmRecord.getPlanNumber());
+            long planRevision = ((cmRecord.getPlanRevision() == null) ? 0L: cmRecord.getPlanRevision());
+            GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision,businessUnitList, null);
             if(!isNull(referenceMfgPlan)) {
                 referenceMfgPlan.setCmRecordPk(null);
                 referenceMfgPlan.setAuditRevision(referenceMfgPlan.getAuditRevision() + 1);
