@@ -906,5 +906,17 @@ public class DateUtils {
         return date;
     }
 
+    public static Date addDateTimeToNextDate(Date indexDate, Date nextDate) {
+        Calendar calendarIndexDate = Calendar.getInstance();
+        Calendar calendarNextDate = Calendar.getInstance();
+        calendarIndexDate.setTime(indexDate);
+        calendarNextDate.setTime(nextDate);
+        calendarNextDate.add(Calendar.MINUTE, calendarIndexDate.get(Calendar.MINUTE));
+        calendarNextDate.add(Calendar.SECOND, calendarIndexDate.get(Calendar.SECOND));
+        calendarNextDate.add(Calendar.HOUR_OF_DAY, calendarIndexDate.get(Calendar.HOUR_OF_DAY));
+
+        return calendarNextDate.getTime();
+    }
+
 }
 
