@@ -35,3 +35,12 @@ export function copyProperties(fromItem: any, toItem: any, propertiesToIgnore?: 
 export function isNullOrUndefinedOrOnlySpaces(field: string) {
     return !field || !field.trim();
 }
+
+// This method converts url that has multiple parameters separated by '&' to Json object. 
+// For example it will convert 'state=app.nonconformance.ncidentification&ncsn=532&businessUnit=PRD' to
+// businessUnit: "PRD"
+// ncsn: "532"
+// state: "app.nonconformance.ncidentification"
+export function getJsonObjFromUrl(url: string) {
+    return JSON.parse('{"' + decodeURI(url.replace(/&/g, "\",\"").replace(/=/g,"\":\"")) + '"}');
+}

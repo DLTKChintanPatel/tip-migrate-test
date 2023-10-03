@@ -13,7 +13,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/t
 import { UIRouter } from '@uirouter/core';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
+import { getJsonObjFromUrl, isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
 import { TipSfeClockComponent } from './components/common/tipSfeClockAngular/tipSfeClock.component';
 import { AssetTypeStockRoomSelectComponent } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.component';
 import { LazyLoadedChildHelper } from './sharedTools/LazyLoadedChildHelper';
@@ -1324,7 +1324,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
         let url = new URL(originalUrl);
         if (!isNullOrEmptyString(url.searchParams.toString())) {
-            this.uiRouter.stateService.go("app.transfer", JSON.parse(url.searchParams.toString()));
+            this.uiRouter.stateService.go("app.transfer", getJsonObjFromUrl(url.searchParams.toString()));
         } else {
             this.uiRouter.stateService.go("app.transfer")
         }
