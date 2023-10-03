@@ -1699,7 +1699,9 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setPartNumber((String) item[9]);
             row.setShelfLifeExpirationDate((Date) item[10]);
             row.setShelfLifeWipExpirationDate((Date) item[11]);
-            row.setRemainingRoomMinutes((Long) item[12]);
+            if(!isNullOrEmpty(item[12])) {
+                row.setRemainingRoomMinutes(((Number) item[12]).longValue());
+            }
             response.add(row);
         }
         return response;
