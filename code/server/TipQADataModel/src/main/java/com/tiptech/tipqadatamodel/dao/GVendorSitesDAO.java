@@ -212,8 +212,10 @@ public class GVendorSitesDAO extends BaseDAO {
             } else {
                 return vendorsForCurrentBU.get(0);
             }
-        } else {
+        } else if(vendorRecords.size() == 1){
             return vendorRecords.get(0);
+        } else {
+            return null;
         }
     }
 }
