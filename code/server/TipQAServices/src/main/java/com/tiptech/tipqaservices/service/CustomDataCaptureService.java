@@ -18,14 +18,12 @@ import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.ApqCustomData;
@@ -35,7 +33,6 @@ import com.tiptech.tipqadatamodel.domain.CmCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.FmeCustomData;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
@@ -44,7 +41,6 @@ import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
@@ -306,12 +302,6 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
-
-    @Autowired
-    private ItemDAO itemDAO;
-
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
 
     public class AttributeClass {
 
@@ -1356,12 +1346,6 @@ public class CustomDataCaptureService {
         SfeBatchRecordsDTO batchRecordDTO = req.getBatchRecordDTO();
         Date now = dateUtils.getCurrentUTCDate();
         String whoModified = userInfo.getLoginId();
-        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
-        GItemMaster itemMaster = itemDAO.getItemMaster(workOrder.getPartNumber(), workOrder.getBusinessUnit());
-        if (batchRecordDTO != null && batchRecordDTO.isIsNewBatch() && !req.isWorkOrderSerializable() && itemMaster != null && "T".equals(itemMaster.getTraceBySerialNumber())) {
-            response.setMessage("WORK_ORDER_IS_TRACED_BY_SERIAL_NUMBER_PLEASE_ASSIGN_SERIAL_BEFORE_CONTINUING");
-            return response;
-        }
         if(batchRecordDTO != null) {
             LOGGER.error("TWJ-8833: batch record save is started ");
             batchRecord = updateOrSaveBatchRecordOnCustomDataSave(batchRecordDTO, req.isWorkOrderSerializable(), false, now, whoModified);

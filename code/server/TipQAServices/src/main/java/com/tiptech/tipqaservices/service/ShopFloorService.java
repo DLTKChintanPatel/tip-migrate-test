@@ -6813,9 +6813,8 @@ public class ShopFloorService {
             List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(session, req.getSnsn(), businessUnitList);
             if (batchRecords == null || batchRecords.size() == 0) {
                 GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(session, req.getSnsn(), req.getBusinessUnit());
-                GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, opSteps.getWorkOrder(), opSteps.getBusinessUnit());
-                GItemMaster itemMaster = itemDAO.getItemMaster(workOrder.getPartNumber(), businessUnitList, session);
-                if (opSteps != null && (req.isWorkOrderSerializable() || (!req.isWorkOrderSerializable() && itemMaster != null && "F".equals(itemMaster.getTraceBySerialNumber())))) {
+                if (opSteps != null) {
+                    GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, opSteps.getWorkOrder(), opSteps.getBusinessUnit());
                     GWorkOrderOperationSteps opStepsWithMaxRev = workOrderDAO.getGWorkOrderOperationStep(
                             workOrder.getWorkOrder(), opSteps.getOperationCode(), Long.toString(opSteps.getStepOrder()),
                             Long.toString(opSteps.getStepOrderSub()), req.getBusinessUnit(), "", session);
