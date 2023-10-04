@@ -1170,11 +1170,6 @@ public class CustomElementDAO extends BaseDAO {
             sql.append("AND C2.BUSINESS_UNIT = :eventBusinessUnit) \n");
         }
 
-//        sql.append("INNER JOIN\n" +
-//                    "  (SELECT ELEMENT_ID,\n" +
-//                    "    MAX(REVISION) REVISION\n" +
-//                    "  FROM G_UI_ELEMENTS\n" +
-//                    "  WHERE 1=1 \n");
         sql.append("INNER JOIN \n" +
                 "(SELECT X.ELEMENT_ID, X.REVISION \n" +
                 "FROM \n" +
