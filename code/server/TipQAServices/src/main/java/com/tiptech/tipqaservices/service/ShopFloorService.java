@@ -1742,7 +1742,8 @@ public class ShopFloorService {
             List<SnSpecInstructions> specificInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto,
                     businessUnits, false, snSetup);
             if(specificInstructions != null && specificInstructions.size() > 0) {
-                SnSpecInstructions specificInstructionResponse = specificInstructions.stream().filter(specInst -> userInfo.getBusinessUnit().equals(specInst.getBusinessUnit()))
+                String userInfoBusinessUnit =  businessUnit;
+                SnSpecInstructions specificInstructionResponse = specificInstructions.stream().filter(specInst -> userInfoBusinessUnit.equals(specInst.getBusinessUnit()))
                         .findFirst().orElse(null);
                 if (specificInstructionResponse == null) {
                     specificInstructionResponse = specificInstructions.get(0);
