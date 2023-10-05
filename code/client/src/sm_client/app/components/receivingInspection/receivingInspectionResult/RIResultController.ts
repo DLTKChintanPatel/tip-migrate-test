@@ -1076,6 +1076,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
+        params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
             params.inspectorMemoText = this.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
