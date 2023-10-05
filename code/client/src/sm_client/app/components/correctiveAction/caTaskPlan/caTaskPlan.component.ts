@@ -835,7 +835,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 "followupText":          null,
                 "taskPlanText":          selectedRows[i].caTaskCodeText
             };
-            this.caTaskPlanGridData.push( taskObject );
+			this.caTaskPlanGridData.splice(lastSequence-1, 0, taskObject);
         }
         this.isModified = true;
         this.saveTaskPlans( true );
