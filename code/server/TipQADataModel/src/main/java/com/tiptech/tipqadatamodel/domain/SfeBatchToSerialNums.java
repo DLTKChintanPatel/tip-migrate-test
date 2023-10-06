@@ -71,4 +71,15 @@ public class SfeBatchToSerialNums extends DomainBase {
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
+    @Override
+    public String toString() {
+        return "SfeBatchToSerialNums{" +
+                "sfeBatchToSerialNumsPk=" + sfeBatchToSerialNumsPk +
+                ", sfeBatchRecordsPk=" + sfeBatchRecordsPk +
+                ", gSerialAssignPk=" + gSerialAssignPk +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", rStatus='" + rStatus + '\'' +
+                '}';
+    }
 }

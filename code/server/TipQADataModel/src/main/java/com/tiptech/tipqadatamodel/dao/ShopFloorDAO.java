@@ -3337,12 +3337,15 @@ public class ShopFloorDAO extends BaseDAO {
         SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
         BeanUtils.copyProperties(sfeBatchRecord, batchRecordHist);
         session.save(batchRecordHist);
+        logger.error("1992589 - Saved Batch record in DB. The batch record is " + sfeBatchRecord.toString());
         if(relationsToSave != null && relationsToSave.size() > 0) {
             for(SfeBatchToSerialNums relation : relationsToSave) {
                 if(isNew) {
                     relation.setSfeBatchRecordsPk(sfeBatchRecord.getSfeBatchRecordsPk());
                 }
+                logger.error("1992589 - Batch to Serial Rel record save is started.");
                 session.saveOrUpdate(relation);
+                logger.error("1992589 - Batch to Serial Rel record save is completed. The record is: " + relation.toString());
             }
         }
         if (timeLapsebatchRelToSave != null) {
@@ -3373,7 +3376,9 @@ public class ShopFloorDAO extends BaseDAO {
                     if(isNew) {
                         relation.setSfeBatchRecordsPk(sfeBatchRecord.getSfeBatchRecordsPk());
                     }
+                    logger.error("1992589 - Batch to Serial Rel record save is started from updateOrSaveSfeBatchRecords method.");
                     session.saveOrUpdate(relation);
+                    logger.error("1992589 - Batch to Serial Rel record save is completed from updateOrSaveSfeBatchRecords method. The record is " +  relation.toString());
                 }
             }
             if (timeLapsebatchRelToSave != null) {
@@ -3597,10 +3602,13 @@ public class ShopFloorDAO extends BaseDAO {
                 SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
                 BeanUtils.copyProperties(sfeBatchRecords, batchRecordHist);
                 session.save(batchRecordHist);
+                logger.error("1992589 - Saved Batch record. Snsn: " + sfeBatchRecords.getSnsn() + " Batch Pk: " + sfeBatchRecords.getSfeBatchRecordsPk());
                 if(!isNull(sfeBatchRecordDto.getSerialNumbersAssociatedToBatch()) && !sfeBatchRecordDto.getSerialNumbersAssociatedToBatch().isEmpty()) {
                     for(SfeBatchToSerialNums relation : sfeBatchRecordDto.getSerialNumbersAssociatedToBatch()) {
                         relation.setSfeBatchRecordsPk(sfeBatchRecords.getSfeBatchRecordsPk());
+                        logger.error("1992589 - Batch to Serial Rel record save is started from updateOrSaveSfeBatchRecords method.");
                         session.save(relation);
+                        logger.error("1992589 - Batch to Serial Rel record save is completed from updateOrSaveSfeBatchRecords method. The record is: " + relation.toString());
                     }
                 }
             }
