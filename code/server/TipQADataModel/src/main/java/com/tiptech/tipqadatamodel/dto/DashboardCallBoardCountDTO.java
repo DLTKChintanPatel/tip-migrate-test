@@ -19,7 +19,7 @@ public class DashboardCallBoardCountDTO {
         int index = 0;
         this.businessUnit = (String) queryResponse[index++];
         this.approvalGroup = (String) queryResponse[index++];
-        this.sfeInspectionCount = (Integer) queryResponse[index];
+        this.sfeInspectionCount = ((Number) queryResponse[index]).intValue();
     }
 
     public String getApprovalGroup() {

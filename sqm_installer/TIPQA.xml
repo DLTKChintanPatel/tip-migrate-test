@@ -465,20 +465,6 @@
                     <destination>${installdir}</destination>
                     <name>TIPWEB</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <runProgram>
-                            <program>icacls</program>
-                            <programArguments> "${installdir}" /reset /t /c</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                        <runProgram>
-                            <program>icacls</program>
-                            <programArguments> "${installdir}"  /inheritance:r /grant:r  ${serviceUsername}:F /t /grant:r Administrators:F /t</programArguments>
-                            <runAs>administrator</runAs>
-                            <wrapInScript>1</wrapInScript>
-                        </runProgram>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/dbupdater/</destination>
@@ -627,7 +613,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariable>
         <setInstallerVariable>
             <name>installdir</name>
-            <value>${installdir}\tempForWarExtract</value>
+            <value>${warFileDumpPath}\tempForWarExtract</value>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -885,18 +871,17 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                         </fileExists>
                     </ruleList>
                 </actionGroup>
-                <setWindowsACL>
+				<setWindowsACL>
                     <action>allow</action>
                     <files>${installdir}/*</files>
                     <recurseContainers>1</recurseContainers>
                     <recurseObjects>1</recurseObjects>
-                    <users>Administrators,${serviceUsername}</users>
                     <ruleList>
                         <isFalse>
                             <value>${onlyReplaceWarfile}</value>
                         </isFalse>
                     </ruleList>
-                </setWindowsACL>
+                </setWindowsACL>		   
                 <deleteFile>
                     <path>${installDir}\apache-tomcat</path>
                 </deleteFile>
@@ -1287,7 +1272,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} "${defaultSecretKey}"</execArgs>
             <name>storePassword</name>
             <ruleList>
                 <isFalse>
@@ -1297,7 +1282,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} "${defaultSecretKey}"</execArgs>
             <name>aliasPassword</name>
             <ruleList>
                 <isFalse>
@@ -1875,7 +1860,7 @@ saml.keystore.alias.password = ${aliasPassword}
         </deleteFile>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} "${defaultSecretKey}"</execArgs>
             <name>dbPassword</name>
             <ruleList>
                 <isFalse>
@@ -2488,18 +2473,17 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </substitution>
             </substitutionList>
         </substitute>
-        <setWindowsACL>
+		<setWindowsACL>
             <action>allow</action>
             <files>${installdir}/*</files>
             <recurseContainers>1</recurseContainers>
             <recurseObjects>1</recurseObjects>
-            <users>Administrators,${serviceUsername}</users>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
             </ruleList>
-        </setWindowsACL>
+        </setWindowsACL>				
         <actionGroup>
             <explanation>Restore configuration from backup</explanation>
             <actionList>
@@ -2708,22 +2692,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
-		<runProgram>
-            <explanation>Give user the service as a logon right</explanation>
-            <program>sc</program>
-            <programArguments> privs TIPWEBAppServer SeServiceLogonRight=${serviceUsername}</programArguments>
-            <runAs>administrator</runAs>
-            <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>complete</value1>
-                    <value2>${autoInstall}</value2>
-                </compareValues>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-            </ruleList>
-        </runProgram>
         <runProgram>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>
@@ -2772,6 +2740,48 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
+				<setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
+
+        <!-- Clear windows acl to subdirs -->
+
+        <clearWindowsACL abortOnError="0" showMessageOnError="0">
+            <files>${tomcatDir}\*</files>
+        </clearWindowsACL>
+
+        <!-- Enforce permissions to user -->
+
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}\*</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
+
+        <!-- Clear windows acl to topdir -->
+
+        <clearWindowsACL>
+            <files>${tomcatDir}</files>
+        </clearWindowsACL>
+
+        <!-- Enforce it to you account only -->
+
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
         <startWindowsService>
             <delay>15000</delay>
             <displayName></displayName>
@@ -3251,6 +3261,9 @@ Click "No" to continue for new installation.
                         <isTrue>
                             <value>${previousInstallDetected}</value>
                         </isTrue>
+						<isTrue>
+							<value>${prevSecretKeyExist}</value>
+						</isTrue>
                         <compareValues>
                             <logic>equals</logic>
                             <value1>complete</value1>
@@ -3547,6 +3560,12 @@ No will abort this installation process.</text>
                 <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                     <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </directoryParameter>
         <choiceParameter>
@@ -4335,6 +4354,14 @@ No will abort this installation process.</text>
                     <width>20</width>
                 </passwordParameter>
             </parameterList>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                     <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
         </parameterGroup>
         <booleanParameter>
             <name>installHelpDoc</name>

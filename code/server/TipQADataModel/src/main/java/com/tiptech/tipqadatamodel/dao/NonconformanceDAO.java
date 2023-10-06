@@ -4089,7 +4089,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     
-    public List<NcParetoDTO> ncParetoGroupList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
+    public List<NcParetoDTO> ncParetoGroupList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList, boolean activeBySiteCode){
         List<NcParetoDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
@@ -4117,7 +4117,7 @@ public class NonconformanceDAO extends BaseDAO {
         //add in query fields for lineD items
         sb.append(ncParetoNclineDSelectSql(req));
 
-        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE" ));
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         
         sb.append(" GROUP BY " + joinNc + ", de." + groupDesc + " \n" 
@@ -4149,7 +4149,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     
-    public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
+    public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList, boolean activeBySiteCode){
         List<NcParetoListDTO> response = new ArrayList<>();
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
         Session session = sessionFactory.getCurrentSession();
@@ -4163,7 +4163,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
-        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode));
         if(group != null){
            sb.append(" and " + joinNc + " = :group \n" );
         } else {
@@ -4240,7 +4240,7 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    public String getNcToChRelationListSql(NCToCHRelationRequestDTO req) {
+    public String getNcToChRelationListSql(NCToCHRelationRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sb = new StringBuilder( 2048 );
         
         sb.append(" SELECT NONCONFORM.NCSN, "
@@ -4266,19 +4266,19 @@ public class NonconformanceDAO extends BaseDAO {
             sb.append(" AND (NONCONFORM.NC_LOCATION = :ncLocation) \n");
         }
         
-        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode));
         
         sb.append(" ORDER BY NONCONFORM.NCSN ASC \n");
         
         return sb.toString();
     }
     
-    public List<NcToChRelationDTO> ncToChRelationList(NCToCHRelationRequestDTO req){
+    public List<NcToChRelationDTO> ncToChRelationList(NCToCHRelationRequestDTO req, boolean activeBySiteCode){
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         List<NcToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         
-        String sql = getNcToChRelationListSql(req);
+        String sql = getNcToChRelationListSql(req, activeBySiteCode);
         
         NativeQuery query = session.createNativeQuery( sql );
         query.setParameter("businessUnit", req.getBusinessUnit());
@@ -4586,10 +4586,10 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    public List<NcagingGroupDTO> getNcAging(NcAgingRequestDTO req, List<String> businessUnitList, Map<String, String> groupByMap){
+    public List<NcagingGroupDTO> getNcAging(NcAgingRequestDTO req, List<String> businessUnitList, Map<String, String> groupByMap, boolean activeBySiteCode){
         List<NcagingGroupDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
-        String sb = getNcAgingSql(req, businessUnitList, groupByMap);
+        String sb = getNcAgingSql(req, businessUnitList, groupByMap, activeBySiteCode);
         
         NativeQuery query = session.createNativeQuery(sb);
         
@@ -4734,7 +4734,7 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    public String getNcAgingSql(NcAgingRequestDTO request, List<String> businessUnitList, Map<String, String> groupByMap) {
+    public String getNcAgingSql(NcAgingRequestDTO request, List<String> businessUnitList, Map<String, String> groupByMap, boolean activeBySiteCode) {
         StringBuilder sb = new StringBuilder( 2048 );
         boolean showGroupInfo = groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
         String joiNc = (", " + groupByMap.get("joinNc"));
@@ -4881,7 +4881,7 @@ public class NonconformanceDAO extends BaseDAO {
                sb.append(" AND nc.WORK_CENTER = (:workCenter) \n");
             }
         }
-        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE" ));
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode ));
         
         sb.append(" GROUP BY aging.BEFORE_STAT, aging.AFTER_STAT "+ joiNc);
         if(showGroupInfo) {
@@ -5391,7 +5391,7 @@ public class NonconformanceDAO extends BaseDAO {
         moveLineDItems(session, "NC_DISP_MANAGER_HIST", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
     }
     
-    public void fillNcToCaRelationDataSource(List<NcToCaRelDataSourceDTO> dataSource, NcToCaReportRequestDTO request){
+    public void fillNcToCaRelationDataSource(List<NcToCaRelDataSourceDTO> dataSource, NcToCaReportRequestDTO request, boolean activeBySiteCode){
         String buTimeZoneID = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         StringBuilder sb = new StringBuilder(1024);
         
@@ -5420,7 +5420,7 @@ public class NonconformanceDAO extends BaseDAO {
             sb.append("AND ncn.PROCESS_CODE = :processCode ");
         }
 
-        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ncn", "NC_SUPPLIER", "SITE_CODE" ));
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ncn", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode ));
         
         StringBuilder relationDataQuery = new StringBuilder(1024);
         relationDataQuery.append(sb);
@@ -5508,8 +5508,8 @@ public class NonconformanceDAO extends BaseDAO {
         dataSource.add(ncToCaRelationDataCollection);
     }
     
-    public List<NcListingReportPrintDTO> getNcListingForReport(NcListingReportRequestDTO request, String loginId, String businessUnit, List<String> businessUnits, Map<String,String> groupMap) {
-        String ncListingSql = getNcListingReportSql(request, loginId, businessUnit, groupMap);
+    public List<NcListingReportPrintDTO> getNcListingForReport(NcListingReportRequestDTO request, String loginId, String businessUnit, List<String> businessUnits, Map<String,String> groupMap, boolean siteCodeManaged) {
+        String ncListingSql = getNcListingReportSql(request, loginId, businessUnit, groupMap, siteCodeManaged);
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery ncListingQuery = session.createNativeQuery(ncListingSql.toString() );
@@ -5638,7 +5638,7 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    public String getNcListingReportSql(NcListingReportRequestDTO request, String loginId, String businessUnit, Map<String,String> groupMap){
+    public String getNcListingReportSql(NcListingReportRequestDTO request, String loginId, String businessUnit, Map<String,String> groupMap, boolean activeBySiteCode){
         StringBuilder query = new StringBuilder(1024);
         
         query.append("SELECT "+ groupMap.get("joinNc") + " as Group_By_Field," + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + " as GroupByDesc,\n" +
@@ -5754,7 +5754,7 @@ public class NonconformanceDAO extends BaseDAO {
         
         query.append("AND NONCONFORM.NC_TYPE in (:ncTypes) ");
         query.append("AND NONCONFORM.NC_STATUS in (:ncStatuses) ");
-        query.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
+        query.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode ));
 
         query.append("ORDER BY " + groupMap.get(("joinNc")));
         if(request.getGroupBy().equals("supplier")){
@@ -5764,7 +5764,7 @@ public class NonconformanceDAO extends BaseDAO {
         return query.toString();
     }
     
-    public String getNcHistoryReportSql(NcHistoryReportRequestDTO req, String loginId, String businessUnit) {
+    public String getNcHistoryReportSql(NcHistoryReportRequestDTO req, String loginId, String businessUnit, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT NONCONFORM.NCNUMBER, NONCONFORM.NC_STATUS, \n");
@@ -5861,7 +5861,7 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append(cond); 
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode));
         if ("partNumber".equals(req.getGroupBy())) {
             sql.append(" ORDER BY NONCONFORM.NC_PN ASC, NONCONFORM.NC_STATUS ASC ");
         }          
@@ -5881,9 +5881,9 @@ public class NonconformanceDAO extends BaseDAO {
         return sql.toString();
     }
     
-    public List<NcHistoryReportPrintDTO> ncHistoryListForReport(NcHistoryReportRequestDTO req, String loginId, String businessUnit, List<String> businessUnits) {
+    public List<NcHistoryReportPrintDTO> ncHistoryListForReport(NcHistoryReportRequestDTO req, String loginId, String businessUnit, List<String> businessUnits, boolean activeBySiteCode) {
         
-        String sql = getNcHistoryReportSql(req, loginId, businessUnit);
+        String sql = getNcHistoryReportSql(req, loginId, businessUnit, activeBySiteCode);
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
 
 

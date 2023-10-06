@@ -56,7 +56,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 //    private GSetupDAO gSetupDAO;
     
     @Transactional
-    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList, int limit) {
+    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList, int limit, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select distinct RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
         sql.append("RI.SUPPLIER, RI.PO_LINE_STATUS, RI.INSP_REQUIRED, RI.PROCESS_DATE, RI.R_STATUS, ");
@@ -126,7 +126,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         Map<String, Set<String>> supplierSiteCodeMap = request.getSupplierSiteCodeMap();
         List<String> supList = request.getSupplier();
         if(!isNull(supplierSiteCodeMap) && !supplierSiteCodeMap.isEmpty()){
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE"));
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         }
 
         if(!isNull(supList) && !supList.isEmpty() && !StringHelper.isNullorEmpty(supList.get(0))) {

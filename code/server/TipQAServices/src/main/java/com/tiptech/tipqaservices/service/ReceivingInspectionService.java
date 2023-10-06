@@ -6077,7 +6077,7 @@ public class ReceivingInspectionService {
         }
 
         // inspector remarks?
-        if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning) {
+        if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning && !isFromInterface && !isFromSkipRiInspect) {
             resultPair = new ResultAndMessage();
             long mtsn = !isNull(riRecord.getLotResultMtsn()) ? riRecord.getLotResultMtsn() : 0;
             String memoText = req.getInspectorMemoText();

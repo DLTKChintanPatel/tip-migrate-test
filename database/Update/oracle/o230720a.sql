@@ -1,6 +1,6 @@
 /*
    Quality Database ModIFication SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2023
    date: 07/20/2023
    versions: 10.0.0.17
    issue: TWJ-9952

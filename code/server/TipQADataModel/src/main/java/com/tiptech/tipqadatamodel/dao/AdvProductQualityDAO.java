@@ -213,7 +213,7 @@ public class AdvProductQualityDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("APQ_RECORD", "APQ_TASK_PLAN", "APQSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE"));
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE", siteCodeActivated));
             }
 
             sql.append(" ORDER BY APQ_RECORD.APQSN \n");
@@ -350,7 +350,7 @@ public class AdvProductQualityDAO extends BaseDAO {
         return paddedApqsn;
     }
 
-    public List<ApqTrackingReportResultDTO> getApqRecordsForTrackingReport(List<String> buList, ApqTrackingReportRequestDTO req) {
+    public List<ApqTrackingReportResultDTO> getApqRecordsForTrackingReport(List<String> buList, ApqTrackingReportRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(512);
 
         sql.append("SELECT APQ_RECORD.APQNUMBER, \n");
@@ -370,7 +370,7 @@ public class AdvProductQualityDAO extends BaseDAO {
 
         sql.append("WHERE APQ_RECORD.BUSINESS_UNIT IN (:buList) \n");
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         if (req.getApqTypeList() != null && !req.getApqTypeList().isEmpty()) {
             sql.append("AND APQ_RECORD.APQ_TYPE IN (:apqTypeList) \n");

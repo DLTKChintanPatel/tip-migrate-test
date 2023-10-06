@@ -1473,6 +1473,9 @@ public class ShopFloorDAO extends BaseDAO {
         logger.error("TWJ-8760: Starting getSnIdentHist  ");
         List<QueryCondition> conditions = new ArrayList<>();
 
+        List<OrderCondition> orders = new ArrayList<>();
+
+
         if (!isNullorEmpty(req.getPartNumber())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
         } else {
@@ -1487,8 +1490,9 @@ public class ShopFloorDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "snsn"));
 
-        List<SnTransHist> response = queryList(SnTransHist.class, conditions, session);
+        List<SnTransHist> response = queryList(SnTransHist.class, conditions, orders, session);
         logger.error("TWJ-8760: End of getSnIdentHist " + response);
         return response;
     }
@@ -1667,7 +1671,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SFEWorkOrderDTO> findWorkOrderList (String bu, String customer, List<String> criteria, List<String> joins,
-                                                    Map<String, Date> dates, int maxRecCnt, boolean isSupplierRestricted, Map<String, Set<String>> supplierSiteCodeMap) {
+                                                    Map<String, Date> dates, int maxRecCnt, boolean isSupplierRestricted, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -1759,7 +1763,7 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( " \n" );
         }
         if(isSupplierRestricted) {
-            sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
+            sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
 

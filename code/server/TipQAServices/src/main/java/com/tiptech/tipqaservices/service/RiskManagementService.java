@@ -750,7 +750,7 @@ public class RiskManagementService extends BaseDAO {
         RskVoidDataResponseDTO response = new RskVoidDataResponseDTO();
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
-        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req, rskTypesToView);
+        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req, rskTypesToView, userInfo.isActivateSupplierBySiteCode());
         response.setList(list);
 
         return response;
@@ -862,7 +862,7 @@ public class RiskManagementService extends BaseDAO {
             parameters.put("companyLogo", image);
         }
 
-        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req);
+        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req, userInfo.isActivateSupplierBySiteCode());
         JRBeanCollectionDataSource rskRecord = new JRBeanCollectionDataSource(rskRecordList);
 
         long start = System.currentTimeMillis();

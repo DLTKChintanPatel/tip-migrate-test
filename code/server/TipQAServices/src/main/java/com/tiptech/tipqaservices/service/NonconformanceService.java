@@ -3703,6 +3703,20 @@ public class NonconformanceService {
         ncResponse.setReceiverList(receiverList);
         ncResponse.setWorkOrderList(workOrderList);
 
+        ncCaCodes = gCaCodeDAO.getGCaCodes(businessUnits, "ncTrace", null);
+        ncCauseCodes = gCauseCodesDAO.getGCauseCodes(businessUnits, null);
+        ncDefectCodes = defectCodesDAO.getGDefectCodes(businessUnits, "appliesToNc", null);
+        ncPreDispoCodes =  dispositionCodesDAO.getGDispCodes(businessUnits, null);
+        ncProcessCodes = gProcessCodesDAO.getGProcessCodes(businessUnits, "appliesToNcCreate", null);
+        partCriticalityList = partCriticalityDAO.getGPartCriticalities(businessUnits, null);
+
+        ncResponse.setAllNcCaCodes(ncCaCodes);
+        ncResponse.setAllNcCauseCodes(ncCauseCodes);
+        ncResponse.setAllNcDefectCodes(ncDefectCodes);
+        ncResponse.setAllNcDispCodes(ncPreDispoCodes);
+        ncResponse.setAllNcProcessCodes(ncProcessCodes);
+        ncResponse.setAllPartCriticalities(partCriticalityList);
+
         if ( nonconformance != null ) {
             GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
             if (nonNull(part)) {
@@ -4722,7 +4736,7 @@ public class NonconformanceService {
                             finalStatus);
                 }
                 if (!isNullorEmpty(validDispCode.getMessage())) {
-                    setMessage(response, validateResponsibleUserDTO);
+                    setMessage(response, validDispCode);
                 } else {
                     nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncCauseCodes, isFromInterface);
                     if (isNullorEmpty(response.getMessage()) && !req.isOnlyValidating()) {
@@ -8138,6 +8152,7 @@ public class NonconformanceService {
         return (ncSerial.getSn() != null && ncSerial.getSn().equals(ipSerial.getSerialNum())) ||
                 (ncSerial.getSn() == null
                         && (ncSerial.getLotCode() != null || ncSerial.getDateCode() != null || ncSerial.getHeatCode() != null)
+                        && (!isNull(ncSerial.getModLinkTransactSn()) && !isNull(ipSerial.getIpTransactSn()) && ncSerial.getModLinkTransactSn().equals(ipSerial.getIpTransactSn()))
                         && (ncSerial.getLotCode() == null || ncSerial.getLotCode().equals(ipSerial.getLotCode()))
                         && (ncSerial.getDateCode() == null || ncSerial.getDateCode().equals(ipSerial.getDateCode()))
                         && (ncSerial.getHeatCode() == null || ncSerial.getHeatCode().equals(ipSerial.getHeatCode()))
@@ -8183,6 +8198,7 @@ public class NonconformanceService {
             SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
                     ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
                     ipSerial.getHeatCode(), ipSerial.getDateCode(), ipSerial.getIpTransactPk());
+            temp.setQuantity(ipSerial.getQuantity()); // To preserve IP Serial record's quantity when closing IP Linked NC
 
             //Find all matching serial numbers that exist in NC
             for (NcSerialDataDTO serial : ncSerialClsList) {

@@ -30,6 +30,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
+import static java.util.Objects.isNull;
+
 /**
  * @author Dhaivat
  */
@@ -180,6 +182,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
     public GHostVendorPartStatus getGHostVendorPartStatus(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
@@ -189,8 +192,12 @@ public class SrPartNumberStatusDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganizationPart", hostOrganization));
         }
 
-        GHostVendorPartStatus result = querySingle(session, GHostVendorPartStatus.class, conditions);
-        return result;
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "GHostVendorPartStatusPk"));
+        List<GHostVendorPartStatus> results = queryList(GHostVendorPartStatus.class, conditions, orderConditions);
+        if(isNull(results) || results.size() == 0) {
+            return null;
+        }
+        return results.get(0);
     }
 
     public Boolean updateGHostVendorPartStatus(GHostVendorPartStatus gHostVendorPartStatus) {

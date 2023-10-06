@@ -25,6 +25,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -195,13 +196,26 @@ public class GVendorSitesDAO extends BaseDAO {
         return hist;
     }
 
-    public GVendorSites getActiveVendorSite(String VNumber, String siteCode, List<String> businessUnits) {
+    public GVendorSites getActiveVendorSite(String VNumber, String siteCode, List<String> businessUnits, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", VNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        GVendorSites vendorRecord = querySingle(GVendorSites.class, conditions);
-        return vendorRecord;
+        List <GVendorSites> vendorRecords = queryList(GVendorSites.class, conditions);
+        if(vendorRecords.size() > 1) {
+            List<GVendorSites> vendorsForCurrentBU = vendorRecords.stream()
+                                                     .filter(vendor -> businessUnit.equals(vendor.getBusinessUnit()))
+                                                     .collect(Collectors.toList());
+            if(vendorsForCurrentBU.isEmpty()){
+                return vendorRecords.get(0);
+            } else {
+                return vendorsForCurrentBU.get(0);
+            }
+        } else if(vendorRecords.size() == 1){
+            return vendorRecords.get(0);
+        } else {
+            return null;
+        }
     }
 }

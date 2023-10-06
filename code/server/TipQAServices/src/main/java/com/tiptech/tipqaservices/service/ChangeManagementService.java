@@ -1670,7 +1670,8 @@ public class ChangeManagementService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
         List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
-        List<CmVoidDTO> cmVoidRecords = changeManagementDAO.getCmVoidList(request,cmTypesToView);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<CmVoidDTO> cmVoidRecords = changeManagementDAO.getCmVoidList(request,cmTypesToView, activeBySiteCode);
         HashSet<String> cmTypesAvailableToViewOnly = new HashSet<>();
         cmTypesAvailableToViewOnly.addAll(cmTypesToView);
         cmTypesAvailableToViewOnly.removeAll(cmTypesToEdit);
@@ -1713,7 +1714,9 @@ public class ChangeManagementService {
         Session session = sessionFactory.getCurrentSession();
         try {
             CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
-            GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(cmRecord.getPlanNumber(), cmRecord.getPlanRevision(),businessUnitList, null);
+            long planNumber = ((cmRecord.getPlanNumber() == null) ? 0L: cmRecord.getPlanNumber());
+            long planRevision = ((cmRecord.getPlanRevision() == null) ? 0L: cmRecord.getPlanRevision());
+            GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision,businessUnitList, null);
             if(!isNull(referenceMfgPlan)) {
                 referenceMfgPlan.setCmRecordPk(null);
                 referenceMfgPlan.setAuditRevision(referenceMfgPlan.getAuditRevision() + 1);
@@ -1916,8 +1919,8 @@ public class ChangeManagementService {
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
         }
-
-        List<CmTrackingReportResultDTO> cmRecordList = changeManagementDAO.getCmRecordsForTrackingReport(buList, req);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<CmTrackingReportResultDTO> cmRecordList = changeManagementDAO.getCmRecordsForTrackingReport(buList, req, activeBySiteCode);
         JRBeanCollectionDataSource cmRecord = new JRBeanCollectionDataSource(cmRecordList);
 
         long start = System.currentTimeMillis();

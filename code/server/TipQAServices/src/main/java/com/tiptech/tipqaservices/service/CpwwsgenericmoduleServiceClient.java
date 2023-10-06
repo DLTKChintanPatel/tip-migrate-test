@@ -464,7 +464,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
                 "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
                 "                    <TRN_QTY>%qty%</TRN_QTY>" +
-                "                    <COMP_LN_NO>%lineNumber%</TRN_QTY>";
+                "                    <COMP_LN_NO>%lineNumber%</COMP_LN_NO>";
                 if(gHostTransDisp != null &&
                         (!StringHelper.isNullorEmpty(gHostTransDisp.getLotCode()) ||
                         !StringHelper.isNullorEmpty(gHostTransDisp.getSerialNum()))) {

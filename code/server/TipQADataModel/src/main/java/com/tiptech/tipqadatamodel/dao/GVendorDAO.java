@@ -475,7 +475,7 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
-                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE"));
+                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE", true));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );
@@ -719,7 +719,7 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
-                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE"));
+                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE", false));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );

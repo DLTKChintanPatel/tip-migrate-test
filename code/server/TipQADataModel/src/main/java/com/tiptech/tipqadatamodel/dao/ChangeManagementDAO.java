@@ -241,7 +241,7 @@ public class ChangeManagementDAO extends BaseDAO{
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CM_RECORD", "CM_TASK_PLAN", "CMSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CM_RECORD", "CM_SUPPLIER", "SITE_CODE"));
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CM_RECORD", "CM_SUPPLIER", "SITE_CODE", siteCodeActivated));
             }
             sql.append(" ORDER BY CM_RECORD.CMSN \n");
             logger.debug("getCMList: " + sql.toString());
@@ -447,7 +447,7 @@ public class ChangeManagementDAO extends BaseDAO{
         return cmEngChngReqRelList;
     }
 
-    public List<CmVoidDTO> getCmVoidList(CmVoidListRequestDTO req,List<String> cmTypes) {
+    public List<CmVoidDTO> getCmVoidList(CmVoidListRequestDTO req,List<String> cmTypes, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	cmr.CMSN, \n");
@@ -493,7 +493,7 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("AND cmr.CM_TYPE IN (:cmTypes) \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "cmr", "CM_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "cmr", "CM_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -636,11 +636,11 @@ public class ChangeManagementDAO extends BaseDAO{
         return queryList(CmTypeRptTypeRel.class, conditions);
     }
 
-   public List<CmTrackingReportResultDTO> getCmRecordsForTrackingReport(List<String> buList, CmTrackingReportRequestDTO req) {
+   public List<CmTrackingReportResultDTO> getCmRecordsForTrackingReport(List<String> buList, CmTrackingReportRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(1024);
 
         baseQueryForTrackingReport(sql);
-        addQueryConditionsForTrackingReport(sql, req);
+        addQueryConditionsForTrackingReport(sql, req, activeBySiteCode);
         addGroupByConditionForTrackingReport(sql, req.getGroupBy());
 
         logger.debug(sql.toString());
@@ -675,7 +675,7 @@ public class ChangeManagementDAO extends BaseDAO{
         sql.append("WHERE CM_RECORD.BUSINESS_UNIT IN (:buList) \n");
     }
 
-    private void addQueryConditionsForTrackingReport(StringBuilder sql, CmTrackingReportRequestDTO req) {
+    private void addQueryConditionsForTrackingReport(StringBuilder sql, CmTrackingReportRequestDTO req, boolean activeBySiteCode) {
 
         if (req.getCmTypeList() != null && !req.getCmTypeList().isEmpty()) {
             sql.append("AND CM_RECORD.CM_TYPE IN (:cmTypeList) \n");
@@ -837,7 +837,7 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("AND CM_RECORD.CHANGE_PRIORITY = :changePriority \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CM_RECORD", "CM_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CM_RECORD", "CM_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
     }
 

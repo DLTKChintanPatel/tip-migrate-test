@@ -3724,7 +3724,7 @@ public class CorrectiveActionService extends BaseDAO {
         buildQuery(req, qOptions);
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
-        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions, caTypesToView);
+        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions, caTypesToView, userInfo.isActivateSupplierBySiteCode());
 
         response.setList(list);
 
@@ -3991,6 +3991,8 @@ public class CorrectiveActionService extends BaseDAO {
 
         CorrectiveActionStatus currStatus = CorrectiveActionStatus.valueOf(correct.getCaStatus().toUpperCase());
 
+        Date escDate = dateUtils.getCurrentUTCDate();
+
         switch (currStatus) {
             case NEW:
                 if (caType.getEscNotifyNew() != null && caType.getEscNotifyNew() > 0) {
@@ -3998,7 +4000,13 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 break;
             case WCA:
-                if (caType.getEscNotifyWca() != null && caType.getEscNotifyWca() > 0) {
+                if (caType.getEscNotifyWca() != null) {
+                    escDate = null;
+                    if (correct.getCaExtension() != null) {
+                        escDate = correct.getCaExtension();
+                    } else if (correct.getCaDateReq() != null) {
+                        escDate = correct.getCaDateReq();
+                    }
                     escDelay = caType.getEscNotifyWca();
                 }
                 break;
@@ -4022,8 +4030,7 @@ public class CorrectiveActionService extends BaseDAO {
                 break;
         }
 
-        if (escDelay != null) {
-            Date escDate = dateUtils.getCurrentUTCDate();
+        if (escDelay != null && escDate != null) {
             correct.setNextEscDate(nextDateInRange.calculateNextDate(escDate, escDelay, correct.getBusinessUnit()));
         } else {
             correct.setNextEscDate(null);

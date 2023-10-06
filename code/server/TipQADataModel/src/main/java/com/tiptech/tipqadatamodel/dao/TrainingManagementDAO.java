@@ -554,7 +554,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return !(classSchedules.size() > 0);
     }
 
-    public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
+    public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) throws Exception {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT " +
                 "TM_CLASS_SCHEDULE.CLASS_SCHEDULE_SN,\n" +
@@ -640,7 +640,12 @@ public class TrainingManagementDAO extends BaseDAO {
             record.setLoginid((String) element[20]);
             record.setLastname((String) element[21]);
             record.setFirstname((String) element[22]);
-            record.setMemoText((String) element[23]);
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                record.setMemoText((String) element[23]);
+            }
+            else{
+                record.setMemoText(StringHelper.clobToString((Clob) element[23]));
+            }
             record.setSupervisor((String) element[24]);
             record.setDateSkillObtained((Date) element[25]);
             record.setDateSkillExpires((Date) element[26]);

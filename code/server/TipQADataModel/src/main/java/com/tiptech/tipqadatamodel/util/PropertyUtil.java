@@ -128,9 +128,8 @@ public final class PropertyUtil {
             } else {
                 logger.error("We DO NOT have the permission to read the system property file OR it does NOT exist");
             }
-            String propertyFilesDir2 = contextPath.split("TipQAWeb")[0];
             String installDir = System.getenv("TIPWEB_INSTALL_DIR");
-            File systemPropFileToLoad2 = new File(installDir + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
+            File systemPropFileToLoad2 = new File(installDir + File.separator + TIPQA_WEB_MISC_FOLDER + File.separator + "system.properties");
             FileInputStream fileInput2 = null;
             if (systemPropFileToLoad2.isFile() && systemPropFileToLoad2.exists() && systemPropFileToLoad2.canRead()) {
                 fileInput2 = new FileInputStream(systemPropFileToLoad2);

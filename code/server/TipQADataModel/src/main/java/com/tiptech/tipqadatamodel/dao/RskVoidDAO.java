@@ -29,7 +29,7 @@ import static java.util.Objects.isNull;
 public class RskVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(RskVoidDAO.class);
 
-    public List<RskVoidDTO> getRskVoidDataList(String businessUnit, RskVoidDataRequestDTO req, List<String> rskTypesToView) {
+    public List<RskVoidDTO> getRskVoidDataList(String businessUnit, RskVoidDataRequestDTO req, List<String> rskTypesToView, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	arc.RSKSN, \n");
@@ -80,7 +80,7 @@ public class RskVoidDAO extends BaseDAO {
             sql.append(" AND arc.RSK_TYPE IN (:rskTypesToView)");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "RSK_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "RSK_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         Session session = sessionFactory.getCurrentSession();

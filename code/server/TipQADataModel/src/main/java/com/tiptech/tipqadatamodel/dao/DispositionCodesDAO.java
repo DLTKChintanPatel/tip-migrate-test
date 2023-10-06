@@ -326,4 +326,15 @@ public class DispositionCodesDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(GDispCodes.class, conditions);
     }
+
+    public List<GDispCodes> getGDispCodes(List<String> businessUnitList, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        List<GDispCodes> gDispCodes = queryList(GDispCodes.class, conditions, session);
+        return gDispCodes;
+    }
 }
