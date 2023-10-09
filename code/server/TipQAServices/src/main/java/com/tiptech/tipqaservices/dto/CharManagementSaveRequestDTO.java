@@ -17,7 +17,7 @@ public class CharManagementSaveRequestDTO extends BaseRequestDTO {
     private boolean savePartNumberRelList;
     private boolean completedDrawingDeleteOrReactivate;
 
-    private boolean isDeleting;
+    private boolean deleting;
 
     public GCharManagement getCharManagement() {
         return charManagement;
@@ -75,10 +75,10 @@ public class CharManagementSaveRequestDTO extends BaseRequestDTO {
     }
 
     public boolean isDeleting() {
-        return isDeleting;
+        return deleting;
     }
 
     public void setDeleting(boolean deleting) {
-        isDeleting = deleting;
+        this.deleting = deleting;
     }
 }
