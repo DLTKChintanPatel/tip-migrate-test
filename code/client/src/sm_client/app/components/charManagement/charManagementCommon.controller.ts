@@ -256,7 +256,7 @@ export class CharManagementCommonController extends BaseComponentController {
                 "businessUnit":                       this.userData.businessUnit,
                 "bubbles":                            this.domain.updatedBubbleList,
                 "completedDrawingDeleteOrReactivate": this.completedDrawingDeleteOrReactivate,
-                "isDeleting":                         !this.domain.isReactivating,
+                "deleting":                         !this.domain.isReactivating,
                 savePartNumberRelList,
                 partNumberRelList
             };
