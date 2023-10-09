@@ -58,7 +58,7 @@
       </column>
     </property>
     <property name="notification" type="string">
-      <column length="1" name="NOTIFICATION" not-null="true"/>
+      <column length="1" name="NOTIFICATION" default="T"/>
     </property>
   </class>
 
