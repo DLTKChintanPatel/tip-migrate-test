@@ -6,7 +6,7 @@
         <id name="gWoOpStepSerialRelPk" type="long">
             <column name="G_WO_OP_STEP_SERIAL_REL_PK" precision="10" scale="0"/>
             <generator class="native">
-                <param name="sequence">G_WO_OP_STEP_SERIAL_REL_SEQ</param>
+                <param name="sequence">G_WO_OP_STEP_SERIAL_REL_PK</param>
             </generator>
         </id>
         <property name="opMinStepSn" type="long">
@@ -66,7 +66,7 @@
 
   <database-object>
     <create>
-        CREATE INDEX "G_WO_OP_STEP_SERIAL_REL001" ON "G_WO_OP_STEP_SERIAL_REL" ("OP_MIN_STEP_SN", "G_SERIAL_ASSIGN_PK", "BUSINESS_UNIT")
+        CREATE UNIQUE INDEX "G_WO_OP_STEP_SERIAL_REL001" ON "G_WO_OP_STEP_SERIAL_REL" ("OP_MIN_STEP_SN", "G_SERIAL_ASSIGN_PK", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
