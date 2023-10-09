@@ -11,6 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
+DECLARE @ConstraintName nvarchar(200)
 select @filename = 'm231009a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.17.1';
@@ -52,6 +53,16 @@ Begin
         CREATE UNIQUE INDEX G_ITEM_MASTER_REL_SEGMENT001 ON G_ITEM_MASTER_REL_SEGMENT (PART_NUMBER, BUSINESS_UNIT, ELEMENT_ID, ORIG_BUSINESS_UNIT);
     END;
 	
+	SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+	WHERE PARENT_OBJECT_ID = OBJECT_ID('G_BUSINESS_UNIT_EXT')
+	AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+							WHERE NAME = N'ENABLE_EMAIL_AGENT'
+							AND object_id = OBJECT_ID(N'G_BUSINESS_UNIT_EXT'));
+
+	IF @ConstraintName IS NOT NULL
+		EXEC('ALTER TABLE G_BUSINESS_UNIT_EXT DROP CONSTRAINT ' + @ConstraintName);
+
+	ALTER TABLE G_BUSINESS_UNIT_EXT ADD  DEFAULT ('F') FOR ENABLE_EMAIL_AGENT;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

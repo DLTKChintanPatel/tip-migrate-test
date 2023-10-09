@@ -62,6 +62,10 @@ BEGIN
         WHEN object_exists THEN
             NULL;
         END;
+		
+		BEGIN
+			Execute IMMEDIATE 'ALTER TABLE G_BUSINESS_UNIT_EXT MODIFY ENABLE_EMAIL_AGENT DEFAULT "F"';
+		END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
