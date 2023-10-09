@@ -5,7 +5,7 @@ import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
@@ -288,10 +288,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     getAttachmentSettings() {
         this.visibleAttachmentSettings = {
-            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || 
+                                    (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
             moduleType:             "RI",
-            canInsertAttachment:    false,
+            canInsertAttachment:    true,
             maxAttachmentSize:      0,
             allowProprietary:       false,
             canShowProprietary:     false,
@@ -303,28 +304,33 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             insertFileOnly:         true,
         };
         this.instructionAttachSettings = {
-            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
-            moduleType:             "RI",
-            canInsertAttachment:    false,
-            maxAttachmentSize:      0,
-            allowProprietary:       false,
-            canShowProprietary:     false,
-            businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
-            attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrp', 0),
-            viewingDoc:             false
-        };
-        this.dmTemplateAttachSettings = {
-            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || 
+                                    (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
             moduleType:             "RI",
             canInsertAttachment:    true,
             maxAttachmentSize:      0,
             allowProprietary:       false,
             canShowProprietary:     false,
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
+            attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrp', 0),
+            viewingDoc:             false,
+            excludeDocRev:          true,
+        };
+        this.dmTemplateAttachSettings = {
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || 
+                                    (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
+            moduleType:             "RI",
+            canInsertAttachment:    false,
+            maxAttachmentSize:      0,
+            allowProprietary:       false,
+            canShowProprietary:     false,
+            businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:             false
+            viewingDoc:             false,
+            useDmTemplate:          true,
+            excludeDocRev:          true            
         };
         this.auditTextAttachSettings = {
             isViewOnly:             true,
