@@ -30,13 +30,16 @@ import static java.util.Objects.isNull;
 @Transactional
 public class CharManagementDAO extends BaseDAO {
 
-    public String saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
+    public String saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList, boolean isDeleting) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        return saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
+        return saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList, isDeleting);
+    }
+    public String saveOrUpdateCharManagement( Session session,GCharManagement charManagement,boolean newRecord, List<GCharMngmntBubbles> bubblesToSave,List<GCharMngmntPartNumRel> partNumbersToSave,Boolean savePartNumberRelList) throws Exception{
+        return saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList, true);
     }
 
     public String saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave,
-                                           List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
+                                           List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList, boolean isDeleting) throws Exception {
         String message = null;
         GCharManagementHist charManagementHist = new GCharManagementHist();
         session.saveOrUpdate(charManagement);
@@ -80,8 +83,10 @@ public class CharManagementDAO extends BaseDAO {
                         partNumExistMap.get(partNumberRel.getgCharMngmntPartNumRelPk()).setrStatus("A");
                         session.saveOrUpdate(partNumExistMap.get(partNumberRel.getgCharMngmntPartNumRelPk()));
                     } else {
-                        partNumberRel.setrStatus("I");
-                        session.saveOrUpdate(partNumberRel);
+                        if(isDeleting) {
+                            partNumberRel.setrStatus("I");
+                            session.saveOrUpdate(partNumberRel);
+                        }
                     }
                 }
             }
