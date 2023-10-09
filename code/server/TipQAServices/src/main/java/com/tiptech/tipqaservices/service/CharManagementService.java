@@ -131,7 +131,7 @@ public class CharManagementService {
             GCharManagement newRecord = new GCharManagement();
             BeanUtils.copyProperties(recordFromRequest, newRecord);
             message = prepareAndSaveRecord(newRecord, true, request.getBubbles(),
-                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType(),request.isCompletedDrawingDeleteOrReactivate());
+                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType(),request.isCompletedDrawingDeleteOrReactivate(), false);
             request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
                     newRecord.getDrawingRev(), newRecord.getBusinessUnit()));
         } else {
@@ -143,7 +143,7 @@ public class CharManagementService {
             }
             BeanUtils.copyProperties(recordFromRequest, existingRecord,"revision");
             message = prepareAndSaveRecord(existingRecord, false, request.getBubbles(),
-                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType(),request.isCompletedDrawingDeleteOrReactivate());
+                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType(),request.isCompletedDrawingDeleteOrReactivate(), request.isDeleting());
             request.setCharManagement(existingRecord);
         }
         request.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(request.getCharManagement().getgCharManagementPk(),
@@ -205,7 +205,7 @@ public class CharManagementService {
     @Transactional
     public String prepareAndSaveRecord(GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList,
                                        List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList,
-                                       String moduleType,boolean completedDrawingDeleteOrReactivate) throws Exception {
+                                       String moduleType,boolean completedDrawingDeleteOrReactivate, boolean isDeleting) throws Exception {
         Date curDate = dateUtils.getCurrentUTCDate();
         record.setRevision(newRecord ? 1L : (record.getRevision() + 1L));
         record.setWhoModified(userInfo.getLoginId());
@@ -219,7 +219,7 @@ public class CharManagementService {
         if (completedDrawingDeleteOrReactivate) {
             deactivateOrReactivateCritRecordList(record,moduleType);
         }
-        return charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
+        return charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList, isDeleting);
     }
 
     public CharManagementBubblesDTO getCharManagementBubbleList(CharManagementDataRequestDTO request) throws Exception {
