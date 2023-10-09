@@ -157,7 +157,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             !this.isScreenReadOnly() &&
             (
                 (this.domain.currentTab == "rskProcessing" && this.canProcessRskRecordOnProcessingTab()) ||
-                (this.domain.currentTab == "rskApproval" && this.getRskRecordToRead().rskStatus == "WA") ||
+                (this.domain.currentTab == "rskApprovals" && this.getRskRecordToRead().rskStatus == "WA") ||
                 (this.domain.currentTab == "rskClosure" && this.canProcessRskRecordOnClosureTab())
             );
     }
