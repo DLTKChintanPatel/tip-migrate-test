@@ -52,7 +52,7 @@ export class SupplierTypeQuery extends BaseComponentController implements OnInit
         let params : CodeRequestDTO = {
             "code":         this.domain.queryData.vendorType,
             "codeDesc":     this.domain.queryData.vendorTypeDesc,
-            "rstatus":      this.domain.queryData.active == true ? "A" : "I",
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.queryData.usingChildren
         };

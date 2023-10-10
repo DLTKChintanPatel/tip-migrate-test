@@ -54,7 +54,7 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
             "code":               this.domain.queryData.supplierStatus,
             "codeDesc":           this.domain.queryData.statusDesc,
             "mrp":                this.domain.queryData.statusCode,
-            "rstatus":            this.domain.queryData.active == true ? "A" : "I",
+            "RStatus":            this.domain.queryData.active == true ? "A" : "I",
             "appliesToSupplier":  prepareCheckboxParams(this.domain.queryData, "appliesToSupplier"),
             "appliesToPart":      prepareCheckboxParams(this.domain.queryData, "appliesToPart"),
             "appliesToCommodity": prepareCheckboxParams(this.domain.queryData, "appliesToCommodity"),

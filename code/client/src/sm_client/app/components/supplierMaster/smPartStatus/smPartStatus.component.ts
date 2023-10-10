@@ -214,7 +214,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "businessUnit":   this.userData.businessUnit,
             "statusCodeType": STATUS_CODE_TYPE.PART,
             "appliesToPart":  'T',
-            "rStatus":        'A'
+            "RStatus":        'A'
         };
         const data = await firstValueFrom(this.smPartStatusService.getSupplierStatusList(codeRequestDTO));
         $log.info('Received: ', data);

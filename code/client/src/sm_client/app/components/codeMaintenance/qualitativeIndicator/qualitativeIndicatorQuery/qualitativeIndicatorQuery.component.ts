@@ -52,7 +52,7 @@ export class QualitativeIndicatorQuery extends BaseComponentController implement
         let params : CodeRequestDTO = {
             "code":         this.domain.queryData.qicCode,
             "codeDesc":     this.domain.queryData.qicDesc,
-            "rstatus":      this.domain.queryData.active == true ? "A" : "I",
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.queryData.usingChildren
         };
