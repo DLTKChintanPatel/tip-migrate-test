@@ -7454,6 +7454,7 @@ PLEASE_ENTER_STATUS_TO_CONTINUE=Please enter a Status before continuing
 PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER=Please enter a Subscription Identifier
 PLEASE_ENTER_SUPERVISOR=Please enter a valid Supervisor.
 PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING=Please enter Supplier Number or Supplier Name before continuing
+PLEASE_ENTER_SUPPLIER=Please enter Supplier
 PLEASE_ENTER_SURVEY_FREQUENCY=Please enter a valid Survey Frequency.
 PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI=Please Enter Asset Number in the grid record before continuing.
 PLEASE_ENTER_TOTAL_QTY_TO_ALLOC=Please enter a Total Quantity to Allocate
