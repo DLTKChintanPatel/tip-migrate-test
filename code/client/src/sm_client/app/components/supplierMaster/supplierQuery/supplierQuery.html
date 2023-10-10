@@ -5,6 +5,7 @@
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
                 [lang]='vari[0]'
+                [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)">
             </tip-query-builder>
         </div>
