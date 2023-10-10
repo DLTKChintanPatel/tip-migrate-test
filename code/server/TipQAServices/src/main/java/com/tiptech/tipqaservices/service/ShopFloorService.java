@@ -6913,6 +6913,7 @@ public class ShopFloorService {
             response.setWorkOrderSerializable(req.isWorkOrderSerializable());
             tx.commit();
         } catch (Exception e) {
+            logger.error("1992589 - Exception occurred. " + e.getMessage());
             if (tx != null) {
                 tx.rollback();
             }

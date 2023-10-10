@@ -207,7 +207,7 @@
       </column>
     </property>
     <property name="stepQty" type="big_decimal">
-      <column name="STEP_QTY" precision="10" scale="0">
+      <column name="STEP_QTY" precision="14" scale="4">
         <comment>Step Quantity: The quantity assigned for this step.</comment>
       </column>
     </property>
