@@ -15,9 +15,12 @@
     <div class="row margin-btn-rows">
         <div class="col-md-10"></div>
         <div class="col-md-2">
+            <!-- 
+            <--- Button has been hidden in response to Task 1973037.
             <div *ngIf="currentRecord.transactionType != 'WorkOrder'" class="col-md-1">
                 <button id='tcmTransactionOutButton3' [disabled]="!currentRecord || !currentRecord.workOrder || currentRecord.workOrder == ''" type="button" class="btn btn-primary" (click)="showLocateMaterialModal()">{{vari[0].LOCATE_MATERIAL}}</button>
-            </div>
+            </div>  
+            -->
         </div>
     </div>
     <div class="row margin-btn-rows">
