@@ -27,8 +27,8 @@
                     <button id='charManagementButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button id='charManagementButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
     
-                    <button id='charManagementButton5' class="btn" title="New" [disabled]="!canCreateRecord()" (click)="create()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button id='charManagementButton6' class="btn" title="Delete" [disabled]="!canDeleteRecord()" *ngIf="domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="deleteOrReactivateRecord(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='charManagementButton5' class="btn" title="New" [disabled]="!canCreateRecord()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="create()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='charManagementButton6' class="btn" title="Delete" [disabled]="!canDeleteRecord()" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="deleteOrReactivateRecord(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     
                     <button id='charManagementButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isViewOnly()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button id='charManagementButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isViewOnly()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>

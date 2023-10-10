@@ -380,16 +380,25 @@ export class CharManagementCommonController extends BaseComponentController {
 
     updateListGrid(charManagementRecord, partNumberRelList) : void {
         if (this.domain.isReactivating) {
-            lodash.forEach(partNumberRelList, rec => {
+            if (partNumberRelList && lodash.size(partNumberRelList) != 0) { 
+                lodash.forEach(partNumberRelList, rec => {
+                    lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
+                        (a) => (a.gCharManagementPk == rec.gCharManagementPk
+                    && a.partNumber === rec.partNumber
+                    && a.partRevision === rec.partRevision));
+                    lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
+                        a => (a.gCharManagementPk == rec.gCharManagementPk
+                    && a.partNumber === rec.partNumber
+                    && a.partRevision === rec.partRevision));
+                });
+            } else {
                 lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
-                    (a) => (a.gCharManagementPk == rec.gCharManagementPk
-                && a.partNumber === rec.partNumber
-                && a.partRevision === rec.partRevision));
+                    (a) => (a.gCharManagementPk == charManagementRecord.gCharManagementPk
+                ));
                 lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
-                    a => (a.gCharManagementPk == rec.gCharManagementPk
-                && a.partNumber === rec.partNumber
-                && a.partRevision === rec.partRevision));
-            });
+                    a => (a.gCharManagementPk == charManagementRecord.gCharManagementPk
+                ));
+            }
         } else {
             lodash.remove(lodash.get(this, "domain.originalGridData", []),
                 a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
