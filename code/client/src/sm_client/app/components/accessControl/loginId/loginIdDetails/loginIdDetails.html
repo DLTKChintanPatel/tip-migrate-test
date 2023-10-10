@@ -393,7 +393,7 @@
                                 (focus)="helpModalListener(vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:27')">
                             </div>
                             <div class="col-sm-6 col-md-6 text-right">
-                                <button id='loginIdDetailsButton8' class="btn" [disabled]="isScreenReadOnly || domain.isEditMode || !domain.currentSelectedLoginIdDetail.failedLogins" attr.title="{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}" (click)="showClearFailedLoginConfirmation()">{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
+                                <button id='loginIdDetailsButton8' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly || domain.isEditMode || !domain.currentSelectedLoginIdDetail.failedLogins" attr.title="{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}" (click)="showClearFailedLoginConfirmation()">{{vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -404,14 +404,14 @@
                                 (onOptionChanged)="textBoxValueChange($event)"
                                 id="chgPwNextLoginValue" 
                                 name="chgPwNextLoginValue"
-                                [disabled]="isScreenReadOnly"
+                                [disabled]="isScreenReadOnly || domain.isScreenReadOnly"
                                 [(value)]="domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" 
                                 class="dx-check-box-font-fix"
                                 (focus)="helpModalListener(vari[0].FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')"></dx-check-box>
                                 <label class="wrap-lablel equal-margin" attr.title="{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isEditMode" attr.title="{{vari[0].MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{vari[0].MODIFY_PASSWORD}}</button>
+                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly || domain.isEditMode" attr.title="{{vari[0].MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{vari[0].MODIFY_PASSWORD}}</button>
                             </div>
                         </div>
                     </div>
