@@ -16,6 +16,7 @@ import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.componen
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { DxChartComponent } from 'devextreme-angular';
 import { SpcPastResultsCodeDomain } from './spcPastResultsStandalone.domain';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'spc-past-results-details-standalone',
@@ -162,6 +163,9 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                             this.domain.originalData = lodash.cloneDeep(data.spcSubgroupList);
                             this.domain.currentRecordIndex = this.domain.gridData.length > 0 ? this.domain.gridData.length - 1 : 0;
                             this.domain.currentSelectedRecord = this.domain.gridData[this.domain.currentRecordIndex];
+                            if (isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
+                                this.domain.currentSelectedRecord = {};
+                            }
                             this.domain.points = pointsData.spcPointList;
                             this.domain.createMapSource();
                             resolve(true);
