@@ -880,6 +880,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
                         this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                        this.ncTaskPlanGridData[i].dateCompleted = null;
                         return Promise.resolve();
                     }
                 }
@@ -896,6 +897,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
                         this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                        this.ncTaskPlanGridData[i].dateCompleted = null;
                         return Promise.resolve();
                     }
                 }
