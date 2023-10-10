@@ -2385,7 +2385,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     doLabelDownload() {
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/downloadPDFlabel', fields: JSON.stringify(this.prepParamsForLabel())});
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/downloadPDFlabel', fields: this.prepParamsForLabel()});
     }
 
     saveLabelData() {
