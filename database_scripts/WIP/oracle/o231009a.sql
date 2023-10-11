@@ -70,7 +70,7 @@ BEGIN
         END;
 		
 		BEGIN
-			Execute IMMEDIATE 'ALTER TABLE G_BUSINESS_UNIT_EXT MODIFY ENABLE_EMAIL_AGENT DEFAULT "F"';
+			Execute IMMEDIATE 'ALTER TABLE G_BUSINESS_UNIT_EXT MODIFY ENABLE_EMAIL_AGENT DEFAULT ''F''';
 		END;
 
 	  -- ----------------------------------------------------------------------
