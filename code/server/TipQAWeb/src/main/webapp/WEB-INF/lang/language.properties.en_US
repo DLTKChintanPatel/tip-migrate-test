@@ -11738,3 +11738,4 @@ SUBASSY_COMPONENT_PART_NUMBER_INVALID = Please enter a valid Subassy/Component P
 SUBASSY_COMPONENT_PART_NUMBER_WARN = The Subassy/Component Part Number entered is not valid. Do you wish to continue?
 INSPECTION_SN=Inspection SN
 SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER = Selected rows are intended for Supplier Email Destination but do not contain supplier
+INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE = Inventory item status is set to inactive.

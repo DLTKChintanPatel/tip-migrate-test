@@ -106,6 +106,7 @@ public class TcmInventory extends DomainBase {
     private String itemMasterUom;
     private String purchasingUom;
     private Long risn;
+    private String inventoryStatusInactive;
 
     public TcmInventory() {
     }
@@ -634,5 +635,13 @@ public class TcmInventory extends DomainBase {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public String getInventoryStatusInactive() {
+        return inventoryStatusInactive;
+    }
+
+    public void setInventoryStatusInactive(String inventoryStatusInactive) {
+        this.inventoryStatusInactive = inventoryStatusInactive;
     }
 }
