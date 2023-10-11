@@ -473,6 +473,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         } else if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outToSupplierInfo.dateOfExpectedReturn) {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_DATE_OF_EXPECTED_RETURN'));
             return false;
+        }else if(!this.domain.outToSupplierInfo.supplier){
+            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_SUPPLIER'));
+            return false;
         } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_SITE_CODE'));
             return false;

@@ -289,7 +289,8 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 "notiTempltAssigned":   '',
                 "notiTempltAudited":    '',
                 "notiTempltWarnUser":   '',
-                "notiTempltEscalation": ''
+                "notiTempltEscalation": '',
+                "useAmTypePassFailCodeRel": 'F'
             }
 
         };

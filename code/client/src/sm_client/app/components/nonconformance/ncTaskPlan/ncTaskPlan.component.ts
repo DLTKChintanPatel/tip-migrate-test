@@ -83,6 +83,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	currentRowIsReadOnly: boolean = false;
 	selectTask: boolean = false;
 	addDeleteDisable: boolean = false;
+    saveCancelDisable: boolean = false;
 	reSeqDisable: boolean = false;
 	instructionReadOnly: boolean = true;
 	resultReadOnly: boolean = true;
@@ -213,6 +214,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.ncRecord = this.ncDomainData.ncRecord;
         if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
+            if(this.ncRecord.ncStatus != 'WCL' || !this.gridCanEdit) {
+                this.saveCancelDisable = true;
+            }
         }
         if (this.ncPwAdmin.allowTaskPlanSequence == "F" || this.recordIsViewOnly) {
             this.reSeqDisable = true;
@@ -789,6 +793,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         setTimeout(() => {
             this.recordIsViewOnly = true;
             this.addDeleteDisable = true;
+            this.saveCancelDisable = true;
             this.gridCanEdit = false;
             this.instructionReadOnly = true;
             this.resultReadOnly = true;
@@ -875,6 +880,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
                         this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                        this.ncTaskPlanGridData[i].dateCompleted = null;
                         return Promise.resolve();
                     }
                 }
@@ -891,6 +897,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
                         this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                        this.ncTaskPlanGridData[i].dateCompleted = null;
                         return Promise.resolve();
                     }
                 }
@@ -976,6 +983,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         if (this.ncRecord.ncStatus == 'CLS') {
                             this.recordIsViewOnly = true;
                             this.addDeleteDisable = true;
+                            this.saveCancelDisable = true;
                             this.reSeqDisable = true;
                             super.setHeaderInfo(this.ncRecord);
                         }
