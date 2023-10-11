@@ -14,29 +14,30 @@ export class ViewTransactionsCommonController extends BaseComponentController {
     }
 
     prevRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.viewTransactionsListGridData.length - 1) {
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1 && 
+            this.domain.currentRecordIndex < this.domain.viewTransactionsListGridDataResult.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1) {
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.viewTransactionsListGridData.length - 1;
+        if (this.domain.viewTransactionsListGridDataResult && this.domain.viewTransactionsListGridDataResult.length > 1) {
+            this.domain.currentRecordIndex = this.domain.viewTransactionsListGridDataResult.length - 1;
             this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
         }
     }
@@ -47,10 +48,10 @@ export class ViewTransactionsCommonController extends BaseComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.viewTransactionsListGridData && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return (this.domain.viewTransactionsListGridDataResult && this.domain.currentRecordIndex > 0);
     }
 
     allowNext () {
-        return ( this.domain.viewTransactionsListGridData && this.domain.currentRecordIndex < ( this.domain.viewTransactionsListGridData.length - 1 ) ) ? true : false;
+        return (this.domain.viewTransactionsListGridDataResult && this.domain.currentRecordIndex < (this.domain.viewTransactionsListGridDataResult.length - 1));
     }
 }
