@@ -15,6 +15,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o231010d';
   res := update_begin_step(filename, '10.17.1');
@@ -102,6 +104,8 @@ BEGIN
         WHEN table_not_exists THEN
             NULL;
         WHEN column_not_exists THEN
+            NULL;
+		WHEN already_not_null THEN
             NULL;
         END;  
         -- ----------------------------------------------------------------------

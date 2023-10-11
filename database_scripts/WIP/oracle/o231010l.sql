@@ -85,7 +85,7 @@ BEGIN
         END;
 
         BEGIN
-			Execute IMMEDIATE 'ALTER TABLE AM_RESULT ALTER COLUMN COMM_CODE VARCHAR2(81)';
+			Execute IMMEDIATE 'ALTER TABLE AM_RESULT MODIFY COMM_CODE VARCHAR2(81)';
             EXCEPTION
             WHEN table_not_exists THEN
                 NULL;

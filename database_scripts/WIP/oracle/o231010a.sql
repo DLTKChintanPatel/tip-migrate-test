@@ -16,6 +16,8 @@ DECLARE
   object_not_exists EXCEPTION;
   column_not_exists EXCEPTION;
   table_not_exists EXCEPTION;
+  column_list_indexed EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
@@ -165,11 +167,13 @@ BEGIN
         END;
 		
 		BEGIN
-		    SELECT COUNT ( * ) INTO COUNT_INDEXES FROM USER_INDEXES WHERE INDEX_NAME = 'STG_GT_CAL_RECORD_PK';
-			IF COUNT_INDEXES = 0
-			THEN
-			  Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_GT_CAL_RECORD_PK ON STG_GT_CAL_RECORD (STG_GT_CAL_RECORD_ID)';
-			END IF;
+			execute immediate 
+                'CREATE UNIQUE INDEX STG_GT_CAL_RECORD_PK ON STG_GT_CAL_RECORD (STG_GT_CAL_RECORD_ID)';
+		    EXCEPTION
+		    WHEN object_exists THEN
+				NULL;
+			WHEN column_list_indexed THEN
+				NULL;
 		END;
 		
 
