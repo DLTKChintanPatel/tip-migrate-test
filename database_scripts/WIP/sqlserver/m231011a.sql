@@ -52,6 +52,16 @@ Begin
             EXEC('ALTER TABLE G_DM_CUSTOMER_REL DROP CONSTRAINT ' + @ConstraintName);
 		ALTER TABLE G_DM_CUSTOMER_REL ADD DEFAULT ('T') FOR NOTIFICATION;
 	end;
+
+	-- Setting default value to column DM_VIEWER_ONLY of AC_IDS_BUM_EXT table
+    set @cnt = dbo.columnExists('AC_IDS_BUM_EXT', 'DM_VIEWER_ONLY');
+	if @cnt > 0
+	begin
+       	if not (exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AC_IDS_BUM_EXT' and column_name = 'DM_VIEWER_ONLY' and column_default is not null))
+		begin
+			ALTER TABLE AC_IDS_BUM_EXT ADD DEFAULT ('F') FOR DM_VIEWER_ONLY;
+		end;
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
