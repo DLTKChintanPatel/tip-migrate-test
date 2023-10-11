@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   object_not_exists EXCEPTION;
+  column_list_indexed EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   
@@ -44,6 +46,8 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+		WHEN column_list_indexed THEN
+			NULL;
         END;
 	
      
@@ -61,10 +65,12 @@ BEGIN
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+		WHEN column_list_indexed THEN
+			NULL;
         END;
 		
 		BEGIN
-			Execute IMMEDIATE 'ALTER TABLE G_BUSINESS_UNIT_EXT MODIFY ENABLE_EMAIL_AGENT DEFAULT "F"';
+			Execute IMMEDIATE 'ALTER TABLE G_BUSINESS_UNIT_EXT MODIFY ENABLE_EMAIL_AGENT DEFAULT ''F''';
 		END;
 
 	  -- ----------------------------------------------------------------------
