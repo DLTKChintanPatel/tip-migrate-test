@@ -26,6 +26,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+	SET @ex = dbo.indexExists('G_ITEM_MASTER_REL_SEGMENT', 'G_ITEM_MASTER_REL_SEGMENT_PK001');
+    IF @ex > 0
+    BEGIN
+        DROP INDEX G_ITEM_MASTER_REL_SEGMENT.G_ITEM_MASTER_REL_SEGMENT_PK001;
+    END;
+    
+    SET @ex = dbo.indexExists('G_ITEM_MASTER_REL_SEGMENT', 'G_ITEM_MASTER_REL_SEGMENT001');
+    IF @ex < 1
+    BEGIN
+        CREATE UNIQUE INDEX G_ITEM_MASTER_REL_SEGMENT001 ON G_ITEM_MASTER_REL_SEGMENT (PART_NUMBER, BUSINESS_UNIT, ELEMENT_ID, ORIG_BUSINESS_UNIT);
+    END;
 
 	SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
 	WHERE PARENT_OBJECT_ID = OBJECT_ID('G_BUSINESS_UNIT_EXT')

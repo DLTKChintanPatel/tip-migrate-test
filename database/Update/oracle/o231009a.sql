@@ -33,6 +33,22 @@ BEGIN
 		BEGIN
 			Execute IMMEDIATE 'ALTER TABLE G_BUSINESS_UNIT_EXT MODIFY ENABLE_EMAIL_AGENT DEFAULT ''F''';
 		END;
+		
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX G_ITEM_MASTER_REL_SEGMENT_PK001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+        BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_ITEM_MASTER_REL_SEGMENT001 ON G_ITEM_MASTER_REL_SEGMENT (PART_NUMBER, BUSINESS_UNIT, ELEMENT_ID, ORIG_BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+		WHEN column_list_indexed THEN
+			NULL;
+        END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
