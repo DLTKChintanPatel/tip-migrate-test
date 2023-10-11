@@ -62,10 +62,14 @@ copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_i
 copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV15.zip ..\product\TIPQAcpupdatesV15.zip
 
 cd ..
+xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\Multimedia tipqa-help\helpDoc\WHP\Content\Resources\Multimedia /e /i /Y 
 zip -r -p tipqa-help.zip tipqa-help
 copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
 copy /B tipqa-help.zip .\product\tipqa-help.zip
 del .\tipqa-help.zip
+rmdir /s /q .\tipqa-help\helpDoc\WHP\Content\Resources\Multimedia
+
+xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip .\sqm_installer\sm_installation_root\apache-tomcat.zip
 
 cd sqm_installer
 call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.17.1DEV"
@@ -76,6 +80,7 @@ REM cd .\product\DBscripts
 REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 REM RMDIR /S /Q .\oracle .\sqlserver
 
+del .\apache-tomcat.zip
 
 cd product
 mkdir domainXmlFiles
