@@ -155,17 +155,6 @@ Begin
 		end;
 	end;
 	
-	SET @cnt = dbo.indexExists('STG_GT_CAL_RECORD', 'STG_GT_CAL_RECORD_PK');
-    IF @cnt > 0
-    BEGIN
-        DROP INDEX STG_GT_CAL_RECORD.STG_GT_CAL_RECORD_PK;
-    END;
-    
-    SET @cnt = dbo.indexExists('STG_GT_CAL_RECORD', 'STG_GT_CAL_RECORD_PK');
-    IF @cnt < 1
-    BEGIN
-        CREATE UNIQUE INDEX STG_GT_CAL_RECORD_PK ON STG_GT_CAL_RECORD (STG_GT_CAL_RECORD_ID);
-    END;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

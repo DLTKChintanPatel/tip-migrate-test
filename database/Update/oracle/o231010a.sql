@@ -8,7 +8,7 @@
        desc: DB Compare mismatch issues
 */
 
-DECLARE 
+DECLARE
   filename varchar(10);
   res NUMBER;
   COUNT_INDEXES NUMBER;
@@ -165,18 +165,6 @@ BEGIN
         WHEN column_not_exists THEN
             NULL;
         END;
-		
-		BEGIN
-			execute immediate 
-                'CREATE UNIQUE INDEX STG_GT_CAL_RECORD_PK ON STG_GT_CAL_RECORD (STG_GT_CAL_RECORD_ID)';
-		    EXCEPTION
-		    WHEN object_exists THEN
-				NULL;
-			WHEN column_list_indexed THEN
-				NULL;
-		END;
-		
-
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
