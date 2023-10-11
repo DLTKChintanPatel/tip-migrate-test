@@ -182,7 +182,9 @@ export class CharManagementList extends CharManagementCommonController implement
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navigateToFormView();
+                    if(this.domain.currentSelectedRecord?.rStatus !== 'I' && this.domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I') {
+                        self.navigateToFormView();
+                    }
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.charManagementListGridData.indexOf(e.data);
