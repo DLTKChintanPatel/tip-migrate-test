@@ -31,7 +31,8 @@ export class ipInspectListService {
             {
                 "alignment": "center",
                 "dataField": 'dateInsp',
-                "format":    'MM/DD/YYYY HH:mm',
+                "dataType":  "datetime",
+                "format":    'MM/dd/yyyy HH:mm',
                 "caption":   lang.DATE_INSPECTION_STARTED
             },
             {
@@ -102,6 +103,7 @@ export class ipInspectListService {
             {
                 "alignment":    "center",
                 "dataField":    'orderDate',
+                "dataType":  "date",
                 "caption":      lang.DATE_RELEASED,
                 "cellTemplate": ( cellElement, options ) => {
                     const container = $(cellElement);
@@ -114,6 +116,7 @@ export class ipInspectListService {
             {
                 "alignment":    "center",
                 "dataField":    'dueDate',
+                "dataType":  "date",
                 "caption":      lang.DATE_COMPLETE_SCHED,
                 "cellTemplate": ( cellElement, options ) => {
                     const container = $(cellElement);
