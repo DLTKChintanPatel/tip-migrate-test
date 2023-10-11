@@ -35,6 +35,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
+import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 
 @Component({
     selector: 'nc-task-plan',
@@ -306,7 +307,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId);
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.validateAssignedToResultsTextRequirement.bind(this));
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit
@@ -845,6 +846,63 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         } else {
             this.resultsText = rowData.resultsText;
         }
+    }
+
+    validateAssignedToResultsTextRequirement(): void {
+            let rowData: any = this.ncTaskPlanGridData[this.selectedRowIndex];
+            let promise = null;
+            if (!rowData.assignTo && this.ncType.reqAssignBeforeComplete != "N") {
+                if (this.ncType.reqAssignBeforeComplete == "M") {
+                    this.warningMessage = this.vari[0].TASKS_NOT_ASSIGNED_TO_WARN;
+                    let message: string = this.warningMessage + '\n' + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
+                    promise = this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            return true;
+                        } else {
+                            this.validFail = true;
+                            return false;
+                        }
+                    });
+                } else if (this.ncType.reqAssignBeforeComplete == "P") {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ASSIGN_THE_BEFORE_COMPLETING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.validFail = true;
+                    rowData.taskComplete = 'F';
+                    rowData.isTaskCompleting = false;
+                    rowData.dateCompleted = null;
+                    promise = Promise.resolve(false);
+                }
+            }
+            if (!promise) {
+                promise = Promise.resolve(true);
+            }
+            promise.then(accepted => {
+                if (accepted) {
+                    if ((isNullOrEmpty(rowData.resultMtsn) && isNullOrEmpty(rowData.resultsText)) && this.ncType.mustEnterTaskResults != "N") {
+                        if (this.ncType.mustEnterTaskResults == "M") {
+                            this.validFail = true;
+                            let message: string = this.vari[0].RESULT_COMMENT_BLANK + '\n' + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if(response !== this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    rowData.taskComplete = 'F';
+                                    rowData.isTaskCompleting = false;
+                                    rowData.dateCompleted = null;
+                                }
+                            });
+                        } else if (this.ncType.mustEnterTaskResults == "P") {
+                            this.warningMessage = this.vari[0].ENTER_TASK_CODE + " " + rowData.taskCode + " " + this.vari[0].W_TASKSEQ + rowData.taskSequence;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            rowData.taskComplete = 'F';
+                            rowData.isTaskCompleting = false;
+                            rowData.dateCompleted = null;
+                        } 
+                    } else {
+                    }
+                } else {
+                    rowData.taskComplete = 'F';
+                    rowData.isTaskCompleting = false;
+                    rowData.dateCompleted = null;
+                }
+            });
     }
 
     saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false, 
