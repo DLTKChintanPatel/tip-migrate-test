@@ -1742,7 +1742,8 @@ public class ShopFloorService {
             List<SnSpecInstructions> specificInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto,
                     businessUnits, false, snSetup);
             if(specificInstructions != null && specificInstructions.size() > 0) {
-                SnSpecInstructions specificInstructionResponse = specificInstructions.stream().filter(specInst -> userInfo.getBusinessUnit().equals(specInst.getBusinessUnit()))
+                String userInfoBusinessUnit =  businessUnit;
+                SnSpecInstructions specificInstructionResponse = specificInstructions.stream().filter(specInst -> userInfoBusinessUnit.equals(specInst.getBusinessUnit()))
                         .findFirst().orElse(null);
                 if (specificInstructionResponse == null) {
                     specificInstructionResponse = specificInstructions.get(0);
@@ -6847,8 +6848,10 @@ public class ShopFloorService {
                         SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
                         List<SfeBatchToSerialNums> serialNums = new ArrayList();
                         if (req.isWorkOrderSerializable()) {
+                            logger.error("1992589 - As per request params work order is serialized");
                             List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, workOrder.getWorkOrder(), workOrder.getBusinessUnit());
                             if (gSerialAssignList != null && gSerialAssignList.size() > 0) {
+                                logger.error("1992589 - Found Serial Assign records for the Work Order. Now trying to insert Batch record and Batch to Serial Relation record.");
                                 SfeBatchToSerialNums batchSerialNumRel = new SfeBatchToSerialNums();
                                 batchSerialNumRel.setSfeBatchRecordsPk(newBatchRecord.getSfeBatchRecordsPk());
                                 batchSerialNumRel.setgSerialAssignPk(gSerialAssignList.get(0).getGSerialAssignPk());
@@ -6860,8 +6863,10 @@ public class ShopFloorService {
                             }
                         }
                         if (req.getGroupNumber() != null) {
+                            logger.error("1992589 - Request params contains Group Number");
                             SfeWorkOrderGroups groupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(session, req.getSnsn(), req.getGroupNumber(), req.getBusinessUnit(), req.getSerialNumForGroup());
                             if (groupRecord != null) {
+                                logger.error("1992589 - Found Group record. Now trying to insert Batch to Serial Relation record.");
                                 groupRecord.setBatchNumber(newBatchRecord.getBatchNumber());
                                 groupRecord.setRevision(groupRecord.getRevision() + 1);
                                 groupRecord.setDateModified(dateUtils.getCurrentUTCDate());
@@ -6892,6 +6897,7 @@ public class ShopFloorService {
                     }
                 }
             } else {
+                logger.error("1992589 - Existing batch records found.");
                 for (SfeBatchRecords batchRecord : batchRecords) {
                     SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
                     if (req.isWorkOrderSerializable()) {
@@ -6907,6 +6913,7 @@ public class ShopFloorService {
             response.setWorkOrderSerializable(req.isWorkOrderSerializable());
             tx.commit();
         } catch (Exception e) {
+            logger.error("1992589 - Exception occurred. " + e.getMessage());
             if (tx != null) {
                 tx.rollback();
             }

@@ -492,7 +492,7 @@ public class MainMenuActionListeners implements ActionListener {
                             if (properties.getNullable() != sourceProperty.getNullable()
                                     && !properties.isIdColumn())  {
                                 if(!alReadyErrorFound) {
-                                    misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
+                                    misMatchList.add( columnCount + ") Column Name " + properties.getColumnName());
                                 }
                                 alReadyErrorFound = true;
                                 misMatchList.add("\tNull Property Mismatch\n\t\t\tSource Column Is Nullable: " + sourceProperty.getNullable() + "\n\t\t\tTarget Is Nullable: "+ properties.getNullable());
@@ -549,7 +549,7 @@ public class MainMenuActionListeners implements ActionListener {
                             }
                             if(dataTypeMismatch) {
                                 if(!alReadyErrorFound) {
-                                    misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
+                                    misMatchList.add( columnCount + ") Column Name " + properties.getColumnName());
                                 }
                                 misMatchList.add("\tData Type Mismatch\n\t\t\tSource Column Type: " + sourceProperty.getColmunType() + "\n\t\t\tTarget Column Type: "+ convertType(properties.getColmunType(), databaseType));
                             }
@@ -557,7 +557,7 @@ public class MainMenuActionListeners implements ActionListener {
                                     || properties.getColmunType().toLowerCase().contains("date")
                                     || properties.getColumnDefault().equals(sourceProperty.getColumnDefault()) ) ) {
                                 if(!alReadyErrorFound) {
-                                    misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
+                                    misMatchList.add( columnCount + ") Column Name " + properties.getColumnName());
                                 }
                                 misMatchList.add("\tDefault Value Mismatch\n\t\t\tSource Column Default Value: " + sourceProperty.getColumnDefault() + "\n\t\t\tTarget Column Default Value: "+ properties.getColumnDefault());
                                 alReadyErrorFound = true;

@@ -1805,7 +1805,7 @@ public class TrainingManagementService {
         boolean isNewBuRelSaveAttempt = false;
         TmPersonnelBum tmPersonnelBumForCheck = session == null ? trainingManagementDAO.getTmPersonalBum(request.getTmPersonnelDTO().getPisn(), request.getBusinessUnit())
                                                 : trainingManagementDAO.getTmPersonalBum(request.getTmPersonnelDTO().getPisn(), request.getBusinessUnit(), session);
-        if (!isNull(tmPersonnelBumForCheck) && request.isIsNewBuRecord()) {
+        if (!isNull(tmPersonnelBumForCheck) && !isNull(request.isIsNewBuRecord()) && request.isIsNewBuRecord()) {
             isNewBuRelSaveAttempt = true;
         }
 

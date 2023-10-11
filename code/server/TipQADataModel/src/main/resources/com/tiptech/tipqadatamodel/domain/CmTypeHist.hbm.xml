@@ -525,7 +525,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "CM_TYPE_HIST001" ON "CM_TYPE_HIST" ( "TYPE" , "BUSINESS_UNIT" )
+            CREATE UNIQUE INDEX "CM_TYPE_HIST001" ON "CM_TYPE_HIST" ( "TYPE" ,"TYPE_REV", "BUSINESS_UNIT" )
         </create>
         <drop></drop>
     </database-object>

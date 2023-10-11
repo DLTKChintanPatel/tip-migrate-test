@@ -448,7 +448,8 @@ public class ReceivingInspectionCodeMaintenanceService {
             } else if(!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")) {
                 riCriteria.setDateApproved(now);
                 riCriteria.setCritStatus("A");
-                riCriteria.setApprovedBy(userInfo.getLoginId());
+                String revisedBy = ( userInfo != null && userInfo.getLoginId() != null ) ? userInfo.getLoginId() : "system";
+                riCriteria.setApprovedBy(revisedBy);
                 riCriteria.setIsApprovedByModified("F");
             } else {
                 riCriteria.setDateApproved(null);
@@ -1259,7 +1260,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                     copyProperties(critRelRecord, clauseToCritExt);
                     Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
                     clauseToCritExt.setDateRevised(now);
-                    clauseToCritExt.setRevisedBy(userInfo.getLoginId());
+                    String revisedBy = ( userInfo != null && userInfo.getLoginId() != null )? userInfo.getLoginId() : "system";
+                    clauseToCritExt.setRevisedBy(revisedBy);
                     criteriaDAO.saveOrUpdate(clauseToCritExt);
                 }
             } else {
@@ -1335,7 +1337,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                     copyProperties(critRelRecord, ext);
                     Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
                     ext.setDateRevised(now);
-                    ext.setRevisedBy(userInfo.getLoginId());
+                    String revisedBy = ( userInfo != null && userInfo.getLoginId() != null )? userInfo.getLoginId() : "system";
+                    ext.setRevisedBy(revisedBy);
                     criteriaDAO.saveOrUpdate(ext);
                 }
             } else {
@@ -1385,7 +1388,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     public GetRiPartGrpToCommonCritListResponseDTO riPartGrpToCommonCritSaveOrUpdate(RiPartGrpToCritSaveOrUpdateRequestDTO request) throws SQLException{
         GetRiPartGrpToCommonCritListResponseDTO response = new GetRiPartGrpToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         for (int i = 0; i < request.getPartGrpToCommCritList().size(); i++) {
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getPartGrpToCommCritList().get(i).getCritCode());
             if (!isNull(comCrit)) {
@@ -1411,7 +1414,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                     copyProperties(critRelRecord, ext);
                     Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
                     ext.setDateRevised(now);
-                    ext.setRevisedBy(userInfo.getLoginId());
+                    String revisedBy = ( userInfo != null && userInfo.getLoginId() != null ) ? userInfo.getLoginId() : "system";
+                    ext.setRevisedBy(revisedBy);
                     criteriaDAO.saveOrUpdate(ext);
                 }
             } else {

@@ -44,7 +44,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "STG_RECEIVER_DATES_ID" ON "STG_RECEIVER_DATES" ("STG_RECEIVER_DATES_ID")
+            CREATE UNIQUE INDEX "STG_RECEIVER_DATES_PK" ON "STG_RECEIVER_DATES" ("STG_RECEIVER_DATES_ID")
         </create>
         <drop></drop>
     </database-object>
