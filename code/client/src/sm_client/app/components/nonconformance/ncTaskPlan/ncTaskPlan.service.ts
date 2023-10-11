@@ -12,7 +12,6 @@ import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/datas
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Injectable({
     providedIn: "root"
@@ -51,7 +50,7 @@ export class NcTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
-    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string, validateFunc: Function): TipGridColumn[] {
+    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -97,9 +96,6 @@ export class NcTaskPlanService {
                     rowData.dateCompleted = (newValue == 'T') ? dateToFrmtDate(new Date()) : null;
                     rowData.completedBy = (newValue == 'T') ? userId : null;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                    if (validateFunc && newValue == 'T') {
-                        validateFunc();
-                    }
                 }
             },
             {
