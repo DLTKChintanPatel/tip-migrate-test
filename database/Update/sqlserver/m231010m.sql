@@ -5,7 +5,7 @@
        date: 10/10/2023
    versions: 10.17.1
       issue: 2019372
-       desc:  Added Foriegn key in G_MOTD_EXT table and added primary key in Q_JOIN table.
+       desc:  Added Foriegn key in G_MOTD_EXT table.
 */
 
 DECLARE @filename varchar(10)
@@ -28,9 +28,6 @@ Begin
 	
 	if Not exists (select * from information_schema.table_constraints where constraint_type = 'FOREIGN KEY' and table_name = 'G_MOTD_EXT')
     ALTER TABLE G_MOTD_EXT ADD CONSTRAINT FK_G_MOTD_EXT FOREIGN KEY (G_MOTD_PK) REFERENCES G_MOTD(G_MOTD_PK);
-
-	if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'Q_JOIN')
-	ALTER TABLE Q_JOIN ADD CONSTRAINT Q_JOIN_PK PRIMARY KEY (JOIN_TABLE, Q_TYPE, JOIN_TEXT);
 	
 
 	-- ----------------------------------------------------------------------
