@@ -5,7 +5,7 @@
        date: 10/10/2023
    versions: 10.17.1
       issue: 2019372
-       desc: Added Foriegn key in G_MOTD_EXT table and added primary key in Q_JOIN table.
+       desc: Added Foriegn key in G_MOTD_EXT table.
 */
 
 DECLARE 
@@ -50,22 +50,6 @@ BEGIN
 			
 	   END;
 	   
-	   	   BEGIN
-	       
-			SELECT count(*) into v_fk_exists FROM all_constraints 
-			  WHERE upper(table_name) = 'Q_JOIN' 
-			  AND CONSTRAINT_TYPE = 'P'
-			  AND OWNER = (
-			  	select sys_context( 'userenv', 'current_schema' ) from dual
-			  );
-			if (v_fk_exists = 0) then
-				Execute Immediate 'ALTER TABLE Q_JOIN ADD CONSTRAINT Q_JOIN_PK PRIMARY KEY (JOIN_TABLE, Q_TYPE, JOIN_TEXT)';
-	   		end if;
-			EXCEPTION
-			WHEN table_does_not_exist THEN
-				NULL;
-			
-	   END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
