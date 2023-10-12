@@ -555,10 +555,6 @@ public class NcTypeService {
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!StringHelper.isNullorEmpty(element.getDefectCode())){
                     element.setDefectCode(element.getDefectCode().toUpperCase());
-                    if(element.getDefectCode().contains("%") || element.getDefectCode().contains("_")){
-                        response.setMessage("INVALID_DEFECT_CODE");
-                        return response;
-                    }
                     GDefectCodes defectCodeRecord = defectCodesDAO.getDefectCode(element.getDefectCode(), businessUnitList);
                     boolean recordExist = !isNull(defectCodeRecord);
                     if(!recordExist){
