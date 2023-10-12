@@ -65,7 +65,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "CM_APPROVALS001" ON "CM_APPROVALS" ( CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT )
+            CREATE UNIQUE INDEX "CM_APPROVALS001" ON "CM_APPROVALS" ( CM_TYPE, GROUP_ID, LOCATE_CODE, BUSINESS_UNIT )
         </create>
         <drop></drop>
     </database-object>
