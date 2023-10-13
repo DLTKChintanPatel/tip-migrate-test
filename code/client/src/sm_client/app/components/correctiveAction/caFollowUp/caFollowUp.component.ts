@@ -957,6 +957,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.caData.caResults = data.caRecord;
                 this.caData.caClosure = data.calineCls;
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
                 this.domain.setSelectedListRow(this.caData.caResults);
                 this.domain.setHeaderInfo( this.caData.caResults);
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsClosure336) || this.userData.menuAccessMap.CAtsClosure336 == 'N') {
