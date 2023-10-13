@@ -25,8 +25,8 @@ public class SpcPointDTO {
     private String employee;
     private String machine;
     private String businessUnit;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date sessionDate;
     private Long mtsn;
     private Long modLinkSn;
