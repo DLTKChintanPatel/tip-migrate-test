@@ -610,6 +610,7 @@ public class CorrectiveActionReportService {
 
         //CA Action History Data        
         List<CaAging> actionHistoryData = fillActionHistory(session, caRecord);
+        actionHistoryData = fillActionHistoryComments(actionHistoryData);
         actionHistoryData = timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
         JRBeanCollectionDataSource caActionHistoryDataSource = new JRBeanCollectionDataSource(actionHistoryData);
 
@@ -1328,6 +1329,23 @@ public class CorrectiveActionReportService {
 
     private List<CaAging> fillActionHistory(Session session, Correct caRecord) {
         return correctiveActionDAO.getCaActionHistoryList(session, caRecord.getCasn(), caRecord.getBusinessUnit());
+    }
+
+    private List<CaAging> fillActionHistoryComments(List<CaAging> actionHistoryData){
+        List<CaAging> updatedActionHistoryData = new ArrayList<>();
+        for(CaAging caAging: actionHistoryData){
+            CaAging copiedCaAging = new CaAging();
+            BeanUtils.copyProperties(caAging, copiedCaAging);
+            if(caAging.getAgingMtsn() != null && caAging.getAgingMtsn() > 0){
+                copiedCaAging.setMemoText(
+                        StringHelper.filterMemoTextForPdf(memoService.getMemoText(
+                                new MemoRequestDTO("CA", "A", caAging.getAgingMtsn()),
+                                caAging.getBusinessUnit()).getText())
+                );
+            }
+            updatedActionHistoryData.add(copiedCaAging);
+        }
+        return updatedActionHistoryData;
     }
 
     private void fillTaskPlanData(Session session, List<CaTaskPlanReportDTO> response, Correct caRecord,

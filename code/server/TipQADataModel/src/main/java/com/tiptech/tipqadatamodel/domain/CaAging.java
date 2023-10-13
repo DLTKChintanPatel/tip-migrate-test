@@ -35,6 +35,9 @@ public class CaAging  extends DomainBase {
      private String businessUnit;
      private Long attachmentGrp;
 
+     // non db field
+     private String memoText;
+
     public CaAging() {
     }
 
@@ -43,6 +46,15 @@ public class CaAging  extends DomainBase {
         this.caAgingPk = caAgingPk;
         this.businessUnit = businessUnit;
     }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
+    }
+
     public CaAging(long caAgingPk, Long casn, Date actionDate, String beforeStat, String afterStat, String afterResp, String afterDept, String actionBy, String revision, Date prevActionDate, Long delayMin, Long agingMtsn, String businessUnit) {
        this.caAgingPk = caAgingPk;
        this.casn = casn;
