@@ -417,9 +417,6 @@
                             <origin>sm_installation_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPInstallationGuide.pdf</origin>
-                        </distributionFile>
-                        <distributionFile>
                             <origin>sm_installation_root/system.properties.READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
@@ -574,9 +571,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <value>${previousInstallDetected}</value>
                 </isTrue>
                 <propertiesFileTest>
-                    <path>${pre_installdir}\TipQAWebMisc\system.properties</path>
                     <key>USER_KEYSTRING</key>
                     <logic>exists</logic>
+                    <path>${pre_installdir}\TipQAWebMisc\system.properties</path>
+                    <value></value>
                 </propertiesFileTest>
             </ruleList>
         </propertiesFileGet>
@@ -871,7 +869,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                         </fileExists>
                     </ruleList>
                 </actionGroup>
-				<setWindowsACL>
+                <setWindowsACL>
                     <action>allow</action>
                     <files>${installdir}/*</files>
                     <recurseContainers>1</recurseContainers>
@@ -881,7 +879,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                             <value>${onlyReplaceWarfile}</value>
                         </isFalse>
                     </ruleList>
-                </setWindowsACL>		   
+                </setWindowsACL>
                 <deleteFile>
                     <path>${installDir}\apache-tomcat</path>
                 </deleteFile>
@@ -2473,7 +2471,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </substitution>
             </substitutionList>
         </substitute>
-		<setWindowsACL>
+        <setWindowsACL>
             <action>allow</action>
             <files>${installdir}/*</files>
             <recurseContainers>1</recurseContainers>
@@ -2483,7 +2481,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
             </ruleList>
-        </setWindowsACL>				
+        </setWindowsACL>
         <actionGroup>
             <explanation>Restore configuration from backup</explanation>
             <actionList>
@@ -2740,7 +2738,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
-				<setWindowsACL>
+        <setWindowsACL>
             <action>allow</action>
             <files>${tomcatDir}</files>
             <permissions>file_all_access</permissions>
@@ -3247,10 +3245,9 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>Save the war file to the filesystem</text>
                     <value>none</value>
                 </option>
-
             </optionList>
             <postShowPageActionList>
-            <showQuestion>
+                <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Click "Yes" to stop windows service if it is already running and continue with update. 
@@ -3261,9 +3258,9 @@ Click "No" to continue for new installation.
                         <isTrue>
                             <value>${previousInstallDetected}</value>
                         </isTrue>
-						<isTrue>
-							<value>${prevSecretKeyExist}</value>
-						</isTrue>
+                        <isTrue>
+                            <value>${prevSecretKeyExist}</value>
+                        </isTrue>
                         <compareValues>
                             <logic>equals</logic>
                             <value1>complete</value1>
@@ -3287,7 +3284,7 @@ Click "No" to continue for new installation.
                             </ruleList>
                         </ruleGroup>
                     </ruleList>
-                </showQuestion> 
+                </showQuestion>
                 <setInstallerVariable>
                     <name>uninstallPreviousVersion</name>
                     <value>${preserveSettings}</value>
@@ -3562,7 +3559,7 @@ No will abort this installation process.</text>
                 </isFalse>
                 <compareValues>
                     <logic>equals</logic>
-                     <negate>1</negate>
+                    <negate>1</negate>
                     <value1>none</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
@@ -4357,7 +4354,7 @@ No will abort this installation process.</text>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
-                     <negate>1</negate>
+                    <negate>1</negate>
                     <value1>none</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
