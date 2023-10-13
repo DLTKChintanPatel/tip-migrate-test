@@ -827,7 +827,7 @@ public class ComplaintHandlingService {
         if("T".equals(chType.getUseTypeToProdGrpRel())) {
             productGroups = productGroupDao.getProductGroupBasedOnChType(businessUnits, chType.getChType());
         } else {
-            productGroups = productGroupDao.getProductGroupList(null, null, businessUnits);
+            productGroups = productGroupDao.getProductGroupList(null, null, "A", businessUnits);
         }
         List<ChProductSubgroup> productSubGroups = null;
         if("T".equals(chType.getUseTypeToProdSubgrpRel())) {
