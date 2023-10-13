@@ -5042,6 +5042,23 @@ public class NonconformanceDAO extends BaseDAO {
                sb.append(" and nc.PROCESS_CODE = '" + req.getProcessCode() + "' \n");
             }
         }
+        if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+            if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
+                sb.append(" and nc.WORK_CENTER Like '" + req.getWorkCenter() + "' \n");
+            } else {
+                sb.append(" and nc.WORK_CENTER = '" + req.getWorkCenter() + "' \n");
+            }
+        }
+        if(!isNull(req.getNcLn())) {
+            sb.append(" and nc.NC_LN = " + req.getNcLn() + " \n");
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcRecNum())) {
+            if(req.getNcRecNum().contains("%") || req.getNcRecNum().contains("_")) {
+                sb.append(" and nc.NC_REC_NUM Like '" + req.getNcRecNum() + "' \n");
+            } else {
+                sb.append(" and nc.NC_REC_NUM = '" + req.getNcRecNum() + "' \n");
+            }
+        }
         return sb;
     }
     
