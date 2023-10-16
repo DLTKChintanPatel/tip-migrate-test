@@ -193,6 +193,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipTraceGrid: GridComponent
     editClosedComment: string;
     stepQty: number;
+    ipStatus: any;
 
     constructor () {
         super();

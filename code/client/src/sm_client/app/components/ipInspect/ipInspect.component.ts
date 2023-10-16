@@ -273,6 +273,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 { "id": 'R', "name": this.vari[0].INSP_REWORK },
                 { "id": 'E', "name": this.vari[0].INSP_ENGINEERING }
             ];
+            this.domain.ipStatus = {
+                "W": this.vari[0].WAITING_INSPECTION,
+                "S": this.vari[0].STARTED_INSPECTION,
+                "C": this.vari[0].COMPLETED_INSPECTION,
+            }
         });
 
         if (!this.vari) {
@@ -284,6 +289,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 { "id": 'R', "name": this.vari[0].INSP_REWORK },
                 { "id": 'E', "name": this.vari[0].INSP_ENGINEERING }
             ];
+            this.domain.ipStatus = {
+                "W": this.vari[0].WAITING_INSPECTION,
+                "S": this.vari[0].STARTED_INSPECTION,
+                "C": this.vari[0].COMPLETED_INSPECTION,
+            }
         }
 
         $log.info( "IPInspect Constructor for[", name, "]" );
