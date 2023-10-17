@@ -986,7 +986,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             },
             {
                 "id":             "ndate",
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -1827,7 +1827,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.domain.saveDispositionCalled = true;
         let ncLineList = lodash.cloneDeep(this.ncData.nclinesD);
         for (var i = 0; i < ncLineList.length; i++) {
-            ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+            ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
 
             if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
                 ncLineList[i].isLetterUpdating = "T";
@@ -1951,7 +1951,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             return Promise.all([ promise, promise1, promise2 ]).then(() => {
                 let ncLineList = lodash.cloneDeep(this.ncData.nclinesD);
                 for (var i = 0; i < ncLineList.length; i++) {
-                    ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+                    ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                 }
                 let params = {
                     "ncLineDList":       ncLineList,
@@ -1967,7 +1967,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.dispositionNeedsToBeSaved = false;
                     this.domain.savedOvrWriteTaskPlan = overWriteTaskPlan;
                     let tempLineD = currentLineD;
-                    tempLineD.ndate = dateToFrmtDate(tempLineD.ndate);
+                    tempLineD.ndate = dateToFrmtDateDetailed(tempLineD.ndate);
                     let currentLineDList = [];
                     currentLineDList.push(tempLineD);
                     let paramsForChildNc = {

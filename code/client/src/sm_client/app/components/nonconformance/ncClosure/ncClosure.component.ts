@@ -23,7 +23,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -448,7 +448,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             },
             {
                 "id":             "ndate",
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -692,7 +692,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return promise.then(() => {
             let ncLineList = lodash.cloneDeep(this.ncData.nclinesCls);
             for (var i = 0; i < ncLineList.length; i++) {
-                ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+                ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
 
                 if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
                     ncLineList[i].isLetterUpdating = "T";
