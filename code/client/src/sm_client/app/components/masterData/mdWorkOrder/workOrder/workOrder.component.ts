@@ -618,13 +618,13 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     queryWorkOrderRouting(): void {
       
         this.queryWO = false;
-        this.queryWOTemplateUsed = true;
+        this.queryWOTemplateUsed = false;
         this.workOrderFindForm.loadComponent().
         then(element => element.showFindForm());
     }
 
-    selectWorkOrderFind(rows: WorkOrderFindFormEvent): void {
-        let data = rows[0];
+    selectWorkOrderFind(row: WorkOrderFindFormEvent): void {
+        let data = row;
         if (this.queryWO) {
             this.domain.currentWorkOrderData.workOrder = data.workOrder;
         } else if (this.queryWOTemplateUsed) {
