@@ -524,6 +524,12 @@ export class NcListService {
                 "dataField": 'ncHold',
                 "dataType":  'string',
                 "caption":   lang["NC_ON_HOLD"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assetNumber',
+                "dataType":  'string',
+                "caption":   lang["ASSET_NUMBER"]
             }
         ];
         return columns;
