@@ -49,7 +49,7 @@ import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailsWithMilliSeconds, frmtDateDetailedToDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { NcHoldRel } from "src/sm_client/app/common/dataservice/domain/ncHoldRel.model";
@@ -1015,21 +1015,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let ncRecordParams: NcCreateAndUpdateRequestDTO = {};
                     ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
                     if (ncRecordParams.nonconformance.ncDateCreat) {
-                        ncRecordParams.nonconformance.ncDateCreat = frmtDateDetailedToDate(ncRecordParams.nonconformance.ncDateCreat);
+                        ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
                     } else {
-                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? frmtDateDetailedToDate($('#ncDateCreat').val(), true) : null;
+                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailed($('#ncDateCreat').val()) : null;
                     }
                     if (ncRecordParams.nonconformance.dueDate) {
                         ncRecordParams.nonconformance.dueDate = dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
                     }
                     if (ncRecordParams.nonconformance.dateCheckedIn) {
-                        ncRecordParams.nonconformance.dateCheckedIn = frmtDateDetailedToDate(ncRecordParams.nonconformance.dateCheckedIn, true);
+                        ncRecordParams.nonconformance.dateCheckedIn = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateCheckedIn);
                     }
                     if (ncRecordParams.nonconformance.dateCheckedOut) {
-                        ncRecordParams.nonconformance.dateCheckedOut = frmtDateDetailedToDate(ncRecordParams.nonconformance.dateCheckedOut, true);
+                        ncRecordParams.nonconformance.dateCheckedOut = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateCheckedOut);
                     }
                     if (ncRecordParams.nonconformance.dateReleased) {
-                        ncRecordParams.nonconformance.dateReleased = frmtDateDetailedToDate(ncRecordParams.nonconformance.dateReleased, true);
+                        ncRecordParams.nonconformance.dateReleased = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateReleased);
                     }
 
                     ncRecordParams.loginId = this.userData.loginId;
@@ -1155,9 +1155,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         ncParams.preventPopulatingFactoryCodeFromPartNumber = true;
         ncParams.customElementsData = this.stateParams.ncDataInfo.ncRecordParams.customElementsData;
         if (ncParams.ncDateCreat) {
-            ncParams.ncDateCreat = dateToFrmtDateDetailsWithMilliSeconds(ncParams.ncDateCreat);
+            ncParams.ncDateCreat = dateToFrmtDateDetailed(ncParams.ncDateCreat);
         } else {
-            ncParams.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailsWithMilliSeconds($('#ncDateCreat').val()) : null;
+            ncParams.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailed($('#ncDateCreat').val()) : null;
         }
         if (ncParams.dueDate) {
             ncParams.dueDate = dateToFrmtDate(ncParams.dueDate);
@@ -3563,7 +3563,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         },
         {
             "id":                      "ncDateCreat",
-            "elementType":             "tipDate",
+            "elementType":             "datetime",
             "displayLabelID":          "DATE_CREATED",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -4615,7 +4615,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate(): void {
-        this.ncRecord.ncDateCreat = this.ncRecord.ncDateCreat ? frmtDateToDate(this.ncRecord.ncDateCreat) : null;
+        this.ncRecord.ncDateCreat = this.ncRecord.ncDateCreat ? dateToFrmtDateDetailed(this.ncRecord.ncDateCreat) : null;
         this.ncRecord.dueDate = this.ncRecord.dueDate ? frmtDateToDate(this.ncRecord.dueDate) : null;
     }
 
@@ -6730,17 +6730,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
 
         if (workOrder.adddate) {
-            element.adddate = dateToFrmtDateDetailedWithoutAmPm(workOrder.adddate);
+            element.adddate = dateToFrmtDateDetailed(workOrder.adddate);
         } else {
             element.adddate = null;
         }
         if (workOrder.jobdate) {
-            element.jobdate = dateToFrmtDateDetailedWithoutAmPm(workOrder.jobdate);
+            element.jobdate = dateToFrmtDateDetailed(workOrder.jobdate);
         } else {
             element.jobdate = null;
         }
         if (workOrder.schCompleteDate) {
-            element.schCompleteDate = dateToFrmtDateDetailedWithoutAmPm(workOrder.schCompleteDate);
+            element.schCompleteDate = dateToFrmtDateDetailed(workOrder.schCompleteDate);
         } else {
             element.schCompleteDate = null;
         }
