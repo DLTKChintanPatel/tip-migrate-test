@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierSiteDataMigrationDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -280,6 +281,10 @@ public class SupplierMasterDAO extends BaseDAO{
 
         sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n"); //70
         sql.append(", gvrs.LETTER_GROUP \n"); //71
+
+        if(StringHelper.stringListHasSubstring(qOptions.getJoins(), "INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
+            sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n"); //72
+        }
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -465,7 +470,12 @@ public class SupplierMasterDAO extends BaseDAO{
 
             supplier.setPrintGroup((String) item[startIndexForAdditionalFields]);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
-            
+
+            if(StringHelper.stringListHasSubstring(qOptions.getJoins(), "INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
+                supplier.setCommodityCode((String) item[startIndexForAdditionalFields]);
+                startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
+            }
+
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {

@@ -91,7 +91,7 @@ public class SupplierListResultDTO {
     String entidLdDoDaac;
     String entidUnDuns;
     String entidDCageCode;
-
+    String commodityCode;
     private List<CustomDataDTO> additionalFields;
 
     public String getSupplier() {
@@ -581,4 +581,7 @@ public class SupplierListResultDTO {
     public void setDelivery12Month(BigDecimal delivery12Month) {
         this.delivery12Month = delivery12Month;
     }
+    public String getCommodityCode() { return commodityCode; }
+
+    public void setCommodityCode(String commodityCode) { this.commodityCode = commodityCode; }
 }

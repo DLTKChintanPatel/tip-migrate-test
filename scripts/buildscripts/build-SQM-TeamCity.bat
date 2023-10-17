@@ -69,7 +69,7 @@ copy /B tipqa-help.zip .\product\tipqa-help.zip
 del .\tipqa-help.zip
 rmdir /s /q .\tipqa-help\helpDoc\WHP\Content\Resources\Multimedia
 
-xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip .\sqm_installer\sm_installation_root\apache-tomcat.zip
+xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip .\sqm_installer\sm_installation_root\apache-tomcat.zip* /Y
 
 cd sqm_installer
 call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.17.1DEV"
