@@ -302,6 +302,12 @@ export class SupplierQueryService {
                 "caption":             lang['QUALITY_CONTACT_EMAIL'],
                 "visible":             siteManaged,
                 "showInColumnChooser": siteManaged
+            },
+            {
+                "alignment":           'center',
+                "dataField":           'commodityCode',
+                "dataType":            'string',
+                "caption":             lang['COMMODITY_CODE']
             }
         ];
         return columns;
