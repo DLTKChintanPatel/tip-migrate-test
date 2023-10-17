@@ -47,12 +47,14 @@ export class NcActionHistoryService {
                 "alignment": 'center',
                 "dataField": 'actionDate',
                 "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_OF_ACTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevActionDate',
                 "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_OF_PREVIOUS_ACTION"]
             },
             {
