@@ -10710,7 +10710,7 @@ public class ReceivingInspectionService {
 
     public RiRecordResponseDTO getRiRecord(RiRecordRequestDTO request) {
         RiRecordResponseDTO response = new RiRecordResponseDTO();
-        response.setRiRecord(riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit()));
+        response.setRiRecord(riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit(), "A"));
         return response;
     }
 
@@ -10738,7 +10738,7 @@ public class ReceivingInspectionService {
     public ReportResponseDTO fillRiLotCertificationLetterReport(String compiledReportFilePath, RiRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         RiLotCertificationLetterReportResponseDTO riLotCertificationLetter = new RiLotCertificationLetterReportResponseDTO();
-        RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit());
+        RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit(), "A");
         RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
         if (riRecord != null) {
             fillIdentificationSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord, riSetup);

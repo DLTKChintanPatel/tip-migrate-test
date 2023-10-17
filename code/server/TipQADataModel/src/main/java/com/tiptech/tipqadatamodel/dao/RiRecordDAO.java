@@ -289,7 +289,6 @@ public class RiRecordDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         RiRecord riRecord = querySingle(session, RiRecord.class, conditions);
         return riRecord;
     }
