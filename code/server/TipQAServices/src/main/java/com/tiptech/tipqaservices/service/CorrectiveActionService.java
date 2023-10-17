@@ -2793,13 +2793,13 @@ public class CorrectiveActionService extends BaseDAO {
         Set letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for (int i = 0; i < calineCaCo.size(); i++) {
-            if ("T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
+            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
 //                hasTaskPlan = false;
                 response.setMessage("INSERT_TASK_PLAN_WARN");
                 return response;
             }
         }
-        if (caType.getMustCompleteAssignTo().equals("T") && calineCaCo.size() > 0) {
+        if ("F".equals(caType.getDisableTaskPlan()) && caType.getMustCompleteAssignTo().equals("T") && calineCaCo.size() > 0) {
             for (int i = 0; i < calineCaCo.size(); i++) {
                 if ("T".equals(calineCaCo.get(i).getDetailTaskPlanReq())) {
                     List<String> letters = new ArrayList<>();
