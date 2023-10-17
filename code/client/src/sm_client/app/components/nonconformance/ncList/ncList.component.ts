@@ -37,7 +37,7 @@ import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicCompo
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 
@@ -93,6 +93,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     currentScope: NcListComponent;
     massProcessEnable: boolean;
     massReverseEnable: boolean;
+    pwAdminLoaded: Promise<boolean>;
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
     }
@@ -170,7 +171,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ngOnInit(): void {
         super.onInit();
         this.currentScope = this;
-
+        this.pwAdminLoaded = objectIsEmpty(this.domain.getPwAdmin()) ? this.getPwAdmin() : Promise.resolve(true);
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
@@ -201,12 +202,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
-            this.setGridOptions();
+            this.pwAdminLoaded.then(() => {
+                this.setGridOptions();
+            });
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
-                this.setGridOptions();
+                this.pwAdminLoaded.then(() => {
+                    this.setGridOptions();
+                });
             });
         }
 
@@ -380,7 +385,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": true
+            "enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
+            "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
         };
         gridConfig.paging = {
             "enabled":  false,
