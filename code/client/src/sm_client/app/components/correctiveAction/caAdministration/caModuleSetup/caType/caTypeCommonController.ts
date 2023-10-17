@@ -57,7 +57,6 @@ class CaTypeCommonController extends BaseComponentController {
     dataModified() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
-        this.domain.currentSelectedRecord.activateTaskPlanningDis = (this.domain.currentSelectedRecord.enableTaskPlan == "F") ? "F" : this.domain.currentSelectedRecord.activateTaskPlanningDis;
     }
 
     doFocus(focusId) {
