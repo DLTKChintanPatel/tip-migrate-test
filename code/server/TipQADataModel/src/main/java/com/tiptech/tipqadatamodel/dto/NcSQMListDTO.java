@@ -137,6 +137,7 @@ public class NcSQMListDTO {
     private String lockedBy;
     private String appliesToMassProcess;
     private String appliesToMassReverse;
+    private String assetNumber;
 
     public String getNcEndItemSn() { return ncEndItemSn; }
 
@@ -844,7 +845,8 @@ public class NcSQMListDTO {
         return appliesToMassReverse;
     }
 
-    public void setAppliesToMassReverse(String appliesToMassReverse) {
-        this.appliesToMassReverse = appliesToMassReverse;
-    }
+    public void setAppliesToMassReverse(String appliesToMassReverse) { this.appliesToMassReverse = appliesToMassReverse; }
+    public String getAssetNumber() { return assetNumber; }
+
+    public void setAssetNumber(String assetNumber) { this.assetNumber = assetNumber; }
 }

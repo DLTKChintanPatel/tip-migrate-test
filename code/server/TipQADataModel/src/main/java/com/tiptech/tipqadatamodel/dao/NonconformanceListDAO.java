@@ -603,7 +603,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" );
             sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_PROCESS, \n");
             sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
-            sql.append("G_LOCK_FILE.LOCK_BY \n");
+            sql.append("G_LOCK_FILE.LOCK_BY, \n");
+            sql.append("NONCONFORM.NC_TOOL_NUM \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -806,10 +807,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setAppliesToMassProcess((String) item[86]);
                 ncRecord.setAppliesToMassReverse((String) item[87]);
                 ncRecord.setLockedBy((String) item[88]);
+                ncRecord.setAssetNumber((String) item[89]);
+
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 85;
+                    int i = 90; // Increment when adding additional NAMED fields
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
