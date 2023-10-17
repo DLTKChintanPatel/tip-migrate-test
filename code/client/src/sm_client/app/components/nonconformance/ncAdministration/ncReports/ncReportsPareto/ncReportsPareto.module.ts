@@ -25,12 +25,13 @@ import { SupplierFindFormModule } from "src/sm_client/app/components/common/find
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
-import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { NcReportsPareto } from "./ncReportsPareto.component";
 import { ncReportsParetoState } from "./ncReportsPareto.state";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 @NgModule({
   imports: [
     TipDateFieldModule,
+    TipAttributeDirectivesModule,
     FormsModule,
     LocationFindFormModule,
     PartNumberFindFormModule,

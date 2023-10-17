@@ -267,13 +267,15 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
-                "dataType":  'date',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_RECEIVED"],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "dataType":  'date',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_INSPECTED"],
             },
             {
@@ -285,7 +287,8 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  'date',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_COMPLETED"],
             },
             {
@@ -412,7 +415,8 @@ export class NcIdentificationService {
                 "alignment":    'center',
                 "dataField":    'adddate',
                 "caption":      lang["ADDDATE"],
-                "dataType":     'date',
+                "dataType":     "datetime",
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "width":        '100',
                 "allowEditing": false
             },
@@ -420,7 +424,8 @@ export class NcIdentificationService {
                 "alignment":    'center',
                 "dataField":    'jobdate',
                 "caption":      lang["JOBDATE"],
-                "dataType":     'date',
+                "dataType":     "datetime",
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "width":        '100',
                 "allowEditing": false
             },
@@ -428,7 +433,8 @@ export class NcIdentificationService {
                 "alignment":    'center',
                 "dataField":    'schCompleteDate',
                 "caption":      lang["SCH_COMPLETE_DATE"],
-                "dataType":     'date',
+                "dataType":     "datetime",
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "width":        '100',
                 "allowEditing": false
             },
