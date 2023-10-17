@@ -253,6 +253,10 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
+        if(this.tipSharedService.stateInfoService.getCurrentState() == "app.accesscontrol.loginid.loginiddetails")
+        {
+            this.triggerDisablePersonnelId();
+        }
     }
 
     createNewBusinessUnit() {
