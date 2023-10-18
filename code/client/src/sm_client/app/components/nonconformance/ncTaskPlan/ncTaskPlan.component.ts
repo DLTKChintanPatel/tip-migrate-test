@@ -355,7 +355,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 e.component.selectRowsByIndexes([0]);
             } else {
                 let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, keys[0]));
-                if (lodash.isEqual(row, keys[0]) || this.taskPlanTextChanged || this.resultTextChanged) {
+                if (!lodash.isEqual(row, keys[0]) || this.taskPlanTextChanged || this.resultTextChanged) {
                     e.component.selectRows([row], false);
                     this.taskPlanTextChanged = false;
                     this.resultTextChanged = false;
