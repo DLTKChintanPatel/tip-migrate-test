@@ -7,7 +7,7 @@ export interface IpToolUsageDTO{
       critType ?: string;
       critSn ?: number;
       loginid ?: string;
-      dateUsed ?: string;
+      dateUsed ?: Date | string;
       businessUnit ?: string;
       revision ?: number;
       reasonModified ?: string;
