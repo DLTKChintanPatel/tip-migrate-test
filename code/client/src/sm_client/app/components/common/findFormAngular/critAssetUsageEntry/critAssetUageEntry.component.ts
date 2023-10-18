@@ -332,6 +332,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             let resultToolUsageDTO = {
                 "usageSn":        0,
                 "toolNum":        this.toolNumEntry.toolNum,
+                "toolNumDesc":    this.toolNumEntry.toolNumDesc,
                 "critCode":       crit.critCode,
                 "critType":       crit.critType,
                 "critSn":         crit.critSn,
@@ -361,6 +362,18 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.newAssetRecordedData = [];
+                    let ipToolUsageList = data.ipToolUsageDTOList;
+                    for (let i = 0; i < ipToolUsageList.length; i++) {
+                        for(let j = 0; j < this.assetRecordedGridData.length; j++) {
+                            if(ipToolUsageList[i].critCode === this.assetRecordedGridData[j].critCode
+                               && ipToolUsageList[i].toolNum === this.assetRecordedGridData[j].toolNum
+                               &&  this.assetRecordedGridData[j].usageSn === 0
+                               && ipToolUsageList[i].critSn === this.assetRecordedGridData[j].critSn) {
+                                    this.assetRecordedGridData[j].dateUsed = ipToolUsageList[i].dateUsed;
+                                }
+                        }
+                       
+                    }
                 }
             });
         }
