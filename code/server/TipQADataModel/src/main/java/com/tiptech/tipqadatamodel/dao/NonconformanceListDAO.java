@@ -875,7 +875,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("(SELECT COUNT(1) FROM NC_APPR WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_APPR,  \n");
         sql.append("(SELECT COUNT(1) FROM NCLINE_CLS WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CLOSE, \n");
         sql.append("NC_TYPE, \n");
-        sql.append("NC_TYPE_REV \n");
+        sql.append("NC_TYPE_REV, \n");
+        sql.append("NC_WHO_RESP \n");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -960,10 +961,11 @@ public class NonconformanceListDAO extends BaseDAO {
             dto.setCntClose(((Number)item[22]).longValue());
             dto.setNcType((String)item[23]);
             dto.setNcTypeRev((item[24]) == null? 0L: ((Number)item[24]).longValue());
+            dto.setNcWhoResp((String)item[25]);
 
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 24;
+                int i = 25;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
