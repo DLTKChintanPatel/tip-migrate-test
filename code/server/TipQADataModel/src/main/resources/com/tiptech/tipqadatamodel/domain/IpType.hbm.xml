@@ -803,11 +803,16 @@
     <property name="requireStepOrderSub" type="string">
       <column length="1" name="REQUIRE_STEP_ORDER_SUB" not-null="true"/>
     </property>
-      <property name="ipTypeKey" type="java.lang.Long">
-          <column name="IP_TYPE_KEY" precision="10" scale="0" default="0">
-              <comment>IP Type Key (Global): This will be the same for all revs of a ipType</comment>
-          </column>
-      </property>
+    <property name="ipTypeKey" type="java.lang.Long">
+      <column name="IP_TYPE_KEY" precision="10" scale="0" default="0">
+          <comment>IP Type Key (Global): This will be the same for all revs of a ipType</comment>
+      </column>
+    </property>
+    <property name="useLocationFactoryRel" type="string">
+      <column name="USE_LOCATION_FACTORY_REL" length="1">
+          <comment>Use Location Code To Factory Code Relation. When set True (T) this parameter will force IP Inspection records to use the G_LOCATION_FACTORY_REL Table.</comment>
+      </column>
+    </property>
     <one-to-one name="ipTypeExt" cascade="all" />
   </class>
 

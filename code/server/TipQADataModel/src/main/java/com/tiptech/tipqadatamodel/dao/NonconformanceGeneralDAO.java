@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GLocationFactoryRel;
+import com.tiptech.tipqadatamodel.domain.GLocationWorkCenterRel;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
@@ -18,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
@@ -27,6 +30,8 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
@@ -37,12 +42,9 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -1542,5 +1544,45 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "taskCode", taskCodeList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(NcTaskCode.class, conditions);
+    }
+
+    public List<LocationFactoryRelDTO> getLocationFactoryRelList(String locateCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<LocationFactoryRelDTO> criteria = builder.createQuery(LocationFactoryRelDTO.class);
+        Root<GLocationFactoryRel> root = criteria.from(GLocationFactoryRel.class);
+        Root<GFactoryCode> subRoot = criteria.from(GFactoryCode.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("locateCode"), locateCode));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("factoryCode"), subRoot.get("factoryCode")));
+        predicates.add(builder.equal(root.get("origBusinessUnit"), subRoot.get("businessUnit")));
+
+        criteria.multiselect(root, subRoot.get("factoryDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<LocationFactoryRelDTO> resultList = session.createQuery(criteria).getResultList();
+        return resultList;
+    }
+
+    public List<LocationWorkCenterRelDTO> getLocationWorkCenterRelList(String locateCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<LocationWorkCenterRelDTO> criteria = builder.createQuery(LocationWorkCenterRelDTO.class);
+        Root<GLocationWorkCenterRel> root = criteria.from(GLocationWorkCenterRel.class);
+        Root<GWorkCenter> subRoot = criteria.from(GWorkCenter.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("locateCode"), locateCode));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("workCenter"), subRoot.get("workCenter")));
+        predicates.add(builder.equal(root.get("origBusinessUnit"), subRoot.get("businessUnit")));
+
+        criteria.multiselect(root, subRoot.get("wcDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<LocationWorkCenterRelDTO> resultList = session.createQuery(criteria).getResultList();
+        return resultList;
     }
 }

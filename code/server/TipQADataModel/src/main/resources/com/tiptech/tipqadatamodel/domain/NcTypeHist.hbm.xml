@@ -1977,6 +1977,16 @@
         <property name="editReportableOnDispTab" type="string">
             <column length="1" name="EDIT_REPORTABLE_ON_DISP_TAB"  default="'F'" />
         </property>
+        <property name="useLocationFactoryRel" type="string">
+            <column name="USE_LOCATION_FACTORY_REL" length="1">
+                <comment>Use Location Code To Factory Code Relation. When set True (T) this parameter will force NC Process records to use the G_LOCATION_FACTORY_REL Table.</comment>
+            </column>
+        </property>
+        <property name="useLocationWorkCenterRel" type="string">
+            <column name="USE_LOCATION_WORK_CENTER_REL" length="1">
+                <comment>Use Location Code To Work Center Relation. When set True (T) this parameter will force NC Process records to use the G_LOCATION_WORK_CENTER_REL Table.</comment>
+            </column>
+        </property>
         <one-to-one name="ncTypeExtHist" cascade="save-update" />
     </class>
 

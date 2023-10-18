@@ -238,6 +238,8 @@ public class CaType  extends DomainBase {
      private String limitReassignToAuthor;
      private String calcWflDueWithDefFlwDays;
      private String subtierSupplierValidate;
+    private String useLocationFactoryRel;
+    private String useLocationWorkCenterRel;
 
     // one-to-one
     private CaTypeExt caTypeExt;
@@ -2229,6 +2231,22 @@ public class CaType  extends DomainBase {
         this.subtierSupplierValidate = subtierSupplierValidate;
     }
 
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getUseLocationWorkCenterRel() {
+        return useLocationWorkCenterRel;
+    }
+
+    public void setUseLocationWorkCenterRel(String useLocationWorkCenterRel) {
+        this.useLocationWorkCenterRel = useLocationWorkCenterRel;
+    }
+
     public CaTypeExt getCaTypeExt() {
         return caTypeExt;
     }
@@ -2416,7 +2434,6 @@ public class CaType  extends DomainBase {
     public String getRecordBusinessUnitKey() {
         return type + '-' + businessUnit;
     }
-
 
     @Override
     public String toString() {

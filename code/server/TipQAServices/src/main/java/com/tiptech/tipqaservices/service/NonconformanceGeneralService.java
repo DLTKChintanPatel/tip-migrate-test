@@ -2,10 +2,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
@@ -16,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GLocationFactoryRel;
+import com.tiptech.tipqadatamodel.domain.GLocationWorkCenterRel;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
@@ -23,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
@@ -32,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
@@ -46,6 +52,15 @@ import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryOperationRelDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
@@ -180,6 +195,12 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private FactoryDAO factoryDAO;
+
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
 
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
@@ -1706,4 +1727,99 @@ public class NonconformanceGeneralService extends BaseDAO {
         return response;
     }
 
+    public LocationFactoryRelListResponseDTO getLocationFactoryRelList(LocationCodeListRequestDTO request) {
+        LocationFactoryRelListResponseDTO response = new LocationFactoryRelListResponseDTO();
+        List<String> businessUnitList;
+        if (request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        List<LocationFactoryRelDTO> locationToFactoryList = nonconformanceGeneralDAO.getLocationFactoryRelList(
+                request.getLocateCode(), businessUnitList);
+        response.setLocationFactoryRelList(locationToFactoryList);
+        return response;
+    }
+
+    public LocationFactoryRelListResponseDTO saveUpdateLocationFactoryRel(LocationFactoryRelSaveUpdateRequestDTO request) {
+        LocationFactoryRelListResponseDTO response = new LocationFactoryRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        for (GLocationFactoryRel rel: request.getLocationFactoryRelList()) {
+            GFactoryCode gFactoryCode = factoryDAO.getFactory(rel.getFactoryCode(), businessUnitList);
+            if (isNull(gFactoryCode)) {
+                response.setMessage("ENTER_VALID_FACTORY_CODE");
+                return response;
+            }
+            GLocationCodes gLocationCodes = nonconformanceGeneralDAO.getActiveLocationCodeData(rel.getLocateCode(), businessUnitList);
+            if (!isNull(gLocationCodes) &&
+                    !((gFactoryCode.getAppliesToAm().equals("T") && gLocationCodes.getAppliesToAm().equals("T")) ||
+                    (gFactoryCode.getAppliesToCa().equals("T") && gLocationCodes.getAppliesToCa().equals("T")) ||
+                    (gFactoryCode.getAppliesToDm().equals("T") && gLocationCodes.getAppliesToDm().equals("T")) ||
+                    (gFactoryCode.getAppliesToIp().equals("T") && gLocationCodes.getAppliesToIp().equals("T")) ||
+                    (gFactoryCode.getAppliesToNc().equals("T") && gLocationCodes.getAppliesToNc().equals("T")) ||
+                    (gFactoryCode.getAppliesToRi().equals("T") && gLocationCodes.getAppliesToRi().equals("T")))) {
+                response.setMessage("LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE");
+            }
+//            rel.setBusinessUnit(userInfo.getBusinessUnit());
+            rel.setOrigBusinessUnit(gFactoryCode.getBusinessUnit());
+            rel.setWhoModified(userInfo.getLoginId());
+            rel.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+        nonconformanceGeneralDAO.saveOrUpdateObjects(request.getLocationFactoryRelList());
+        LocationCodeListRequestDTO locationCodeListRequestDTO = new LocationCodeListRequestDTO();
+        locationCodeListRequestDTO.setLocateCode(request.getLocateCode());
+        locationCodeListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        locationCodeListRequestDTO.setQueryLbu(request.getQueryLbu());
+        response = getLocationFactoryRelList(locationCodeListRequestDTO);
+        return response;
+    }
+
+    public BaseDTO deleteLocationFactoryRel(LocationFactoryRelDeleteRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        nonconformanceGeneralDAO.deleteObject(request.getLocationFactoryRel());
+        return response;
+    }
+
+    public LocationWorkCenterRelListResponseDTO getLocationWorkCenterRelList(LocationCodeListRequestDTO request) {
+        LocationWorkCenterRelListResponseDTO response = new LocationWorkCenterRelListResponseDTO();
+        List<String> businessUnitList;
+        if (request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        List<LocationWorkCenterRelDTO> locationToWorkCenterList = nonconformanceGeneralDAO.getLocationWorkCenterRelList(
+                request.getLocateCode(), businessUnitList);
+        response.setLocationWorkCenterRelList(locationToWorkCenterList);
+        return response;
+    }
+
+    public LocationWorkCenterRelListResponseDTO saveUpdateLocationWorkCenterRel(LocationWorkCenterRelSaveUpdateRequestDTO request) {
+        LocationWorkCenterRelListResponseDTO response = new LocationWorkCenterRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        for (GLocationWorkCenterRel rel: request.getLocationWorkCenterRelList()) {
+            GWorkCenter gWorkCenter = workCenterDAO.getWorkCenter(rel.getWorkCenter(), businessUnitList);
+            if (isNull(gWorkCenter)) {
+                response.setMessage("PLEASE_ENTER_WORK_CENTER");
+                return response;
+            }
+//            rel.setBusinessUnit(userInfo.getBusinessUnit());
+            rel.setOrigBusinessUnit(gWorkCenter.getBusinessUnit());
+            rel.setWhoModified(userInfo.getLoginId());
+            rel.setDateModified(dateUtils.getCurrentUTCDate());
+        }
+        nonconformanceGeneralDAO.saveOrUpdateObjects(request.getLocationWorkCenterRelList());
+        LocationCodeListRequestDTO locationCodeListRequestDTO = new LocationCodeListRequestDTO();
+        locationCodeListRequestDTO.setLocateCode(request.getLocateCode());
+        locationCodeListRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        locationCodeListRequestDTO.setQueryLbu(request.getQueryLbu());
+        response = getLocationWorkCenterRelList(locationCodeListRequestDTO);
+        return response;
+    }
+
+    public BaseDTO deleteLocationWorkCenterRel(LocationWorkCenterRelDeleteRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        nonconformanceGeneralDAO.deleteObject(request.getLocationWorkCenterRel());
+        return response;
+    }
 }
