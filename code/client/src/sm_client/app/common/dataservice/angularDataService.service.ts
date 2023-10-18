@@ -2898,6 +2898,12 @@ import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.m
 import { AmTypeToPfCodeRelListRequestDTO } from './dto/amTypeToPfCodeRelListRequestDTO.model';
 import { AmTypeToPfCodeRelListResponseDTO } from './dto/amTypeToPfCodeRelListResponseDTO.model';
 import { SaveAmTypeToPfCodeRelRequestDTO } from './dto/saveAmTypeToPfCodeRelRequestDTO.model';
+import { LocationFactoryRelDeleteRequestDTO } from './dto/locationFactoryRelDeleteRequestDTO.model';
+import { LocationFactoryRelListResponseDTO } from './dto/locationFactoryRelListResponseDTO.model';
+import { LocationFactoryRelSaveUpdateRequestDTO } from './dto/locationFactoryRelSaveUpdateRequestDTO.model';
+import { LocationWorkCenterRelDeleteRequestDTO } from './dto/locationWorkCenterRelDeleteRequestDTO.model';
+import { LocationWorkCenterRelListResponseDTO } from './dto/locationWorkCenterRelListResponseDTO.model';
+import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCenterRelSaveUpdateRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13380,5 +13386,29 @@ saveOrUpdateAccessControlModule(params) {
 
     saveAmTypeToPfCodeRel(params: SaveAmTypeToPfCodeRelRequestDTO) {
         return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/saveAmTypeToPfCodeRel', params);
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
+        return this.doPut<LocationFactoryRelListResponseDTO>('ncGeneral/getLocationFactoryRelList', params);
+    }
+
+    saveUpdateLocationFactoryRel(params: LocationFactoryRelSaveUpdateRequestDTO) {
+        return this.doPut<LocationFactoryRelListResponseDTO>('ncGeneral/saveUpdateLocationFactoryRel', params);
+    }
+
+    deleteLocationFactoryRel(params: LocationFactoryRelDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ncGeneral/deleteLocationFactoryRel', params);
+    }
+
+    getLocationWorkCenterRelList(params: LocationCodeListRequestDTO) {
+        return this.doPut<LocationWorkCenterRelListResponseDTO>('ncGeneral/getLocationWorkCenterRelList', params);
+    }
+
+    saveUpdateLocationWorkCenterRel(params: LocationWorkCenterRelSaveUpdateRequestDTO) {
+        return this.doPut<LocationWorkCenterRelListResponseDTO>('ncGeneral/saveUpdateLocationWorkCenterRel', params);
+    }
+
+    deleteLocationWorkCenterRel(params: LocationWorkCenterRelDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ncGeneral/deleteLocationWorkCenterRel', params);
     }
 }
