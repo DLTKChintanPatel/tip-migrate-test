@@ -67,7 +67,13 @@ export class NcVoidListService {
               alignment: 'center',
               dataField: 'ncSupplier',
               caption: lang['SUPPLIER']
-          }
+          },
+          {
+                "id":	'ncVoidListGrid10',
+            alignment: 'center',
+            dataField: 'ncWhoResp',
+            caption: lang['ASSIGNED_TO']
+        }
       ];
         return columns;
     }
