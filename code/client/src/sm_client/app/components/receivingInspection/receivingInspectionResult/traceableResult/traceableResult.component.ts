@@ -681,7 +681,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":               "inspBy",
             "isDrilldown":             true,
-            "drilldownClickEvent":      this.drilldownInspectedBy,
+            "drilldownClickEvent":     this.drilldownInspectedBy.bind(this),
             "ngChangeEvent":            this.valueChanged.bind(this),
         }, {
             "id":                "dateInsp",
@@ -981,7 +981,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     openRITraceabilityModal() {
-        this.findFormLoaded.ritraceabilitymodal = true;
         this.riTraceabilityModal.loadComponent().then(element => {
             element.openRITraceabilityModal(false, this.domain);
         });
@@ -1587,7 +1586,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
         }
-        this.findFormLoaded.tipuidform = true;
         this.uidForm.loadComponent().then(element=>{
             element.openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
         })
@@ -1621,7 +1619,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     printLabel() {
-        this.findFormLoaded.rilabelmodal = true;
         let serialList = this.domain.originalRiTraceableResultList.map(entry => {
             return {
                 "serialNumber": entry.beginningSn,
@@ -1692,7 +1689,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "machine":      'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
-        this.findFormLoaded.tipspcpastresultsdetails = true;
 
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);

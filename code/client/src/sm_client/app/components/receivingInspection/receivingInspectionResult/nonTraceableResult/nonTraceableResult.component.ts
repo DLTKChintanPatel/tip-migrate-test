@@ -189,8 +189,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
-
-        this.findFormLoaded = {};
         
         this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
@@ -932,7 +930,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            this.findFormLoaded.riaudittrailmodal = true;
             this.riAuditTrail.loadComponent().then(element => {
                 element.openRiAuditTrailModal(params);
             })
@@ -958,7 +955,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         this.domain.riAssociatedSubTierSuppliersGridData[i].supplierName = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierName;
                     }
                 }
-                this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true
                 this.riAssociatedSubTierSuppliersListing.loadComponent().then(element => {
                     element.openRIAssociatedSubTierSuppliersListingModal();
                 })
@@ -1045,7 +1041,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     printLabel() {
-        this.findFormLoaded.rilabelmodal = true;
         this.riLabel.loadComponent().then(element => {
             element.openRiLabelModal();
         })
@@ -1500,7 +1495,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "machine":      'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
-        this.findFormLoaded.tipspcpastresultsdetails = true;
 
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);

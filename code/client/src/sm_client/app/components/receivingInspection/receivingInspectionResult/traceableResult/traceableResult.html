@@ -630,11 +630,11 @@
 
 <ri-traceability-modal [lang]="vari[0]" *ngIf="riTraceabilityModal.componentLoaded" (saveEvent)="riTraceabilitySaveEvent($event)"></ri-traceability-modal>
 <ri-audit-trail-modal *ngIf="riAuditTrailModal.componentLoaded"></ri-audit-trail-modal>
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-location-find-form [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<ri-label-modal></ri-label-modal>
+<tip-operation-find-form *ngIf="operationFindForm.componentLoaded" [lang]="vari[0]" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-location-find-form *ngIf="locationFindForm.componentLoaded" [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<ri-label-modal *ngIf="RiLabelModal.componentLoaded"></ri-label-modal>
 
-<tip-memo-text-find-form [lang]="vari[0]" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
+<tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" [lang]="vari[0]" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 <tip-uid-form
     [lang]="vari[0]"
     *ngIf="uidForm.componentLoaded"
