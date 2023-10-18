@@ -1760,7 +1760,6 @@ public class NonconformanceGeneralService extends BaseDAO {
                     (gFactoryCode.getAppliesToRi().equals("T") && gLocationCodes.getAppliesToRi().equals("T")))) {
                 response.setMessage("LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE");
             }
-//            rel.setBusinessUnit(userInfo.getBusinessUnit());
             rel.setOrigBusinessUnit(gFactoryCode.getBusinessUnit());
             rel.setWhoModified(userInfo.getLoginId());
             rel.setDateModified(dateUtils.getCurrentUTCDate());
@@ -1803,7 +1802,6 @@ public class NonconformanceGeneralService extends BaseDAO {
                 response.setMessage("PLEASE_ENTER_WORK_CENTER");
                 return response;
             }
-//            rel.setBusinessUnit(userInfo.getBusinessUnit());
             rel.setOrigBusinessUnit(gWorkCenter.getBusinessUnit());
             rel.setWhoModified(userInfo.getLoginId());
             rel.setDateModified(dateUtils.getCurrentUTCDate());

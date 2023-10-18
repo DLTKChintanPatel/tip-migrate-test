@@ -1313,7 +1313,7 @@ public class NonconformanceGeneralController {
     LocationFactoryRelListResponseDTO getLocationFactoryRelList(@RequestBody LocationCodeListRequestDTO req) {
         LocationFactoryRelListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationFactoryRelCode953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToFactoryCode953"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -1336,7 +1336,7 @@ public class NonconformanceGeneralController {
     LocationFactoryRelListResponseDTO saveUpdateLocationFactoryRel(@RequestBody LocationFactoryRelSaveUpdateRequestDTO req) {
         LocationFactoryRelListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationFactoryRelCode953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToFactoryCode953"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -1359,7 +1359,7 @@ public class NonconformanceGeneralController {
     BaseDTO deleteLocationFactoryRel(@RequestBody LocationFactoryRelDeleteRequestDTO req) {
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationFactoryRelCode953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToFactoryCode953"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = nonconformanceGeneralService.deleteLocationFactoryRel(req);
@@ -1380,20 +1380,20 @@ public class NonconformanceGeneralController {
     LocationWorkCenterRelListResponseDTO getLocationWorkCenterRelList(@RequestBody LocationCodeListRequestDTO req) {
         LocationWorkCenterRelListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationWorkCenterRel953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenter953"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = nonconformanceGeneralService.getLocationWorkCenterRelList(req);
                 }
-            }else{
+            } else {
                 throw new IllegalStateException("Unauthorized Access");
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             response = new LocationWorkCenterRelListResponseDTO();
-            logger.error(e.getMessage(), e);
+            logger.error(ex.getMessage(), ex);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
@@ -1403,7 +1403,7 @@ public class NonconformanceGeneralController {
     LocationWorkCenterRelListResponseDTO saveUpdateLocationWorkCenterRel(@RequestBody LocationWorkCenterRelSaveUpdateRequestDTO req) {
         LocationWorkCenterRelListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationWorkCenterRelCode953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenterCode953"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -1426,7 +1426,7 @@ public class NonconformanceGeneralController {
     BaseDTO deleteLocationWorkCenterRel(@RequestBody LocationWorkCenterRelDeleteRequestDTO req) {
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationWorkCenterRelCode953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenterCode953"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = nonconformanceGeneralService.deleteLocationWorkCenterRel(req);
