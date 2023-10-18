@@ -9,6 +9,7 @@ import { LocationCodeListResponseDTO } from 'src/sm_client/app/common/dataservic
     providedIn: 'root',
 })
 export class LocationToFactoryRelationQueryService {
+    
     constructor (public angularDataService: AngularDataService) {}
 
     listLocationCodes(params: LocationCodeListRequestDTO): Observable<LocationCodeListResponseDTO> {

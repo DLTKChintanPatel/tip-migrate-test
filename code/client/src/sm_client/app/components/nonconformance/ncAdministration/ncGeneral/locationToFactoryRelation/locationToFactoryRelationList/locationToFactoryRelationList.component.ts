@@ -18,7 +18,8 @@ export class LocationToFactoryRelationListComponent extends LocationToFactoryRel
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     gridInfo: CodeMaintenanceGridInfo<GLocationCodes> = {};
 
-    constructor(public locationToFactoryRelationListService: LocationToFactoryRelationListService, locationToFactoryRelationService: LocationToFactoryRelationService, locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
+    constructor(public locationToFactoryRelationListService: LocationToFactoryRelationListService, locationToFactoryRelationService: LocationToFactoryRelationService, 
+        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
         super('locationToFactoryRelationList', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService);
     }
 
@@ -34,8 +35,8 @@ export class LocationToFactoryRelationListComponent extends LocationToFactoryRel
     }
 
     ngAfterViewInit(): void {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GLocationCodes, DOMAIN_EVENT_TYPES>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GLocationCodes, DOMAIN_EVENT_TYPES>(this.gridInfo, this.angularDataService, 
+            this.domain, this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.locationToFactoryRelationListService.getLocationCodeListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }

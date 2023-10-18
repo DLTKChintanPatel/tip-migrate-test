@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { locationToFactoryRelationState } from "./locationToFactoryRelation.state";
 import { LocationToFactoryRelationComponent } from "./locationToFactoryRelation.component";
@@ -13,7 +12,6 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 
 @NgModule({
   imports: [
-    CommonModule,
     FormsModule,
     LocationToFactoryRelationQueryModule,
     LocationToFactoryRelationListModule,

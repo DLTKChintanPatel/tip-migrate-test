@@ -1,4 +1,5 @@
 import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
@@ -21,7 +22,8 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
     }
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     
-    constructor(public locationToFactoryRelationQueryService: LocationToFactoryRelationQueryService, locationToFactoryRelationService: LocationToFactoryRelationService, locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
+    constructor(public locationToFactoryRelationQueryService: LocationToFactoryRelationQueryService, locationToFactoryRelationService: LocationToFactoryRelationService, 
+        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
         super('locationToFactoryRelationQuery', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService);
     }
 
@@ -34,10 +36,11 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
         super.onDestroy();
     }
 
-    queryData() {
+    queryData(): void {
         let params: LocationCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "locateCode":  this.domain.queryData.locateCode ? this.domain.queryData.locateCode.toUpperCase() : "",
+            "locateCode":   this.domain.queryData.locateCode ? this.domain.queryData.locateCode.toUpperCase() : "",
+            "rStatus":      "A",
             "queryLbu":     this.domain.queryData.usingChildren
         };
         this.locationToFactoryRelationQueryService.listLocationCodes(params).subscribe(data => {
@@ -54,14 +57,14 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
         });
     }
 
-    openLocationFindForm() {
+    openLocationFindForm(): void {
         this.locationFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
     }
 
-    findFormOkClicked(selectedRows: LocationFindFormEvent) {
-        if (selectedRows && selectedRows[0]) {
+    locationFindFormOkClicked(selectedRows: LocationFindFormEvent): void {
+        if (lodash.size(selectedRows)) {
             this.domain.queryData.locateCode = selectedRows[0].locateCode;
         }
     }

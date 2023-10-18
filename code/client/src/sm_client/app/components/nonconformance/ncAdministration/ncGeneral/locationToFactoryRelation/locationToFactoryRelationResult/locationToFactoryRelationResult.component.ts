@@ -1,4 +1,5 @@
 import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
@@ -15,13 +16,12 @@ import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationFactoryRelSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelSaveUpdateRequestDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
+import dxDataGrid, { CellClickEvent, ColumnEditCellTemplateData, ContentReadyEvent, EditingStartEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
 import { LocationFactoryRelDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDeleteRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain/gLocationFactoryRel.model';
-import lodash from 'lodash';
 
 @Component({
     selector: 'location-to-factory-relation-result',
@@ -40,13 +40,14 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     relationDataEdited: boolean;
     insertMultiple: boolean;
     disableDeleteButton: boolean;
-    factoryCodeFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryCodeFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryCodeFindForm.componentSetter(element);
+        this.factoryFindForm.componentSetter(element);
     }
     @ViewChild("relationGrid") relationGrid: GridComponent;
 
-    constructor(public relationService: LocationToFactoryRelationResultService, locationToFactoryRelationService: LocationToFactoryRelationService, locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
+    constructor(public relationService: LocationToFactoryRelationResultService, locationToFactoryRelationService: LocationToFactoryRelationService, 
+        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
         super('locationToFactoryRelationResult', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService);
     }
 
@@ -57,8 +58,6 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         this.relationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
         this.relationGridData = [];
         this.selectedRelation = {};
-        this.relationNewRecord = false;
-        this.relationDataEdited = false;
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadRelationGridData();
@@ -70,14 +69,13 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     }
 
     ngAfterViewInit(): void {
-        this.relationGridHelper = new GridHelper(this.angularDataService, this.relationGridContainer, 
-            this.relationGridGenericName, this.relationGrid.getGridInstance());
+        this.relationGridHelper = new GridHelper(this.angularDataService, this.relationGridContainer, this.relationGridGenericName, this.relationGrid.getGridInstance());
         this.relationGridConfig = this.getRelationGridConfig();
         this.loadRelationGridData();
     }
 
     loadRelationGridData(): void {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode) {
+        if (this.domain.currentSelectedRecord?.locateCode) {
             let params: LocationCodeListRequestDTO = {
                 "locateCode":   this.domain.currentSelectedRecord.locateCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
@@ -102,18 +100,15 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
             "allowUpdating": true,
         };
 
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
+        let superOnContentReady: any = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e: ContentReadyEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
             $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
-            if (this.relationGridData.length > 0) {
-                let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && (!this.selectedRelationIndex || this.selectedRelationIndex < 0)) {
-                    $log.info("Selecting First Row");
+            if (lodash.size(this.relationGridData)) {
+                let keys: LocationFactoryRelDTO[] = e.component.getSelectedRowKeys();
+                if (!lodash.size(keys) && (!this.selectedRelationIndex || this.selectedRelationIndex < 0)) {
                     e.component.selectRowsByIndexes([0]);
-                    this.selectedRelationIndex = 0;
-                    this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
                 } else {
                     e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
@@ -121,42 +116,41 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
             e.component.endUpdate();
         };
 
-        gridConfig.onSelectionChanged = (e) => {
+        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
             $log.info('onSelectionChanged', e);
-            if (this.relationDataEdited == false) {
-                this.selectedRelationIndex = this.relationGridData.indexOf(e.selectedRowsData[0]);
-                this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
+            if (lodash.size(e.selectedRowsData)) {
+                if (!this.relationDataEdited) {
+                    this.selectedRelationIndex = this.relationGridData.indexOf(e.selectedRowsData[0]);
+                    this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
+                    this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
+                } else {
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                }
+                if (this.domain.isViewOnly() || (e.selectedRowsData[0].businessUnit != this.userData.businessUnit)) {
+                    this.disableDeleteButton = true;
+                    e.component.columnOption("factoryCode", "allowEditing", false);
+                } else {
+                    this.disableDeleteButton = false;
+                    e.component.columnOption("factoryCode", "allowEditing", true);
+                    e.component.columnOption("factoryCode", "cssClass", '');
+                }
             } else {
-                e.component.selectRowsByIndexes([this.selectedRelationIndex]);
-            }
-            if (this.domain.isViewOnly() || (e.selectedRowsData.length > 0 && e.selectedRowsData[0].businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
-            } else {
-                this.disableDeleteButton = false;
+                e.component.columnOption("factoryCode", "allowEditing", false);
             }
         };
         
-        gridConfig.onCellClick = (e) => {
-            if (this.domain.isViewOnly() || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
-                this.disableDeleteButton = true;
-                e.component.columnOption("factoryCode", "allowEditing", false);
-            } else {
-                this.disableDeleteButton = false;
-                e.component.columnOption("factoryCode", "allowEditing", true);
-            }
-            if (this.relationDataEdited == false) {
-                if (e.data) {
-                    this.selectedRelationIndex = this.relationGridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
-                }
-                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
+        gridConfig.onCellClick = (e: CellClickEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
+            if (!this.relationDataEdited && e.data) {
+                this.selectedRelationIndex = this.relationGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes([this.selectedRelationIndex]);
             }
         };
 
-        gridConfig.onEditingStart = (e) => {
+        gridConfig.onEditingStart = (e: EditingStartEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
             $log.info('onEditingStart', e);
-            let index = this.relationGridData.indexOf(e.data);
-            if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
+            let index: number = this.relationGridData.indexOf(e.data);
+            if (this.relationDataEdited && index != this.selectedRelationIndex) {
                 e.cancel = true;
             }
         };
@@ -174,7 +168,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     openGridFactoryFindForm(index: number): void {
         this.insertMultiple = false;
         if (!this.relationDataEdited || this.relationGridData[index] == this.selectedRelation) {
-            this.factoryCodeFindForm.loadComponent().then(element => {
+            this.factoryFindForm.loadComponent().then(element => {
                 element.showFindForm(null, this.insertMultiple);
             });
         }
@@ -182,15 +176,14 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
     insertMultipleRelation(): void {
         this.insertMultiple = true;
-        this.factoryCodeFindForm.loadComponent().then(element => {
+        this.factoryFindForm.loadComponent().then(element => {
             element.showFindForm(null, this.insertMultiple);
         });
     }
 
     factoryFindFormGridClickOK(selectedRows: FactoryFindFormEvent): void {
         if (this.insertMultiple) {
-            if (selectedRows && selectedRows.length > 0) {
-                // let exist = selectedRows.some(item => this.relationGridData.some(item2 => item2.factoryCode == item.factoryCode));
+            if (lodash.size(selectedRows)) {
                 let duplicateList: string[] = [];
                 let relListToSave: GLocationFactoryRel[] = [];
                 selectedRows.forEach(gfactoryCode => {
@@ -207,20 +200,20 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                     }
                 })
                 if (lodash.size(duplicateList)) {
-                    let warningMessage: string = this.getVariMessage(this.vari[0].DUPLICATE_FACTORY_EXIST);
-                    warningMessage = warningMessage.replace("%1%", duplicateList.join());
+                    let warningMessage: string = this.getVariMessage("DUPLICATE_FACTORY_CODES_ARE_NOT_ADDED");
+                    warningMessage = warningMessage.replace("%1%", duplicateList.join(", "));
                     this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.saveRelationChanges(relListToSave);
             }
         } else {
-            if (selectedRows && selectedRows[0] && selectedRows[0].factoryCode) {
+            if (lodash.size(selectedRows)) {
                 this.selectedRelation.factoryCode = selectedRows[0].factoryCode;
                 this.selectedRelation.factoryDesc = selectedRows[0].factoryDesc;
                 this.selectedRelation.businessUnit = this.userData.businessUnit;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
-                // this.selectedRelation.whoModified = this.userData.loginId;
-                // this.selectedRelation.dateModified = dateToFrmtDate(new Date());
+                this.selectedRelation.whoModified = this.userData.loginId;
+                this.selectedRelation.dateModified = dateToFrmtDate(new Date());
                 this.relationDataEdited = true;
             }
         }
@@ -232,14 +225,13 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         let newRelation: LocationFactoryRelDTO = {
             "locateCode":       this.domain.currentSelectedRecord.locateCode,
             "businessUnit":     this.userData.businessUnit,
-            "origBusinessUnit": null,
-            // "whoModified":      this.userData.loginId,
-            // "dateModified":     dateToFrmtDate(new Date()),
+            "whoModified":      this.userData.loginId,
+            "dateModified":     dateToFrmtDate(new Date()),
         };
         this.relationGridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.relationGridData.length - 1;
-        let dataGrid = this.relationGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.relationGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
         this.openGridFactoryFindForm(this.selectedRelationIndex);
     }
@@ -247,10 +239,10 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     cancelRelationChanges(): void {
         if (this.relationNewRecord) {
             this.relationGridData.splice(this.relationGridData.length - 1, 1);
-            if (this.relationGridData.length > 0) {
+            if (lodash.size(this.relationGridData)) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
-                let dataGrid = this.relationGrid.getGridInstance();
+                let dataGrid: dxDataGrid = this.relationGrid.getGridInstance();
                 dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
             }
         } else {
@@ -265,7 +257,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         if (isNullOrEmptyString(this.selectedRelation.factoryCode)) {
             this.showMessageBox("ENTER_VALID_FACTORY_CODE", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.relationGridData.map(rel => rel.factoryCode).indexOf(this.selectedRelation.factoryCode) != 
-                    this.relationGridData.map(rel => rel.factoryCode).lastIndexOf(this.selectedRelation.factoryCode)) {
+                   this.relationGridData.map(rel => rel.factoryCode).lastIndexOf(this.selectedRelation.factoryCode)) {
             this.showMessageBox("DUPLICATE_LOCATION_TO_FACTORY_REL_EXIST", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.saveRelationChanges([this.selectedRelation]);
@@ -276,13 +268,16 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     saveRelationChanges(relList: GLocationFactoryRel[]) : void {
         let params: LocationFactoryRelSaveUpdateRequestDTO = {
             "locateCode":             this.domain.currentSelectedRecord.locateCode,
-            "locationFactoryRelList": relList
+            "locationFactoryRelList": relList,
+            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
+                                      this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.relationGridData = data.locationFactoryRelList;
+                this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
                 this.relationNewRecord = false;
                 this.relationDataEdited = false;
             }
@@ -299,7 +294,9 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
     deleteRelation(): void {
         let params: LocationFactoryRelDeleteRequestDTO = {
-            "locationFactoryRel": this.selectedRelation
+            "locationFactoryRel": this.selectedRelation,
+            "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? 
+                                  this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -311,15 +308,15 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     }
 
     removeFromRelationGrid(): void {
-        if (this.relationGridData && this.relationGridData.length > 0) {
-            let index = this.relationGridData.indexOf(this.selectedRelation);
+        if (lodash.size(this.relationGridData)) {
+            let index: number = this.relationGridData.indexOf(this.selectedRelation);
             if (index != -1) {
                 this.relationGridData.splice(index, 1);
-                if (this.relationGridData.length > 0) {
+                if (lodash.size(this.relationGridData)) {
                     if (this.relationGridData.length == index) {
                         this.selectedRelationIndex--;
                     }
-                    let dataGrid = this.relationGrid.getGridInstance();
+                    let dataGrid: dxDataGrid = this.relationGrid.getGridInstance();
                     dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
                     this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
                 } else {
@@ -331,21 +328,21 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     }
 
     onFactoryValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        options.data.factoryCode = e.value ? e.value.toUpperCase() : "";
+        options.data.factoryCode = lodash.toUpper(e.value);
         this.relationDataEdited = true;
     }
 
-    disabledCreateRelation() {
+    disabledCreateRelation(): boolean {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
             || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
-    disabledDeleteRelation() {
+    disabledDeleteRelation(): boolean {
         return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
             || this.disableDeleteButton || (this.userData.businessUnit != this.selectedRelation?.businessUnit);
     }
 
-    disableSaveRelation() {
+    disableSaveRelation(): boolean {
         return !this.relationDataEdited || this.domain.isViewOnly();
     }
 

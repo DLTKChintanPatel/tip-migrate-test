@@ -71,14 +71,14 @@ export class LocationToFactoryRelationResultService {
     }
 
     getRelationRecordList(params: LocationCodeListRequestDTO): Observable<LocationFactoryRelListResponseDTO> {
-        return this.angularDataService.listLocationCodes(params).pipe(map(response => response.body));
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: LocationFactoryRelSaveUpdateRequestDTO): Observable<LocationFactoryRelListResponseDTO> {
-        return this.angularDataService.listLocationCodes(params).pipe(map(response => response.body));
+        return this.angularDataService.saveUpdateLocationFactoryRel(params).pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: LocationFactoryRelDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.listLocationCodes(params).pipe(map(response => response.body));
+        return this.angularDataService.deleteLocationFactoryRel(params).pipe(map(response => response.body));
     }
 }

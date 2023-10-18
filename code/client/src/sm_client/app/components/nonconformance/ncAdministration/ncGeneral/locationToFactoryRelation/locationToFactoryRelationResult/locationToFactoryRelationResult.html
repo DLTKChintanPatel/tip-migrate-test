@@ -30,7 +30,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid 
+            <tip-grid #relationGrid
                 [gridContainer]="relationGridContainer"
                 [gridConfig]="relationGridConfig"
                 [results]="relationGridData" 
@@ -59,7 +59,10 @@
 <ng-template #factoryCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="selectedRelation.shortDesc" [maxLength]="30" (onValueChanged)="onFactoryValueChanged($event)">
+            [value]="options.data.factoryCode" 
+            [maxLength]="10" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}" 
+            (onValueChanged)="onFactoryValueChanged($event, options)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" 
             class="fa fa-ellipsis-v pull-right form-control-feedback" 
@@ -69,6 +72,6 @@
     </div>
 </ng-template>
 
-<tip-factory-find-form
+<tip-factory-find-form *ngIf="factoryFindForm.componentLoaded"
     [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)">
 </tip-factory-find-form>

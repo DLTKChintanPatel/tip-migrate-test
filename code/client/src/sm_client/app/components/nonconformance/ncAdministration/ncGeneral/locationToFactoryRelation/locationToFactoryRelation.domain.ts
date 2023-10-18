@@ -32,7 +32,7 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
     constructor() {
         super();
         this.buIndependent = false;
-        this.menuAccessKey = 'MDfrmLocationFactoryRelCode953';
+        this.menuAccessKey = 'MDfrmLocationToFactoryCode953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.locationtofactoryrelation", "FACTORY_CODE_RELATION", "result");
         this.clear();
     }

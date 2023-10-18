@@ -4,7 +4,9 @@ import { LocationToFactoryRelationDomain } from "./locationToFactoryRelation.dom
 import { LocationToFactoryRelationService } from "./locationToFactoryRelation.service";
 
 export class LocationToFactoryRelationCommonController extends BaseComponentController {
-    constructor(public name: string, public domain: LocationToFactoryRelationDomain, public locationToFactoryRelationService: LocationToFactoryRelationService,  public tipSharedService: TipSharedService) {
+    
+    constructor(public name: string, public domain: LocationToFactoryRelationDomain, public locationToFactoryRelationService: LocationToFactoryRelationService, 
+        public tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
