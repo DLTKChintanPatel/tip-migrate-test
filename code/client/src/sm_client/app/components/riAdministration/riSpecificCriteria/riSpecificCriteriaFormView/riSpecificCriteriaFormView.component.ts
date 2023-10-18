@@ -439,6 +439,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             }
             setTimeout(() => {
                 self.dataLoading = false;
+                this.calculateToleranceFieldValues();
             }, 300);
         }
     }

@@ -433,6 +433,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.readOnly = false;
                 }
             }
+            this.calculateToleranceFieldValues();
         }
     }
 

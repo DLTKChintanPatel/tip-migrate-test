@@ -75,7 +75,8 @@ export class SpcPastResultsListService {
 				"id":	'spcPastResultsListGrid10',
                 "alignment": 'center',
                 "dataField": 'sessionDate',
-                "dataType":  'date',
+                "dataType":  "datetime",
+                "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang["DATE_OF_SESSION"]
             },
             {

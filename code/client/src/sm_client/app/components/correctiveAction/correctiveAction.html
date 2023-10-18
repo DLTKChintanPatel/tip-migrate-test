@@ -80,7 +80,7 @@
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button id='correctiveActionButton14' class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToModule()"
-                *ngIf="domain.allowPreviousModule">{{vari[0].DONE}}</button>
+                *ngIf="domain.allowPreviousModule" [disabled]="domain.getIsCaUpdating() || domain.getIsCaCreating()">{{vari[0].DONE}}</button>
             <button id='correctiveActionButton15' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignCaPrompt()"
                 [disabled]="!canReassign() || !domain.relatedCaTypeAllowsEdit"
                 *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
@@ -94,7 +94,7 @@
                 [disabled]="!isProcessEnabled() || !domain.relatedCaTypeAllowsEdit"
                 *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
             <button id='correctiveActionButton19' class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToParent()"
-                *ngIf="domain.getCaReturnState()">{{vari[0].DONE}}</button>
+                *ngIf="domain.getCaReturnState()" [disabled]="domain.getIsCaUpdating() || domain.getIsCaCreating()">{{vari[0].DONE}}</button>
         </div>
     </div>
 

@@ -342,7 +342,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             },
             {
                 "id":             "ndate",
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
