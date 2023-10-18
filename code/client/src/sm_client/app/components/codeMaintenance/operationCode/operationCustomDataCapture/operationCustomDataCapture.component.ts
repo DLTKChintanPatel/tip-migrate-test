@@ -86,6 +86,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     pieceLevelElementsGridCanEdit: boolean;
     pieceLevelElementsConfigGenericName: string;
     pieceLevelElementsGridConfig: any;
+    submitData: {invItemNumber: string};
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     sortableOptionsCustomDataCaptureView: TipUiSortableOptions;
@@ -773,6 +774,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.mruCapable = false;
         this.radioGroupOptions = "";
         this.dropDownOptions = "";
+        this.submitData = { invItemNumber: '' };
         this.elementTypes = [
             { "id": 'input', "name": this.vari[0].TEXT_FIELD },
             { "id": 'textarea', "name": this.vari[0].TEXT_BOX },
