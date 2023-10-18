@@ -246,10 +246,12 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='nonconformanceHTMLEditor1' 
-                            #documentReversalCommentsContainer
-                            [(value)]="documentReversalCommentModel"
-                        ></dx-html-editor>
+                        <div [ngStyle]="{'border-color' : '#f44336', 'border-style' : 'solid', 'border-width' : '1px', 'border-radius' : '3px'}">
+                            <dx-html-editor id='nonconformanceHTMLEditor1' 
+                                #documentReversalCommentsContainer
+                                [(value)]="documentReversalCommentModel"
+                            ></dx-html-editor>
+                        </div>
                     </div>
                     
                 </div>
