@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiLotCertificationLetterReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SerialDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
@@ -439,6 +440,14 @@ public class TimeZoneConvertService {
         String [] fields = {"opDate"};
         for(WorkOrderTravelerTransactionSequencesDTO transaction : transactionList) {
             dateUtils.convertToBuTimeZoneForObject(transaction, fields, timeZoneId);
+        }
+    }
+
+    public void convertTimeZoneForSfeClock(List<SfeClockSubDTO> sfeClockSubDTO)  throws Exception{
+        String timeZoneId = getBusinessUnitTimeZoneID();
+        String [] fields = {"clockInOutTime"};
+        for(SfeClockSubDTO sfeClock : sfeClockSubDTO) {
+            dateUtils.convertToBuTimeZoneForObject(sfeClock, fields, timeZoneId);
         }
     }
 

@@ -2759,6 +2759,7 @@ public class WorkOrderService {
 
             if(request.isIncludeTimeCharges()) {
                 List<SfeClockSubDTO> sfeClockList = sfeClockDAO.getSfeClockData(workOrder, businessUnit, detailReport.getStepOrder(), detailReport.getStepOrderSub());
+                timeZoneConvertService.convertTimeZoneForSfeClock(sfeClockList);
                 detailReport.setSfeClockData( sfeClockList );
             }
 

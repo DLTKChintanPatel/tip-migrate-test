@@ -2,6 +2,11 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,6 +23,8 @@ public class GHostTrans extends DomainBase {
     private BigDecimal qtyRejected;
     private BigDecimal qtyScrap;
     private BigDecimal qtyMrb;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCompleted;
     private String location;
     private String transtat;
@@ -67,6 +74,8 @@ public class GHostTrans extends DomainBase {
     private String locationScrap;
     private String locationDit;
     private String holdStatus;//Added in issue 31427.
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;//Added in issue 31427.
     private String mfgCageCode;
     private String inspOrigin;
