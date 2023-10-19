@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
-import com.tiptech.tipqadatamodel.domain.CaApprReport;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
@@ -74,6 +73,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.dto.CaApprReportDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -568,10 +568,10 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(caFollowData);
 
         //CA Approval Data        
-        List<CaApprReport> approvalRows = new ArrayList<>();
+        List<CaApprReportDTO> approvalRows = new ArrayList<>();
         fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
         if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalRows) || approvalRows.size() == 0)) {
-            CaApprReport showBlankAppr = new CaApprReport();
+            CaApprReportDTO showBlankAppr = new CaApprReportDTO();
             approvalRows.add(showBlankAppr);
         }
         for( CaAppr appr: approvalRows) {
@@ -1301,7 +1301,7 @@ public class CorrectiveActionReportService {
     }
 
 
-    private void fillApprovalData(Session session, List<CaApprReport> response, Correct caRecord,
+    private void fillApprovalData(Session session, List<CaApprReportDTO> response, Correct caRecord,
                                               AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
 
         List<CaAppr> caApprovals = correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit());
@@ -1317,7 +1317,7 @@ public class CorrectiveActionReportService {
             }
         }
         for(CaAppr caApproval: caApprovals) {
-            CaApprReport approvalReport = new CaApprReport();
+            CaApprReportDTO approvalReport = new CaApprReportDTO();
             BeanUtils.copyProperties(caApproval, approvalReport);
             Long approvalMtsn = correctHistApprovalMtsnMap.get(approvalReport.getRevision());
             Long attachGrpAppr = correctHistAttachGrpApprMap.get(approvalReport.getRevision());

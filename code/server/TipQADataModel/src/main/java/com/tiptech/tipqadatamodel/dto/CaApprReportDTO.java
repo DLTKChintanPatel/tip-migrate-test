@@ -1,12 +1,14 @@
-package com.tiptech.tipqadatamodel.domain;
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaAppr;
 
 import java.util.List;
 
-public class CaApprReport extends CaAppr {
+public class CaApprReportDTO extends CaAppr {
     private List<String> caApprovalAttachments;
     private String caApprovalText;
 
-    public CaApprReport() {
+    public CaApprReportDTO() {
         super();
     }
 
