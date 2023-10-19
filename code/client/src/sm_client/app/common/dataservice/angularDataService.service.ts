@@ -2904,6 +2904,7 @@ import { LocationFactoryRelSaveUpdateRequestDTO } from './dto/locationFactoryRel
 import { LocationWorkCenterRelDeleteRequestDTO } from './dto/locationWorkCenterRelDeleteRequestDTO.model';
 import { LocationWorkCenterRelListResponseDTO } from './dto/locationWorkCenterRelListResponseDTO.model';
 import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCenterRelSaveUpdateRequestDTO.model';
+import { FindFormWorkCenterRequestDTO } from './dto/findFormWorkCenterRequestDTO.model';
 import { FindFormFactoryCodeRequestDTO } from './dto/findFormFactoryCodeRequestDTO.model';
 
 const HTTP = new WeakMap();
@@ -4421,7 +4422,7 @@ export class AngularDataService {
         return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params).pipe(map(response => response.body));
     }
 
-    findWorkCenterListFindForm(params: WorkCenterListRequestDTO) {
+    findWorkCenterListFindForm(params: FindFormWorkCenterRequestDTO) {
         return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params).pipe(map(response => response.body));
     }
 
