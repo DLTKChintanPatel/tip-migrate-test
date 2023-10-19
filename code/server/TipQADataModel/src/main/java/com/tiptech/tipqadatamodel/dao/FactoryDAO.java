@@ -7,8 +7,10 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GLocationFactoryRel;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,6 +20,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -80,35 +86,48 @@ public class FactoryDAO extends BaseDAO {
     
     @Transactional
     public List<GFactoryCode> getFactoryCodesPerModule(List<String> businessUnits, FindFormFactoryCodeRequestDTO req) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        List<OrderCondition> orders = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GFactoryCode> criteria = builder.createQuery(GFactoryCode.class);
+        Root<GFactoryCode> root = criteria.from(GFactoryCode.class);
+        Root<GLocationFactoryRel> subRoot = criteria.from(GLocationFactoryRel.class);
 
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-
-        if(!StringHelper.isNullorEmpty(req.getModuleType())){
-            conditions.add(new QueryCondition(ConditionType.EQ, StringHelper.formatAppliesTo(req.getModuleType()), "T"));
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        if (!StringHelper.isNullorEmpty(req.getModuleType())) {
+            predicates.add(builder.equal(root.get(StringHelper.formatAppliesTo(req.getModuleType())), "T"));
         }
 
-        if(!StringHelper.isNullorEmpty(req.getDescription())){
-            if(req.getDescription().contains("%") || req.getDescription().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "factoryDesc", req.getDescription()));
-            } else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "factoryDesc", req.getDescription()));
+        if (!StringHelper.isNullorEmpty(req.getDescription())) {
+            if (req.getDescription().contains("%") || req.getDescription().contains("_")){
+                predicates.add(builder.like(root.get("factoryDesc"), req.getDescription()));
+            } else {
+                predicates.add(builder.equal(root.get("factoryDesc"), req.getDescription()));
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
-            if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "factoryCode", req.getFactoryCode()));
-            }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", req.getFactoryCode()));
+        if (!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            if (req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")) {
+                predicates.add(builder.like(root.get("factoryCode"), req.getFactoryCode()));
+            } else {
+                predicates.add(builder.equal(root.get("factoryCode"), req.getFactoryCode()));
             }
         }
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "factoryCode"));
 
-        return queryList(GFactoryCode.class, conditions, orders);
+
+        if (!StringHelper.isNullorEmpty(req.getLocateCode())) {
+            predicates.add(builder.equal(root.get("factoryCode"), subRoot.get("factoryCode")));
+            predicates.add(builder.equal(subRoot.get("locateCode"), req.getLocateCode()));
+        }
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("factoryCode")))
+                .distinct(true);
+
+        List<GFactoryCode> resultList = session.createQuery(criteria).getResultList();
+        return resultList;
     }
 
     @Transactional

@@ -14,6 +14,7 @@ public class FindFormFactoryCodeRequestDTO extends BaseRequestDTO {
     private String description;
     private String factoryCode;
     private String moduleType;
+    private String locateCode;
 
     public String getDescription() {
         return description;
@@ -37,6 +38,14 @@ public class FindFormFactoryCodeRequestDTO extends BaseRequestDTO {
 
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
+    }
+
+    public String getLocateCode() {
+        return locateCode;
+    }
+
+    public void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
     }
 
     @Override
