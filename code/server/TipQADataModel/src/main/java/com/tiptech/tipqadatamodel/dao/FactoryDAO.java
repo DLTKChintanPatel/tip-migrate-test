@@ -95,6 +95,7 @@ public class FactoryDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
         predicates.add(builder.equal(root.get("RStatus"), "A"));
+
         if (!StringHelper.isNullorEmpty(req.getModuleType())) {
             predicates.add(builder.equal(root.get(StringHelper.formatAppliesTo(req.getModuleType())), "T"));
         }
@@ -115,9 +116,9 @@ public class FactoryDAO extends BaseDAO {
             }
         }
 
-
         if (!StringHelper.isNullorEmpty(req.getLocateCode())) {
             predicates.add(builder.equal(root.get("factoryCode"), subRoot.get("factoryCode")));
+            predicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
             predicates.add(builder.equal(subRoot.get("locateCode"), req.getLocateCode()));
         }
 
