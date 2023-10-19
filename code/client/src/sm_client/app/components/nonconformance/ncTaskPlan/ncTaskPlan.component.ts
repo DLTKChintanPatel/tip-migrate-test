@@ -211,7 +211,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         // this.ncPwAdmin.allowTaskEditOutOfSeq = 'F'
         //TEST DATA
         this.ncRecord = this.ncDomainData.ncRecord;
-        if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
+        if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
         }
         if (this.ncPwAdmin.allowTaskPlanSequence == "F" || this.recordIsViewOnly) {
@@ -1608,7 +1608,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     openPersonApprovalGroupModal(rowIndex: number) {
-        if (this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T') {
+        if (this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData == 'T') {
             let datagrid = this.ncTaskPlanGrid.getGridInstance();
             let key = datagrid.getKeyByRowIndex(rowIndex);
             this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
