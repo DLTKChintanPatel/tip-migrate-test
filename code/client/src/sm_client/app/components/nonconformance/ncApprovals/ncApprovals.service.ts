@@ -79,6 +79,8 @@ export class NcApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
+                "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["TRANSACTION_COMPLETED"]
             },
             {
@@ -135,7 +137,8 @@ export class NcApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_MODIFIED"]
             },
             {

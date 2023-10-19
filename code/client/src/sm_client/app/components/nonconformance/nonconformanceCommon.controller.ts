@@ -257,15 +257,15 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isDoneButtonClicked = false;
     }
 
-    getPwAdmin(): void {
+    getPwAdmin(): Promise<boolean> {
         if (this.objectIsEmpty(this.domain.getPwAdmin())) {
             let params: pwAdminRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.nonconformanceService.getNcPwAdmin(params)
-                .subscribe(data => {
+            return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
+                .then(data => {
                     $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -273,6 +273,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         this.domain.setPwAdmin(data.ncPwAdmin);
                         this.getCAPwAdmin();
                     }
+                    return true;
                 });
         }
     }

@@ -182,6 +182,7 @@ implements OnInit, AfterViewInit, OnDestroy {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.export.enabled = false;
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

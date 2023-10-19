@@ -32,7 +32,7 @@ import { SimpleCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
 import { getSnFromNumber, stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { CorrectiveActionVerifyRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionVerifyRequestDTO.model";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
 import { CaLinkedDocumentInsertRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentInsertRequestDTO.model";
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
@@ -875,7 +875,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             },
             {
                 "id":             "ndate",
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -2001,7 +2001,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 return Promise.all([promise1, promise2, promise3]).then(() => {
                     let ncLineList = lodash.cloneDeep(this.ncData.nclines);
                     for (let i = 0; i < ncLineList.length; i++) {
-                        ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+                        ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                         if (ncLineList[i].ncDesc) {
                             ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                         }
@@ -3788,6 +3788,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else {
             this.ncLineItem.dispPn = selectedRow[0].partNumber;
         }
+        this.dataModified();
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
@@ -4156,7 +4157,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getCurrentDate(): string {
-        return dateToFrmtDate(new Date());
+        return dateToFrmtDateDetailed(new Date());
     }
 
     getPopup75SerialNumGridColumns(lang: Map<string, string>): TipGridColumn[] {

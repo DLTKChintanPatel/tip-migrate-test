@@ -314,7 +314,8 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_MODIFIED"]
             },
             {
@@ -464,7 +465,8 @@ export class NcDispositionService {
             }, {
                 "alignment":    "center",
                 "allowEditing": false,
-                "dataType":     'date',
+                "dataType":     'datetime',
+                "format":       'MM/dd/yyyy hh:mm:ss a',
                 "caption":      lang["DATE_COMPLETED"],
                 "dataField":    'dateActionCompleted'
             }, {
@@ -475,7 +477,8 @@ export class NcDispositionService {
             }, {
                 "alignment":    "center",
                 "allowEditing": false,
-                "dataType":     'date',
+                "dataType":     'datetime',
+                "format":       'MM/dd/yyyy hh:mm:ss a',
                 "caption":      lang["DATE_INSPECTED"],
                 "dataField":    'dateInspected'
             }
@@ -519,7 +522,8 @@ export class NcDispositionService {
             }, {
                 "alignment":    "center",
                 "allowEditing": false,
-                "dataType":     'date',
+                "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":      lang["DATE_COMPLETED"],
                 "dataField":    'dateActionCompleted'
             }, {
@@ -530,7 +534,8 @@ export class NcDispositionService {
             }, {
                 "alignment":    "center",
                 "allowEditing": false,
-                "dataType":     'date',
+                "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":      lang["DATE_INSPECTED"],
                 "dataField":    'dateInspected'
             }, {
@@ -541,7 +546,8 @@ export class NcDispositionService {
             }, {
                 "alignment":    "center",
                 "allowEditing": false,
-                "dataType":     'date',
+                "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":      lang["DATE_MODIFIED"],
                 "dataField":    'dateModified'
             }

@@ -113,7 +113,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     caReturnState: string;
     relatedCaTypeAllowsEdit: any;
 	sName?: string;
-	pwadminLoaded: any;
+	pwadminLoaded: Promise<any>;
 	isCAFromAM: boolean;
     showDetailed: boolean;
     qfQuery: any;

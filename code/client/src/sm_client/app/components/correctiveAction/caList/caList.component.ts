@@ -170,11 +170,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     ngAfterViewInit(): void {
         this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, this.caListConfigGenericName, this.caListGrid.getGridInstance());
         if (this.vari) {
-            this.caListGridConfig = this.getListGridConfig(this.vari);
+            this.domain.pwadminLoaded.then(()=>{
+                this.caListGridConfig = this.getListGridConfig(this.vari);
+            });
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.angularDataService.returnLanguage();
-                this.caListGridConfig = this.getListGridConfig(this.vari);
+                this.domain.pwadminLoaded.then(()=>{
+                    this.caListGridConfig = this.getListGridConfig(this.vari);
+                });
             });
         }
 

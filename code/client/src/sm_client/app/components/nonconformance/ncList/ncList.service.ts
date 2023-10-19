@@ -162,7 +162,8 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateClosed',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["NC_DATE_CLOSED"]
             },
             {
@@ -193,7 +194,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCheckedOut',
-                "dataType":  'date',
+                "dataType":  "datetime",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_CHECKED_OUT"],
                 "visible":   false,
@@ -208,7 +209,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCheckedIn',
-                "dataType":  'date',
+                "dataType":  "datetime",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_CHECKED_IN"],
                 "visible":   false,
@@ -223,7 +224,7 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateReleased',
-                "dataType":  'date',
+                "dataType":  "datetime",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_RELEASED"],
                 "visible":   false,
@@ -396,7 +397,8 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_NEXT_ESC_DUE"]
             },
             {
@@ -414,31 +416,36 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCca',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_NC_CCA"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDatePre',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_NC_PRE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateDis',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_DISPOSITIONED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateAppr',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_APPROVED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_MODIFIED"]
             },
             {

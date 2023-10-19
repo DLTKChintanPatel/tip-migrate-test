@@ -353,6 +353,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                         item.recalcCalStatusDate = frmtDateToDate(item.recalcCalStatusDate);
                         item.pmDueDate = frmtDateToDate(item.pmDueDate);
                     }
+                    this.updatePivotDataSource();
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.domain.headerToolNum = "";
