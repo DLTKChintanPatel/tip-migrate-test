@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
+import { FindFormFactoryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormFactoryCodeRequestDTO.model';
 
 @Component({
   selector: 'tip-factory-find-form',
@@ -29,6 +30,8 @@ export class FactoryFindFormComponent implements OnInit {
     
     moduleType?: string;
     isOKDisabled: boolean;
+    locateCode: string;
+    
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -110,11 +113,12 @@ export class FactoryFindFormComponent implements OnInit {
     findFactoryCodes() {
         // Add query method here
         this.gridInfo.gridData = [];
-        let params = {
+        let params: FindFormFactoryCodeRequestDTO = {
             "factoryCode":  this.findFormData.factoryCode,
             "description":  this.findFormData.description,
             "moduleType":   this.moduleType,
             "businessUnit": this.userData.businessUnit,
+            "locateCode":   this.locateCode,
         };
         this.angularDataService.getFactoryList( params ).subscribe( data =>{
             if ( data?.message ) {
@@ -145,11 +149,12 @@ export class FactoryFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(type?: string, multiSelect?: boolean) {
+    showFindForm(type?: string, multiSelect?: boolean, locateCode?: string) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;
+        this.locateCode = locateCode;
     }
 
     isOkDisable() {

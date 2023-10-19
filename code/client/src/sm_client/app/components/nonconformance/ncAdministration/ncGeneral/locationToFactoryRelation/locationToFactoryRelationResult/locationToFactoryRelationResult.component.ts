@@ -276,7 +276,8 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+            } 
+            if (isNullOrEmptyString(data.message) || data.message == "LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE") {
                 this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
                 this.relationNewRecord = false;
                 this.relationDataEdited = false;

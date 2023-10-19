@@ -5911,7 +5911,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openFactoryFindForm(): void {
         this.factoryFindForm.loadComponent().then(element => {
-            element.showFindForm("NC", false);
+            element.showFindForm("NC", false, this.ncRecord.ncLocation);
         });
     }
 
