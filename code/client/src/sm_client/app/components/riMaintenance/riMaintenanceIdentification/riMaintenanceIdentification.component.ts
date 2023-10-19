@@ -33,9 +33,12 @@ import { PartCriticalityFindFormComponent } from '../../common/findFormAngular/p
 import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
+import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -1738,6 +1741,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "ngClickEvent":        this.openFactoryFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "helpdoc_key":             "FACTORY_CODE"
             },
             {
@@ -1772,6 +1776,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "maxlength":               60,
                 "bindValue":               "location",
                 "ngChangeEvent":      this.valueChanged.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -2452,17 +2457,16 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     openFactoryFindForm() {
         this.findFormLoaded.factory = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.factoryFindForm.loadComponent().then(element => {
-                element.showFindForm();
-            })
-          
-        }, 0);
+        let useLocatioToFactoryRel: boolean = this.domain.riSetup.useLocationFactoryRel == 'T'
+        this.factoryFindForm.loadComponent().then(element => {
+            element.showFindForm("RI", false, useLocatioToFactoryRel ? this.domain.modifiedRiIdentRec.riRecord.location : null);
+        });
     }
+
     factoryFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].factoryCode) {
             this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
-            this.valueChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
        ;
     }
@@ -2470,7 +2474,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     openProgramFindForm() {
         this.findFormLoaded.program = true;
         let params = {};
-        let riRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+        let riRecord: RiRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
 
         if (!isNullOrEmpty(riRecord)) {
             params = {
@@ -2535,9 +2539,38 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     locationFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].locateCode) {
             this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
-            this.valueChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
         
+    }
+
+    locationCodeOrFactoryCodeChanged(){
+        let self = this;
+        if(self.domain.riSetup.useLocationFactoryRel && self.domain.riSetup.useLocationFactoryRel=='T'){
+            if(!isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.factoryCode) && !isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.location)){
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     self.domain.modifiedRiIdentRec.riRecord.location,
+                    appliesToRi:    'T',
+                    businessUnit:   self.userData.businessUnit,
+                    queryLbu:       false,
+                }
+                self.riMaintenanceIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = self.getVariMessage(data.message);
+                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.modifiedRiIdentRec.riRecord.factoryCode);
+                        if(!isMatchFound){
+                            self.domain.modifiedRiIdentRec.riRecord.factoryCode = "";
+                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            }
+        }
+        this.valueChanged();
     }
 
     openWorkOrderFindForm() {
