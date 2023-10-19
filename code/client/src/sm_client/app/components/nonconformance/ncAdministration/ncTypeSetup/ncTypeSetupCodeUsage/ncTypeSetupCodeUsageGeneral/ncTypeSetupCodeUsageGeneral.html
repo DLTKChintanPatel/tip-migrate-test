@@ -20,6 +20,22 @@
                                 <label>{{vari[0].USE_FACTORY_TO_OPERATION_RELATION}}</label>
                             </div>
                         </div>
+                        <div class="row equal-margin">
+                            <div class="col-md-12 col-sm-12">
+                                <input id='ncTypeSetupCodeUsageGeneral22' type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                    [(ngModel)]="domain.ncType.useLocationFactoryRel" (ngModelChange)="dataModified();"
+                                    (focus)="helpModalListener(vari[0].USE_LOCATION_FACTORY_RELATION, 'Use_Location_Factory_Relation', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:19')"/>
+                                <label>{{vari[0].USE_LOCATION_FACTORY_RELATION}}</label>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-md-12 col-sm-12">
+                                <input id='ncTypeSetupCodeUsageGeneral23' type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                    [(ngModel)]="domain.ncType.useLocationWorkCenterRel" (ngModelChange)="dataModified();"
+                                    (focus)="helpModalListener(vari[0].USE_LOCATION_WORK_CENTER_RELATION, 'Use_Location_Work_Center_Relation', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:20')"/>
+                                <label>{{vari[0].USE_LOCATION_WORK_CENTER_RELATION}}</label>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <fieldset class="scheduler-border">
