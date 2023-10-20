@@ -51,6 +51,8 @@
 	<parameter name="showQualityChart" class="java.lang.String"/>
 	<parameter name="showSubjectLine" class="java.lang.String"/>
 	<parameter name="showSalutation" class="java.lang.String"/>
+	<parameter name="showPrimaryContact" class="java.lang.String"/>
+	<parameter name="primaryInternalContact" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -83,7 +85,7 @@
 				<textFieldExpression><![CDATA[$P{companyDetails}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="1" y="70" width="187" height="70" uuid="256d21a0-1e5a-46e9-82d3-bc6f681c6b90"/>
+				<reportElement positionType="Float" x="1" y="70" width="169" height="70" uuid="256d21a0-1e5a-46e9-82d3-bc6f681c6b90"/>
 				<textElement>
 					<font size="11"/>
 				</textElement>
@@ -114,6 +116,24 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{salutation}]]></textFieldExpression>
 			</textField>
+			<textField>
+				<reportElement x="313" y="92" width="223" height="19" uuid="87d9fdaf-4aeb-4a92-a238-595c5a35b57e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA["T".equals($P{showPrimaryContact})]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{primaryInternalContact}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="180" y="92" width="130" height="19" uuid="f9297a84-193b-4d1b-a040-b4b72e659997">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA["T".equals($P{showPrimaryContact})]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Primary Internal Contact:]]></text>
+			</staticText>
 		</band>
 	</title>
 	<summary>
