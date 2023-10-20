@@ -2784,8 +2784,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     //factory find form
     openAmFactoryFindForm() {
+        let useLocationToFactoryRel = this.domain.getAmType().useLocationFactoryRel=='T'
         this.factoryFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm("AM", false, useLocationToFactoryRel ? this.auditIdentificationData.amRecord.location : null)
         });
     }
 
