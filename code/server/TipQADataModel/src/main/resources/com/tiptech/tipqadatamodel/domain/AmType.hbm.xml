@@ -566,7 +566,7 @@
     </property>
 
     <property name="useLocationFactoryRel" type="string">
-        <column name="USE_LOCATION_FACTORY_REL" length="1">
+        <column name="USE_LOCATION_FACTORY_REL" length="1" default="'F'">
             <comment>Use Location Code To Factory Code Relation. When set True (T) this parameter will force AM Process records to use the G_LOCATION_FACTORY_REL Table.</comment>
         </column>
     </property>
