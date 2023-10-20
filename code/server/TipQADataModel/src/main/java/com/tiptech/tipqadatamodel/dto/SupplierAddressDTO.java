@@ -25,6 +25,7 @@ public class SupplierAddressDTO {
     private String state;
     private String zip;
     private String destinationEmail;
+    private String defaultInternalContact1;
 
     public String getSupplier() {
         return supplier;
@@ -137,7 +138,11 @@ public class SupplierAddressDTO {
     public void setDestinationEmail(String destinationEmail) {
         this.destinationEmail = destinationEmail;
     }
-    
+
+    public String getDefaultInternalContact1() { return defaultInternalContact1; }
+
+    public void setDefaultInternalContact1(String defaultInternalContact1) { this.defaultInternalContact1 = defaultInternalContact1; }
+
     @Override
     public String toString() {
         StringBuilder address = new StringBuilder();
