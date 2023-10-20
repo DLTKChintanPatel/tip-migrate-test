@@ -19,6 +19,7 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -140,6 +141,10 @@ export class AuditIdentificationService {
 
     validateDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDocumentReassignmentUser(request);
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO){
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(result => result.body));
     }
 
     getProcessCodeListGridColumns(lang): TipGridColumn[] {
