@@ -106,6 +106,8 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
      private String useHistory;
 
+     private String useLocationFactoryRel;
+
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
     }
@@ -714,6 +716,14 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
     public void setDmTypeExt(DmTypeExt dmTypeExt) {
         this.dmTypeExt = dmTypeExt;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 }
 
