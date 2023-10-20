@@ -11752,4 +11752,3 @@ DUPLICATE_WORK_CENTERS_ARE_NOT_ADDED = The Following duplicate Work Centers are 
 DUPLICATE_LOCATION_WORK_CENTER_REL_EXIST = A duplicate Location to Work Center Relation exist. Please re-enter.
 WORK_CENTER_INVAILD_AGAINST_LOCATION = The entered Work Center is not valid with this Location.
 USE_LOCATION_WORK_CENTER_RELATION = Use Location to Work Center Relation
-USE_LOCATION_TO_FACTORY_CODE_RELATION=Use Location to Factory Code Relation
