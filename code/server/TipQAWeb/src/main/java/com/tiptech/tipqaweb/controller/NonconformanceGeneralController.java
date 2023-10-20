@@ -1403,7 +1403,7 @@ public class NonconformanceGeneralController {
     LocationWorkCenterRelListResponseDTO saveUpdateLocationWorkCenterRel(@RequestBody LocationWorkCenterRelSaveUpdateRequestDTO req) {
         LocationWorkCenterRelListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenterCode953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenter953"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -1426,7 +1426,7 @@ public class NonconformanceGeneralController {
     BaseDTO deleteLocationWorkCenterRel(@RequestBody LocationWorkCenterRelDeleteRequestDTO req) {
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenterCode953"};
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenter953"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = nonconformanceGeneralService.deleteLocationWorkCenterRel(req);
