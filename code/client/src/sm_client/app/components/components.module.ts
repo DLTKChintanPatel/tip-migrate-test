@@ -162,6 +162,7 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
 import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 import { LocationToFactoryRelationModule } from "./nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelation.module";
+import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.module";
 
 @NgModule({
   imports: [
@@ -331,6 +332,7 @@ import { LocationToFactoryRelationModule } from "./nonconformance/ncAdministrati
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,
     LocationToFactoryRelationModule,
+    LocationToWorkCenterRelationModule,
   ],
   entryComponents: []
 })
