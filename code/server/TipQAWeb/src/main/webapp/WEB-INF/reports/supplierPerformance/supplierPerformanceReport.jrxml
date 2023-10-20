@@ -117,7 +117,7 @@
 				<textFieldExpression><![CDATA[$P{salutation}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="313" y="92" width="223" height="19" uuid="87d9fdaf-4aeb-4a92-a238-595c5a35b57e">
+				<reportElement x="325" y="92" width="223" height="19" uuid="87d9fdaf-4aeb-4a92-a238-595c5a35b57e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA["T".equals($P{showPrimaryContact})]]></printWhenExpression>
 				</reportElement>
@@ -125,7 +125,7 @@
 				<textFieldExpression><![CDATA[$P{primaryInternalContact}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="180" y="92" width="130" height="19" uuid="f9297a84-193b-4d1b-a040-b4b72e659997">
+				<reportElement x="180" y="92" width="140" height="19" uuid="f9297a84-193b-4d1b-a040-b4b72e659997">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA["T".equals($P{showPrimaryContact})]]></printWhenExpression>
 				</reportElement>
