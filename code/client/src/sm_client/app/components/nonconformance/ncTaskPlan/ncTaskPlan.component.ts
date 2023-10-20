@@ -354,8 +354,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes([0]);
             } else {
-                let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => x.tpsn == keys[0].tpsn);
-                if (row != keys[0] || this.taskPlanTextChanged || this.resultTextChanged) {
+                let row: NcTaskPlanExtended = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, keys[0]));
+                if (!lodash.isEqual(row, keys[0]) || this.taskPlanTextChanged || this.resultTextChanged) {
                     e.component.selectRows([row], false);
                     this.taskPlanTextChanged = false;
                     this.resultTextChanged = false;
@@ -381,7 +381,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
 
             if (e.currentDeselectedRowKeys[0]) {
-                let selectedRow = this.ncTaskPlanGridData.find(x => (x.tpsn == e.currentDeselectedRowKeys[0].tpsn));
+                let selectedRow = this.ncTaskPlanGridData.find(x => this.areSimilarTaskPlan(x, e.currentDeselectedRowKeys[0]));
                 if (selectedRow) {
                     this.oldRow = selectedRow;
                     if (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
@@ -847,6 +847,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let self = this;
         this.validFail = false;
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+            if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow, this.ncTaskPlanGridData[i])) {
+                continue;
+            }
+
             if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
                 this.ncTaskPlanGridData[i].taskComplete = 'T';
                 this.ncTaskPlanGridData[i].isTaskCompleting = true;
@@ -1683,5 +1687,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     isDuplicateTaskPlan(taskCode: string, taskSequence: number): boolean {
         return this.ncTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
+    }
+
+    areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {
+        return taskA.taskCode === taskB.taskCode && taskA.taskSequence === taskB.taskSequence;
     }
 }
