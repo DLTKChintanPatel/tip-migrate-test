@@ -5,7 +5,7 @@ import { locationToWorkCenterRelationState } from "./locationToWorkCenterRelatio
 import { LocationToWorkCenterRelationComponent } from "./locationToWorkCenterRelation.component";
 import { LocationToWorkCenterRelationQueryModule } from "./locationToWorkCenterRelationQuery/locationToWorkCenterRelationQuery.module";
 import { LocationToWorkCenterRelationListModule } from "./locationToWorkCenterRelationList/locationToWorkCenterRelationList.module";
-// import { LocationToFactoryRelationResultModule } from "./locationToFactoryRelationResult/locationToFactoryRelationResult.module";
+import { LocationToWorkCenterRelationResultModule } from "./locationToWorkCenterRelationResult/locationToWorkCenterRelationResult.module";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     FormsModule,
     LocationToWorkCenterRelationQueryModule,
     LocationToWorkCenterRelationListModule,
-    // LocationToFactoryRelationResultModule,
+    LocationToWorkCenterRelationResultModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule,
