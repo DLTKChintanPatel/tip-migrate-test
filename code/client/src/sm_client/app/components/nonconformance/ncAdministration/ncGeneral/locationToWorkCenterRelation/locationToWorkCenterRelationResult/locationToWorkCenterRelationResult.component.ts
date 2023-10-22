@@ -41,6 +41,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     insertMultiple: boolean;
     disableDeleteButton: boolean;
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    duplicateWorkCenterList: string[];
     @ViewChild(WorkCenterFindFormComponent) set workCenterCodeFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -58,6 +59,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         this.relationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
         this.relationGridData = [];
         this.selectedRelation = {};
+        this.duplicateWorkCenterList = [];
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadRelationGridData();
@@ -184,12 +186,11 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     workCenterFindFormGridClickOK(selectedRows: WorkCenterFindFormEvent): void {
         if (this.insertMultiple) {
             if (lodash.size(selectedRows)) {
-                let duplicateList: string[] = [];
                 let relListToSave: GLocationWorkCenterRel[] = [];
                 selectedRows.forEach(gworkCenterCode => {
                     let exist: boolean = this.relationGridData.some(rel => rel.workCenter == gworkCenterCode.workCenter);
                     if (exist) {
-                        duplicateList.push(gworkCenterCode.workCenter)
+                        this.duplicateWorkCenterList.push(gworkCenterCode.workCenter)
                     } else {
                         let newRelation: GLocationWorkCenterRel = {
                             "locateCode":       this.domain.currentSelectedRecord.locateCode,
@@ -198,12 +199,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                         };
                         relListToSave.push(newRelation);
                     }
-                })
-                if (lodash.size(duplicateList)) {
-                    let warningMessage: string = this.getVariMessage("DUPLICATE_WORK_CENTERS_NOT_ADDED");
-                    warningMessage = warningMessage.replace("%1%", duplicateList.join(", "));
-                    this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
+                });
                 this.saveRelationChanges(relListToSave);
             }
         } else {
@@ -217,6 +213,41 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                 this.relationDataEdited = true;
             }
         }
+    }
+
+    saveRelationChanges(relList: GLocationWorkCenterRel[]) : void {
+        let params: LocationWorkCenterRelSaveUpdateRequestDTO = {
+            "locateCode":             this.domain.currentSelectedRecord.locateCode,
+            "locationWorkCenterRelList": relList,
+            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
+                                      this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":               this.domain.queryData.usingChildren
+        };
+        this.relationService.updateSaveRelationRecord(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (lodash.size(data.duplicateWorkCenterList)) {
+                    this.duplicateWorkCenterList = this.duplicateWorkCenterList.concat(data.duplicateWorkCenterList);
+                }
+                if (lodash.size(this.duplicateWorkCenterList)) {
+                    let message: string = "";
+                    if (this.insertMultiple) {
+                        this.relationGridData = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                        message = this.getVariMessage("DUPLICATE_WORK_CENTERS_ARE_NOT_ADDED");
+                        message = message.replace("%1%", this.duplicateWorkCenterList.join(", "));
+                    } else {
+                        message = "DUPLICATE_LOCATION_WORK_CENTER_REL_EXIST";
+                    }
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.duplicateWorkCenterList = [];
+                } else {
+                    this.relationGridData = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                    this.relationNewRecord = false;
+                    this.relationDataEdited = false;
+                }
+            }
+        });
     }
 
     addRelation(): void {
@@ -263,25 +294,6 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
             this.saveRelationChanges([this.selectedRelation]);
         }
 
-    }
-
-    saveRelationChanges(relList: GLocationWorkCenterRel[]) : void {
-        let params: LocationWorkCenterRelSaveUpdateRequestDTO = {
-            "locateCode":             this.domain.currentSelectedRecord.locateCode,
-            "locationWorkCenterRelList": relList,
-            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                      this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
-        };
-        this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.relationGridData = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
-                this.relationNewRecord = false;
-                this.relationDataEdited = false;
-            }
-        });
     }
 
     openDeleteRelationConfirmation(): void {
