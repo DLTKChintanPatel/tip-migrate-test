@@ -1744,12 +1744,21 @@ public class NonconformanceGeneralService extends BaseDAO {
     public LocationFactoryRelListResponseDTO saveUpdateLocationFactoryRel(LocationFactoryRelSaveUpdateRequestDTO request) {
         LocationFactoryRelListResponseDTO response = new LocationFactoryRelListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GLocationFactoryRel> relListToSave = new ArrayList<>();
+        List<String> duplicateFactoryList = new ArrayList<>();
         String message = "";
         for (GLocationFactoryRel rel: request.getLocationFactoryRelList()) {
             GFactoryCode gFactoryCode = factoryDAO.getFactory(rel.getFactoryCode(), businessUnitList);
             if (isNull(gFactoryCode)) {
                 response.setMessage("ENTER_VALID_FACTORY_CODE");
                 return response;
+            }
+            List<GLocationFactoryRel> duplicateCheck =  nonconformanceGeneralDAO.validateLocationFactoryRel(
+                    rel.getLocateCode(), rel.getFactoryCode(), rel.getGLocationFactoryRelPk(),
+                    businessUnitService.getAllChildrenOrParentBusinessUnits(rel.getBusinessUnit()));
+            if (!isNull(duplicateCheck) && !duplicateCheck.isEmpty()) {
+                duplicateFactoryList.add(rel.getFactoryCode());
+                continue;
             }
             GLocationCodes gLocationCodes = nonconformanceGeneralDAO.getActiveLocationCodeData(rel.getLocateCode(), businessUnitList);
             if (!isNull(gLocationCodes) &&
@@ -1764,13 +1773,15 @@ public class NonconformanceGeneralService extends BaseDAO {
             rel.setOrigBusinessUnit(gFactoryCode.getBusinessUnit());
             rel.setWhoModified(userInfo.getLoginId());
             rel.setDateModified(dateUtils.getCurrentUTCDate());
+            relListToSave.add(rel);
         }
-        nonconformanceGeneralDAO.saveOrUpdateObjects(request.getLocationFactoryRelList());
+        nonconformanceGeneralDAO.saveOrUpdateObjects(relListToSave);
         LocationCodeListRequestDTO locationCodeListRequestDTO = new LocationCodeListRequestDTO();
         locationCodeListRequestDTO.setLocateCode(request.getLocateCode());
         locationCodeListRequestDTO.setBusinessUnit(request.getBusinessUnit());
         locationCodeListRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getLocationFactoryRelList(locationCodeListRequestDTO);
+        response.setDuplicateFactoryList(duplicateFactoryList);
         if (!isNullorEmpty(message)) {
             response.setMessage(message);
         }
@@ -1800,22 +1811,33 @@ public class NonconformanceGeneralService extends BaseDAO {
     public LocationWorkCenterRelListResponseDTO saveUpdateLocationWorkCenterRel(LocationWorkCenterRelSaveUpdateRequestDTO request) {
         LocationWorkCenterRelListResponseDTO response = new LocationWorkCenterRelListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GLocationWorkCenterRel> relListToSave = new ArrayList<>();
+        List<String> duplicateWorkCenterList = new ArrayList<>();
         for (GLocationWorkCenterRel rel: request.getLocationWorkCenterRelList()) {
             GWorkCenter gWorkCenter = workCenterDAO.getWorkCenter(rel.getWorkCenter(), businessUnitList);
             if (isNull(gWorkCenter)) {
                 response.setMessage("PLEASE_ENTER_WORK_CENTER");
                 return response;
             }
+            List<GLocationWorkCenterRel> duplicateCheck =  nonconformanceGeneralDAO.validateLocationWorkCenterRel(
+                    rel.getLocateCode(), rel.getWorkCenter(), rel.getGLocationWorkCenterRelPk(),
+                    businessUnitService.getAllChildrenOrParentBusinessUnits(rel.getBusinessUnit()));
+            if (!isNull(duplicateCheck) && !duplicateCheck.isEmpty()) {
+                duplicateWorkCenterList.add(rel.getWorkCenter());
+                continue;
+            }
             rel.setOrigBusinessUnit(gWorkCenter.getBusinessUnit());
             rel.setWhoModified(userInfo.getLoginId());
             rel.setDateModified(dateUtils.getCurrentUTCDate());
+            relListToSave.add(rel);
         }
-        nonconformanceGeneralDAO.saveOrUpdateObjects(request.getLocationWorkCenterRelList());
+        nonconformanceGeneralDAO.saveOrUpdateObjects(relListToSave);
         LocationCodeListRequestDTO locationCodeListRequestDTO = new LocationCodeListRequestDTO();
         locationCodeListRequestDTO.setLocateCode(request.getLocateCode());
         locationCodeListRequestDTO.setBusinessUnit(request.getBusinessUnit());
         locationCodeListRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getLocationWorkCenterRelList(locationCodeListRequestDTO);
+        response.setDuplicateWorkCenterList(duplicateWorkCenterList);
         return response;
     }
 

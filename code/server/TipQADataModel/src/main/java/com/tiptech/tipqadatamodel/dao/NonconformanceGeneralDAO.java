@@ -1566,6 +1566,17 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return resultList;
     }
 
+    public List<GLocationFactoryRel> validateLocationFactoryRel(String locateCode, String factoryCode, long gLocationFactoryRelPk,
+                                                                List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "locateCode", locateCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.NE, "GLocationFactoryRelPk", gLocationFactoryRelPk));
+        List<GLocationFactoryRel> result = queryList(GLocationFactoryRel.class, conditions);
+        return result;
+    }
+
     public List<LocationWorkCenterRelDTO> getLocationWorkCenterRelList(String locateCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1584,5 +1595,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
         List<LocationWorkCenterRelDTO> resultList = session.createQuery(criteria).getResultList();
         return resultList;
+    }
+
+    public List<GLocationWorkCenterRel> validateLocationWorkCenterRel(String locateCode, String workCenter, long gLocationWorkCenterRelPk,
+                                                                List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "locateCode", locateCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", workCenter));
+        conditions.add(new QueryCondition(ConditionType.NE, "GLocationWorkCenterRelPk", gLocationWorkCenterRelPk));
+        List<GLocationWorkCenterRel> result = queryList(GLocationWorkCenterRel.class, conditions);
+        return result;
     }
 }
