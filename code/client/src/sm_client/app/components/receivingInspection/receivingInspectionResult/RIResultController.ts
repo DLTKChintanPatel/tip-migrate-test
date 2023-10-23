@@ -46,7 +46,6 @@ import { map } from 'rxjs/operators';
 export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
     isInspectionComplete: boolean;
-    findFormLoaded: any= {};
     resultAcceptedWarnings: string[];
     failedCriteriaListGridContainer: string;
     failedCriteriaGenericName: string;
@@ -121,7 +120,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
     ngOnInit(): void {
         this.isInspectionComplete = true;
-        this.findFormLoaded = {};
         this.resultAcceptedWarnings = [];
         this.failedCriteriaListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_LIST_GRID_CONTAINER;
         this.failedCriteriaGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_GENERIC_NAME;
@@ -468,14 +466,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     drilldownApprovedBy() {
-        this.findFormLoaded.tipinfodrilldownform = true;
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.approvedBy, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
     drilldownInspectedBy() {
-        this.findFormLoaded.tipinfodrilldownform = true;
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
@@ -1148,11 +1144,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     openRiNcHistoryModal() {
-        this.findFormLoaded.rinchistorymodal = true;
-        // setTimeout(() => {
-        //     openRiNcHistoryModal();
-        // }, 0);
-        //this.riNcHistory.openRiNcHistoryModal();
         this.riNcHistoryModal.loadComponent().then(element=>{
                 element.openRiNcHistoryModal();
         });
@@ -1705,7 +1696,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "moduleSn":                    this.domain.riSetup.risetupSn,
             "screenNameforCustomData":     "receivingInspectionIdentification"
         };
-        this.findFormLoaded.tiplinkednccreationprompt = true;
 
         this.linkedNcCreationPrompt.loadComponent().then(element => {
             element.openLinkedNcCreationPrompt(params);
@@ -1807,7 +1797,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     // Standard Remarks
     openStandardRemarks() {
-        this.findFormLoaded.tipmemotextfindform = true;
         // setTimeout(() => {
         //     angular.element('#memoTextQuery').modal('show');
         //     openMemoTextFindForm(this, "appliesToRiResult");
@@ -1816,7 +1805,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         //this.memoTextFindForm.showFindForm();
         this.memoTextFindForm.loadComponent().then(element=>{
             element.showFindForm(false);
-        })
+        });
 
     }
 
