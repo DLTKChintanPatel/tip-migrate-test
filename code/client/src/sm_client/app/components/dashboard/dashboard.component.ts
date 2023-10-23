@@ -1743,7 +1743,7 @@ export class DashboardComponent
     }
 
     showDataForCurrentSupervisor() {
-        this.reqLoginId = this.currentSelectedActionCountGridRow.loginid;
+        this.reqLoginId = this.userData.loginId;
         this.viewSupervised = true;
         this.refreshGridsForUser();
     }
