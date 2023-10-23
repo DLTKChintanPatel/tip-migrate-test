@@ -3057,7 +3057,7 @@ public class ValidationService {
             resultPair.isSuccessful = true;
         } else {
             GLocationCodes aRecord = gLocationCodeDAO.getLocationCode(locateCode, aBusinessUnits);
-            resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()) && "T".equals(aRecord.getAppliesToGt()));
+            resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()) && "T".equals(aRecord.getAppliesToTm()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Location Code", locateCode);
             }
