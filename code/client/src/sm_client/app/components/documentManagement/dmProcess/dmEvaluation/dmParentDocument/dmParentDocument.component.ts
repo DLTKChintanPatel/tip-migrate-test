@@ -504,7 +504,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     locationCodeOrFactoryCodeChanged(){
         let self = this;
-        if(self.domain.dmData.dmType.useLocationFactoryRel && self.domain.dmData.dmType.useLocationFactoryRel=='T'){
+        if(self.domain.dmData?.dmType?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.dmData.dmRecord.factoryCode) && !isNullOrEmptyString(self.domain.dmData.dmRecord.location)){
                 let params: LocationCodeListRequestDTO = {
                     locateCode:     self.domain.dmData.dmRecord.location,

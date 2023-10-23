@@ -366,11 +366,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     locationCodeOrFactoryCodeChanged(){
         let self = this;
-        if(self.myType.useLocationFactoryRel && self.myType.useLocationFactoryRel=='T'){
+        if(self.myType?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.inspectDetails.ipRec.factoryCode) && !isNullOrEmptyString(self.domain.inspectDetails.ipRec.location)){
                 let params: LocationCodeListRequestDTO = {
                     locateCode:     self.domain.inspectDetails.ipRec.location,
-                    appliesToRi:    'T',
+                    appliesToIp:    'T',
                     businessUnit:   self.userData.businessUnit,
                     queryLbu:       false,
                 }

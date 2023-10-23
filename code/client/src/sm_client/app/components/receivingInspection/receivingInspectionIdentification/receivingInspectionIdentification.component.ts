@@ -2232,7 +2232,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     locationCodeOrFactoryCodeChanged(){
         let self = this;
-        if(self.domain.riSetup.useLocationFactoryRel && self.domain.riSetup.useLocationFactoryRel=='T'){
+        if(self.domain.riSetup?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.factoryCode) && !isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.location)){
                 let params: LocationCodeListRequestDTO = {
                     locateCode:     self.domain.modifiedRiIdentRec.riRecord.location,
