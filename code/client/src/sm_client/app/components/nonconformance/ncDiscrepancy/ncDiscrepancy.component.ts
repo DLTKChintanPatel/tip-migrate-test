@@ -3788,6 +3788,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else {
             this.ncLineItem.dispPn = selectedRow[0].partNumber;
         }
+        this.dataModified();
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */

@@ -40,6 +40,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     relationDataEdited: boolean;
     insertMultiple: boolean;
     disableDeleteButton: boolean;
+    duplicateFactoryList: string[];
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryCodeFindFormInit(element: FactoryFindFormComponent) {
         this.factoryFindForm.componentSetter(element);
@@ -58,6 +59,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         this.relationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
         this.relationGridData = [];
         this.selectedRelation = {};
+        this.duplicateFactoryList = [];
         
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadRelationGridData();
@@ -184,12 +186,11 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     factoryFindFormGridClickOK(selectedRows: FactoryFindFormEvent): void {
         if (this.insertMultiple) {
             if (lodash.size(selectedRows)) {
-                let duplicateList: string[] = [];
                 let relListToSave: GLocationFactoryRel[] = [];
                 selectedRows.forEach(gfactoryCode => {
                     let exist: boolean = this.relationGridData.some(rel => rel.factoryCode == gfactoryCode.factoryCode);
                     if (exist) {
-                        duplicateList.push(gfactoryCode.factoryCode)
+                        this.duplicateFactoryList.push(gfactoryCode.factoryCode)
                     } else {
                         let newRelation: GLocationFactoryRel = {
                             "locateCode":       this.domain.currentSelectedRecord.locateCode,
@@ -198,12 +199,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                         };
                         relListToSave.push(newRelation);
                     }
-                })
-                if (lodash.size(duplicateList)) {
-                    let warningMessage: string = this.getVariMessage("DUPLICATE_FACTORY_CODES_ARE_NOT_ADDED");
-                    warningMessage = warningMessage.replace("%1%", duplicateList.join(", "));
-                    this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
+                });
                 this.saveRelationChanges(relListToSave);
             }
         } else {
@@ -217,6 +213,42 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                 this.relationDataEdited = true;
             }
         }
+    }
+
+    saveRelationChanges(relList: GLocationFactoryRel[]) : void {
+        let params: LocationFactoryRelSaveUpdateRequestDTO = {
+            "locateCode":             this.domain.currentSelectedRecord.locateCode,
+            "locationFactoryRelList": relList,
+            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
+                                      this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":               this.domain.queryData.usingChildren
+        };
+        this.relationService.updateSaveRelationRecord(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } 
+            if (isNullOrEmptyString(data.message) || data.message == "LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE") {
+                if (lodash.size(data.duplicateFactoryList)) {
+                    this.duplicateFactoryList = this.duplicateFactoryList.concat(data.duplicateFactoryList);
+                }
+                if (lodash.size(this.duplicateFactoryList)) {
+                    let message: string = "";
+                    if (this.insertMultiple) {
+                        this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                        message = this.getVariMessage("DUPLICATE_FACTORY_CODES_ARE_NOT_ADDED");
+                        message = message.replace("%1%", this.duplicateFactoryList.join(", "));
+                    } else {
+                        message = "DUPLICATE_LOCATION_FACTORY_REL_EXIST";
+                    }
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.duplicateFactoryList = [];
+                } else {
+                    this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                    this.relationNewRecord = false;
+                    this.relationDataEdited = false;
+                }
+            }
+        });
     }
 
     addRelation(): void {
@@ -258,31 +290,11 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
             this.showMessageBox("ENTER_VALID_FACTORY_CODE", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.relationGridData.map(rel => rel.factoryCode).indexOf(this.selectedRelation.factoryCode) != 
                    this.relationGridData.map(rel => rel.factoryCode).lastIndexOf(this.selectedRelation.factoryCode)) {
-            this.showMessageBox("DUPLICATE_LOCATION_TO_FACTORY_REL_EXIST", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox("DUPLICATE_LOCATION_FACTORY_REL_EXIST", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.saveRelationChanges([this.selectedRelation]);
         }
 
-    }
-
-    saveRelationChanges(relList: GLocationFactoryRel[]) : void {
-        let params: LocationFactoryRelSaveUpdateRequestDTO = {
-            "locateCode":             this.domain.currentSelectedRecord.locateCode,
-            "locationFactoryRelList": relList,
-            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                      this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
-        };
-        this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } 
-            if (isNullOrEmptyString(data.message) || data.message == "LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE") {
-                this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
-                this.relationNewRecord = false;
-                this.relationDataEdited = false;
-            }
-        });
     }
 
     openDeleteRelationConfirmation(): void {
