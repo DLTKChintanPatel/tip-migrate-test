@@ -2816,7 +2816,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     locationCodeOrFactoryCodeChanged(){
         let self = this;
-        if(self.domain.getAmType().useLocationFactoryRel && self.domain.getAmType().useLocationFactoryRel=='T'){
+        if(self.domain.getAmType()?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.auditIdentificationData.amRecord.factoryCode) && !isNullOrEmptyString(self.auditIdentificationData.amRecord.location)){
                 let params: LocationCodeListRequestDTO = {
                     locateCode:     self.auditIdentificationData.amRecord.location,
