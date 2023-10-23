@@ -1101,6 +1101,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 break;
         }
         this.styleCommentSection();
+        this.assigneeModelClickCancel();
     }
 
     styleCommentSection(): void {
