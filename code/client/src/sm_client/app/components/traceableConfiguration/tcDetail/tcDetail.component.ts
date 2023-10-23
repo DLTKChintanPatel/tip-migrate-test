@@ -3632,6 +3632,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        this.domain.partList = [];
+        this.domain.partList.push({
+            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+            "ulsn":     this.domain.tcSelectedRow.ulsn,
+            "ulRev":    this.domain.tcSelectedRow.ulRev,
+            "partDesc": this.domain.tcSelectedRow.partDescription
+        });
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.isScreenViewOnly && !this.configurationComplete && this.domain.tcSelectedRow.rstatus != 'D';
