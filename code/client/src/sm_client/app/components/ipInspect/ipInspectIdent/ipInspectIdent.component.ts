@@ -47,7 +47,9 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -717,8 +719,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "drawRedBorder":           false,
                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "location",
-                "ngClickEvent":        this.openLocationCodeFindForm.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "ngClickEvent":            this.openLocationCodeFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -736,8 +739,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "drawRedBorder":           false,
                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "factoryCode",
-                "ngClickEvent":        this.openFactoryCodeFindForm.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "ngClickEvent":            this.openFactoryCodeFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -1937,22 +1941,52 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     locationFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
             this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
-            this.valChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
     }
 
     openFactoryCodeFindForm () {
+        let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
         this.factoryFindForm.loadComponent()
             .then(element => {
-                element.showFindForm("IP", false);
+                element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
             });
     }
 
     factoryFindFormGridClickOK (selectedRows) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
             this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
-            this.valChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
+    }
+
+    locationCodeOrFactoryCodeChanged(){
+        let self = this;
+        if(self.myType.useLocationFactoryRel && self.myType.useLocationFactoryRel=='T'){
+            if(!isNullOrEmptyString(self.domain.inspectDetails.ipRec.factoryCode) && !isNullOrEmptyString(self.domain.inspectDetails.ipRec.location)){
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     self.domain.inspectDetails.ipRec.location,
+                    appliesToRi:    'T',
+                    businessUnit:   self.userData.businessUnit,
+                    queryLbu:       false,
+                }
+                self.ipInspectIdentService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = self.getVariMessage(data.message);
+                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.inspectDetails.ipRec.factoryCode);
+                        if(!isMatchFound){
+                            self.domain.inspectDetails.ipRec.factoryCode = "";
+                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            }
+        }
+        this.valChanged();
     }
 
     openWarehouseFindForm () {

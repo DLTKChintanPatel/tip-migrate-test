@@ -41,6 +41,11 @@ import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.contr
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { IpRecordToProcDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordToProcDTO.model";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLocationCodes.model";
+import { FactoryFindFormComponent } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 
 
 @Component({
@@ -165,6 +170,16 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    @ViewChild(LocationFindFormComponent) set LocationFindFormInit(e:LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(e);
+    }
+
+    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    @ViewChild(FactoryFindFormComponent) set FactoryFindFormInit(e: FactoryFindFormComponent) {
+        this.factoryFindForm.componentSetter(e);
+    }
 
     constructor(private ipMainIdentService: IpMainIdentService,public domain: IpMainDomain, tipSharedService: TipSharedService
         , ipMainService: IpMainService) {
@@ -318,6 +333,64 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
+    }
+
+    openLocationCodeFindForm() {
+        let findFormParams: any = {};
+        findFormParams.moduleType = "IP";
+        this.locationFindForm.loadComponent().then(element => {
+            element.showFindForm(findFormParams, false);
+        });
+    }
+
+    locationFindFormGridClickOK(selectedRows: GLocationCodes[]) {
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
+            this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
+            this.locationCodeOrFactoryCodeChanged();
+        }
+    }
+
+    openFactoryCodeFindForm () {
+        let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
+        this.factoryFindForm.loadComponent().then(element => {
+            element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
+        });
+    }
+
+    factoryFindFormGridClickOK (selectedRows) {
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
+            this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
+            this.locationCodeOrFactoryCodeChanged();
+        }
+    }
+
+    locationCodeOrFactoryCodeChanged(){
+        let self = this;
+        if(self.myType.useLocationFactoryRel && self.myType.useLocationFactoryRel=='T'){
+            if(!isNullOrEmptyString(self.domain.inspectDetails.ipRec.factoryCode) && !isNullOrEmptyString(self.domain.inspectDetails.ipRec.location)){
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     self.domain.inspectDetails.ipRec.location,
+                    appliesToRi:    'T',
+                    businessUnit:   self.userData.businessUnit,
+                    queryLbu:       false,
+                }
+                self.ipMainIdentService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = self.getVariMessage(data.message);
+                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.inspectDetails.ipRec.factoryCode);
+                        if(!isMatchFound){
+                            self.domain.inspectDetails.ipRec.factoryCode = "";
+                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            }
+        }
+        this.valChanged();
     }
 
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent) {
@@ -1253,15 +1326,17 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             },
             {
                 "id":                "location",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "LOCATION_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":    this.domain.inspectDetails.ipRec,
+                "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "location",
-                "ngChangeEvent":  this.valChanged.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "ngClickEvent":      this.openLocationCodeFindForm.bind(this),
+                "ngBlurEvent":       this.locationCodeOrFactoryCodeChanged.bind(this),
                 "helpdoc_key":       "LOCATION_CODE"
             },
             {
@@ -1320,7 +1395,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             },
             {
                 "id":                "factoryCode",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "FACTORY_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -1328,7 +1403,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "drawRedBorder":     false,
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "factoryCode",
-                "ngChangeEvent":  this.valChanged.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "ngClickEvent":      this.openFactoryCodeFindForm.bind(this),
+                "ngBlurEvent":       this.locationCodeOrFactoryCodeChanged.bind(this),
                 "helpdoc_key":       "FACTORY_CODE"
             },
             {
