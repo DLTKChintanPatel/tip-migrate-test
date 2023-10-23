@@ -510,6 +510,8 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "useCaTypeToFactory":              "F",
             "useDateResponseReceivedValue":    false,
             "useProjectToProgram":             "F",
+            "useLocationFactoryRel":           "F",
+            "useLocationWorkCenterRel":        "F",
             "useRiskAssessment":               "F",
             "useRiskAssessmentValue":          false,
             "validateFracasIdentifier":        "O",

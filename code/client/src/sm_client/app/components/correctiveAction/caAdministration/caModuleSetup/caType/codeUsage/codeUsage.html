@@ -113,6 +113,22 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
+                        <label>{{vari[0].USE_LOCATION_FACTORY_RELATION}}</label>
+                        <input id='codeUsage20' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useLocationFactoryRel" 
+                        (focus)="helpModalListener(vari[0].USE_LOCATION_FACTORY_RELATION, 'Use_Location_Factory_Relation', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:19')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vari[0].USE_LOCATION_WORK_CENTER_RELATION}}</label>
+                        <input id='codeUsage21' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useLocationWorkCenterRel" 
+                        (focus)="helpModalListener(vari[0].USE_LOCATION_WORK_CENTER_RELATION, 'Use_Location_Work_Center_Relation', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:20')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vari[0].ENABLE_ADDITIONAL_CA_TYPE_TO_APPROVAL_RELATIONS}}</legend>
                             <label>{{vari[0].LOCATION_CODE}}</label>
