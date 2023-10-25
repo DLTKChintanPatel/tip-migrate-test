@@ -95,6 +95,7 @@ public class SrVendorLetter  extends DomainBase {
      private byte periodsDelvryChart;
      private byte periodsQualityChart;
      private String useAsPortalDefault;
+     private String showPrimaryInternalContract;
 
     public SrVendorLetter() {
     }
@@ -780,9 +781,13 @@ public class SrVendorLetter  extends DomainBase {
         this.useAsPortalDefault = useAsPortalDefault;
     }
 
+    public String getShowPrimaryInternalContract() {
+        return showPrimaryInternalContract;
+    }
 
-
-
+    public void setShowPrimaryInternalContract(String showPrimaryInternalContract) {
+        this.showPrimaryInternalContract = showPrimaryInternalContract;
+    }
 }
 
 

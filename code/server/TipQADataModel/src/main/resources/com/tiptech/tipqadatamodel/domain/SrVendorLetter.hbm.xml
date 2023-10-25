@@ -345,6 +345,11 @@
     <property name="useAsPortalDefault" type="string">
       <column length="1" name="USE_AS_PORTAL_DEFAULT" not-null="true"/>
     </property>
+    <property name="showPrimaryInternalContract" type="string">
+      <column length="1" name="SHOW_PRIMARY_INTERNAL_CONTRACT" default="'F'" not-null="true">
+        <comment>Show Primary Internal Contract: If box is checked (true), Primary Contract Information will display in the report.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
