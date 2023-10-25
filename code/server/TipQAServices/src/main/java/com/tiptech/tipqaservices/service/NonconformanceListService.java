@@ -648,7 +648,7 @@ public class NonconformanceListService {
                     }
                     break;
                 case "SHAND_NC_WORK_ORDER":
-                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MULTIPLE_WORK_ORDERS ") && !"WHICH_IS_BLANK".equals(qOptions.getSpecialRequests().get(0).getOp().getDisplayKey())) {
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MULTIPLE_WORK_ORDERS ") && !"WHICH_IS_BLANK".equals(entry.getOp().getDisplayKey())) {
                         String join = "LEFT JOIN NC_MULTIPLE_WORK_ORDERS ON NC_MULTIPLE_WORK_ORDERS.NCSN = NONCONFORM.NCSN and NC_MULTIPLE_WORK_ORDERS.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
                         joins.add(join);
                     }
