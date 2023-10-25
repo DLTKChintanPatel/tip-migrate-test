@@ -648,7 +648,7 @@ public class NonconformanceListService {
                     }
                     break;
                 case "SHAND_NC_WORK_ORDER":
-                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MULTIPLE_WORK_ORDERS ")) {
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MULTIPLE_WORK_ORDERS ") && !"WHICH_IS_BLANK".equals(qOptions.getSpecialRequests().get(0).getOp().getDisplayKey())) {
                         String join = "LEFT JOIN NC_MULTIPLE_WORK_ORDERS ON NC_MULTIPLE_WORK_ORDERS.NCSN = NONCONFORM.NCSN and NC_MULTIPLE_WORK_ORDERS.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
                         joins.add(join);
                     }
@@ -804,7 +804,9 @@ public class NonconformanceListService {
     private void allocateWorkOrder(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
         columns.add("NONCONFORM.WORK_ORDER");
-        columns.add("NC_MULTIPLE_WORK_ORDERS.WORK_ORDER");
+        if(!"WHICH_IS_BLANK".equals(curr.getOp().getDisplayKey())) {
+            columns.add("NC_MULTIPLE_WORK_ORDERS.WORK_ORDER");
+        }
         String key = "QBNCworkOrder";
         queryService.textSpecial(columns, sql, curr, variables, key);
     }
