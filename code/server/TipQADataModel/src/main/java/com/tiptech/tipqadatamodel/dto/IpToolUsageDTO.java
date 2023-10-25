@@ -1,6 +1,13 @@
 // LINT_TAG D25A2A54C7D65CDF74F48BFF3B4BDE6E7B9353978485265A1BCB3B2EE3AAFDE2
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -13,6 +20,9 @@ public class IpToolUsageDTO {
     private String critType;
     private Long critSn;
     private String loginid;
+
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateUsed;
     private String businessUnit;
     private long revision;
