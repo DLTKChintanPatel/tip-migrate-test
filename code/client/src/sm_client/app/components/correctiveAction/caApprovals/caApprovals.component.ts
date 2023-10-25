@@ -229,7 +229,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	initAttachmentBars(): void {
 		this.commentsAttachSettings = {
 			"isViewOnly": true,
-			"moduleType": "NC",
+			"moduleType": "CA",
 			"canInsertAttachment": false,
 			"maxAttachmentSize": 0,
 			"allowProprietary": false,
@@ -241,7 +241,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 		this.updateCommentsAttachSettings = {
 			"isViewOnly": false,
-			"moduleType": "NC",
+			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
 			"allowProprietary": false,
