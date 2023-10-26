@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
    mods by: Enosis
-   date: 10/25/2023
+   date: 10/26/2023
    versions: 10.18
    issue: 1878730
    desc:  Add column 'SHOW_PRIMARY_INTERNAL_CONTRACT'  in SR_VENDOR_LETTER table.
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231025b'
+select @filename = 'm231026b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
