@@ -180,7 +180,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
                                 exportTracker,
                                 dto,
                                 chType.getChType(),
-                                chType.getChTypeKey(),
+                                chType.getChTypeKey() == null ? 0 : chType.getChTypeKey(),
                                 chType.getTypeRev(),
                                 chType.getTypeRev(),
                                 "CH",
