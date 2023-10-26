@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.service.UtilService;

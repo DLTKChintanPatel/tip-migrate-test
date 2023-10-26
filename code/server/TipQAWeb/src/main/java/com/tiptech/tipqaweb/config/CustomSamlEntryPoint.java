@@ -59,9 +59,10 @@ public class CustomSamlEntryPoint extends SAMLEntryPoint {
 
     @Override
     public void afterPropertiesSet()  {
+
         try {
             super.afterPropertiesSet();
-        } catch (javax.servlet.ServletException ex) {
+        } catch (Exception ex) {
 
         }
 
