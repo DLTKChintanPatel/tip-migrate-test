@@ -11738,3 +11738,6 @@ SUBASSY_COMPONENT_PART_NUMBER_WARN = The Subassy/Component Part Number entered i
 INSPECTION_SN=Inspection SN
 SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER = Selected rows are intended for Supplier Email Destination but do not contain supplier
 SHOW_PRIMARY_INTERNAL_CONTRACT = Show Primary Internal Contact
+DERIVED_TARGET = Derived Target
+PLEASE_SET_CRITERIA_CODE_TARGET_VALUE = Please set a Criteria Code %1% "Target" value before continuing
+PASS_FAIL_MAY_CHANGE_IF_TARGET_CHANGES = Changing the Target after the Variable Actual has been recorded may change the Pass/Fail for the Criteria %1%. Do you wish to continue?
