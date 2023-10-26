@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
@@ -177,19 +177,23 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let params = {
-                    "ratingBySupplier":      true,
-                    "ratingByPartNumber":    false,
-                    "ratingByCommodityCode": false,
-                    "supplier":              e.data.supplier,
-                    "ratingMonth":           e.data.ratingMonth,
-                    "ratingYear":            e.data.ratingYear,
-                    "businessUnit":          e.data.businessUnit,
-                    "doNotCalculateRating":  true
-                };
-                if (this.userData.suppliers) {
-                    this.uiRouter.stateService.go('app.processmonthlyresults.receivingdelivery', params);
-                }
+                if (e.data) {
+                    if (gridDoubleClick(e)) {
+                        let params = {
+                            "ratingBySupplier":      true,
+                            "ratingByPartNumber":    false,
+                            "ratingByCommodityCode": false,
+                            "supplier":              e.data.supplier,
+                            "ratingMonth":           e.data.ratingMonth,
+                            "ratingYear":            e.data.ratingYear,
+                            "businessUnit":          e.data.businessUnit,
+                            "doNotCalculateRating":  true
+                        };
+                        if (this.userData.suppliers) {
+                            this.uiRouter.stateService.go('app.processmonthlyresults.receivingdelivery', params);
+                        }
+                    }
+                }    
             }
         };
         let superOnContentReady = gridConfig['onContentReady'];

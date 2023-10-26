@@ -46,8 +46,11 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
         this.gridContainerEarlyLate = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_DELIVERY_EARLY_LATE_GRID_CONTAINER;
         this.gridGenericNameEarlyLate = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_DELIVERY_EARLY_LATE_GENERIC_NAME;
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
-        this.stateParams = this.tipSharedService.stateInfoService.stateInfo.currentStateParams;
-        if(this.fromState == "/smratinghistory" && this.stateParams){
+        this.stateParams = this.uiRouter.globals.params;
+        if(this.fromState == "app.suppliermaster.smratinghistory" && this.stateParams){
+            this.domain.ratingMonth = parseInt(this.stateParams.ratingMonth);
+            this.domain.ratingYear = parseInt(this.stateParams.ratingYear);
+            this.setToFromDates();
             this.clickCalculate(this.stateParams);
         }
     }
