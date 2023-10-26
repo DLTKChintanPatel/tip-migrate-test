@@ -46,6 +46,7 @@ import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'gt-process-query',
@@ -407,6 +408,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     } else {
                         e.component.selectRowsByIndexes( [this.selectedRowIndex] );
                     }
+                   
                 } else {
                     this.selectedCriteria = e.selectedRowsData[0];
                     this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
@@ -422,6 +424,25 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
                     }
+                }
+                if (isNullOrEmpty(e.selectedRowsData[0].target) && e.selectedRowsData[0].toleranceType === "R") {
+                    let warning = this.getVariMessage("PLEASE_SET_CRITERIA_CODE_TARGET_VALUE");
+                    warning = warning.replace("%1%", e.selectedRowsData[0].critCode);
+                    this.tipSharedService.messageDialogBoxService.show(warning, MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response === MESSAGE_DIALOG_BOX.OK) {
+                            let gridInstance =  this.gtToolCriteriaGrid.getGridInstance();
+                            let selKey = gridInstance.getSelectedRowKeys();
+                            let currentKey = selKey[0];
+                            let index = gridInstance.getRowIndexByKey(currentKey);
+                            
+                            gridInstance.beginUpdate();
+                            gridInstance.selectRowsByIndexes([ index ]);
+                           
+                            gridInstance.focus(gridInstance.getCellElement(index, "target"));
+                            gridInstance.editCell(index, "target");
+                            gridInstance.endUpdate();
+                        }
+                    });
                 }
             } else {
                 if (this.futureRowIndex == null) {
@@ -443,6 +464,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onCellClick = ( e ) => {
             $log.info( 'onCellClick', e );
             e.component.selectRowsByIndexes( [e.rowIndex] );
+            if (e.data?.toleranceType == "R") {
+                e.component.columnOption("target", "allowEditing", true);
+            } else {
+                e.component.columnOption("target", "allowEditing", false);
+            }
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
@@ -571,6 +597,14 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             $log.info('onValueChanged', args);
                             e.row.data.findingCode = args.value;
                             e.row.data.actionCode = null;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                        }
+                        if (e.dataField == "target") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.target = args.value;
+                            e.row.data.specMin = e.row.data.target - e.row.data.positiveTolerance;
+                            e.row.data.specMax = e.row.data.target + e.row.data.negativeTolerance;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
