@@ -1505,7 +1505,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if(this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let offendingRecords = this.auditCriteriaGridData.filter(row => !row.amResult.score || row.amResult.score == 0).map(row => row.amResult.critCode);
             if (offendingRecords.length > 0) {
-                this.warningMessage = this.getVariMessage('PLEASE_ENTER_SCORE_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
+                this.warningMessage = this.getVariMessage('PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
                 showModal('#warningMessAm');
                 isValid = false;
             }
