@@ -11737,3 +11737,7 @@ SUBASSY_COMPONENT_PART_NUMBER_INVALID = Please enter a valid Subassy/Component P
 SUBASSY_COMPONENT_PART_NUMBER_WARN = The Subassy/Component Part Number entered is not valid. Do you wish to continue?
 INSPECTION_SN=Inspection SN
 SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER = Selected rows are intended for Supplier Email Destination but do not contain supplier
+APQ_MULTI_SELECT=APQ Advanced Product Quality
+CM_MULTI_SELECT=CM Change Management
+FME_MULTI_SELECT=FME Failure Mode & Effects
+RSK_MULTI_SELECT=RSK Risk Management

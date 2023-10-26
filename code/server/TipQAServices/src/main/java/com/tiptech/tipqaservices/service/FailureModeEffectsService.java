@@ -510,7 +510,7 @@ public class FailureModeEffectsService extends BaseDAO {
         return shouldUpdateEscalation;
     }
 
-    private void updateActionHistory(Session session,FmeRecord fmeRecord, String businessUnit, String loginId,
+    public void updateActionHistory(Session session,FmeRecord fmeRecord, String businessUnit, String loginId,
                                      String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
         agingService.saveAgingInfo(session, "FME", fmeRecord.getFmesn(), beforeStatus, afterStatus, fmeRecord.getFmeWhoResp(), fmeRecord.getFmeDeptResp(),
                 fmeRecord.getFmeRev(), agingMemo, loginId, businessUnit, attachmentGrp);
@@ -1152,7 +1152,7 @@ public class FailureModeEffectsService extends BaseDAO {
         return reassignTo;
     }
 
-    private Set<String> populateReassignFieldsAndSendEmail(FmeRecord fmeRecord, FmeTypeHist typeHist,
+    public Set<String> populateReassignFieldsAndSendEmail(FmeRecord fmeRecord, FmeTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<FmeAppr> fmeApprList) {
         fmeRecord.setFmeWhoResp(assignedTo);
