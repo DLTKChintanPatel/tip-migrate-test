@@ -11,7 +11,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <org.springframework-version>6.0.11</org.springframework-version>
-        <spring-security-web-version>6.1.3</spring-security-web-version>
+        <spring-security-web-version>6.1.5</spring-security-web-version>
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
         <!-- <user username="deploy" password="deploy#!" roles="standard,manager-script,manager-jmx"/>-->
@@ -41,7 +41,7 @@
         <dependency>
             <groupId>org.apache.tomcat</groupId>
             <artifactId>tomcat-dbcp</artifactId>
-            <version>9.0.54</version>
+            <version>10.1.7</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>

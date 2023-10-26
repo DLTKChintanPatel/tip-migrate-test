@@ -852,7 +852,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                 sb.append(" where SERIALNUM = :SERIALNUM ");
                 sb.append(" and PART_NUMBER = :PART_NUMBER ");
                 sb.append(" and BUSINESS_UNIT = gwo.BUSINESS_UNIT)) ");
-                queryWO = session.createSQLQuery(sb.toString());
+                queryWO = session.createNativeQuery(sb.toString());
                 queryWO.setParameter("SERIALNUM", snUpperLevel.getUlSerialNumber());
                 queryWO.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
                 queryWO.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());

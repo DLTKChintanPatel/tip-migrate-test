@@ -613,7 +613,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(AcIdSupplierRel.class);
 
         query.setParameter("businessUnit", businessUnit);
@@ -643,7 +643,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
@@ -2757,7 +2757,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
@@ -2786,7 +2786,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
@@ -2816,7 +2816,7 @@ public class AccessControlDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("loginid", loginid);
 

@@ -184,7 +184,7 @@ public class SfeClockDAO extends BaseDAO {
         sql.append(" order by CLOCK_IN_OUT_TIME desc ");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         logger.error("TWJ-8760: SQLquery " + sql);
 
         query.setParameter("businessUnit", businessUnit);

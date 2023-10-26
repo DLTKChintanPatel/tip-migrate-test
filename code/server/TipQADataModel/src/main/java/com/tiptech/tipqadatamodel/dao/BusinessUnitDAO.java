@@ -476,7 +476,7 @@ public class BusinessUnitDAO extends BaseDAO {
     public boolean updateBusinessUnit(Session session, GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         if(!isNullorEmpty(lData)){
             byte[] logoArr = Base64.decodeBase64(lData);
-            Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(logoArr);
+            Blob blob = session.getLobHelper().createBlob(logoArr);
             businessUnitObj.setReportHeaderImage(blob);
         }
         businessUnitObj.setGBusinessUnitPk(0);

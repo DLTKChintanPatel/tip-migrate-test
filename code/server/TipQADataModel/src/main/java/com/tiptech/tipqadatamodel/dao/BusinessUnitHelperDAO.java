@@ -65,7 +65,7 @@ public class BusinessUnitHelperDAO extends BaseDAO{
         try{
             if(!isNullorEmpty(lData)){
                 //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData);
-                Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+                Blob blob = session.getLobHelper().createBlob(lData.getBytes(Charset.forName("UTF-8")));
                 businessUnitObj.setReportHeaderImage(blob);
             }
             if(businessUnitObj.getNcTransType() == null || businessUnitObj.getNcTransType().isEmpty()) {

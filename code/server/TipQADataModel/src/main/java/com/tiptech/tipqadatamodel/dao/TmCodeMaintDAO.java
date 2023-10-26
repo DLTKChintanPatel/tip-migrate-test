@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillPersonnelDataDTO;
 import com.tiptech.tipqadatamodel.util.Query;
 import org.hibernate.*;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;

@@ -17,6 +17,8 @@ import org.springframework.security.saml.websso.WebSSOProfileOptions;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.util.Assert;
+
 import java.io.IOException;
 
 public class CustomSamlEntryPoint extends SAMLEntryPoint {
@@ -53,6 +55,16 @@ public class CustomSamlEntryPoint extends SAMLEntryPoint {
 
     private String getRelayState() {
         return moduleId;
+    }
+
+    @Override
+    public void afterPropertiesSet()  {
+        try {
+            super.afterPropertiesSet();
+        } catch (javax.servlet.ServletException ex) {
+
+        }
+
     }
 
     @Override
