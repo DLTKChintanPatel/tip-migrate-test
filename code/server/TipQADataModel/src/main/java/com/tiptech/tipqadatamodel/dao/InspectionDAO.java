@@ -3577,7 +3577,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpNumCustDataCalcHist saveIpNumCustDataCalcHist(IpNumCustDataCalcHist ipNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         ipNumCustDataCalcHist.setCustomDataCalc(clob);
         boolean success = saveOrUpdate(ipNumCustDataCalcHist);
         if(success) {

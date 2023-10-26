@@ -1733,7 +1733,6 @@ public class GtMasterDAO extends BaseDAO {
 
     public List<GtMaster> getGtListForEscalation(GtListEscalationRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtMaster.class);
         List<QueryCondition> conditions = new ArrayList<>();
 
         if (!isNullorEmpty(request.getToolNum())) {

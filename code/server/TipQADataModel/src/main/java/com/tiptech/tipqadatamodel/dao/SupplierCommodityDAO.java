@@ -38,7 +38,7 @@ public class SupplierCommodityDAO extends BaseDAO {
         sql.append("ORDER BY COMM_REF_NUM ");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         if (aSupplierPortalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierPortalRequest.getMasterBusinessUnit());

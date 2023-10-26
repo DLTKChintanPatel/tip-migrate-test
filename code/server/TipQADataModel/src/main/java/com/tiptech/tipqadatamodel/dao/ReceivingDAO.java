@@ -3526,7 +3526,7 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public RiNumCustDataCalcHist saveRiNumCustomDataCalcHist(RiNumCustDataCalcHist riNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         riNumCustDataCalcHist.setCustomDataCalc(clob);
         boolean success = saveOrUpdate(riNumCustDataCalcHist);
         if(success) {

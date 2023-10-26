@@ -231,6 +231,9 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.metadata.ClassMetadata;
+import org.hibernate.metamodel.model.domain.spi.JpaMetamodelImplementor;
+import org.hibernate.metamodel.spi.MetamodelImplementor;
 import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.Type;
@@ -2091,8 +2094,10 @@ public class InterfaceToTipQaDataService {
 //    }
 
     public List<String> getHibernatePropertyList(Object obj, List<String> objectProperties) {
-        AbstractEntityPersister abstractEntityPersister = (AbstractEntityPersister) sessionFactory.getClassMetadata(
-                obj.getClass());
+        MetamodelImplementor metamodel = (MetamodelImplementor) sessionFactory.getMetamodel();
+        AbstractEntityPersister abstractEntityPersister = ((AbstractEntityPersister) metamodel.entityPersister(obj.getClass()));
+//        AbstractEntityPersister abstractEntityPersister = (AbstractEntityPersister) sessionFactory.getClassMetadata(
+//                obj.getClass());
         String[] propertyNames = abstractEntityPersister.getPropertyNames();
         List<String> propertyNameList = new ArrayList<>();
         Collections.addAll(propertyNameList, propertyNames);
@@ -2112,14 +2117,15 @@ public class InterfaceToTipQaDataService {
     public Map<String, String> getDbColToClassProp(Object obj, List<String> objectProperties) {
         Map<String, String> result = new HashMap<>();
         List<String> propertyNameList = getHibernatePropertyList(obj, objectProperties);
+        MetamodelImplementor metamodel = (MetamodelImplementor) sessionFactory.getMetamodel();
+        AbstractEntityPersister aep = ((AbstractEntityPersister) metamodel.entityPersister(obj.getClass()));
 
         try {
             String dbField;
             for (String prop : objectProperties) {
                 try {
                     if (propertyNameList.contains(prop)) {
-                        dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(
-                                obj.getClass())).getPropertyColumnNames(prop)[0];
+                        dbField = aep.getPropertyColumnNames(prop)[0];
                         result.put(dbField, prop);
 
                         String colReplace = dbField.replace("\"",

@@ -140,7 +140,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" END;");
 
             SessionImpl sessionImpl = (SessionImpl) sessionOra;
-            Connection conn = sessionImpl.connection();
+            Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection();
             CallableStatement query = conn.prepareCall(sql.toString());
             query.setString("sourceCode","TIPQA");
             query.setLong("sourceHeaderId",1L);

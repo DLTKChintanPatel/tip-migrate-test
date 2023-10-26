@@ -107,7 +107,7 @@ public class SnProcDAO extends BaseDAO {
 //        sb.append( "        	      from SN_SETUP  " );
 //        sb.append( "		     where BUSINESS_UNIT = :BUSINESS_UNIT) " );
 //
-//        SQLQuery query = session.createSQLQuery( sb.toString() );
+//        SQLQuery query = session.createNativeQuery( sb.toString() );
 //        query.addEntity( SnSetup.class );
 //        query.setParameter( "BUSINESS_UNIT", businessUnit );
 //        SnSetup snSetup = (SnSetup) query.uniqueResult();

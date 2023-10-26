@@ -88,7 +88,7 @@ public class GridLayoutDAO extends BaseDAO{
                 // rjw: saving as hibernate, we need to convert to clob
 //                Clob clob = new SerialClob(ldata.toCharArray());
 //                gUserSettings.setLData(clob);
-                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+                Clob clob = session.getLobHelper().createClob(ldata);
                 
                 gUserSettings.setLData(clob);
                 session.save(gUserSettings);

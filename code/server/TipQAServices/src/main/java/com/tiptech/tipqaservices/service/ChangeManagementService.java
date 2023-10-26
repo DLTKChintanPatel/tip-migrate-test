@@ -3,7 +3,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
@@ -950,7 +949,8 @@ public class ChangeManagementService {
                 EnumTypes.CM_RECORD_STATUS.WCL,
                 EnumTypes.CM_RECORD_STATUS.CLS
         };
-        int indexOfCurrentStatus = ArrayUtils.indexOf(statusArray, currentCmStatus);
+        int indexOfCurrentStatus =  Arrays.asList(statusArray).indexOf(currentCmStatus);
+
         if(indexOfCurrentStatus < statusArray.length - 1) {
             nextStatus = statusArray[indexOfCurrentStatus + 1];
         }

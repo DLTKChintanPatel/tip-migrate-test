@@ -53,7 +53,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.type.IntegerType;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -2017,14 +2017,14 @@ public class DMDocumentDAO extends BaseDAO {
         if(succes){
          String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN";
-          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
         count = (Integer) query.uniqueResult();
         }else{
          String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null ";
-          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+          NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
         count = (Integer) query.uniqueResult();
@@ -2039,7 +2039,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(succes){
             String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND DOC_REV =:DOCREV";
-            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("DMSN", dmsn);
             query.setParameter("DOCREV", docRev);
@@ -2047,7 +2047,7 @@ public class DMDocumentDAO extends BaseDAO {
         }else{
             String sql = "select COUNT(1) as cnt from DM_APPR "
                 + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND DOC_REV =:DOCREV AND approval_status is not null ";
-            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+            NativeQuery query = session.createNativeQuery(sql).addScalar("CNT", StandardBasicTypes.INTEGER);
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("DMSN", dmsn);
             query.setParameter("DOCREV", docRev);

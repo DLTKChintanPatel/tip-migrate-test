@@ -1052,7 +1052,7 @@ public class CustomElementDAO extends BaseDAO {
 
     public boolean createCustomElement(Session session, GUiElements uiEelement, String attributes) {
         if(attributes != null){
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
+            Clob clob = session.getLobHelper().createClob(attributes);
             uiEelement.setAttributes(clob);
         }
         Boolean success = false;
@@ -1584,7 +1584,7 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public SnCustDataCalcHist saveSnCustDataCalcHist(Session session, SnCustDataCalcHist snCustData, String customDataCalc) {
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         snCustData.setCustomDataCalc(clob);
         boolean success = saveObject(snCustData);
         if(success) {
@@ -1597,7 +1597,7 @@ public class CustomElementDAO extends BaseDAO {
     public void saveOrUpdateGUiElement(GUiElements uiElement, String attributes) {
         Session session = sessionFactory.openSession();
         if(attributes != null) {
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
+            Clob clob = session.getLobHelper().createClob(attributes);
             uiElement.setAttributes(clob);
         }
         try {
@@ -2266,7 +2266,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append(" where SNSN = :snsn ");
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("snsn", snsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         Number result = (Number) query.uniqueResult();

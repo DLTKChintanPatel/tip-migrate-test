@@ -42,7 +42,7 @@ public class SupplierPerformanceCronDAO {
         sql.append("  and (AGENT_TYPE = :AGENT_TYPE) ");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         query.setParameter("AGENT_TYPE", request.getAgentType());

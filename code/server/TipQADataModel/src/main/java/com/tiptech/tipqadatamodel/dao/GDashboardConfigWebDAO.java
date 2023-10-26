@@ -21,7 +21,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Hibernate;
+import org.hibernate.LobHelper;
 import org.hibernate.Session;
+import org.hibernate.jpa.internal.util.LogHelper;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -62,17 +64,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
         GDashboardConfigWeb userQuery = new GDashboardConfigWeb();
         Session session = sessionFactory.getCurrentSession();
-
         userQuery.setrStatus("A");
         userQuery.setAlarmHigh(new Long(request.getHighAlarm()));
         userQuery.setAlarmLow(new Long(request.getLowAlarm()));
         userQuery.setDateModified(dateUtils.getCurrentUTCDate());
         userQuery.setDescription("");
         userQuery.setDrilldownTable("");
-        userQuery.setQuery(Hibernate.getLobCreator(session).createClob(request.getSqlQuery()));
+        userQuery.setQuery(session.getLobHelper().createClob(request.getSqlQuery()));
         userQuery.setWhoModified(request.getLastModifiedBy());
         userQuery.setScheduleInterval(request.getFrequency());
-
         session.save(userQuery);
 
     }
@@ -209,7 +209,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         valueMap.put("values", records);
 
         try {
-            valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+            valueWeb.setDrilldownValue(sessionFactory.getCurrentSession().getLobHelper()
                     .createClob( new ObjectMapper().writeValueAsString(valueMap)));
         } catch (Exception e) {
             LOGGER.error("Error creating json for DrilldownValue clob", e);
@@ -266,13 +266,13 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         queryMap.put("columnList", query.getColumnList());
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
-            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+            gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
                     .createClob( new ObjectMapper().writeValueAsString(queryMap)));
         } catch (Exception e) {
             LOGGER.error("Error creating json for query clob", e);
         }
         }else{
-            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+            gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
                     .createClob( query.getSqlQuery()));
             gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
@@ -326,7 +326,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         queryMap.put("columnList", query.getColumnList());
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
-            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+            gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
                     .createClob(new ObjectMapper().writeValueAsString(queryMap)));
             if(isScheduleTypeChange){
                 deleteGDashboardValue(gDashboardConfigWeb.getItemId());
@@ -337,7 +337,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
         }
         }else{
-            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+            gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
                     .createClob( query.getSqlQuery()));
             gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
