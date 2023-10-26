@@ -5,6 +5,7 @@ export const chIdentificationState: Ng2StateDeclaration = {
   url: "/chidentification",
   component: ChIdentificationComponent,
   params: {
-    "data": null
+    "data": null,
+    "chsn": null
   }
 };
