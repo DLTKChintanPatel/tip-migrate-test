@@ -116,9 +116,9 @@
             </div>
             <div class="col-sm-7">
                 <label >{{vari[0].DATE}}</label>
-                <input type="text" size="10" class="form-control input-sm" id="fromDate" readonly [value]="fromDateData | date: 'MM//dd/yyyy'" name="fromDate" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_From', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:10')">
+                <input type="text" size="10" class="form-control input-sm" id="fromDate" readonly [value]="domain.fromDateData | date: 'MM/dd/yyyy'" name="fromDate" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_From', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:10')">
                 <label >&lt;</label>
-                <input type="text" size="10" class="form-control input-sm" id="toDate" readonly [value]="toDateData | date:'MM/dd/yyyy'" name="toDate" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_To', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:11')">
+                <input type="text" size="10" class="form-control input-sm" id="toDate" readonly [value]="domain.toDateData | date:'MM/dd/yyyy'" name="toDate" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_To', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:11')">
             </div>
         </div>
         <div class="col-sm-2">               

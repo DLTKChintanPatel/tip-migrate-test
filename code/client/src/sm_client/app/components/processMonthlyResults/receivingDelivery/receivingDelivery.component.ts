@@ -50,6 +50,7 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
         if(this.fromState == "app.suppliermaster.smratinghistory" && this.stateParams){
             this.domain.ratingMonth = parseInt(this.stateParams.ratingMonth);
             this.domain.ratingYear = parseInt(this.stateParams.ratingYear);
+            this.setToFromDates();
             this.clickCalculate(this.stateParams);
         }
     }
