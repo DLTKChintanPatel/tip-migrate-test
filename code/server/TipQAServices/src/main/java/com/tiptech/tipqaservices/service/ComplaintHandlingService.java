@@ -35,56 +35,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.CaType;
-import com.tiptech.tipqadatamodel.domain.ChAging;
-import com.tiptech.tipqadatamodel.domain.ChAppr;
-import com.tiptech.tipqadatamodel.domain.ChApprovals;
-import com.tiptech.tipqadatamodel.domain.ChCca;
-import com.tiptech.tipqadatamodel.domain.ChClosure;
-import com.tiptech.tipqadatamodel.domain.ChComplaint;
-import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
-import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
-import com.tiptech.tipqadatamodel.domain.ChCustomerType;
-import com.tiptech.tipqadatamodel.domain.ChEnvironment;
-import com.tiptech.tipqadatamodel.domain.ChEvaluation;
-import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
-import com.tiptech.tipqadatamodel.domain.ChEventLocation;
-import com.tiptech.tipqadatamodel.domain.ChIdentification;
-import com.tiptech.tipqadatamodel.domain.ChProcessReport;
-import com.tiptech.tipqadatamodel.domain.ChProduct;
-import com.tiptech.tipqadatamodel.domain.ChProductGroup;
-import com.tiptech.tipqadatamodel.domain.ChProductStd;
-import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
-import com.tiptech.tipqadatamodel.domain.ChPwadmin;
-import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
-import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
-import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
-import com.tiptech.tipqadatamodel.domain.ChSource;
-import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
-import com.tiptech.tipqadatamodel.domain.ChType;
-import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
-import com.tiptech.tipqadatamodel.domain.ChTypeExt;
-import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
-import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
-import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
-import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
-import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
-import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GCaCode;
-import com.tiptech.tipqadatamodel.domain.GCauseCodes;
-import com.tiptech.tipqadatamodel.domain.GComplaintCode;
-import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -4896,5 +4847,13 @@ public class ComplaintHandlingService {
     public void deleteChTypeReportTypeRelRecords(String chRptType, List<String> businessUnitList) {
         List<ChTypeRptTypeRel> chTypeRptTypeRelList = utilDAO.getRelationData(businessUnitList, chRptType, "chRptType", ChTypeRptTypeRel.class);
         complaintHandlingDAO.deleteObjects(chTypeRptTypeRelList);
+    }
+
+    public Common5WhyPopupResponseDTO populateCH5WhyPopupData(CH5WhyPopup result) {
+        Common5WhyPopupResponseDTO response = new Common5WhyPopupResponseDTO();
+        PropertyHelper.copyProperties(result, response);
+        response.setModule5WhyPopupPk(result.getcH5WhyPopupPk());
+        response.setModulesn(result.getChsn());
+        return response;
     }
 }
