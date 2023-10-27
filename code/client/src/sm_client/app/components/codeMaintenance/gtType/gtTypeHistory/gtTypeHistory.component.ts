@@ -149,7 +149,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         if (gridData && gridData.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      gridData.typeRev == this.gtTypeHistoryList.length ? "A" : "I",
+                "rStatus":      gridData.typeRev == this.gtTypeHistoryList.length ? "A" : "",
                 "mtsn":         gridData.commentsMtsn,
                 "businessUnit": gridData.businessUnit
             };
@@ -171,7 +171,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         if (gridData && gridData.certReportMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
-                "rStatus":      "A",
+                "rStatus":      gridData.typeRev == this.gtTypeHistoryList.length ? "A" : "",
                 "mtsn":         gridData.certReportMtsn,
                 "businessUnit": gridData.businessUnit
             };
