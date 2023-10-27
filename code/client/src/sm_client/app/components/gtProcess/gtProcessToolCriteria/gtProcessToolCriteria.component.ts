@@ -186,7 +186,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         let self = this;
         this.subscribeToEventQueueService(this.domain as any, 'SAVE_DATA', function () {
             self.saveData();
-            self.saveCritRows();
         } );
         this.subscribeToEventQueueService(this.domain as any, 'CANCEL_DATA', function () {
             self.domain.resetToolCriteria();
