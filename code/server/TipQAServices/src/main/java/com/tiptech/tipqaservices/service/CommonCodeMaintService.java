@@ -126,6 +126,11 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -133,203 +138,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprRejectListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApprRejectUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ApprRejectUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
-import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
-import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.AssetStatusResponseListDTO;
-import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
-import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
-import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
-import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ClauseCodeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ClauseCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.CostWorkTypeListRequestDTO;
-import com.tiptech.tipqaservices.dto.CostWorkTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.CostWorkTypeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.CreateLogEventRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateLogEventStateDTO;
-import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
-import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomerTypeListRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomerTypeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomerTypeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
-import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
-import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.DetectionControlListRequestDTO;
-import com.tiptech.tipqaservices.dto.DetectionControlListResponseDTO;
-import com.tiptech.tipqaservices.dto.DetectionControlUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.DetectionControlUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.EndUsePartModelListRequestDTO;
-import com.tiptech.tipqaservices.dto.EndUsePartModelListResponseDTO;
-import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
-import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
-import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.EventAuditAtRevisionRequestDTO;
-import com.tiptech.tipqaservices.dto.EventAuditAtRevisionResponseDTO;
-import com.tiptech.tipqaservices.dto.EventAuditListResponseDTO;
-import com.tiptech.tipqaservices.dto.EventListRequestDTO;
-import com.tiptech.tipqaservices.dto.EventListResponseDTO;
-import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
-import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
-import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.EventRequestDTO;
-import com.tiptech.tipqaservices.dto.EventResponseDTO;
-import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
-import com.tiptech.tipqaservices.dto.FailureModeListResponseDTO;
-import com.tiptech.tipqaservices.dto.FailureModeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.FailureModeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListRequestDTO;
-import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
-import com.tiptech.tipqaservices.dto.GTransactLogResponseDTO;
-import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
-import com.tiptech.tipqaservices.dto.GetEventPartNumberRelListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetEventPartNumberRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetEventSegmentRelListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetEventSegmentRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetEventSegmentRelPartsRequestDTO;
-import com.tiptech.tipqaservices.dto.GetEventSegmentRelPartsResponseDTO;
-import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
-import com.tiptech.tipqaservices.dto.GtCalCSVGenerateRequestDTO;
-import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
-import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
-import com.tiptech.tipqaservices.dto.GtCommCritHistResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCommCritHistResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCommToCritResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtCustTransResposesListDTO;
-import com.tiptech.tipqaservices.dto.GtEscalationResponseDTO;
-import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
-import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseDTO;
-import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
-import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
-import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtMasterCalibrationResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterHistResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterHistResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseDTO;
-import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtProcessAllowedListDTO;
-import com.tiptech.tipqaservices.dto.GtProcessResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseDTO;
-import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtPwadminRequestDTO;
-import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
-import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
-import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
-import com.tiptech.tipqaservices.dto.GtStdUsedResponeDTO;
-import com.tiptech.tipqaservices.dto.GtStdUsedResponeListDTO;
-import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
-import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
-import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
-import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
-import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtToolFamilyResponseDTO;
-import com.tiptech.tipqaservices.dto.GtToolFamilyResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtToolUseResponseDTO;
-import com.tiptech.tipqaservices.dto.GtToolUseResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtTstStationResponseDTO;
-import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
-import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
-import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
-import com.tiptech.tipqaservices.dto.LogEventListRequestDTO;
-import com.tiptech.tipqaservices.dto.LogEventListResponseDTO;
-import com.tiptech.tipqaservices.dto.LogEventSummaryDataRequestDTO;
-import com.tiptech.tipqaservices.dto.LogEventSummaryDataResponseDTO;
-import com.tiptech.tipqaservices.dto.LogEventSummaryListRequestDTO;
-import com.tiptech.tipqaservices.dto.LogEventSummaryListResponseDTO;
-import com.tiptech.tipqaservices.dto.LogEventSummaryUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.LogEventSummaryUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.LogEventUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.LogEventUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
-import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
-import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
-import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.NcDfctCSVGenerateRequestDTO;
-import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
-import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
-import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.PreventionControlListRequestDTO;
-import com.tiptech.tipqaservices.dto.PreventionControlListResponseDTO;
-import com.tiptech.tipqaservices.dto.PreventionControlUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.PreventionControlUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.SampleAdjustListReponseDTO;
-import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
-import com.tiptech.tipqaservices.dto.SampleAdjustSetupReponseDTO;
-import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveGSkillLevelOverrideRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveLabelDataProcessDTO;
-import com.tiptech.tipqaservices.dto.SaveLabelDataRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateEventPartNumberRelRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateEventSegmentRelRequestDTO;
-import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
-import com.tiptech.tipqaservices.dto.SnLogEventWithSegmentsDTO;
-import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -8698,8 +8507,92 @@ public class CommonCodeMaintService {
         Object result = codeMaintenanceUtilDAO.get5WhyPopupData(request, className, snFieldName, letterFieldName);
         Common5WhyPopupResponseDTO response = new Common5WhyPopupResponseDTO();
         if (!isNull(result)) {
-            response = complaintHandlingService.populateCH5WhyPopupData((CH5WhyPopup) result);
+            if ("CH".equals(request.getModuleName())) {
+                CH5WhyPopup ch5WhyPopup = (CH5WhyPopup)result;
+                PropertyHelper.copyProperties(ch5WhyPopup, response);
+                response.setModule5WhyPopupPk(ch5WhyPopup.getcH5WhyPopupPk());
+                response.setModulesn(ch5WhyPopup.getChsn());
+                setMemoTextFor5WhyEditors(response);
+            } else if ("CA".equals(request.getModuleName())) {
+                PropertyHelper.copyProperties(result, response);
+                snFieldName = "casn";
+                letterFieldName = "caLetter";
+            } else if ("NC".equals(request.getModuleName())) {
+                PropertyHelper.copyProperties(result, response);
+                snFieldName = "ncsn";
+                letterFieldName = "ncLetter";
+            }
         }
         return response;
+    }
+
+    public BaseDTO save5WhyPopupData(Common5WhyPopupResponseDTO request) {
+        BaseDTO response = new BaseDTO();
+        saveMemoTextFor5WhyEditors(request);
+        if ("CH".equals(request.getModuleType())) {
+            CH5WhyPopup ch5WhyPopup = new CH5WhyPopup();
+            PropertyHelper.copyProperties(request, ch5WhyPopup);
+            ch5WhyPopup.setcH5WhyPopupPk(request.getModule5WhyPopupPk());
+            ch5WhyPopup.setChsn(request.getModulesn());
+            codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopup);
+        } else if ("CA".equals(request.getModuleType())) {
+
+        } else if ("NC".equals(request.getModuleType())) {
+
+        }
+
+        return response;
+    }
+
+    private void setMemoTextFor5WhyEditors(Common5WhyPopupResponseDTO response) {
+        if (response.getWhy1Mtsn() > 0) {
+            response.setFiveWhyText1(get5WhyTextFromMtsn(response.getModuleType(), response.getWhy1Mtsn(), response.getBusinessUnit()));
+        }
+        if (response.getWhy2Mtsn() > 0) {
+            response.setFiveWhyText2(get5WhyTextFromMtsn(response.getModuleType(), response.getWhy2Mtsn(), response.getBusinessUnit()));
+        }
+        if (response.getWhy3Mtsn() > 0) {
+            response.setFiveWhyText3(get5WhyTextFromMtsn(response.getModuleType(), response.getWhy3Mtsn(), response.getBusinessUnit()));
+        }
+        if (response.getWhy4Mtsn() > 0) {
+            response.setFiveWhyText4(get5WhyTextFromMtsn(response.getModuleType(), response.getWhy4Mtsn(), response.getBusinessUnit()));
+        }
+        if (response.getWhy5Mtsn() > 0) {
+            response.setFiveWhyText5(get5WhyTextFromMtsn(response.getModuleType(), response.getWhy5Mtsn(), response.getBusinessUnit()));
+        }
+        if (response.getRootCauseMtsn() > 0) {
+            response.setRootCauseText(get5WhyTextFromMtsn(response.getModuleType(), response.getRootCauseMtsn(), response.getBusinessUnit()));
+        }
+    }
+
+    private void saveMemoTextFor5WhyEditors(Common5WhyPopupResponseDTO response) {
+        if (response.isFiveWhyText1Revised()) {
+            response.setWhy1Mtsn(memosDAO.updateMemo(response.getModuleType(), response.getFiveWhyText1(), response.getBusinessUnit(), response.getWhy1Mtsn()));
+        }
+        if (response.isFiveWhyText2Revised()) {
+            response.setWhy2Mtsn(memosDAO.updateMemo(response.getModuleType(), response.getFiveWhyText2(), response.getBusinessUnit(), response.getWhy2Mtsn()));
+        }
+        if (response.isFiveWhyText3Revised()) {
+            response.setWhy3Mtsn(memosDAO.updateMemo(response.getModuleType(), response.getFiveWhyText3(), response.getBusinessUnit(), response.getWhy3Mtsn()));
+        }
+        if (response.isFiveWhyText4Revised()) {
+            response.setWhy4Mtsn(memosDAO.updateMemo(response.getModuleType(), response.getFiveWhyText4(), response.getBusinessUnit(), response.getWhy4Mtsn()));
+        }
+        if (response.isFiveWhyText5Revised()) {
+            response.setWhy5Mtsn(memosDAO.updateMemo(response.getModuleType(), response.getFiveWhyText5(), response.getBusinessUnit(), response.getWhy5Mtsn()));
+        }
+        if (response.isRootCauseTextRevised()) {
+            response.setRootCauseMtsn(memosDAO.updateMemo(response.getModuleType(), response.getRootCauseText(), response.getBusinessUnit(), response.getRootCauseMtsn()));
+        }
+    }
+
+    private String get5WhyTextFromMtsn(String moduleType, long mtsn, String businessUnit) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setModuleType(moduleType);
+        memoReq.setMtsn(mtsn);
+        memoReq.setrStatus("A");
+        memoReq.setBusinessUnit(userInfo.getBusinessUnit());
+        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit);
+        return memoText.getText();
     }
 }

@@ -4848,12 +4848,4 @@ public class ComplaintHandlingService {
         List<ChTypeRptTypeRel> chTypeRptTypeRelList = utilDAO.getRelationData(businessUnitList, chRptType, "chRptType", ChTypeRptTypeRel.class);
         complaintHandlingDAO.deleteObjects(chTypeRptTypeRelList);
     }
-
-    public Common5WhyPopupResponseDTO populateCH5WhyPopupData(CH5WhyPopup result) {
-        Common5WhyPopupResponseDTO response = new Common5WhyPopupResponseDTO();
-        PropertyHelper.copyProperties(result, response);
-        response.setModule5WhyPopupPk(result.getcH5WhyPopupPk());
-        response.setModulesn(result.getChsn());
-        return response;
-    }
 }
