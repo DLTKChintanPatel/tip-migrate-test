@@ -2160,6 +2160,7 @@ public class CorrectiveActionService extends BaseDAO {
                         if (isNull(calineCaCo)) {
                             CalineCaCo calineCaCoTemp = new CalineCaCo();
                             setFildsInCaCoTemp(calineCaCoTemp, calineD, caTypeObj);
+                            calineCaCoTemp.setContainImplemented("F");
                             correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
                             calineCaCoList.add(calineCaCoTemp);
                         } else {
@@ -2752,6 +2753,9 @@ public class CorrectiveActionService extends BaseDAO {
         }
         if (caline.getIsPreventTextRevised().equalsIgnoreCase("T")) {
             caline.setPreventMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getPreventiveActionDescription(), 0L));
+        }
+        if (caline.getIsContainTextRevised().equalsIgnoreCase("T")) {
+            caline.setContainMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getContainmentText(), 0L));
         }
     }
 

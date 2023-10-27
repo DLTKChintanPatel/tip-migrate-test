@@ -36,6 +36,7 @@ public class CaTypeExtHist {
     private String discrepancyDescTable;
     private String followUpDesc;
     private String followUpDescTable;
+    private String tabOptForContainmentAction;
 
     public String getReqApprRejectReason() {
         return reqApprRejectReason;
@@ -270,5 +271,13 @@ public class CaTypeExtHist {
 
     public void setForceActionDueDate(String forceActionDueDate) {
         this.forceActionDueDate = forceActionDueDate;
+    }
+
+    public String getTabOptForContainmentAction() {
+        return tabOptForContainmentAction;
+    }
+
+    public void setTabOptForContainmentAction(String tabOptForContainmentAction) {
+        this.tabOptForContainmentAction = tabOptForContainmentAction;
     }
 }

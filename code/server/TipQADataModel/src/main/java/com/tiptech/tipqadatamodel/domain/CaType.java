@@ -265,6 +265,7 @@ public class CaType  extends DomainBase {
     private String discrepancyDescTable;
     private String followUpDesc;
     private String followUpDescTable;
+    private String tabOptForContainmentAction;
 
 
 
@@ -2417,6 +2418,13 @@ public class CaType  extends DomainBase {
         return type + '-' + businessUnit;
     }
 
+    public String getTabOptForContainmentAction() {
+        return tabOptForContainmentAction;
+    }
+
+    public void setTabOptForContainmentAction(String tabOptForContainmentAction) {
+        this.tabOptForContainmentAction = tabOptForContainmentAction;
+    }
 
     @Override
     public String toString() {
