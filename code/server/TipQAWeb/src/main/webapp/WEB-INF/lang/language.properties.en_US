@@ -11739,3 +11739,4 @@ INSPECTION_SN=Inspection SN
 SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER = Selected rows are intended for Supplier Email Destination but do not contain supplier
 SHOW_PRIMARY_INTERNAL_CONTRACT = Show Primary Internal Contact
 PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING = Please enter Score for Criteria(s) (%1%) before completing.
+REACTIVATE_CONFIRM_MANUFACTURING_PLAN=This Manufacturing Plan is currently inactive. Would you like to reactivate?
