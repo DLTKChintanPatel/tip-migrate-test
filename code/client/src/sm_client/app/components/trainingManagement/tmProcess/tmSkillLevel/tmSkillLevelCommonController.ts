@@ -234,6 +234,10 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             this.domain.currentSelectedRecord.isAttachmentRevised = "F";
             this.domain.currentSelectedRecord.isCommentTextRevised = "F";
             this.domain.currentSelectedRecord.isTrainingTextRevised = "F";
+            if (this.domain.isReactivationFailed == true) {
+                this.domain.currentSelectedRecord.rstatus = 'I';
+                this.domain.isReactivationFailed = false;
+            }
             this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
         });
     }
@@ -256,6 +260,11 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         if (this.warningMessage) {
             isValid = false;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            if (this.domain.currentSelectedRecord.rstatus == 'I') {
+                this.domain.isReactivationFailed = true;
+                this.domain.currentSelectedRecord.rstatus = 'A';
+                this.navToTab("app.trainingmanagement.tmskilllevel.tmskillleveltraining");
+            }
         }
         return isValid;
     }
