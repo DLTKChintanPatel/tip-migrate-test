@@ -11739,3 +11739,4 @@ INSPECTION_SN=Inspection SN
 SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER = Selected rows are intended for Supplier Email Destination but do not contain supplier
 SHOW_PRIMARY_INTERNAL_CONTRACT = Show Primary Internal Contact
 PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING = Please enter Score for Criteria(s) (%1%) before completing.
+TM_SKILL_LEVEL = Skill Level
