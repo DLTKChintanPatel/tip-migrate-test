@@ -5,6 +5,11 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { Popup5WhyService } from './5WhyPopup.service';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.state';
+import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopupRequestDTO.model';
+import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
 
 @Component({
     selector: 'tip-5why-popup',
@@ -13,18 +18,34 @@ import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() modalTitle: string;
+    @Input() moduleType: any;
     angularDataService: AngularDataService;
     userData: any;
     vari: any[];
     name: string;
     popup5WhyData: any;
-    isStatusViewOnly: boolean;
     selectedRowKeys: number[];
     expandRowKey: number[];
     recordEdited: boolean;
     saveDataDisable: boolean;
     screenIsViewOnly: boolean = false;
-    currentSelectedTemplate: any = {};   
+    currentSelectedTemplate: any = {};  
+    @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
+    @ViewChild('5WhyHTMLEditor2') fiveWhyHTMLEditor2: DxHtmlEditorComponent;
+    @ViewChild('5WhyHTMLEditor3') fiveWhyHTMLEditor3: DxHtmlEditorComponent;
+    @ViewChild('5WhyHTMLEditor4') fiveWhyHTMLEditor4: DxHtmlEditorComponent;
+    @ViewChild('5WhyHTMLEditor5') fiveWhyHTMLEditor5: DxHtmlEditorComponent;
+    @ViewChild('5WhyRootCauseHTMLEditor') fiveWhyRootCauseHTMLEditor: DxHtmlEditorComponent; 
+    caRecord: any;
+    caLineItem: any;
+    ca6mPopupCodes: any;
+    record: any;
+    lineItem: any;
+    moduleSn: number;
+    letter: string;
+    letterOrd: any;
+    isPreview: boolean;
+    isRequired: boolean;
 
 
     
@@ -36,6 +57,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
+        this.screenIsViewOnly = false;
         this.initialize();
     }
     
@@ -50,17 +72,49 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
 
     clickPopup5WhyOkFunction() {
-        // let params: popup5WhyDataDTO = {
-        //     "ca6MPopupCodes": this.ca6mPopupCodes,
-        //     "popup5WhyData":  this.popup5WhyData
-        // };
-        // this.popup5WhyService.savepopup5WhyData(params).subscribe(data => {
-        //     if (data.message) {
-        //         this.showWarningMessage(data.message);
-        //     } else {
-        //         hideModal('#popup5WhyForm');
-        //     }
-        // });
+        if (this.isPreview) {
+            hideModal('#popup5WhyForm');
+        } else {
+            let params: Common5WhyPopupResponseDTO = this.prepareParamsFor5WhyOkFunction();
+            this.popup5WhyService.save5WhyPopupData(params).subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    hideModal('#popup5WhyForm');
+                }
+            });
+        }
+    }
+
+    prepareParamsFor5WhyOkFunction() {
+        return {
+            businessUnit: this.record.businessUnit, 
+            module5WhyPopupPk: this.popup5WhyData.module5WhyPopupPk ? this.popup5WhyData.module5WhyPopupPk : 0,
+            moduleType: this.moduleType,
+            letter: this.letter,
+            modulesn: this.moduleSn,
+            letterOrd: this.letterOrd,
+            rstatus: 'A',
+            rootCauseMtsn: this.popup5WhyData.rootCauseMtsn ? this.popup5WhyData.rootCauseMtsn : 0,
+            why1Mtsn: this.popup5WhyData.why1Mtsn ? this.popup5WhyData.why1Mtsn : 0,
+            why2Mtsn: this.popup5WhyData.why2Mtsn ? this.popup5WhyData.why2Mtsn : 0,
+            why3Mtsn: this.popup5WhyData.why3Mtsn ? this.popup5WhyData.why3Mtsn : 0,
+            why4Mtsn: this.popup5WhyData.why4Mtsn ? this.popup5WhyData.why4Mtsn : 0,
+            why5Mtsn: this.popup5WhyData.why5Mtsn ? this.popup5WhyData.why5Mtsn : 0,
+            fiveWhyText1: this.popup5WhyData.fiveWhyText1 ? this.popup5WhyData.fiveWhyText1: null,
+            fiveWhyText2: this.popup5WhyData.fiveWhyText2 ? this.popup5WhyData.fiveWhyText2: null,
+            fiveWhyText3: this.popup5WhyData.fiveWhyText3 ? this.popup5WhyData.fiveWhyText3: null,
+            fiveWhyText4: this.popup5WhyData.fiveWhyText4 ? this.popup5WhyData.fiveWhyText4: null,
+            fiveWhyText5: this.popup5WhyData.fiveWhyText5 ? this.popup5WhyData.fiveWhyText5: null,
+            rootCauseText: this.popup5WhyData.rootCauseText ? this.popup5WhyData.rootCauseText: null,
+        
+            fiveWhyText1Revised: this.popup5WhyData.fiveWhyText1Revised ? this.popup5WhyData.fiveWhyText1Revised: null,
+            fiveWhyText2Revised: this.popup5WhyData.fiveWhyText2Revised ? this.popup5WhyData.fiveWhyText2Revised: null,
+            fiveWhyText3Revised: this.popup5WhyData.fiveWhyText3Revised ? this.popup5WhyData.fiveWhyText3Revised: null,
+            fiveWhyText4Revised: this.popup5WhyData.fiveWhyText4Revised ? this.popup5WhyData.fiveWhyText4Revised: null,
+            fiveWhyText5Revised: this.popup5WhyData.fiveWhyText5Revised ? this.popup5WhyData.fiveWhyText5Revised: null,
+            rootCauseTextRevised: this.popup5WhyData.rootCauseTextRevised ? this.popup5WhyData.rootCauseTextRevised: null,
+        };
     }
 
     showWarningMessage(msg: string) {        
@@ -68,49 +122,79 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
 
     getPopupData() {
-        // let params: any = {
-        //     "casn":         this.caRecord.casn,
-        //     "businessUnit": this.caRecord.businessUnit
-        // };
-        // if (this.caLineItem) {
-        //     params.caLetter = this.caLineItem.caLetter;
-        // } else {
-        //     params.caLetter = " ";
-        // }
-        // this.popup5WhyService.getpopup5WhyData(params).subscribe(data => {
-        //     if (data.message) {
-        //         this.showWarningMessage(data.message);
-        //     } else {
-        //         this.ca6mPopupCodes = data.ca6MPopupCodes;
-        //         this.populatePopupGridData();
-        //         this.popup5WhyData = data.popup5WhyData;
-        //         if (this.popup5WhyData == null) {
-        //             this.popup5WhyData = {
-        //                 "casn":           this.caRecord.casn,
-        //                 "businessUnit":   this.caRecord.businessUnit,
-        //                 "primaryCause":   0,
-        //                 "secondaryCause": 0,
-        //                 "tertiaryCause":  0
-        //             };
-        //             if (this.caLineItem) {
-        //                 this.popup5WhyData.caLetter = this.caLineItem.caLetter;
-        //             } else {
-        //                 this.popup5WhyData.caLetter = " ";
-        //             }
-        //         }
-        //         this.setupCauseSelections();
-        //     }
-        // });
+        let params: Get5WhyPopupRequestDTO = {
+            "modulesn":         this.moduleSn,
+            "businessUnit": this.record.businessUnit, 
+            "letter": this.letter
+        };
+
+        this.popup5WhyService.get5WhyPopupData(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.popup5WhyData = data;
+            }
+        });
     }
 
-    openPopup5Why(params?: {isStatusViewOnly: boolean, caRecord: any, caLineItem: any}) {
-        //this.isStatusViewOnly = params.isStatusViewOnly;
-        // this.caRecord = params.caRecord;
-        // this.caLineItem = params.caLineItem;
-        this.getPopupData();
-
+    openPopup5Why(params?: {screenIsViewOnly: boolean, moduleSn?: number, letter?: string
+    ,letterOrd?: any,  record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean}) {
+        this.screenIsViewOnly = params.screenIsViewOnly;
+        this.moduleSn = params.moduleSn;
+        this.letter = params.letter;
+        this.record = params.record;
+        this.lineItem = params.lineItem;
+        this.letterOrd = params.letterOrd;
+        this.isPreview = params.isPreview;
+        this.isRequired = params.isRequired;
+        if (!this.isPreview) {
+            this.getPopupData();
+        }
+        
         setTimeout(() => {
             showModal('#popup5WhyForm');
         }, 0);
+    }
+
+    setFiveWhyHTMLEditor1() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.fiveWhyHTMLEditor1, editorConfig);
+    }
+
+    setFiveWhyHTMLEditor2() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.fiveWhyHTMLEditor2, editorConfig);
+    }
+
+    setFiveWhyHTMLEditor3() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.fiveWhyHTMLEditor3, editorConfig);
+    }
+
+    setFiveWhyHTMLEditor4() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.fiveWhyHTMLEditor4, editorConfig);
+    }
+
+    setFiveWhyHTMLEditor5() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.fiveWhyHTMLEditor5, editorConfig);
+    }
+
+    setFiveWhyRootCauseHTMLEditor() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.fiveWhyRootCauseHTMLEditor, editorConfig);
     }
 }

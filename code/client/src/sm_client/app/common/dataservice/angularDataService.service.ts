@@ -2898,6 +2898,8 @@ import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.m
 import { AmTypeToPfCodeRelListRequestDTO } from './dto/amTypeToPfCodeRelListRequestDTO.model';
 import { AmTypeToPfCodeRelListResponseDTO } from './dto/amTypeToPfCodeRelListResponseDTO.model';
 import { SaveAmTypeToPfCodeRelRequestDTO } from './dto/saveAmTypeToPfCodeRelRequestDTO.model';
+import { Common5WhyPopupResponseDTO } from './dto/common5WhyPopupResponseDTO.model';
+import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13380,5 +13382,13 @@ saveOrUpdateAccessControlModule(params) {
 
     saveAmTypeToPfCodeRel(params: SaveAmTypeToPfCodeRelRequestDTO) {
         return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/saveAmTypeToPfCodeRel', params);
+    }
+
+    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.doPut<Common5WhyPopupResponseDTO>('get5WhyPopupData', params);
+    }
+
+    save5WhyPopupData(params: Common5WhyPopupResponseDTO) {
+        return this.doPut<BaseDTO>('save5WhyPopupData', params);
     }
 }
