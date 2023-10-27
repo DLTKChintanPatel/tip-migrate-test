@@ -127,4 +127,8 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
         }
         this.dataModified();
     }
+
+    enableTabOption() {
+        return this.domain.currentSelectedRecord.typeStyle == 'T' ? true : this.domain.currentSelectedRecord.containment == 'T';
+    }
 }
