@@ -412,7 +412,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow.programValidate = "O";
         this.domain.selectedListRow.projectValidate = "O";
         this.domain.selectedListRow.prvntCmpltOnNcr = "T";
-        this.domain.selectedListRow.prvntInspCmplt = "T";
         this.domain.selectedListRow.requireSerialMeasurements = "T";
         this.domain.selectedListRow.reqResultText = "N";
         this.domain.selectedListRow.reqPassFail = "M";
