@@ -13,7 +13,7 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { CAListResultDTO } from '../../../common/dataservice/dto/cAListResultDTO.model';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
@@ -420,7 +420,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.conditionFormatComponent.openConditionFormat();
     }
 
-    loadCAList(params?: any, qsource?: any) {
+    queryCa($event: QueryParamsType): void {
+        this.loadCAList($event.params, $event.querySource);
+    }
+
+    clearCaQuery(): void {
+        this.domain.qfQuery = null;
+    }
+
+    loadCAList(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
