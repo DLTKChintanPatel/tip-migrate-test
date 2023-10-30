@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
    mods by: Enosis
-   date: 10/19/2023
+   date: 10/30/2023
    versions: 10.18
    issue: 1878151
    desc: UPDATE JOIN_TEXT for G_SKILLS_TO_EMP table 
