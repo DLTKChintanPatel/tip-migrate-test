@@ -105,7 +105,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
                                 exportTracker,
                                 amTypeMigrationDTO,
                                 amType.getAuditTypeCode(),
-                                amType.getAmTypeKey(),
+                                amType.getAmTypeKey() == null ? 0 : amType.getAmTypeKey(),
                                 amType.getTypeRev(),
                                 amType.getTypeRev(),
                                 "AM",
