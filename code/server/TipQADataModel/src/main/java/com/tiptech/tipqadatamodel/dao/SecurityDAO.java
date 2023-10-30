@@ -47,6 +47,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -381,7 +382,7 @@ public class SecurityDAO extends BaseDAO {
         for (Object o : menuAccessList) {
             Object j[] = (Object[]) o;
             MenuItemDTO menuItemDTO = new MenuItemDTO();
-            menuItemDTO.setAccessType((String) j[0]);
+            menuItemDTO.setAccessType(String.valueOf(j[0]));
             menuItemDTO.setMenuItem((String) j[1]);
             menuItemDTO.setModuleType((String) j[2]);
             BigDecimal bd = ((BigDecimal) j[3]);
@@ -1279,7 +1280,7 @@ public class SecurityDAO extends BaseDAO {
         for (Object[] o : queryResponse) {
             GridConfigAccessDTO gridConfigAccess = new GridConfigAccessDTO();
             gridConfigAccess.setSecurityGroup((String) o[0]);
-            gridConfigAccess.setAlllowMaintainPublicGrid(((String) o[1]).equals("T") ? true : false);
+            gridConfigAccess.setAlllowMaintainPublicGrid(( String.valueOf(o[1])).equals("T") ? true : false);
             response.add(gridConfigAccess);
         }
         return response;

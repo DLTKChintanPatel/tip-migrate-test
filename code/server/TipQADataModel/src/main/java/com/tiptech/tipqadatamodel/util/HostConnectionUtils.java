@@ -113,7 +113,7 @@ public final class HostConnectionUtils {
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
         }
-        prop.setProperty("hibernate.dialect", dialect);
+//        prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.password", password);
