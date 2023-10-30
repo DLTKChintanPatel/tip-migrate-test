@@ -2797,6 +2797,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return window.innerHeight / 1.35;
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.mode = 'standard';
         gridConfig.keyExpr = 'stepSn';
 
         let superOnContentReady = gridConfig.onContentReady;
