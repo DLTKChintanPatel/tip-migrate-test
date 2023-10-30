@@ -8,7 +8,13 @@ package com.tiptech.tipqadatamodel.util;
 
 import java.sql.Types;
 //import org.hibernate.dialect.SQLServer2012Dialect;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.boot.model.FunctionContributions;
 import org.hibernate.dialect.SQLServerDialect;
+import org.hibernate.type.SqlTypes;
+import org.hibernate.type.StandardBasicTypes;
+import org.hibernate.type.descriptor.jdbc.JdbcType;
+import org.hibernate.type.descriptor.jdbc.spi.JdbcTypeRegistry;
 //import org.hibernate.type.StringNVarcharType;
 
 /**
@@ -23,7 +29,7 @@ public class TipSqlServerDialect extends SQLServerDialect {
     public TipSqlServerDialect() {
         super();
         
-//        registerHibernateType(Types.NVARCHAR, StringNVarcharType.INSTANCE.getName());
+//         registerHibernateType(Types.NVARCHAR, StandardBasicTypes.StringNVarcharType.INSTANCE.getName());
 //        registerColumnType(Types.BLOB, "varbinary(MAX)");
 //        registerColumnType(Types.CLOB, "nvarchar(MAX)");
 //        registerColumnType(Types.INTEGER, "numeric($p,$s)");
@@ -47,5 +53,57 @@ public class TipSqlServerDialect extends SQLServerDialect {
 //        registerColumnType(Types.VARCHAR, 255, "nvarchar($l)");
 //        registerColumnType(Types.TIMESTAMP, "datetime");
 //        registerColumnType(Types.TIME, "datetime");
+
+
+    }
+
+//    @Override
+//    public JdbcType resolveSqlTypeDescriptor(String columnTypeName,
+//                                             int jdbcTypeCode,
+//                                             int precision,
+//                                             int scale,
+//                                             JdbcTypeRegistry jdbcTypeRegistry) {
+//
+//
+//        switch ( jdbcTypeCode ) {
+//            case Types.FLOAT:
+//                jdbcTypeCode = Types.DOUBLE;
+//                break;
+//            case Types.TINYINT:
+//            case Types.INTEGER:
+//            case Types.DECIMAL:
+//                jdbcTypeCode = Types.BIGINT;
+//                break;
+//            case Types.CHAR:
+//            case Types.NVARCHAR:
+//                jdbcTypeCode = StandardBasicTypes.STRING.getSqlTypeCode();
+//                break;
+//        }
+//
+//        return super.resolveSqlTypeDescriptor(
+//                columnTypeName,
+//                jdbcTypeCode,
+//                precision,
+//                scale,
+//                jdbcTypeRegistry
+//        );
+//    }
+
+    @Override
+    public String columnType(int sqlTypeCode) {
+        String columnType = "";
+
+        switch (sqlTypeCode) {
+            case Types.CHAR:
+                columnType = "nvarchar(MAX)";
+                break;
+            case Types.NVARCHAR:
+                columnType = "nvarchar(MAX)";
+                break;
+
+        }
+
+        return columnType;
+
     }
 }

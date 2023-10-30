@@ -117,7 +117,7 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaweb.security.RestRequestIntercepterConfig" name="BROWSER_CACHE_CONTROL"/>
   <method class="com.tiptech.tipqaweb.security.RestRequestIntercepterConfig" name="void addResourceHandlers(org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry)"/>
   <class name="com.tiptech.tipqaweb.security.RestAuthenticationSuccessHandler"/>
-  <method class="com.tiptech.tipqaweb.security.RestAuthenticationSuccessHandler" name="void onAuthenticationSuccess(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, org.springframework.security.core.Authentication)"/>
+  <method class="com.tiptech.tipqaweb.security.RestAuthenticationSuccessHandler" name="void onAuthenticationSuccess(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.Authentication)"/>
   <method class="com.tiptech.tipqaweb.security.RestAuthenticationSuccessHandler" name="void setRequestCache(org.springframework.security.web.savedrequest.RequestCache)"/>
   <class name="com.tiptech.tipqaweb.security.SessionEndedListener"/>
   <field class="com.tiptech.tipqaweb.security.SessionEndedListener" name="recordLockingService"/>
@@ -129,28 +129,28 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.security.SessionEndedListener" name="void onApplicationEvent(org.springframework.context.ApplicationEvent)"/>
   <method class="com.tiptech.tipqaweb.security.SessionEndedListener" name="void onApplicationEvent(org.springframework.security.core.session.SessionDestroyedEvent)"/>
   <class name="com.tiptech.tipqaweb.security.RESTAuthenticationFailureHandler"/>
-  <method class="com.tiptech.tipqaweb.security.RESTAuthenticationFailureHandler" name="void onAuthenticationFailure(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException)"/>
+  <method class="com.tiptech.tipqaweb.security.RESTAuthenticationFailureHandler" name="void onAuthenticationFailure(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException)"/>
   <class name="com.tiptech.tipqaweb.security.JwtAuthenticationSuccessHandler"/>
-  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationSuccessHandler" name="void onAuthenticationSuccess(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, org.springframework.security.core.Authentication)"/>
+  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationSuccessHandler" name="void onAuthenticationSuccess(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.Authentication)"/>
   <class name="com.tiptech.tipqaweb.security.RestLogoutHandler"/>
-  <method class="com.tiptech.tipqaweb.security.RestLogoutHandler" name="void onLogoutSuccess(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, org.springframework.security.core.Authentication)"/>
+  <method class="com.tiptech.tipqaweb.security.RestLogoutHandler" name="void onLogoutSuccess(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.Authentication)"/>
   <class name="com.tiptech.tipqaweb.security.JwtUtil"/>
   <field class="com.tiptech.tipqaweb.security.JwtUtil" name="logger"/>
   <method class="com.tiptech.tipqaweb.security.JwtUtil" name="java.lang.String generateToken(com.tiptech.tipqaweb.security.model.JwtUser)"/>
   <method class="com.tiptech.tipqaweb.security.JwtUtil" name="com.tiptech.tipqaweb.security.model.JwtUser parseToken(java.lang.String)"/>
   <class name="com.tiptech.tipqaweb.security.RestAuthenticationEntryPoint"/>
-  <method class="com.tiptech.tipqaweb.security.RestAuthenticationEntryPoint" name="void commence(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException)"/>
+  <method class="com.tiptech.tipqaweb.security.RestAuthenticationEntryPoint" name="void commence(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException)"/>
   <class name="com.tiptech.tipqaweb.security.RestAuthenticationAccessDeniedHandler"/>
-  <method class="com.tiptech.tipqaweb.security.RestAuthenticationAccessDeniedHandler" name="void handle(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, org.springframework.security.access.AccessDeniedException)"/>
+  <method class="com.tiptech.tipqaweb.security.RestAuthenticationAccessDeniedHandler" name="void handle(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, org.springframework.security.access.AccessDeniedException)"/>
   <class name="com.tiptech.tipqaweb.security.JwtAuthenticationProvider"/>
   <field class="com.tiptech.tipqaweb.security.JwtAuthenticationProvider" name="jwtUtil"/>
   <method class="com.tiptech.tipqaweb.security.JwtAuthenticationProvider" name="org.springframework.security.core.userdetails.UserDetails retrieveUser(java.lang.String, org.springframework.security.authentication.UsernamePasswordAuthenticationToken)"/>
   <method class="com.tiptech.tipqaweb.security.JwtAuthenticationProvider" name="void additionalAuthenticationChecks(org.springframework.security.core.userdetails.UserDetails, org.springframework.security.authentication.UsernamePasswordAuthenticationToken)"/>
   <method class="com.tiptech.tipqaweb.security.JwtAuthenticationProvider" name="boolean supports(java.lang.Class)"/>
   <class name="com.tiptech.tipqaweb.security.JwtAuthenticationFilter"/>
-  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter" name="void successfulAuthentication(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, javax.servlet.FilterChain, org.springframework.security.core.Authentication)"/>
-  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter" name="org.springframework.security.core.Authentication attemptAuthentication(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse)"/>
-  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter" name="boolean requiresAuthentication(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse)"/>
+  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter" name="void successfulAuthentication(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, jakarta.servlet.FilterChain, org.springframework.security.core.Authentication)"/>
+  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter" name="org.springframework.security.core.Authentication attemptAuthentication(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)"/>
+  <method class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter" name="boolean requiresAuthentication(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)"/>
   <class name="com.tiptech.tipqaweb.security.TipAuthenticationProvider"/>
   <field class="com.tiptech.tipqaweb.security.TipAuthenticationProvider" name="context"/>
   <field class="com.tiptech.tipqaweb.security.TipAuthenticationProvider" name="userService"/>
@@ -126017,11 +126017,11 @@ to act on classes which have been obfuscated.
   <class name="com.tiptech.tipqaweb.controller.SFEQueryController" map="R"/>
   <field class="com.tiptech.tipqaweb.controller.SFEQueryController" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.SFEQueryController" name="sfeQueryService" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO saveMachineQuery(com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO deleteMachineQuery(javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO getSetup(javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO saveMachineQuery(com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO deleteMachineQuery(jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO getSetup(jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.QuerySaveResponseDTO saveUserQuery(com.tiptech.tipqaservices.dto.QuerySaveRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO getSavedQueries(javax.servlet.http.HttpServletRequest)" map="C"/>
+  <method class="com.tiptech.tipqaweb.controller.SFEQueryController" name="com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO getSavedQueries(jakarta.servlet.http.HttpServletRequest)" map="C"/>
   <class name="com.tiptech.tipqaweb.controller.SupplierCommunicationController" map="S"/>
   <field class="com.tiptech.tipqaweb.controller.SupplierCommunicationController" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.SupplierCommunicationController" name="supplierCommunicationService" map="B"/>
@@ -126098,11 +126098,11 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.MemoResponseDTO getAuditMemoText(com.tiptech.tipqaservices.dto.MemoRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO getAmSpecificCriteriaList(com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AmPwadminDTO getAmPwadmin()" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO reassignAudit(com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO reassignAudit(com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO saveAmObjectiveComment(com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="org.springframework.http.ResponseEntity auditScheduleReport(com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO auditCleanup(com.tiptech.tipqaservices.dto.SaveAuditRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO auditCleanup(com.tiptech.tipqaservices.dto.SaveAuditRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AmApprovalResponseDTO setAuditApproval(com.tiptech.tipqaservices.dto.AmApprovalRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateResponseDTO updateAmCommonCriteria(com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="java.util.List amSchedulingTypeSelect(com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO)" map="A"/>
@@ -126140,10 +126140,10 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListResponseDTO getAMCommonCriteria()" map="D"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AmTypeListResponseDTO getAvailableAuditTypes(com.tiptech.tipqaservices.dto.AuditTypesRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO auditUnlockLogout(com.tiptech.tipqaservices.dto.SaveAuditRequestDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO auditUnlockLogout(com.tiptech.tipqaservices.dto.SaveAuditRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO saveAuditRecord(com.tiptech.tipqaservices.dto.SaveAuditRequestDTO, javax.servlet.http.HttpServletRequest)" map="C"/>
-  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO updateCriteria(com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO saveAuditRecord(com.tiptech.tipqaservices.dto.SaveAuditRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="C"/>
+  <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AuditSaveResponseDTO updateCriteria(com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO getAmPassFailCodes(com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.AuditController" name="com.tiptech.tipqaservices.dto.RecordLockingResponseDTO unlockAudit(com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO)" map="C"/>
@@ -126382,14 +126382,14 @@ to act on classes which have been obfuscated.
   <class name="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" map="1"/>
   <field class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" name="this$0" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" name="val$byteArrayInputStream" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" name="void setReadListener(javax.servlet.ReadListener)" map="setReadListener"/>
+  <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" name="void setReadListener(jakarta.servlet.ReadListener)" map="setReadListener"/>
   <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" name="int read()" map="read"/>
   <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" name="boolean isReady()" map="isReady"/>
   <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest$1" name="boolean isFinished()" map="isFinished"/>
   <class name="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest" map="i"/>
   <field class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest" name="req_body" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest" name="java.io.BufferedReader getReader()" map="getReader"/>
-  <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest" name="javax.servlet.ServletInputStream getInputStream()" map="getInputStream"/>
+  <method class="com.tiptech.tipqaweb.controller.MultipleReadHttpRequest" name="jakarta.servlet.ServletInputStream getInputStream()" map="getInputStream"/>
   <class name="com.tiptech.tipqaweb.controller.GageAndToolController" map="j"/>
   <field class="com.tiptech.tipqaweb.controller.GageAndToolController" name="gtReportService" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.GageAndToolController" name="logger" map="B"/>
@@ -126404,7 +126404,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO getGtToolUse(com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtMasterResponseDTO getGtMasterRecord(com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO getGtPreviewCrit(com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutToSupResponseDTO checkOutToSupplier(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutToSupResponseDTO checkOutToSupplier(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO getDateOfExpectedReturnForCheckOut(com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtCalResultResponseDTO getGtCalResultList(com.tiptech.tipqaservices.dto.GtCalResultRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="org.springframework.http.ResponseEntity downloadGtToolCurrentlyInUseReport(com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO)" map="A"/>
@@ -126426,7 +126426,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO saveGtIssuedToUpdate(com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO queryAssetTrans(com.tiptech.tipqadatamodel.dto.QueryRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="org.springframework.http.ResponseEntity getGtMasterReport(com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO checkOutByEmployee(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO checkOutByEmployee(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO saveUpdateGtProcess(com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO saveGtTransactionInFromCustomer(com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO getGtPmSchedulingList(com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO)" map="C"/>
@@ -126437,11 +126437,11 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="org.springframework.http.ResponseEntity gtPmSchedule(com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO saveGtTransactionInTransferIn(com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO checkOutToCustomer(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, javax.servlet.http.HttpServletRequest)" map="C"/>
+  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO checkOutToCustomer(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="C"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="org.springframework.http.ResponseEntity downloadGtPmHistoryReport(com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="org.springframework.http.ResponseEntity csvTransactionOutCsvGenerate(byte[])" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="org.springframework.http.ResponseEntity getGtRRAnalysisReport(com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutToTransResponseDTO checkOutToTransfer(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, javax.servlet.http.HttpServletRequest)" map="D"/>
+  <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtTransactionOutToTransResponseDTO checkOutToTransfer(com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="D"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO getGtCalibrationRecord(com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO)" map="D"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO getToolFamilyList(com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.GageAndToolController" name="com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO getGtCriteriaReqToolList(com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO)" map="A"/>
@@ -126582,7 +126582,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqaservices.dto.ChTypeToProductGroupListResponseDTO saveUpdateChTypeToProductGroup(com.tiptech.tipqaservices.dto.ChTypeToProductGroupSaveUpdateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqaservices.dto.ProductGroupListResponseDTO getProductGroupList(com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqaservices.dto.ChApprovalGroupListResp getChApprovalGroupList(com.tiptech.tipqaservices.dto.ChApprovalGroupListRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqadatamodel.dto.BaseDTO chCleanup(com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqadatamodel.dto.BaseDTO chCleanup(com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO getChProcessReportList(com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO createOrUpdateNc(com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ComplaintHandlingController" name="com.tiptech.tipqaservices.dto.ReassignChResponseDTO reassignNc(com.tiptech.tipqaservices.dto.ReassignChRequestDTO)" map="A"/>
@@ -126605,12 +126605,12 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO reassignCorrectiveAction(com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SiListResponseDTO querySiList(com.tiptech.tipqadatamodel.dto.QueryRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.ReassignSiResponseDTO reassignSi(com.tiptech.tipqaservices.dto.ReassignSiRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO ipInspectionCleanup(com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO ipInspectionCleanup(com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO getInspectionRecord(com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqadatamodel.dto.PoClauseDetailResponseDTO getPoClauseDetailList(com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SiInitiateResponseDTO getSiInitiationParam(com.tiptech.tipqaservices.dto.SiInitiateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SiPwAdminResponseDTO getPwAdmin(com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.RecordLockingResponseDTO siInspectionUnlockLogout(com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.RecordLockingResponseDTO siInspectionUnlockLogout(com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SiCreateResponseDTO siCreate(com.tiptech.tipqaservices.dto.SiCreateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO getSiconfig(com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.SourceInspectionController" name="com.tiptech.tipqaservices.dto.SaveSourceInspectionRowResponseDTO ipInspectionSave(com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO)" map="A"/>
@@ -126634,7 +126634,7 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="nonconformanceDispositionManagerService" map="E"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="java.util.List saveDispositionManagerData(com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="java.util.List updateDispositionLine(com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="java.util.List cleanup(com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="java.util.List cleanup(com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="java.util.List getDispositionManagerAuditData(com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="java.util.List insertDispositionManagerData(com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceDispositionManagerController" name="java.lang.Boolean insertDisposition(com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO)" map="C"/>
@@ -126642,8 +126642,8 @@ to act on classes which have been obfuscated.
   <class name="com.tiptech.tipqaweb.controller.LoggedInUsersController" map="s"/>
   <field class="com.tiptech.tipqaweb.controller.LoggedInUsersController" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.LoggedInUsersController" name="loggedInUsersService" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.LoggedInUsersController" name="void deleteLoggedInUsers(com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoggedInUsersController" name="void saveOrUpdateLoggedInUsers(com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.LoggedInUsersController" name="void deleteLoggedInUsers(com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoggedInUsersController" name="void saveOrUpdateLoggedInUsers(com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.LoggedInUsersController" name="com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO getLoggedInUsers(com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO)" map="A"/>
   <class name="com.tiptech.tipqaweb.controller.MRUController" map="t"/>
   <field class="com.tiptech.tipqaweb.controller.MRUController" name="logger" map="A"/>
@@ -126710,7 +126710,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.TcConfigListResponseDTO traceableConfigurationList(com.tiptech.tipqadatamodel.dto.QueryRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO getConfigurationPartRev(com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.TraceableConfigurationPickListResponseDTO getPickListValues(com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO)" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO configurationCleanup(com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO configurationCleanup(com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO getTraceableBOM(com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.TcConfigListResponseDTO getTraceableConfigurationUpperLevelAuditTrail(com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.TraceableConfigurationController" name="com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO validateLowerLevel(com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO)" map="A"/>
@@ -127022,7 +127022,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO createLinkedCa(com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO saveCaEscalationData(com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO getCaTypes(com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO correctiveActionCleanup(com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO correctiveActionCleanup(com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqaservices.dto.CaCodeListResponseDTO getCaCodeList(com.tiptech.tipqaservices.dto.CaCodeListRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqaservices.dto.ResultDTO updateDMCategory(com.tiptech.tipqadatamodel.dto.CACategorySaveUpdateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.CorrectiveActionController" name="com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO getRiskAssessmentLevelListByQuery(com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO)" map="A"/>
@@ -127079,7 +127079,7 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaweb.controller.LicenseController" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.LicenseController" name="context" map="B"/>
   <field class="com.tiptech.tipqaweb.controller.LicenseController" name="licenseService" map="C"/>
-  <method class="com.tiptech.tipqaweb.controller.LicenseController" name="com.tiptech.tipqaservices.dto.LicenseResponseDTO getLicenseRequirement(com.tiptech.tipqaservices.dto.LicenseRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LicenseController" name="com.tiptech.tipqaservices.dto.LicenseResponseDTO getLicenseRequirement(com.tiptech.tipqaservices.dto.LicenseRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <class name="com.tiptech.tipqaweb.controller.NonconformanceGeneralController" map="MA"/>
   <field class="com.tiptech.tipqaweb.controller.NonconformanceGeneralController" name="nonconformanceGeneralService" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.NonconformanceGeneralController" name="logger" map="B"/>
@@ -127147,7 +127147,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.NonconformanceClosureController" name="com.tiptech.tipqaservices.dto.NonconformCloseSaveResponseDTO nonconformanceClosureSave(com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceClosureController" name="com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO getNonconformanceClosureInfo(com.tiptech.tipqaservices.dto.NonconformCloseRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceClosureController" name="com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO processToClose(com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO)" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.NonconformanceClosureController" name="com.tiptech.tipqaservices.dto.NonconformCloseSaveResponseDTO nonconformanceClosureCleanup(com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.NonconformanceClosureController" name="com.tiptech.tipqaservices.dto.NonconformCloseSaveResponseDTO nonconformanceClosureCleanup(com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <class name="com.tiptech.tipqaweb.controller.RecordLockingController" map="OA"/>
   <field class="com.tiptech.tipqaweb.controller.RecordLockingController" name="recordLockingService" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.RecordLockingController" name="logger" map="B"/>
@@ -127347,7 +127347,7 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="logger" map="C"/>
   <field class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="context" map="D"/>
   <field class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="userService" map="E"/>
-  <method class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO nonconformanceTaskCleanup(com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO nonconformanceTaskCleanup(com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="com.tiptech.tipqaservices.dto.NcTaskPlanListDTO saveNcTaskPlans(com.tiptech.tipqaservices.dto.NcTaskPlanUpdateDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="com.tiptech.tipqaservices.dto.NcTaskPlanTemplatesDTO getNcTaskPlanTemplateList(com.tiptech.tipqadatamodel.dto.BaseRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceTaskController" name="com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO loadNonconformanceTask(com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO)" map="A"/>
@@ -127361,29 +127361,29 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaweb.controller.LoginController" name="userService" map="E"/>
   <field class="com.tiptech.tipqaweb.controller.LoginController" name="transactionLogService" map="F"/>
   <field class="com.tiptech.tipqaweb.controller.LoginController" name="dateUtils" map="G"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.Object authorization(java.lang.String, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.String sqmCallback(java.lang.String, java.lang.String, java.lang.String, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.Object authorization(java.lang.String, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.String sqmCallback(java.lang.String, java.lang.String, java.lang.String, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO validatePassword(com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO setDefaultBU(com.tiptech.tipqaservices.dto.setDefaultBURequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.String sfsCallback(java.lang.String, java.lang.String, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.String sfsCallback(java.lang.String, java.lang.String, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.BusinessUnitDTO getBUObj(com.tiptech.tipqaservices.dto.getBUObjectRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.Boolean getTransactionLog(com.tiptech.tipqaservices.dto.TransactionLogDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO iframeLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.Boolean getTransactionLog(com.tiptech.tipqaservices.dto.TransactionLogDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO iframeLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.lang.Object iframegetLangProps(com.tiptech.tipqaservices.dto.getLanguageRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="void setSessionTimeout(com.tiptech.tipqaservices.dto.UserLoginResponseDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="void setSessionTimeout(com.tiptech.tipqaservices.dto.UserLoginResponseDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO updateSQMDashboardPreferences(com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sqmGetUser(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sqmGetUser(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqadatamodel.dto.VersionInfoResponse getVersionInfo()" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="java.util.List getSQMDashboardPreferences(com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sfsLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, javax.servlet.http.HttpServletRequest)" map="C"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sfsLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="C"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.ChangeBUResponseDTO changeBU(com.tiptech.tipqaservices.dto.ChangeBURequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sfsGetUser(javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sfsGetUser(jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO ifUserHasValidSkillLevelForOperation(com.tiptech.tipqaservices.dto.TestInspectListRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO iframeLogout(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, javax.servlet.http.HttpServletRequest)" map="D"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO iframeLogout(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="D"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO changePassword(com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserModuleSkillsResponseDTO getSkillsForModule(com.tiptech.tipqaservices.dto.UserModuleSkillsRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO changeOtherUserPassword(com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sqmLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, javax.servlet.http.HttpServletRequest)" map="E"/>
+  <method class="com.tiptech.tipqaweb.controller.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO sqmLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="E"/>
   <class name="com.tiptech.tipqaweb.controller.GDmVendorRelController" map="dA"/>
   <field class="com.tiptech.tipqaweb.controller.GDmVendorRelController" name="gDmVendorRelService" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.GDmVendorRelController" name="logger" map="B"/>
@@ -127421,7 +127421,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqaservices.dto.GEscalationResponseDTO fetchDmVoidDocumentList(com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqaservices.dto.ResultDTO updateDmVoidDocument(com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqaservices.dto.ReassignDmResponseDTO saveUpdateDmApprovalComments(com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqaservices.dto.RecordLockingResponseDTO dmUnlockLogout(com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqaservices.dto.RecordLockingResponseDTO dmUnlockLogout(com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO applyDMTemplate(com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsResponseDTO getDmTypeToAprovalsList(com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.DMDocumentController" name="com.tiptech.tipqaservices.dto.ResultDTO deleteDmDocumentToKeyword(com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword)" map="A"/>
@@ -127477,7 +127477,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.WorkDayController" name="com.tiptech.tipqaservices.dto.DateResponseDTO getNextDateInRange(com.tiptech.tipqaservices.dto.DateRequestDTO)" map="A"/>
   <class name="com.tiptech.tipqaweb.controller.Test" map="hA"/>
   <field class="com.tiptech.tipqaweb.controller.Test" name="validateRequestService" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.Test" name="boolean preHandle(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse, java.lang.Object)" map="preHandle"/>
+  <method class="com.tiptech.tipqaweb.controller.Test" name="boolean preHandle(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, java.lang.Object)" map="preHandle"/>
   <class name="com.tiptech.tipqaweb.controller.AuditTrailController" map="iA"/>
   <field class="com.tiptech.tipqaweb.controller.AuditTrailController" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.AuditTrailController" name="auditTrailService" map="B"/>
@@ -127590,15 +127590,15 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.TCMInventoryMasterController" name="com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO getMaterialAllocationListWithBlankDataSegment(com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO)" map="B"/>
   <class name="com.tiptech.tipqaweb.controller.GlobalDefaultExceptionHandler" map="sA"/>
   <field class="com.tiptech.tipqaweb.controller.GlobalDefaultExceptionHandler" name="DEFAULT_ERROR_VIEW" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.GlobalDefaultExceptionHandler" name="org.springframework.web.servlet.ModelAndView defaultErrorHandler(javax.servlet.http.HttpServletRequest, java.lang.Exception)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.GlobalDefaultExceptionHandler" name="org.springframework.web.servlet.ModelAndView defaultErrorHandler(jakarta.servlet.http.HttpServletRequest, java.lang.Exception)" map="A"/>
   <class name="com.tiptech.tipqaweb.controller.DbUtilitiesController" map="tA"/>
   <field class="com.tiptech.tipqaweb.controller.DbUtilitiesController" name="dbUtilitiesService" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.DbUtilitiesController" name="logger" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.DbUtilitiesController" name="com.tiptech.tipqadatamodel.dto.DbUtilitiesDbInfoDTO getDbInfo()" map="A"/>
   <class name="com.tiptech.tipqaweb.controller.RequestWrapperFilter" map="uA"/>
   <method class="com.tiptech.tipqaweb.controller.RequestWrapperFilter" name="void destroy()" map="destroy"/>
-  <method class="com.tiptech.tipqaweb.controller.RequestWrapperFilter" name="void doFilter(javax.servlet.ServletRequest, javax.servlet.ServletResponse, javax.servlet.FilterChain)" map="doFilter"/>
-  <method class="com.tiptech.tipqaweb.controller.RequestWrapperFilter" name="void init(javax.servlet.FilterConfig)" map="init"/>
+  <method class="com.tiptech.tipqaweb.controller.RequestWrapperFilter" name="void doFilter(jakarta.servlet.ServletRequest, jakarta.servlet.ServletResponse, jakarta.servlet.FilterChain)" map="doFilter"/>
+  <method class="com.tiptech.tipqaweb.controller.RequestWrapperFilter" name="void init(jakarta.servlet.FilterConfig)" map="init"/>
   <class name="com.tiptech.tipqaweb.controller.SkillValidationController" map="vA"/>
   <field class="com.tiptech.tipqaweb.controller.SkillValidationController" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.SkillValidationController" name="skillValidationService" map="B"/>
@@ -127633,9 +127633,9 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO updateOperationNotes(com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse getGSerialAssignRecordsForWos(com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO getActiveWorkOrder(com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO getWorkOrderSerials(com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO getWorkOrderSerials(com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO getWorkOrderSerials(com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO getWorkOrderSerials(com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO validatePartNumber(com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO getWOQueryResult(com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO)" map="E"/>
   <method class="com.tiptech.tipqaweb.controller.WorkOrderController" name="com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO getWorkOrderOperationStepsListFindForm(com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO)" map="A"/>
@@ -127665,13 +127665,13 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO getViewTimeList(com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO getClockedInForWOStep(com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO getClockedInForWOStep(com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO getTimeLapseWarningData(com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.snSetupResponseDTO getSnSetup()" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqaservices.dto.SerialListResponseDTO getNotWitnessedAssignedSNForOperation(com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="java.lang.String lambda$massUpdateRoutingForWorkOrder$1(java.lang.Long)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO saveClockOnClockOffRecord(com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO saveClockOnClockOffRecord(com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.BaseDTO changeWorkOrderStatusToWIPIfRel(com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO getShopRecordTools(com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.ShopFloorController" name="com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO getSnTransHistForWoStep(com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO)" map="A"/>
@@ -127739,7 +127739,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO getIpCriteriaUsageList(com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="org.springframework.http.ResponseEntity downloadReport(com.tiptech.tipqadatamodel.dto.IpReportRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO ipInspectionCleanup(com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO ipInspectionCleanup(com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult(com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqadatamodel.dto.BaseDTO deleteIpProcessToCommonCriteria(com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO validateIpSpecCritList(com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO)" map="A"/>
@@ -127752,7 +127752,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.InspectionResponseDTO ipInspection(com.tiptech.tipqaservices.dto.InspectionListingRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqadatamodel.dto.BaseDTO ipDeleteTool(com.tiptech.tipqadatamodel.dto.IpToolUsageDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.IPInspectionResponseDTO getIPInspectDetail(com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.RecordLockingResponseDTO unlockLogout(com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.RecordLockingResponseDTO unlockLogout(com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqadatamodel.dto.BaseDTO getIpProcessToCommonCriteria(com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO addCommonCriteria(com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.IPInspectionController" name="com.tiptech.tipqadatamodel.dto.FaiDTO saveFirstReceipt(com.tiptech.tipqadatamodel.dto.FaiDTO)" map="A"/>
@@ -127794,9 +127794,9 @@ to act on classes which have been obfuscated.
   <class name="com.tiptech.tipqaweb.controller.GlobalProductSetupController" map="BB"/>
   <field class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="globalProductSetupService" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="com.tiptech.tipqaservices.dto.GSetupDTO updateGSetup(com.tiptech.tipqaservices.dto.GSetupDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="com.tiptech.tipqaservices.dto.GSetupHistDTO getGSetupHist(javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="com.tiptech.tipqaservices.dto.GSetupDTO getGSetup(javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="com.tiptech.tipqaservices.dto.GSetupDTO updateGSetup(com.tiptech.tipqaservices.dto.GSetupDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="com.tiptech.tipqaservices.dto.GSetupHistDTO getGSetupHist(jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.GlobalProductSetupController" name="com.tiptech.tipqaservices.dto.GSetupDTO getGSetup(jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <class name="com.tiptech.tipqaweb.controller.NonconformanceController" map="CB"/>
   <field class="com.tiptech.tipqaweb.controller.NonconformanceController" name="userService" map="A"/>
   <field class="com.tiptech.tipqaweb.controller.NonconformanceController" name="nonconformSplitService" map="B"/>
@@ -127865,11 +127865,11 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NclineDListDTO saveNclineDForNc(com.tiptech.tipqaservices.dto.NclineDListDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="java.util.List getPortalNonconformances(com.tiptech.tipqadatamodel.dto.PortalRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO processToNextNcState(com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO)" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqadatamodel.dto.BaseDTO ncCleanup(com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqadatamodel.dto.BaseDTO ncCleanup(com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqadatamodel.dto.BaseDTO updateNcKeyData(com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NonconformanceDTO splitTraceable(com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NonconformanceDTO cleanup(com.tiptech.tipqaservices.dto.NonconformanceDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NonconformanceDTO cleanup(com.tiptech.tipqaservices.dto.NonconformanceDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO getNcApprovalsList(com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO getNcTypesForReport(com.tiptech.tipqadatamodel.dto.BaseRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.CheckModifyDTO checkModifyNclineD(com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO)" map="A"/>
@@ -127900,7 +127900,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NclineCListDTO saveCaCoForNc(com.tiptech.tipqaservices.dto.NclineCListDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.ResultDTO voidNonconformance(com.tiptech.tipqadatamodel.dto.NcVoidDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="boolean appendToNonconformance(com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO)" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NonconformanceDTO unlockLogout(com.tiptech.tipqaservices.dto.NonconformanceDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NonconformanceDTO unlockLogout(com.tiptech.tipqaservices.dto.NonconformanceDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO getNcKeyData(com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="org.springframework.http.ResponseEntity downloadNcWorkOrderSpecificRouter(com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaweb.controller.NonconformanceController" name="com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialDisp(com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO)" map="C"/>
@@ -127922,24 +127922,24 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="handHeldAssetManagementService" map="B"/>
   <field class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="logger" map="C"/>
   <field class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="context" map="D"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldLogOutResponseDTO logOut(com.tiptech.tipqaservices.dto.HandHeldLogOutRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.AssetSaveResponseDTO updateAssetsUsageIP(com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateIPRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.AssetSaveResponseDTO checkInAssets(com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWORequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBURequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO, javax.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldLogOutResponseDTO logOut(com.tiptech.tipqaservices.dto.HandHeldLogOutRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.AssetSaveResponseDTO updateAssetsUsageIP(com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateIPRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.AssetSaveResponseDTO checkInAssets(com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWORequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBURequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.tipqaweb.controller.HandHeldAssetManagementController" name="com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="B"/>
   <class name="com.tiptech.tipqaweb.config.WebSocketConfig" map="A"/>
   <method class="com.tiptech.tipqaweb.config.WebSocketConfig" name="void registerStompEndpoints(org.springframework.web.socket.config.annotation.StompEndpointRegistry)" map="registerStompEndpoints"/>
   <method class="com.tiptech.tipqaweb.config.WebSocketConfig" name="void configureMessageBroker(org.springframework.messaging.simp.config.MessageBrokerRegistry)" map="configureMessageBroker"/>
   <field class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="logger" map="A"/>
   <field class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="context" map="B"/>
   <field class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="transactionManagementService" map="C"/>
-  <method class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="void readTransactionDefinitions(javax.servlet.ServletContextEvent)" map="A"/>
-  <method class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="void contextDestroyed(javax.servlet.ServletContextEvent)" map="contextDestroyed"/>
-  <method class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="void contextInitialized(javax.servlet.ServletContextEvent)" map="contextInitialized"/>
+  <method class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="void readTransactionDefinitions(jakarta.servlet.ServletContextEvent)" map="A"/>
+  <method class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="void contextDestroyed(jakarta.servlet.ServletContextEvent)" map="contextDestroyed"/>
+  <method class="com.tiptech.tipqaweb.listener.TipServletContextListener" name="void contextInitialized(jakarta.servlet.ServletContextEvent)" map="contextInitialized"/>
   <class name="com.tiptech.api.tcminventory.TcmInventoryController" map="A"/>
   <field class="com.tiptech.api.tcminventory.TcmInventoryController" name="tcmInventoryMasterService" map="A"/>
   <field class="com.tiptech.api.tcminventory.TcmInventoryController" name="logger" map="B"/>
@@ -127971,8 +127971,8 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.api.security.LoginController" name="logger" map="A"/>
   <field class="com.tiptech.api.security.LoginController" name="context" map="B"/>
   <field class="com.tiptech.api.security.LoginController" name="userService" map="C"/>
-  <method class="com.tiptech.api.security.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO tipqaLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
-  <method class="com.tiptech.api.security.LoginController" name="void setSessionTimeout(com.tiptech.tipqaservices.dto.UserLoginResponseDTO, javax.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.api.security.LoginController" name="com.tiptech.tipqaservices.dto.UserLoginResponseDTO tipqaLogin(com.tiptech.tipqaservices.dto.UserLoginRequestDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
+  <method class="com.tiptech.api.security.LoginController" name="void setSessionTimeout(com.tiptech.tipqaservices.dto.UserLoginResponseDTO, jakarta.servlet.http.HttpServletRequest)" map="A"/>
   <class name="com.tiptech.api.info.VersionInfoController" map="A"/>
   <field class="com.tiptech.api.info.VersionInfoController" name="versionInfoService" map="A"/>
   <field class="com.tiptech.api.info.VersionInfoController" name="logger" map="B"/>
