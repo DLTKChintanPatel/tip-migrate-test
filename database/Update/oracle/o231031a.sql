@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 10/27/2023
+       date: 10/31/2023
    versions: 10.18
       issue: 2016770
        desc: Add TAB_OPT_FOR_CONTAINMENT_ACTION columns in CA_TYPE_EXT amd CA_TYPE_EXT_HIST tables.
@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o231023a';
+  filename := 'o231031a';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
