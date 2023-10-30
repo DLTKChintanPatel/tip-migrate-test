@@ -223,7 +223,7 @@
                 <div>{{vari[0].CURRENT_ASSET_NUMBER}} : {{domain.currentSelectedRecord?.toolNum}}</div>
                 <div>
                     {{vari[0].NEW_ASSET_NUMBER}} : 
-                    <input style="text-transform: uppercase" id="newAssetNumberInput" type="text" [(ngModel)]=domain.copyWizardNewRecordAssetNumber>
+                    <input style="text-transform: uppercase" id="newAssetNumberInput" type="text" [disabled]="!isCopyWizardToolNumEditable" [(ngModel)]=domain.copyWizardNewRecordAssetNumber>
                 </div>
                 
             </div>
