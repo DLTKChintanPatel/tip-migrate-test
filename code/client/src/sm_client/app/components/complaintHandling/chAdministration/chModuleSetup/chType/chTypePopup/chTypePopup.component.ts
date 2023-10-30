@@ -24,7 +24,7 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
     popupListforCLS: {value,label}[];
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     fiveWhyPopUpTitle: string;
-    @ViewChild(Popup5WhyComponent) set ca6mPopUpFindFormInit(element: Popup5WhyComponent) {
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.popup5WhyComponent.componentSetter(element);
     }
 
@@ -38,7 +38,7 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
     ngOnInit(): void {
         super.onInit();
         this.populateChTypePopups();
-        this.fiveWhyPopUpTitle = "Popup Id 83 - CH 5 Why Popup"
+        this.fiveWhyPopUpTitle = "Popup Id 83 - CH 5 Why Popup";
     }
 
     ngOnDestroy(): void {

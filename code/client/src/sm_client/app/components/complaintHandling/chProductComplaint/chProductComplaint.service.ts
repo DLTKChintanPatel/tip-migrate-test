@@ -21,6 +21,7 @@ import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/r
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -140,6 +141,11 @@ export class ChProductComplaintService {
 
     getStandardDispData(useChFactoryRelationship: boolean, factoryCode: string) {
         return this.angularDataService.getStandardDispData(useChFactoryRelationship, factoryCode).pipe(map(response => response.body));
+    }
+
+    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.angularDataService.get5WhyPopupData(params).pipe(
+            map(response => response.body));
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {

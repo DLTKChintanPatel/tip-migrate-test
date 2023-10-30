@@ -1,5 +1,5 @@
 
-import { AfterViewInit, Component, OnInit, ViewChild, Input } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -10,6 +10,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../util
 import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.state';
 import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopupRequestDTO.model';
 import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
+import { isNullOrEmpty } from '../../utils/objectUtils';
 
 @Component({
     selector: 'tip-5why-popup',
@@ -19,6 +20,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() modalTitle: string;
     @Input() moduleType: any;
+    @Output() onOkClicked = new EventEmitter();
     angularDataService: AngularDataService;
     userData: any;
     vari: any[];
@@ -81,9 +83,18 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
                     this.showWarningMessage(data.message);
                 } else {
                     hideModal('#popup5WhyForm');
+                    this.onOkClicked.emit(this.checkAllTextPopulated());
                 }
             });
         }
+    }
+
+    checkAllTextPopulated() {
+        return isNullOrEmpty(this.popup5WhyData.fiveWhyText1)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText2)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText3)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText4)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText5);
     }
 
     prepareParamsFor5WhyOkFunction() {
@@ -107,7 +118,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             fiveWhyText4: this.popup5WhyData.fiveWhyText4 ? this.popup5WhyData.fiveWhyText4: null,
             fiveWhyText5: this.popup5WhyData.fiveWhyText5 ? this.popup5WhyData.fiveWhyText5: null,
             rootCauseText: this.popup5WhyData.rootCauseText ? this.popup5WhyData.rootCauseText: null,
-        
+            revision: this.popup5WhyData.revision ? (this.popup5WhyData.revision + 1) : 1,
             fiveWhyText1Revised: this.popup5WhyData.fiveWhyText1Revised ? this.popup5WhyData.fiveWhyText1Revised: null,
             fiveWhyText2Revised: this.popup5WhyData.fiveWhyText2Revised ? this.popup5WhyData.fiveWhyText2Revised: null,
             fiveWhyText3Revised: this.popup5WhyData.fiveWhyText3Revised ? this.popup5WhyData.fiveWhyText3Revised: null,
@@ -125,7 +136,8 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
         let params: Get5WhyPopupRequestDTO = {
             "modulesn":         this.moduleSn,
             "businessUnit": this.record.businessUnit, 
-            "letter": this.letter
+            "letter": this.letter,
+            "moduleName": this.moduleType
         };
 
         this.popup5WhyService.get5WhyPopupData(params).subscribe(data => {

@@ -15,7 +15,7 @@
                 <button id='chProductComplaintButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd(true)" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='chProductComplaintButton6' class="btn btn-default" [disabled]="!canDeleteLetter()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
@@ -436,3 +436,4 @@
 <!-- <tipstandardtextfindform lang="vari[0]" pagescope="vm" *ngIf='domain.findFormLoaded.tipstandardtextfindform'></tipstandardtextfindform> -->
 <!-- <tiploginidfindform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tiploginidfindform'></tiploginidfindform> -->
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="popup5WhyComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="Ch5WhyPopupSaved($event)"></tip-5why-popup>

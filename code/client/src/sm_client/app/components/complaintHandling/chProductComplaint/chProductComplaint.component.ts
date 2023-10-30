@@ -77,6 +77,9 @@ import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataserv
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { Popup5WhyComponent } from "../../5WhyPopup/5WhyPopup.component";
+import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export interface TraceOrAssignGridRecord extends ChSerialMaster {
     chsn?:            number;
@@ -222,7 +225,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-
+    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+    addedNewLine: boolean;
+    moduleName: string;
+    popup5WhyData: any;
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.popup5WhyComponent.componentSetter(element);
+    }
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
     @ViewChild('standardDispGrid') standardDispDataGrid: GridComponent;
@@ -239,6 +248,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
+    fiveWhyPopUpTitle: string;
     @ViewChild(CorrectiveActionFindFormComponent) set correctiveActionFindFormInit(element: CorrectiveActionFindFormComponent) {
         this.correctiveActionFindFormComponent.componentSetter(element);
     }
@@ -392,6 +402,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
         this.domain.isChUpdating = false;
+        this.addedNewLine = false;
         // $scope.$on( 'tip:logout', () => {
         //     $log.info( "chProductComplaint tip:logout" );
         //     this.removeOrAddListeners( false );
@@ -474,6 +485,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
             this.setLanguageFromUiConfiguration();
         })
+        this.moduleName = "CH";
     }
 
     ngOnDestroy(): void {
@@ -2091,10 +2103,44 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         })
     }
 
+    get5WhyPopupData() {
+        let params: Get5WhyPopupRequestDTO = {
+            "modulesn":         this.chRecord.chsn,
+            "businessUnit": this.chRecord.businessUnit,
+            "letter": this.chProductComplaint.product.chLetter,
+            "moduleName": 'CH'
+        };
+
+        return firstValueFrom(this.chProductComplaintService.get5WhyPopupData(params)).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                showModal("#warningMessChDiscrep");
+            } else {
+                this.popup5WhyData = data;
+            }
+        });
+    }
+
+    checkAllTextNotPopulated() {
+        return isNullOrEmpty(this.popup5WhyData.fiveWhyText1)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText2)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText3)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText4)
+        || isNullOrEmpty(this.popup5WhyData.fiveWhyText5);
+    }
+
     validateChProductComplaintRequired ( index: number, resolve: Function, reject: Function ): void {
         if ( index < this.chData.chProductComplaint.length ) {
             this.currentNumber = index;
             this.chProductComplaint = this.getChProductComplaint( index );
+            if (!this.domain.allTextFieldOf5WhyPopupPopulated && this.chTypeObject.frcCmpltCompPop === 'T') {
+                this.get5WhyPopupData().then (() => {
+                    if (this.checkAllTextNotPopulated()) {
+                        reject( this.getVariMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES") );
+                        return;
+                    }
+                });
+            }
             if ( this.isRequired( "locateCode", this.chProductComplaint.product.locateCode, this.vari[0].ENTER_VALID_LOCATION_CODE ) ) {
                 // this.checkModifyChProductComplaint();
                 reject( "chProductComplaint validation failed" );
@@ -2314,6 +2360,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             if ( !self.processClick ) {
                                 self.checkFromState();
                             }
+                            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && this.chTypeObject.typeCompPopup == 83) : false;
+                            if (this.addedNewLine && isAutoDisplayPopup83) {
+                                this.openPopup83(false);
+                            }
+                            this.addedNewLine = false;
                         }
                         return [];
                     } );
@@ -2438,7 +2489,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     self.domain.setHighestLetter( self.letterHighest );
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
                                         // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
-                                        super.navigateToPage( 'chproductcomplaint', {}, true );
+                                        let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
+                                        super.navigateToPage('chproductcomplaint', { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
                                     } else {
                                         self.changeState();
                                     }
@@ -2613,7 +2665,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.setActiveRecord( index );
     }
 
-    clickAdd (): void {
+    clickAdd (addButtonClicked?): void {
         $log.info( 'clickAdd' );
         if ( this.letterHighest === 'ZZ' ) {
             this.warningMessage = this.vari[0].MAX_CH_LINES;
@@ -2623,6 +2675,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
         // this.validateChProductComplaintData().then( () => {
         this.saveData().then( () => {
+            if (addButtonClicked) {
+                this.addedNewLine = true;
+            }
             this.addLine();
         } );
         //}, () => {
@@ -2777,6 +2832,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
         // this.checkModifyChProductComplaint();    //TODO - Need to implement
         this.updateViews();
+        this.addedNewLine = false;
     }
 
 
@@ -3115,8 +3171,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) ) ) {
+                    let isScreenViewOnly = !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) );
+                    if (isScreenViewOnly) {
                         this.setScreenViewOnly();
+                    } 
+                    if (this.stateParams.autoDisplayPopup83) {
+                        this.openPopup83(isScreenViewOnly);
                     }
                 }
                 this.enableDisableFields();
@@ -4167,5 +4227,23 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openTab(event: ValueChangedEvent, id: "product" | "complaint", specificTab: string, specificTabLinks: string): void {
         openTabFunction(event, id, specificTab, specificTabLinks);
+    }
+
+    openPopup83(isScreenViewOnly: boolean) {
+        this.popup5WhyComponent.loadComponent().then((element) => {
+            let params = {
+                screenIsViewOnly : isScreenViewOnly,
+                moduleSn : this.chRecord.chsn,
+                letter : this.chProductComplaint.product.chLetter,
+                record : this.chRecord,
+                isRequired : this.chTypeObject.frcCmpltCompPop === 'T'
+            };
+            this.fiveWhyPopUpTitle = "Popup Id 83 - CH 5 Why Popup";
+            element.openPopup5Why(params);
+         });
+    }
+
+    Ch5WhyPopupSaved(allTextFieldOf5WhyPopupPopulated) {
+        this.domain.allTextFieldOf5WhyPopupPopulated = allTextFieldOf5WhyPopupPopulated;
     }
 }

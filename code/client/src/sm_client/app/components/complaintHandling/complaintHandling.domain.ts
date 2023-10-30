@@ -169,6 +169,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     query: QueryBuilderQueryType;
 
     updateChType: () => void;
+    allTextFieldOf5WhyPopupPopulated: any;
 
 
     constructor() {
