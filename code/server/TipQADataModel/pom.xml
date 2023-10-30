@@ -35,7 +35,7 @@
     </pluginRepositories>
     <properties>
         <hibernate-core-version>6.2.13.Final</hibernate-core-version>
-        <org.aspectj-version>1.9.8.M1</org.aspectj-version>
+        <org.aspectj-version>1.9.20.1</org.aspectj-version>
     </properties>
     <dependencies>
         <dependency>
