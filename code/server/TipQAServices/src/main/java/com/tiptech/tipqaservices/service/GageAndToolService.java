@@ -2131,6 +2131,13 @@ public class GageAndToolService {
 //                gtToolUse.setInSecondaryLocContact(gLocationCodes.getSecondaryLocationContact());
 //                gtToolUse.setInAlternateLocContact(gLocationCodes.getAlternateLocationContact());
 
+                String locationCodeValue = gtMaster.getLocationCode();
+                GLocationCodes locationCode = locationDao.getLocation(locationCodeValue, businessUnitList);
+                if(locationCode != null) {
+                    gtToolUse.setInPrimaryLocContact(locationCode.getPrimaryLocationContact());
+                    gtToolUse.setInSecondaryLocContact(locationCode.getSecondaryLocationContact());
+                    gtToolUse.setInAlternateLocContact(locationCode.getAlternateLocationContact());
+                }
                 GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
                 if(gtLocation != null) {
@@ -4188,6 +4195,12 @@ public class GageAndToolService {
                 }
 
                 gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+                gtMaster.setPmGtsn(gtCalRecord.getGtsn());
+                gtMaster.setPmStatus("S");
+                gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
+                gtMaster.setWhoModified(loginId);
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
             }
             logger.info("saveUpdateGtProcess: initiateGtPmToolCriteria starts");
             initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, false);
@@ -4219,8 +4232,9 @@ public class GageAndToolService {
             gtMaster.setCalStatus("S");
             gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
             gtMaster.setWhoModified(loginId);
-            gtProcessDAO.saveOrUpdate(gtMaster);
-
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setCalGtsn(gtCalRecord.getGtsn());
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
         }
 
         return gtCalRecord;

@@ -144,7 +144,9 @@ public class AuditTrailService {
         //Corrective action audit trail config
         Map caSuprecHistTables = new LinkedHashMap();
         caSuprecHistTables.put(CaSuprecPopHeaderAudit.class, "casn");
+        addMemoAttach(CaSuprecPopHeaderAudit.class.getSimpleName(), "SUMMARY_REMARKS", "summaryMtsn", "summaryAttachmentGrp");
         caSuprecHistTables.put(CaSuprecPopDetailAudit.class, "casn");
+        addMemoAttach(CaSuprecPopDetailAudit.class.getSimpleName(), "ITEM_SPECIFIC_REMARKS", "itemMtsn", "itemAttachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.CA_SUPREC.toString(), caSuprecHistTables);
 
         //Nonconformance audit trail config

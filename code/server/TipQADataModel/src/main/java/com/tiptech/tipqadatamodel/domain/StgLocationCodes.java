@@ -49,4 +49,15 @@ public class StgLocationCodes extends StgMasterBase {
     public void setAppliesToRi(String appliesToRi) {
       this.appliesToRi = appliesToRi;
     }
+
+    @Override
+    public String toString() {
+        return "StgLocationCodes{" +
+                "locationCodesId=" + locationCodesId +
+                ", locationCode='" + locationCode + '\'' +
+                ", locationCodeDesc='" + locationCodeDesc + '\'' +
+                ", locationId=" + locationId +
+                ", appliesToRi='" + appliesToRi + '\'' +
+                '}';
+    }
 }

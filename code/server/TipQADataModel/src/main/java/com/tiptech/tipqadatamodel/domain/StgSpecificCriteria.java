@@ -562,4 +562,70 @@ public class StgSpecificCriteria extends StgMasterBase{
         this.instructionText = instructionText;
         this.instructionTextClob = stringToClob(instructionText);
     }
+
+    @Override
+    public String toString() {
+        return "StgSpecificCriteria{" +
+                "stgSpecificCriteriaId=" + stgSpecificCriteriaId +
+                ", appliesToIp='" + appliesToIp + '\'' +
+                ", appliesToRi='" + appliesToRi + '\'' +
+                ", accountability='" + accountability + '\'' +
+                ", allowAttributeSpecs='" + allowAttributeSpecs + '\'' +
+                ", appliesToCertify='" + appliesToCertify + '\'' +
+                ", aql=" + aql +
+                ", bilateralTolerance=" + bilateralTolerance +
+                ", classification='" + classification + '\'' +
+                ", componentPartNumber='" + componentPartNumber + '\'' +
+                ", critCode='" + critCode + '\'' +
+                ", critDesc='" + critDesc + '\'' +
+                ", dateExpires=" + dateExpires +
+                ", defectLocation='" + defectLocation + '\'' +
+                ", displayOrder=" + displayOrder +
+                ", engineering='" + engineering + '\'' +
+                ", firstarticle='" + firstarticle + '\'' +
+                ", forceCompReplacementCount=" + forceCompReplacementCount +
+                ", frequency=" + frequency +
+                ", frequencyType='" + frequencyType + '\'' +
+                ", inspectionLevel='" + inspectionLevel + '\'' +
+                ", instructionTextClob=" + instructionTextClob +
+                ", lotByLot='" + lotByLot + '\'' +
+                ", manufacturer='" + manufacturer + '\'' +
+                ", measurementReq='" + measurementReq + '\'' +
+                ", measurementType='" + measurementType + '\'' +
+                ", minimumDecimalPrecision=" + minimumDecimalPrecision +
+                ", minimumNumberToolsRequired=" + minimumNumberToolsRequired +
+                ", negativeTolerance=" + negativeTolerance +
+                ", numberRowsPerPiece=" + numberRowsPerPiece +
+                ", operationCode='" + operationCode + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", percentQty=" + percentQty +
+                ", periodicInsp='" + periodicInsp + '\'' +
+                ", periodType='" + periodType + '\'' +
+                ", planCode='" + planCode + '\'' +
+                ", poLine=" + poLine +
+                ", poNumber='" + poNumber + '\'' +
+                ", positiveTolerance=" + positiveTolerance +
+                ", preloadQtyType='" + preloadQtyType + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", quantity=" + quantity +
+                ", quantityType='" + quantityType + '\'' +
+                ", referenceLocation='" + referenceLocation + '\'' +
+                ", rework='" + rework + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", skillLevel='" + skillLevel + '\'' +
+                ", sourceInsp='" + sourceInsp + '\'' +
+                ", specMax=" + specMax +
+                ", specMin=" + specMin +
+                ", stepOrder=" + stepOrder +
+                ", supplier='" + supplier + '\'' +
+                ", target=" + target +
+                ", toleranceType='" + toleranceType + '\'' +
+                ", toolNumbersRequired='" + toolNumbersRequired + '\'' +
+                ", units2='" + units2 + '\'' +
+                ", prvntIfPriorCritIncmp='" + prvntIfPriorCritIncmp + '\'' +
+                ", requireRevision='" + requireRevision + '\'' +
+                ", instructionText='" + instructionText + '\'' +
+                '}';
+    }
 }

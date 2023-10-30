@@ -45,4 +45,14 @@ public class StgDepartment extends StgMasterBase {
     public void setDeptName(String deptName) {
         this.deptName = deptName;
     }
+
+    @Override
+    public String toString() {
+        return "StgDepartment{" +
+                "departmentId=" + departmentId +
+                ", deptCode='" + deptCode + '\'' +
+                ", deptNumber='" + deptNumber + '\'' +
+                ", deptName='" + deptName + '\'' +
+                '}';
+    }
 }

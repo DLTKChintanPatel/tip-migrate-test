@@ -22,12 +22,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "RskVoidDAO")
 @Transactional
 public class RskVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(RskVoidDAO.class);
 
-    public List<RskVoidDTO> getRskVoidDataList(String businessUnit, RskVoidDataRequestDTO req) {
+    public List<RskVoidDTO> getRskVoidDataList(String businessUnit, RskVoidDataRequestDTO req, List<String> rskTypesToView, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	arc.RSKSN, \n");
@@ -74,8 +76,11 @@ public class RskVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.RSK_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
         sql.append(" 	OR (arc.RSK_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.RSK_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
+        if (!isNull(rskTypesToView) && !rskTypesToView.isEmpty()) {
+            sql.append(" AND arc.RSK_TYPE IN (:rskTypesToView)");
+        }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "RSK_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "RSK_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         Session session = sessionFactory.getCurrentSession();
@@ -96,6 +101,9 @@ public class RskVoidDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
             query.setParameter("partNumber", req.getPartNumber());
+        }
+        if (!isNull(rskTypesToView) && !rskTypesToView.isEmpty()) {
+            query.setParameterList("rskTypesToView", rskTypesToView);
         }
 
         List<Object[]> rskDataList = query.list();

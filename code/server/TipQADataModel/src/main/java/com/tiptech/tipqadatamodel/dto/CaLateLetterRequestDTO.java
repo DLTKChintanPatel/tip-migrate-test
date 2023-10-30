@@ -28,6 +28,7 @@ public class CaLateLetterRequestDTO extends BaseRequestDTO{
     private boolean includeImage;
     private boolean actionLetter;
     private String caFactoryCode;
+    private String exportType;
 
     public String getCaSupplier() {
         return caSupplier;
@@ -157,4 +158,11 @@ public class CaLateLetterRequestDTO extends BaseRequestDTO{
         this.caFactoryCode = caFactoryCode;
     }
 
+    public String getExportType() {
+        return exportType;
+    }
+
+    public void setExportType(String exportType) {
+        this.exportType = exportType;
+    }
 }

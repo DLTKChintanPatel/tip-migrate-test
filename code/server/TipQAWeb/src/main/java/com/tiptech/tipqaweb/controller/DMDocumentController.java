@@ -128,6 +128,8 @@ import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.DmNotificationsListDTO;
+import com.tiptech.tipqaservices.service.DmNotificationListRequestDTO;
 /**
  *
  * @author Anand
@@ -169,7 +171,7 @@ public class DMDocumentController {
 
     @Autowired
     private HttpSession httpSession;
-    
+
     @LoggableList
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -1163,7 +1165,7 @@ public class DMDocumentController {
     }
     
    @RequestMapping(value = "/dm/getDmDocumentReleasedList", method = RequestMethod.PUT)
- public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
+   public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
         //this end-point is not being called from front-end
         try {
@@ -1537,8 +1539,8 @@ public class DMDocumentController {
     }
 
     @RequestMapping(value = "dm/getDmNotificationList", method = RequestMethod.PUT)
-    public com.tiptech.tipqaservices.service.DmNotificationsListDTO getDMNotificationList(@RequestBody com.tiptech.tipqaservices.service.DmNotificationListRequestDTO req) throws Exception, Throwable {
-        com.tiptech.tipqaservices.service.DmNotificationsListDTO response = new com.tiptech.tipqaservices.service.DmNotificationsListDTO();
+    public DmNotificationsListDTO getDMNotificationList(@RequestBody DmNotificationListRequestDTO req) throws Exception, Throwable {
+        DmNotificationsListDTO response = new DmNotificationsListDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
@@ -1549,11 +1551,9 @@ public class DMDocumentController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new com.tiptech.tipqaservices.service.DmNotificationsListDTO();
+            response = new DmNotificationsListDTO();
             response.setMessage(e.getMessage());
         }
         return response;
     }
-
-
 }

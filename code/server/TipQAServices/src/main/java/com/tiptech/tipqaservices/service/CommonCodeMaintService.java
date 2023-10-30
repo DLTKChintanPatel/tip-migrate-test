@@ -3114,12 +3114,13 @@ public class CommonCodeMaintService {
     public CodeMaintenanceDepartmentListResponseDTO getDepartmentList(CodeMaintenanceDepartmentListRequestDTO request) {
         CodeMaintenanceDepartmentListResponseDTO response = new CodeMaintenanceDepartmentListResponseDTO();
         List<String> businessUnitList = null;
-        if(request.isIncludeChild()) {
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(request.getBusinessUnit())) {
+            if (request.isIncludeChild()) {
+                businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            } else {
+                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            }
         }
-
         List<GDepartments> departmentList = departmentDAO.getDepartmentList(businessUnitList, request);
         response.setDepartmentList(departmentList);
 
@@ -5916,7 +5917,7 @@ public class CommonCodeMaintService {
         if("C".equals(req.getRadioChoice())) {
             switch(req.getStatus()) {
                 case "W":
-                    sb.append("AND (GT_MASTER.CAL_STATUS <> 'S') \n");
+                    sb.append("AND (GT_MASTER.CAL_STATUS = 'N') \n");
 //                    sb.append("AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "S":
@@ -5937,7 +5938,7 @@ public class CommonCodeMaintService {
         if("P".equals(req.getRadioChoice())) {
             switch(req.getStatus()) {
                 case "W":
-                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS <> 'S') \n");
+                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS = 'N') \n");
 //                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "S":

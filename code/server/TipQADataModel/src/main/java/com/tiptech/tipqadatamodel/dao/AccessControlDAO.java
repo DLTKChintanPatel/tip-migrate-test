@@ -369,11 +369,13 @@ public class AccessControlDAO extends BaseDAO {
         if (isFirst && (!isDefault.equals(IS_DEFAULT.TRUE))) {
             throw new IllegalStateException("First supplier access must be default");
         }
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        String defaultSiteCode =  gBusinessUnit.getDefaultSiteCode();
 
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         acIdSupplierRel.setLoginid(loginid);
         acIdSupplierRel.setSupplierNumber(supplier);
-        acIdSupplierRel.setSiteCode(siteCode);
+        acIdSupplierRel.setSiteCode((siteCode == null || siteCode.isEmpty())? ((defaultSiteCode == null || defaultSiteCode.isEmpty()) ? "N/A" : defaultSiteCode) : siteCode);
         acIdSupplierRel.setBusinessUnit(businessUnit);
         acIdSupplierRel.setIsDefault(isDefault);
         acIdSupplierRel.setDateModified(dateUtils.getCurrentUTCDate());

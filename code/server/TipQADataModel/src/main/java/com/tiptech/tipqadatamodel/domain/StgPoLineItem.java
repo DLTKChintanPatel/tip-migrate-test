@@ -270,4 +270,37 @@ public class StgPoLineItem extends StgMasterBase{
         this.purchaseText = purchaseText;
          this.purchaseTextClob = stringToClob(purchaseText);
     }
+
+    @Override
+    public String toString() {
+        return "StgPoLineItem{" +
+                "poLineItemId=" + poLineItemId +
+                ", poNumber='" + poNumber + '\'' +
+                ", releaseNum=" + releaseNum +
+                ", poLine=" + poLine +
+                ", shipmentNum=" + shipmentNum +
+                ", shipmentQty=" + shipmentQty +
+                ", scheduleDate=" + scheduleDate +
+                ", dateMrpNeeded=" + dateMrpNeeded +
+                ", dateOrgPromised=" + dateOrgPromised +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", supplier='" + supplier + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", supplierPartNumber='" + supplierPartNumber + '\'' +
+                ", poLineStatus='" + poLineStatus + '\'' +
+                ", inspRequired='" + inspRequired + '\'' +
+                ", purchaseType='" + purchaseType + '\'' +
+                ", purchHeaderNotesMtsn=" + purchHeaderNotesMtsn +
+                ", mfgPartNumber='" + mfgPartNumber + '\'' +
+                ", contractHeader='" + contractHeader + '\'' +
+                ", contractLineItem=" + contractLineItem +
+                ", priorityRating='" + priorityRating + '\'' +
+                ", purchaseHeaderTextClob=" + purchaseHeaderTextClob +
+                ", purchaseHeaderText='" + purchaseHeaderText + '\'' +
+                ", purchaseTextClob=" + purchaseTextClob +
+                ", purchaseText='" + purchaseText + '\'' +
+                ", processDate=" + processDate +
+                '}';
+    }
 }

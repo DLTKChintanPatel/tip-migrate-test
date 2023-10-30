@@ -70,6 +70,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.removeFirstBrTagFromText;
 import static java.util.Objects.isNull;
 import static org.springframework.beans.BeanUtils.copyProperties;
 
@@ -333,9 +334,9 @@ public class RiskManagementReportService extends BaseDAO {
                 reportService.getBlankLines(rskProcessReport.getDfltLinesHeader()) +
                 getTextForRskReport(rskProcessReport.getPageHeaderMtsn(), rskProcessReport.getBusinessUnit(), !isNull(rskProcessReport.getPageHeaderMtsn())));
         parameters.put("bodyLines", reportService.getBlankLines(rskProcessReport.getDfltLinesBody()));
-        parameters.put("footerText",
-                getTextForRskReport(rskProcessReport.getPageFooterMtsn(), rskProcessReport.getBusinessUnit(), !isNull(rskProcessReport.getPageFooterMtsn())) +
-                reportService.getBlankLines(rskProcessReport.getDfltLinesFooter()));
+
+        String footerText = getTextForRskReport(rskProcessReport.getPageFooterMtsn(), rskProcessReport.getBusinessUnit(), !isNull(rskProcessReport.getPageFooterMtsn()));
+        parameters.put("footerText", removeFirstBrTagFromText(footerText) + reportService.getBlankLines(rskProcessReport.getDfltLinesFooter()));
         parameters.put("closingText", getTextForRskReport(rskProcessReport.getCloseMtsn(), rskProcessReport.getBusinessUnit(), !isNull(rskProcessReport.getCloseMtsn())));
 
         parameters.put("author", "T".equals(rskProcessReport.getShowAuthor()) ? rskProcessReport.getAuthor() : null);

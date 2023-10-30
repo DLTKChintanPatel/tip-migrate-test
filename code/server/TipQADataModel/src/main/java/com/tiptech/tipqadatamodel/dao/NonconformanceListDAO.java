@@ -600,7 +600,11 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("G_PROJECT.PROJECT_DESC, \n");
             sql.append("NONCONFORM.NC_END_ITEM_SN, \n" );
             sql.append("NONCONFORM.NC_MODEL_NUMBER, \n" );
-            sql.append("NC_HOLD_REL.IS_ON_HOLD \n" );
+            sql.append("NC_HOLD_REL.IS_ON_HOLD, \n" );
+            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_PROCESS, \n");
+            sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
+            sql.append("G_LOCK_FILE.LOCK_BY, \n");
+            sql.append("NONCONFORM.NC_TOOL_NUM \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -631,6 +635,11 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
             sql.append("LEFT JOIN NC_HOLD_REL ON NC_HOLD_REL.NCSN = NONCONFORM.NCSN AND NC_HOLD_REL.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n" );
+            sql.append("LEFT JOIN G_LOCK_FILE ON \n");
+            sql.append("        G_LOCK_FILE.LOCK_SN = NONCONFORM.NCSN \n");
+            sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
+            sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
+            sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
             if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
                 sql.append("LEFT JOIN NCLINE_D ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
             }
@@ -654,7 +663,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in " + getCauseCodeCheckSqlForNcList() + ")\n" );
                 sql.append(" OR (NCLINE_C.CA_CODE in " + getCauseCodeCheckSqlForNcList() + "))\n");
                 sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", siteCodeActivated));
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
@@ -795,10 +804,15 @@ public class NonconformanceListDAO extends BaseDAO {
                 } else {
                     ncRecord.setNcHold("F");
                 }
+                ncRecord.setAppliesToMassProcess((String) item[86]);
+                ncRecord.setAppliesToMassReverse((String) item[87]);
+                ncRecord.setLockedBy((String) item[88]);
+                ncRecord.setAssetNumber((String) item[89]);
+
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 85;
+                    int i = 90; // Increment when adding additional NAMED fields
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
@@ -831,7 +845,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return sql.toString();
     }
 
-    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap) {
+    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap, List<String> ncTypesToView, boolean activeBySiteCode) {
         List<NcVoidDTO> result = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
 
@@ -861,7 +875,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("(SELECT COUNT(1) FROM NC_APPR WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_APPR,  \n");
         sql.append("(SELECT COUNT(1) FROM NCLINE_CLS WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CLOSE, \n");
         sql.append("NC_TYPE, \n");
-        sql.append("NC_TYPE_REV \n");
+        sql.append("NC_TYPE_REV, \n");
+        sql.append("NC_WHO_RESP \n");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -878,11 +893,14 @@ public class NonconformanceListDAO extends BaseDAO {
         }
 
         sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        if(!isNull(ncTypesToView) && !ncTypesToView.isEmpty()) {
+            sql.append("AND NC_TYPE IN (:ncTypesToView) \n");
+        }
         for (String crit : qOptions.getCriteria()) {
             sql.append(crit);
             sql.append("\n");
         }
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE", activeBySiteCode ));
         sql.append("ORDER BY NONCONFORM.NCSN");
 
 
@@ -892,6 +910,9 @@ public class NonconformanceListDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("busUnit", buList.get(0));
+        if (!isNull(ncTypesToView) && !ncTypesToView.isEmpty()) {
+            query.setParameterList("ncTypesToView", ncTypesToView);
+        }
         if ( sql.indexOf("buList") > -1 ) {
             query.setParameterList("buList", buList);
         }
@@ -940,10 +961,11 @@ public class NonconformanceListDAO extends BaseDAO {
             dto.setCntClose(((Number)item[22]).longValue());
             dto.setNcType((String)item[23]);
             dto.setNcTypeRev((item[24]) == null? 0L: ((Number)item[24]).longValue());
+            dto.setNcWhoResp((String)item[25]);
 
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 24;
+                int i = 25;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

@@ -27,6 +27,7 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseRequestDTO{
     private List<RiCritRequiredTools> requiredToolsList;
     private CustomElementCreateRequestDTO customElement;
     private boolean isFromQIF;
+    private boolean isFromApi;
 
     public RiCriteria getCritRecord() {
         return critRecord;
@@ -102,5 +103,13 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseRequestDTO{
 
     public CustomElementCreateRequestDTO getCustomElement() {
         return customElement;
+    }
+
+    public boolean getIsFromApi() {
+        return isFromApi;
+    }
+
+    public void setIsFromApi(boolean isFromApi) {
+        this.isFromApi = isFromApi;
     }
 }

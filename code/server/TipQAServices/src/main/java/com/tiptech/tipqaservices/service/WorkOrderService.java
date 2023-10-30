@@ -812,7 +812,8 @@ public class WorkOrderService {
                 request.getBusinessUnit());
         SfeWorkOrderPriority sfeWorkOrderPriority;
         if(!isNull(sfePriority)) {
-            sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority(), businessUnitList);
             response.setPrioritySequence(isNull(sfeWorkOrderPriority) ? 0L : sfeWorkOrderPriority.getPrioritySequence());
         } else {
             sfePriority = new SfePriority();
@@ -829,7 +830,8 @@ public class WorkOrderService {
                 userInfo.getLoginId(), request.getBusinessUnit());
         SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
                 request.getBusinessUnit());
-        SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority(), businessUnitList);
         response.setSfePriority(sfePriority);
         response.setPrioritySequence(sfeWorkOrderPriority == null ? 0L : sfeWorkOrderPriority.getPrioritySequence());
         return response;
@@ -2757,6 +2759,7 @@ public class WorkOrderService {
 
             if(request.isIncludeTimeCharges()) {
                 List<SfeClockSubDTO> sfeClockList = sfeClockDAO.getSfeClockData(workOrder, businessUnit, detailReport.getStepOrder(), detailReport.getStepOrderSub());
+                timeZoneConvertService.convertTimeZoneForSfeClock(sfeClockList);
                 detailReport.setSfeClockData( sfeClockList );
             }
 
@@ -2806,6 +2809,7 @@ public class WorkOrderService {
         requestDTO.setBusinessUnit(workOrderRecord != null ? workOrderRecord.getBusinessUnit() : null);
         requestDTO.setGOperationHistPk(operationStepsRecord.getGOperationHistPk());
         requestDTO.setIsFromSFEInstruction(true);
+        requestDTO.setChangeEventNumber(workOrderRecord.getChangeEventNum());
         return requestDTO;
     }
 

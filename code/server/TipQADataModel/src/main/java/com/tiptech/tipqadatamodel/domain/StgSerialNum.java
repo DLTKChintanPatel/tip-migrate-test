@@ -159,4 +159,27 @@ public class StgSerialNum extends StgMasterBase {
     public void setCustom3(String custom3) {
         this.custom3 = custom3;
     }
+
+    @Override
+    public String toString() {
+        return "StgSerialNum{" +
+                "serialNumId=" + serialNumId +
+                ", receiverNum='" + receiverNum + '\'' +
+                ", serialNumber='" + serialNumber + '\'' +
+                ", dateCode='" + dateCode + '\'' +
+                ", quantity=" + quantity +
+                ", lotCode='" + lotCode + '\'' +
+                ", heatCode='" + heatCode + '\'' +
+                ", systemLot='" + systemLot + '\'' +
+                ", manufacturer='" + manufacturer + '\'' +
+                ", shelfLifeExpire=" + shelfLifeExpire +
+                ", action='" + action + '\'' +
+                ", hostOrderNumber='" + hostOrderNumber + '\'' +
+                ", traceCode='" + traceCode + '\'' +
+                ", hostSerialLotSubKey=" + hostSerialLotSubKey +
+                ", custom1='" + custom1 + '\'' +
+                ", custom2='" + custom2 + '\'' +
+                ", custom3='" + custom3 + '\'' +
+                '}';
+    }
 }

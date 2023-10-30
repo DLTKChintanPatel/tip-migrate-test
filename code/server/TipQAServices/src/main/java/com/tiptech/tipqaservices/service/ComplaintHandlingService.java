@@ -85,36 +85,7 @@ import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChListDTO;
-import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
-import com.tiptech.tipqadatamodel.dto.ChProductDTO;
-import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
-import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeCaTypeDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToComplaintDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToProductGroupDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToProductSubgroupDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToProgramCodeDTO;
-import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
-import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
-import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
-import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -406,6 +377,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private AccessControlService accessControlService;
 
     @Autowired
     private HttpSession httpSession;
@@ -853,7 +827,7 @@ public class ComplaintHandlingService {
         if("T".equals(chType.getUseTypeToProdGrpRel())) {
             productGroups = productGroupDao.getProductGroupBasedOnChType(businessUnits, chType.getChType());
         } else {
-            productGroups = productGroupDao.getProductGroupList(null, null, businessUnits);
+            productGroups = productGroupDao.getProductGroupList(null, null, "A", businessUnits);
         }
         List<ChProductSubgroup> productSubGroups = null;
         if("T".equals(chType.getUseTypeToProdSubgrpRel())) {
@@ -3009,7 +2983,7 @@ public class ComplaintHandlingService {
                 }
                 break;
             case WCL:
-                chRecordObj = processNcToWCL(chRecordObj, response, chTypeObj, req);
+                chRecordObj = processChToWCL(chRecordObj, response, chTypeObj, req);
                 break;
             case CLS:
                 chRecordObj = processChToCLS(chRecordObj, response, chTypeObj, req);
@@ -3080,12 +3054,13 @@ public class ComplaintHandlingService {
         fetched.setRevision(revision);
         fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
+        fetched.setChDeptResp(updates.getChDeptResp());
         if (updateEscalation) {
-            if (!isNull(updates.getNextEscDate())) {
+            if (isNull(updates.getNextEscDate())) {
                 fetched.setNextEscDate(null);
             }
-            if (!isNullorEmpty(updates.getLastEscLoginid())) {
-                fetched.setLastEscLoginid(null);
+            if (isNullorEmpty(updates.getLastEscLoginid())) {
+                fetched.setLastEscLoginid("");
             }
         }
 
@@ -3366,7 +3341,7 @@ public class ComplaintHandlingService {
         }
     }
     
-    private ChIdentification processNcToWCL(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception {
+    private ChIdentification processChToWCL(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception {
         List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
         if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
             response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
@@ -3404,7 +3379,7 @@ public class ComplaintHandlingService {
                 chRecord.setProcessDateNew(now);
             }
             //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
-            sendReassignmentEmailForCH(chRecord, chTypeObj, req, false);
+            sendReassignmentEmailForCH(chRecord, chTypeObj, req, true);
         }
         return chRecord;
     }
@@ -3839,6 +3814,13 @@ public class ComplaintHandlingService {
                 req.getReassignComntText(), req.getCcLoginId());*/
         if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
             chRecord.setChWhoResp(req.getNewChWhoResp());
+            if("T".equals(chTypeObj.getResetEscIfReassign())){
+                setCHEscalationInfo(null, chTypeObj, chRecord);
+            }
+            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
+            loginIdRequestDTO.setLoginid(req.getNewChWhoResp());
+            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
+            chRecord.setChDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
         }
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
@@ -4040,7 +4022,9 @@ public class ComplaintHandlingService {
         if(!isNull(userInfo.getRestrictCustomer())) {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
         }
-        response.setComplaintList(complaintHandlingDAO.getChVoidComplaintList(request, businessUnitList));
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+        response.setComplaintList(complaintHandlingDAO.getChVoidComplaintList(request, businessUnitList, chTypesToView));
         return response;
     }
 

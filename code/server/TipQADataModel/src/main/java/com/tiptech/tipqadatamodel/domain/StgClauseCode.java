@@ -109,4 +109,19 @@ public class StgClauseCode extends StgMasterBase {
             this.fileAttachmentBlob = fileAttachmentBlob;
         }
     }
+
+    @Override
+    public String toString() {
+        return "StgClauseCode{" +
+                "clauseCodeId=" + clauseCodeId +
+                ", clauseCode='" + clauseCode + '\'' +
+                ", clauseDesc='" + clauseDesc + '\'' +
+                ", attachmentFileName='" + attachmentFileName + '\'' +
+                ", fileAttachment=" + Arrays.toString(fileAttachment) +
+                ", fileAttachmentBlob=" + fileAttachmentBlob +
+                ", clauseTextClob=" + clauseTextClob +
+                ", clauseText='" + clauseText + '\'' +
+                '}';
+    }
 }
+

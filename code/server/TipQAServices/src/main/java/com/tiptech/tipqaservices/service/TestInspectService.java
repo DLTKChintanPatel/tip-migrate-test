@@ -295,7 +295,9 @@ public class TestInspectService {
 
         GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode("0",businessUnits);
         List<GDefectCodes> defectCodesList = new ArrayList<>();
-        defectCodesList.add(gDefectCodes);
+        if(!isNull(gDefectCodes)) {
+            defectCodesList.add(gDefectCodes);
+        }
         response.setDefectCodeList(defectCodesList);
         response.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(businessUnits, "SN"));
         response.setSkillsToEmpList(userService.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit()));

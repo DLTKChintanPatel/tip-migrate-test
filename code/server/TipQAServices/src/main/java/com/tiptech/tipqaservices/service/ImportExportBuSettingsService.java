@@ -871,7 +871,8 @@ public class ImportExportBuSettingsService {
     }
 
     private void setLoginIdMapInImportTracker(ImportTracker importTracker, List<String> businesssUnitList) {
-        List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(new FindFormLoginIdRequestDTO(), businesssUnitList);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(new FindFormLoginIdRequestDTO(), businesssUnitList, activeBySiteCode);
         if (loginIdList != null) {
             importTracker.setLoginIdMap(ListUtils.listToMap(loginIdList, FindFormLoginIdDTO::getLoginId));
         }

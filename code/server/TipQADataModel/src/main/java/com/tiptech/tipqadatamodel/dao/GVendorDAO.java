@@ -474,7 +474,7 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
-                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE"));
+                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE", true));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );
@@ -573,8 +573,8 @@ public class GVendorDAO extends BaseDAO{
                         " G_VENDOR.TOOL_MFG_ONLY, \n" +
                         " G_VENDOR.SUBTIER_TYPE, \n" +
                         " G_VENDOR.SUPPLIER_STATUS, \n" +
-                        " G_VENDOR.G_VENDOR_PK \n" +
-                      //  " G_VENDOR_SITES.SITE_CODE \n" +
+                        " G_VENDOR.G_VENDOR_PK, \n" +
+                        " G_VENDOR_SITES.SITE_CODE \n" +
                         " FROM G_VENDOR \n" +
                         "   LEFT JOIN G_VENDOR_SURVEY \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
@@ -718,7 +718,7 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
                         }
-                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE"));
+                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE", false));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );

@@ -106,6 +106,7 @@ public class IpToolUsageService {
                 if(gtMaster != null) {
                     ipToolUsageDTO.setToolFamily(gtMaster.getToolFamily());
                 }
+                ipToolUsageDTO.setDateUsed(toolUsage.getDateUsed());
                 response.getIpToolUsageDTOList().add(ipToolUsageDTO);
             }
         } catch (Exception iae) {

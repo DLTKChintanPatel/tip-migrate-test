@@ -475,6 +475,9 @@ public class LookupService {
     DateUtils dateUtils;
 
     @Autowired
+    private BusinessUnitDAO businessUnitDao;
+
+    @Autowired
     private WorkOrderService workOrderService;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
@@ -515,7 +518,9 @@ public class LookupService {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), request.getSupplierSiteCodeMap());
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
+        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), request.getSupplierSiteCodeMap(), activeBySiteCode);
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
@@ -595,9 +600,7 @@ public class LookupService {
             supplierRecordData.setToolMfgOnly((String) temp[9]);
             supplierRecordData.setSubtierType((String) temp[10]);
             supplierRecordData.setSupplierStatus((String) temp[11]);
-            if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
-                supplierRecordData.setSiteCode((String) temp[13]);
-            }
+            supplierRecordData.setSiteCode((String) temp[13]);
             supplierList.add(supplierRecordData);
         }
         response.setgVendorDataList(supplierList);
@@ -738,8 +741,11 @@ public class LookupService {
 
     public FindFormPoListResponseDTO getPoNumberPerModule(FindFormPoListRequestDTO req) {
         FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<RiPoLineItemDTO> poLineItem = poLineItemDAO.getPoNumberPerModule(businessUnits, req);
+
+        List<RiPoLineItemDTO> poLineItem = poLineItemDAO.getPoNumberPerModule(businessUnits, req, activeBySiteCode);
         response.setPoLineItemList(poLineItem);
         return response;
     }
@@ -752,8 +758,10 @@ public class LookupService {
         } else {
             businessUnits.add(req.getBusinessUnit());
         }
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
 
-        List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
+        List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits, activeBySiteCode);
         Set<String> loginIdSet = new HashSet<>();
         List<FindFormLoginIdDTO> distinctLoginId = loginIdList.stream()
                 .filter(e -> loginIdSet.add(e.getLoginId()))
@@ -1007,7 +1015,8 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GAltItem> altItemList = null;
         if(utilService.isSupplierRestricted()) {
-            altItemList = itemDao.getAltItemListRestrictedSupplier(req.getSupplierSiteCodeMap(), businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+             boolean activeBySiteCode = userInfo.isActivateSupplierBySiteCode();
+            altItemList = itemDao.getAltItemListRestrictedSupplier(req.getSupplierSiteCodeMap(), businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev(), activeBySiteCode);
         } else {
             altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
         }
@@ -1056,7 +1065,8 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GModelNumber> modelNumberList = null;
         if(utilService.isSupplierRestricted()) {
-            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap());
+            boolean activeBySiteCode = userInfo.isActivateSupplierBySiteCode();
+            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap(), activeBySiteCode);
         } else {
             modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
         }

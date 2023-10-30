@@ -484,4 +484,18 @@ public class DefectCodesDAO extends BaseDAO {
         GDefectCodes defectCodesList = querySingle(GDefectCodes.class, conditions);
         return defectCodesList;
     }
+
+    public List<GDefectCodes> getGDefectCodes(List<String> businessUnitList, String appliesTo, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, appliesTo, "T"));
+        }
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        List<GDefectCodes> gDefectCodes = queryList(GDefectCodes.class, conditions, session);
+        return gDefectCodes;
+    }
 }

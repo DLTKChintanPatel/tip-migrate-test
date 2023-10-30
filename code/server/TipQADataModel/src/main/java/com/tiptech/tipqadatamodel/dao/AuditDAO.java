@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
+import com.tiptech.tipqadatamodel.domain.AmTypeToPfCodeRel;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -743,7 +744,7 @@ public class AuditDAO extends BaseDAO{
         List<SelectDTO> selects = qOptions.getSelects();
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
+        sql.append("SELECT DISTINCT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
         sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
         sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n"); // 6-8
         sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n"); // 9-11
@@ -2356,7 +2357,7 @@ public class AuditDAO extends BaseDAO{
         return result;
     }
     
-    public List<AmToCaRelationDTO> AmTypesForCaRelation(AmToCaRelReportDTO req, List<String> businessUnitList){
+    public List<AmToCaRelationDTO> AmTypesForCaRelation(AmToCaRelReportDTO req, List<String> businessUnitList, boolean activeBySiteCode){
         
         StringBuilder sql = new StringBuilder(512);
         sql.append("Select DISTINCT am.amsn, am.AUDIT_TYPE, am.SUPPLIER \n");
@@ -2495,7 +2496,7 @@ public class AuditDAO extends BaseDAO{
             sql.append(" and am.DATE_STARTED > :dateFrom \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "am", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "am", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
          Session session = sessionFactory.getCurrentSession();
          NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2805,7 +2806,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, String businessUnit,
-                                                List<String> businessUnitList, String loginId){
+                                                List<String> businessUnitList, String loginId, boolean activeBySiteCode){
         
         StringBuilder sql = new StringBuilder(512);
         if(req.getGroupBy().equals("A")){
@@ -2834,10 +2835,6 @@ public class AuditDAO extends BaseDAO{
         sql.append(" WHERE 1=1 \n" +
                 " AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n" +
                 " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
-
-        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
-            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
-        }
                 
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
@@ -2853,7 +2850,7 @@ public class AuditDAO extends BaseDAO{
                 " AND (AM_RECORD.AUDIT_STATUS = 'C') \n" +
                 " AND (AM_RECORD.R_STATUS = 'A') \n");
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         if(req.getGroupBy().equals("A")){
@@ -2968,10 +2965,10 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getProcessCode())){
            if(req.getProcessCode().contains("_") || req.getProcessCode().contains("%"))
            {
-               sql.append("and AM_RECORD.PROCESS LIKE '" + req.getProcessCode() + "' \n");
+               sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
            }
            else{
-               sql.append("and AM_RECORD.PROCESS = '" + req.getProcessCode() + "' \n");
+               sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE = '" + req.getProcessCode() + "') > 0 \n");
            }
         }
         
@@ -3016,7 +3013,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList,
-                                                          String loginId, GBusinessUnit buInfo) {
+                                                          String loginId, GBusinessUnit buInfo, boolean activeBySiteCode) {
         
         StringBuilder sql = new StringBuilder(512);
 
@@ -3161,7 +3158,7 @@ public class AuditDAO extends BaseDAO{
             sql.append(" and SR_STAT.NEW_STATUS <> :excludeStatus \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
@@ -3227,7 +3224,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<auditScheduleCalendarDataDTO> auditScheduleCalendarReport(AuditScheduleCalendarReportRequestDTO req,
-                                              List<String> businessUnitList, String loginId){
+                                              List<String> businessUnitList, String loginId, boolean activeBySiteCode){
         
         StringBuilder sql = new StringBuilder(512);
         
@@ -3358,7 +3355,7 @@ public class AuditDAO extends BaseDAO{
             sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
@@ -4073,7 +4070,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmEscalationDTO> getEscalationList(String bu, String auditType, Long amsn, Date fromDate, Date toDate,
-                                                   Map<String, Set<String>> supplierSiteCodeMap, List<String> editAllowedType) {
+                                                   Map<String, Set<String>> supplierSiteCodeMap, List<String> editAllowedType, boolean activeBySiteCode) {
         Date fd = null;
         Date td = null;
         if(fromDate != null) {
@@ -4117,7 +4114,7 @@ public class AuditDAO extends BaseDAO{
             sql.append("AND AM_RECORD.NEXT_ESC_DATE < :td \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         sql.append("ORDER BY AM_RECORD.AMSN ");
         
@@ -4266,4 +4263,26 @@ public class AuditDAO extends BaseDAO{
         return auditTypeList;
     }
 
+    public AmPfCodes getAmPfCode(String pfCode, List<String> businessUnits){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"pfCode", pfCode));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        AmPfCodes response = querySingle(AmPfCodes.class, conditions);
+        return response;
+    }
+    public List<AmTypeToPfCodeRel> getAmTypeToPfCodeRelList(String amType, List<String> businessUnits){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"amType", amType));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<AmTypeToPfCodeRel> rel =  queryList(AmTypeToPfCodeRel.class, conditions);
+        return rel;
+    }
+
+    public AmTypeToPfCodeRel getAmTypeToPfCodeRel(String amType, String pfCode, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amType", amType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "pfCode", pfCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(AmTypeToPfCodeRel.class, conditions);
+    }
 }

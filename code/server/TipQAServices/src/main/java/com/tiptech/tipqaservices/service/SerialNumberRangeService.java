@@ -601,14 +601,14 @@ public class SerialNumberRangeService {
         StringBuilder sbEndingSn = !isNull(endingSn) ? new StringBuilder() : null;
         int index;
         while((index = snPattern.indexOf("\\")) != -1) {
-            if (index > startingSn.length() || (!isNull(endingSn) && index > endingSn.length())) {
+            if (index > startingSn.length() || (!isNullorEmpty(endingSn) && index > endingSn.length())) {
                 break;
             }
             sbSnPattern.append(snPattern.substring(0, index));
             sbStartingSn.append(startingSn.substring(0, index));
             snPattern = snPattern.substring(index);
             startingSn = startingSn.substring(index);
-            if(!isNull(endingSn)) {
+            if(!isNullorEmpty(endingSn)) {
                 sbEndingSn.append(endingSn.substring(0, index));
                 endingSn = endingSn.substring(index);
             }
@@ -620,7 +620,7 @@ public class SerialNumberRangeService {
                 sbStartingSn.append(year);
                 snPattern = snPattern.substring(5);
                 startingSn = startingSn.substring(4);
-                if(!isNull(endingSn)) {
+                if(!isNullorEmpty(endingSn)) {
                     sbEndingSn.append(year);
                     endingSn = endingSn.substring(4);
                 }
@@ -634,7 +634,7 @@ public class SerialNumberRangeService {
                     sbStartingSn.append(year);
                     snPattern = snPattern.substring(3);
                     startingSn = startingSn.substring(2);
-                    if(!isNull(endingSn)) {
+                    if(!isNullorEmpty(endingSn)) {
                         sbEndingSn.append(year);
                         endingSn = endingSn.substring(2);
                     }
@@ -646,7 +646,7 @@ public class SerialNumberRangeService {
                     sbStartingSn.append(month);
                     snPattern = snPattern.substring(3);
                     startingSn = startingSn.substring(2);
-                    if(!isNull(endingSn)) {
+                    if(!isNullorEmpty(endingSn)) {
                         sbEndingSn.append(month);
                         endingSn = endingSn.substring(2);
                     }
@@ -658,7 +658,7 @@ public class SerialNumberRangeService {
                 sbStartingSn.append("\\");
                 snPattern = snPattern.substring(1);
                 startingSn = startingSn.substring(1);
-                if(!isNull(endingSn)) {
+                if(!isNullorEmpty(endingSn)) {
                     sbEndingSn.append("\\");
                     endingSn = endingSn.substring(1);
                 }
@@ -666,7 +666,7 @@ public class SerialNumberRangeService {
         }
         sbSnPattern.append(snPattern);
         sbStartingSn.append(startingSn);
-        if(!isNull(endingSn)) {
+        if(!isNullorEmpty(endingSn)) {
             sbEndingSn.append(endingSn);
         }
         return new ImmutableTriple<String, String, String>(sbSnPattern.toString(), sbStartingSn.toString(), !isNull(sbEndingSn) ? sbEndingSn.toString() : null);

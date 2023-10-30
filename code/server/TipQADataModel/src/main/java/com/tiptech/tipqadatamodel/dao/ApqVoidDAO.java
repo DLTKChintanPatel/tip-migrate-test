@@ -23,6 +23,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "ApqVoidDAO")
 @Transactional
 public class ApqVoidDAO extends BaseDAO {
@@ -31,7 +33,7 @@ public class ApqVoidDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
 
-    public List<ApqVoidDTO> getApqVoidDataList(List<String> businessUnitList, ApqVoidDataRequestDTO req) {
+    public List<ApqVoidDTO> getApqVoidDataList(List<String> businessUnitList, ApqVoidDataRequestDTO req, List<String> apqTypesToView, boolean siteCodeManaged) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	arc.APQSN, \n");
@@ -65,8 +67,11 @@ public class ApqVoidDAO extends BaseDAO {
         if (req.getApqLn() != null) {
             sql.append(" 	AND arc.APQ_LN = :apqLn \n");
         }
+        if(!isNull(apqTypesToView) && !apqTypesToView.isEmpty()) {
+            sql.append("AND arc.APQ_TYPE IN (:apqTypesToView) \n");
+        }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "APQ_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "APQ_SUPPLIER", "SITE_CODE", siteCodeManaged));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -82,6 +87,9 @@ public class ApqVoidDAO extends BaseDAO {
         }
         if (req.getApqLn() != null) {
             query.setParameter("apqLn", req.getApqLn());
+        }
+        if (!isNull(apqTypesToView) && !apqTypesToView.isEmpty()) {
+            query.setParameterList("apqTypesToView", apqTypesToView);
         }
 
         List<Object[]> apqDataList = query.list();

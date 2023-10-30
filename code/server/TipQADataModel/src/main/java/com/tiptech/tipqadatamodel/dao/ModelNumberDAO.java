@@ -39,7 +39,7 @@ public class ModelNumberDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
 
-    public List<GModelNumber> getModelNumberListSupplierRestricted(List<String> businessUnits, String modelNumber, String modelDesc, Map<String , Set<String>> supplierSiteMap){
+    public List<GModelNumber> getModelNumberListSupplierRestricted(List<String> businessUnits, String modelNumber, String modelDesc, Map<String , Set<String>> supplierSiteMap, boolean activeBySiteCode){
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT ");
         sql.append(getModelNumColumnList("GM"));
@@ -49,7 +49,7 @@ public class ModelNumberDAO extends BaseDAO {
         sql.append(utilDAO.joinWihPoLineOnPartNumber("IM"));
         sql.append(" WHERE GM.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND GM.R_STATUS = 'A' ");
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteMap, "RI_PO", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         if(!StringHelper.isNullorEmpty(modelNumber)){
             if(modelNumber.contains("%") || modelNumber.contains("_")){
                 sql.append(" AND GM.MODEL_NUMBER like :modelNumber ");

@@ -735,36 +735,6 @@ public class RiCriteriaDAO extends BaseDAO{
         return responseList;
     }
     
-    public RiCriteria getRiSpecCriteriaMaxRevRecord(String critCode, String businessUnit){
-        RiCriteria response = null;
-        try {
-            Session session = sessionFactory.getCurrentSession();
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<RiCriteria> criteriaQuery = builder.createQuery(RiCriteria.class);
-            Subquery<Long> subquery = criteriaQuery.subquery(Long.class);
-            Root<RiCriteria> root = criteriaQuery.from(RiCriteria.class);
-            Root<RiCriteria> subRoot = criteriaQuery.from(RiCriteria.class);
-            List<Predicate> predicates = new ArrayList<>();
-
-            predicates.add(builder.equal(subRoot.get("critCode"), critCode));
-            predicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
-            subquery.select(builder.max(subRoot.get("critRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-
-            predicates = new ArrayList<>();
-            predicates.add(builder.equal(root.get("critCode"), critCode));
-            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-            predicates.add(builder.equal(root.get("critRev"), subquery));
-
-            criteriaQuery.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-            response = session.createQuery(criteriaQuery).uniqueResult();
-            return response;
-        } catch (Exception ex) {
-            logger.error("Unable to load all fields from the database.", ex);
-        }
-
-        return response;
-    }
-    
     public void saveUpdateRiSpecCriteria( RiCriteria riSpecCriteria, boolean isNew, List<RiCritRequiredTools> requiredToolsList) throws Exception {
         ZNextId zNextIdRiCrit = null;
         if (isNew && (riSpecCriteria.getCritSn() == null || riSpecCriteria.getCritSn().equals(0L))) {

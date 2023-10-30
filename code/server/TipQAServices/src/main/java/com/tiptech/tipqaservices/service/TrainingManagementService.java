@@ -748,7 +748,7 @@ public class TrainingManagementService {
         return response;
     }
 
-    public TmClassListResponseDTO getTmClassSchedulingList(TmClassListRequestDTO req){
+    public TmClassListResponseDTO getTmClassSchedulingList(TmClassListRequestDTO req) throws Exception {
         TmClassListResponseDTO response = new TmClassListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<TmClassScheduleDTO>  trainingClassQueryResult = trainingManagementDAO.getTrainingClassQueryResult(req, buList);
@@ -917,6 +917,7 @@ public class TrainingManagementService {
                   tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
                   tmClassSchedule.setWhoModified(userInfo.getLoginId());
                   tmClassSchedule.setDateModified(dateUtils.getCurrentUTCDate());
+                  tmClassSchedule.setCsMtsn(memoService.saveMemo("TM", result.getBusinessUnit(), result.getMemoText(), 0L));
                   trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
                   if(sendAbsenceMail || sendMinAttnedanceMail || sendClassScheduleConfirmationMail) {
                       TmNotificationTemplateFieldsDTO templateFieldsDTO  = new TmNotificationTemplateFieldsDTO();
@@ -1804,7 +1805,7 @@ public class TrainingManagementService {
         boolean isNewBuRelSaveAttempt = false;
         TmPersonnelBum tmPersonnelBumForCheck = session == null ? trainingManagementDAO.getTmPersonalBum(request.getTmPersonnelDTO().getPisn(), request.getBusinessUnit())
                                                 : trainingManagementDAO.getTmPersonalBum(request.getTmPersonnelDTO().getPisn(), request.getBusinessUnit(), session);
-        if (!isNull(tmPersonnelBumForCheck) && request.isIsNewBuRecord()) {
+        if (!isNull(tmPersonnelBumForCheck) && !isNull(request.isIsNewBuRecord()) && request.isIsNewBuRecord()) {
             isNewBuRelSaveAttempt = true;
         }
 
@@ -2253,7 +2254,7 @@ public class TrainingManagementService {
         return response;
     }
 
-    public UpdatePersonnelToSkillRecordsResponseDTO updatePersonnelToSkillRecords(UpdatePersonnelToSkillRecordsRequestDTO req) {
+    public UpdatePersonnelToSkillRecordsResponseDTO updatePersonnelToSkillRecords(UpdatePersonnelToSkillRecordsRequestDTO req) throws Exception {
         UpdatePersonnelToSkillRecordsResponseDTO response = new UpdatePersonnelToSkillRecordsResponseDTO();
         TmClassScheduleDTO tmClassScheduleDTO = req.getTmClassScheduleDTO();
         List <String> failedPersonnelIds = new ArrayList<>();

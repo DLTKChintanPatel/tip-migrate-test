@@ -1313,9 +1313,9 @@ public class SecurityDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(request.getSecurityDesc())) {
             if (request.getSecurityDesc().contains("%") || request.getSecurityDesc().contains("_")) {
-                predicates.add(builder.like(root.get("securityDesc"), request.getSecurityDesc()));
+                predicates.add(builder.like(builder.lower(root.get("securityDesc")), request.getSecurityDesc().toLowerCase()));
             } else {
-                predicates.add(builder.equal(root.get("securityDesc"), request.getSecurityDesc()));
+                predicates.add(builder.equal(builder.lower(root.get("securityDesc")), request.getSecurityDesc().toLowerCase()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getAllowCombAccessToTooltypes())) {

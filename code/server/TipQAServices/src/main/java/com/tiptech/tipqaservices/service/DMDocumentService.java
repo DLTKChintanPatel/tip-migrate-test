@@ -403,7 +403,7 @@ public class DMDocumentService {
             limitedTypes = true;
         }
         String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
-        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql);
+        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql, userInfo.isActivateSupplierBySiteCode());
 
         List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
         Map<Pair<Long,String>, Integer> dmsnCnt = new HashMap<>();
@@ -1026,7 +1026,9 @@ public class DMDocumentService {
     public GEscalationResponseDTO fetchDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
         GEscalationResponseDTO response = new GEscalationResponseDTO();
         req.setLoginId(userInfo.getLoginId());
-        List<DmDocument> tlist = dmDocumentDAO.getDmVoidDocumentList(req);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
+        List<DmDocument> tlist = dmDocumentDAO.getDmVoidDocumentList(req, dmTypesToView, userInfo.isActivateSupplierBySiteCode());
         List<DmDocument> resultList = new ArrayList<>();
         
         for(DmDocument doc: tlist){
@@ -3025,7 +3027,7 @@ public class DMDocumentService {
         }
         List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getSupplierSiteCodeMap(),  req.getDmTypeCode(), req.getDmsn(),
                 req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU,
-                userInfo.getLoginId(), req.getBusinessUnit(), editAllowedTypeList);
+                userInfo.getLoginId(), req.getBusinessUnit(), editAllowedTypeList, userInfo.isActivateSupplierBySiteCode());
         
         List<DmDocument> resultList = new ArrayList<>();
         
@@ -3580,8 +3582,9 @@ public class DMDocumentService {
                         businessUnitList.add(request.getBusinessUnit());
                         if (!isNull(approval.getApprovedBy())) {
                             approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
+                            boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
                             FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(),
-                                    businessUnitList);
+                                    businessUnitList, activeBySiteCode);
                             if (userInfo != null) {
                                 approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
                                 approvalForReportHeader.setApprovalLastName(userInfo.getLastName());

@@ -417,9 +417,6 @@
                             <origin>sm_installation_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPInstallationGuide.pdf</origin>
-                        </distributionFile>
-                        <distributionFile>
                             <origin>sm_installation_root/system.properties.READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
@@ -461,69 +458,35 @@
                     <platforms>osx</platforms>
                 </folder>
                 <folder>
+                    <description>TIP Web</description>
+                    <destination>${installdir}</destination>
+                    <name>TIPWEB</name>
+                    <platforms>all</platforms>
+                </folder>
+                <folder>
                     <destination>${installdir}/dbupdater/</destination>
                     <name>dbupdater</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/dbupdater/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/dbupdater/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/sqlviewutility/</destination>
                     <name>sqlviewutility</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/sqlviewutility/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/sqlviewutilty/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/cleandbtool/</destination>
                     <name>cleandbtool</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/cleandbtool/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/cleandbtool/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/domainXmlFiles/</destination>
                     <name>domainXmlFiles</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/domainXmlFiles/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/domainXmlFiles/*" permissions="0777"/>
-                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/TipQAWeb/</destination>
                     <name>TipQAWeb</name>
                     <platforms>all</platforms>
-                    <actionList>
-                        <setWindowsACL>
-                            <action>allow</action>
-                            <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
-                            <permissions>file_read_data file_write_data file_execute</permissions>
-                        </setWindowsACL>
-                        <changePermissions files="${installdir}/TipQAWeb/*" permissions="0771"/>
-                    </actionList>
                 </folder>
             </folderList>
             <startMenuShortcutList>
@@ -599,6 +562,37 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </setInstallerVariable>
+        <propertiesFileGet>
+            <file>${pre_installdir}\TipQAWebMisc\system.properties</file>
+            <key>USER_KEYSTRING</key>
+            <variable>defaultSecretKey</variable>
+            <ruleList>
+                <isTrue>
+                    <value>${previousInstallDetected}</value>
+                </isTrue>
+                <propertiesFileTest>
+                    <key>USER_KEYSTRING</key>
+                    <logic>exists</logic>
+                    <path>${pre_installdir}\TipQAWebMisc\system.properties</path>
+                    <value></value>
+                </propertiesFileTest>
+            </ruleList>
+        </propertiesFileGet>
+        <setInstallerVariable>
+            <name>prevSecretKeyExist</name>
+            <value>Yes</value>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>prevSecretKeyExist</name>
+            <value>No</value>
+            <ruleList>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>equals</logic>
+                    <text>${defaultSecretKey}</text>
+                </compareTextLength>
+            </ruleList>
+        </setInstallerVariable>
     </preInstallationActionList>
     <readyToInstallActionList>
         <setInstallerVariable>
@@ -613,6 +607,17 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>installdir</name>
+            <value>${warFileDumpPath}\tempForWarExtract</value>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>none</text>
+                    <value>${autoInstall}</value>
+                </compareText>
             </ruleList>
         </setInstallerVariable>
         <setInstallerVariable>
@@ -814,10 +819,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <actionList>
                         <copyFile>
                             <destination>${installDir}\config_backup\</destination>
-                            <origin>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</origin>
+                            <origin>${installDir}\TipQAWebMisc\</origin>
                             <ruleList>
                                 <fileExists>
-                                    <path>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</path>
+                                    <path>${installDir}\TipQAWebMisc\</path>
                                 </fileExists>
                             </ruleList>
                         </copyFile>
@@ -924,11 +929,21 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <explanation>Unzipping TipQAWeb</explanation>
             <zipFile>${installdir}\TipQAWeb.war</zipFile>
             <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>complete</value1>
-                    <value2>${autoInstall}</value2>
-                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
@@ -1255,7 +1270,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${storePassword} "${defaultSecretKey}"</execArgs>
             <name>storePassword</name>
             <ruleList>
                 <isFalse>
@@ -1265,7 +1280,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${aliasPassword} "${defaultSecretKey}"</execArgs>
             <name>aliasPassword</name>
             <ruleList>
                 <isFalse>
@@ -1275,7 +1290,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariableFromScriptOutput>
         <createDirectory>
             <explanation>Create TipQAWebMisc directory</explanation>
-            <path>${tomcatDir}\webapps\TipQAWebMisc</path>
+            <path>${installdir}\TipQAWebMisc</path>
             <ruleList>
                 <ruleGroup>
                     <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -1297,12 +1312,12 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </isFalse>
                 <fileExists>
                     <negate>1</negate>
-                    <path>${installdir}\webapps\TipQAWebMisc</path>
+                    <path>${installdir}\TipQAWebMisc</path>
                 </fileExists>
             </ruleList>
         </createDirectory>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1351,7 +1366,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1400,7 +1415,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
+            <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1472,151 +1487,6 @@ saml.keystore.alias.password = ${aliasPassword}
                 </isFalse>
             </ruleList>
         </copyFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION = FALSE
-SAML_AUTHENTICATION = TRUE
-#Uncomment below line and enter URL if third party authentication is enabled
-#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-USER_KEYSTRING = ${defaultSecretKey}
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>saml</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION = TRUE
-SAML_AUTHENTICATION = FALSE
-THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-USER_KEYSTRING = ${defaultSecretKey}
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>thirdparty</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
-        <writeFile>
-            <path>${tomcatDir}\webapps\TipQAWebMisc\system.properties</path>
-            <text>
-LOGIN_ID_PREFIX_TO_SKIP = 0
-WORKORDER_ID_PREFIX_TO_SKIP = 0
-#Set authentication provider
-#set 'TRUE' to enable
-#set 'FALSE' to disable
-#Use of only one authentication provider is allowed.
-TIP_AUTHENTICATION = TRUE
-THIRD_PARTY_AUTHENTICATION = FALSE
-SAML_AUTHENTICATION = FALSE
-#THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
-saml.metadata.url = ${metadataUrl}
-saml.metadata.filepath = ${metadataFilePath}
-saml.metadata.preference = ${metadataOption}
-application.base.url = ${baseUrl}
-JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
-SAP_WEB_SERVICE_PORT = 9999
-GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
-IP_OFFLINE_ENABLED = FALSE
-USER_KEYSTRING = ${defaultSecretKey}
-#Keystore details for SAML signature verification
-saml.keystore.filepath = ${storeFilePath}
-saml.keystore.password = ${storePassword}
-saml.keystore.alias.name = ${aliasName}
-saml.keystore.alias.password = ${aliasPassword}
-			</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tip</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tomcat</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${preserveSettings}</value>
-                </isFalse>
-            </ruleList>
-        </writeFile>
         <writeFile>
             <path>${warFileAndInstructionDumpPath}\system.properties</path>
             <text>
@@ -1988,12 +1858,21 @@ saml.keystore.alias.password = ${aliasPassword}
         </deleteFile>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
-            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} ${defaultSecretKey}</execArgs>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword} "${defaultSecretKey}"</execArgs>
             <name>dbPassword</name>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromRegEx>
@@ -2005,6 +1884,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -2016,6 +1904,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -2027,6 +1924,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -2038,6 +1944,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -2049,6 +1964,15 @@ saml.keystore.alias.password = ${aliasPassword}
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
@@ -2562,7 +2486,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <explanation>Restore configuration from backup</explanation>
             <actionList>
                 <copyFile>
-                    <destination>${installDir}\apache-tomcat\webapps\TipQAWebMisc\system.properties</destination>
+                    <destination>${installDir}\TipQAWebMisc\system.properties</destination>
                     <origin>${installDir}\config_backup\system.properties</origin>
                     <ruleList>
                         <fileExists>
@@ -2571,7 +2495,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     </ruleList>
                 </copyFile>
                 <copyFile>
-                    <destination>${installDir}\apache-tomcat\webapps\</destination>
+                    <destination>${installDir}\</destination>
                     <origin>${installDir}\config_backup\TipQAWebMisc</origin>
                     <ruleList>
                         <fileExists>
@@ -2725,6 +2649,32 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isTrue>
             </ruleList>
         </actionGroup>
+        <propertiesFileSet>
+            <file>${installdir}\TipQAWebMisc\system.properties</file>
+            <key>USER_KEYSTRING</key>
+            <value>${defaultSecretKey}</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isTrue>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${prevSecretKeyExist}</value>
+                </isFalse>
+            </ruleList>
+        </propertiesFileSet>
         <runProgram>
             <program>${tomcatDir}\bin\service.bat</program>
             <programArguments>install TIPWEBAppServer</programArguments>
@@ -2741,29 +2691,18 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
         </runProgram>
         <runProgram>
-            <explanation>Change user for the service to run(1)</explanation>
-            <program>sc</program>
-            <programArguments> config TIPWEBAppServer obj=LocalSystem</programArguments>
-            <runAs>administrator</runAs>
-            <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>complete</value1>
-                    <value2>${autoInstall}</value2>
-                </compareValues>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-                <isFalse>
-                    <value>${doNotUseLocalSystem}</value>
-                </isFalse>
-            </ruleList>
-        </runProgram>
-        <runProgram>
+            <customErrorMessage>Windows service can not be configured. Service Username or Password might be incorrect. Windows Service for tomcat will not be installed, please install the application again</customErrorMessage>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>
             <programArguments> config TIPWEBAppServer obj=${serviceUsername} password=${servicePassword}</programArguments>
             <runAs>administrator</runAs>
+            <onErrorActionList>
+                <deleteWindowsService>
+                    <abortOnError>1</abortOnError>
+                    <displayName></displayName>
+                    <serviceName>TIPWEBAppServer</serviceName>
+                </deleteWindowsService>
+            </onErrorActionList>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -2772,10 +2711,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </compareValues>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-                <isFalse>
-                    <negate>1</negate>
-                    <value>${doNotUseLocalSystem}</value>
                 </isFalse>
             </ruleList>
         </runProgram>
@@ -2795,6 +2730,64 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
+        <runProgram>
+            <explanation>Set startup mode of service to auto</explanation>
+            <program>sc</program>
+            <programArguments> failure TIPWEBAppServer reset= 86400 actions= restart/2000/restart/4000//8000</programArguments>
+            <runAs>administrator</runAs>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </runProgram>
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
+
+        <!-- Clear windows acl to subdirs -->
+
+        <clearWindowsACL abortOnError="0" showMessageOnError="0">
+            <files>${tomcatDir}\*</files>
+        </clearWindowsACL>
+
+        <!-- Enforce permissions to user -->
+
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}\*</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
+
+        <!-- Clear windows acl to topdir -->
+
+        <clearWindowsACL>
+            <files>${tomcatDir}</files>
+        </clearWindowsACL>
+
+        <!-- Enforce it to you account only -->
+
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${tomcatDir}</files>
+            <permissions>file_all_access</permissions>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
+            <users>${serviceUsername}, Administrators</users>
+        </setWindowsACL>
         <startWindowsService>
             <delay>15000</delay>
             <displayName></displayName>
@@ -2926,6 +2919,72 @@ The installer found Java at = ${javaw_executable}</text>
                 <copyFile>
                     <destination>${warFileDumpPath}\</destination>
                     <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.jar</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.bat</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.rtf</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\*.pdf</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\tipqa-help.zip</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\TipQAWeb\WEB-INF\database_scripts\</destination>
+                    <origin>${installdir}\TipQAWeb\WEB-INF\database_scripts\*</origin>
                     <ruleList>
                         <compareValues>
                             <logic>equals</logic>
@@ -3188,19 +3247,15 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>Complete Installation(Includes Web Server)</text>
                     <value>complete</value>
                 </option>
-
-                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
- <option>
+                <option>
                     <description></description>
                     <image></image>
                     <text>Save the war file to the filesystem</text>
                     <value>none</value>
-                </option> -->
-
+                </option>
             </optionList>
             <postShowPageActionList>
-                <!-- Commented out for 17 release only. Users need to do a fresh install to provide default security key. 
- <showQuestion>
+                <showQuestion>
                     <default>no</default>
                     <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
 Click "Yes" to stop windows service if it is already running and continue with update. 
@@ -3210,6 +3265,9 @@ Click "No" to continue for new installation.
                     <ruleList>
                         <isTrue>
                             <value>${previousInstallDetected}</value>
+                        </isTrue>
+                        <isTrue>
+                            <value>${prevSecretKeyExist}</value>
                         </isTrue>
                         <compareValues>
                             <logic>equals</logic>
@@ -3234,13 +3292,7 @@ Click "No" to continue for new installation.
                             </ruleList>
                         </ruleGroup>
                     </ruleList>
-                </showQuestion> 
- Setting this variable false for 17 release only. Users need to do a fresh install to provide default security key. -->
-
-                <setInstallerVariable>
-                    <name>preserveSettings</name>
-                    <value>No</value>
-                </setInstallerVariable>
+                </showQuestion>
                 <setInstallerVariable>
                     <name>uninstallPreviousVersion</name>
                     <value>${preserveSettings}</value>
@@ -3252,6 +3304,24 @@ Click "No" to continue for new installation.
                         <isTrue>
                             <value>${preserveSettings}</value>
                         </isTrue>
+                    </ruleList>
+                </setInstallerVariable>
+                <setInstallerVariable>
+                    <name>defaultSecretKey</name>
+                    <value></value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${preserveSettings}</value>
+                        </isFalse>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>none</text>
+                            <value>${autoInstall}</value>
+                        </compareText>
                     </ruleList>
                 </setInstallerVariable>
                 <showQuestion>
@@ -3495,6 +3565,12 @@ No will abort this installation process.</text>
                 <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
             </ruleList>
         </directoryParameter>
         <choiceParameter>
@@ -3995,6 +4071,32 @@ No will abort this installation process.</text>
             <default></default>
             <allowEmptyValue>0</allowEmptyValue>
             <width>40</width>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <isFalse>
+                            <value>${prevSecretKeyExist}</value>
+                        </isFalse>
+                        <ruleGroup>
+                            <ruleList>
+                                <isFalse>
+                                    <value>${preserveSettings}</value>
+                                </isFalse>
+                                <isFalse>
+                                    <value>${onlyReplaceWarfile}</value>
+                                </isFalse>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <value1>none</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
         </stringParameter>
         <booleanParameter>
             <name>useHttps</name>
@@ -4230,13 +4332,12 @@ No will abort this installation process.</text>
                 </isFalse>
             </ruleList>
         </parameterGroup>
-        <booleanParameterGroup>
+        <parameterGroup>
             <name>doNotUseLocalSystem</name>
             <title>Configure Windows Service</title>
-            <description>Do not log on as 'Local System' account</description>
-            <explanation></explanation>
-            <value>0</value>
-            <default>false</default>
+            <explanation>Note: Valid Service Account is Required</explanation>
+            <value>1</value>
+            <default></default>
             <parameterList>
                 <stringParameter>
                     <name>serviceUsername</name>
@@ -4244,7 +4345,7 @@ No will abort this installation process.</text>
                     <explanation></explanation>
                     <value></value>
                     <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
+                    <allowEmptyValue>0</allowEmptyValue>
                     <width>40</width>
                 </stringParameter>
                 <passwordParameter>
@@ -4253,12 +4354,20 @@ No will abort this installation process.</text>
                     <explanation></explanation>
                     <value></value>
                     <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
+                    <allowEmptyValue>0</allowEmptyValue>
                     <descriptionRetype>Retype Service Account Password</descriptionRetype>
                     <width>20</width>
                 </passwordParameter>
             </parameterList>
-        </booleanParameterGroup>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>none</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </parameterGroup>
         <booleanParameter>
             <name>installHelpDoc</name>
             <title>TIPQA Help Documentation</title>

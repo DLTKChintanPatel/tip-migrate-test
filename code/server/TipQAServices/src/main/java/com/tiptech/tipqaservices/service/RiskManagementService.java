@@ -748,7 +748,9 @@ public class RiskManagementService extends BaseDAO {
 
     public RskVoidDataResponseDTO getRskVoidData(RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = new RskVoidDataResponseDTO();
-        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
+        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req, rskTypesToView, userInfo.isActivateSupplierBySiteCode());
         response.setList(list);
 
         return response;
@@ -860,7 +862,7 @@ public class RiskManagementService extends BaseDAO {
             parameters.put("companyLogo", image);
         }
 
-        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req);
+        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req, userInfo.isActivateSupplierBySiteCode());
         JRBeanCollectionDataSource rskRecord = new JRBeanCollectionDataSource(rskRecordList);
 
         long start = System.currentTimeMillis();
@@ -1407,14 +1409,15 @@ public class RiskManagementService extends BaseDAO {
             List<RskTaskPlan> taskPlansToDelete = new ArrayList<>();
             for (int i = 0; i < rskTaskPlansFromDB.size(); ++i) {
                 boolean isFound = false;
-                for (int j = 0; j < rskTaskPlans.size() && !isFound && rskTaskPlans.get(j).getTpsn() != 0; ++j) {
-                    if (rskTaskPlansFromDB.get(i).getTpsn() == rskTaskPlans.get(j).getTpsn()) {
+                for (int j = 0; j < rskTaskPlans.size(); ++j) {
+                    if (rskTaskPlans.get(j).getTpsn() != 0 && rskTaskPlansFromDB.get(i).getTpsn() == rskTaskPlans.get(j).getTpsn()) {
                         isFound = true;
                         rskTaskPlans.get(j).setIndex(i);
                         rskTaskPlans.get(j).setExistInDb("T");
+                        break;
                     }
                 }
-                if (isFound == false) {
+                if (!isFound) {
                     taskPlansToDelete.add(rskTaskPlansFromDB.get(i));
                 }
             }

@@ -221,5 +221,25 @@ public class GHostTransDAO extends BaseDAO{
         gHostTrans = session.createQuery(criteria).list();
         return gHostTrans;
     }
+    
+    @Transactional
+    public List<GHostTrans> getExistingGHostTransRecordsForD365OperationOutbound(String qaOrderNumber, String businessUnit, String moduleCode) throws Exception {
+        List<GHostTrans> gHostTrans = new ArrayList<>();
+    
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GHostTrans> criteria = builder.createQuery(GHostTrans.class);
+        Root<GHostTrans> root = criteria.from(GHostTrans.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("qaOrderNumber"), qaOrderNumber));
+        predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+        predicates.add(builder.equal(root.get("moduleCode"), moduleCode));
+        predicates.add(builder.isNotNull(root.get("inspId")));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.desc(root.get("transId")));
+        gHostTrans = session.createQuery(criteria).list();
+        return gHostTrans;
+    }
 
 }

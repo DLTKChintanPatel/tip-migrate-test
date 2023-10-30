@@ -94,4 +94,18 @@ public class GCaCodeDAO extends BaseDAO {
         }
         return queryList(GCaCode.class, conditions);
     }
+
+    public List<GCaCode> getGCaCodes(List<String> businessUnitList, String appliesTo, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, appliesTo, "T"));
+        }
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        List<GCaCode> gCaCodes = queryList(GCaCode.class, conditions, session);
+        return gCaCodes;
+    }
 }

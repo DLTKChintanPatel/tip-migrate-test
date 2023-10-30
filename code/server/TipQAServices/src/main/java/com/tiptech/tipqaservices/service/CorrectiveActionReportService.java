@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -72,6 +73,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.dto.CaApprReportDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -566,10 +568,10 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(caFollowData);
 
         //CA Approval Data        
-        List<CaAppr> approvalRows = new ArrayList<>();
-        ProcessReportDTO approvalData = fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
+        List<CaApprReportDTO> approvalRows = new ArrayList<>();
+        fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
         if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalRows) || approvalRows.size() == 0)) {
-            CaAppr showBlankAppr = new CaAppr();
+            CaApprReportDTO showBlankAppr = new CaApprReportDTO();
             approvalRows.add(showBlankAppr);
         }
         for( CaAppr appr: approvalRows) {
@@ -585,7 +587,6 @@ public class CorrectiveActionReportService {
             appr.setDatetimeAppr(dateUtils.convertToBuTimeZone(appr.getDatetimeAppr(), buTimeZoneId));
         }
         JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
-        List<String> caApprovalAttachments = approvalData.getSectContent1().getAttachmentNames();
 
 
         //CA Closure Data        
@@ -610,6 +611,7 @@ public class CorrectiveActionReportService {
 
         //CA Action History Data        
         List<CaAging> actionHistoryData = fillActionHistory(session, caRecord);
+        actionHistoryData = fillActionHistoryComments(actionHistoryData);
         actionHistoryData = timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
         JRBeanCollectionDataSource caActionHistoryDataSource = new JRBeanCollectionDataSource(actionHistoryData);
 
@@ -699,8 +701,6 @@ public class CorrectiveActionReportService {
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
             parameters.put("caApprovalsDataSource", caApprovalDataSource);
-            parameters.put("caApprovalAttachments", caApprovalAttachments);
-            parameters.put( "caApprovalText", approvalData.getSectContent1().getDescriptionText());
         }
         //
         if ("T".equals(reportType.getShowFollowup())) {
@@ -973,7 +973,7 @@ public class CorrectiveActionReportService {
          */
         String butTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
-        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
+        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCaReport(caRecord.getBusinessUnit(), caRecord.getCasn());
         for (CalineCaCo caLetter : calineCaCo) {
             caLetter.setRevisedDate(dateUtils.convertToBuTimeZone(caLetter.getRevisedDate(), butTimeZoneId));
             ProcessReportDTO letter = new ProcessReportDTO();
@@ -1301,33 +1301,56 @@ public class CorrectiveActionReportService {
     }
 
 
-    private ProcessReportDTO fillApprovalData(Session session, List<CaAppr> response, Correct caRecord,
+    private void fillApprovalData(Session session, List<CaApprReportDTO> response, Correct caRecord,
                                               AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
-        response.addAll(correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit()));
 
-        ProcessReportDTO approvalData = new ProcessReportDTO();
-
-        ProcessRepSectDTO sect = new ProcessRepSectDTO();
-        approvalData.setSectContent1(sect);
-        List<LabelValuePairDTO> letterContent = new ArrayList<>();
-
-        sect.setContents(letterContent);
-        //
-        sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
-                new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn()) ? 0 : caRecord.getApprovalMtsn()),
-                caRecord.getBusinessUnit(), false).getText()));
-        if (!isNull(caRecord.getAttachGrpAppr()) && (caRecord.getAttachGrpAppr() > 0)) {
-            List<String> list = reportService.getAttachmentList(session, attachMgr,
-                    new AttachmentRequestDTO("CA", "A", caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit()),
-                    request.isPrintRelatedAttachments());
-            sect.setAttachmentNames(list);
+        List<CaAppr> caApprovals = correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit());
+        List<CorrectHist> correctHists = correctiveActionDAO.getCorrectHistList(caRecord.getCasn(), caRecord.getBusinessUnit());
+        Map<String, Long> correctHistAttachGrpApprMap = new HashMap<>();
+        Map<String, Long> correctHistApprovalMtsnMap = new HashMap<>();
+        for(CorrectHist correctHist: correctHists) {
+            if(!correctHistAttachGrpApprMap.containsKey(correctHist.getCaRev())) {
+                correctHistAttachGrpApprMap.put(correctHist.getCaRev(), correctHist.getAttachGrpAppr());
+            }
+            if(!correctHistApprovalMtsnMap.containsKey(correctHist.getCaRev())) {
+                correctHistApprovalMtsnMap.put(correctHist.getCaRev(), correctHist.getApprovalMtsn());
+            }
         }
-
-        return approvalData;
+        for(CaAppr caApproval: caApprovals) {
+            CaApprReportDTO approvalReport = new CaApprReportDTO();
+            BeanUtils.copyProperties(caApproval, approvalReport);
+            Long approvalMtsn = correctHistApprovalMtsnMap.get(approvalReport.getRevision());
+            Long attachGrpAppr = correctHistAttachGrpApprMap.get(approvalReport.getRevision());
+            approvalReport.setCaApprovalText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
+                    new MemoRequestDTO("CA", "A", isNull(approvalMtsn ) ? 0 : approvalMtsn),
+                    caRecord.getBusinessUnit(), false).getText()));
+            List<String> list = reportService.getAttachmentList(session, attachMgr,
+                    new AttachmentRequestDTO("CA", "A", attachGrpAppr , caRecord.getBusinessUnit()),
+                    request.isPrintRelatedAttachments());
+            approvalReport.setCaApprovalAttachments(list);
+            response.add(approvalReport);
+        }
     }
 
     private List<CaAging> fillActionHistory(Session session, Correct caRecord) {
         return correctiveActionDAO.getCaActionHistoryList(session, caRecord.getCasn(), caRecord.getBusinessUnit());
+    }
+
+    private List<CaAging> fillActionHistoryComments(List<CaAging> actionHistoryData){
+        List<CaAging> updatedActionHistoryData = new ArrayList<>();
+        for(CaAging caAging: actionHistoryData){
+            CaAging copiedCaAging = new CaAging();
+            BeanUtils.copyProperties(caAging, copiedCaAging);
+            if(caAging.getAgingMtsn() != null && caAging.getAgingMtsn() > 0){
+                copiedCaAging.setMemoText(
+                        StringHelper.filterMemoTextForPdf(memoService.getMemoText(
+                                new MemoRequestDTO("CA", "A", caAging.getAgingMtsn()),
+                                caAging.getBusinessUnit()).getText())
+                );
+            }
+            updatedActionHistoryData.add(copiedCaAging);
+        }
+        return updatedActionHistoryData;
     }
 
     private void fillTaskPlanData(Session session, List<CaTaskPlanReportDTO> response, Correct caRecord,
@@ -1643,7 +1666,12 @@ public class CorrectiveActionReportService {
                 new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
+
+        if ("PDF".equals(request.getExportType())) {
+            reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
+        } else if ("EXCEL".equals(request.getExportType())) {
+            reportService.exportToExcel(jasperPrint, response, "CA Pareto.xls");
+        }
 
         return response;
     }
@@ -1656,7 +1684,7 @@ public class CorrectiveActionReportService {
             req.setCustomerNumber(userInfo.getRestrictCustomer());
         }
         List<CaParetoDTO> groupedList = correctiveActionDAO.caParetoGroupList(req, groupMap.get("groupTable"),
-                groupMap.get("groupDesc"), groupMap.get("joinCa"), groupMap.get("joinGroup"), businessUnits);
+                groupMap.get("groupDesc"), groupMap.get("joinCa"), groupMap.get("joinGroup"), businessUnits, userInfo.isActivateSupplierBySiteCode());
         for (CaParetoDTO listItem : groupedList) {
 //           if(req.getReportOption().equals("D")){
 //                listItem.setCaParetoList(caParetoCorrectList(req, listItem.getHeaderValue2(), groupMap.get
@@ -1820,8 +1848,8 @@ public class CorrectiveActionReportService {
         }
 
 //        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-
-        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit());
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit(), activeBySiteCode);
         timeZoneConvertService.convertTimeZoneForCorrect(correctData);
         List<Correct> correctFilteredList = filterCaRecordsListByReportType(
                 request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
@@ -1861,7 +1889,12 @@ public class CorrectiveActionReportService {
                 new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+
+        if ("PDF".equals(request.getExportType())) {
+            reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        } else if ("EXCEL".equals(request.getExportType())) {
+            reportService.exportToExcel(jasperPrint, response, "CA Late Letter.xls");
+        }
 
         return response;
     }
@@ -1926,7 +1959,7 @@ public class CorrectiveActionReportService {
         if (request.getDateOfActionTo() != null) {
             request.setDateOfActionTo(DateUtils.getLastTimeOfDate(request.getDateOfActionTo()));
         }
-        List<CaAgingGroupDTO> agingGroupData = correctiveActionDAO.getCaAging(request, businessUnits, groupByMap);
+        List<CaAgingGroupDTO> agingGroupData = correctiveActionDAO.getCaAging(request, businessUnits, groupByMap, userInfo.isActivateSupplierBySiteCode());
         JRBeanCollectionDataSource caAgingGroupDataSource = new JRBeanCollectionDataSource(agingGroupData);
 
         Map parameters = new HashMap();
@@ -1938,7 +1971,7 @@ public class CorrectiveActionReportService {
         parameters.put("advisoryNote", "Note: Average Days Delay is Calculated Based on an 8 hr Day");
         parameters.put("caAgingGroupDataSource", caAgingGroupDataSource);
         if (request.isShowSqlQueryOnReport()) {
-            parameters.put("query", correctiveActionDAO.getCaAgingSqlString(groupByMap, request));
+            parameters.put("query", correctiveActionDAO.getCaAgingSqlString(groupByMap, request, userInfo.isActivateSupplierBySiteCode()));
         }
 
         long start = System.currentTimeMillis();
@@ -2025,7 +2058,7 @@ public class CorrectiveActionReportService {
         if (request.getCaDateCreatTo() != null) {
             request.setCaDateCreatTo(DateUtils.getLastTimeOfDate(request.getCaDateCreatTo()));
         }
-        List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits);
+        List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits, userInfo.isActivateSupplierBySiteCode());
         JRBeanCollectionDataSource caListingGroupDataSource = new JRBeanCollectionDataSource(listingData);
 
         Map parameters = new HashMap();
@@ -2038,7 +2071,7 @@ public class CorrectiveActionReportService {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
         }
         if (request.isShowSqlQueryOnReport()) {
-            String queryString = correctiveActionDAO.getCaListingSql(request);
+            String queryString = correctiveActionDAO.getCaListingSql(request, userInfo.isActivateSupplierBySiteCode());
             parameters.put("query", queryString);
         }
         long start = System.currentTimeMillis();
@@ -2088,10 +2121,11 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO fillCaToChRelationReport(String compiledReportFilePath,
                                                       CAToCHRelationRequestDTO request) throws Exception {
         List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
-        List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request, caTypes);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request, caTypes, activeBySiteCode);
 
         JRBeanCollectionDataSource caToChRelationDataSource = new JRBeanCollectionDataSource(caToChRelationDto);
-        String sqlString = correctiveActionDAO.getCaToChRelationListSql(request);
+        String sqlString = correctiveActionDAO.getCaToChRelationListSql(request, activeBySiteCode);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to CH Relation");
         if (request.isShowSqlQuery()) {
@@ -2125,10 +2159,11 @@ public class CorrectiveActionReportService {
                                                       CAToNCRelationRequestDTO request) throws JRException,
             IllegalArgumentException {
         List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
         ArrayList<CAtoNCRelationDTO> caToNcRelation = new ArrayList<>();
-        caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request, caTypes));
+        caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request, caTypes, activeBySiteCode));
         JRBeanCollectionDataSource caDailyNctivityDataSource = new JRBeanCollectionDataSource(caToNcRelation);
-        String sqlString = correctiveActionDAO.getCaToNcRelationListSql(request);
+        String sqlString = correctiveActionDAO.getCaToNcRelationListSql(request, activeBySiteCode);
 
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to NC Relation");
@@ -2165,10 +2200,10 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         caHistoryList.addAll(
                 correctiveActionDAO.caHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(),
-                        businessUnits));
+                        businessUnits, userInfo.isActivateSupplierBySiteCode()));
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(caHistoryList);
         String sqlString = correctiveActionDAO.getCaHistoryReportSql(request, userInfo.getLoginId(),
-                userInfo.getBusinessUnit());
+                userInfo.getBusinessUnit(), userInfo.isActivateSupplierBySiteCode());
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA History");
         parameters.put("groupBy", request.getGroupBy());
@@ -2197,10 +2232,11 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public ReportResponseDTO fillCaToAmRelationReport(String compiledReportFilePath,
                                                       CAToAMRelationRequestDTO request) throws Exception {
         List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
-        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request, caTypes);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request, caTypes, activeBySiteCode);
 
         JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(caToAmRelationDto);
-        String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request);
+        String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request, activeBySiteCode);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to AM Relation");
         if (request.isShowSqlQuery()) {
@@ -2251,7 +2287,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         if (request.getDateCreatedTo() != null) {
             request.setDateCreatedTo(DateUtils.getLastTimeOfDate(request.getDateCreatedTo()));
         }
-        caResponsePendingReport.addAll(correctiveActionDAO.getCaResponsePending(request));
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        caResponsePendingReport.addAll(correctiveActionDAO.getCaResponsePending(request, activeBySiteCode));
         JRBeanCollectionDataSource caResponsePendingDataSource = new JRBeanCollectionDataSource(
                 caResponsePendingReport);
 
@@ -2261,7 +2298,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         parameters.put("reportHeader",
                 "CA " + (request.isReportOptionResponse() ? "" : "Overdue ") + "Response Pending");
         if (request.isShowSqlQuery()) {
-            String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
+            String sqlString = correctiveActionDAO.getCaResponsePendingSql(request, activeBySiteCode);
             sqlString += "\n";
             parameters.put("sqlString", sqlString);
         }
@@ -2333,11 +2370,11 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         ArrayList<CaActionPendingReportPrintDTO> caActionPendingList = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         caActionPendingList.addAll(correctiveActionDAO.getCaActionPendingListForReport(request, userInfo.getLoginId(),
-                userInfo.getBusinessUnit()));
+                userInfo.getBusinessUnit(), userInfo.isActivateSupplierBySiteCode()));
         JRBeanCollectionDataSource caActionPendingReportDataSource = new JRBeanCollectionDataSource(
                 caActionPendingList);
         String sqlString = correctiveActionDAO.generateSqlForCaActionPending(request, userInfo.getLoginId(),
-                userInfo.getBusinessUnit());
+                userInfo.getBusinessUnit(), userInfo.isActivateSupplierBySiteCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getDateCreatedTo());
         String dateFrom = df.format(request.getDateCreatedFrom());

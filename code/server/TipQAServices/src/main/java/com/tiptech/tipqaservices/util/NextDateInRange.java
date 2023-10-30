@@ -28,9 +28,10 @@ public class NextDateInRange {
             offset = Math.abs(offset);
         }
         if (workDays != null && workDays.size() > 0 && offset <= workDays.size() && offset != 0) {
-            nextDate = workDays.get(offset-1).getCalendarDate();
+            nextDate = (Date) workDays.get(offset-1).getCalendarDate().clone();
         }
-        return nextDate;
+
+        return DateUtils.addDateTimeToNextDate(indexDate, nextDate);
     };
     
     /**Calculate using work days calender. If work days calender has not setup then add/remove number of days from base date.**/
@@ -57,9 +58,10 @@ public class NextDateInRange {
             offset = Math.abs(offset);
         }
         if (workDays != null && workDays.size() > 0 && offset <= workDays.size() && offset != 0) {
-            nextDate = workDays.get(offset-1).getCalendarDate();
+            nextDate = (Date) workDays.get(offset-1).getCalendarDate().clone();
         }
-        return nextDate;
+
+        return DateUtils.addDateTimeToNextDate(indexDate, nextDate);
     };
     
     /**Calculate using work days calender. If work days calender has not setup then add/remove number of days from base date.**/

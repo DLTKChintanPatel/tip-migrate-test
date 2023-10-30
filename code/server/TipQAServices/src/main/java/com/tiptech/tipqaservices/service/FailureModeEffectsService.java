@@ -224,6 +224,9 @@ public class FailureModeEffectsService extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
+
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
 
@@ -305,17 +308,17 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private void validateFmeRecordIdentification(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
+                                                 Map<String, String> fails, List<String> businessUnitList, List<String> hiddenElementList) throws Exception {
 
         String businessUnit = fmeRecord.getBusinessUnit();
         ResultAndMessage resultPair;
         ValidationType validation;
 
-        if("T".equals(fmeTypeHist.getForceFmeSummary()) && isNullorEmpty(fmeRecord.getFmeSummary())) {
+        if("T".equals(fmeTypeHist.getForceFmeSummary()) && isNullorEmpty(fmeRecord.getFmeSummary()) && !hiddenElementList.contains("fmeSummary")) {
             fails.put("fmeSummary", "V");
         }
 
-        validation = ValidationType.fromString(fmeTypeHist.getPoNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fmePo") ? "O" : fmeTypeHist.getPoNumberValidate());
         resultPair = validationService.validatePO(session, fmeRecord.getFmePo(), fmeRecord.getFmeLn(), fmeRecord.getReleaseNum(), fmeRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("fmePo", validation.getText());
@@ -328,7 +331,7 @@ public class FailureModeEffectsService extends BaseDAO {
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
         //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  don't validate because siteCodevalidate can only be O or D
-        validation = ValidationType.fromString(fmeTypeHist.getSnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fmeSupplier") ? "O" : fmeTypeHist.getSnValidate());
         resultPair = validationService.validateSupplier(session, fmeRecord.getFmeSupplier(), fmeRecord.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("fmeSupplier", validation.getText());
@@ -345,32 +348,32 @@ public class FailureModeEffectsService extends BaseDAO {
             }
         }
 
-        validation = ValidationType.fromString(fmeTypeHist.getPnValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fmePn") ? "O" : fmeTypeHist.getPnValidate());
         resultPair = validationService.validatePart(session, fmeRecord.getFmePn(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("fmePn", validation.getText());
         }
 
-        validation = ValidationType.fromString(fmeTypeHist.getProgramValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fmeProgramcode") ? "O" : fmeTypeHist.getProgramValidate());
         resultPair = validationService.validateProgram(session, fmeRecord.getFmeProgramcode(), fmeRecord.getBusinessUnit(), validation,
                 "", "", "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("fmeProgramcode", validation.getText());
         }
 
-        validation = ValidationType.fromString(fmeTypeHist.getProjectValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fmeProject") ? "O" : fmeTypeHist.getProjectValidate());
         resultPair = validationService.validateProject(session, fmeRecord.getFmeProject(), fmeRecord.getBusinessUnit(), validation, "", "");
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("fmeProject", validation.getText());
         }
 
-        validation = ValidationType.fromString(fmeTypeHist.getContractValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("fmeContract") ? "O" : fmeTypeHist.getContractValidate());
         resultPair = validationService.validateContract(session, fmeRecord.getFmeContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("fmeContract", validation.getText());
         }
 
-        validation = ValidationType.fromString(fmeTypeHist.getCustomerNumberValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("customerNumber") ? "O" : fmeTypeHist.getCustomerNumberValidate());
         resultPair = validationService.validateCustomer(session, fmeRecord.getCustomerNumber(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
@@ -378,10 +381,10 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private void validateFmeRecordAtNew(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist, boolean userAcceptAllWarning,
-                                             Map<String, String> fails) {
+                                             Map<String, String> fails, List<String> hiddenElementList) {
         ResultAndMessage resultPair;
         ValidationType validation;
-        validation = ValidationType.fromString(fmeTypeHist.getOwnerValidate());
+        validation = ValidationType.fromString(hiddenElementList.contains("owner") ? "O" : fmeTypeHist.getOwnerValidate());
         resultPair = validationService.validateLoginidBumOrApprGrp(session, fmeRecord.getOwner(), fmeRecord.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("owner", validation.getText());
@@ -407,7 +410,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private String validateFmeRecord(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws Exception {
         Map<String, String> fails = new HashMap();
         String businessUnit = fmeRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -424,9 +427,15 @@ public class FailureModeEffectsService extends BaseDAO {
         //  as the user can't edit them. However this would be a case of a bad setup
         //  for NC Type, and should be corrected there not worked around in code
 
-        this.validateFmeRecordIdentification(session, fmeRecord, fmeTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
+        List<String> screenNameList = new ArrayList<>();
+        screenNameList.add("fmeIdentification");
+        screenNameList.add("fmeProcessing");
+        screenNameList.add("fmeClosure");
+
+        List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(fmeTypeHist.getType(), fmeTypeHist.getTypeRev(), businessUnit, screenNameList, "adminDrawerView");
+        this.validateFmeRecordIdentification(session, fmeRecord, fmeTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList, hiddenElementList);
         if(!fromIdentification) { // While creating there will be no owner field in identification
-            this.validateFmeRecordAtNew(session, fmeRecord, fmeTypeHist, userAcceptAllWarning, fails);
+            this.validateFmeRecordAtNew(session, fmeRecord, fmeTypeHist, userAcceptAllWarning, fails, hiddenElementList);
             if("WP".equals(fmeRecord.getFmeStatus())) {
                 this.validateFmeRecordAtWp(fmeRecord, fails);
             }
@@ -473,7 +482,7 @@ public class FailureModeEffectsService extends BaseDAO {
         Date dateToConsider;
         switch (fmeRecord.getFmeStatus()) {
             case "WP":
-                dateToConsider = fmeRecord.getDueDate();
+                dateToConsider = fmeRecord.getFmeExtension() != null ? fmeRecord.getFmeExtension() : fmeRecord.getDueDate();
                 break;
             default:
                 dateToConsider = dateUtils.getCurrentUTCDate();
@@ -743,7 +752,9 @@ public class FailureModeEffectsService extends BaseDAO {
         //List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(userInfo.getBusinessUnit());
-        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> fmeTypesToView = allowDenyMap.get("FMETypesView");
+        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req, fmeTypesToView, userInfo.isActivateSupplierBySiteCode());
         response.setList(list);
 
         return response;
@@ -850,7 +861,8 @@ public class FailureModeEffectsService extends BaseDAO {
         parameters.put("businessUnit", req.getBusinessUnit());
         parameters.put("companyLogo", reportService.getCompanyLogo());
 
-        List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req, activeBySiteCode);
         JRBeanCollectionDataSource fmeRecord = new JRBeanCollectionDataSource(fmeRecordList);
 
         long start = System.currentTimeMillis();
@@ -1500,7 +1512,7 @@ public class FailureModeEffectsService extends BaseDAO {
         // set new escalation date on assignedTo value change
         if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
                 (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && fmeType.getEscNotifyWp() != null) {
-            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+            Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
             taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
 

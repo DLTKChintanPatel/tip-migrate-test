@@ -62,7 +62,7 @@ public class RiRecordDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public  List<RiRecordListDTO> querySiRecords(Map<String, Set<String>> supplierSiteCodeMap, String businessUnit, String masterBusinessUnit,
-                                                 QueryOptionsDTO qOptions) {
+                                                 QueryOptionsDTO qOptions, boolean activeBySiteCode) {
         List<RiRecordListDTO> siRecords = new ArrayList<>();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -146,7 +146,7 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
-        sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_RECORD", "SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_RECORD", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         for ( String crit : qOptions.getCriteria() ) {
             sb.append(crit);

@@ -49,14 +49,22 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         try {
             session = sessionFactory.openSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * ");
+        sql.append("SELECT 1 ");
 
         if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
             sql.append(" FROM all_views ");
-            sql.append(" WHERE view_name = :viewName ");
+            sql.append(" WHERE view_name = :viewName \n");
+            sql.append(" UNION \n");
+            sql.append(" SELECT 1 ");
+            sql.append(" FROM all_synonyms ");
+            sql.append(" WHERE synonym_name = :viewName \n");
         } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
             sql.append(" FROM sys.all_views  ");
-            sql.append(" WHERE object_id=OBJECT_ID(:viewName) ");
+            sql.append(" WHERE object_id=OBJECT_ID(:viewName) \n");
+            sql.append(" UNION \n");
+            sql.append(" SELECT 1 ");
+            sql.append(" FROM sys.synonyms ");
+            sql.append(" WHERE object_id=OBJECT_ID(:viewName) \n");
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());

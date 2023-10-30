@@ -384,7 +384,7 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits,
-                                                              List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes,String programCodeAllowDenySql ) {
+                                                              List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes,String programCodeAllowDenySql, boolean activeBySiteCode ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT DISTINCT d.dmsn, \n" );
         sql.append( " d.doc_title, \n" );
@@ -768,7 +768,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" \n" );
             sql.append( " AND business_unit = d.business_unit) \n" );
         }
-	sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
+	sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         if (!StringHelper.isNullorEmpty(programCodeAllowDenySql)) {
             sql.append(programCodeAllowDenySql);
         }
@@ -1027,7 +1027,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("DM_DOCUMENT", "G_TASK_PLAN", "SN",
                     "ASSIGN_TO", "VERIFIED_BY", "T", siteCodeActivated, loginid, businessUnit, "DMSN"));
             sql.append(" )\n");
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", siteCodeActivated));
         }
         sql.append(" ORDER BY DM_DOCUMENT.DMSN \n");
         
@@ -2393,7 +2393,7 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocument> getDmEscalationList(Map<String, Set<String>> supplierSiteCodeMap,String dmTypeCode, Long dmsn,
                                                 Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedStatus,
-                                                List<String> businessUnitList, String loginId, String businessUnit, List<String> viewAllowedTypeList) {
+                                                List<String> businessUnitList, String loginId, String businessUnit, List<String> viewAllowedTypeList, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(3000);
         boolean clean = false;
         sql.append(" SELECT DM_DOCUMENT.* ");
@@ -2404,7 +2404,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", loginId, businessUnit, clean);
         sql.append(cond);
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap , "GDVR", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap , "GDVR", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         if (StringUtils.isNotEmpty(dmTypeCode)) {
             if (dmTypeCode.contains("%") || dmTypeCode.contains("_")) {
@@ -2484,7 +2484,7 @@ public class DMDocumentDAO extends BaseDAO {
         return response;
     }
     
-    public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+    public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req, List<String> dmTypesToView, boolean activeBySiteCode) {
 
         StringBuilder sql = new StringBuilder(3000);
         boolean clean = false;
@@ -2496,7 +2496,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", req.getLoginId(), req.getBusinessUnit(), clean);
         sql.append(cond);
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "GDVR", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "GDVR", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         if (req.getDmsn() != null) {
@@ -2570,6 +2570,9 @@ public class DMDocumentDAO extends BaseDAO {
         if((req.getDmTypeList() != null) && req.getDmTypeList().size() > 0) {
             sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN :dmTypeList \n");
         }
+        if (!isNull(dmTypesToView) && !dmTypesToView.isEmpty()) {
+            sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (:dmTypesToView)");
+        }
         sql.append(" ORDER BY DM_DOCUMENT.DMSN ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -2621,6 +2624,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(req.getLoginId()) && !StringHelper.isNullorEmpty(cond) && !clean) {
             query.setParameter("loginId", req.getLoginId());
+        }
+        if (!isNull(dmTypesToView) && !dmTypesToView.isEmpty()) {
+            query.setParameterList("dmTypesToView", dmTypesToView);
         }
 
         List<DmDocument> response = query.list();

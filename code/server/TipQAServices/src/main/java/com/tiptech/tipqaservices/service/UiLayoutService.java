@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -13,6 +14,7 @@ import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutRequestDTO;
@@ -25,9 +27,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static java.util.Objects.isNull;
 /**
  *
  * @author Dhaivat
@@ -135,5 +140,27 @@ public class UiLayoutService {
         } else {
             return layoutString;
         }
+    }
+
+    public List<String> getAdminDrawerViewElementsId(String typeCode, Long typeRev, String businessUnit, List<String> screenNames, String drawerName) throws Exception {
+        List<String> hiddenElementList = new ArrayList<>();
+        List<GUiLayout> gUiLayouts = uiLayoutDAO.getUILayoutList(typeCode, typeRev, screenNames, businessUnit);
+        if (gUiLayouts != null) {
+            for (GUiLayout uiLayout : gUiLayouts) {
+                if (!isNull(uiLayout.getLayout())) {
+                    Clob clobObject = uiLayout.getLayout();
+                    String layoutString = clobObject.getSubString(1, (int) clobObject.length());
+                    JsonNode layoutJson = JsonHelper.stringToJSON(layoutString);
+                    JsonNode uiElementList = !isNull(layoutJson) ? layoutJson.get(drawerName) : null;
+                    if (!isNull(uiElementList)) {
+                        for (int i = 0; i < uiElementList.size(); i++) {
+                            String uiElementId = uiElementList.get(i).get("id").asText();
+                            hiddenElementList.add(uiElementId);
+                        }
+                    }
+                }
+            }
+        }
+        return hiddenElementList;
     }
 }

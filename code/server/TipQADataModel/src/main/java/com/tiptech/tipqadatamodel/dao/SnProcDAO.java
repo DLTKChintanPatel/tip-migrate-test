@@ -341,6 +341,7 @@ public class SnProcDAO extends BaseDAO {
                 snTransHist.setCompvend(aRequest.getCompVend());
                 snTransHist.setSiteCode(aRequest.getSiteCode());
                 snTransHist.setPartRev(aRequest.getPartRevision());
+                snTransHist.setWorkCenter(aRequest.getWorkCenter());
                 
                // snTransHist.setLineQty(0L); //TODO : Buy off Quantity NC was not developed for GE. Hence defaulting it to Zero.
                 if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
@@ -2686,7 +2687,7 @@ public class SnProcDAO extends BaseDAO {
         sql.append("AND TRANS_TYPE = 'A' \n");
         sql.append("AND LAST_OPERATION = :opType  \n");
         sql.append("AND HOST_ORGANIZATION in :hostOrganization \n");
-        sql.append("ORDER BY WORK_ORDER \n");
+        sql.append("ORDER BY WORK_ORDER, G_HOST_SERIAL_ASSIGNMENTS_PK \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), GHostSerialAssignments.class);

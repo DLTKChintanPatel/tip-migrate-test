@@ -9,7 +9,7 @@
             </generator>
         </id>
         <property name="reasonCode" type="string">
-            <column length="100" name="REASON_CODE"/>
+            <column length="100" name="REASON_CODE" not-null="true"/>
         </property>
         <property name="allocationStatus" type="string">
             <column length="20" name="ALLOCATION_STATUS" not-null="true"/>

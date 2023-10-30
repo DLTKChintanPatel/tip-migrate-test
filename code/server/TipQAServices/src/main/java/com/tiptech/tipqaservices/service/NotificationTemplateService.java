@@ -528,6 +528,25 @@ public class NotificationTemplateService {
         return;
     }
 
+    private String getPrimaryLoginIdForCa(String apprGroup, String businessUnit) {
+        List<ApprovalGroupToLoginDTO> approvalGroupLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(null,
+                apprGroup, MODULE_NAME.CA.toString(), businessUnit, true, true, false);
+        String login = "";
+        String primaryLoginId = "";
+        if (Objects.nonNull(approvalGroupLogins)) {
+            for (ApprovalGroupToLoginDTO dto : approvalGroupLogins) {
+                login = dto.getLoginId();
+                if (!TipUtils.isApprovalGroup(login)) {
+                    if (dto.isUseAsPrimary()) {
+                        primaryLoginId =  dto.getLoginId();
+                        break;
+                    }
+                }
+            }
+        }
+        return primaryLoginId;
+    }
+
     private void getNcSubscriptions(long ncsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin,
                                     Map<String, String> nameByLogin) {
 
@@ -2195,6 +2214,11 @@ public class NotificationTemplateService {
         }
         if(toId != null && !TipUtils.isApprovalGroup(toId)) {
             acIds = businessUnitDAO.getAcIds(toId);
+        } else if (toId != null && TipUtils.isApprovalGroup(toId)) {
+            String primaryLoginId = getPrimaryLoginIdForCa(toId, caRecord.getBusinessUnit());
+            if(primaryLoginId != "") {
+                acIds = businessUnitDAO.getAcIds(primaryLoginId);
+            }
         }
         if (response) {
             emailResponse.setSentSuccess(response);

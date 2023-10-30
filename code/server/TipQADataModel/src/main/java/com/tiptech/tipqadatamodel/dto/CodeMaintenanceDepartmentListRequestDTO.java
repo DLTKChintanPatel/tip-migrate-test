@@ -9,6 +9,8 @@ public class CodeMaintenanceDepartmentListRequestDTO {
     private String businessUnit;
     private boolean includeChild;
 
+    private boolean fromDmViewer;
+
     public CodeMaintenanceDepartmentListRequestDTO() {
     }
 
@@ -58,6 +60,14 @@ public class CodeMaintenanceDepartmentListRequestDTO {
 
     public void setIncludeChild(boolean includeChild) {
         this.includeChild = includeChild;
+    }
+
+    public boolean isFromDmViewer() {
+        return fromDmViewer;
+    }
+
+    public void setFromDmViewer(boolean fromDmViewer) {
+        this.fromDmViewer = fromDmViewer;
     }
     
 }

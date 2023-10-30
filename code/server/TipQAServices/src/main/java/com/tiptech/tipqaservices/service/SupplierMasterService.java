@@ -562,7 +562,13 @@ public class SupplierMasterService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qOptions, req, maxplus);
+        List<String> businessUnits = new ArrayList<>();
+        String businessUnit = userInfo.getBusinessUnit();
+        businessUnits.add(businessUnit);
+        if (Boolean.TRUE.equals(req.getQueryLbu())) {
+            businessUnits.addAll(businessUnitService.getChildBusinessUnits(businessUnit));
+        }
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req, maxplus);
         List<SupplierListResultDTO> supList = new ArrayList<>();
 
         for ( SupplierListResultDTO result : temp ) {
@@ -682,6 +688,7 @@ public class SupplierMasterService {
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
                 return response;
             }
+            this.updateSmMemoText( request );
             smRecord = new GVendor();
             canSave = true;
         }
@@ -1673,6 +1680,9 @@ public class SupplierMasterService {
                 gHostVendorPartStatus.setHostMrpType(part.getHostMrpType());
             }
             isNewRecord = true;
+        } else if( "A".equals(gHostVendorPartStatus.getTransType())) {
+            gHostVendorPartStatus.setGHostVendorPartStatusPk(0);
+            gHostVendorPartStatus.setTransId(0);
         }
         BeanUtils.copyProperties( partStatus, gHostVendorPartStatus );
         gHostVendorPartStatus.setHostOrganizationAsl( partStatus.getHostOrganization() );
@@ -2087,6 +2097,7 @@ public class SupplierMasterService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         List<DmAppr> apprList = null;
         Set<String> emailSet = null;
         Set<String> notifySet = null;
@@ -2140,7 +2151,7 @@ public class SupplierMasterService {
                 poreq.setReleaseNumber( req.getReleaseNum() );
                 poreq.setSupplier(req.getSupplier());
                 poreq.setSiteCode(req.getSiteCode());
-                List<RiPoLineItemDTO> poList = poLineItemDAO.getPoNumberPerModule( buList, poreq );
+                List<RiPoLineItemDTO> poList = poLineItemDAO.getPoNumberPerModule( buList, poreq, activeBySiteCode);
                 if ( poList.size() == 0 ) {
                     response.setMessage( "PO_SET_VALID_REQUIRED" );
                     return response;
@@ -2676,7 +2687,7 @@ public class SupplierMasterService {
             buList.add(buInfo.getParentBU());
         }
         
-        VendorContactDTO result = null;
+        VendorContactDTO result = new VendorContactDTO();
         // try provided site code first
         boolean hasAddress = false;
         VendorContactDTO res = null;

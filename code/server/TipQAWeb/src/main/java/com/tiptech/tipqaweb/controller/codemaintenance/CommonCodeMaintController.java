@@ -2213,10 +2213,14 @@ public class CommonCodeMaintController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"ACfrmGDepartments330", "TMfrmTMPersonnelMaster571"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(request.isFromDmViewer()){
                 response = commonCodeMaintService.getDepartmentList(request);
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
+            }else {
+                if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                    response = commonCodeMaintService.getDepartmentList(request);
+                } else {
+                    throw new IllegalStateException("Unauthorized Access");
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -6054,4 +6058,6 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
+
 }

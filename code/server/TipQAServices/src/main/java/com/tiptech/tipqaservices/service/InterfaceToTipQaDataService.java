@@ -9,155 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
-import com.tiptech.tipqadatamodel.domain.GAltItem;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.GCustomerSites;
-import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationExt;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
-import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
-import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
-import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.GtCalResult;
-import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
-import com.tiptech.tipqadatamodel.domain.GtCalStdUsed;
-import com.tiptech.tipqadatamodel.domain.GtCalStdUsedHist;
-import com.tiptech.tipqadatamodel.domain.GtCategory;
-import com.tiptech.tipqadatamodel.domain.GtCommCode;
-import com.tiptech.tipqadatamodel.domain.GtLocation;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtTstStation;
-import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
-import com.tiptech.tipqadatamodel.domain.Identifiable;
-import com.tiptech.tipqadatamodel.domain.ImCustomData;
-import com.tiptech.tipqadatamodel.domain.IpCriteria;
-import com.tiptech.tipqadatamodel.domain.NcType;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.NclineC;
-import com.tiptech.tipqadatamodel.domain.NclineCls;
-import com.tiptech.tipqadatamodel.domain.NclineD;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
-import com.tiptech.tipqadatamodel.domain.RiCriteria;
-import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
-import com.tiptech.tipqadatamodel.domain.RiPriority;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiSerial;
-import com.tiptech.tipqadatamodel.domain.RiSetup;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SAPOptions;
-import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
-import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.SrQicWeights;
-import com.tiptech.tipqadatamodel.domain.SrReceiver;
-import com.tiptech.tipqadatamodel.domain.SrStatChange;
-import com.tiptech.tipqadatamodel.domain.SrValidStatus;
-import com.tiptech.tipqadatamodel.domain.SrVendorType;
-import com.tiptech.tipqadatamodel.domain.StgAltItem;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgAslStatus;
-import com.tiptech.tipqadatamodel.domain.StgBase;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgCommon;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
-import com.tiptech.tipqadatamodel.domain.StgDepartment;
-import com.tiptech.tipqadatamodel.domain.StgGageMaster;
-import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
-import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
-import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
-import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
-import com.tiptech.tipqadatamodel.domain.StgNcDetail;
-import com.tiptech.tipqadatamodel.domain.StgNcHeader;
-import com.tiptech.tipqadatamodel.domain.StgNcSerial;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
-import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
-import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
-import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
-import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgSnConfig;
-import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.domain.TmJobCode;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -196,6 +48,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
@@ -217,6 +70,7 @@ import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
@@ -277,6 +131,9 @@ import static java.util.stream.Collectors.toMap;
 public class InterfaceToTipQaDataService {
 
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDataService.class);
+
+    final int MAX_RETRY = 3;
+    final String LOCK_ACQUISITION_EXP = "LockAcquisitionException";
 
     @Autowired
     private DateUtils dateUtils;
@@ -409,6 +266,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private ConfigurationService configurationService;
 
     private String errorSeparator = "___";
 
@@ -805,17 +665,26 @@ public class InterfaceToTipQaDataService {
         }
         return false;
     }
-
+    
     private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode) throws Exception {
+        updateSrStateChange(sites, newRecord, siteCode, null);
+    }
+
+    private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode, SrValidStatus srValidStatus) throws Exception {
         SrStatChange srStatChange = new SrStatChange();
         srStatChange.setSiteCode(siteCode);
-        srStatChange.setNewStatus("U");
-        srStatChange.setSupplierStatus("U");
+        if (isNull(srValidStatus)) {
+            srStatChange.setNewStatus("U");
+            srStatChange.setSupplierStatus("U");
+        } else {
+            srStatChange.setNewStatus(srValidStatus.getStatusCode());
+            srStatChange.setSupplierStatus(srValidStatus.getSupplierStatus());
+        }
         srStatChange.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         srStatChange.setVNumber(sites.getvNumber());
         srStatChange.setCDatetime(dateUtils.getDateTime());
         srStatChange.setBusinessUnit(sites.getBusinessUnit());
-        srStatChange.setCReason(newRecord ? "New Vendor / Site" : "'Vendor Address Change");
+        srStatChange.setCReason(newRecord ? "New Vendor / Site" : "Vendor Address Change");
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(srStatChange.getVNumber(), srStatChange.getBusinessUnit());
         try {
             supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange, latestSupplierRevision);
@@ -825,16 +694,26 @@ public class InterfaceToTipQaDataService {
     }
 
     //private String getHostStatusDesc()
-
-    private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) throws Exception {
+    
+    private void updateHostVendorStatus(GVendor gVendor, String siteCode, String masterBusinessUnit) throws Exception {
+        updateHostVendorStatus(gVendor, siteCode, masterBusinessUnit, null);
+    }
+    
+    private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit, SrValidStatus srValidStatus) throws Exception {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         ZNextId zNextIdGHostVendorStatus = itemDAO.getNext("G_HOST_VENDOR_STATUS", gVendor.getBusinessUnit(),
                 "TRANS_ID");
         gHostVendorStatus.setTransId(zNextIdGHostVendorStatus.getNextId());
         gHostVendorStatus.setVNumber(gVendor.getVNumber());
         gHostVendorStatus.setSiteCode(SiteCode);
-        gHostVendorStatus.setVStatus("U");
-        gHostVendorStatus.setSupplierStatus("U");
+        if (isNull(srValidStatus)) {
+            gHostVendorStatus.setVStatus("U");
+            gHostVendorStatus.setSupplierStatus("U");
+        } else {
+            gHostVendorStatus.setVStatus(srValidStatus.getStatusCode());
+            gHostVendorStatus.setSupplierStatus(srValidStatus.getSupplierStatus());
+        }
+        
         gHostVendorStatus.setCReason("Vendor Address Change");
         gHostVendorStatus.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         gHostVendorStatus.setTranstat("R");
@@ -965,8 +844,23 @@ public class InterfaceToTipQaDataService {
                     if (!isWOSubAgent && isNullorEmpty(workOrderForSnBomUpper)) {
                         workOrderForSnBomUpper = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
                     }
-                    SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), workOrderForSnBomUpper, stgBomUpper.getBomConfigId(), businessUnit);
-
+                    SnBomUpper snBomUpper = new SnBomUpper();
+                    int retry = 0;
+                    while(retry < 5) {
+                        try {
+                            snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), workOrderForSnBomUpper, stgBomUpper.getBomConfigId(), businessUnit);
+                            break;
+                        } catch (RuntimeException e) {
+                            if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                                retry++;
+                                if(retry >= MAX_RETRY) {
+                                    throw e;
+                                }
+                            } else {
+                                throw e;
+                            }
+                        }
+                    }
                     Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
 
                 String[] propertiesToSkip = null;
@@ -1173,7 +1067,24 @@ public class InterfaceToTipQaDataService {
             templateBomUpper = itemDAO.getsnBomUpper(snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), templateWorkOrder,
                     businessUnit, businessUnitList, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
         }
-        List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+
+        List<StgBomLower> stgBomLowers = new ArrayList<>();
+        int retry = 0;
+        while(retry<5){
+            try {
+                stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+                break;
+            } catch (RuntimeException e) {
+                if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                    retry++;
+                    if(retry >= MAX_RETRY) {
+                        throw e;
+                    }
+                } else {
+                    throw e;
+                }
+            }
+        }
         stgBomLowers.sort((a, b) -> {
             if (a.getLlComponentBomConfigId() == null) return 1;
             else if (b.getLlComponentBomConfigId() == null) return -1;
@@ -1230,13 +1141,46 @@ public class InterfaceToTipQaDataService {
             }
     
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
-            snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
-                    stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlComponentBomConfigId());
-            
-            List<SnBomLower> snBomLowerList = itemDAO.getSnBomLowersWithSameLLMatch(
-                    snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
-                    stgBomlower.getLlOrder(), businessUnit, hostItemId, stgBomlower.getLlComponentBomConfigId());
+
+            retry = 0;
+            while(retry<5){
+            try {
+                snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                        refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlComponentBomConfigId());
+                break;
+            } catch (RuntimeException e) {
+                if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                    retry++;
+                    if(retry >= MAX_RETRY) {
+                        throw e;
+                    }
+                } else {
+                    throw e;
+                }
+            }
+        }
+
+            retry = 0;
+            List<SnBomLower> snBomLowerList = new ArrayList<>();
+            while(retry<5){
+                try {
+                    snBomLowerList = itemDAO.getSnBomLowersWithSameLLMatch(
+                            snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
+                            stgBomlower.getLlOrder(), businessUnit, hostItemId, stgBomlower.getLlComponentBomConfigId());
+                    break;
+                } catch (RuntimeException e) {
+                    if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                        retry++;
+                        if(retry >= MAX_RETRY) {
+                            throw e;
+                        }
+                    } else {
+                        throw e;
+                    }
+                }
+            }
+
             
             if ("D".equals(stgBomlower.getTransType()) && isWOSubAgent) {
                 for (SnBomLower lower : snBomLowerList) {
@@ -1323,11 +1267,25 @@ public class InterfaceToTipQaDataService {
         if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && shouldExplodeBom) {
             explodeBomForDeltekMap.put(countingKey, true);
         }
-    
+        int retry = 0;
         if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
-            snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
-                    stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    "N/A", hostItemId, stgBomlower.getLlComponentBomConfigId());
+            while(retry < 5) {
+            try {
+                snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                        "N/A", hostItemId, stgBomlower.getLlComponentBomConfigId());
+                break;
+            } catch (RuntimeException e) {
+                if (!isNullorEmpty(e.getMessage()) && e.getMessage().contains(LOCK_ACQUISITION_EXP)) {
+                    retry++;
+                    if(retry >= MAX_RETRY) {
+                        throw e;
+                    }
+                } else {
+                    throw e;
+                }
+            }
+        }
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
             snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
             String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
@@ -2824,11 +2782,12 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean shouldRunPickList(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                      DeltekToQAOptions deltekToQAOptions, HostToQAOptions hostToQaOptions, SAPOptions sapOptions) {
+                                      DeltekToQAOptions deltekToQAOptions, HostToQAOptions hostToQaOptions, SAPOptions sapOptions, D365ToQAOptions d365ToQAOptions) {
         return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWorkOrderPickList != null && oracleAgentOptions.activateWorkOrderPickList)
                 || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderPickList != null && deltekToQAOptions.activateWorkOrderPickList)
                 || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOPickList != null && hostToQaOptions.activateWOPickList)
-                || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && sapOptions != null && sapOptions.activateWorkOrderPickList != null && sapOptions.activateWorkOrderPickList);
+                || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && sapOptions != null && sapOptions.activateWorkOrderPickList != null && sapOptions.activateWorkOrderPickList) ||
+                (EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) && d365ToQAOptions != null &&  d365ToQAOptions.activateWorkOrderPickList!= null && d365ToQAOptions.activateWorkOrderPickList);
     }
 
     private boolean shouldRunWoCustomer(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions) {
@@ -2838,19 +2797,21 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean shouldRunWoRouting(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                       HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions) {
+                                       HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions, D365ToQAOptions d365ToQAOptions) {
         return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWORouting != null && deltekToQAOptions.activateWORouting) ||
                 (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting) ||
                 (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null &&  hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting) ||
-                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null &&  sapOptions.activateWORouting != null && sapOptions.activateWORouting );
+                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null &&  sapOptions.activateWORouting != null && sapOptions.activateWORouting ) ||
+                (EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) && d365ToQAOptions != null &&  d365ToQAOptions.activateWORouting != null && d365ToQAOptions.activateWORouting );
     }
 
     private boolean shouldRunWoBom(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                   HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions) {
+                                   HostToQAOptions hostToQaOptions, SAPOptions sapOptions, DeltekToQAOptions deltekToQAOptions, D365ToQAOptions d365ToQAOptions) {
         return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWOBOM != null && deltekToQAOptions.activateWOBOM) ||
                 (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM) ||
                 (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM != null && hostToQaOptions.activateWOBOM) ||
-                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null && sapOptions.activateWOBOM != null && sapOptions.activateWOBOM );
+                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null && sapOptions.activateWOBOM != null && sapOptions.activateWOBOM ) ||
+                (EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) && d365ToQAOptions != null &&  d365ToQAOptions.activateWOBOM!= null && d365ToQAOptions.activateWOBOM);
     }
 
     private boolean shouldRunWoOperations(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
@@ -2914,6 +2875,7 @@ public class InterfaceToTipQaDataService {
             DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
@@ -3046,12 +3008,12 @@ public class InterfaceToTipQaDataService {
             }
 
             // WO Routing
-            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions);
+            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
             if (shouldProcessWoRouting) {
                 response = processSubAgentWoOrderRouting(interfaceAgentLogDTO, workOrderUpdateList);
             }
 
-            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions);
+            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
             /*Work Order BOM*/
             if (shouldProcessWoBom) {
 //                response = processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
@@ -3068,7 +3030,9 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))  ||
-                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
+            || ((agentInfo.getMrpType().equals(
+                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment))) {
                 for (Pair<StgWorkOrder,Boolean> stgWorkOrderBooleanPair : stgWorkOrdersPairForSn) {
                     processSubAgentWoProcessSn(stgWorkOrderBooleanPair.getLeft(), stgWorkOrderBooleanPair.getRight(), interfaceAgentLogDTO);
                 }
@@ -3076,14 +3040,16 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
-                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
+            || (agentInfo.getMrpType().equals(
+                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment == true)) {
                 // Commented out this log as per discussion that we need to remove excessive logging
 //                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
 //                        "0 Records have been processed by the Work Order SN Agent");
             }
 
             // WO Pick List
-            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions, sapOptions);
+            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions, sapOptions, d365ToQAOptions);
             if (shouldProcessPickList) {
                 response = processSubAgentWOPickList(businessUnitObject, interfaceAgentLogDTO);
             }
@@ -4685,7 +4651,7 @@ public class InterfaceToTipQaDataService {
 
                         // Send Email for Inspection Operation Step
                         GWorkOrderOperationSteps nextOpStep = shopFloorService.checkAndGetOpStepForCallBoardIncrement(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
-                                woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
+                                woOpStep.getOperationCode(), woOpStep.getStepOrder(),
                                 woOpStep.getStepOrderSub(), true);
 
                         dashboardService.decreaseCallBoardCount(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
@@ -5007,11 +4973,14 @@ public class InterfaceToTipQaDataService {
                 try {
                     List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                     Map<String, Boolean> siteCodeExistForSupplier = new HashMap<>();
+                    boolean modSupStatChng = "T".equals(gBusinessUnit.getModSupStatChng());
+                    SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
+                    
                     for (StgVendorSites stgSites : stgVendorSites) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
                         }
-                        uniqueIdentifier = "VendorSites record: " + stgSites.getvNumber();
+                        uniqueIdentifier = "VendorSites record: " + stgSites.getvNumber() + " - " + stgSites.getSiteCode();
                         String errorMessage = null;
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
 
@@ -5032,8 +5001,21 @@ public class InterfaceToTipQaDataService {
                             updateChildVendorsSites(businessUnit, vendorSites.getVNumber(), stgSites.getSiteCode(),
                                     gVendor.getSrCategory());
                         }
+    
+                        boolean addressChanged = checkVendorSiteFieldChange(vendorSites, stgSites);
+                        boolean updateSrStatChng = modSupStatChng && addressChanged;
+                        
+                        if (updateSrStatChng) {
+                            if (isNull(srUnapporovedStatus)) {
+                                handleMissingUnapprovedVendorStatusError(stgSites, uniqueIdentifier, agentInfo, interfaceAgentLogDTO, logId, logs);
+                                continue;
+                            } else if (!gVendor.getVStatus().equals(srUnapporovedStatus.getStatusCode())) {
+                                gVendor.setVStatus(srUnapporovedStatus.getStatusCode());
+                                gVendor.setSupplierStatus(srUnapporovedStatus.getSupplierStatus());
+                            }
+                        }
 
-                        if ("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites, stgSites))) {
+                        if ("T".equals(ASBSC) && (newRecord || addressChanged)) {
                             supStatus = "U";
                         }
 
@@ -5043,11 +5025,9 @@ public class InterfaceToTipQaDataService {
                                 gVendor.setVStatus("U");
                                 gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
                             }
-                            String siteCode = "T".equals(
-                                    ASBSC) ? stgSites.getSiteCode() :
-                                    gBusinessUnit.getDefaultSiteCode();
-                            updateSrStateChange(stgSites, newRecord, siteCode);
-                            updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
+                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                        } else if (updateSrStatChng){
+                            updateVendorSiteChanges(stgSites, gVendor, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
                         }
                         vendorSites.setRStatus("A");
                         if ("D".equals(stgSites.getTransType())) {
@@ -5114,13 +5094,14 @@ public class InterfaceToTipQaDataService {
                             List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(
                                     stgSites.getvNumber(), stgSites.getBusinessUnit());
                             for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
+                                if (updateSrStatChng) {
+                                    gVendorByParentNumber.setVStatus(srUnapporovedStatus.getStatusCode());
+                                    gVendorByParentNumber.setSupplierStatus(srUnapporovedStatus.getSupplierStatus());
+                                }
                                 if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
-                                    String siteCode = "T".equals(
-                                            ASBSC) ? stgSites.getSiteCode() :
-                                            gBusinessUnit.getDefaultSiteCode();
-                                    updateSrStateChange(stgSites, newRecord, siteCode);
-                                    updateHostVendorStatus(gVendorByParentNumber, siteCode,
-                                            gBusinessUnit.getParentBu());
+                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
+                                } else if (updateSrStatChng) {
+                                    updateVendorSiteChanges(stgSites, gVendorByParentNumber, gBusinessUnit, ASBSC, newRecord, updateSrStatChng);
                                 }
                             }
                         } catch (Exception ex) {
@@ -5140,6 +5121,59 @@ public class InterfaceToTipQaDataService {
         }
 
         return response;
+    }
+    
+    private void handleMissingUnapprovedVendorStatusError(StgVendorSites stgSites, String uniqueIdentifier,
+                                                          AgentInfoDTO agentInfo, InterfaceAgentLogDTO interfaceAgentLogDTO,
+                                                          long logId, List<AgentLogDTO> logs) throws Exception {
+        String msg = "Could not update Supplier Status to unapproved due to a recent address change. " +
+                             "Please ensure you have at least one Unapproved Status code available and reprocess this record.";
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                msg, logs);
+        stgSites.setrStatus("E");
+        ErrorHandler.handleError(ErrorHandler.getStat(false), msg, stgSites);
+        interfaceAgentNotificationService.handleAgentNotifications(stgSites, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
+    
+        List<StgVendor> stgVendors = stgVendorDAO.getVendors(agentInfo.getBusinessUnit(), stgSites.getvNumber());
+        StgVendor stgVendor = stgVendors.get(0);
+    
+        stgVendor.setrStatus("E");
+        ErrorHandler.setStgTableError(EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED, stgVendor);
+        interfaceAgentNotificationService.handleAgentNotifications(stgVendor, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
+    }
+    
+    private SrValidStatus getUnapprovedVendorStatusForAddressChangedVendorSite(String businessUnit) {
+        SrValidStatus srValidStatus = null;
+        CodeRequestDTO req = new CodeRequestDTO();
+        req.setBusinessUnit(businessUnit);
+        req.setStatusCodeType(EnumTypes.STATUS_CODE_TYPE.SUPPLIER);
+        req.setAppliesToSupplier("T");
+        req.setRStatus("A");
+        req.setMrp("U");
+    
+        SupplierStatusCodesListResponseDTO supplierStatusResponse = configurationService.getSupplierStatusList(req);
+    
+        List<SrValidStatus> srValidStatusList = supplierStatusResponse.getSupplierStatusCodes();
+        if (!isNull(srValidStatusList) && srValidStatusList.size() > 0) {
+            srValidStatus = srValidStatusList.get(0);
+        }
+        
+        return srValidStatus;
+    }
+    
+    private void updateVendorSiteChanges(StgVendorSites stgSites, GVendor gVendor, GBusinessUnit gBusinessUnit,
+                                          String ASBSC, boolean newRecord, boolean updatesrStatChng) throws Exception {
+        if (updatesrStatChng) {
+            gVendorDAO.updateSmRecord(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
+        }
+        
+        String siteCode = "T".equals(
+                ASBSC) ? stgSites.getSiteCode() :
+                                  gBusinessUnit.getDefaultSiteCode();
+        updateSrStateChange(stgSites, newRecord, siteCode);
+        updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
     }
 
     public <S extends StgCommon, G extends Identifiable> void processAgent(String businessUnit, AgentInfoDTO agentInfo,
@@ -6473,7 +6507,8 @@ public class InterfaceToTipQaDataService {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
-                                EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) ||
+                                        EnumTypes.MRP_TYPE.D365.getValue().equals(agentInfo.getMrpType()) ) {
                                 processSubAgentReceiverDates(businessUnit, stgReceiver, uniqueIdentifier, interfaceAgentLogDTO);
                             }
                         }

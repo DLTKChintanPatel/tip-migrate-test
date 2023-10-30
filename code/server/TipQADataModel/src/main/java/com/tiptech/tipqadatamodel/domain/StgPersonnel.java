@@ -433,4 +433,54 @@ public class StgPersonnel extends StgMasterBase {
     public void setReceiveSfeEmail(String receiveSfeEmail) {
         this.receiveSfeEmail = receiveSfeEmail;
     }
+
+    @Override
+    public String toString() {
+        return "StgPersonnel{" +
+                "stgPersonnelPk=" + stgPersonnelPk +
+                ", stgPersonnelId=" + stgPersonnelId +
+                ", tmAcRecord='" + tmAcRecord + '\'' +
+                ", personnelId='" + personnelId + '\'' +
+                ", loginid='" + loginid + '\'' +
+                ", loginidAlias='" + loginidAlias + '\'' +
+                ", firstname='" + firstname + '\'' +
+                ", middleInitial='" + middleInitial + '\'' +
+                ", lastname='" + lastname + '\'' +
+                ", phone='" + phone + '\'' +
+                ", phoneExtension='" + phoneExtension + '\'' +
+                ", email='" + email + '\'' +
+                ", personnelType='" + personnelType + '\'' +
+                ", personnelClass='" + personnelClass + '\'' +
+                ", dateHired=" + dateHired +
+                ", dateAssigned=" + dateAssigned +
+                ", inspStampId='" + inspStampId + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", validDl='" + validDl + '\'' +
+                ", devPlanCreated='" + devPlanCreated + '\'' +
+                ", dfltBusinessUnit='" + dfltBusinessUnit + '\'' +
+                ", showStatus='" + showStatus + '\'' +
+                ", receiveAmEmail='" + receiveAmEmail + '\'' +
+                ", receiveCaEmail='" + receiveCaEmail + '\'' +
+                ", receiveChEmail='" + receiveChEmail + '\'' +
+                ", receiveDmEmail='" + receiveDmEmail + '\'' +
+                ", receiveNcEmail='" + receiveNcEmail + '\'' +
+                ", receiveTmEmail='" + receiveTmEmail + '\'' +
+                ", receiveSprEmail='" + receiveSprEmail + '\'' +
+                ", receiveRiEmail='" + receiveRiEmail + '\'' +
+                ", receiveGtEmail='" + receiveGtEmail + '\'' +
+                ", partBuyer='" + partBuyer + '\'' +
+                ", partPlanner='" + partPlanner + '\'' +
+                ", dateAssessed=" + dateAssessed +
+                ", nextAssessmentDate=" + nextAssessmentDate +
+                ", receiveFmeEmail='" + receiveFmeEmail + '\'' +
+                ", receiveRskEmail='" + receiveRskEmail + '\'' +
+                ", receiveCmEmail='" + receiveCmEmail + '\'' +
+                ", receiveApqEmail='" + receiveApqEmail + '\'' +
+                ", receiveSfeEmail='" + receiveSfeEmail + '\'' +
+                ", approvalGroup='" + approvalGroup + '\'' +
+                ", securityGroupsClob=" + securityGroupsClob +
+                ", securityGroups='" + securityGroups + '\'' +
+                ", distinguishedName='" + distinguishedName + '\'' +
+                '}';
+    }
 }

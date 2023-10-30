@@ -29,8 +29,11 @@ import java.util.Set;
 import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -162,7 +165,7 @@ public class DateUtils {
             int statrtedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  startedHourMinus.getHourOfTheDayIndicator());
             if(statrtedHourInWorkDay == 1 && (startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))) {
                 if(startedMin > 0) {
-                    workingTimeInMins += (59 - startedMin);
+                    workingTimeInMins += (60 - startedMin);
                 }
             }
         }
@@ -190,14 +193,14 @@ public class DateUtils {
             * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
             * NEED TO ACCOUNT ONLY FOR THE MINUTES
             */
-           GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[prevToEndedHour];
-           if (!GAgeHoursEnum.H1.equals(endedHourValue)) {
-               workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
-                       truncate(cal.getTime()),
-                       cal.get(Calendar.DAY_OF_WEEK),
-                       businessUnit,
-                       EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
-           }
+            if (prevToEndedHour >= 0) {
+                GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[prevToEndedHour];
+                workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                        truncate(cal.getTime()),
+                        cal.get(Calendar.DAY_OF_WEEK),
+                        businessUnit,
+                        EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
+            }
         }
         /**
          * STEP5 : Account for the minute value in end time. This captures the
@@ -214,7 +217,7 @@ public class DateUtils {
        // GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[--endedHr];
         GAgeHoursEnum endHourValuePlus = GAgeHoursEnum.values()[endedHr];
         int endedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  endHourValuePlus.getHourOfTheDayIndicator());
-        if(endedHourInWorkDay == 1 && ((startDateWithoutTime.compareTo(endDateWithoutTime) != 0 && startDate.getHours() != endDate.getHours()) || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))){
+        if(endedHourInWorkDay == 1 && ((startDateWithoutTime.compareTo(endDateWithoutTime) != 0) || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))){
             workingTimeInMins += endedMin;
         }
 
@@ -877,6 +880,42 @@ public class DateUtils {
     public Date atStartOfDay() {
         LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
         return Timestamp.valueOf(startOfDay);
+    }
+    
+    public Date getMaxDate(Date date1, Date date2) {
+        if(date1 == null && date2 == null) {
+            return null;
+        } else if(date1 == null) {
+            return date2;
+        } else if(date2 == null) {
+            return date1;
+        }
+        return date1.after(date2) ? date1 : date2;
+    }
+    
+    public Date parseDateFromJSON(String dateString) {
+        if(isNullorEmpty(dateString)) {
+            return null;
+        }
+        Date date = null;
+        Pattern pattern = Pattern.compile("\\d+");
+        Matcher matcher = pattern.matcher(dateString);
+        if(matcher.find()) {
+            date = new Date(Long.valueOf(matcher.group()));
+        }
+        return date;
+    }
+
+    public static Date addDateTimeToNextDate(Date indexDate, Date nextDate) {
+        Calendar calendarIndexDate = Calendar.getInstance();
+        Calendar calendarNextDate = Calendar.getInstance();
+        calendarIndexDate.setTime(indexDate);
+        calendarNextDate.setTime(nextDate);
+        calendarNextDate.add(Calendar.MINUTE, calendarIndexDate.get(Calendar.MINUTE));
+        calendarNextDate.add(Calendar.SECOND, calendarIndexDate.get(Calendar.SECOND));
+        calendarNextDate.add(Calendar.HOUR_OF_DAY, calendarIndexDate.get(Calendar.HOUR_OF_DAY));
+
+        return calendarNextDate.getTime();
     }
 
 }

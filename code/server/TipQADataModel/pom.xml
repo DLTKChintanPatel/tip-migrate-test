@@ -139,7 +139,7 @@
         <dependency>
             <groupId>com.opencsv</groupId>
             <artifactId>opencsv</artifactId>
-            <version>5.7.1</version>
+            <version>5.8</version>
         </dependency>
         <dependency>
             <groupId>org.aspectj</groupId>
@@ -176,13 +176,13 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.22</version>
+            <version>1.18.28</version>
             <scope>provided</scope>
 	</dependency>
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
-            <version>6.19.1</version>
+            <version>6.20.5</version>
         </dependency>
         <dependency>
             <groupId>com.unifont</groupId>
@@ -190,12 +190,12 @@
             <version>14.0.01</version>
             <type>jar</type>
         </dependency>
-       <dependency>
+       <!--<dependency>
             <groupId>com.fontfamily</groupId>
             <artifactId>fontfamily</artifactId>
             <version>1.0.02</version>
             <type>jar</type>
-        </dependency>
+        </dependency>-->
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>

@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -59,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -270,6 +272,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private UiLayoutService uiLayoutService;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -427,7 +432,7 @@ public class NonconformanceReportService {
         if("N".equals(ncProcessReport.getNcRptIntExt()) && ncRecord.getNcSupplier() != null) {
             supplierData = new ArrayList<>();
             GVendorSites siteDB = null;
-            GVendor vendor = gVendorDAO.getGVendor(session, ncRecord.getNcSupplier(), buList);
+            GVendor vendor = getGVendor(ncRecord.getNcSupplier(), request.getBusinessUnit());
             if(!isNull(vendor)) {
                 if (!isNullorEmpty(ncRecord.getSiteCode())) {
                     siteDB = gVendorSitesDAO.getVendorDetails(session, vendor.getBusinessUnit(), ncRecord.getSiteCode(), ncRecord.getNcSupplier());
@@ -704,6 +709,29 @@ public class NonconformanceReportService {
         reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
         
         return response;
+    }
+
+    public GVendor getGVendor(String supplier, String businessUnit) {
+
+         GVendor gVendorFromParentBu = null;
+         List<String> businessUnitList = new ArrayList<>(Arrays.asList(businessUnit));
+         GBusinessUnit buDetail = businessUnitDAO.getGBusinessUnit(businessUnit);
+         if(!isNullorEmpty(buDetail.getParentBu())) {
+             businessUnitList.add(buDetail.getParentBu());
+         }
+         List<GVendor>  vendorList = gVendorDAO.getGVendorList(supplier, businessUnitList);
+
+         if(vendorList != null) {
+             for(GVendor vendor: vendorList) {
+                 if(vendor.getBusinessUnit().equals(businessUnit)) {
+                      return vendor;
+                 } else if(!isNullorEmpty(buDetail.getParentBu()) && vendor.getBusinessUnit().equals(buDetail.getParentBu())) {
+                     gVendorFromParentBu = vendor;
+                 }
+             }
+         }
+
+         return gVendorFromParentBu;
     }
 
     public boolean skipNcReport(NcKeyDataDTO request){
@@ -1703,8 +1731,9 @@ public class NonconformanceReportService {
         
         Map<String, String> groupMap = getNcAgingGroupBy(request.getGroupBy());
         businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        
-        List<NcagingGroupDTO> ncAgingGroupData = nonconformanceDAO.getNcAging(request, businessUnits, groupMap);
+
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<NcagingGroupDTO> ncAgingGroupData = nonconformanceDAO.getNcAging(request, businessUnits, groupMap, activeBySiteCode);
         JRBeanCollectionDataSource ncAgingGroupDataSource = new JRBeanCollectionDataSource(ncAgingGroupData);
         
         Map parameters = new HashMap();
@@ -1717,7 +1746,7 @@ public class NonconformanceReportService {
         parameters.put("reportHeader", "NC Aging");
         parameters.put("ncAgingGroupDataSource", ncAgingGroupDataSource);
         if(request.isShowSqlQuery()) {
-            parameters.put("sqlString", nonconformanceDAO.getNcAgingSql(request, businessUnits, groupMap));
+            parameters.put("sqlString", nonconformanceDAO.getNcAgingSql(request, businessUnits, groupMap, activeBySiteCode));
             parameters.put("hasSqlString", true);            
         }else{
              parameters.put("hasSqlString", false); 
@@ -1814,11 +1843,12 @@ public class NonconformanceReportService {
         return response;
     }
     
-    public ReportResponseDTO fillNcToChRelationReport(String compiledReportFilePath, NCToCHRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
-        List<NcToChRelationDTO> ncToChRelationDto = nonconformanceDAO.ncToChRelationList(request);
+    public ReportResponseDTO fillNcToChRelationReport(String compiledReportFilePath, NCToCHRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<NcToChRelationDTO> ncToChRelationDto = nonconformanceDAO.ncToChRelationList(request, activeBySiteCode);
         
         JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(ncToChRelationDto);
-        String sqlString = nonconformanceDAO.getNcToChRelationListSql(request);
+        String sqlString = nonconformanceDAO.getNcToChRelationListSql(request, activeBySiteCode);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC to CH Relation");
         if(request.isShowSqlQuery()) {
@@ -2108,7 +2138,8 @@ public class NonconformanceReportService {
 
     private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource, NcParetoRequestDTO req, Map<String,String> groupMap) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<NcParetoDTO> groupedList = nonconformanceDAO.ncParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<NcParetoDTO> groupedList = nonconformanceDAO.ncParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits, activeBySiteCode);
         for(NcParetoDTO listItem : groupedList){
             if(req.getReportOption().equals("D") && "R".equals(req.getReportStyle())){
                 listItem.setNcParetoList(ncParetoNonconformList(req, listItem.getHeaderValue2(), groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup")));
@@ -2119,7 +2150,8 @@ public class NonconformanceReportService {
     
     private List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup ){
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<NcParetoListDTO> response = nonconformanceDAO.ncParetoNonconformList(req, group, groupTable, groupDesc, joinNc, joinGroup, businessUnits);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        List<NcParetoListDTO> response = nonconformanceDAO.ncParetoNonconformList(req, group, groupTable, groupDesc, joinNc, joinGroup, businessUnits, activeBySiteCode);
         for(NcParetoListDTO ncList : response){
             ncList.setNcLine(ncParetoNcLineList(req, ncList.getNcsn()));
         }
@@ -2308,7 +2340,8 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO fillNcToCaRelReport(String compiledReportFilePath, NcToCaReportRequestDTO request) throws JRException{
         ArrayList<NcToCaRelDataSourceDTO> dataSource = new ArrayList<>();
-        nonconformanceDAO.fillNcToCaRelationDataSource(dataSource, request);
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
+        nonconformanceDAO.fillNcToCaRelationDataSource(dataSource, request, activeBySiteCode);
         JRBeanCollectionDataSource ncToCaRelationDataSource = new JRBeanCollectionDataSource(dataSource);
         
         String reportName = "NC_to_CA_Relation";
@@ -2384,11 +2417,11 @@ public class NonconformanceReportService {
         ArrayList<NcListingReportPrintDTO> ncListingCollection = new ArrayList<>();
         Map<String,String> groupMap = setNcListingGroup(request.getGroupBy());
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ncListingCollection.addAll(nonconformanceDAO.getNcListingForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits, groupMap));
+        ncListingCollection.addAll(nonconformanceDAO.getNcListingForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits, groupMap, userInfo.isActivateSupplierBySiteCode()));
         JRBeanCollectionDataSource ncListingSource = new JRBeanCollectionDataSource(ncListingCollection);
         
         Map parameters = new HashMap();
-        String sqlString = nonconformanceDAO.getNcListingReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), groupMap);
+        String sqlString = nonconformanceDAO.getNcListingReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), groupMap, userInfo.isActivateSupplierBySiteCode());
         sqlString += "\n";
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getDateCreatedTo());
@@ -2483,11 +2516,11 @@ public class NonconformanceReportService {
     public ReportResponseDTO fillNcHistoryReport(String compiledReportFilePath, NcHistoryReportRequestDTO request) throws  JRException, IllegalArgumentException {
         ArrayList<NcHistoryReportPrintDTO> ncHistoryList = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ncHistoryList.addAll(nonconformanceDAO.ncHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits));
+        ncHistoryList.addAll(nonconformanceDAO.ncHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits, userInfo.isActivateSupplierBySiteCode()));
         Boolean ipg = "partNumber".equals(request.getGroupBy());
         ncHistoryList.stream().forEach( e -> e.setPartGroup(ipg) );
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(ncHistoryList);
-        String sqlString = nonconformanceDAO.getNcHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
+        String sqlString = nonconformanceDAO.getNcHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), userInfo.isActivateSupplierBySiteCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getDateCreatedTo());
         String dateFrom = df.format(request.getDateCreatedFrom());

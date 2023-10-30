@@ -525,7 +525,13 @@ public class InspectionService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
 
         if(req.getIpRecordPk() == null || req.getIpRecordPk() == 0){
-            IpRecord rec = inspectionDAO.getIpRecord( req.getBusinessunit(), req.getIpsn() );
+            if (req.getIpsn() == null || req.getIpsn() == 0) {
+                logger.error("Both ipRecordPk and ipsn missing");
+                response.setMessage("Both ipRecordPk and ipsn missing");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            IpRecord rec = inspectionDAO.getIpRecord( req.getBusinessUnit(), req.getIpsn() );
             req.setIpRecordPk(rec.getIpRecordPk());
         }
 
@@ -2694,7 +2700,7 @@ public class InspectionService {
                 throw new IllegalArgumentException( message.toString() );
             }
         } else {
-            criteriaDTOList = removeDuplicates( criteriaDTOList );
+//            criteriaDTOList = removeDuplicates( criteriaDTOList );
             criteriaDTOList = sortCriteria( criteriaDTOList );
         }
 
@@ -2928,7 +2934,7 @@ public class InspectionService {
                     inspectionResponseDTO.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
                 }
             } else {
-                criteriaDTOList = removeDuplicates( criteriaDTOList );
+//                criteriaDTOList = removeDuplicates( criteriaDTOList );
                 criteriaDTOList = sortCriteria( criteriaDTOList );
             }
 
@@ -3259,6 +3265,8 @@ public class InspectionService {
             sb.append( inspectionCriteriaDTO.getCritCode() );
             sb.append( "-" );
             sb.append( inspectionCriteriaDTO.getBusinessUnit() );
+            sb.append( "-" );
+            sb.append( inspectionCriteriaDTO.getCritType() );
             criteriaMap.put( sb.toString(), inspectionCriteriaDTO );
         }
         List<InspectionCriteriaDTO> cleanList = new ArrayList( criteriaMap.values() );
@@ -3353,6 +3361,9 @@ public class InspectionService {
             record.setDateModified(dateUtils.getCurrentUTCDate());
             record.setRevision(record.getRevision() + 1);
             inspectionDAO.saveIpRecord(record);
+            if(("I").equals(record.getRStatus())) {
+                spcDAO.deleteSpcSessionList(record.getBusinessUnit(), record.getIpsn(),"IP");
+            }
         } else {
             response.setMessage("RECORD_NOT_FOUND");
         }
@@ -4314,15 +4325,15 @@ public class InspectionService {
             }
         }
 
-        List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
-
-        for(IpResult result : ipResultList) {
-            if(result.getCritCode().equals(crit.getCritCode()) && result.getCritSn() == 0L && result.getCritType().equals("I")) {
-                response.setMessage("DUPLICATE_COMMON_CRITERIA");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return response;
-            }
-        }
+//        List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
+//
+//        for(IpResult result : ipResultList) {
+//            if(result.getCritCode().equals(crit.getCritCode()) && result.getCritSn() == 0L && result.getCritType().equals("I")) {
+//                response.setMessage("DUPLICATE_COMMON_CRITERIA");
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                return response;
+//            }
+//        }
 
         IpResult ipResult = new IpResult();
         copyProperties( crit, ipResult );
@@ -5676,6 +5687,9 @@ public class InspectionService {
     }
 
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception, Throwable  {
+        if(request.getIsFromApi()) {
+            validationService.validateIPCommCritInput(request);
+        }
         List<String> businessUnitList =  businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         IpCommCritWithText requestData = request.getCritRecord();
@@ -6172,7 +6186,7 @@ public class InspectionService {
 //                pq = percentQty;
 //                sampleSize = lotQty.multiply(percentQty).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
                 /* Calcualte all the values using BigDecimal calculation to avoid exception while saving the value */
-                quotient = new BigDecimal(percentQty).divide(new BigDecimal(100));
+                quotient = new BigDecimal(percentQty).divide(new BigDecimal(100), 4, RoundingMode.HALF_UP);
                 sampleSize = lotQty.multiply(quotient);
                 break;
             case "F":
@@ -6190,7 +6204,7 @@ public class InspectionService {
                         case "%":
                             //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                            quotient = new BigDecimal(autoLevel.getPercentQty()).divide(new BigDecimal(100));
+                            quotient = new BigDecimal(autoLevel.getPercentQty()).divide(new BigDecimal(100), 4, RoundingMode.HALF_UP);
                             sampleSize = lotQty.multiply(quotient);
                             break;
                         case "F":
@@ -6988,7 +7002,7 @@ public class InspectionService {
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInProcessInspectionReport" + File.separator + "IPInProcessInspectionReport.jasper";
         IPInspectDetailRequestDTO request = new IPInspectDetailRequestDTO();
         request.setIpsn(ipsn);
-        request.setBusinessunit(businessUnit);
+        request.setBusinessUnit(businessUnit);
         request.setLockRecord(false);
         response = this.fillRiReport(compiledReportFilePath, request, attachmentList);
         return response;
@@ -7106,7 +7120,7 @@ public class InspectionService {
                 IPInspectDetailRequestDTO ipInspectReq = new IPInspectDetailRequestDTO();
                 ipInspectReq.setIpsn(request.getIpsnList().get(i));
                 ipInspectReq.setIpRecordPk(request.getIpRecordPkList().get(i));
-                ipInspectReq.setBusinessunit(request.getBusinessUnit());
+                ipInspectReq.setBusinessUnit(request.getBusinessUnit());
                 ipInspectReq.setLockRecord(false);
                 try {
                     ipResponseList.add(getIPInspectDetail(ipInspectReq));
@@ -7490,7 +7504,7 @@ public class InspectionService {
                         gWorkOrderOperationSteps.setOperationStatus("C");
                         isOpStepCompleting = true;
                         opStepForEmailSending = shopFloorService.checkAndGetOpStepForCallBoardIncrement(gWorkOrderOperationSteps.getWorkOrder(),
-                                gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
+                                gWorkOrderOperationSteps.getBusinessUnit(),
                                 gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
                                 gWorkOrderOperationSteps.getStepOrderSub(), true);
                         dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),

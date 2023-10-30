@@ -231,7 +231,7 @@ public class IpInspectionReportService {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         IPInspectDetailRequestDTO requestDTO = new IPInspectDetailRequestDTO();
         requestDTO.setIpsn(request.getIpsn());
-        requestDTO.setBusinessunit(request.getBusinessUnit());
+        requestDTO.setBusinessUnit(request.getBusinessUnit());
         requestDTO.setLockRecord(false);
         IPInspectionResponseDTO ipRecordDetail = inspectionService.getIPInspectDetail(requestDTO);
 

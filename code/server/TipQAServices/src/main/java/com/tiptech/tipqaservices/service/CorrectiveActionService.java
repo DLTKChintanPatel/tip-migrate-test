@@ -2170,6 +2170,7 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
                 if (escNotifyWCA != null && date != null) {
+                    correctObj.setLastEscLoginid("");
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(date, escNotifyWCA, req.getBusinessUnit()));
                 } else {
                     correctObj.setLastEscLoginid("");
@@ -2792,13 +2793,13 @@ public class CorrectiveActionService extends BaseDAO {
         Set letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for (int i = 0; i < calineCaCo.size(); i++) {
-            if ("T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
+            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
 //                hasTaskPlan = false;
                 response.setMessage("INSERT_TASK_PLAN_WARN");
                 return response;
             }
         }
-        if (caType.getMustCompleteAssignTo().equals("T") && calineCaCo.size() > 0) {
+        if ("F".equals(caType.getDisableTaskPlan()) && caType.getMustCompleteAssignTo().equals("T") && calineCaCo.size() > 0) {
             for (int i = 0; i < calineCaCo.size(); i++) {
                 if ("T".equals(calineCaCo.get(i).getDetailTaskPlanReq())) {
                     List<String> letters = new ArrayList<>();
@@ -3721,8 +3722,9 @@ public class CorrectiveActionService extends BaseDAO {
 
         BetterQueryOptionsDTO qOptions = new BetterQueryOptionsDTO();
         buildQuery(req, qOptions);
-
-        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToView = allowDenyMap.get("CATypesView");
+        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions, caTypesToView, userInfo.isActivateSupplierBySiteCode());
 
         response.setList(list);
 
@@ -3989,6 +3991,8 @@ public class CorrectiveActionService extends BaseDAO {
 
         CorrectiveActionStatus currStatus = CorrectiveActionStatus.valueOf(correct.getCaStatus().toUpperCase());
 
+        Date escDate = dateUtils.getCurrentUTCDate();
+
         switch (currStatus) {
             case NEW:
                 if (caType.getEscNotifyNew() != null && caType.getEscNotifyNew() > 0) {
@@ -3996,7 +4000,13 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 break;
             case WCA:
-                if (caType.getEscNotifyWca() != null && caType.getEscNotifyWca() > 0) {
+                if (caType.getEscNotifyWca() != null) {
+                    escDate = null;
+                    if (correct.getCaExtension() != null) {
+                        escDate = correct.getCaExtension();
+                    } else if (correct.getCaDateReq() != null) {
+                        escDate = correct.getCaDateReq();
+                    }
                     escDelay = caType.getEscNotifyWca();
                 }
                 break;
@@ -4020,8 +4030,7 @@ public class CorrectiveActionService extends BaseDAO {
                 break;
         }
 
-        if (escDelay != null) {
-            Date escDate = dateUtils.getCurrentUTCDate();
+        if (escDelay != null && escDate != null) {
             correct.setNextEscDate(nextDateInRange.calculateNextDate(escDate, escDelay, correct.getBusinessUnit()));
         } else {
             correct.setNextEscDate(null);

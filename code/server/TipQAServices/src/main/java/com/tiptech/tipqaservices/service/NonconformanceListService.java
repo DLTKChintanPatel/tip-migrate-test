@@ -3,6 +3,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
@@ -12,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -27,6 +29,7 @@ import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -85,6 +88,12 @@ public class NonconformanceListService {
 
     @Autowired
     private QueryDAO queryDAO;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private NcTypeDAO ncTypeDAO;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -639,7 +648,7 @@ public class NonconformanceListService {
                     }
                     break;
                 case "SHAND_NC_WORK_ORDER":
-                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MULTIPLE_WORK_ORDERS ")) {
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MULTIPLE_WORK_ORDERS ") && !"WHICH_IS_BLANK".equals(entry.getOp().getDisplayKey())) {
                         String join = "LEFT JOIN NC_MULTIPLE_WORK_ORDERS ON NC_MULTIPLE_WORK_ORDERS.NCSN = NONCONFORM.NCSN and NC_MULTIPLE_WORK_ORDERS.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
                         joins.add(join);
                     }
@@ -795,7 +804,9 @@ public class NonconformanceListService {
     private void allocateWorkOrder(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
         columns.add("NONCONFORM.WORK_ORDER");
-        columns.add("NC_MULTIPLE_WORK_ORDERS.WORK_ORDER");
+        if(!"WHICH_IS_BLANK".equals(curr.getOp().getDisplayKey())) {
+            columns.add("NC_MULTIPLE_WORK_ORDERS.WORK_ORDER");
+        }
         String key = "QBNCworkOrder";
         queryService.textSpecial(columns, sql, curr, variables, key);
     }
@@ -1077,7 +1088,6 @@ public class NonconformanceListService {
         while (max > 0 && ncRecords.size() > max) {
             ncRecords.remove(max);
         }
-
         response.setNcList(ncRecords); 
         logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
         
@@ -1183,8 +1193,9 @@ public class NonconformanceListService {
 
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         buildQuery(req, qOptions);
-
-        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions, req.getSupplierSiteCodeMap());
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions, req.getSupplierSiteCodeMap(), ncTypesToView, userInfo.isActivateSupplierBySiteCode());
 
         response.setList(list);
 

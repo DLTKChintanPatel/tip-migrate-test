@@ -7,10 +7,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
@@ -83,11 +85,16 @@ public class PurchasingDetailService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
         List<PurchasingDetailListResponseDTO> purchasingDetailList;
         List<String> businessUList = new ArrayList<>();
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
         if (max > 0) {
@@ -105,7 +112,7 @@ public class PurchasingDetailService {
 
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
 
-        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList, maxplus);
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList, maxplus, activeBySiteCode);
 
         //Filtering with export license
         List<PurchasingDetailListResponseDTO> resultList = new ArrayList<>();
@@ -262,7 +269,8 @@ public class PurchasingDetailService {
         RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
 
         List<PurchasingDetailUpdatePo> purchasingDetailRecords = request.getPurchasingDetailRecords();
-
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
         StringBuilder failedRecordMessage = new StringBuilder();
         String tempMessage;
 
@@ -291,7 +299,7 @@ public class PurchasingDetailService {
         
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
         
-        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary, businessUnits, 0);
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary, businessUnits, 0, activeBySiteCode);
         
         //Filtering with export license
         List<PurchasingDetailListResponseDTO> resultList = new ArrayList<>();

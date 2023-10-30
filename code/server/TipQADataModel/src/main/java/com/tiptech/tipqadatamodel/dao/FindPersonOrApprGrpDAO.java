@@ -262,7 +262,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
             }
         } else if(!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0) {
-            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE"));
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE", isActiveSupplierBySiteCode));
         }
         if(!isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%")){

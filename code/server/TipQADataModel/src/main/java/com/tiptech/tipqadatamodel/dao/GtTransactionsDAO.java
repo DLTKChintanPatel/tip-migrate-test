@@ -33,8 +33,12 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("LEFT JOIN AC_IDS_BUM ACBUMOUT ON ACBUMOUT.LOGINID = ").append(tableName).append(".OUT_EMPLOYEE AND ACBUMOUT.BUSINESS_UNIT = ").append(tableName).append(".BUSINESS_UNIT \n");
         sql.append("LEFT JOIN AC_IDS ON AC_IDS.LOGINID = ACBUMOUT.SUPERVISOR \n");
     }
-    
+
     private void baseTransSelect(String tableName, StringBuilder sql) {
+        baseTransSelect(tableName, sql, true);
+    }
+    
+    private void baseTransSelect(String tableName, StringBuilder sql, boolean includeLocation) {
         sql.append("SELECT ");
         sql.append(tableName).append(".BUSINESS_UNIT, \n");
         sql.append(tableName).append(".TOOL_NUM, \n");
@@ -56,7 +60,6 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append(tableName).append(".OUT_LOCATION, \n");
         sql.append(tableName).append(".IN_LOCATION, \n");
         sql.append("GT_MASTER.MANUFACTURER, \n");
-        sql.append("GT_MASTER.LOCATION, \n");
         sql.append(tableName).append(".PARENT_TOOL_NUM, \n");
         sql.append(tableName).append(".IN_PRIMARY_LOC_CONTACT, \n");
         sql.append(tableName).append(".IN_SECONDARY_LOC_CONTACT, \n");
@@ -70,6 +73,10 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append(tableName).append(".OUT_PRIMARY_GT_LOC_CONTACT, \n");
         sql.append(tableName).append(".OUT_SECONDARY_GT_LOC_CONTACT, \n");
         sql.append(tableName).append(".OUT_ALTERNATE_GT_LOC_CONTACT");
+        if(includeLocation) {
+            sql.append(", \n");
+            sql.append("GT_MASTER.LOCATION");
+        }
     }
     
     private int baseTransRecord(Object[] item, GtTransRecordDTO dto) {
@@ -118,8 +125,6 @@ public class GtTransactionsDAO extends BaseDAO {
         i++;
         dto.setManufacturer((String)item[i]);
         i++;
-        dto.setLocation((String)item[i]);
-        i++;
         dto.setParentToolNum((String)item[i]);
         i++;
         dto.setInPrimaryLocContact((String)item[i]);
@@ -145,6 +150,8 @@ public class GtTransactionsDAO extends BaseDAO {
         dto.setOutSecondaryGtLocContact((String)item[i]);
         i++;
         dto.setOutAlternateGtLocContact((String)item[i]);
+        i++;
+        dto.setLocation((String)item[i]);
         
         return i;
     }
@@ -156,10 +163,11 @@ public class GtTransactionsDAO extends BaseDAO {
         
         List<GtTransRecordDTO> records = new ArrayList<>();
         
-        baseTransSelect("GT_TOOL_USE", sql);
+        baseTransSelect("GT_TOOL_USE", sql, false);
 
         // additional fields for GT_TOOL_USE
         sql.append(", \n");
+        sql.append("GT_TOOL_USE.ISSUED_TO_LOCATION, \n");
         sql.append("GT_TOOL_USE.DUE_DATE, \n");
         sql.append("GT_TOOL_USE.WORK_ORDER, \n");
         sql.append("GT_TOOL_USE.PROJECT, \n");

@@ -49,6 +49,8 @@ public class TmSchedulingDTO {
     private Date dateSkillExpires;
     private Date dateExtended;
 
+    private String memoText;
+
     public long getTmClassSchedulePk() {
         return tmClassSchedulePk;
     }
@@ -264,6 +266,12 @@ public class TmSchedulingDTO {
     public void setDateExtended(Date dateExtended) {
         this.dateExtended = dateExtended;
     }
-    
-    
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
+    }
 }

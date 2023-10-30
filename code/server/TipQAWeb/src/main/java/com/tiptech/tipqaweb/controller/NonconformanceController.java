@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
@@ -2204,8 +2205,8 @@ public class NonconformanceController {
 
     @RequestMapping(value = "nc/updatePhysicalAccountability", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO updatePhysicalAccountability(@RequestBody NcMultipleNcsnRequestDTO req) {
-        BaseDTO response = null;
+    ResponseDTO updatePhysicalAccountability(@RequestBody NcMultipleNcsnRequestDTO req) {
+        ResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
@@ -2217,7 +2218,8 @@ public class NonconformanceController {
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new ResponseDTO();
+            response.setData(false);
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -503,5 +504,19 @@ public class GProcessCodesDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(GProcessCodes.class, conditions);
+    }
+
+    public List<GProcessCodes> getGProcessCodes(List<String> businessUnitList, String appliesTo, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, appliesTo, "T"));
+        }
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        List<GProcessCodes> gProcessCodes = queryList(GProcessCodes.class, conditions, session);
+        return gProcessCodes;
     }
 }

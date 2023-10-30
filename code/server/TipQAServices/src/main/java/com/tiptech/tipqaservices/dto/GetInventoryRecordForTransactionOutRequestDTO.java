@@ -9,6 +9,15 @@ public class GetInventoryRecordForTransactionOutRequestDTO extends BaseRequestDT
     private String transactionType;
     private String partNumber;
 
+    public GetInventoryRecordForTransactionOutRequestDTO(String inventoryItemNumber, String workOrder, String transactionType, String partNumber
+    , String businessUnit) {
+        this.inventoryItemNumber = inventoryItemNumber;
+        this.workOrder = workOrder;
+        this.transactionType = transactionType;
+        this.partNumber = partNumber;
+        this.setBusinessUnit(businessUnit);
+    }
+
     public GetInventoryRecordForTransactionOutRequestDTO() {
     }
 

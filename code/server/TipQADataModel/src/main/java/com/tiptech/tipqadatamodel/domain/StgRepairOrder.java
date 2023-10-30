@@ -219,5 +219,29 @@ public class StgRepairOrder extends StgMasterBase {
     public void setQuantityInWip(BigDecimal quantityInWip) {
         this.quantityInWip = quantityInWip;
     }
-        
+
+    @Override
+    public String toString() {
+        return "StgRepairOrder{" +
+                "repairOrderId=" + repairOrderId +
+                ", repairNumber='" + repairNumber + '\'' +
+                ", workOrder='" + workOrder + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", serialNumber='" + serialNumber + '\'' +
+                ", problemDescription='" + problemDescription + '\'' +
+                ", customerNumber='" + customerNumber + '\'' +
+                ", serviceRequestNumber='" + serviceRequestNumber + '\'' +
+                ", requestType='" + requestType + '\'' +
+                ", dateCreated=" + dateCreated +
+                ", dateClosed=" + dateClosed +
+                ", resolveByDate=" + resolveByDate +
+                ", promiseDate=" + promiseDate +
+                ", quantity=" + quantity +
+                ", unitOfMeasure='" + unitOfMeasure + '\'' +
+                ", quantityRcvd=" + quantityRcvd +
+                ", quantityShipped=" + quantityShipped +
+                ", quantityInWip=" + quantityInWip +
+                '}';
+    }
 }

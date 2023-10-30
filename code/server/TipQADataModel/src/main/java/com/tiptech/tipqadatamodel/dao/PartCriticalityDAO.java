@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityResponseDTO;
@@ -196,5 +197,16 @@ public class PartCriticalityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "partCriticalityCode", partCriticalityCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(GPartCriticality.class, conditions);
+    }
+
+    public List<GPartCriticality> getGPartCriticalities(List<String> businessUnitList, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        List<GPartCriticality> gPartCriticalities = queryList(GPartCriticality.class, conditions, session);
+        return gPartCriticalities;
     }
 }

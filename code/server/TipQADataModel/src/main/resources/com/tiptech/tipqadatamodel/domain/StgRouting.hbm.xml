@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="routeCode" type="string">
-            <column name="ROUTE_CODE" length="32" not-null="true"/>
+            <column name="ROUTE_CODE" length="50" not-null="true"/>
         </property>
         <property name="operationCode" type="string">
             <column name="OPERATION_CODE" length="15" not-null="true"/>

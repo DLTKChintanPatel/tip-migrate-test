@@ -750,14 +750,14 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<GAltItem> getAltItemListRestrictedSupplier(Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnits, String partNumber, String preferredPart,
-                                                           String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev){
+                                                           String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev, boolean activeBySiteCode){
         StringBuilder queryStr = new StringBuilder();
         queryStr.append(" SELECT DISTINCT ");
         queryStr.append(getAltItemColumnList("ALT"));
         queryStr.append(" FROM G_ALT_ITEM ALT ");
         queryStr.append(utilDAO.joinWihPoLineOnPartNumber("ALT"));
         queryStr.append(" WHERE 1 = 1 ");
-        queryStr.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
+        queryStr.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         queryStr.append(" AND ALT.BUSINESS_UNIT IN (:businessUnits) ");
         queryStr.append(" AND ALT.R_STATUS = 'A' ");
         if(!isNullorEmpty(partNumber)) {
@@ -1374,16 +1374,16 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap) {
-        return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession());
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
+        return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode);
     }
 
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount,  Map<String, Set<String>> supplierSiteCodeMap, Session session) {
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount,  Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
-            partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap);
+            partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
                 return new ArrayList<>();
             }
@@ -1557,13 +1557,13 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<String> getPartNumberListHavingRelWithSupplier(List<String> businessUnits, Map< String, Set<String>> supplierSiteCodeMap) {
+    public List<String> getPartNumberListHavingRelWithSupplier(List<String> businessUnits, Map< String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT DISTINCT PART_NUMBER  ");
         sb.append(" FROM RI_PO_LINE_ITEM  ");
         sb.append(" WHERE ");
         sb.append(" (BUSINESS_UNIT IN (:businessUnits))  ");
-        sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnits);

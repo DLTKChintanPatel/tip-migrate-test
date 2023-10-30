@@ -50,10 +50,16 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private Long taskId;
     private String rack;
     private String subinventory;
-    private Long locatorId;
+    private String locatorId;
     private String locator;
     private String planningGroup;
     private String transactedBy;
+    private String llComponentBomConfigId;
+    private boolean bypassTransactionStatusNotOut;
+    private String serialNumberToTransact;
+    private String lotCodeToTransact;
+    private String reasonCode;
+    private boolean bypassOverConsumptionValidation;
 
     @Override
     public String getBusinessUnit() {
@@ -241,11 +247,11 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.subinventory = subinventory;
     }
 
-    public Long getLocatorId() {
+    public String getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(Long locatorId) {
+    public void setLocatorId(String locatorId) {
         this.locatorId = locatorId;
     }
 
@@ -271,5 +277,53 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
 
     public void setTransactedBy(String transactedBy) {
         this.transactedBy = transactedBy;
+    }
+
+    public String getLlComponentBomConfigId() {
+        return llComponentBomConfigId;
+    }
+
+    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+        this.llComponentBomConfigId = llComponentBomConfigId;
+    }
+
+    public boolean isBypassTransactionStatusNotOut() {
+        return bypassTransactionStatusNotOut;
+    }
+
+    public void setBypassTransactionStatusNotOut(boolean bypassTransactionStatusNotOut) {
+        this.bypassTransactionStatusNotOut = bypassTransactionStatusNotOut;
+    }
+
+    public String getSerialNumberToTransact() {
+        return serialNumberToTransact;
+    }
+
+    public void setSerialNumberToTransact(String serialNumberToTransact) {
+        this.serialNumberToTransact = serialNumberToTransact;
+    }
+
+    public String getLotCodeToTransact() {
+        return lotCodeToTransact;
+    }
+
+    public void setLotCodeToTransact(String lotCodeToTransact) {
+        this.lotCodeToTransact = lotCodeToTransact;
+    }
+
+    public String getReasonCode() {
+        return reasonCode;
+    }
+
+    public void setReasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
+    }
+
+    public boolean isBypassOverConsumptionValidation() {
+        return bypassOverConsumptionValidation;
+    }
+
+    public void setBypassOverConsumptionValidation(boolean bypassOverConsumptionValidation) {
+        this.bypassOverConsumptionValidation = bypassOverConsumptionValidation;
     }
 }

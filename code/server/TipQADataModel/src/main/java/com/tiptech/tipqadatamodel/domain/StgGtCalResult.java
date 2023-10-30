@@ -191,4 +191,29 @@ public class StgGtCalResult extends StgBase {
     this.calResultMemoTextClob = calResultMemoTextClob;
     this.calResultMemoText = clobToString(calResultMemoTextClob);
   }
+
+  @Override
+  public String toString() {
+    return "StgGtCalResult{" +
+            "stgGtCalResultId=" + stgGtCalResultId +
+            ", stgGtCalRecordId=" + stgGtCalRecordId +
+            ", critSn=" + critSn +
+            ", critRev=" + critRev +
+            ", passFail='" + passFail + '\'' +
+            ", beforeCal='" + beforeCal + '\'' +
+            ", afterCal='" + afterCal + '\'' +
+            ", loginId='" + loginId + '\'' +
+            ", skillLevel='" + skillLevel + '\'' +
+            ", operationStatus='" + operationStatus + '\'' +
+            ", calResultMemoText='" + calResultMemoText + '\'' +
+            ", revisionDate=" + revisionDate +
+            ", critType='" + critType + '\'' +
+            ", critCodeOrder=" + critCodeOrder +
+            ", critGroupOrder=" + critGroupOrder +
+            ", revision=" + revision +
+            ", isTextRevised='" + isTextRevised + '\'' +
+            ", critCode='" + critCode + '\'' +
+            ", calResultMemoTextClob=" + calResultMemoTextClob +
+            '}';
+  }
 }

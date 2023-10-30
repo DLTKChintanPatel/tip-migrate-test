@@ -76,7 +76,7 @@ public class TcmInventoryDAO extends BaseDAO{
 
     @Transactional
     public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus,
-                                                             String containerOpened, int limit, Map<String, Set<String>> supplierSiteCodeMap) throws Exception {
+                                                             String containerOpened, int limit, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) throws Exception {
         List<SelectDTO> selects = qOptions.getSelects();
         StringBuilder sql = new StringBuilder(6144);
 
@@ -189,7 +189,7 @@ public class TcmInventoryDAO extends BaseDAO{
             sql.append("  AND TCM_INVENTORY.CONTAINER_OPENED = 'F' \n");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
@@ -1580,7 +1580,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormListSupRestricted(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
+    public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormListSupRestricted(List<String> buList, TCMInventoryFindFormQueryRequestDTO req, boolean activeBySiteCode) {
 
         List<TCMInventoryListFindFormRecordDTO> response = new ArrayList<>();
         String inventoryItemNumber = req.getInventoryItemNumber();
@@ -1635,7 +1635,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if(!isNullOrEmpty(rStatus)) {
             sql.append(("AND TCM_INVENTORY.R_STATUS = :rStatus "));
         }
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         Session session = sessionFactory.getCurrentSession();
@@ -1696,7 +1696,9 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setPartNumber((String) item[9]);
             row.setShelfLifeExpirationDate((Date) item[10]);
             row.setShelfLifeWipExpirationDate((Date) item[11]);
-            row.setRemainingRoomMinutes((Long) item[12]);
+            if(!isNullOrEmpty(item[12])) {
+                row.setRemainingRoomMinutes(((Number) item[12]).longValue());
+            }
             response.add(row);
         }
         return response;

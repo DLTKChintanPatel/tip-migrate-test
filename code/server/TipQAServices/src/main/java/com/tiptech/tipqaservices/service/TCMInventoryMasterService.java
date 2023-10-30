@@ -333,6 +333,7 @@ public class TCMInventoryMasterService {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
 
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
@@ -340,7 +341,7 @@ public class TCMInventoryMasterService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus, req.getSupplierSiteCodeMap());
+        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus, req.getSupplierSiteCodeMap(), activeBySiteCode);
         if (tList != null && max > 0 && tList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -352,10 +353,11 @@ public class TCMInventoryMasterService {
 
     public TCMInventoryListFindFormResponseDTO queryTcmInventoryListFindForm(TCMInventoryFindFormQueryRequestDTO req) throws Throwable {
         TCMInventoryListFindFormResponseDTO response = new TCMInventoryListFindFormResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList((userInfo == null || isNullorEmpty(userInfo.getBusinessUnit())) ?
+                req.getBusinessUnit() : userInfo.getBusinessUnit());
         List<TCMInventoryListFindFormRecordDTO> tList = null;
         if (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0 ) {
-            tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req);
+            tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req, userInfo.isActivateSupplierBySiteCode());
         } else {
             tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
         }
@@ -1451,6 +1453,7 @@ public class TCMInventoryMasterService {
                     gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                     gHostTrans.setInvAbbrev(gLotTransResponse.gLotTransactions.getInvAbbr());
                     gHostTrans.setInspBy(userInfo.getLoginId());
+                    gHostTrans.setLineNumber(snLowerLevel == null ? null : TipUtils.convertStringToLong(snLowerLevel.getLlComponentBomConfigId()));
                     if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(gLotTransResponse.gLotTransactions.getHostMrpType())) {
                         timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
                     }
@@ -3132,8 +3135,10 @@ public class TCMInventoryMasterService {
 
     public BaseDTO checkWorkOrderAllocationStatus(TcmInventoryWorkOrderDataDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        Boolean doNonOutAllocationExist = tcmInventoryDAO.checkWorkOrderAllocationStatus(req.getWorkOrder(), userInfo.getBusinessUnit(), buList);
+        List<String> buList = businessUnitService.getBusinessUnitList((userInfo == null || isNullorEmpty(userInfo.getBusinessUnit())) ?
+                req.getBusinessUnit() : userInfo.getBusinessUnit());
+        Boolean doNonOutAllocationExist = tcmInventoryDAO.checkWorkOrderAllocationStatus(req.getWorkOrder(),
+                userInfo == null ? req.getBusinessUnit() : userInfo.getBusinessUnit(), buList);
 
         if(doNonOutAllocationExist) {
             response.setMessage("WORK_ORDER_CONTAINS_NON_OUT_TRANSACTIONS");

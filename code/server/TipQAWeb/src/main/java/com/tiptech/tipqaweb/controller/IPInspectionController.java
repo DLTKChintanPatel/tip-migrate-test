@@ -199,9 +199,10 @@ public class IPInspectionController {
         String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121", "RIfrmRIInspect2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    response = inspectionService.getIPInspectDetail(req);
+                if (req == null) {
+                    throw new IllegalStateException("IPInspectDetailRequestDTO is missing");
                 }
+                response = inspectionService.getIPInspectDetail(req);
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
@@ -1106,7 +1107,7 @@ public class IPInspectionController {
     public BaseDTO deleteIpCriteria(@RequestBody IpCriteriaBaseRequestDTO request){
         BaseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCommCrit121"};
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {

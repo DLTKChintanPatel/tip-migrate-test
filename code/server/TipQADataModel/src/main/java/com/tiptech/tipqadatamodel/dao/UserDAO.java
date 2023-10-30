@@ -82,7 +82,7 @@ public class UserDAO extends BaseDAO {
         sql.append("SELECT * \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
         sql.append("WHERE ((LOGINID = :loginId) \n");
-        sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId))) \n");
+        sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId AND TM_PERSONNEL.R_STATUS = 'A'))) \n");
         sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
@@ -415,11 +415,11 @@ public class UserDAO extends BaseDAO {
         return response;
     }
     
-    public FindFormLoginIdDTO getLoginIdDetails(String loginId, List<String> businessUnitList){
+    public FindFormLoginIdDTO getLoginIdDetails(String loginId, List<String> businessUnitList, boolean activeBySiteCode){
         List<FindFormLoginIdDTO> response = null;
         FindFormLoginIdRequestDTO req = new FindFormLoginIdRequestDTO();
         req.setLoginId(loginId);
-        response = getLoginIdList(req, businessUnitList);
+        response = getLoginIdList(req, businessUnitList, activeBySiteCode);
         FindFormLoginIdDTO login = null;
         if(!(response == null || response.isEmpty())){
             login = response.get(0);
@@ -443,7 +443,7 @@ public class UserDAO extends BaseDAO {
         return response;
     }
     
-    public List<FindFormLoginIdDTO> getLoginIdList(FindFormLoginIdRequestDTO req, List<String> businessUnitList){
+    public List<FindFormLoginIdDTO> getLoginIdList(FindFormLoginIdRequestDTO req, List<String> businessUnitList, boolean activeBySiteCode){
         List<FindFormLoginIdDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -495,7 +495,7 @@ public class UserDAO extends BaseDAO {
                 sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
             }
         } else if((!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
-            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE"));
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE", activeBySiteCode));
         }
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){

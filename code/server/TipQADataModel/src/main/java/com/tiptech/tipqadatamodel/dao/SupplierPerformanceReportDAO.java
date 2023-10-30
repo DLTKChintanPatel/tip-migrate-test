@@ -41,7 +41,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
     
     public SupplierAddressDTO getSupplierAddressForReport(SupplierSearchDTO vendorData, String siteCode){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT V.V_NUMBER, V.V_NAME, VS.ADD1, VS.ADD2, VS.ADD3, VS.ADD4, VS.ADD5, VS.ADD6, VS.CITY, VS.STATE, VS.ZIP, VRS.V_QUAL_EMAIL\n" +
+        sql.append("SELECT V.V_NUMBER, V.V_NAME, VS.ADD1, VS.ADD2, VS.ADD3, VS.ADD4, VS.ADD5, VS.ADD6, VS.CITY, VS.STATE, VS.ZIP, VRS.V_QUAL_EMAIL, VS.DEFAULT_INTERNAL_CONTACT1\n" +
                     "FROM G_VENDOR V\n" +
                     "LEFT JOIN G_VENDOR_SITES VS\n" +
                     "  ON VS.V_NUMBER = V.V_NUMBER\n" +
@@ -83,6 +83,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             dto.setState((String)qryResponseList.get(0)[9]);
             dto.setZip((String)qryResponseList.get(0)[10]);
             dto.setDestinationEmail((String)qryResponseList.get(0)[11]);
+            dto.setDefaultInternalContact1((String) qryResponseList.get(0)[12]);
         }
         return dto;
     }

@@ -1170,86 +1170,98 @@ public class CustomElementDAO extends BaseDAO {
             sql.append("AND C2.BUSINESS_UNIT = :eventBusinessUnit) \n");
         }
 
-        sql.append("INNER JOIN\n" +
-                    "  (SELECT ELEMENT_ID,\n" +
-                    "    MAX(REVISION) REVISION\n" +
-                    "  FROM G_UI_ELEMENTS\n" +
-                    "  WHERE 1=1 \n");
+        sql.append("INNER JOIN \n" +
+                "(SELECT X.ELEMENT_ID, X.REVISION \n" +
+                "FROM \n" +
+                "   G_UI_ELEMENTS X \n" +
+                "INNER JOIN  \n" +
+                "   (SELECT\n" +
+                "       ELEMENT_ID, \n" +
+                "       MAX(REVISION) REVISION \n" +
+                "   FROM \n" +
+                "       G_UI_ELEMENTS \n" +
+                "   WHERE \n" +
+                "       BUSINESS_UNIT IN (:businessUnits) \n" +
+                "   GROUP BY \n" +
+                "       ELEMENT_ID ) Y ON \n" +
+                "   Y.ELEMENT_ID = X.ELEMENT_ID \n" +
+                "   AND Y.REVISION = X.REVISION" +
+                " WHERE 1=1 \n");
 
         if( !isNullorEmpty(appliesToOperation) ) {
-            sql.append( " AND APPLIES_TO_OPERATION = :appliesToOperation \n");
+            sql.append( " AND X.APPLIES_TO_OPERATION = :appliesToOperation \n");
         }
         if( !isNullorEmpty(appliesToNc) ) {
-            sql.append( " AND APPLIES_TO_NC = :appliesToNc \n");
+            sql.append( " AND X.APPLIES_TO_NC = :appliesToNc \n");
         }
         if( !isNullorEmpty(appliesToCh) ) {
-            sql.append( " AND APPLIES_TO_CH = :appliesToCh \n");
+            sql.append( " AND X.APPLIES_TO_CH = :appliesToCh \n");
         }
         if( !isNullorEmpty(appliesToRi) ) {
-            sql.append( " AND APPLIES_TO_RI = :appliesToRi \n");
+            sql.append( " AND X.APPLIES_TO_RI = :appliesToRi \n");
         }
         if( !isNullorEmpty(appliesToIp) ) {
-            sql.append( " AND APPLIES_TO_IP = :appliesToIp \n");
+            sql.append( " AND X.APPLIES_TO_IP = :appliesToIp \n");
         }
         if( !isNullorEmpty(appliesToCa) ) {
-            sql.append( " AND APPLIES_TO_CA = :appliesToCa \n");
+            sql.append( " AND X.APPLIES_TO_CA = :appliesToCa \n");
         }
         if( !isNullorEmpty(appliesToAm) ) {
-            sql.append( " AND APPLIES_TO_AM = :appliesToAm \n");
+            sql.append( " AND X.APPLIES_TO_AM = :appliesToAm \n");
         }
         if( !isNullorEmpty(appliesToDm) ) {
-            sql.append( " AND APPLIES_TO_DM = :appliesToDm \n");
+            sql.append( " AND X.APPLIES_TO_DM = :appliesToDm \n");
         }
         if( !isNullorEmpty(appliesToGt) ) {
-            sql.append( " AND APPLIES_TO_GT = :appliesToGt \n");
+            sql.append( " AND X.APPLIES_TO_GT = :appliesToGt \n");
         }
         if (!isNullorEmpty(appliesToSr)) {
-            sql.append(" AND APPLIES_TO_SR = :appliesToSr \n");
+            sql.append(" AND X.APPLIES_TO_SR = :appliesToSr \n");
         }
         if (!isNullorEmpty(appliesToApq)) {
-            sql.append(" AND APPLIES_TO_APQ = :appliesToApq \n");
+            sql.append(" AND X.APPLIES_TO_APQ = :appliesToApq \n");
         }
 
         if (!isNullorEmpty(appliesToRsk)) {
-            sql.append(" AND APPLIES_TO_RSK = :appliesToRsk \n");
+            sql.append(" AND X.APPLIES_TO_RSK = :appliesToRsk \n");
         }
         if (!isNullorEmpty(appliesToFme)) {
-            sql.append(" AND APPLIES_TO_FME = :appliesToFme \n");
+            sql.append(" AND X.APPLIES_TO_FME = :appliesToFme \n");
         }
         if (!isNullorEmpty(appliesToCm)) {
-            sql.append(" AND APPLIES_TO_CM = :appliesToCm \n");
+            sql.append(" AND X.APPLIES_TO_CM = :appliesToCm \n");
         }
         if (!isNullorEmpty(appliesToSn)) {
             sql.append(" AND APPLIES_TO_SN = :appliesToSn \n");
         }
         if (!isNullorEmpty(appliesToFleetManagement)) {
-            sql.append(" AND APPLIES_TO_FLEET_MANAGEMENT = :appliesToFleetManagement \n");
+            sql.append(" AND X.APPLIES_TO_FLEET_MANAGEMENT = :appliesToFleetManagement \n");
         }
         if( !isNullorEmpty(dataCaptureLevel) ) {
-            sql.append( " AND DATA_CAPTURE_LEVEL = :dataCaptureLevel \n");
+            sql.append( " AND X.DATA_CAPTURE_LEVEL = :dataCaptureLevel \n");
         }
 
         if(!isNullorEmpty(label)){
             if(label.contains("%") || label.contains("_")){
-                sql.append(" AND UPPER(LABEL) like :label \n");
+                sql.append(" AND UPPER(X.LABEL) like :label \n");
             }
             else{
-                sql.append(" AND UPPER(LABEL) = :label \n");
+                sql.append(" AND UPPER(X.LABEL) = :label \n");
             }
         }
         if(!isNullorEmpty(elementType)){
-            sql.append(" AND ELEMENT_TYPE = :elementType \n");
+            sql.append(" AND X.ELEMENT_TYPE = :elementType \n");
         }
         if(!isNullorEmpty(machineCapable)) {
             if("T".equals(machineCapable)) {
-                sql.append(" AND MACHINE_CAPABLE = 'T' \n");
+                sql.append(" AND X.MACHINE_CAPABLE = 'T' \n");
             } else {
-                sql.append(" AND ((MACHINE_CAPABLE IS NULL) OR (MACHINE_CAPABLE <> 'T')) \n");
+                sql.append(" AND ((X.MACHINE_CAPABLE IS NULL) OR (X.MACHINE_CAPABLE <> 'T')) \n");
             }
         }
 
-        sql.append(" AND BUSINESS_UNIT IN (:businessUnits) \n");
-        sql.append(" GROUP BY ELEMENT_ID\n");
+        sql.append(" AND X.BUSINESS_UNIT IN (:businessUnits) \n");
+//        sql.append(" GROUP BY ELEMENT_ID\n");
 
         sql.append("  ) B\n" +
                     "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +

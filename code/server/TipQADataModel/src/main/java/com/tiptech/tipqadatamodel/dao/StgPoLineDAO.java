@@ -260,11 +260,13 @@ public class StgPoLineDAO extends BaseDAO{
     public List<StgPoLineItemClause> getPolineItemClauses(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
-        return queryList(StgPoLineItemClause.class, conditions, session);
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "poLineItemClauseId"));
+        return queryList(StgPoLineItemClause.class, conditions, orderConditions, session);
     }
     public void deletePoLineItemClause(long pk){
         if(pk == 0) {

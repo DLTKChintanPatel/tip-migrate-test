@@ -133,7 +133,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 //    @Autowired
 //    private UtilDAO utilDAO;
     
-    public String getCaToAmRelationListSql(CAToAMRelationRequestDTO req) {
+    public String getCaToAmRelationListSql(CAToAMRelationRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sb = new StringBuilder( 2048 );
         
         sb.append(" SELECT CORRECT.CASN,CORRECT.CANUMBER,CORRECT.BUSINESS_UNIT,AM_RECORD.AMSN,AM_RECORD.SCHEDULED_DATE, \n"
@@ -168,13 +168,13 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
         }
 
-        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
         sb.append(" ORDER BY CORRECT.CASN ASC \n");
         
         return sb.toString();
     }
     
-    public List<CaToAmRelationDTO> caToAmRelationList(CAToAMRelationRequestDTO req, List<String> caTypes){
+    public List<CaToAmRelationDTO> caToAmRelationList(CAToAMRelationRequestDTO req, List<String> caTypes, boolean activeBySiteCode){
         List<CaToAmRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
 
@@ -182,7 +182,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             caTypes.add("");
         }
         
-        String sql = getCaToAmRelationListSql(req);
+        String sql = getCaToAmRelationListSql(req, activeBySiteCode);
         
         NativeQuery query = session.createNativeQuery( sql );
         query.setParameter("businessUnit", req.getBusinessUnit());
@@ -812,7 +812,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(" OR (((CALINE_CA_CO.CAUSE_CODE is NULL) OR  (CALINE_CA_CO.CAUSE_CODE = '')) AND CA_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T') ");
                 sql.append(" OR (CALINE_CA_CO.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where (ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T') AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList)))");
                 sql.append(" )\n");
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE", siteCodeActivated));
             }
             sql.append(" ORDER BY CORRECT.CASN \n");
             logger.debug("getCAList: " + sql.toString());
@@ -1703,7 +1703,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public List<CaParetoDTO> caParetoGroupList(CaParetoRequestDTO req, String groupTable, String groupDesc, String joinCa,
-                                               String joinGroup, List<String> businessUnitList){
+                                               String joinGroup, List<String> businessUnitList, boolean activeBySiteCode){
         List<CaParetoDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
@@ -1729,7 +1729,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         //add in query fields for nonconform table
         sb.append(caParetoCorrectSelectSql(req));
 
-        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         sb.append(" GROUP BY COALESCE(  " + joinCa + ", ''), de." + groupDesc + " \n"
                 + " HAVING COUNT( DISTINCT ca.CASN ) >= :minPareto \n" 
@@ -2077,7 +2077,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return sb;
     }
     
-    public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, String businessUnit) {
+    public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, String businessUnit, boolean activeBySiteCode) {
 //        Date date = utilDAO.getCurrentUTCDate();
         
         List<Correct> response = new ArrayList<>();
@@ -2182,7 +2182,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                sb.append(" AND ca.CA_PROGRAMCODE = (:caProgramcode) \n");
             }
         }
-        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
 //        query.setParameter("date", date);
@@ -2247,10 +2247,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         return response;
     }
     
-    public List<CaAgingGroupDTO> getCaAging(CaAgingReportRequestDTO request, List<String> businessUnits, Map<String, String> groupByMap) {
+    public List<CaAgingGroupDTO> getCaAging(CaAgingReportRequestDTO request, List<String> businessUnits, Map<String, String> groupByMap, boolean activeBySiteCode) {
         Session session = sessionFactory.getCurrentSession();
         boolean showGroupInfo = getShowGroupInfo(groupByMap);
-        String queryString = getCaAgingSqlString(groupByMap, request);
+        String queryString = getCaAgingSqlString(groupByMap, request, activeBySiteCode);
         
         NativeQuery query = session.createNativeQuery( queryString );
         if (request.getDateOfActionFrom() != null) {
@@ -2377,7 +2377,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
     }
 
-    public String getCaAgingSqlString(Map<String, String> groupByMap, CaAgingReportRequestDTO request) {
+    public String getCaAgingSqlString(Map<String, String> groupByMap, CaAgingReportRequestDTO request, boolean activeBySiteCode) {
         boolean showGroupInfo = getShowGroupInfo(groupByMap);
         StringBuilder sb = new StringBuilder( 2048 );
         String joinCa = (", " + groupByMap.get("joinCa"));
@@ -2526,7 +2526,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sb.append(" AND ca.WORK_CENTER = (:workCenter) \n");
             }
         }
-        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         sb.append(" GROUP BY aging.BEFORE_STAT, aging.AFTER_STAT " + joinCa);
         if(showGroupInfo) {
@@ -2535,9 +2535,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         return sb.toString();
     }
     
-    public List<CaListingCaTypeDTO> getCaListing(CaListingReportRequestDTO request, List<String> businessUnits) {
+    public List<CaListingCaTypeDTO> getCaListing(CaListingReportRequestDTO request, List<String> businessUnits, boolean activeBySiteCode) {
         Session session = sessionFactory.getCurrentSession();
-        String queryString = getCaListingSql(request);
+        String queryString = getCaListingSql(request, activeBySiteCode);
         String businessUnitTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnits.get(0));
         
         NativeQuery query = session.createNativeQuery( queryString );
@@ -2655,7 +2655,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return response;
     }
 
-    public String getCaListingSql(CaListingReportRequestDTO request) {
+    public String getCaListingSql(CaListingReportRequestDTO request, boolean activeBySiteCode) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" SELECT ca.CANUMBER, ca.CA_PN, ca.CA_QTY_NC, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_EXTENSION, ca.CA_TYPE, ca.CA_STATUS \n");
         sb.append(" FROM CORRECT ca \n");
@@ -2779,7 +2779,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sb.append(" AND ca.WORK_CENTER = (:workCenter) \n");
             }
         }
-        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         sb.append(" ORDER BY CA_TYPE, CA_DATE_CREAT \n");
         return sb.toString();
@@ -3002,7 +3002,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public List<CaVoidDTO> getCaVoidData(Map<String, Set<String>> supplierSiteCodeMap, List<String> buList,
-                                         BetterQueryOptionsDTO qOptions) {
+                                         BetterQueryOptionsDTO qOptions, List<String> caTypesToView, boolean activeBySiteCode) {
         List<CaVoidDTO> result = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
 
@@ -3083,6 +3083,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         
         sql.append("WHERE CORRECT.BUSINESS_UNIT = :busUnit \n");
+        if (!isNull(caTypesToView) && !caTypesToView.isEmpty()) {
+            sql.append(" AND CA_TYPE IN (:caTypesToView)");
+        }
         for (Map.Entry<String, String> crit : qOptions.getCriteria().entrySet()) {
             if(crit.getValue().contains("%") || crit.getValue().contains("_")) {
                 sql.append("AND ");
@@ -3131,7 +3134,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(dateCrit.getKey());
             sql.append("\n");
         }
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         sql.append("ORDER BY CORRECT.CASN");
         
@@ -3140,7 +3143,10 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
+        if (!isNull(caTypesToView) && !caTypesToView.isEmpty()) {
+            query.setParameterList("caTypesToView", caTypesToView);
+        }
         query.setParameter("busUnit", buList.get(0));
         if ( sql.indexOf("buList") > -1 ) {
             query.setParameterList("buList", buList);
@@ -3700,7 +3706,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return response;
     }
 
-    public List<CaToChRelationDTO> caToChRelationList(CAToCHRelationRequestDTO req, List<String> caTypes){
+    public List<CaToChRelationDTO> caToChRelationList(CAToCHRelationRequestDTO req, List<String> caTypes, boolean activeBySiteCode){
         List<CaToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         String businessUnitTimeZone = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
@@ -3709,7 +3715,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             caTypes.add("");
         }
 
-        String sql = getCaToChRelationListSql(req);
+        String sql = getCaToChRelationListSql(req, activeBySiteCode);
 
         NativeQuery query = session.createNativeQuery( sql );
         query.setParameter("businessUnit", req.getBusinessUnit());
@@ -3739,7 +3745,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return response;
     }
 
-    public String getCaToChRelationListSql(CAToCHRelationRequestDTO req) {
+    public String getCaToChRelationListSql(CAToCHRelationRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT CORRECT.CASN,CORRECT.CANUMBER,CH_IDENTIFICATION.CH_DATE_CREAT,CORRECT.BUSINESS_UNIT, "
@@ -3759,15 +3765,15 @@ public class CorrectiveActionDAO extends BaseDAO {
             sb.append(" AND (CORRECT.CA_LOCATION = :caLocation) \n");
         }
 
-        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
         sb.append(" ORDER BY CORRECT.CASN ASC \n");
 
         return sb.toString();
     }
 
-    public List<CAtoNCRelationDTO> cAtoNCRelationList(CAToNCRelationRequestDTO req, List<String> caTypes) {
+    public List<CAtoNCRelationDTO> cAtoNCRelationList(CAToNCRelationRequestDTO req, List<String> caTypes, boolean activeBySiteCode) {
 
-        String sql = getCaToNcRelationListSql(req);
+        String sql = getCaToNcRelationListSql(req, activeBySiteCode);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         String businessUnitTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
@@ -3813,7 +3819,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return  response;
     }
 
-    public String getCaToNcRelationListSql(CAToNCRelationRequestDTO req) {
+    public String getCaToNcRelationListSql(CAToNCRelationRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT " +
                 "CORRECT.CASN, " +
@@ -3852,14 +3858,14 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" AND (CORRECT.CA_PN = :partNumber) ");
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
         sql.append(" ORDER by CORRECT.CASN, CA_LINKED_DOCUMENTS.MOD_LINK_NUM ");
 
         return sql.toString();
     }
 
     
-    public String getCaHistoryReportSql(CaHistoryReportRequestDTO req, String loginId, String businessUnit) {
+    public String getCaHistoryReportSql(CaHistoryReportRequestDTO req, String loginId, String businessUnit, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.CA_PN,\n" +
@@ -3937,7 +3943,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(cond); 
         }
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         if("caPn".equals(req.getGroupBy())) {
@@ -3950,9 +3956,9 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public List<CaHistoryReportPrintDTO> caHistoryListForReport(CaHistoryReportRequestDTO req, String loginId, String businessUnit,
-                                                                List<String> businessUnits) {
+                                                                List<String> businessUnits, boolean activeBySiteCode) {
         
-        String sql = getCaHistoryReportSql(req, loginId, businessUnit);
+        String sql = getCaHistoryReportSql(req, loginId, businessUnit, activeBySiteCode);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString() );
@@ -4062,11 +4068,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         return queryList(Correct.class, conditions, session);
     }
 
-    public List<CaResponsePendingResponseDTO> getCaResponsePending(CAResponsePendingRequestDTO req) throws Exception {
+    public List<CaResponsePendingResponseDTO> getCaResponsePending(CAResponsePendingRequestDTO req, boolean activeBySiteCode) throws Exception {
         Correct correct = req.getCorrect();
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(getCaResponsePendingSql(req));
+        NativeQuery query = session.createNativeQuery(getCaResponsePendingSql(req, activeBySiteCode));
         if(!req.isReportOptionResponse()) {
             query.setParameter("today", dateUtils.getCurrentUTCDate());
         }
@@ -4159,7 +4165,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return responseDtoList;
     }
 
-    public String getCaResponsePendingSql(CAResponsePendingRequestDTO req) {
+    public String getCaResponsePendingSql(CAResponsePendingRequestDTO req, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
         Correct correct = req.getCorrect();
         sql.append("Select ");
@@ -4267,7 +4273,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(" AND (CORRECT.CA_TYPE in :caTypes) ");
         sql.append(" AND (CORRECT.CA_STATUS in :caStatus) ");
 
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
 
         sql.append(" ORDER BY CA_TYPE, CA_DATE_REQ, CASN ");
@@ -4275,8 +4281,8 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public List<CaActionPendingReportPrintDTO> getCaActionPendingListForReport(CaReportsActionPendingRequestDTO req,
-                          String loginId, String businessUnit) throws SQLException {
-        String sql = generateSqlForCaActionPending(req, loginId, businessUnit);
+                          String loginId, String businessUnit, boolean activeBySiteCode) throws SQLException {
+        String sql = generateSqlForCaActionPending(req, loginId, businessUnit, activeBySiteCode);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString() );
@@ -4371,7 +4377,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return  response;
     }
     
-    public String generateSqlForCaActionPending(CaReportsActionPendingRequestDTO req, String loginId, String businessUnit) {
+    public String generateSqlForCaActionPending(CaReportsActionPendingRequestDTO req, String loginId, String businessUnit, boolean activeBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT CORRECT.CANUMBER, CORRECT.CA_SUMMARY, CORRECT.CA_FLW_ACTION_DUE, CORRECT.CA_WHO_RESP, CORRECT.CA_TYPE FROM CORRECT\n");
@@ -4444,7 +4450,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(!isNullorEmpty(cond)) {
             sql.append(cond); 
         }
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE", activeBySiteCode));
 
         sql.append(" ORDER BY CORRECT.CA_TYPE, CA_FLW_ACTION_DUE, CANUMBER");
 

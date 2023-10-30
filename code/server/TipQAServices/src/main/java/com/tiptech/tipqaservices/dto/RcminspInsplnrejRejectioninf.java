@@ -20,13 +20,14 @@ public class RcminspInsplnrejRejectioninf {
         StringBuilder sb = new StringBuilder();
         //sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"MERGE\">\n");
         sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transTypeMergeInsert%\">\n");
-        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY_INV>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY_INV>\n");
+
         if(!StringHelper.isNullorEmpty(sOpRejDispnCd)){
             sb.append(" <S_OP_REJ_DISPN_CD>%sOpRejDispnCd%</S_OP_REJ_DISPN_CD>\n");
         }
         if(!StringHelper.isNullorEmpty(sRejDispnCd)){
             sb.append(" <S_REJ_DISPN_CD>%sRejDispnCd%</S_REJ_DISPN_CD>\n");
         }
+        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY_INV>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY_INV>\n");
         if(!StringHelper.isNullorEmpty(rejLocId)){
             sb.append(" <REJ_LOC_ID>%rejLocId%</REJ_LOC_ID>\n");
         }

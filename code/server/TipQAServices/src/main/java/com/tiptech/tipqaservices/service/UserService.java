@@ -97,6 +97,7 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import static java.util.Objects.isNull;
+import javax.servlet.http.HttpSession;
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -173,6 +174,9 @@ public class UserService {
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
 
+    @Autowired
+    private HttpSession httpSession;
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -211,15 +215,18 @@ public class UserService {
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
         AcIds acIds = businessUnitDAO.getLoginAlias(loginId);
         if(acIds != null) {
+            httpSession.setAttribute("ssoLogin", acIds.getLoginid());
             loginId = acIds.getLoginid();
         } else {
             acIds = businessUnitDAO.getAcIds(loginId);
             if(acIds == null) {
+                httpSession.setAttribute("ssoLogin", loginId);
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
                 logger.debug("Invalid login id or Password");
                 return userLoginResponseDTO;
             }
+            httpSession.setAttribute("ssoLogin", acIds.getLoginid());
         }
 
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
@@ -313,7 +320,7 @@ public class UserService {
         defaultAcIdSupplierRel = isNull(defaultAcIdSupplierRel) ? alterDefaultAcIdSupplierRel : defaultAcIdSupplierRel;
         if (defaultAcIdSupplierRel != null) {
             GVendor gVendor = gVendorDAO.getActiveGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits);
-            GVendorSites gVendorSites = gVendorSitesDAO.getActiveVendorSite(defaultAcIdSupplierRel.getSupplierNumber(), defaultAcIdSupplierRel.getSiteCode(), businessUnits);
+            GVendorSites gVendorSites = gVendorSitesDAO.getActiveVendorSite(defaultAcIdSupplierRel.getSupplierNumber(), defaultAcIdSupplierRel.getSiteCode(), businessUnits, businessUnitName);
             if (gVendor == null || gVendorSites == null) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
@@ -355,6 +362,7 @@ public class UserService {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
                     userLoginResponseDTO.setMessage("Invalid login id or password");
+                    logger.debug("Invalid login id or password");
                     businessUnitDAO.setLoginSuccess(loginId, false);
                     return userLoginResponseDTO;
                 }
@@ -687,6 +695,7 @@ public class UserService {
         if(acIds == null) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id");
+            logger.debug("Invalid login id");
             return userLoginResponseDTO;
         }
 
@@ -1024,7 +1033,7 @@ public class UserService {
                 //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }
-            if(strPwErrorMessage == null && (!StringHelper.isNullorEmpty(acIds.getPasswd()) && (acIds.getChgPwNextLogin() == null || "F".equals(acIds.getChgPwNextLogin()))) && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
+            if(strPwErrorMessage == null && (!StringHelper.isNullorEmpty(acIds.getPasswd()) && (acIds.getChgPwNextLogin() == null || "F".equals(acIds.getChgPwNextLogin()))) && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
                 Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
                     Date today = dateUtils.getCurrentUTCDate();

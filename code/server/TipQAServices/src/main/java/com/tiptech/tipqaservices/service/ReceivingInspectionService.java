@@ -989,7 +989,7 @@ public class ReceivingInspectionService {
                 if(pq.equals(BigDecimal.valueOf(100))){
                     sampleSize = lotQty;
                 } else {
-                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
+                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP );
                 }
 
                 break;
@@ -1007,7 +1007,7 @@ public class ReceivingInspectionService {
                     switch (autoLevel.getPlanCode()) {
                         case "%":
                             pq = new BigDecimal(autoLevel.getPercentQty());
-                            sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
+                            sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP);
                             break;
                         case "F":
                             sampleSize = new BigDecimal(autoLevel.getPercentQty());
@@ -6041,7 +6041,7 @@ public class ReceivingInspectionService {
         return opStatMap;
     }
 
-    private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req, boolean isFromInterface) throws Throwable {
+    private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req, boolean isFromInterface, boolean isFromSkipRiInspect) throws Throwable {
         ResultAndMessage resultPair;
 
         boolean isFromNC = !isNull(req.getIsFromNC()) && req.getIsFromNC();
@@ -6052,7 +6052,7 @@ public class ReceivingInspectionService {
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
         // inspect attachment?
-        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning) {
+        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning && !isFromInterface && !isFromSkipRiInspect) {
             resultPair = new ResultAndMessage();
             long attachGroup = riRecord.getAttachmentGrp();
             if(attachGroup == 0) {
@@ -6077,7 +6077,7 @@ public class ReceivingInspectionService {
         }
 
         // inspector remarks?
-        if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning) {
+        if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning && !isFromInterface && !isFromSkipRiInspect) {
             resultPair = new ResultAndMessage();
             long mtsn = !isNull(riRecord.getLotResultMtsn()) ? riRecord.getLotResultMtsn() : 0;
             String memoText = req.getInspectorMemoText();
@@ -6263,7 +6263,7 @@ public class ReceivingInspectionService {
         // validate
         if(req.isCompleteInspection()) {
 
-            Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req, false);
+            Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req, false, false);
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 response.setMessage(tempMessage.trim());
@@ -6480,7 +6480,7 @@ public class ReceivingInspectionService {
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
         } else {
-            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
+            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord); // !:
         }
 
         return response;
@@ -6977,7 +6977,7 @@ public class ReceivingInspectionService {
         if( StringUtils.isNotEmpty(req.getLocation())) {
             riRecord.setLocation(req.getLocation());
         }
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false);
+        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
         if(fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             response.setMessage(tempMessage.trim());
@@ -9297,7 +9297,7 @@ public class ReceivingInspectionService {
         riRequest.setTransactList(null);
         riRequest.setUpdatedQtyFromNc(false);
         riRequest.setUserAcceptedAllWarnings(false);
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, isFromInterface);
+        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, isFromInterface, false);
         if (fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             if(tempMessage.contains("INSPECT_REMARKS_SOFT")) {   //No need to display "Do you wish to continue?"
@@ -10710,7 +10710,7 @@ public class ReceivingInspectionService {
 
     public RiRecordResponseDTO getRiRecord(RiRecordRequestDTO request) {
         RiRecordResponseDTO response = new RiRecordResponseDTO();
-        response.setRiRecord(riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit()));
+        response.setRiRecord(riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit(), "A"));
         return response;
     }
 
@@ -10738,7 +10738,7 @@ public class ReceivingInspectionService {
     public ReportResponseDTO fillRiLotCertificationLetterReport(String compiledReportFilePath, RiRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         RiLotCertificationLetterReportResponseDTO riLotCertificationLetter = new RiLotCertificationLetterReportResponseDTO();
-        RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit());
+        RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit(), "A");
         RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
         if (riRecord != null) {
             fillIdentificationSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord, riSetup);

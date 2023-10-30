@@ -208,11 +208,10 @@ public class UtilDAO extends BaseDAO {
         return inputValue.longValue();
     }
 
-    String getSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName) {
+    String getSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName, boolean activeBySiteCode) {
         if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet().size() == 0) {
             return "";
         }
-        
         StringBuilder sql = new StringBuilder();
         Set<String> suppliers = supplierSiteCodeMap.keySet();
 
@@ -235,7 +234,7 @@ public class UtilDAO extends BaseDAO {
             if(hasMultipleSupplier){
                 sql.append(" OR ");
             }
-            if(!isNull(siteCodesList) && !siteCodesList.isEmpty()) {
+            if(!isNull(siteCodesList) && !siteCodesList.isEmpty() && activeBySiteCode) {
                 sql.append(" (" + tableName + "." + supplierColName + " = '").
                         append(supplier).append("' and " + tableName + "." + siteCodeColName + " IN ( ").append(siteCodes).append(" )) ");
             } else {
