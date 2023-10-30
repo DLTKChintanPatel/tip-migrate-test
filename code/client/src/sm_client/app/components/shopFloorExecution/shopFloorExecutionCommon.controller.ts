@@ -7906,9 +7906,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.columns = self.shopFloorExecutionService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        gridConfig.scrolling.mode = 'standard';
         gridConfig.height = 200;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady - getMaterialExpirViewOverrideGridConfig');
