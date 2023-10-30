@@ -500,7 +500,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     clickGenerateCA() {
-        this.domain.dispatchEvent('AM_GENERATE_CA');
+        if(this.canSaveOrCancelAudits()) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.domain.dispatchEvent('AM_GENERATE_CA');
+        }
     }
 
     viewOfflineButton() {
