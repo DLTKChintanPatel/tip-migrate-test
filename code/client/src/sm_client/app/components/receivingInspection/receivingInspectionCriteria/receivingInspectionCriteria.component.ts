@@ -1589,12 +1589,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     // memo
     changedMemotext() {
         this.dataModified();
-        this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.currentRIIndex]);
+        this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
     }
 
     changedInstructionsMemotext() {
         this.dataModified();
-        this.processInstructionsRemarks(this.domain.RICriteriaListData[this.domain.currentRIIndex]);
+        this.processInstructionsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
     }
 
     dataModified() {
@@ -1605,6 +1605,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     processResultsRemarks(rowData: RICriteriaRecordDTO) {
+        if(!this.currentModifiedRICriteriaPKList.includes(rowData.riNumResultPk)) {
+            this.currentModifiedRICriteriaPKList.push(rowData.riNumResultPk);
+        }
         if (!this.loading && !this.loadingFirstArticle) {
             rowData.isTextRevised = true;
             let critList = this.domain.RICriteriaListData.filter(c => {
