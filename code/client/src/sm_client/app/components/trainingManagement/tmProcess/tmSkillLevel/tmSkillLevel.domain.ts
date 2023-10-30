@@ -71,7 +71,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     preqSkillsReqList: TmSkillToPrereqSkill[];
     courseTempList: TmSkillToCourseTemplate[];
     skillLevelHistoryList: GInspSkillLevelAudit[];
-    isReactivationFailed: boolean;
+    retryDeletionAfterValidationFailure: boolean;
 
     constructor () {
         super();
@@ -163,7 +163,6 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
-        this.isReactivationFailed = false;
     }
 
     getNewRecord(userData: any) {
