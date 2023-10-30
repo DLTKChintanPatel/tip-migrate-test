@@ -2691,10 +2691,18 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
         </runProgram>
         <runProgram>
+            <customErrorMessage>Windows service can not be configured. Service Username or Password might be incorrect. Windows Service for tomcat will not be installed, please install the application again</customErrorMessage>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>
             <programArguments> config TIPWEBAppServer obj=${serviceUsername} password=${servicePassword}</programArguments>
             <runAs>administrator</runAs>
+            <onErrorActionList>
+                <deleteWindowsService>
+                    <abortOnError>1</abortOnError>
+                    <displayName></displayName>
+                    <serviceName>TIPWEBAppServer</serviceName>
+                </deleteWindowsService>
+            </onErrorActionList>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -4327,7 +4335,7 @@ No will abort this installation process.</text>
         <parameterGroup>
             <name>doNotUseLocalSystem</name>
             <title>Configure Windows Service</title>
-            <explanation></explanation>
+            <explanation>Note: Valid Service Account is Required</explanation>
             <value>1</value>
             <default></default>
             <parameterList>
@@ -4337,7 +4345,7 @@ No will abort this installation process.</text>
                     <explanation></explanation>
                     <value></value>
                     <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
+                    <allowEmptyValue>0</allowEmptyValue>
                     <width>40</width>
                 </stringParameter>
                 <passwordParameter>
@@ -4346,7 +4354,7 @@ No will abort this installation process.</text>
                     <explanation></explanation>
                     <value></value>
                     <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
+                    <allowEmptyValue>0</allowEmptyValue>
                     <descriptionRetype>Retype Service Account Password</descriptionRetype>
                     <width>20</width>
                 </passwordParameter>

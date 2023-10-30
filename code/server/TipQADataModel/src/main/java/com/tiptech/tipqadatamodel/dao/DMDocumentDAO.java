@@ -3206,8 +3206,7 @@ public class DMDocumentDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("dmsn"), dmsn));
 
         criteria.select(root).orderBy(
-                builder.desc(root.get("docRev")),
-                builder.asc(root.get("asmntOrder"))
+                builder.desc(root.get("dmApprPk"))
         );
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
