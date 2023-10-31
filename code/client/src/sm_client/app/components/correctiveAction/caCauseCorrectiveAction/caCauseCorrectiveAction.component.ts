@@ -694,13 +694,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		// 	$('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
 		// 	$('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
 		// });
-
-        //TODO - Handle all elements in screen in proper way, not just Date Containment Due
-		// if (!this.lookUpUIElementById.get("dateContainmentDue").isReadOnly) {
-		// 	if (this.caRecord && (this.caRecord.caStatus != 'NEW' || this.caLineItem.containImplemented == 'T')) {
-		// 		this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
-		// 	}
-		// }
 	}
 
 	/** Disable and enable field based on CA type */
