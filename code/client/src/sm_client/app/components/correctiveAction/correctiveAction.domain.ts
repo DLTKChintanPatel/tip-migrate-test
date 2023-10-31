@@ -127,6 +127,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     defaultContacts: SupplierContactDTO[] = [];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 	canLoadFollowUpCommentData: boolean;
+    gridSettings: any;
    
     
     constructor () {
@@ -345,6 +346,14 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         } else {
             return "";
         }
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 
 }

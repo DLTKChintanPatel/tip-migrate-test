@@ -33,6 +33,7 @@ import { CaListService } from './caList.service';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -352,6 +353,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 }
             }
             e.component.endUpdate();
+            storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -408,7 +410,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 self.formatRows(e);
             }
         };
-        gridConfig.stateStoring = this.caListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.caListGridHelper.initGridStateStoring(this.domain.getGridSetting());
+
         gridConfig.toolbar = this.caListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
