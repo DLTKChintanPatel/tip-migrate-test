@@ -126,8 +126,8 @@ export class NcListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreated',
-                "dataType":  "datetime",
-                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "dataType":  "date",
+                "format":    "MM/dd/yyyy",
                 "caption":   lang["DATE_CREATED"]
             },
             {
