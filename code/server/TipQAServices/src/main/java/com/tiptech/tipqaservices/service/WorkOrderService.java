@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWoOpStepSerialRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -102,6 +103,7 @@ import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionReportAndDataDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
@@ -459,6 +461,21 @@ public class WorkOrderService {
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         logger.debug("TWJ-8149: Started Fetching Operation List.");
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
+        for(WorkOrderOperationsResponseDTO opStep: resultList) {
+            List<Long> operationPkList = new ArrayList<>();
+            operationPkList.add(opStep.getGOperationPk());
+            List<GUiCustomRecords> dataSegmentList = customElementDao.getCustomRecordsByList(operationPkList, "SN");
+            SFEInstructionDataRequestDTO specificInstruction = new SFEInstructionDataRequestDTO();
+            specificInstruction.setOperationCode(opStep.getOperationCode());
+            SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
+            if(dataSegmentList.size() > 0 || specificInstructions.getSpecificInstructionList().size() > 0) {
+                opStep.setDataCapture("T");
+            } else {
+                opStep.setDataCapture("F");
+            }
+        }
+
+
         logger.debug("TWJ-8149: Completed Fetching Operation List.");
         logger.debug("TWJ-8149: Total Record Fetched: " + resultList.size());
         if(!isNull(resultList) && resultList.size() > 0) {
