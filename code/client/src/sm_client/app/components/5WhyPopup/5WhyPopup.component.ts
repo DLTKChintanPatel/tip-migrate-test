@@ -64,7 +64,12 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
     
     ngAfterViewInit(): void {
-        
+        this.setFiveWhyHTMLEditor1();
+        this.setFiveWhyHTMLEditor2();
+        this.setFiveWhyHTMLEditor3();
+        this.setFiveWhyHTMLEditor4();
+        this.setFiveWhyHTMLEditor5();
+        this.setFiveWhyRootCauseHTMLEditor();
     }
 
     initialize() {
@@ -170,43 +175,106 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     setFiveWhyHTMLEditor1() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = 100;
         editorConfig.readOnly = false;
+                editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.popup5WhyData.fiveWhyText1Revised = true;
+                }
+            });
+        };
         setHtmlConfigToComponent(this.fiveWhyHTMLEditor1, editorConfig);
     }
 
     setFiveWhyHTMLEditor2() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = 100;
         editorConfig.readOnly = false;
+                editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.popup5WhyData.fiveWhyText2Revised = true;
+                }
+            });
+        };
         setHtmlConfigToComponent(this.fiveWhyHTMLEditor2, editorConfig);
     }
 
     setFiveWhyHTMLEditor3() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = 100;
         editorConfig.readOnly = false;
+                editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.popup5WhyData.fiveWhyText3Revised = true;
+                }
+            });
+        };
         setHtmlConfigToComponent(this.fiveWhyHTMLEditor3, editorConfig);
     }
 
     setFiveWhyHTMLEditor4() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = 100;
         editorConfig.readOnly = false;
+                editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.popup5WhyData.fiveWhyText4Revised = true;
+                }
+            });
+        };
         setHtmlConfigToComponent(this.fiveWhyHTMLEditor4, editorConfig);
     }
 
     setFiveWhyHTMLEditor5() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = 100;
         editorConfig.readOnly = false;
+                editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.popup5WhyData.fiveWhyText5Revised = true;
+                }
+            });
+        };
         setHtmlConfigToComponent(this.fiveWhyHTMLEditor5, editorConfig);
     }
 
     setFiveWhyRootCauseHTMLEditor() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = 100;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.popup5WhyData.rootCauseTextRevised = true;
+                }
+            });
+        };
         setHtmlConfigToComponent(this.fiveWhyRootCauseHTMLEditor, editorConfig);
+    }
+
+    clickPopup5WhyCancelFunction() {
+        this.popup5WhyData.rootCauseTextRevised = false;
+        this.popup5WhyData.fiveWhyText1Revised = false;
+        this.popup5WhyData.fiveWhyText2Revised = false;
+        this.popup5WhyData.fiveWhyText3Revised = false;
+        this.popup5WhyData.fiveWhyText4Revised = false;
+        this.popup5WhyData.fiveWhyText5Revised = false;
     }
 }

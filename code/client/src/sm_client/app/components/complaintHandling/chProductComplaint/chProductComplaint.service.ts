@@ -143,11 +143,6 @@ export class ChProductComplaintService {
         return this.angularDataService.getStandardDispData(useChFactoryRelationship, factoryCode).pipe(map(response => response.body));
     }
 
-    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
-        return this.angularDataService.get5WhyPopupData(params).pipe(
-            map(response => response.body));
-    }
-
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

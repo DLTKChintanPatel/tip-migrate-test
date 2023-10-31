@@ -2091,6 +2091,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             }, () => {
                 reject("chProductComplaint not valid");
             } );
+
         })
     }
 
@@ -2103,44 +2104,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         })
     }
 
-    get5WhyPopupData() {
-        let params: Get5WhyPopupRequestDTO = {
-            "modulesn":         this.chRecord.chsn,
-            "businessUnit": this.chRecord.businessUnit,
-            "letter": this.chProductComplaint.product.chLetter,
-            "moduleName": 'CH'
-        };
-
-        return firstValueFrom(this.chProductComplaintService.get5WhyPopupData(params)).then(data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                showModal("#warningMessChDiscrep");
-            } else {
-                this.popup5WhyData = data;
-            }
-        });
-    }
-
-    checkAllTextNotPopulated() {
-        return isNullOrEmpty(this.popup5WhyData.fiveWhyText1)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText2)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText3)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText4)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText5);
-    }
-
     validateChProductComplaintRequired ( index: number, resolve: Function, reject: Function ): void {
         if ( index < this.chData.chProductComplaint.length ) {
             this.currentNumber = index;
             this.chProductComplaint = this.getChProductComplaint( index );
-            if (!this.domain.allTextFieldOf5WhyPopupPopulated && this.chTypeObject.frcCmpltCompPop === 'T') {
-                this.get5WhyPopupData().then (() => {
-                    if (this.checkAllTextNotPopulated()) {
-                        reject( this.getVariMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES") );
-                        return;
-                    }
-                });
-            }
             if ( this.isRequired( "locateCode", this.chProductComplaint.product.locateCode, this.vari[0].ENTER_VALID_LOCATION_CODE ) ) {
                 // this.checkModifyChProductComplaint();
                 reject( "chProductComplaint validation failed" );
@@ -2361,8 +2328,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                 self.checkFromState();
                             }
                             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && this.chTypeObject.typeCompPopup == 83) : false;
-                            if (this.addedNewLine && isAutoDisplayPopup83) {
+                            if ((this.addedNewLine || this.domain.firstLetterAdded) && isAutoDisplayPopup83) {
                                 this.openPopup83(false);
+                                this.domain.firstLetterAdded = false;
                             }
                             this.addedNewLine = false;
                         }
@@ -2577,16 +2545,19 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage('chevaluation');
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyEvalPop == 'T' && this.chTypeObject.typeEvalPopup == 83) : false;
+            super.navigateToPage('chevaluation', { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage( 'chcausecorrectiveaction' );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
+            super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
-            super.navigateToPage( 'chclosure' );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chRecord.chStatus == 'CLS' && this.chTypeObject.typeClsPopup == 83) : false;
+            super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
     }
 

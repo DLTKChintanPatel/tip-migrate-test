@@ -170,6 +170,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
 
     updateChType: () => void;
     allTextFieldOf5WhyPopupPopulated: any;
+    firstLetterAdded: boolean;
 
 
     constructor() {
@@ -207,6 +208,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.allAttachmentBarComponents = [];
         this.clearRecordSpecificDomainData();
         this.clearFindFormObject();
+        this.allTextFieldOf5WhyPopupPopulated = false;
     }
 
     clearRecordSpecificDomainData(): void {
