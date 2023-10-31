@@ -92,7 +92,7 @@
             <div class="modal-footer">
                 <div class="row margin-btn-rows">
                     <div class="text-left">
-                        <button id='popup5WhyButton5' type="button" class="btn btn-primary" [disabled]="isPreview" attr.title="{{vari[0].AUDIT_TRAIL}}">
+                        <button id='popup5WhyButton5' type="button" class="btn btn-primary"  attr.title="{{vari[0].AUDIT_TRAIL}}" (click) = "clickAudit()">
                             <div>{{vari[0].AUDIT_TRAIL}}</div>
                         </button>
                     </div>
@@ -110,3 +110,5 @@
         </div>
     </div>
 </div>
+
+<audit-trail> </audit-trail> 

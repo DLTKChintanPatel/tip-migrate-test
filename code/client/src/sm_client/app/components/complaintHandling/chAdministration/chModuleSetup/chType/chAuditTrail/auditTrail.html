@@ -1,0 +1,82 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" id="popup5WhyForm123" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div id="popup5WhyFormData" class="white-bk">
+                    <div class="row margin-btn-rows">
+                        <tip-grid
+                        #auditGrid
+                        [gridContainer]="auditTrailGridContainer"
+                        [gridConfig]="auditTrailGridConfigs"
+                        [results]="auditTrailGridData"
+                        [lang]="vari[0]"
+                        ></tip-grid>
+                    </div>    
+                    <div class="margin-btn-rows">
+                        <label>{{vari[0].WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor1' #5WhyHTMLEditor1
+                            [(value)]="popup5WhyData.fiveWhyText1"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{vari[0].WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor2' #5WhyHTMLEditor2
+                            [(value)]="popup5WhyData.fiveWhyText2"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                           
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{vari[0].WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor3' #5WhyHTMLEditor3
+                            [(value)]="popup5WhyData.fiveWhyText3"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{vari[0].WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor4' #5WhyHTMLEditor4
+                            [(value)]="popup5WhyData.fiveWhyText4"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                           
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{vari[0].WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor5' #5WhyHTMLEditor5
+                            [(value)]="popup5WhyData.fiveWhyText5"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{vari[0].ROOT_CAUSE}}</label> 
+                        <dx-html-editor id='5WhyRootCauseHTMLEditor' #5WhyRootCauseHTMLEditor
+                            [(value)]="popup5WhyData.rootCauseText"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row margin-btn-rows text-center">
+                    <button id='popup5WhyButton7' type="button" data-dismiss="modal" class="btn btn-primary" attr.title="{{vari[0].OK}}">
+                        <div>{{vari[0].OK}}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
