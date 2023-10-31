@@ -69,7 +69,7 @@ BEGIN
           END;
 
           BEGIN
-            Execute Immediate 'ALTER TABLE CALINE_CA_CO ADD CONTAIN_ATTACHMENT_GRP NUMBER(10, 0)';
+            Execute Immediate 'ALTER TABLE CALINE_CA_CO ADD CONTAIN_ATTACHMENT_GRP NUMBER(10, 0) DEFAULT 0 NOT NULL';
           EXCEPTION
             WHEN column_exists THEN
               NULL;
@@ -112,7 +112,7 @@ BEGIN
           END;
 
           BEGIN
-            Execute Immediate 'ALTER TABLE CALINE_CA_CO_HIST ADD CONTAIN_ATTACHMENT_GRP NUMBER(10, 0)';
+            Execute Immediate 'ALTER TABLE CALINE_CA_CO_HIST ADD CONTAIN_ATTACHMENT_GRP NUMBER(10, 0) DEFAULT 0 NOT NULL';
           EXCEPTION
             WHEN column_exists THEN
               NULL;

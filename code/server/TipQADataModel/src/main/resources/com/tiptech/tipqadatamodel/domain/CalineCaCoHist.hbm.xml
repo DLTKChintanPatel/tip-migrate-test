@@ -235,7 +235,7 @@
       </column>
     </property>
     <property name="containAttachmentGrp" type="long">
-      <column name="CONTAIN_ATTACHMENT_GRP" precision="10" scale="0">
+      <column name="CONTAIN_ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default="0">
         <comment>Contain Attachment Group: A numerical value used to reference the Containment Action attachment information</comment>
       </column>
     </property>
