@@ -115,6 +115,7 @@ export interface GtType  extends BaseInterface {
      ccSecondaryLocationContact?: string;
      ccAlternateLocationContact?: string;
      manageCalibByStatus?: string;
+     requireToolClass?: string;
     
    // one-to-one
      gtTypeExt?: GtTypeExt;
