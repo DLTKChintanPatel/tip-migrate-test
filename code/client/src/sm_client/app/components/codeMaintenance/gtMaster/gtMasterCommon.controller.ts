@@ -1239,4 +1239,22 @@ export class GtMasterCommonController extends BaseComponentController  {
         return (shouldShow == 'E' || shouldShow == 'V') ? true : false;
 
     }
+
+    getDefaultToolNum(): string {
+        let toolNum = '';
+        if (this.domain.gtType.autoSequenceToolnumbers == "T") {
+            if (this.domain.gtType.toolNumPrefix) {
+                toolNum = this.domain.gtType.toolNumPrefix + '-';
+            } else {
+                toolNum = '';
+            }
+            toolNum += 'NEW';
+        }
+
+        return toolNum;
+    }
+
+    isToolNumEditable(): boolean {
+        return this.domain.gtType.autoSequenceToolnumbers != "T" || this.domain.gtType.forceAutoSequenceUse == "F";
+    }
 }

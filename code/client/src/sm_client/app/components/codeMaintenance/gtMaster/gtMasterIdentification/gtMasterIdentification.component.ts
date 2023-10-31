@@ -2126,23 +2126,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.domain.gtMaster = {};
             this.domain.gtMaster.siteCodeList = [];
             this.domain.gtMaster.businessUnit = this.userData.businessUnit;
-            if (this.domain.gtMaster && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T") {
-                this.isToolNumDisabled = true;
-                if (this.gtType.toolNumPrefix) {
-                    this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
-                } else {
-                    this.domain.gtMaster.toolNum = '';
-                }
-                this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
-            } else if (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "F") {
-                this.isToolNumDisabled = false;
-                if (this.gtType.toolNumPrefix) {
-                    this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
-                } else {
-                    this.domain.gtMaster.toolNum = '';
-                }
-                this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
-            }
+            this.domain.gtMaster.toolNum = this.getDefaultToolNum();
+            this.isToolNumDisabled = !this.isToolNumEditable();
             this.domain.headerToolNum = this.domain.gtMaster?.toolNum;
             this.domain.gtMaster.gtype = this.userData.gtData.gtype;
             this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
