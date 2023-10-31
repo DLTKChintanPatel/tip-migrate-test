@@ -19,6 +19,7 @@ export class ViewTransactionsDomain extends EventQueueService<ViewTransactionsDo
     lastQuery: QueryBuilderQueryType;
     viewTransactionsListGridData: ViewTransactionDTO[];       
     viewTransactionsListGridDataResult: ViewTransactionDTO[]; 
+    gridSettings: any;
 
     constructor () {
         super();
@@ -43,5 +44,46 @@ export class ViewTransactionsDomain extends EventQueueService<ViewTransactionsDo
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.viewTransactionsListGridData = [];
         this.viewTransactionsListGridDataResult = [];
+        this.gridSettings = {};
+    }
+    
+    getViewTransactionsListGridData(): ViewTransactionDTO[] {
+        return this.viewTransactionsListGridData;
+    }
+
+    setViewTransactionsListGridData(viewTransactionsListGridData: ViewTransactionDTO[]): void {
+        this.viewTransactionsListGridData = viewTransactionsListGridData;
+    }
+
+    getViewTransactionsListGridDataResult(): ViewTransactionDTO[] {
+        return this.viewTransactionsListGridDataResult;
+    }
+
+    setViewTransactionsListGridDataResult(viewTransactionsListGridDataResult: ViewTransactionDTO[]): void {
+        this.viewTransactionsListGridDataResult = viewTransactionsListGridDataResult;
+    }
+
+    getCurrentSelectedRecord(): ViewTransactionDTO {
+        return this.currentSelectedRecord;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: ViewTransactionDTO): void {
+        this.currentSelectedRecord = currentSelectedRecord ? currentSelectedRecord : {} as ViewTransactionDTO;
+    }
+
+    getCurrentRecordIndex(): number {
+        return this.currentRecordIndex;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number): void {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    getGridSetting(): any {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting: any): void {
+        this.gridSettings = gridSetting;
     }
 }

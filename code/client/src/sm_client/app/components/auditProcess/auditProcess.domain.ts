@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
-import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderField, QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { AuditListResultDTO } from "../../common/dataservice/dto/auditListResultDTO.model";
 import { AmPwadmin } from "../../common/dataservice/domain/amPwadmin.model";
 import DataSource from "devextreme/data/data_source";
@@ -87,6 +87,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     ignoreUrl: boolean;
     previewCritDataList: CriteriaDetailsResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    addCol: {[key: string]: QueryBuilderField;};
     
     constructor() {
         super();
@@ -129,6 +130,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
         this.amRecord = {};
+        this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
     }
 
     setCurrentGridResults(results: AuditListResultDTO[]) {

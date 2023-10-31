@@ -31,6 +31,7 @@ type ProcessReportOption = {
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
     watchValue: string;
+    isCopyWizardToolNumEditable: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
@@ -379,6 +380,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     triggerCopy() {
+        this.domain.copyWizardNewRecordAssetNumber = this.getDefaultToolNum();
+        this.isCopyWizardToolNumEditable = this.isToolNumEditable();
         showModal('#copyWizardFormView');
     }
 
@@ -391,16 +394,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         if (this.domain.copyWizardNewRecordAssetNumber.toUpperCase() === "") {
             warningMessage = this.vari[0].EMPTY_ASSET_NUMBER_WARNING_MESSAGE;
         }
-        this.domain.originalGridData.forEach(element => {
-            if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
-                warningMessage = this.vari[0].DUPLICATE;
-            }
-        });
-        this.domain.copyWizardNewRecordList.forEach(element => {
-            if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
-                warningMessage = this.vari[0].DUPLICATE;
-            }
-        });
+        if(this.domain.copyWizardNewRecordAssetNumber !== this.getDefaultToolNum()) {
+            this.domain.originalGridData.forEach(element => {
+                if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
+                    warningMessage = this.vari[0].DUPLICATE;
+                }
+            });
+        }
+
         if (warningMessage) {
             this.focusId = 'newAssetNumberInput';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -444,7 +445,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     warningMessage = warningMessage.replace("%1%", this.domain.copyWizardNewRecordAssetNumber.toUpperCase());
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                this.domain.copyWizardNewRecordAssetNumber = "";
+                this.domain.copyWizardNewRecordAssetNumber = this.getDefaultToolNum();
             });
         }
     }
@@ -462,7 +463,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     clearAllCopy() {
         this.domain.copyWizardNewRecordList = [];
-        this.domain.copyWizardNewRecordAssetNumber = "";
+        this.domain.copyWizardNewRecordAssetNumber = this.getDefaultToolNum();
     }
 
     saveAllNewCopy() {
