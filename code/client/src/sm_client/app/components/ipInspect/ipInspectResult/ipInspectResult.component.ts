@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from '../../tipBasicComponents/grid/grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
@@ -95,7 +95,7 @@ export interface NonconformanceListDto  {
     templateUrl: './ipInspectResult.html',
     selector: 'ip-inspect-result'
 })
-export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
     angularDataService: AngularDataService;
     ipListService: ipInspectResultService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -276,6 +276,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     selectTraceHistRow: IpTraceableHistoryResponseDTO;
     traceHistoryMemoText: string;
     moduleTypeForStandardRemark: string;
+    inspectorRemarkFirstLoad: boolean;
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(element);
@@ -303,7 +304,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
-       
+        
     }
     
     ngOnInit(): void {
@@ -362,6 +363,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.fromState = this.stateInfoService.stateInfo.previousState;
         this.ipResultTransRow = {};
         this.inspectionData = { "ipRec": {} };
+        this.inspectorRemarkFirstLoad = false;
 
 
         this.faiPartTypes = [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ];
@@ -392,13 +394,21 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForInspRem();
         this.attachmentBarSetup();
         this.getData().then(() => {
+            this.setEditorConfigForInspRem();
             this.initGrids();
             this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
         });        
+    }
+
+    ngAfterViewChecked(): void {
+        let instructionEditorId = this.traceableRecord? "ipInspectResultHTMLEditor1": "ipInspectResultHTMLEditor2";
+        if (this.inspectorRemarkFirstLoad && !lodash.isEmpty(document.getElementById(instructionEditorId))) {
+            this.inspectorRemarkFirstLoad = false;
+            this.setEditorConfigForInspRem();
+        }
     }
 
     initGrids () {
@@ -424,6 +434,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         }
                     }
                 }
+                this.inspectorRemarkFirstLoad = true;
                 this.getIpInspectorMemo();
                 this.calculateOpenQuantity();
                 this.inspectionData = this.domain.inspectDetails;
@@ -842,7 +853,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEvent": "additionalChanged",
+                        "ngChangeEvent":     this.additionalChanged.bind(this),
                         "dataSource":        this.domain.inspectDetails.ipRec,
                         "bindValue":         "additionalChanges"
                     },
@@ -2385,7 +2396,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     doLabelDownload() {
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/downloadPDFlabel', fields: JSON.stringify(this.prepParamsForLabel())});
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/downloadPDFlabel', fields: this.prepParamsForLabel()});
     }
 
     saveLabelData() {

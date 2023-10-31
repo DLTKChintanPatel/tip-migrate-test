@@ -7375,7 +7375,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.shopFloorExecutionService.getInventoryList(params).subscribe(data => {
                 if (data.inventoryList && data.inventoryList.length > 0) {
                     this.tempInventoryItemData = data.inventoryList[0];
-                    if (this.tempInventoryItemData.rStatus == "I") {
+                    if (this.tempInventoryItemData.inventoryStatusInactive == "T") {
+                        let warnMessage = this.getVariMessage("INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE");
+                        this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.OK);
+                        this.selectedInventoryItemNumber = null;
+                        this.clearInventoryItemNumberdata();
+                    } else if (this.tempInventoryItemData.rStatus == "I") {
                         let warnMessage = this.getVariMessage("INVENTORY_ITEM_NUMBER_INACTIVE_ONLY_NEGATIVE_TRANSACTIONS_ALLOWED");
                         this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
