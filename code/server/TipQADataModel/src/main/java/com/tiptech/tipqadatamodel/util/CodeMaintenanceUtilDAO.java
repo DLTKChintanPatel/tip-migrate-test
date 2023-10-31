@@ -102,4 +102,38 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         List<T> popUpList = queryList(domain, conditions, orderConditions);
         return popUpList;
     }
+
+ public List<CH5WhyPopup> get5WhyPopupDataForAuditTrail(Get5WhyPopupRequestDTO request) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", request.getModulesn()));
+        if(request.getLetter() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", request.getLetter()));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "chLetter", null));
+        }
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<CH5WhyPopup> popUpList = queryList(CH5WhyPopup.class, conditions, orderConditions);
+        List<CH5WhyPopup> response = popUpList;
+        return response;
+    }
+
+
+ public <T> List<T> get5WhyPopupDataForAuditTrail(Get5WhyPopupRequestDTO request, Class<T> domain, String snFieldName, String letterFieldName) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, request.getModulesn()));
+        if(request.getLetter() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, letterFieldName, request.getLetter()));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, letterFieldName, null));
+        }
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<T> popUpList = queryList(domain, conditions, orderConditions);
+        List<T> response = popUpList;
+
+        return response;
+    }
 }
