@@ -288,7 +288,7 @@ public class CaTypeService {
             newCaTypeRecord.getCaTypeExt().setForceActionDueDate("F");
         }
         if (isNullorEmpty(newCaTypeRecord.getCaTypeExt().getTabOptForContainmentAction())) {
-            newCaTypeRecord.getCaTypeExt().setTabOptForContainmentAction("F");
+            newCaTypeRecord.getCaTypeExt().setTabOptForContainmentAction("D");
         }
         caTypeDAO.updateSaveCaTypeRecord(newCaTypeRecord, request.isIsNew());
         caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());

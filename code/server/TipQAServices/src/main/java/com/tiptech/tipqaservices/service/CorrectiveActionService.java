@@ -2754,7 +2754,7 @@ public class CorrectiveActionService extends BaseDAO {
         if (caline.getIsPreventTextRevised().equalsIgnoreCase("T")) {
             caline.setPreventMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getPreventiveActionDescription(), 0L));
         }
-        if (caline.getIsContainTextRevised().equalsIgnoreCase("T")) {
+        if ("T".equals(caline.getIsContainTextRevised())) {
             caline.setContainMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getContainmentText(), 0L));
         }
     }
