@@ -91,4 +91,15 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         }
         return response;
     }
+
+    public <T> List<T> get5WhyPopupData(long moduleSn, Class<T> domain, String businessUnit, String snFieldName) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, moduleSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<T> popUpList = queryList(domain, conditions, orderConditions);
+        return popUpList;
+    }
 }

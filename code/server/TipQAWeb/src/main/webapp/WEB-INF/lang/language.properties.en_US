@@ -11740,3 +11740,4 @@ SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER = Selected rows are intended for Supplier 
 FIVE_WHY_POPUP=5 Why Popup
 WHY=Why?
 ROOT_CAUSE = Root Cause
+THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES=The associated Popup is not complete with all required data entries

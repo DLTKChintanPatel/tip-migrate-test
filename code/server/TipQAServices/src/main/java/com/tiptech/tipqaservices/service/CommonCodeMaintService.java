@@ -8534,6 +8534,7 @@ public class CommonCodeMaintService {
             PropertyHelper.copyProperties(request, ch5WhyPopup);
             ch5WhyPopup.setcH5WhyPopupPk(request.getModule5WhyPopupPk());
             ch5WhyPopup.setChsn(request.getModulesn());
+            ch5WhyPopup.setChLetter(request.getLetter());
             codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopup);
         } else if ("CA".equals(request.getModuleType())) {
 

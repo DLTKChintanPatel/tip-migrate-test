@@ -2,7 +2,10 @@
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.service.BusinessUnitService;
+import com.tiptech.tipqaservices.service.MemoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -10,6 +13,8 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Service(value = "CodeMaintenanceUtilService")
 @Scope("singleton")
@@ -20,6 +25,9 @@ public class CodeMaintenanceUtilService {
 
     @Autowired
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
+    @Autowired
+    private MemoService memoService;
 
     /**
      * Before call this util method, we need to make sure that the 
@@ -103,5 +111,16 @@ public class CodeMaintenanceUtilService {
         }
 
         return message;
+    }
+
+    public boolean checkAnyMemoNullOrEmpty(List<Long> mtsns, String businessUnit) {
+        for (Long mtsn: mtsns) {
+            MemoRequestDTO mreq = new MemoRequestDTO("CH", "A", mtsn);
+            MemoResponseDTO memo = memoService.getMemoText(mreq, businessUnit);
+            if (isNullorEmpty(memo.getText())) {
+                return true;
+            }
+        }
+        return false;
     }
 }

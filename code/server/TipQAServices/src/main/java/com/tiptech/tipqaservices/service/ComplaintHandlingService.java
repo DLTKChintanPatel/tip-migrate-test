@@ -37,12 +37,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqadatamodel.util.*;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
@@ -334,6 +329,10 @@ public class ComplaintHandlingService {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -2913,9 +2912,12 @@ public class ComplaintHandlingService {
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         ChType chTypeObj = chTypeDAO.getChType(chRecordObj.getChType(), chRecordObj.getChTypeRev(), businessUnitList);
-
         ComplaintHandlingStatus originalStatus = ComplaintHandlingStatus.valueOf(chRecordObj.getChStatus().toUpperCase());
         ComplaintHandlingStatus finalStatus = getNextConfiguredStatus(chTypeObj, originalStatus);
+        if (checkPopupDataNeeded(chTypeObj, originalStatus, chRecordObj.getChsn(), req.getBusinessUnit())) {
+            response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
+            return response;
+        }
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
         switch (finalStatus) {
@@ -4847,5 +4849,40 @@ public class ComplaintHandlingService {
     public void deleteChTypeReportTypeRelRecords(String chRptType, List<String> businessUnitList) {
         List<ChTypeRptTypeRel> chTypeRptTypeRelList = utilDAO.getRelationData(businessUnitList, chRptType, "chRptType", ChTypeRptTypeRel.class);
         complaintHandlingDAO.deleteObjects(chTypeRptTypeRelList);
+    }
+
+    public boolean checkPopupDataNeeded(ChType chTypeObj, ComplaintHandlingStatus originalStatus, long moduleSn, String businessUnit) {
+        boolean popUpDataNeededToCheck = false;
+        switch (originalStatus) {
+            case NEW:
+                popUpDataNeededToCheck = "T".equals(chTypeObj.getFrcCmpltCompPop()) ? true : false;
+                break;
+            case WE:
+                popUpDataNeededToCheck = "T".equals(chTypeObj.getFrcCmpltEvalPop()) ? true : false;
+                break;
+            case WCA:
+                popUpDataNeededToCheck = "T".equals(chTypeObj.getFrcCmpltCaPop()) ? true : false;
+                break;
+        }
+        if (popUpDataNeededToCheck) {
+            return checkAllDataPopulatedForPopup(moduleSn, businessUnit);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit) {
+        List<CH5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, CH5WhyPopup.class, businessUnit, "chsn");
+        List<Long> allMtsns = popUpData.
+        stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy2Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy3Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
+        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit);
     }
 }
