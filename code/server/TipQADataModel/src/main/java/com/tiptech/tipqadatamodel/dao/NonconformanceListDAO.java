@@ -812,7 +812,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 90; // Increment when adding additional NAMED fields
+                    int i = 88;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
