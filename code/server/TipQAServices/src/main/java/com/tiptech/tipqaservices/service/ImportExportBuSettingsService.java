@@ -112,6 +112,8 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
@@ -140,6 +142,7 @@ import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.GApprGroupMigrationDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
@@ -180,6 +183,7 @@ import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.migration.AcBusinessUnitMigrationService;
 import com.tiptech.tipqaservices.service.migration.AcParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.AmTypeMigrationService;
+import com.tiptech.tipqaservices.service.migration.ApprovalGroupMigrationService;
 import com.tiptech.tipqaservices.service.migration.ApqTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.AttachmentMigrationService;
 import com.tiptech.tipqaservices.service.migration.CaTypeMigrationService;
@@ -365,6 +369,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private ReportService reportService;
+
+    @Autowired
+    private ApprovalGroupMigrationService approvalGroupMigrationService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -961,6 +968,9 @@ public class ImportExportBuSettingsService {
                 case "AC_GLOBAL":
                     exportData = getAcGlobalParameters(req, tracker);
                     break;
+                case "AC_APPR":
+                    exportData = getAcApprovalGroups(req, tracker);
+                    break;
                 default:
                     logger.info("No module found");
             }
@@ -1541,7 +1551,9 @@ public class ImportExportBuSettingsService {
         if (!StringHelper.isNullorEmpty(description)) {
             fileName = fileName.concat(" " + description);
         }
-        fileName = fileName.concat(" " + revision);
+        if (!StringHelper.isNullorEmpty(revision)) {
+            fileName = fileName.concat(" " + revision);
+        }
         if (!StringHelper.isNullorEmpty(businessUnit)) {
             fileName = fileName.concat(" " + businessUnit);
         }
@@ -1873,4 +1885,49 @@ public class ImportExportBuSettingsService {
         return Arrays.asList(dataObjectList.toArray());
     }
 
+    public Pair<String, byte[]> getAcApprovalGroups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        approvalGroupMigrationService.exportBatch(migrationDTO, tracker, tracker.getRequestParams().getApprovalGroupList(), businessUnitList, true);
+
+        List<GApprGroupMigrationDTO> apprGroupMigrationDTOList = migrationDTO.getgApprGroupMigrationDTOList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (GApprGroupMigrationDTO approvalGroupMigrationDTO : apprGroupMigrationDTOList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            GApprGroups apprGroups = approvalGroupMigrationDTO.getApprovalGroup();
+            List<String> ignoreProperties = Arrays.asList("GApprGroupsPk");
+            populateSheetWithData(workbook, "Approval Group", apprGroups, ignoreProperties);
+
+            ignoreProperties = Arrays.asList("GApprGroupsToLoginRelPk");
+            populateSheetWithDataList(workbook, "AM Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getAmApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "CA Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getCaApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "CH Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getChApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "DM Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getDmApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "NC Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getNcApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "TM Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getTmApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "APQ Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getApqApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "RSK Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getRskApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "FME Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getFmeApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "CM Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getCmApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "SFE Login ID Relation", getRelationDataArray(approvalGroupMigrationDTO.getSfeApprGroupsToLoginRelList(), GApprGroupsToLoginRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Approval Group Relation Overview", getRelationDataArray(approvalGroupMigrationDTO.getApprovalGroupOverviewList(), ApprGroupsOverviewDTO.class), new ArrayList<>());
+            populateSheetWithDataList(workbook, "Supplier Access", getRelationDataArray(approvalGroupMigrationDTO.getApprovalGroupSuppRelList(), ApprovalGroupSuppRelDTO.class), new ArrayList<>());
+
+
+            fileName = getReadableSetupFileName("Approval Group", apprGroups.getApprovalGroup(), apprGroups.getGroupName(), null, apprGroups.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (apprGroupMigrationDTOList.size() > 1) {
+            fileName = getReadableSetupZipFileName("Approval Group", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(apprGroupMigrationDTOList.size(), fileLocation, fileName, tracker);
+    }
 }

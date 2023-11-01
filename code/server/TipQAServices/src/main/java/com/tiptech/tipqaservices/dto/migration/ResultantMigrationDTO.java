@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
+import com.tiptech.tipqaservices.dto.GApprGroupMigrationDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
@@ -150,6 +151,9 @@ public class ResultantMigrationDTO {
     private List<RiParameterMigrationDTO> riParameterList = new ArrayList<>();
 
     private List<SpcSetupDTO> spcParameterList = new ArrayList<>();
+
+    private List<GApprGroupMigrationDTO> gApprGroupMigrationDTOList = new ArrayList<>();
+
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -805,5 +809,13 @@ public class ResultantMigrationDTO {
 
     public void setSpcParameterList(List<SpcSetupDTO> spcParameterList) {
         this.spcParameterList = spcParameterList;
+    }
+
+    public List<GApprGroupMigrationDTO> getgApprGroupMigrationDTOList() {
+        return gApprGroupMigrationDTOList;
+    }
+
+    public void setgApprGroupMigrationDTOList(List<GApprGroupMigrationDTO> gApprGroupMigrationDTOList) {
+        this.gApprGroupMigrationDTOList = gApprGroupMigrationDTOList;
     }
 }
