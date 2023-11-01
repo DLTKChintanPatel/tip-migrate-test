@@ -16,24 +16,7 @@ import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GDispCodes;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.IpResult;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
-import com.tiptech.tipqadatamodel.domain.NcSerialCls;
-import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
-import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
-import com.tiptech.tipqadatamodel.domain.NcType;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.NclineCls;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -42,10 +25,7 @@ import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.*;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
@@ -74,10 +54,8 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
-import com.tiptech.tipqaservices.util.DebugUtility;
-import com.tiptech.tipqaservices.util.NCUtils;
-import com.tiptech.tipqaservices.util.NextDateInRange;
-import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.*;
+
 import java.util.Collections;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -106,6 +84,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -197,6 +176,12 @@ public class NonconformanceService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -823,6 +808,10 @@ public class NonconformanceService {
         NonconformanceStatus tempStatus = originalStatus;
         NcTypeExtDTO anNcType = setupNcType(responseDTO);
         NcPwadmin ncPwadminObject = setupNcPwadmin(responseDTO);
+        if (checkPopupDataNeeded(anNcType, originalStatus, nonconformance.getNcsn(), aRequest.getBusinessUnit())) {
+            responseDTO.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
+            return responseDTO;
+        }
         
         do {
             tempStatus = tempStatus.getNext();
@@ -2245,6 +2234,41 @@ public class NonconformanceService {
                 aNonconformance.setReworkOperationCode(aNonconformance.getOperationCode());
             }
         }
+    }
+
+    public boolean checkPopupDataNeeded(NcTypeExtDTO ncTypeObj, NonconformanceStatus originalStatus, long moduleSn, String businessUnit) {
+        boolean popUpDataNeededToCheck = false;
+        switch (originalStatus) {
+            case NEW:
+                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltNewPop()) ? true : false;
+                break;
+            case WCA:
+                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltCaPop()) ? true : false;
+                break;
+            case WD:
+                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltDisPop()) ? true : false;
+                break;
+        }
+        if (popUpDataNeededToCheck) {
+            return checkAllDataPopulatedForPopup(moduleSn, businessUnit);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit) {
+        List<NC5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, NC5WhyPopup.class, businessUnit, "ncsn");
+        List<Long> allMtsns = popUpData.
+                stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy2Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy3Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
+        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit);
     }
     
 }
