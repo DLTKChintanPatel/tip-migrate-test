@@ -91,6 +91,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         ncsn?: number; 
         stateToReturn?: string
     } = {};
+    fiveWhyPopUpTitle: string;
 
 
 
@@ -1505,5 +1506,19 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             hideModal('#warningMessCh');
         };
         okAction();
+    }
+
+    openPopup83(isScreenViewOnly: boolean, chRecord, isRequired, letter) {
+        this.domain.popup5WhyComponent.loadComponent().then((element) => {
+            let params = {
+                screenIsViewOnly : isScreenViewOnly,
+                moduleSn : chRecord.chsn,
+                letter : letter,
+                record : chRecord,
+                isRequired : isRequired 
+            };
+            this.fiveWhyPopUpTitle = "Popup Id 83 - CH 5 Why Popup";
+            element.openPopup5Why(params);
+         });
     }
 }

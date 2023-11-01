@@ -52,7 +52,6 @@ import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
         ManufacturerFindFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        Popup5WhyModule,
         UIRouterModule.forChild({
           states: [
             chProductComplaintState
