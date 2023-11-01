@@ -39,7 +39,7 @@ public class TransactionManagementService {
     }
     
     public TransactionManagementService getInstance() {
-        return this.instance = WebApplicationContextUtils.getRequiredWebApplicationContext((javax.servlet.ServletContext) context).getBean(TransactionManagementService.class);
+        return this.instance = WebApplicationContextUtils.getRequiredWebApplicationContext(context).getBean(TransactionManagementService.class);
     }
     
     public void setTransactionDefinitions(Map<String, Boolean> map){
