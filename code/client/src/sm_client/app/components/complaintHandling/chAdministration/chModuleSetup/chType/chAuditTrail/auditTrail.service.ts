@@ -11,7 +11,7 @@ export class AuditTrailService {
     constructor(public angularDataService: AngularDataService) {
 
     }
-    
+
     get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
         return this.angularDataService.get5WhyPopupDataforAudit(params).pipe(map(response => response.body));
     }
@@ -25,15 +25,15 @@ export class AuditTrailService {
                 caption: lang['REVISION']
             },
             {
-				"id":	'dataRevised',
+				"id":	'dateModified',
                 alignment: 'center',
-                dataField: 'dataRevised',
+                dataField: 'dateModified',
                 caption: lang['DATE_REVISED']
             },
             {
-				"id":	'revisedBy',
+				"id":	'whoModified',
                 alignment: 'center',
-                dataField: 'revisedBy',
+                dataField: 'whoModified',
                 caption: lang['REVISED_BY'],
                 
             }

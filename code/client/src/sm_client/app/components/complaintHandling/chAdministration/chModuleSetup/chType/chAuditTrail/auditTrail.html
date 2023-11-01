@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div class="modal" id="popup5WhyForm123" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="auditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-body">
@@ -16,7 +16,7 @@
                     <div class="margin-btn-rows">
                         <label>{{vari[0].WHY}}</label> 
                         <dx-html-editor id='5WhyHTMLEditor1' #5WhyHTMLEditor1
-                            [(value)]="popup5WhyData.fiveWhyText1"
+                            [(value)]="currentSelectedRecord.fiveWhyText1"
                             [readOnly]="screenIsViewOnly"
                             [disabled]="false"
                             
@@ -25,7 +25,7 @@
                     <div class="margin-btn-rows">
                         <label>{{vari[0].WHY}}</label> 
                         <dx-html-editor id='5WhyHTMLEditor2' #5WhyHTMLEditor2
-                            [(value)]="popup5WhyData.fiveWhyText2"
+                            [(value)]="currentSelectedRecord.fiveWhyText2"
                             [readOnly]="screenIsViewOnly"
                             [disabled]="false"
                            
@@ -34,7 +34,7 @@
                     <div class="margin-btn-rows">
                         <label>{{vari[0].WHY}}</label> 
                         <dx-html-editor id='5WhyHTMLEditor3' #5WhyHTMLEditor3
-                            [(value)]="popup5WhyData.fiveWhyText3"
+                            [(value)]="currentSelectedRecord.fiveWhyText3"
                             [readOnly]="screenIsViewOnly"
                             [disabled]="false"
                             
@@ -43,7 +43,7 @@
                     <div class="margin-btn-rows">
                         <label>{{vari[0].WHY}}</label> 
                         <dx-html-editor id='5WhyHTMLEditor4' #5WhyHTMLEditor4
-                            [(value)]="popup5WhyData.fiveWhyText4"
+                            [(value)]="currentSelectedRecord.fiveWhyText4"
                             [readOnly]="screenIsViewOnly"
                             [disabled]="false"
                            
@@ -52,7 +52,7 @@
                     <div class="margin-btn-rows">
                         <label>{{vari[0].WHY}}</label> 
                         <dx-html-editor id='5WhyHTMLEditor5' #5WhyHTMLEditor5
-                            [(value)]="popup5WhyData.fiveWhyText5"
+                            [(value)]="currentSelectedRecord.fiveWhyText5"
                             [readOnly]="screenIsViewOnly"
                             [disabled]="false"
                             
@@ -61,7 +61,7 @@
                     <div class="margin-btn-rows">
                         <label>{{vari[0].ROOT_CAUSE}}</label> 
                         <dx-html-editor id='5WhyRootCauseHTMLEditor' #5WhyRootCauseHTMLEditor
-                            [(value)]="popup5WhyData.rootCauseText"
+                            [(value)]="currentSelectedRecord.rootCauseText"
                             [readOnly]="screenIsViewOnly"
                             [disabled]="false"
                         ></dx-html-editor>

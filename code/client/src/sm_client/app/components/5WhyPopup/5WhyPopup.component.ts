@@ -285,14 +285,15 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
 
     clickAudit() {
-        let params: Get5WhyPopupRequestDTO = {
+        let params: any = {
             "modulesn":         this.moduleSn,
-            "businessUnit": this.record.businessUnit, 
+            "businessUnit":  this.record?.businessUnit, 
             "letter": this.letter,
-            "moduleName": this.moduleType
+            "moduleName": this.moduleType,
+            "isPreview" : this.isPreview,
         };
         this.auditTrailModal.loadComponent().then((element) => {
             element.showAuditTrail(params);
-         });
+        });
     }
 }

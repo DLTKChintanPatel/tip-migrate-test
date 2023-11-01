@@ -6,6 +6,10 @@ import { AuditTrailService } from "./auditTrail.service";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import lodash from "lodash";
 
 @Component({
     selector: 'audit-trail',
@@ -21,6 +25,7 @@ import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto
     auditTrailGridData: any[];
     popup5WhyData: any;
     screenIsViewOnly: boolean;
+    currentSelectedRecord: any = {};
     vari: any;
     @ViewChild(GridComponent) auditGrid: GridComponent;
     @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
@@ -30,7 +35,7 @@ import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto
     @ViewChild('5WhyHTMLEditor5') fiveWhyHTMLEditor5: DxHtmlEditorComponent;
     @ViewChild('5WhyRootCauseHTMLEditor') fiveWhyRootCauseHTMLEditor: DxHtmlEditorComponent; 
     
-    constructor(public  angularDataService: AngularDataService, public auditTrailService: AuditTrailService) {
+    constructor(public  angularDataService: AngularDataService, public auditTrailService: AuditTrailService, public tipSharedService: TipSharedService) {
        
     }
     ngOnInit(): void {
@@ -39,11 +44,11 @@ import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto
         this.auditTrailGenericName = "AUDIT_TRAIL_GRID_GENERIC_NAME";
         this.vari = this.angularDataService.returnLanguage();
         this.popup5WhyData = {};
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly = true;
     }
 
     ngOnDestroy(): void {
-        //super.onDestroy();
+        
     }
     
     ngAfterViewInit(): void {
@@ -58,13 +63,15 @@ import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto
     // this.gridConfigs.stateStoring = this.auditTrailGridHelper.initGridStateStoring();
     // this.gridConfigs.toolbar = this.auditTrailGridHelpers.getToolBarConfig(gridConfig.columns);
 
-    let superOnContentReady = gridConfig.onContentReady;
     gridConfig.onContentReady = (e) => {
-       
-        superOnContentReady(e);
         let keys = e.component.getSelectedRowKeys();
         if ( keys.length == 0) {
-           e.component.selectRowsByIndexes([0]);
+            this.currentSelectedRecord = e.component.selectRowsByIndexes([0]);
+        }
+    };
+    gridConfig.onSelectionChanged = ( e ) => {
+        if ( lodash.isObject( e ) && lodash.isObject( e.selectedRowsData[0] ) ) {
+             this.currentSelectedRecord = e.selectedRowsData[0];
         }
     };
 
@@ -72,21 +79,35 @@ import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto
 
   }
 
-  showAuditTrail(moduleParams?: Get5WhyPopupRequestDTO) {
-   this.get5WhyPopupData(moduleParams);
+  showWarningMessage(msg: string) {        
+    return this.tipSharedService.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, MESSAGE_DIALOG_BOX.OK);
+  }
+
+  showAuditTrail(moduleParams?: any) {
+    if(!moduleParams.isPreview) {
+        this.get5WhyPopupData(moduleParams);
+    }
+   
     setTimeout(() => {
-        showModal('#popup5WhyForm123');
+        showModal('#auditTrail');
     }, 0);
   }
 
   get5WhyPopupData(moduleParams) {
-     this.auditTrailService.get5WhyPopupData(moduleParams).subscribe(data => {
-        if(data.message) {
+    let params: Get5WhyPopupRequestDTO = {
+        "modulesn":        moduleParams.modulesn,
+        "businessUnit": moduleParams.businessUnit, 
+        "letter": moduleParams.letter,
+        "moduleName": moduleParams.moduleName
+    };
 
-        } else {
-            this.auditTrailGridData = data.get5WhyPopupData;
-        }
-     });
+    this.auditTrailService.get5WhyPopupData(params).subscribe(data => {
+    if(data.message) {
+        this.showWarningMessage(data.message);
+    } else {
+        this.auditTrailGridData = data.whyPopUPList;
+    }
+    });
   }
    
     
