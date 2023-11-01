@@ -8533,9 +8533,13 @@ public class CommonCodeMaintService {
 
     public BaseDTO save5WhyPopupData(Common5WhyPopupResponseDTO request) {
         BaseDTO response = new BaseDTO();
+
         saveMemoTextFor5WhyEditors(request);
+        request.setDateModified(dateUtils.getCurrentUTCDate());
+        request.setWhoModified(userInfo.getLoginId());
         if ("CH".equals(request.getModuleType())) {
             CH5WhyPopup ch5WhyPopup = new CH5WhyPopup();
+            CH5WhyPopupAudit  ch5WhyPopupAudit = new CH5WhyPopupAudit();
             PropertyHelper.copyProperties(request, ch5WhyPopup);
             ch5WhyPopup.setcH5WhyPopupPk(request.getModule5WhyPopupPk());
             ch5WhyPopup.setChsn(request.getModulesn());
@@ -8543,6 +8547,8 @@ public class CommonCodeMaintService {
             ch5WhyPopup.setDateModified(dateUtils.getCurrentUTCDate());
             ch5WhyPopup.setRevision(request.getRevision() + 1);
             codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopup);
+            PropertyHelper.copyProperties(ch5WhyPopup, ch5WhyPopupAudit);
+            codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopupAudit);
         } else if ("CA".equals(request.getModuleType())) {
 
         } else if ("NC".equals(request.getModuleType())) {
@@ -8624,7 +8630,7 @@ public class CommonCodeMaintService {
         if ("CH".equals(request.getModuleName())) {
             snFieldName = "chsn";
             letterFieldName = "chLetter";
-            className = CH5WhyPopup.class;
+            className = CH5WhyPopupAudit.class;
         } else if ("CA".equals(request.getModuleName())) {
             snFieldName = "casn";
             letterFieldName = "caLetter";
@@ -8633,17 +8639,22 @@ public class CommonCodeMaintService {
             letterFieldName = "ncLetter";
         }
         List<Object> resultList = codeMaintenanceUtilDAO.get5WhyPopupDataForAuditTrail(request, className, snFieldName, letterFieldName);
-        Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
-        List<Common5WhyPopupResponseDTO> responseList = null;
+
+        List<Common5WhyPopupResponseDTO> responseList = new ArrayList<>();
         if (resultList.size() > 0) {
             if ("CH".equals(request.getModuleName())) {
                 for (Object result : resultList) {
-                    CH5WhyPopup ch5WhyPopup = (CH5WhyPopup) result;
-                    PropertyHelper.copyProperties(ch5WhyPopup, response);
-                    popUpresponse.setModule5WhyPopupPk(ch5WhyPopup.getcH5WhyPopupPk());
-                    popUpresponse.setModulesn(ch5WhyPopup.getChsn());
+                    Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+                    Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
+                    CH5WhyPopupAudit ch5WhyPopupAudit = (CH5WhyPopupAudit) result;
+                    PropertyHelper.copyProperties(ch5WhyPopupAudit, popUpresponse);
+                    popUpresponse.setModule5WhyPopupPk(ch5WhyPopupAudit.getcH5WhyPopupPk());
+                    popUpresponse.setModulesn(ch5WhyPopupAudit.getChsn());
+                    popUpresponse.setModuleType(request.getModuleName());
                     setMemoTextFor5WhyEditors(popUpresponse);
-                    responseList.add(popUpresponse);
+                    PropertyHelper.copyProperties(popUpresponse, temp);
+
+                    responseList.add(temp);
                 }
             }
 //            } else if ("CA".equals(request.getModuleName())) {
