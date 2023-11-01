@@ -13,8 +13,6 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<parameter name="caApprovalAttachments" class="java.util.List"/>
-	<parameter name="caApprovalText" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -30,6 +28,8 @@
 	<field name="linkedApprGroup" class="java.lang.String"/>
 	<field name="apprRejectReason" class="java.lang.String"/>
 	<field name="apprRejectCommentMtsn" class="java.lang.Long"/>
+	<field name="caApprovalAttachments" class="java.util.List"/>
+	<field name="caApprovalText" class="java.lang.String"/>
 	<columnHeader>
 		<band height="31" splitType="Stretch">
 			<textField>
@@ -175,16 +175,16 @@
 				<textElement markup="html">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{caApprovalText}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{caApprovalText}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="26" splitType="Stretch">
-			<printWhenExpression><![CDATA[$P{caApprovalAttachments} != null && $P{caApprovalAttachments}.size() > 0]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{caApprovalAttachments} != null && $F{caApprovalAttachments}.size() > 0]]></printWhenExpression>
 			<subreport>
 				<reportElement x="20" y="3" width="200" height="20" uuid="047c0680-d727-416b-a200-8264ce8dc2c0">
-					<printWhenExpression><![CDATA[$P{caApprovalAttachments} != null]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{caApprovalAttachments} != null]]></printWhenExpression>
 				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{caApprovalAttachments})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{caApprovalAttachments})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>

@@ -42,6 +42,12 @@ public class SupplierPerformanceReportDTO {
     private String receiverDueDateLabel;
     private String poDueDateLabel;
 
+    private String primaryInternalContact;
+
+    private String showPrimaryContact;
+
+
+
     public byte[] getCompanyLogo() {
         return companyLogo;
     }
@@ -289,4 +295,12 @@ public class SupplierPerformanceReportDTO {
     public void setShowDeliveryDtl(String showDeliveryDtl) {
         this.showDeliveryDtl = showDeliveryDtl;
     }
+
+    public String getPrimaryInternalContact() { return primaryInternalContact; }
+
+    public void setPrimaryInternalContact(String primaryInternalContact) { this.primaryInternalContact = primaryInternalContact; }
+
+    public String getShowPrimaryContact() { return showPrimaryContact; }
+
+    public void setShowPrimaryContact(String showPrimaryContact) { this.showPrimaryContact = showPrimaryContact; }
 }

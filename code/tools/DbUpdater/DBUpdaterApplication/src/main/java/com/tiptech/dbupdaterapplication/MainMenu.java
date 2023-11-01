@@ -24,6 +24,8 @@ import java.io.File;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 
@@ -341,19 +343,25 @@ public class MainMenu extends JFrame {
     }
 
     private String getSQLUpdateVersion() {
-        String sql = "SELECT MAX(VERSION) FROM SQL_UPDATE su WHERE su.COMPLETED = (SELECT MAX(COMPLETED) FROM SQL_UPDATE su2)";
+        String sql = "SELECT DISTINCT su.VERSION FROM SQL_UPDATE su WHERE su.COMPLETED IS NOT NULL";
         try {
             ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             ResultSet sqlResult = DatabaseConnection.runSqlQuery(connection, sql);
-            if(sqlResult.next()) {
-				String maxVersion = sqlResult.getString(1);
-				connection.close();
-				return maxVersion;
-			} else {
-				connection.close();
-				return "";
-			}
+            String maxVersion = null;
+            boolean firstIteration = true;
+            while (sqlResult.next()) {
+                String version = sqlResult.getString(1);
+                if (firstIteration) {
+                    maxVersion = version;
+                    firstIteration = false;
+                }
+                if (Utils.compareVersion(maxVersion, version) < 0) {
+                    maxVersion = version;
+                }
+            }
+            connection.close();
+            return maxVersion;
         } catch (Exception e) {
             Log.appendLog("Error occurred while checking latest TIPQA version from database", e);
             e.printStackTrace();
