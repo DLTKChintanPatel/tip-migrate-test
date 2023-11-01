@@ -189,6 +189,11 @@
         <property name="shelfLifeCalcDateType" type="string">
             <column name="SHELF_LIFE_CALC_DATE_TYPE" not-null="true" length="1" default="'I'"/>
         </property>
+        <property name="remainingContainerQty" type="big_decimal">
+            <column name="REMAINING_CONTAINER_QTY" precision="14" scale="4">
+                <comment> Remaining Container Quantity for allocation/transaction of an Inventory</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

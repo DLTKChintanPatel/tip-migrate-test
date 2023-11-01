@@ -97,6 +97,7 @@ public class TcmInventory extends DomainBase {
     private BigDecimal initialContainerQty;
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
+    private BigDecimal remainingContainerQty;
 
 //    non db fields
     private String partDesc;
@@ -634,5 +635,13 @@ public class TcmInventory extends DomainBase {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+    
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+    
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
     }
 }
