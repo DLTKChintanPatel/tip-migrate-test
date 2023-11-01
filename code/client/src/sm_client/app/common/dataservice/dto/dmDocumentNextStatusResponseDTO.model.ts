@@ -4,6 +4,7 @@ import { DmAppr } from '../domain/dmAppr.model';
 import { DmNotifications } from '../domain/dmNotifications.model';
 import { DmChildDocsResponseDTO } from '../dto/dmChildDocsResponseDTO.model';
 import { GApprGroupsToLoginRel } from '../domain/gApprGroupsToLoginRel.model';
+import { DmDocumentResultDTO } from './dmDocumentResultDTO.model';
 export interface DmDocumentNextStatusResponseDTO extends BaseDTO {
     dmDocument?: DmDocument;
     isCreateApprovalGroup?: boolean;
@@ -12,4 +13,5 @@ export interface DmDocumentNextStatusResponseDTO extends BaseDTO {
     childDocs?: DmChildDocsResponseDTO[];
     loginIdList?: GApprGroupsToLoginRel[];
     childDocsFailures?: DmChildDocsResponseDTO[];
+    dmSnListToAcknowledge?: number[];
 }
