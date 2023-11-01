@@ -881,7 +881,7 @@
                                 <datalist id="partNumberMRUListNC">
                                     <option *ngFor="let partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>
-                                <span (click)="openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="(domain.snSetup.snUniqueOrSnPn != 'S') && openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>     
                         <div class="row margin-btn-rows">

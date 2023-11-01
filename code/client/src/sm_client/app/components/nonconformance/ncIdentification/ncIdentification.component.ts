@@ -1418,7 +1418,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 resolve(false);
             }
     
-            if (this.ncRecord.ncQtyNc > this.ncRecord.ncLotQty) {
+            if (Number(this.ncRecord.ncQtyNc) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
                 this.warningMessage = (this.domain.isShopFloorNc && this.domain.sfeOperation?.woOperationStepRecord?.stepQty) ? this.getVariMessage("NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY").replace("%1%", this.domain.sfeOperation.woOperationStepRecord.stepQty.toString()) : this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
@@ -1429,7 +1429,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = false;
             }
     
-            if (this.ncRecord.ncQtyInsp > this.ncRecord.ncLotQty) {
+            if (Number(this.ncRecord.ncQtyInsp) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
                 this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_LOT_QTY;
@@ -2987,11 +2987,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 super.lockNc(this.ncRecord.ncsn);
             }
         }
-        if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
-            this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-        } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
-            this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
-        }
+        setTimeout( () => {
+            if (this.ncRecord.ncLotQty && Number(this.ncRecord.ncLotQty) == 1) {
+                this.ncRecord.ncQtyNc =  Number(this.ncRecord.ncLotQty);
+            } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
+                this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
+            }
+        }, 0);
     }
 
     receiverModified(): void {

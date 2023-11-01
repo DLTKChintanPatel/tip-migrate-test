@@ -10,9 +10,11 @@ import { FindFormModule } from "../findFormAngular/genericFindForm/findForm.modu
 import { FindFormGridModule } from "../findFormAngular/genericFindForm/findFormGrid/findFormGrid.module";
 import { SupplierFindFormModule } from "../findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipUidFormComponent } from "./tipUidForm.component";
+import { CommonModule } from "@angular/common";
 
 @NgModule({
     imports: [
+        CommonModule,
         FormsModule,
         FindFormModule,
         FindFormGridModule,

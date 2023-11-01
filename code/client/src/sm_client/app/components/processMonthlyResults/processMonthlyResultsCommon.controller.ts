@@ -17,8 +17,6 @@ import { SpSettings } from "../../common/dataservice/domain/spSettings.model";
 export class ProcessMonthlyResultsCommonController extends BaseComponentController {
     domain: ProcessMonthlyResultsDomain;
 
-    fromDateData: Date;
-    toDateData: Date;
     fromDateFormat: string;
     toDateFormat: string;
     printGroup: string;
@@ -43,8 +41,8 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         this.ratingByCommodity = false;
         this.siteCode = "";
         this.printGroup = "";
-        this.fromDateData = null;
-        this.toDateData = null;
+        this.domain.fromDateData = null;
+        this.domain.toDateData = null;
         this.fromDateFormat = "";
         this.toDateFormat = "";
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -83,8 +81,8 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     }
 
     setToFromDates() {
-        this.fromDateData = new Date(this.domain.ratingYear, this.domain.ratingMonth-1, 1);
-        this.toDateData = new Date((new Date(this.domain.ratingYear, this.domain.ratingMonth, 1)).getTime() - 1);
+        this.domain.fromDateData = new Date(this.domain.ratingYear, this.domain.ratingMonth-1, 1);
+        this.domain.toDateData = new Date((new Date(this.domain.ratingYear, this.domain.ratingMonth, 1)).getTime() - 1);
     }
 
     setQtyOnTime(deliveryPieces) : void {

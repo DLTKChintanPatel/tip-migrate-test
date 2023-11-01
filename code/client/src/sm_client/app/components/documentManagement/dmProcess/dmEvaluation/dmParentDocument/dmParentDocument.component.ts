@@ -1608,19 +1608,15 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig['onRowPrepared'] = (e) => {
-            $log.info('rowPrepared', e);
-            if (e.rowType != 'data') {
-                return;
+        gridConfig['onCellPrepared'] = (e) => {
+            $log.info('onCellPrepared', e);
+            if (e.rowType == "data" && e.column.dataField == "docRev") {
+                if (e.data.docSuperseded == 'T') {
+                    e.cellElement.classList.add('tip-yellow-background');
+                } else if (e.data.dmStatus == 'OBS') {
+                    e.cellElement.classList.add('tip-red-background');
+                }
             }
-            if (e.data.docSuperseded == 'T') {
-                e.rowElement.classList.add('tip-yellow-background');
-            } else if (e.data.dmStatus == 'OBS') {
-                e.rowElement.classList.add('tip-red-background');
-            }
-            e.rowElement.innerText = e.data.docRev ? e.data.docRev : "";
-			// Could not migrate, not sure what is the functionality
-            // e.rowElement.addClass('myRow').data('keyValue', e.key); 
         };
 
         return gridConfig;
@@ -1714,37 +1710,35 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             {
                 "dataField": "dmsn",
                 "caption":   lang["DOC_NUM"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "docRev",
                 "caption":   lang["DM_REVISION"],
                 "alignment": "center",
-                "dataType":     'string'
+                "setCellValue": function (rowData, value, currentRowData) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
+                }
             },
             {
                 "dataField": "dmStatus",
                 "caption":   lang["DOC_STATUS"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "docTitle",
                 "caption":   lang["DOC_TITLE"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "filename",
                 "caption":   lang["DOCUMENT"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "ownedByParent",
                 "caption":   lang["OWNED_BY_PARENT"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
@@ -1760,31 +1754,26 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             {
                 "dataField": "documentRevision",
                 "caption":   lang["DOCUMENT_REVISION"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmCategory",
                 "caption":   lang["DM_CATEGORY_CODE"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmTypeCode",
                 "caption":   lang["DM_TYPE_CODE"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmReferenceDoc",
                 "caption":   lang["REFERENCE_DOCUMENT"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "documentIdentifier",
                 "caption":   lang["IDENTIFIER"],
-                "dataType":  'string',
                 "alignment": "center",
             }
         ];

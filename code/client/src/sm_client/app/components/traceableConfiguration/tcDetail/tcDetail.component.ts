@@ -1256,7 +1256,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 changeRecordSelection: this.changeSelectedRow.bind(this),
             });
  
-
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
+                e.component.selectRowsByIndexes( [0] );
+            }
+             
              e.component.endUpdate();
         };
 
@@ -3632,6 +3636,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        this.domain.partList = [];
+        this.domain.partList.push({
+            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+            "ulsn":     this.domain.tcSelectedRow.ulsn,
+            "ulRev":    this.domain.tcSelectedRow.ulRev,
+            "partDesc": this.domain.tcSelectedRow.partDescription
+        });
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.isScreenViewOnly && !this.configurationComplete && this.domain.tcSelectedRow.rstatus != 'D';
@@ -3639,9 +3650,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
         this.getTcLowerLevelList().then(() => {
             setTimeout(() => {
-                let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-                dataGrid.selectRowsByIndexes([ 0 ]);
-                let lowerLevelData = dataGrid.getSelectedRowsData()[0];
+                let lowerLevelData = this.domain.tcLowerLevelList.length != 0? this.domain.tcLowerLevelList[0] : null;
                 this.loadLowerLevelCommentAttachments(lowerLevelData);
             }, 100);
             this.initializeUILayout();
