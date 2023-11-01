@@ -62,7 +62,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
 
         this.subscribeToEventQueueService(this.domain, "DATA_DELETED_OR_REACTIVATED", (event) => {
             let payload: DeleteOrReactivateEventPayload = event.payload;
-            this.deleteOrReactivateSelectedRecord(payload.isReactivating);
+            this.deleteOrReactivateSelectedRecord();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
@@ -94,10 +94,10 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     }
             
 
-    deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
-        if(!isReactivating) {
-            this.headerButtonRowComponent.removeFromGrid();
-        }
+    deleteOrReactivateSelectedRecord(): void {
+        
+        this.headerButtonRowComponent.removeFromGrid();
+        
         this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
     }
 

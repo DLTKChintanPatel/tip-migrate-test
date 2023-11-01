@@ -55,7 +55,7 @@
                 <button id='mdManufacturingPlanButton11' class="btn btn-primary" title="{{vari[0].REACTIVATE}}"
                     [disabled]="!(userData.menuAccessMap.SFEfrmManufacturingPlan822 && userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E') || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
                     [hidden]="domain.hideReactiveBtn"
-                    (click)="deleteOrReactivateManufacturingPlan('A')">{{ vari[0].REACTIVATE }}</button>
+                    (click)="deleteOrReactivateManufacturingPlanButtonClicked('A')">{{ vari[0].REACTIVATE }}</button>
             </div>
         </div>
     </div>

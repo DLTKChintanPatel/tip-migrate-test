@@ -311,7 +311,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
                     this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                self.deleteOrReactivateManufacturingPlan('I');
+                                self.deleteOrReactivateManufacturingPlanButtonClicked('I');
                             }
                         });
                 } else {
@@ -322,6 +322,19 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
                 }
             });
         });
+    }
+
+    deleteOrReactivateManufacturingPlanButtonClicked(rStatus) {
+        if (rStatus === 'A') {
+            this.messageDialogBoxService.show(this.getVariMessage("REACTIVATE_CONFIRM_MANUFACTURING_PLAN"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => { 
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateManufacturingPlan(rStatus);
+                }
+            });
+        } else {
+            this.deleteOrReactivateManufacturingPlan(rStatus);
+        }
     }
 
     deleteOrReactivateManufacturingPlan(rStatus) {
