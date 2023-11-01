@@ -1504,6 +1504,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         let initConainerQtyValidation = this.validateInitContainerQty(this.initContainerQtyFromModal);
 
         if (initConainerQtyValidation.validation == true) {
+            this.record.remainingContainerQty = this.record.initialContainerQty;
             hideModal('#initContainerQtyModal');
             this.handleInventoryRecordChange();
             this.findStorageLocationOnBlur();

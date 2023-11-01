@@ -625,6 +625,20 @@
                         [(ngModel)]="record.parentInventoryItemNumber" style="width:80%">
             </div>
         </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vari[0].REMAINING_CONTAINER_QTY}}</label>
+            </div>
+            <div class="row">
+                <input id="remainingContainerQty" 
+                    [disabled]="true"
+                    (ngModelChange)="dataChanged()"
+                    onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                    class="form-control" type="number"
+                    [(ngModel)]="record.remainingContainerQty" validate-number 
+                    style="width:80%" name="none" autocomplete="off">
+            </div>
+        </div>
     </div>
 </div>
 <div class="container">

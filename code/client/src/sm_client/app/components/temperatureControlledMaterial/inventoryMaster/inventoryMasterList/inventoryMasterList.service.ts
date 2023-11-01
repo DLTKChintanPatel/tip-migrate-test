@@ -273,6 +273,11 @@ export class InventoryMasterListService {
                 "dataField": 'parentInventoryItemNumber',
                 "caption":   lang.PARENT_INVENTORY_ITEM_NUMBER
             },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingContainerQty',
+                "caption":   lang.REMAINING_CONTAINER_QTY
+            },
         ];
     }
 
@@ -314,7 +319,12 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'preReleaseNumber',
                 "caption":   lang.PRE_RELEASE_NUMBER
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingContainerQty',
+                "caption":   lang.REMAINING_CONTAINER_QTY
+            },
         ];
     }
 }
