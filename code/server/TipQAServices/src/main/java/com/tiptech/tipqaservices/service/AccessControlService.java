@@ -1346,10 +1346,6 @@ public class AccessControlService {
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
         if (!isNull(cmRecord)) {
             if(!isNullorEmpty(newAssignedTo)) {
-                CmPwadmin cmPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), docRecord.getBusinessUnit(), CmPwadmin.class);
-                if ("F".equals(cmPwAdmin.getAlwReassign())) {
-                    return;
-                }
                 List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
                 CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(session, cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
                 changeManagementService.prepareCmRecordForSaving(cmRecord, whoModified, currDbDate);
@@ -1375,10 +1371,6 @@ public class AccessControlService {
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
         if (!isNull(apqRecord)) {
             if(!isNullorEmpty(newAssignedTo)) {
-                ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), docRecord.getBusinessUnit(), ApqPwadmin.class);
-                if("F".equals(apqPwAdmin.getAlwReassign())) {
-                    return;
-                }
                 List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
                 ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(session, apqRecord.getApqType(), apqRecord.getTypeRev(), buList);
                 advProductQualityService.prepareApqRecordForSaving(apqRecord, whoModified, currDbDate);
@@ -1403,10 +1395,6 @@ public class AccessControlService {
         FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
         if (!isNull(fmeRecord)) {
             if(!isNullorEmpty(newAssignedTo)) {
-                FmePwadmin fmePwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), docRecord.getBusinessUnit(), FmePwadmin.class);
-                if("F".equals(fmePwAdmin.getAlwReassign())) {
-                    return;
-                }
                 List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
                 FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(session, fmeRecord.getFmeType(), fmeRecord.getTypeRev(), buList);
                 prepareFmeRecordForSaving(fmeRecord, whoModified, currDbDate);
@@ -1437,10 +1425,6 @@ public class AccessControlService {
         RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
         if (!isNull(rskRecord)) {
             if(!isNullorEmpty(newAssignedTo)) {
-                RskPwadmin rskPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), docRecord.getBusinessUnit(), RskPwadmin.class);
-                if("F".equals(rskPwAdmin.getAlwReassign())) {
-                    return;
-                }
                 List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
                 RskTypeHist typeHist = rskTypeDAO.getRskTypeHist(session, rskRecord.getRskType(), rskRecord.getTypeRev(), buList);
                 prepareRskRecordForSaving(rskRecord, whoModified, currDbDate);
