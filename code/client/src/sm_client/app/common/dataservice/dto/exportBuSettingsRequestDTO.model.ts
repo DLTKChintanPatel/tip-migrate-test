@@ -42,4 +42,5 @@ export interface ExportBuSettingsRequestDTO extends BaseRequestDTO {
     tmParamsList?: string[];
     includeUiConfig?: string;
     exportDataSegments?: string;
+    approvalGroupList?: string[];
 }

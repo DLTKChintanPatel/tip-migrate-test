@@ -220,6 +220,11 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
                     tmParamsList: [this.type]
                 };
                 break;
+            case "AC_APPR": 
+                dto = {
+                    approvalGroupList: [this.type]
+                };
+                break;
             default:
                 dto = {};
         }
