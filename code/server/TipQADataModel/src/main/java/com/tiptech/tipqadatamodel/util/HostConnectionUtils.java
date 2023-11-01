@@ -110,7 +110,7 @@ public final class HostConnectionUtils {
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-            dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";-
+            dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
             if (connectionUrl.toLowerCase().contains("ddhybrid")) {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
