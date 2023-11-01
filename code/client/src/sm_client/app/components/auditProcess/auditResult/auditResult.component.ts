@@ -1470,19 +1470,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         showModal('#warningMessAm');
                     }
                 } else {
-                    if (this.validateCritStatus()) {
+                    if (this.validateStatusAndScore()) {
                         this.continueComplete();
                     }
                 }
             } else {
-                if (this.validateCritStatus()) {
+                if (this.validateStatusAndScore()) {
                     this.continueComplete();
                 }
             }
         });
     }
 
-    validateCritStatus() {
+    validateStatusAndScore(): boolean {
+        return this.validateCritStatus() && this.validateScores();
+    }
+
+    validateCritStatus(): boolean {
         let isValid = true;
         if (this.auditCriteriaAndDetails.amType.statusRequired == 'T') {
             let offendingRecords = [];
@@ -1493,6 +1497,20 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 isValid = false;
             }
         }
+        return isValid;
+    }
+
+    validateScores(): boolean {
+        let isValid = true;
+        if(this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
+            let offendingRecords = this.auditCriteriaGridData.filter(row => !row.amResult.score || row.amResult.score == 0).map(row => row.amResult.critCode);
+            if (offendingRecords.length > 0) {
+                this.warningMessage = this.getVariMessage('PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
+                showModal('#warningMessAm');
+                isValid = false;
+            }
+        }
+
         return isValid;
     }
 

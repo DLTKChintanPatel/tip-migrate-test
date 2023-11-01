@@ -766,9 +766,9 @@ export class LoginIdCommonController extends BaseComponentController {
 
     triggerDisablePersonnelId() {
         if (this.domain.isCreatingNew) {
-            this.domain.disablePersonnelId = this.domain.personnelIdLocked || this.userData.businessUnitObj.activateTmPm != 'T';
+            this.domain.disablePersonnelId = this.domain.personnelIdLocked;
         } else if (!this.domain.showingInactiveRecords && this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
-            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? this.userData.businessUnitObj.activateTmPm != 'T' : true;
+            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? false : true;
         } else {
             this.domain.disablePersonnelId = true;
         }

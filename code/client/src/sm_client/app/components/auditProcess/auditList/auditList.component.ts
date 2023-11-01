@@ -71,7 +71,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             "queryType":    'AM',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     this.autoload
+            "autoLoad":     this.autoload,
+            "addCol":       this.domain.addCol
         };
 
         this.domain.isAuditReadOnly = true;

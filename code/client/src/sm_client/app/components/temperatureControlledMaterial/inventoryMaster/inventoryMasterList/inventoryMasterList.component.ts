@@ -352,7 +352,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.attachmentSettings.attachmentGrp = 0;
         this.allowRequalification();
         this.statusUpdateOnly = this.domain.pwAdmin.limitChangeInventoryStatusOnly == "T";
-        this.massUpdateType = this.requalificationEnabled ? "requalification" : "update";
+        this.massUpdateType = "update";
         this.allowShelfLifeExpEdit = this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
         this.newShelfLifeExpirationDate = null;
         this.newShelfLifeWipExpirationDate = null;
