@@ -2,10 +2,11 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: TIP
-       date: 10/09/2023
+       date: 10/11/2023
    versions: 10.17.1
-      issue: DB Compare mismatch issues
-       desc: 
+      issue: 2019372
+       desc: Add CA_SUPREC_POP_HEADER_AUDIT1 to CA_SUPREC_POP_HEADER_AUDIT table,
+			 Add LOG_DATE  , G_EXPORT_IMPORT_LOG_PK  columns to G_EXPORT_IMPORT_LOG001 index in G_EXPORT_IMPORT_LOG table.
 */
 
 DECLARE 
@@ -13,11 +14,13 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   object_not_exists EXCEPTION;
+  column_list_indexed EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   
 BEGIN
-  filename := 'o231009a';
+  filename := 'o231011f';
   res := update_begin_step(filename, '10.17.1');
   if res = 1 then
     Begin
@@ -30,26 +33,30 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	
+	  
+		--CA_SUPREC_POP_HEADER_AUDIT
+		
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX G_PROGRAM_CODE_REL_AUDIT_PK';
+		    Execute IMMEDIATE 'DROP INDEX "CA_SUPREC_POP_HEADER_AUDIT1"';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
 		END;
 
-
         BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_PROGRAM_CODE_REL_AUDIT_PK ON G_PROGRAM_CODE_REL_AUDIT (G_PROGRAM_CODE_REL_AUDIT_PK)';
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX "CA_SUPREC_POP_HEADER_AUDIT1" ON "CA_SUPREC_POP_HEADER_AUDIT" ("CASN", "CA_LETTER", "REVISION", "BUSINESS_UNIT")';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+		WHEN column_list_indexed THEN
+			NULL;
         END;
 	
      
+		--G_EXPORT_IMPORT_LOG
 	  
 		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX G_ITEM_MASTER_REL_SEGMENT_PK001';
+		    Execute IMMEDIATE 'DROP INDEX G_EXPORT_IMPORT_LOG001';
 		EXCEPTION
 		WHEN object_not_exists THEN
 			NULL;
@@ -57,15 +64,14 @@ BEGIN
 
 
         BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_ITEM_MASTER_REL_SEGMENT001 ON G_ITEM_MASTER_REL_SEGMENT (PART_NUMBER, BUSINESS_UNIT, ELEMENT_ID, ORIG_BUSINESS_UNIT)';
+            Execute IMMEDIATE 'CREATE INDEX G_EXPORT_IMPORT_LOG001 ON G_EXPORT_IMPORT_LOG ( BUSINESS_UNIT , LOG_DATE  , G_EXPORT_IMPORT_LOG_PK  )';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
+		WHEN column_list_indexed THEN
+			NULL;
         END;
 		
-		BEGIN
-			Execute IMMEDIATE 'ALTER TABLE G_BUSINESS_UNIT_EXT MODIFY ENABLE_EMAIL_AGENT DEFAULT "F"';
-		END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

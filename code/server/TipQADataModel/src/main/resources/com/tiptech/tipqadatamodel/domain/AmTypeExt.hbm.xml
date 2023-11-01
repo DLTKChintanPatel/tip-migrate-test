@@ -47,8 +47,8 @@
     <column name="NOTI_TEMPLT_ESCALATION" length="100" default="'DEFAULT AM NOTIFICATION TEMPLATE'"/>
 </property>
 
-<property name="useAmTypePassFailCodeRel" type="string" not-null="true">
-    <column name="USE_AM_TYPE_PASS_FAIL_CODE_REL" length="1" default="'F'"/>
+<property name="useAmTypePassFailCodeRel" type="string">
+    <column name="USE_AM_TYPE_PASS_FAIL_CODE_REL" length="1" default="'F'" not-null="true"/>
 </property>
 
 </class>

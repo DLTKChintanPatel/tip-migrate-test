@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -72,6 +73,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.dto.CaApprReportDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -566,10 +568,10 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(caFollowData);
 
         //CA Approval Data        
-        List<CaAppr> approvalRows = new ArrayList<>();
-        ProcessReportDTO approvalData = fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
+        List<CaApprReportDTO> approvalRows = new ArrayList<>();
+        fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
         if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalRows) || approvalRows.size() == 0)) {
-            CaAppr showBlankAppr = new CaAppr();
+            CaApprReportDTO showBlankAppr = new CaApprReportDTO();
             approvalRows.add(showBlankAppr);
         }
         for( CaAppr appr: approvalRows) {
@@ -585,7 +587,6 @@ public class CorrectiveActionReportService {
             appr.setDatetimeAppr(dateUtils.convertToBuTimeZone(appr.getDatetimeAppr(), buTimeZoneId));
         }
         JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
-        List<String> caApprovalAttachments = approvalData.getSectContent1().getAttachmentNames();
 
 
         //CA Closure Data        
@@ -700,8 +701,6 @@ public class CorrectiveActionReportService {
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
             parameters.put("caApprovalsDataSource", caApprovalDataSource);
-            parameters.put("caApprovalAttachments", caApprovalAttachments);
-            parameters.put( "caApprovalText", approvalData.getSectContent1().getDescriptionText());
         }
         //
         if ("T".equals(reportType.getShowFollowup())) {
@@ -1302,29 +1301,35 @@ public class CorrectiveActionReportService {
     }
 
 
-    private ProcessReportDTO fillApprovalData(Session session, List<CaAppr> response, Correct caRecord,
+    private void fillApprovalData(Session session, List<CaApprReportDTO> response, Correct caRecord,
                                               AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
-        response.addAll(correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit()));
 
-        ProcessReportDTO approvalData = new ProcessReportDTO();
-
-        ProcessRepSectDTO sect = new ProcessRepSectDTO();
-        approvalData.setSectContent1(sect);
-        List<LabelValuePairDTO> letterContent = new ArrayList<>();
-
-        sect.setContents(letterContent);
-        //
-        sect.setDescriptionText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
-                new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn()) ? 0 : caRecord.getApprovalMtsn()),
-                caRecord.getBusinessUnit(), false).getText()));
-        if (!isNull(caRecord.getAttachGrpAppr()) && (caRecord.getAttachGrpAppr() > 0)) {
-            List<String> list = reportService.getAttachmentList(session, attachMgr,
-                    new AttachmentRequestDTO("CA", "A", caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit()),
-                    request.isPrintRelatedAttachments());
-            sect.setAttachmentNames(list);
+        List<CaAppr> caApprovals = correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit());
+        List<CorrectHist> correctHists = correctiveActionDAO.getCorrectHistList(caRecord.getCasn(), caRecord.getBusinessUnit());
+        Map<String, Long> correctHistAttachGrpApprMap = new HashMap<>();
+        Map<String, Long> correctHistApprovalMtsnMap = new HashMap<>();
+        for(CorrectHist correctHist: correctHists) {
+            if(!correctHistAttachGrpApprMap.containsKey(correctHist.getCaRev())) {
+                correctHistAttachGrpApprMap.put(correctHist.getCaRev(), correctHist.getAttachGrpAppr());
+            }
+            if(!correctHistApprovalMtsnMap.containsKey(correctHist.getCaRev())) {
+                correctHistApprovalMtsnMap.put(correctHist.getCaRev(), correctHist.getApprovalMtsn());
+            }
         }
-
-        return approvalData;
+        for(CaAppr caApproval: caApprovals) {
+            CaApprReportDTO approvalReport = new CaApprReportDTO();
+            BeanUtils.copyProperties(caApproval, approvalReport);
+            Long approvalMtsn = correctHistApprovalMtsnMap.get(approvalReport.getRevision());
+            Long attachGrpAppr = correctHistAttachGrpApprMap.get(approvalReport.getRevision());
+            approvalReport.setCaApprovalText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
+                    new MemoRequestDTO("CA", "A", isNull(approvalMtsn ) ? 0 : approvalMtsn),
+                    caRecord.getBusinessUnit(), false).getText()));
+            List<String> list = reportService.getAttachmentList(session, attachMgr,
+                    new AttachmentRequestDTO("CA", "A", attachGrpAppr , caRecord.getBusinessUnit()),
+                    request.isPrintRelatedAttachments());
+            approvalReport.setCaApprovalAttachments(list);
+            response.add(approvalReport);
+        }
     }
 
     private List<CaAging> fillActionHistory(Session session, Correct caRecord) {
