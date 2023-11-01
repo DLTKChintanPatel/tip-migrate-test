@@ -16,6 +16,8 @@ import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree
 import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 
 @Component({
@@ -32,12 +34,14 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
 	caSupplierRecoveryGenericName: string;
 	caSupplierRecoveryGridConfig: TipGridConfig<any>;
     ca6mPopUpGridConfig: TipTreeListConfig<any>
+    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     identPopUps: popUpType[];
     dispPopUps: popUpType[];
     caCoPopUps: popUpType[];
     flwPopUps: popUpType[];
     vari: any;
     remarksAttachmentSettings: TipAttachmentSettings;
+    fiveWhyPopUpTitle: string;
 
     @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("standardTextHtmlEditor") summaryRemarksMemo: DxHtmlEditorComponent;
@@ -68,7 +72,11 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             {
                 "value": 78,
                 "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            }
+            },
+            {
+                "value": 82,
+                "label": this.vari[0].FIVE_WHY_POPUP
+            },
         ];
         this.caCoPopUps = [
             {
@@ -82,7 +90,11 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             {
                 "value": 78,
                 "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            }
+            },
+            {
+                "value": 82,
+                "label": this.vari[0].FIVE_WHY_POPUP
+            },
         ];
         this.flwPopUps = [
             {
@@ -133,7 +145,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         };
 	}
 
-    clickPreviewPopUp(typePopup) {
+    clickPreviewPopUp(typePopup, isRequired?) {
         if (typePopup != null && typePopup > 0) {
             if (typePopup == 81) {
                 setTimeout(() => {
@@ -144,6 +156,16 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                 setTimeout(() => {
                     showModal('#caSupplierRecoveryPopUpForm');
                 }, 0);
+            } else  if (typePopup === 82) {
+                this.popup5WhyComponent.loadComponent().then((element) => {
+                    let params = {
+                        screenIsViewOnly: true,
+                        isPreview:  true,
+                        isRequired: (isRequired === 'T') ? true : false,
+                    }
+                    this.fiveWhyPopUpTitle = "Popup Id 82 - CA 5 Why Popup";
+                    element.openPopup5Why(params);
+                 });
             }
         }
     }
