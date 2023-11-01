@@ -9,7 +9,7 @@ import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChClosureService } from "./chClosure.service";
-import { UIRouter } from "@uirouter/core";
+import { StateParams, UIRouter } from "@uirouter/core";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -76,6 +76,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     closureTextElement: TipQaUiElement;
     letterListGridContainer: string;
     validData: boolean;
+    stateParams: StateParams;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
@@ -142,7 +143,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.domain.defaultContacts = [];
         this.chLineItemOrig = {};
         this.userAcceptedAllWarnings = false;
-
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.setIsStatusViewOnly( false );
         this.loadData();
 
@@ -842,7 +843,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     changeState () {
         if ( this.chRecord.chStatus == 'CLS' ) {
-            super.navigateToPage( 'chclosure', {}, true );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chRecord.chStatus == 'CLS' && this.chTypeObject.typeClsPopup == 83) : false;
+            super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
                 this.uiRouter.stateService.go( 'app.sourceinspection.sourceresults' );
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
@@ -1065,6 +1067,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.isFirstLoad = true;
                 }
                 super.setHeaderInfo( this.chRecord );
+                let screenIsViewOnly = false;
                 if ( this.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
@@ -1072,25 +1075,31 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true
                                 || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
+                            screenIsViewOnly = true;
                         }
                     } else {
                         this.setScreenViewOnly();
+                        screenIsViewOnly = true;
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
                         if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH )
                                 || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
+                            screenIsViewOnly = true;
                         }
                     } else {
                         this.setScreenViewOnly();
+                        screenIsViewOnly = true;
                     }
                 } else {
                     this.setScreenViewOnly();
+                    screenIsViewOnly = true;
                 }
 
                 if (!this.canEditThisRecord(this.chRecord)) {
                     this.setScreenViewOnly();
+                    screenIsViewOnly = true;
                 }
 
                 if (this.chRecord && this.chRecord.chsn > 0) {
@@ -1101,6 +1110,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else if ( data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly();
+                                screenIsViewOnly = true;
                                 if (data.lockedBy != this.userData.loginId) {
                                     this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
                                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1108,6 +1118,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                             } else {
                                 this.subscribeRecordLockUpdate(this.chRecord);
                             }
+                        }
+                        if (this.stateParams.autoDisplayPopup83) {
+                            this.openPopup83(screenIsViewOnly, this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T') ? true : false, this.chLineItem.chLetter);
                         }
                     });
                 }

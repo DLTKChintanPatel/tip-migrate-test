@@ -225,13 +225,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+
     addedNewLine: boolean;
     moduleName: string;
     popup5WhyData: any;
-    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
-        this.popup5WhyComponent.componentSetter(element);
-    }
+
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
     @ViewChild('standardDispGrid') standardDispDataGrid: GridComponent;
@@ -2329,7 +2327,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             }
                             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && this.chTypeObject.typeCompPopup == 83) : false;
                             if ((this.addedNewLine || this.domain.firstLetterAdded) && isAutoDisplayPopup83) {
-                                this.openPopup83(false);
+                                this.openPopup83(false, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T') ? true : false, this.chProductComplaint.product.chLetter);
                                 this.domain.firstLetterAdded = false;
                             }
                             this.addedNewLine = false;
@@ -3147,7 +3145,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                         this.setScreenViewOnly();
                     } 
                     if (this.stateParams.autoDisplayPopup83) {
-                        this.openPopup83(isScreenViewOnly);
+                        this.openPopup83(isScreenViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T') ? true : false, this.chProductComplaint.product.chLetter);
                     }
                 }
                 this.enableDisableFields();
@@ -4198,20 +4196,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openTab(event: ValueChangedEvent, id: "product" | "complaint", specificTab: string, specificTabLinks: string): void {
         openTabFunction(event, id, specificTab, specificTabLinks);
-    }
-
-    openPopup83(isScreenViewOnly: boolean) {
-        this.popup5WhyComponent.loadComponent().then((element) => {
-            let params = {
-                screenIsViewOnly : isScreenViewOnly,
-                moduleSn : this.chRecord.chsn,
-                letter : this.chProductComplaint.product.chLetter,
-                record : this.chRecord,
-                isRequired : this.chTypeObject.frcCmpltCompPop === 'T'
-            };
-            this.fiveWhyPopUpTitle = "Popup Id 83 - CH 5 Why Popup";
-            element.openPopup5Why(params);
-         });
     }
 
     Ch5WhyPopupSaved(allTextFieldOf5WhyPopupPopulated) {

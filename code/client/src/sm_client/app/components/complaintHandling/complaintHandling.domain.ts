@@ -25,6 +25,7 @@ import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/link
 import { ShopFloorWorkOrderItem, ShopFloorOperationInfo } from "../shopFloorExecution/shopFloorExecution.types";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution/shopFloorExecution.domain";
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -155,6 +156,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     typeReportList: string[];
     sName: string;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     sfeWorkOrder: ShopFloorWorkOrderItem;
     sfeOperation: ShopFloorOperationInfo;
     sfeClockState: SfeClock;
