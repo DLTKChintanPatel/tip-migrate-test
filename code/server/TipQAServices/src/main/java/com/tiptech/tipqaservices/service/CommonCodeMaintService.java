@@ -8513,6 +8513,7 @@ public class CommonCodeMaintService {
                 PropertyHelper.copyProperties(ch5WhyPopup, response);
                 response.setModule5WhyPopupPk(ch5WhyPopup.getcH5WhyPopupPk());
                 response.setModulesn(ch5WhyPopup.getChsn());
+                response.setModuleType(request.getModuleName());
                 setMemoTextFor5WhyEditors(response);
             } else if ("CA".equals(request.getModuleName())) {
                 PropertyHelper.copyProperties(result, response);
@@ -8524,6 +8525,8 @@ public class CommonCodeMaintService {
                 letterFieldName = "ncLetter";
             }
         }
+        response.setLetter(request.getLetter());
+        response.setWhoModified(userInfo.getLoginId());
         return response;
     }
 
@@ -8537,6 +8540,8 @@ public class CommonCodeMaintService {
             ch5WhyPopup.setcH5WhyPopupPk(request.getModule5WhyPopupPk());
             ch5WhyPopup.setChsn(request.getModulesn());
             ch5WhyPopup.setChLetter(request.getLetter());
+            ch5WhyPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ch5WhyPopup.setRevision(request.getRevision() + 1);
             codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopup);
         } else if ("CA".equals(request.getModuleType())) {
 
