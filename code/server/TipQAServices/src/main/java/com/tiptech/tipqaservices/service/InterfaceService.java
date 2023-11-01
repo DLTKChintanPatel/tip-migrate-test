@@ -385,9 +385,9 @@ public class InterfaceService {
         HttpStatus statusCode = null;
         try {
             ResponseEntity<String> restResponse = restService.get(request.getTestUrl());
-            statusCode = restResponse.getStatusCode();
+            statusCode = (HttpStatus) restResponse.getStatusCode();
         } catch (HttpStatusCodeException ex) {
-            statusCode = ex.getStatusCode();
+            statusCode = (HttpStatus) ex.getStatusCode();
         }
         if(statusCode == HttpStatus.OK) {
             response.setMessage("Connection Success!");
@@ -421,10 +421,10 @@ public class InterfaceService {
                 ObjectMapper objectMapper = new ObjectMapper();
                 ObjectNode emptyJsonRequest = objectMapper.createObjectNode();
                 ResponseEntity<String> restResponse = restService.post("/", emptyJsonRequest.toString());
-                statusCode = restResponse.getStatusCode();
+                statusCode = (HttpStatus) restResponse.getStatusCode();
                 responseJson = objectMapper.readTree(restResponse.getBody());
             } catch (HttpStatusCodeException ex) {
-                statusCode = ex.getStatusCode();
+                statusCode = (HttpStatus) ex.getStatusCode();
             } catch (JsonParseException ex) {
                 //If we come here than it means authentication is successful but request is not valid and it is ok
             } catch (IOException ex) {

@@ -104,9 +104,9 @@
         java.lang.Class class$(java.lang.String, boolean);
     }
 
-    -dontwarn javax.ws.rs.Consumes
-    -dontwarn javax.ws.rs.Produces
-    -dontwarn javax.ws.rs.core.MediaType
+    -dontwarn jakarta.ws.rs.Consumes
+    -dontwarn jakarta.ws.rs.Produces
+    -dontwarn jakarta.ws.rs.core.MediaType
     -dontwarn com.tiptech.tipqaservices.interfaces.TipQaCommodity
     -dontwarn com.tiptech.tipqaservices.service.DeltekInterfaceRestService
     -dontwarn com.tiptech.tipqaservices.service.InterfaceRestService

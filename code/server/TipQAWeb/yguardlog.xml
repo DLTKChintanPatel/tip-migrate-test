@@ -31,10 +31,10 @@ to act on classes which have been obfuscated.
   Memory in use after class data structure built: 78541752 bytes
   Total memory available                        : 281018368 bytes
 -->
-<!-- WARNING: Unresolved external dependency: javax.ws.rs.Consumes not found! -->
-<!-- WARNING: Unresolved external dependency: javax.ws.rs.Produces not found! -->
-<!-- WARNING: Unresolved external dependency: javax.ws.rs.Produces not found! -->
-<!-- WARNING: Unresolved external dependency: javax.ws.rs.Consumes not found! -->
+<!-- WARNING: Unresolved external dependency: jakarta.ws.rs.Consumes not found! -->
+<!-- WARNING: Unresolved external dependency: jakarta.ws.rs.Produces not found! -->
+<!-- WARNING: Unresolved external dependency: jakarta.ws.rs.Produces not found! -->
+<!-- WARNING: Unresolved external dependency: jakarta.ws.rs.Consumes not found! -->
 <expose>
   <class name="com.tiptech.tipqaweb.aspect.LoggingAspect"/>
   <field class="com.tiptech.tipqaweb.aspect.LoggingAspect" name="userInfo"/>

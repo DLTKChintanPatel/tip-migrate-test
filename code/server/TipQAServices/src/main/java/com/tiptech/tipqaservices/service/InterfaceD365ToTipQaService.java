@@ -170,7 +170,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     private ArrayNode getHostRecords(D365RestService restService, String url, InterfaceAgentLogDTO logDTO) throws Exception {
         ResponseEntity<String> restResponse = restService.get(url);
-        HttpStatus responseStatus = restResponse.getStatusCode();
+        HttpStatus responseStatus = (HttpStatus) restResponse.getStatusCode();
         if (responseStatus != HttpStatus.OK) {
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not get host records : " + responseStatus.getReasonPhrase());

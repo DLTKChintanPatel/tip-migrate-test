@@ -15,7 +15,7 @@ import org.springframework.web.client.RestTemplate;
 import com.tiptech.tipqadatamodel.dao.D365ConnectionProperties;
 
 
-import javax.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.MediaType;
 import java.io.IOException;
 import java.net.URI;
 

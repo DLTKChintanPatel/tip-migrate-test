@@ -72,6 +72,8 @@ import java.util.concurrent.ExecutionException;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+import static org.springframework.security.web.context.HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY;
+
 import com.tiptech.tipqaweb.security.EncryptionPassPhraseGenerator;
 
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -288,9 +290,11 @@ public class LoginController {
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
+
                 HttpSession currentSession = request.getSession();
                 if(currentSession != null){
                     currentSession.setAttribute("passphrase", passphrase);
+                    currentSession.setAttribute(SPRING_SECURITY_CONTEXT_KEY, SecurityContextHolder.getContext());
 //                    currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
 //                    currentSession.setAttribute("userLogin", response.getLoginId());
                     response.setPassPhrase(passphrase);

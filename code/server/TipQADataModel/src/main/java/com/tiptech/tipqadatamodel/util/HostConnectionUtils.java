@@ -110,14 +110,14 @@ public final class HostConnectionUtils {
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-            dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
+            dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";-
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
             if (connectionUrl.toLowerCase().contains("ddhybrid")) {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
         }
-//        prop.setProperty("hibernate.dialect", dialect);
+        prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.password", password);

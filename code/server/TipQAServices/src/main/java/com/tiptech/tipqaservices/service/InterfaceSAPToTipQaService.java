@@ -432,7 +432,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private ArrayNode getHostRecords(InterfaceRestService restService, String url, InterfaceAgentLogDTO logDTO) throws Exception {
         ResponseEntity<String> restResponse = restService.get(url);
-        HttpStatus responseStatus = restResponse.getStatusCode();
+        HttpStatus responseStatus = (HttpStatus) restResponse.getStatusCode();
         if(responseStatus != HttpStatus.OK) {
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not get host records : " + responseStatus.getReasonPhrase());
