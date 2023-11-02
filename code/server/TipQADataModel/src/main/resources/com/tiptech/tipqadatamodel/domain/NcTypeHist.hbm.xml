@@ -1978,6 +1978,12 @@
             <column length="1" name="EDIT_REPORTABLE_ON_DISP_TAB"  default="'F'" />
         </property>
         <one-to-one name="ncTypeExtHist" cascade="save-update" />
+        <property name="validateAssignedToDueDateWd" type="string">
+            <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WD"  default="'F'" not-null="true"/>
+        </property>
+        <property name="validateAssignedToDueDateWcl" type="string">
+            <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WCL"  default="'F'" not-null="true"/>
+        </property>
     </class>
 
   <database-object>

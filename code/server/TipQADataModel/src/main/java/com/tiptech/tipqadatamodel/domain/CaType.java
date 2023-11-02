@@ -266,7 +266,9 @@ public class CaType  extends DomainBase {
     private String followUpDesc;
     private String followUpDescTable;
 
+    private String validateAssignedToDueDateWca;
 
+    private String validateAssignedToDueDateWfl;
 
     public CaType() {
     }
@@ -2417,6 +2419,21 @@ public class CaType  extends DomainBase {
         return type + '-' + businessUnit;
     }
 
+    public String getValidateAssignedToDueDateWca() {
+        return validateAssignedToDueDateWca;
+    }
+
+    public void setValidateAssignedToDueDateWca(String validateAssignedToDueDateWca) {
+        this.validateAssignedToDueDateWca = validateAssignedToDueDateWca;
+    }
+
+    public String getValidateAssignedToDueDateWfl() {
+        return validateAssignedToDueDateWfl;
+    }
+
+    public void setValidateAssignedToDueDateWfl(String validateAssignedToDueDateWfl) {
+        this.validateAssignedToDueDateWfl = validateAssignedToDueDateWfl;
+    }
 
     @Override
     public String toString() {

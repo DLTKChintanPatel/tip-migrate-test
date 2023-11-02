@@ -422,6 +422,10 @@ public class NcTypeExtDTO {
     private String commentText;
     private String ownerValidate;
 
+    private String validateAssignedToDueDateWd;
+
+    private String validateAssignedToDueDateWcl;
+
     
     public NcTypeExtDTO() {
     }
@@ -3627,4 +3631,21 @@ public class NcTypeExtDTO {
     public void setValidateResponsibleUser(String validateResponsibleUser) {
         this.validateResponsibleUser = validateResponsibleUser;
     }
+
+    public String getValidateAssignedToDueDateWd() {
+        return validateAssignedToDueDateWd;
+    }
+
+    public void setValidateAssignedToDueDateWd(String validateAssignedToDueDateWd) {
+        this.validateAssignedToDueDateWd = validateAssignedToDueDateWd;
+    }
+
+    public String getValidateAssignedToDueDateWcl() {
+        return validateAssignedToDueDateWcl;
+    }
+
+    public void setValidateAssignedToDueDateWcl(String validateAssignedToDueDateWcl) {
+        this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
+    }
+
 }
