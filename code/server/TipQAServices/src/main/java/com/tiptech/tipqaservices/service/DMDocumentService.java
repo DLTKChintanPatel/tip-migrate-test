@@ -2012,7 +2012,7 @@ public class DMDocumentService {
                 //validate WE process
                 String validateWe = dmWeValidation(req, dmDocument, dmType);
                 if(!isNullorEmpty(validateWe) &&
-                        !(validateWe.equals("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") && req.getReqLevel() > 0)) {
+                        !("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN".equals(validateWe) && req.getReqLevel() > 0)) {
                     response.setMessage(validateWe);
                     return response;
                 }
@@ -3914,17 +3914,17 @@ public class DMDocumentService {
         switch (req.getDmStatus()) {
             case "WE" -> {
                 String validateWe = dmWeValidation(req, dmDocument, dmType);
-                if (!isNullorEmpty(validateWe) && validateWe.equals("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN")) {
+                if ("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN".equals(validateWe)) {
                     dmSnListToAcknowledge.add(dmDocument.getDmsn());
                 }
             }
             case "WR" -> {
                 List<DmChildDocsResponseDTO> validateWr = dmWrValidation(req, dmDocument);
-                if ((isNull(validateWr) || validateWr.isEmpty()) &&
-                        isNullorEmpty(req.getUseSystemCalculatedDate()) &&  !isNull(dmDocument.getDocReviewDate()) &&
-                        !isNull(dmType.getReqReviewScheduled()) && "T".equals(dmType.getReqReviewScheduled()) &&
-                        !isNullorEmpty(dmType.getFrequencyType()) && !isNull(dmType.getFrequencyNumber()) &&
-                        !isNull(dmType.getAlwEditPeriodicReview()) && "M".equals(dmType.getAlwEditPeriodicReview())) {
+                boolean childDocsReadyToRelease = (isNull(validateWr) || validateWr.isEmpty());
+                boolean softWarnWhenDocReviewed = (!isNullorEmpty(dmType.getFrequencyType()) && !isNull(dmType.getFrequencyNumber()) &&
+                        "T".equals(dmType.getReqReviewScheduled()) && "M".equals(dmType.getAlwEditPeriodicReview()) &&
+                        isNullorEmpty(req.getUseSystemCalculatedDate()) && !isNull(dmDocument.getDocReviewDate()));
+                if (childDocsReadyToRelease && softWarnWhenDocReviewed) {
                     dmSnListToAcknowledge.add(dmDocument.getDmsn());
                 }
             }
@@ -3933,7 +3933,7 @@ public class DMDocumentService {
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                 dmDocument.getBusinessUnit());
         for (DmChildDocsResponseDTO child : childDocs) {
-            if (child.getOwnedByParent().equals("T") && child.getChildDmStatus().equals(req.getDmStatus())) {
+            if ("T".equals(child.getOwnedByParent()) && child.getChildDmStatus().equals(req.getDmStatus())) {
                 DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(),
                         child.getChildDmsn(), child.getChildDmStatus());
                 List<Long> tempResponse = getDmSnListToAcknowledge(tempRequest);
