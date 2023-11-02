@@ -17,6 +17,7 @@ import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.glassfish.jaxb.core.marshaller.CharacterEscapeHandler;
 
 public final class TipUtils {
     
@@ -175,6 +176,14 @@ public final class TipUtils {
     public static Long convertStringToLong(String str) {
         try {
             return Long.parseLong(str);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public static String convertCharacterToString(Character c) {
+        try {
+            return String.valueOf(c);
         } catch (Exception e) {
             return null;
         }
