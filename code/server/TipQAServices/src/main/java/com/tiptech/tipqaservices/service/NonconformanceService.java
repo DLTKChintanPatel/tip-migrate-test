@@ -9250,7 +9250,7 @@ public class NonconformanceService {
         if (ncRec.getWorkOrder() != null) {
             GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(ncRec.getWorkOrder(), ncRec.getBusinessUnit());
             if (gWorkOrders != null) {
-                GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ncRec.getWorkOrder(), ncRec.getOperationCode(), Long.toString(ncRec.getStepOrder()), Long.toString(ncRec.getStepOrderSub()), ncRec.getBusinessUnit(), "");
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ncRec.getWorkOrder(), ncRec.getOperationCode(), (ncRec.getStepOrder() != null) ? (Long.toString(ncRec.getStepOrder())) : "0", (ncRec.getStepOrderSub() != null) ? (Long.toString(ncRec.getStepOrderSub())) : "0", ncRec.getBusinessUnit(), "");
                 if (gWorkOrderOperationSteps != null) {
                     if ("T".equals(ncRec.getNcSerials())) {
                         Long ncrQtyToDelete = 0L;

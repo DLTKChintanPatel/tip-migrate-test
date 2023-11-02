@@ -65,6 +65,13 @@
   </database-object>
 
   <database-object>
+      <create>
+          CREATE UNIQUE INDEX "G_WO_OP_STEP_SERIAL_REL_PK" ON "G_WO_OP_STEP_SERIAL_REL" ("G_WO_OP_STEP_SERIAL_REL_PK")
+      </create>
+      <drop></drop>
+  </database-object>
+
+  <database-object>
     <create>
         CREATE UNIQUE INDEX "G_WO_OP_STEP_SERIAL_REL001" ON "G_WO_OP_STEP_SERIAL_REL" ("OP_MIN_STEP_SN", "G_SERIAL_ASSIGN_PK", "BUSINESS_UNIT")
     </create>

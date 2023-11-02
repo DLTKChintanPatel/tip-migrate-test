@@ -579,8 +579,9 @@ public class DMDocumentService {
         DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
         if ( dMChildDocs != null ) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -701,8 +702,9 @@ public class DMDocumentService {
         DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
         if ( dMChildDocs != null ) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);

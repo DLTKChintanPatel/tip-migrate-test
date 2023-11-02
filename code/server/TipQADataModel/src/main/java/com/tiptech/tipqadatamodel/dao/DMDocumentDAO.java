@@ -1501,7 +1501,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
     }
 
-    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, boolean showAllDocs ) {
+    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, boolean showAllDocs, List<String> businessUnitList ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT C.DMSN, \n" );
@@ -1554,7 +1554,7 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ),\n");
         sb.append( "DM_TYPE  T \n" );
         sb.append( "WHERE  T.DM_TYPE_CODE = D.DM_TYPE_CODE \n" );
-        sb.append( "AND T.BUSINESS_UNIT = D.BUSINESS_UNIT \n" );
+        sb.append( "AND T.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n" );
         sb.append( "AND D.REVISION = \n" );
         sb.append( "(SELECT MAX (REVISION) \n" );
         sb.append( "FROM DM_DOCUMENT_HIST x \n" );
@@ -1590,6 +1590,7 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "LOGIN_ID", loginId );
         query.setParameter( "DMSN", dmsn );
+        query.setParameter( "BUSINESS_UNIT_LIST", businessUnitList );
 
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
@@ -3206,8 +3207,7 @@ public class DMDocumentDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("dmsn"), dmsn));
 
         criteria.select(root).orderBy(
-                builder.desc(root.get("docRev")),
-                builder.asc(root.get("asmntOrder"))
+                builder.desc(root.get("dmApprPk"))
         );
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
