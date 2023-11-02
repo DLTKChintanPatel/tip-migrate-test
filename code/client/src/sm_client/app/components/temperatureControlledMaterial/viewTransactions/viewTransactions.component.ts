@@ -34,47 +34,6 @@ export class ViewTransactionsComponent extends ViewTransactionsCommonController 
         super.onDestroy();
     }
 
-    prevRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
-        }
-    }
-
-    nextRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.viewTransactionsListGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
-        }
-    }
-
-    firstRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
-        }
-    }
-
-    lastRecord() {
-        if (this.domain.viewTransactionsListGridData && this.domain.viewTransactionsListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.viewTransactionsListGridData.length - 1;
-            this.setRecord(this.domain.viewTransactionsListGridDataResult[this.domain.currentRecordIndex]);
-        }
-    }
-
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.dispatchEvent("RECORD_CHANGED");
-    }
-
-    allowPrev () {
-        return ( this.domain.viewTransactionsListGridData && this.domain.currentRecordIndex > 0 ) ? true : false;
-    }
-
-    allowNext () {
-        return ( this.domain.viewTransactionsListGridData && this.domain.currentRecordIndex < ( this.domain.viewTransactionsListGridData.length - 1 ) ) ? true : false;
-    }
-
     printMaterialLabel() {
         if (this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             return;

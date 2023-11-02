@@ -42,6 +42,8 @@ export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,
     isBUOracleERPIntegrated: boolean;
     workInstructions: any;
     businessUnit: string;
+    fracasIdentifierList: string[];
+    gWarehouseList: string[];
     
     constructor() {
         super();

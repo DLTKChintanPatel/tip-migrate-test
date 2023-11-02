@@ -8,5 +8,7 @@ export const sfeTestInspectNcCreateState: Ng2StateDeclaration = {
   params: {
     "accessType": null,
     "data": null ,
+    "ncNumber": null,
+    "ncsn": null,
   },
 };
