@@ -75,7 +75,7 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append(tableName).append(".OUT_ALTERNATE_GT_LOC_CONTACT");
         if(includeLocation) {
             sql.append(", \n");
-            sql.append("GT_MASTER.LOCATION");
+            sql.append("NULL"); //for non-Employee transaction screens, the location code should be blank
         }
     }
     
