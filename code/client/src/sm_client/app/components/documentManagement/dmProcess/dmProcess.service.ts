@@ -24,6 +24,7 @@ import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestD
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { Observable } from "rxjs";
 import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
+import { DmDocumentNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentNextStatusResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -56,7 +57,7 @@ export class DmProcessService {
         return this.angularDataService.linkDmAttachmentToRi(request).pipe(map(result => result.body));
     }
 
-    documentProcessToNextStatus(request: DmDocumentRequestDTO) {
+    documentProcessToNextStatus(request: DmDocumentRequestDTO): Observable<DmDocumentNextStatusResponseDTO> {
         return this.angularDataService.documentProcessToNextStatus(request).pipe(map(result => result.body));
     }
 
