@@ -240,6 +240,10 @@ public class CaTypeHist  extends DomainBase {
      private String calcWflDueWithDefFlwDays;
      private String subtierSupplierValidate;
 
+    private String validateAssignedToDueDateWca;
+
+    private String validateAssignedToDueDateWfl;
+
      private CaTypeExtHist caTypeExt;
 
     public CaTypeHist() {
@@ -2217,6 +2221,22 @@ public class CaTypeHist  extends DomainBase {
 
     public void setCaTypeExt(CaTypeExtHist caTypeExt) {
         this.caTypeExt = caTypeExt;
+    }
+
+    public String getValidateAssignedToDueDateWca() {
+        return validateAssignedToDueDateWca;
+    }
+
+    public void setValidateAssignedToDueDateWca(String validateAssignedToDueDateWca) {
+        this.validateAssignedToDueDateWca = validateAssignedToDueDateWca;
+    }
+
+    public String getValidateAssignedToDueDateWfl() {
+        return validateAssignedToDueDateWfl;
+    }
+
+    public void setValidateAssignedToDueDateWfl(String validateAssignedToDueDateWfl) {
+        this.validateAssignedToDueDateWfl = validateAssignedToDueDateWfl;
     }
 
     @Override

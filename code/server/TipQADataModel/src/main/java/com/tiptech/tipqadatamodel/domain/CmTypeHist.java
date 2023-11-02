@@ -113,6 +113,7 @@ public class CmTypeHist extends DomainBase {
     private String ownerValidate;
     private String forceChangeDisposition;
 
+    private String validateAssignedToDueDateWp;
 
     public CmTypeHist() {
     }
@@ -811,5 +812,13 @@ public class CmTypeHist extends DomainBase {
 
     public void setForceChangeDisposition(String forceChangeDisposition) {
         this.forceChangeDisposition = forceChangeDisposition;
+    }
+
+    public String getValidateAssignedToDueDateWp() {
+        return validateAssignedToDueDateWp;
+    }
+
+    public void setValidateAssignedToDueDateWp(String validateAssignedToDueDateWp) {
+        this.validateAssignedToDueDateWp = validateAssignedToDueDateWp;
     }
 }
