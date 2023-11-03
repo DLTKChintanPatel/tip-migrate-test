@@ -830,7 +830,7 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    handleValidationErrors(message: string): void {
+    handleValidationErrors(message: string, validationFailed?: boolean): void  {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
@@ -848,6 +848,9 @@ export class DmProcessCommonController extends BaseComponentController {
             let validData = true;
             let str = "";
             let errorMsg = "";
+            if(validationFailed){
+                errorMsg = this.vari[0].DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
+            }
             for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
@@ -857,9 +860,13 @@ export class DmProcessCommonController extends BaseComponentController {
                     } else {
                         label = this.getDisplayLabel(errors[i].fieldName);
                     }
-
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                    if(validationFailed){
+                        errorMsg += this.vari[0][label] + '\n';
+                    }else{
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                    }
+                    
                     this.focusId = errors[i].fieldName;
                     // if (this.focusId == "") {
                     //     this.focusId = errors[i].fieldName;
