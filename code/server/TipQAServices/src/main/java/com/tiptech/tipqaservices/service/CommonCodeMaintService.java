@@ -8651,13 +8651,28 @@ public class CommonCodeMaintService {
         String letterFieldName = "";
         Class className = Correct.class;
         if ("CH".equals(request.getModuleName())) {
+            if(request.getFromAuditTrail()) {
+                className = CH5WhyPopupAudit.class;
+            } else {
+                className = CH5WhyPopup.class;
+            }
             snFieldName = "chsn";
             letterFieldName = "chLetter";
-            className = CH5WhyPopupAudit.class;
+
         } else if ("CA".equals(request.getModuleName())) {
+            if(request.getFromAuditTrail()) {
+               // className = NC5WhyPopupAudit.class;
+            } else {
+                className = NC5WhyPopup.class;
+            }
             snFieldName = "casn";
             letterFieldName = "caLetter";
         } else if ("NC".equals(request.getModuleName())) {
+            if(request.getFromAuditTrail()) {
+                // className = NC5WhyPopupAudit.class;
+            } else {
+                className = CA5WhyPopup.class;
+            }
             snFieldName = "ncsn";
             letterFieldName = "ncLetter";
         }
@@ -8666,33 +8681,93 @@ public class CommonCodeMaintService {
         List<Common5WhyPopupResponseDTO> responseList = new ArrayList<>();
         if (resultList.size() > 0) {
             if ("CH".equals(request.getModuleName())) {
+                if(request.getFromAuditTrail()) {
+                    for (Object result : resultList) {
+                        Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+                        Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
+                        CH5WhyPopupAudit ch5WhyPopupAudit = (CH5WhyPopupAudit) result;
+                        PropertyHelper.copyProperties(ch5WhyPopupAudit, popUpresponse);
+                        popUpresponse.setModule5WhyPopupPk(ch5WhyPopupAudit.getcH5WhyPopupPk());
+                        popUpresponse.setModulesn(ch5WhyPopupAudit.getChsn());
+                        popUpresponse.setModuleType(request.getModuleName());
+                        setMemoTextFor5WhyEditors(popUpresponse);
+                        PropertyHelper.copyProperties(popUpresponse, temp);
+                        responseList.add(temp);
+                    }
+                } else {
+                    for (Object result : resultList) {
+                        Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+                        Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
+                        CH5WhyPopup ch5WhyPopup = (CH5WhyPopup) result;
+                        PropertyHelper.copyProperties(ch5WhyPopup, popUpresponse);
+                        popUpresponse.setModule5WhyPopupPk(ch5WhyPopup.getcH5WhyPopupPk());
+                        popUpresponse.setModulesn(ch5WhyPopup.getChsn());
+                        popUpresponse.setModuleType(request.getModuleName());
+                        setMemoTextFor5WhyEditors(popUpresponse);
+                        PropertyHelper.copyProperties(popUpresponse, temp);
+                        responseList.add(temp);
+                    }
+                }
+            }
+            } else if ("NC".equals(request.getModuleName())) {
+                if(request.getFromAuditTrail()) {
+//                    for (Object result : resultList) {
+//                        Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+//                        Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
+//                        NC5WhyPopupAudit nc5WhyPopupAudit = (NC5WhyPopupAudit) result;
+//                        PropertyHelper.copyProperties(nc5WhyPopupAudit, popUpresponse);
+//                        popUpresponse.setModule5WhyPopupPk(nc5WhyPopupAudit.getcH5WhyPopupPk());
+//                        popUpresponse.setModulesn(nc5WhyPopupAudit.getChsn());
+//                        popUpresponse.setModuleType(request.getModuleName());
+//                        setMemoTextFor5WhyEditors(popUpresponse);
+//                        PropertyHelper.copyProperties(popUpresponse, temp);
+//                        responseList.add(temp);
+//                    }
+                } else {
+                    for (Object result : resultList) {
+                        Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+                        Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
+                        NC5WhyPopup nc5WhyPopup = (NC5WhyPopup) result;
+                        PropertyHelper.copyProperties(nc5WhyPopup, popUpresponse);
+                        popUpresponse.setModule5WhyPopupPk(nc5WhyPopup.getNc5WhyPopupPk());
+                        popUpresponse.setModulesn(nc5WhyPopup.getNcsn());
+                        popUpresponse.setModuleType(request.getModuleName());
+                        setMemoTextFor5WhyEditors(popUpresponse);
+                        PropertyHelper.copyProperties(popUpresponse, temp);
+                        responseList.add(temp);
+                    }
+                }
+            } else if ("CA".equals(request.getModuleName())) {
+            if(request.getFromAuditTrail()) {
+//                for (Object result : resultList) {
+//                    Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+//                    Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
+//                    CH5WhyPopupAudit ch5WhyPopupAudit = (CH5WhyPopupAudit) result;
+//                    PropertyHelper.copyProperties(ch5WhyPopupAudit, popUpresponse);
+//                    popUpresponse.setModule5WhyPopupPk(ch5WhyPopupAudit.getcH5WhyPopupPk());
+//                    popUpresponse.setModulesn(ch5WhyPopupAudit.getChsn());
+//                    popUpresponse.setModuleType(request.getModuleName());
+//                    setMemoTextFor5WhyEditors(popUpresponse);
+//                    PropertyHelper.copyProperties(popUpresponse, temp);
+//                    responseList.add(temp);
+//                }
+            } else {
                 for (Object result : resultList) {
                     Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
                     Common5WhyPopupResponseDTO popUpresponse = new Common5WhyPopupResponseDTO();
-                    CH5WhyPopupAudit ch5WhyPopupAudit = (CH5WhyPopupAudit) result;
-                    PropertyHelper.copyProperties(ch5WhyPopupAudit, popUpresponse);
-                    popUpresponse.setModule5WhyPopupPk(ch5WhyPopupAudit.getcH5WhyPopupPk());
-                    popUpresponse.setModulesn(ch5WhyPopupAudit.getChsn());
+                    CA5WhyPopup ca5WhyPopup = (CA5WhyPopup) result;
+                    PropertyHelper.copyProperties(ca5WhyPopup, popUpresponse);
+                    popUpresponse.setModule5WhyPopupPk(ca5WhyPopup.getCa5WhyPopupPk());
+                    popUpresponse.setModulesn(ca5WhyPopup.getCasn());
                     popUpresponse.setModuleType(request.getModuleName());
                     setMemoTextFor5WhyEditors(popUpresponse);
                     PropertyHelper.copyProperties(popUpresponse, temp);
-
                     responseList.add(temp);
                 }
             }
-//            } else if ("CA".equals(request.getModuleName())) {
-//                PropertyHelper.copyProperties(result, response);
-//                snFieldName = "casn";
-//                letterFieldName = "caLetter";
-//            } else if ("NC".equals(request.getModuleName())) {
-//                PropertyHelper.copyProperties(result, response);
-//                snFieldName = "ncsn";
-//                letterFieldName = "ncLetter";
-//            }
+            }
 
-            response.setWhyPopUPList(responseList);
-
-        }
+        response.setWhyPopUPList(responseList);
         return response;
     }
 }

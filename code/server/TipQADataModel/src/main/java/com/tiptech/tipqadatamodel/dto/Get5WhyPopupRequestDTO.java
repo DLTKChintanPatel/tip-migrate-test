@@ -4,6 +4,7 @@ public class Get5WhyPopupRequestDTO extends BaseRequestDTO {
     private String letter;
     private long modulesn;
     private String moduleName;
+    private Boolean fromAuditTrail;
 
     public String getLetter() {
         return letter;
@@ -27,5 +28,13 @@ public class Get5WhyPopupRequestDTO extends BaseRequestDTO {
 
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
+    }
+
+    public Boolean getFromAuditTrail() {
+        return fromAuditTrail;
+    }
+
+    public void setFromAuditTrail(Boolean fromAuditTrail) {
+        this.fromAuditTrail = fromAuditTrail;
     }
 }
