@@ -190,7 +190,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                 selectedRows.forEach(gworkCenterCode => {
                     let exist: boolean = this.relationGridData.some(rel => rel.workCenter == gworkCenterCode.workCenter);
                     if (exist) {
-                        this.duplicateWorkCenterList.push(gworkCenterCode.workCenter)
+                        this.duplicateWorkCenterList.push(gworkCenterCode.workCenter);
                     } else {
                         let newRelation: GLocationWorkCenterRel = {
                             "locateCode":       this.domain.currentSelectedRecord.locateCode,
@@ -245,6 +245,9 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                     this.relationGridData = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
+                }
+                if (this.selectedRelationIndex > -1 && this.selectedRelationIndex < this.relationGridData.length) {
+                    this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
                 }
             }
         });

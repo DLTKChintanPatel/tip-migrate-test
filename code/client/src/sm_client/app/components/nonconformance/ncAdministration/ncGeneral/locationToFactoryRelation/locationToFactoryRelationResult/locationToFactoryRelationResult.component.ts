@@ -190,7 +190,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                 selectedRows.forEach(gfactoryCode => {
                     let exist: boolean = this.relationGridData.some(rel => rel.factoryCode == gfactoryCode.factoryCode);
                     if (exist) {
-                        this.duplicateFactoryList.push(gfactoryCode.factoryCode)
+                        this.duplicateFactoryList.push(gfactoryCode.factoryCode);
                     } else {
                         let newRelation: GLocationFactoryRel = {
                             "locateCode":       this.domain.currentSelectedRecord.locateCode,
@@ -226,10 +226,20 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } 
-            if (isNullOrEmptyString(data.message) || data.message == "LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE") {
+            } else {
                 if (lodash.size(data.duplicateFactoryList)) {
                     this.duplicateFactoryList = this.duplicateFactoryList.concat(data.duplicateFactoryList);
+                }
+                let promise: Promise<string> = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (lodash.size(data.factoryListNotSharingModule)) {
+                    let message: string = "";
+                    if (this.insertMultiple) {
+                        message = this.getVariMessage("ONE_OR_MORE_FACTORY_CODES_DO_NOT_SHARE_MODULE_WITH_LOCATION_CODE");
+                        message = message.replace("%1%", data.factoryListNotSharingModule.join(", "));
+                    } else {
+                        message = "LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE";
+                    }
+                    promise = this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (lodash.size(this.duplicateFactoryList)) {
                     let message: string = "";
@@ -240,12 +250,15 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                     } else {
                         message = "DUPLICATE_LOCATION_FACTORY_REL_EXIST";
                     }
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    promise.then(res => this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK));
                     this.duplicateFactoryList = [];
                 } else {
                     this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
+                }
+                if (this.selectedRelationIndex > -1 && this.selectedRelationIndex < this.relationGridData.length) {
+                    this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
                 }
             }
         });
