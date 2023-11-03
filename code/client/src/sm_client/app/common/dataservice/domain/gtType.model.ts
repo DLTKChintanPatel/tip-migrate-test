@@ -34,6 +34,7 @@ export interface GtType  extends BaseInterface {
      lockCalDueMaint?: string;
      lockCalDueRslt?: string;
      lockNextCalDate?: string;
+     lockWarehouse?: string;
      calStdValidate?: string;
      issuedToValidate?: string;
      reqResultText?: string;
@@ -115,6 +116,7 @@ export interface GtType  extends BaseInterface {
      ccSecondaryLocationContact?: string;
      ccAlternateLocationContact?: string;
      manageCalibByStatus?: string;
+     warehouseValidate?: string;
     
    // one-to-one
      gtTypeExt?: GtTypeExt;
