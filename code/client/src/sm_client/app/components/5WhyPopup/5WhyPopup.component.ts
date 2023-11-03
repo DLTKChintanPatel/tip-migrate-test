@@ -11,6 +11,8 @@ import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostI
 import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopupRequestDTO.model';
 import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
 import { isNullOrEmpty } from '../../utils/objectUtils';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { AuditTrailComponent } from '../complaintHandling/chAdministration/chModuleSetup/chType/chAuditTrail/auditTrail.component';
 
 @Component({
     selector: 'tip-5why-popup',
@@ -38,6 +40,10 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @ViewChild('5WhyHTMLEditor4') fiveWhyHTMLEditor4: DxHtmlEditorComponent;
     @ViewChild('5WhyHTMLEditor5') fiveWhyHTMLEditor5: DxHtmlEditorComponent;
     @ViewChild('5WhyRootCauseHTMLEditor') fiveWhyRootCauseHTMLEditor: DxHtmlEditorComponent; 
+    auditTrailModal = new LazyLoadedChildHelper<AuditTrailComponent>();
+    @ViewChild(AuditTrailComponent) set fiveWhyPopUpInit(element: AuditTrailComponent) {
+        this.auditTrailModal.componentSetter(element);
+    }
     caRecord: any;
     caLineItem: any;
     ca6mPopupCodes: any;
@@ -149,7 +155,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.popup5WhyData = data;
+                this.popup5WhyData = data.whyPopUPList[0];
             }
         });
     }
@@ -276,5 +282,18 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
         this.popup5WhyData.fiveWhyText3Revised = false;
         this.popup5WhyData.fiveWhyText4Revised = false;
         this.popup5WhyData.fiveWhyText5Revised = false;
+    }
+
+    clickAudit() {
+        let params: any = {
+            "modulesn":         this.moduleSn,
+            "businessUnit":  this.record?.businessUnit, 
+            "letter": this.letter,
+            "moduleName": this.moduleType,
+            "isPreview" : this.isPreview,
+        };
+        this.auditTrailModal.loadComponent().then((element) => {
+            element.showAuditTrail(params);
+        });
     }
 }
