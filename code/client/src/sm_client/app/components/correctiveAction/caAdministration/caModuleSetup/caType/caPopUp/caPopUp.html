@@ -1,5 +1,13 @@
 <!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-offset-7 col-md-2">
+            <label (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:0')" >{{ vari[0].MUST_COMPLETE }}</label>
+        </div>
+        <div class="col-md-2">
+            <label (focus)="helpModalListener(vari[0].AUTO_DISPLAY, 'Automatically_display_popup', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:1')" >{{ vari[0].AUTO_DISPLAY }}</label>
+        </div>
+    </div>
     <div class="row">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
@@ -31,13 +39,10 @@
                             (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeDisPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
-                        <label>
-                            {{vari[0].MUST_COMPLETE}}
-                            <input id='caPopUp1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
-                                [(ngModel)]="domain.currentSelectedRecord.frcCmpltDisPopValue"
-                                (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')">
-                        </label>
+                        <input id='caPopUp1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.frcCmpltDisPopValue"
+                            (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -58,13 +63,10 @@
                             (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeCaPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
-                        <label>
-                            {{vari[0].MUST_COMPLETE}}
-                            <input id='caPopUp2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
-                                [(ngModel)]="domain.currentSelectedRecord.frcCmpltCaPopValue"
-                                (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')">
-                        </label>
+                        <input id='caPopUp2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.frcCmpltCaPopValue"
+                            (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -85,12 +87,9 @@
                             (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeFlwPopup)">{{vari[0].PREVIEW}}</button>
                     </div>
                     <div class="col-md-4" style="text-align: left">
-                        <label>
-                            {{vari[0].MUST_COMPLETE}}
-                            <input id='caPopUp3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"
-                                (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.frcCmpltFlwPopValue"
-                                (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:6')">
-                        </label>
+                        <input id='caPopUp3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.frcCmpltFlwPopValue"
+                            (focus)="helpModalListener(vari[0].MUST_COMPLETE, 'Must_Complete', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:6')">
                     </div>
                 </div>
             </fieldset>
@@ -392,3 +391,5 @@
         </div>
     </div>
 </div>
+
+<tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="popup5WhyComponent.componentLoaded"></tip-5why-popup>
