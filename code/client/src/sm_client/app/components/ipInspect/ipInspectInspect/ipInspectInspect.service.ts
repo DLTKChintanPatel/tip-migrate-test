@@ -135,7 +135,6 @@ export  class IpInspectInspectService {
             "critType":            currentCriteriaRow.critType,
             "critSn":              currentCriteriaRow.critSN,
             "loginid":             loginId,
-            "dateUsed":            new Date('0'),
             "businessUnit":        businessUnit,
             "revision":            1,
             "reasonModified":      "I",
