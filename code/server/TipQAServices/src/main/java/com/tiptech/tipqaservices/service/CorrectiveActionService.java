@@ -45,63 +45,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AmRecord;
-import com.tiptech.tipqadatamodel.domain.AmResult;
-import com.tiptech.tipqadatamodel.domain.AmType;
-import com.tiptech.tipqadatamodel.domain.Ca6MPopup;
-import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
-import com.tiptech.tipqadatamodel.domain.CaAging;
-import com.tiptech.tipqadatamodel.domain.CaAppr;
-import com.tiptech.tipqadatamodel.domain.CaApprovals;
-import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
-import com.tiptech.tipqadatamodel.domain.CaCategory;
-import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
-import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
-import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
-import com.tiptech.tipqadatamodel.domain.CaPwadmin;
-import com.tiptech.tipqadatamodel.domain.CaStdLines;
-import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetail;
-import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
-import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
-import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.CaType;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
-import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
-import com.tiptech.tipqadatamodel.domain.CalineCaCo;
-import com.tiptech.tipqadatamodel.domain.CalineCls;
-import com.tiptech.tipqadatamodel.domain.CalineD;
-import com.tiptech.tipqadatamodel.domain.ChIdentification;
-import com.tiptech.tipqadatamodel.domain.ChProduct;
-import com.tiptech.tipqadatamodel.domain.CmRecord;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.FmeRecord;
-import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GCaCode;
-import com.tiptech.tipqadatamodel.domain.GCategory;
-import com.tiptech.tipqadatamodel.domain.GCauseCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GPartCriticality;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RskRecord;
-import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
-import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
@@ -2141,6 +2085,10 @@ public class CorrectiveActionService extends BaseDAO {
             return response;
         }
         String ccLoginId = "";
+        if (checkPopupDataNeeded(caTypeObj, previousStatus, correctObj.getCasn(), req.getBusinessUnit())) {
+            response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
+            return response;
+        }
         switch (req.getNextState()) {
             case "WCA":
                 //server check to make sure processing from right state
@@ -4705,5 +4653,37 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return tabColNameMap;
+    }
+
+    public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit) {
+        boolean popUpDataNeededToCheck = false;
+        switch (originalStatus) {
+            case "NEW":
+                popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltDisPop()) ? true : false;
+                break;
+            case "WCA":
+                popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
+                break;
+        }
+        if (popUpDataNeededToCheck) {
+            return checkAllDataPopulatedForPopup(moduleSn, businessUnit);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit) {
+        List<CA5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, CA5WhyPopup.class, businessUnit, "casn");
+        List<Long> allMtsns = popUpData.
+                stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy2Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy3Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
+        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit);
     }
 }
