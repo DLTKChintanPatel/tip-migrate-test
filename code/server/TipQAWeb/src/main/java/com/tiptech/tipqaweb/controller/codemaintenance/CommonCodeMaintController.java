@@ -5831,14 +5831,33 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/get5WhyPopupData", method = RequestMethod.PUT)
-    public Common5WhyPopupResponseDTO get5WhyPopupData(@RequestBody Get5WhyPopupRequestDTO request) {
-        Common5WhyPopupResponseDTO response = new Common5WhyPopupResponseDTO();
+//    @RequestMapping(value = "/get5WhyPopupData", method = RequestMethod.PUT)
+//    public Common5WhyPopupResponseDTO get5WhyPopupData(@RequestBody Get5WhyPopupRequestDTO request) {
+//        Common5WhyPopupResponseDTO response = new Common5WhyPopupResponseDTO();
+//        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+//        String[] menuAccessMapValues = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
+//        try{
+//            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+//                response = commonCodeMaintService.get5WhyPopupData(request);
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
+//        } catch(Exception ex) {
+//            logger.error(ex.getMessage(), ex);
+//            response.setMessage(ex.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+
+    @RequestMapping(value = "/get5WhyPopupDataForAuditTrail", method = RequestMethod.PUT)
+    public Common5WhyPopupResponseListDTO get5WhyPopupDataForAuditTrail(@RequestBody Get5WhyPopupRequestDTO request) {
+        Common5WhyPopupResponseListDTO response = new Common5WhyPopupResponseListDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
         try{
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                response = commonCodeMaintService.get5WhyPopupData(request);
+                response = commonCodeMaintService.get5WhyPopupDataForAuditTrail(request);
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
