@@ -101,7 +101,7 @@ import lodash from "lodash";
         "moduleName": moduleParams.moduleName
     };
 
-    this.auditTrailService.get5WhyPopupData(params).subscribe(data => {
+    this.auditTrailService.get5WhyPopupDataforAudit(params).subscribe(data => {
     if(data.message) {
         this.showWarningMessage(data.message);
     } else {

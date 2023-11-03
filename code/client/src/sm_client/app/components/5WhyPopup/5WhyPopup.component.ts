@@ -155,7 +155,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.popup5WhyData = data;
+                this.popup5WhyData = data.whyPopUPList[0];
             }
         });
     }

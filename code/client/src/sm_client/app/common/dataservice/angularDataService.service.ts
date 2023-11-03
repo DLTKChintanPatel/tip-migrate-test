@@ -13385,9 +13385,9 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/saveAmTypeToPfCodeRel', params);
     }
 
-    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
-        return this.doPut<Common5WhyPopupResponseDTO>('get5WhyPopupData', params);
-    }
+    // get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+    //     return this.doPut<Common5WhyPopupResponseDTO>('get5WhyPopupData', params);
+    // }
 
     save5WhyPopupData(params: Common5WhyPopupResponseDTO) {
         return this.doPut<BaseDTO>('save5WhyPopupData', params);

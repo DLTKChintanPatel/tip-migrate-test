@@ -12,7 +12,7 @@ export class AuditTrailService {
 
     }
 
-    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+    get5WhyPopupDataforAudit(params: Get5WhyPopupRequestDTO) {
         return this.angularDataService.get5WhyPopupDataforAudit(params).pipe(map(response => response.body));
     }
 
