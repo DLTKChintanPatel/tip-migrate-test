@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
    mods by: Enosis
-   date: 10/25/2023
+   date: 10/26/2023
    versions: 10.18
    issue: 1884089
    desc: Increase NEXT_ID of Z_NEXT_ID table where TABLE_NAME = 'CA_GRP_TO_ATTACH' and FIELD_NAME = 'ATTACHMENT_GRP' to
@@ -11,7 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm231025a'
+select @filename = 'm231026a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

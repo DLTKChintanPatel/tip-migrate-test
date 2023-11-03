@@ -986,8 +986,15 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL"),
                     StringUtils.isNotEmpty(whoRespFormatted) ? whoRespFormatted : getLoginIdDetailsString(
                             ncRecord.getNcWhoResp()));
-            text = text.replace(generateKeyForFields("NONCONFORM.DATE_MODIFIED"),
-                    getDateString(ncRecord.getDateModified()));
+            // convert UTC time to local time for user
+            Date dateModified = ncRecord.getDateModified();
+            if (!isNull(userInfo)) {
+                UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
+                if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
+                    dateModified = dateUtils.convertTimeZone(dateModified, "UTC", timeZoneInfo.getTimeZone());
+                }
+            }
+            text = text.replace(generateKeyForFields("NONCONFORM.DATE_MODIFIED"), getDateString(dateModified));
             text = text.replace(generateKeyForFields("NONCONFORM.BUSINESS_UNIT"), ncRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("NONCONFORM.NC_SUMMARY"), sanitizeString(ncRecord.getNcSummary()));
             text = text.replace(generateKeyForFields("NONCONFORM.WHO_MODIFIED"),

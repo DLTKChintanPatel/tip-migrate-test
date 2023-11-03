@@ -547,7 +547,7 @@ public class ChangeManagementService {
         return previousCmRecord == null || dateEqual(previousCmRecord.getDueDate(), updatedCmRecord.getDueDate()); // TODO: need to update the condition as per req
     }
 
-    private void updateActionHistory(Session session, CmRecord cmRecord, String businessUnit, String loginId,
+    public void updateActionHistory(Session session, CmRecord cmRecord, String businessUnit, String loginId,
                                      String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
         agingService.saveAgingInfo(session, moduleShortName, cmRecord.getCmsn(), beforeStatus, afterStatus, cmRecord.getCmWhoResp(), cmRecord.getCmDeptResp(),
                 cmRecord.getCmRev(), agingMemo, loginId, businessUnit, attachmentGrp);
@@ -1099,7 +1099,7 @@ public class ChangeManagementService {
         return cmAppr;
     }
 
-    private Set<String> populateReassignFieldsAndSendEmail(CmRecord cmRecord, CmTypeHist typeHist,
+    public Set<String> populateReassignFieldsAndSendEmail(CmRecord cmRecord, CmTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<CmAppr> cmApprList) throws  Exception {
         cmRecord.setCmWhoResp(assignedTo);

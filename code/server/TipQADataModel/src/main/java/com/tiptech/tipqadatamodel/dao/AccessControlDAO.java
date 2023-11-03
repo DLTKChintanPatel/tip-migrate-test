@@ -1930,35 +1930,155 @@ public class AccessControlDAO extends BaseDAO {
             }
         }
 
-        if(moduleList.contains("SPR")){
+        if(moduleList.contains("CM")){
             if(isUnionApply){
                 sql.append(" UNION \n");
             }
-
-            sql.append(" SELECT SPRSN         AS SEQUENCE,\n" +
-                            "       WHO_RESP      AS ASSIGNED,\n" +
-                            "       '        '    AS NEW_ASSIGNED,\n" +
-                            "       SPR_INSPECTOR AS AUTHOR,\n" +
-                            "       '        '    AS NEW_AUTHOR,\n" +
-                            "       '        '    AS REVISED_BY,\n" +
-                            "       'SPR'         AS MODULE,\n" +
-                            "       'F'           AS UPDATE_RECORD,\n" +
-                            "       REVISION,\n" +
-                            "       BUSINESS_UNIT\n" +
-                            "  FROM SPR_IDENTIFICATION\n" +
-                            " WHERE     1 = 1\n" +
-                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
-                            "       AND (SPR_STATUS NOT IN ('VD', 'CLS'))\n" );
+            isUnionApply = true;
+            sql.append(" SELECT CMSN  AS SEQUENCE,\n" +
+                    "       CM_WHO_RESP  AS ASSIGNED,\n" +
+                    "       '        '   AS NEW_ASSIGNED,\n" +
+                    "       CM_INSPECTOR AS AUTHOR,\n" +
+                    "       '        '   AS NEW_AUTHOR,\n" +
+                    "       '        '   AS REVISED_BY,\n" +
+                    "       'CM'        AS MODULE,\n" +
+                    "       'F'          AS UPDATE_RECORD,\n" +
+                    "       REVISION,\n" +
+                    "       BUSINESS_UNIT\n" +
+                    "  FROM CM_RECORD\n" +
+                    " WHERE     1 = 1\n" +
+                    "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                    "       AND (CM_STATUS NOT IN ('VD', 'CLS'))\n" );
             if(!isNullorEmpty(assignedTo)){
-                sql.append( "       AND WHO_RESP = :assignedTo \n");
+                sql.append( "       AND CM_WHO_RESP = :assignedTo \n");
             }
             if(!isNullorEmpty(author)){
-                sql.append( "       AND SPR_INSPECTOR = :author \n");
+                sql.append( "       AND CM_INSPECTOR = :author \n");
             }
             if(!isNull(seqNumber)){
-                sql.append( "       AND SPRSN = :seqNumber \n");
+                sql.append( "       AND CMSN = :seqNumber \n");
             }
         }
+
+        if(moduleList.contains("APQ")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT APQSN  AS SEQUENCE,\n" +
+                    "       APQ_WHO_RESP  AS ASSIGNED,\n" +
+                    "       '        '   AS NEW_ASSIGNED,\n" +
+                    "       APQ_INSPECTOR AS AUTHOR,\n" +
+                    "       '        '   AS NEW_AUTHOR,\n" +
+                    "       '        '   AS REVISED_BY,\n" +
+                    "       'APQ'        AS MODULE,\n" +
+                    "       'F'          AS UPDATE_RECORD,\n" +
+                    "       REVISION,\n" +
+                    "       BUSINESS_UNIT\n" +
+                    "  FROM APQ_RECORD\n" +
+                    " WHERE     1 = 1\n" +
+                    "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                    "       AND (APQ_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND APQ_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND APQ_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND APQSN = :seqNumber \n");
+            }
+        }
+
+        if(moduleList.contains("FME")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT FMESN  AS SEQUENCE,\n" +
+                    "       FME_WHO_RESP  AS ASSIGNED,\n" +
+                    "       '        '   AS NEW_ASSIGNED,\n" +
+                    "       FME_INSPECTOR AS AUTHOR,\n" +
+                    "       '        '   AS NEW_AUTHOR,\n" +
+                    "       '        '   AS REVISED_BY,\n" +
+                    "       'FME'        AS MODULE,\n" +
+                    "       'F'          AS UPDATE_RECORD,\n" +
+                    "       REVISION,\n" +
+                    "       BUSINESS_UNIT\n" +
+                    "  FROM FME_RECORD\n" +
+                    " WHERE     1 = 1\n" +
+                    "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                    "       AND (FME_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND FME_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND FME_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND FMESN = :seqNumber \n");
+            }
+        }
+
+        if(moduleList.contains("RSK")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT RSKSN  AS SEQUENCE,\n" +
+                    "       RSK_WHO_RESP  AS ASSIGNED,\n" +
+                    "       '        '   AS NEW_ASSIGNED,\n" +
+                    "       RSK_INSPECTOR AS AUTHOR,\n" +
+                    "       '        '   AS NEW_AUTHOR,\n" +
+                    "       '        '   AS REVISED_BY,\n" +
+                    "       'RSK'        AS MODULE,\n" +
+                    "       'F'          AS UPDATE_RECORD,\n" +
+                    "       REVISION,\n" +
+                    "       BUSINESS_UNIT\n" +
+                    "  FROM RSK_RECORD\n" +
+                    " WHERE     1 = 1\n" +
+                    "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                    "       AND (RSK_STATUS NOT IN ('VD', 'CLS'))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND RSK_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND RSK_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND RSkSN = :seqNumber \n");
+            }
+        }
+//        Commented out this code as we are not sure about the other use cases of this module
+//        if(moduleList.contains("SPR")){
+//            if(isUnionApply){
+//                sql.append(" UNION \n");
+//            }
+//
+//            sql.append(" SELECT SPRSN         AS SEQUENCE,\n" +
+//                            "       WHO_RESP      AS ASSIGNED,\n" +
+//                            "       '        '    AS NEW_ASSIGNED,\n" +
+//                            "       SPR_INSPECTOR AS AUTHOR,\n" +
+//                            "       '        '    AS NEW_AUTHOR,\n" +
+//                            "       '        '    AS REVISED_BY,\n" +
+//                            "       'SPR'         AS MODULE,\n" +
+//                            "       'F'           AS UPDATE_RECORD,\n" +
+//                            "       REVISION,\n" +
+//                            "       BUSINESS_UNIT\n" +
+//                            "  FROM SPR_IDENTIFICATION\n" +
+//                            " WHERE     1 = 1\n" +
+//                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+//                            "       AND (SPR_STATUS NOT IN ('VD', 'CLS'))\n" );
+//            if(!isNullorEmpty(assignedTo)){
+//                sql.append( "       AND WHO_RESP = :assignedTo \n");
+//            }
+//            if(!isNullorEmpty(author)){
+//                sql.append( "       AND SPR_INSPECTOR = :author \n");
+//            }
+//            if(!isNull(seqNumber)){
+//                sql.append( "       AND SPRSN = :seqNumber \n");
+//            }
+//        }
 
         sql.append(" ORDER BY MODULE, SEQUENCE \n");
 
