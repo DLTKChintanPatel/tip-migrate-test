@@ -2,14 +2,13 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 10/18/2023
+       date: 11/03/2023
    versions: 10.18
       issue: 1939820
-       desc: Add menu item access record for "MD -> Data Relations -> Location to Factory Code, and Location to Work Center".
-			 Create G_LOCATION_FACTORY_REL, and G_LOCATION_WORK_CENTER_REL tables.
-			 Add USE_LOCATION_FACTORY_REL column in the AM_TYPE, CA_TYPE, CA_TYPE_HIST, DM_TYPE, DM_TYPE_HIST, 
-				IP_TYPE, NC_TYPE, NC_TYPE_HIST, and RI_SETUP tables.
-			 Add USE_LOCATION_WORK_CENTER_REL column in the CA_TYPE, CA_TYPE_HIST, NC_TYPE, and NC_TYPE_HIST tables.
+       desc: - Add menu item access record for "MD -> Data Relations -> Location to Factory Code, and Location to Work Center".
+			 - Create G_LOCATION_FACTORY_REL, and G_LOCATION_WORK_CENTER_REL tables.
+			 - Add USE_LOCATION_FACTORY_REL column in the AM_TYPE, CA_TYPE, CA_TYPE_HIST, DM_TYPE, DM_TYPE_HIST, IP_TYPE, NC_TYPE, NC_TYPE_HIST, and RI_SETUP tables.
+			 - Add USE_LOCATION_WORK_CENTER_REL column in the CA_TYPE, CA_TYPE_HIST, NC_TYPE, and NC_TYPE_HIST tables.
 */
 
 DECLARE @filename varchar(10);
@@ -17,7 +16,7 @@ DECLARE @res int;
 DECLARE @cnt int;
 DECLARE @ex int
 
-SELECT @filename = 'm231018a';
+SELECT @filename = 'm231103b';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 IF @res = 1
 BEGIN

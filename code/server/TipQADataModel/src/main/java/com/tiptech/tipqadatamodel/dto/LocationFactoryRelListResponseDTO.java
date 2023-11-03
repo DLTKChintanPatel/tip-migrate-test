@@ -5,6 +5,7 @@ import java.util.List;
 public class LocationFactoryRelListResponseDTO extends BaseDTO {
     private List<LocationFactoryRelDTO> locationFactoryRelList;
     private List<String> duplicateFactoryList;
+    private List<String> factoryListNotSharingModule;
 
     public List<LocationFactoryRelDTO> getLocationFactoryRelList() {
         return locationFactoryRelList;
@@ -20,5 +21,13 @@ public class LocationFactoryRelListResponseDTO extends BaseDTO {
 
     public void setDuplicateFactoryList(List<String> duplicateFactoryList) {
         this.duplicateFactoryList = duplicateFactoryList;
+    }
+
+    public List<String> getFactoryListNotSharingModule() {
+        return factoryListNotSharingModule;
+    }
+
+    public void setFactoryListNotSharingModule(List<String> factoryListNotSharingModule) {
+        this.factoryListNotSharingModule = factoryListNotSharingModule;
     }
 }

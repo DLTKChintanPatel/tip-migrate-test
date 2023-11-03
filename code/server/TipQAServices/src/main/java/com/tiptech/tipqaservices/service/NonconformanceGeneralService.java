@@ -1746,7 +1746,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GLocationFactoryRel> relListToSave = new ArrayList<>();
         List<String> duplicateFactoryList = new ArrayList<>();
-        String message = "";
+        List<String> factoryListNotSharingModule = new ArrayList<>();
         for (GLocationFactoryRel rel: request.getLocationFactoryRelList()) {
             GFactoryCode gFactoryCode = factoryDAO.getFactory(rel.getFactoryCode(), businessUnitList);
             if (isNull(gFactoryCode)) {
@@ -1768,7 +1768,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                     (gFactoryCode.getAppliesToIp().equals("T") && gLocationCodes.getAppliesToIp().equals("T")) ||
                     (gFactoryCode.getAppliesToNc().equals("T") && gLocationCodes.getAppliesToNc().equals("T")) ||
                     (gFactoryCode.getAppliesToRi().equals("T") && gLocationCodes.getAppliesToRi().equals("T")))) {
-                message = "LOCATION_AND_FACTORY_CODE_DO_NOT_SHARE_MODULE";
+                factoryListNotSharingModule.add(rel.getFactoryCode());
             }
             rel.setOrigBusinessUnit(gFactoryCode.getBusinessUnit());
             rel.setWhoModified(userInfo.getLoginId());
@@ -1782,9 +1782,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         locationCodeListRequestDTO.setQueryLbu(request.getQueryLbu());
         response = getLocationFactoryRelList(locationCodeListRequestDTO);
         response.setDuplicateFactoryList(duplicateFactoryList);
-        if (!isNullorEmpty(message)) {
-            response.setMessage(message);
-        }
+        response.setFactoryListNotSharingModule(factoryListNotSharingModule);
         return response;
     }
 
