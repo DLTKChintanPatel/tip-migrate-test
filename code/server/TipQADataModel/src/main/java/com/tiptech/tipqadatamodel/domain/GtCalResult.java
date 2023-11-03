@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -46,6 +47,10 @@ public class GtCalResult  extends DomainBase {
      private String resultText;
      
      private String instructionText;
+
+    private BigDecimal specMin;
+    private BigDecimal specMax;
+    private BigDecimal target;
 
     public GtCalResult() {
     }
@@ -274,9 +279,29 @@ public class GtCalResult  extends DomainBase {
         this.instAttachmentGrp = instAttachmentGrp;
     }
 
+    public BigDecimal getSpecMin() {
+        return specMin;
+    }
 
+    public void setSpecMin(BigDecimal specMin) {
+        this.specMin = specMin;
+    }
 
+    public BigDecimal getSpecMax() {
+        return specMax;
+    }
 
+    public void setSpecMax(BigDecimal specMax) {
+        this.specMax = specMax;
+    }
+
+    public BigDecimal getTarget() {
+        return target;
+    }
+
+    public void setTarget(BigDecimal target) {
+        this.target = target;
+    }
 }
 
 
