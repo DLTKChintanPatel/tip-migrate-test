@@ -1591,4 +1591,10 @@ public class FailureModeEffectsService extends BaseDAO {
         response.setMtsn(memoService.saveMemo(req.getModule(), req.getBusinessUnit(), req.getMemoText(), 0L));
         return response;
     }
+
+    public void prepareFmeRecordForSaving(FmeRecord fmeRecord, String loginId, Date currentDate) {
+        fmeRecord.setWhoModified(loginId);
+        fmeRecord.setDateModified(currentDate);
+        fmeRecord.setRevision(fmeRecord.getRevision() + 1);
+    }
 }

@@ -1393,7 +1393,7 @@ public class AccessControlService {
             if(!isNullorEmpty(newAssignedTo)) {
                 List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
                 FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(session, fmeRecord.getFmeType(), fmeRecord.getTypeRev(), buList);
-                prepareFmeRecordForSaving(fmeRecord, whoModified, currDbDate);
+                failureModeEffectsService.prepareFmeRecordForSaving(fmeRecord, whoModified, currDbDate);
                 List<FmeAppr> fmeApprList = failureModeEffectsDAO.getApprovalsForFmeRecord(session, fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), false);
                 GBusinessUnit businessUnitRecord = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
                 boolean sendEmail = "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
@@ -1401,7 +1401,7 @@ public class AccessControlService {
                         "", sendEmail, false, fmeApprList);
                 docRecord.setAssigned(newAssignedTo);
             } else if(!isNullorEmpty(newAuthor)) {
-                prepareFmeRecordForSaving(fmeRecord, whoModified, currDbDate);
+                failureModeEffectsService.prepareFmeRecordForSaving(fmeRecord, whoModified, currDbDate);
                 fmeRecord.setFmeInspector(newAuthor);
                 docRecord.setAuthor(newAuthor);
             }
@@ -1411,19 +1411,13 @@ public class AccessControlService {
         }
     }
 
-    private void prepareFmeRecordForSaving(FmeRecord fmeRecord, String loginId, Date currentDate) {
-        fmeRecord.setWhoModified(loginId);
-        fmeRecord.setDateModified(currentDate);
-        fmeRecord.setRevision(fmeRecord.getRevision() + 1);
-    }
-
     private void updateRskRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws Exception {
         RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
         if (!isNull(rskRecord)) {
             if(!isNullorEmpty(newAssignedTo)) {
                 List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
                 RskTypeHist typeHist = rskTypeDAO.getRskTypeHist(session, rskRecord.getRskType(), rskRecord.getTypeRev(), buList);
-                prepareRskRecordForSaving(rskRecord, whoModified, currDbDate);
+                riskManagementService.prepareRskRecordForSaving(rskRecord, whoModified, currDbDate);
                 List<RskAppr> rskApprList = riskManagementDAO.getApprovalsForRskRecord(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), false);
                 GBusinessUnit businessUnitRecord = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
                 boolean sendEmail = "T".equals(typeHist.getUseEmailForRsk()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
@@ -1431,7 +1425,7 @@ public class AccessControlService {
                         "", sendEmail, false, rskApprList);
                 docRecord.setAssigned(newAssignedTo);
             } else if(!isNullorEmpty(newAuthor)) {
-                prepareRskRecordForSaving(rskRecord, whoModified, currDbDate);
+                riskManagementService.prepareRskRecordForSaving(rskRecord, whoModified, currDbDate);
                 rskRecord.setRskInspector(newAuthor);
                 docRecord.setAuthor(newAuthor);
             }
@@ -1440,12 +1434,6 @@ public class AccessControlService {
                     rskRecord.getRskStatus(), "", 0L);
 
         }
-    }
-
-    private void prepareRskRecordForSaving(RskRecord rskRecord, String loginId, Date currentDate) {
-        rskRecord.setWhoModified(loginId);
-        rskRecord.setDateModified(currentDate);
-        rskRecord.setRevision(rskRecord.getRevision() + 1);
     }
     
     private void setEscalationDate(Session session, ChType chTypeObj, ChIdentification chRecord, String businessUnit) throws SQLException{
