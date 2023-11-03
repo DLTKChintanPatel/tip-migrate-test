@@ -704,6 +704,12 @@
     <property name="manageCalibByStatus" type="string">
       <column length="1" name="MANAGE_CALIB_BY_STATUS" default="'N'"/>
     </property>
+    <property name="lockWarehouse" type="string">
+      <column length="1" name="LOCK_WAREHOUSE" default="'F'"/>
+    </property>
+    <property name="warehouseValidate" type="string">
+      <column length="1" name="WAREHOUSE_VALIDATE" default="'O'"/>
+    </property>
     <one-to-one name="gtTypeExt" cascade="all" />
   </class>
 

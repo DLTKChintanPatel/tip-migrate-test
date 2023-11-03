@@ -143,6 +143,8 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      private Boolean useHistory;
      private GtTypeExt gtTypeExt;
      private boolean currentBUOnly;
+     private String lockWarehouse;
+     private String warehouseValidate;
 
     public String getCcPrimaryLocationContact() {
         return ccPrimaryLocationContact;
@@ -1110,6 +1112,22 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
 
     public void setCurrentBUOnly(boolean currentBUOnly) {
         this.currentBUOnly = currentBUOnly;
+    }
+
+    public String getLockWarehouse() {
+        return lockWarehouse;
+    }
+
+    public void setLockWarehouse(String lockWarehouse) {
+        this.lockWarehouse = lockWarehouse;
+    }
+
+    public String getWarehouseValidate() {
+        return warehouseValidate;
+    }
+
+    public void setWarehouseValidate(String warehouseValidate) {
+        this.warehouseValidate = warehouseValidate;
     }
 
     @Override
