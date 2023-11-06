@@ -5781,7 +5781,7 @@ public class NonconformanceService {
             response.setMessage("CLOSE_CA");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             return aNonconformance;
-        } else if (!phyAcct && !req.getUserAcceptedAllWarnings()) {
+        } else if (!phyAcct && !req.getUserAcceptedAllWarnings() && wasPhysicalAccountabilityCheckedIn(aNonconformance)) {
             if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("P")) {
                 response.setMessage("PHYSICAL_ACCOUNTABILITY_PREVENT");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -5943,6 +5943,13 @@ public class NonconformanceService {
                 !ncTypeHistObj.getPhysicalAccountability().equals("T") ||
                 ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") ||
                 (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && (aNonconformance.getCheckedStatus().equals("R"))));
+    }
+
+    private boolean wasPhysicalAccountabilityCheckedIn(Nonconform aNonconformance) {
+        List<NonconformHist> hist = nonconformanceDAO.getNcHist(aNonconformance.getNcnumber(), aNonconformance.getBusinessUnit());
+        List<NonconformHist> checkedInNcHist = hist.stream().filter(l -> "I".equals(l.getCheckedStatus())).collect(Collectors.toList());
+
+        return checkedInNcHist.size() > 0;
     }
 
     public boolean isCaClosed(Nonconform ncRecord){
