@@ -293,8 +293,10 @@ public class ChangeManagementService {
         qOptions.getCriteria().add(cond);
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
-        List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
+        List<String> cmTypesToView = securityDAO.getUserCMTypesView(userInfo.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> cmTypesToEdit = securityDAO.getUserCMTypesEdit(userInfo.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        allowDenyMap.put("CMTypesView", cmTypesToView);
+        allowDenyMap.put("CMTypesEdit", cmTypesToEdit);
 
         List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(request.getSupplierSiteCodeMap(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
