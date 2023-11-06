@@ -104,7 +104,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                             index = this.domain.originalGridData.findIndex(row => row.skillLevel == this.domain.currentSelectedRecord.skillLevel 
                                 && row.revision == this.domain.currentSelectedRecord.revision && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
                         }
-                        if (params.isUpdating && !params.isReactivating) {
+                        if (params.isUpdating && !params.isReactivating && !this.domain.retryDeletionAfterValidationFailure) {
                             if (index != -1) {
                                 this.domain.originalGridData[index] = response.gInspSkillLevel;
                             }
@@ -113,33 +113,27 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                             this.domain.originalGridData.push(response.gInspSkillLevel);
                             this.domain.currentGridResults.push(response.gInspSkillLevel);
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                        } else if (params.isDeleting || params.isReactivating) {
-                            if (index != -1) {
-                                this.domain.originalGridData.splice(index, 1);
-                            }
-                            if (this.domain.currentGridResults.length > 0) {
-                                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.currentRecordIndex > 0) {
-                                    this.domain.currentRecordIndex--;
-                                }
-                            }
+                        } else if (params.isDeleting || params.isReactivating || this.domain.retryDeletionAfterValidationFailure) {
+                            let deleteOrReactivateEventPayload: DeleteOrReactivateEventPayload = {
+                                isReactivating: params.isReactivating,
+                                isDeleting: params.isDeleting
+                            };
+                            
+                            this.domain.dispatchEvent('DATA_DELETED_OR_REACTIVATED', deleteOrReactivateEventPayload);
+                            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+                            this.domain.retryDeletionAfterValidationFailure = false;
 
                             if (this.domain.originalGridData.length == 0) {
                                 this.setRecord(null);
                                 this.navToTab("app.trainingmanagement.tmskilllevel.tmskilllevelquery");
                             }
 
-                            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                            let deleteOrReactivateEventPayload: DeleteOrReactivateEventPayload = {
-                                isReactivating: params.isReactivating,
-                                isDeleting: params.isDeleting
-                            };
-                            this.domain.dispatchEvent('DATA_DELETED_OR_REACTIVATED', deleteOrReactivateEventPayload);
                             return;
                         }
                         this.userAcceptedAllWarnings = false;
                         this.setRecord(response.gInspSkillLevel);
                     }
+                    this.domain.retryDeletionAfterValidationFailure = false;
                 });
             });
         }
@@ -234,6 +228,12 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             this.domain.currentSelectedRecord.isAttachmentRevised = "F";
             this.domain.currentSelectedRecord.isCommentTextRevised = "F";
             this.domain.currentSelectedRecord.isTrainingTextRevised = "F";
+            if (this.domain.retryDeletionAfterValidationFailure == true) {
+                this.domain.currentSelectedRecord.rstatus = 'I';
+                this.domain.originalGridData[this.domain.getCurrentRecordIndex()].rstatus = 'I';
+                this.domain.retryDeletionAfterValidationFailure = false;
+                this.domain.setRecordEdited(false);
+            }
             this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
         });
     }
@@ -256,6 +256,12 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         if (this.warningMessage) {
             isValid = false;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            if (this.domain.currentSelectedRecord.rstatus == 'I') {
+                this.domain.retryDeletionAfterValidationFailure = true;
+                this.domain.currentSelectedRecord.rstatus = 'A';
+                this.domain.setRecordEdited(true);
+                this.navToTab("app.trainingmanagement.tmskilllevel.tmskillleveltraining");
+            }
         }
         return isValid;
     }

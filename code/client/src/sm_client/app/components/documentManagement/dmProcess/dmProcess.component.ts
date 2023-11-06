@@ -14,7 +14,7 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/f
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { copyProperties, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
@@ -976,17 +976,18 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.dmProcessValid.childCheckConfirmed = true;
         }
         let params: DmDocumentRequestDTO = {
-            "businessUnit":            this.userData.businessUnit,
-            "dmsn":                    this.domain.dmData.dmRecord.dmsn,
-            "dmStatus":                this.domain.dmData.dmRecord.dmStatus,
-            "byPassSecondary":         this.dmProcessValid.byPassSecondary,
-            "byPassParent":            this.dmProcessValid.byPassParent,
-            "byPassUpdateChild":       this.dmProcessValid.byPassUpdateChild,
-            "useSystemCalculatedDate": this.dmProcessValid.useSystemCalculatedDate,
-            "childCheckConfirmed":     this.dmProcessValid.childCheckConfirmed,
-            "assignTo":                loginId,
-            "suppliers":               this.domain.dmData.suppliers,
-            "customers":               this.domain.dmData.customers,
+            "businessUnit":             this.userData.businessUnit,
+            "dmsn":                     this.domain.dmData.dmRecord.dmsn,
+            "dmStatus":                 this.domain.dmData.dmRecord.dmStatus,
+            "byPassSecondary":          this.dmProcessValid.byPassSecondary,
+            "byPassParent":             this.dmProcessValid.byPassParent,
+            "byPassUpdateChild":        this.dmProcessValid.byPassUpdateChild,
+            "useSystemCalculatedDate":  this.dmProcessValid.useSystemCalculatedDate,
+            "childCheckConfirmed":      this.dmProcessValid.childCheckConfirmed,
+            "assignTo":                 loginId,
+            "suppliers":                this.domain.dmData.suppliers,
+            "customers":                this.domain.dmData.customers,
+            "childWarningAcknowledged": this.dmProcessValid.childWarningAcknowledged
         };
         this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
             if (data.message) {
@@ -1009,7 +1010,57 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.messageDialogBoxService.show("ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.dmProcessValid.childCheckConfirmed = true;
-                            this.processDm();
+                            if (!lodash.size(data.dmSnListToAcknowledge)) {
+                                this.processDm();
+                                return;
+                            }
+                            if (params.dmStatus == "WE") {
+                                let parentPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                let parentDmsn: number = data.dmSnListToAcknowledge.find(dmsn => dmsn == params.dmsn);
+                                if (!isNullOrUndefined(parentDmsn)) {
+                                    parentPromise = this.showMessageBox("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", MESSAGE_DIALOG_BOX.YESNO);
+                                }
+                                parentPromise.then(res => {
+                                    if (res == MESSAGE_DIALOG_BOX.NO) {
+                                        this.dmProcessValid = {};
+                                        return;
+                                    }
+                                    this.dmProcessValid.byPassSecondary = true;
+                                    let childPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                    let childDmSnList: number[] = data.dmSnListToAcknowledge.filter(dmsn => dmsn != params.dmsn);
+                                    if (lodash.size(childDmSnList)) {
+                                        let warningMessage: string = this.getVariMessage("FAILED_TO_PROCESS_CHILD_DOCS");
+                                        warningMessage = warningMessage.replace("%1%", " (" + childDmSnList.join(", ") + ")\n\n");
+                                        warningMessage = warningMessage.concat(this.getVariMessage("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN"));
+                                        childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                                    }
+                                    childPromise.then(res => {
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.processDm();
+                                    });
+                                });
+                            } else if(params.dmStatus == "WR") {
+                                let parentPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                let parentDmsn: number = data.dmSnListToAcknowledge.find(dmsn => dmsn == params.dmsn);
+                                if (!isNullOrUndefined(parentDmsn)) {
+                                    parentPromise = this.showMessageBox("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", MESSAGE_DIALOG_BOX.YESNO);
+                                }
+                                parentPromise.then(res => {
+                                    this.dmProcessValid.useSystemCalculatedDate = res == MESSAGE_DIALOG_BOX.YES ? "T" : "F";
+                                    let childPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                    let childDmSnList: number[] = data.dmSnListToAcknowledge.filter(dmsn => dmsn != params.dmsn);
+                                    if (lodash.size(childDmSnList)) {
+                                        let warningMessage: string = this.getVariMessage("FAILED_TO_PROCESS_CHILD_DOCS");
+                                        warningMessage = warningMessage.replace("%1%", " (" + childDmSnList.join(", ") + ")\n\n");
+                                        warningMessage = warningMessage.concat(this.getVariMessage("DATE_PERIODIC_DOCUMENT_REVIEW_WARN"));
+                                        childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                                    }
+                                    childPromise.then(res => {
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.processDm();
+                                    });
+                                });
+                            }
                         } else {
                             this.dmProcessValid = {};
                         }

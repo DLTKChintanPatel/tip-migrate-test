@@ -257,7 +257,7 @@
                 <label for="mdFracasIdentifier">{{vari[0].FRACAS_IDENTIFIER}}</label>
                 <select id='woQueryDropdown2' [(ngModel)]="dataObject.mdFracasIdentifier" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:30')" >
-                <option *ngFor="let fracasId of fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
+                <option *ngFor="let fracasId of domain.fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
 
             </select>
             </div>
@@ -268,7 +268,7 @@
                 <label for="mdWareHouse">{{vari[0].WAREHOUSE}}</label>
                 <select id='woQueryDropdown3' [(ngModel)]="dataObject.mdWareHouse" class="form-control input-sm" 
                 (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:31')" >
-                <option *ngFor="let warehouseList of gWarehouseList" value="{{warehouseList}}">{{warehouseList}}</option>
+                <option *ngFor="let warehouseList of domain.gWarehouseList" value="{{warehouseList}}">{{warehouseList}}</option>
 
             </select>
             </div>
