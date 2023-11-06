@@ -28,6 +28,7 @@ public class DmDocumentRequestDTO {
     private DmSupplierDTO[] suppliers;
 
     private DmCustomersDTO[] customers;
+    private boolean childWarningAcknowledged;
 
     public DmDocumentRequestDTO() {
         reqLevel = 0;
@@ -164,5 +165,13 @@ public class DmDocumentRequestDTO {
 
     public void setCustomers(DmCustomersDTO[] customers) {
         this.customers = customers;
+    }
+
+    public boolean isChildWarningAcknowledged() {
+        return childWarningAcknowledged;
+    }
+
+    public void setChildWarningAcknowledged(boolean childWarningAcknowledged) {
+        this.childWarningAcknowledged = childWarningAcknowledged;
     }
 }

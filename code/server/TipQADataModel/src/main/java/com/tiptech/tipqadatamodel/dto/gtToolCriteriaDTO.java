@@ -90,6 +90,8 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private Long numberRowsPerPiece;
 
     private long attachmentGrpTemplate;
+
+    private String toleranceType;
         
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
@@ -143,6 +145,14 @@ public class gtToolCriteriaDTO extends BaseDTO{
             this.gtNumResultPk = ((BigDecimal) element[34]).longValue();
         }
         this.rowOrder = ((BigDecimal) element[35]) != null ? ((BigDecimal) element[35]).longValue() : 0;
+        if (!("S".equals(this.critType) || "D".equals(this.critType))) {
+            this.toleranceType = (String) element[36];
+        } else {
+            this.toleranceType = (String) element[37];
+        }
+        this.target = ((BigDecimal) element[38]);
+        this.specMax = ((BigDecimal) element[39]);
+        this.specMin = ((BigDecimal) element[40]);
     }
 
     public gtToolCriteriaDTO() {
@@ -627,4 +637,8 @@ public class gtToolCriteriaDTO extends BaseDTO{
     public void setGdtDescription(String gdtDescription) {
         this.gdtDescription = gdtDescription;
     }
+
+    public String getToleranceType() { return toleranceType; }
+
+    public void setToleranceType(String toleranceType) { this.toleranceType = toleranceType; }
 }

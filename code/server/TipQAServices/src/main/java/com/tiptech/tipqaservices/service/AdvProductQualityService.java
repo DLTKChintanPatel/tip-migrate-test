@@ -487,7 +487,7 @@ public class AdvProductQualityService extends BaseDAO {
         return previousApqRecord == null || dateEqual(previousApqRecord.getDueDate(), updatedApqRecord.getDueDate());
     }
 
-    private void updateActionHistory(Session session,ApqRecord apqRecord, String businessUnit, String loginId,
+    public void updateActionHistory(Session session,ApqRecord apqRecord, String businessUnit, String loginId,
                                      String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
         agingService.saveAgingInfo(session, "APQ", apqRecord.getApqsn(), beforeStatus, afterStatus, apqRecord.getApqWhoResp(), apqRecord.getApqDeptResp(),
                 apqRecord.getApqRev(), agingMemo, loginId, businessUnit, attachmentGrp);
@@ -1079,7 +1079,7 @@ public class AdvProductQualityService extends BaseDAO {
         return reassignTo;
     }
 
-    private Set<String> populateReassignFieldsAndSendEmail(ApqRecord apqRecord, ApqTypeHist typeHist,
+    public Set<String> populateReassignFieldsAndSendEmail(ApqRecord apqRecord, ApqTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<ApqAppr> apqApprList) {
         apqRecord.setApqWhoResp(assignedTo);

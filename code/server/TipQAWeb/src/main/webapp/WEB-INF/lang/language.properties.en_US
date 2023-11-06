@@ -11743,3 +11743,11 @@ PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING = Please enter Score for Criteria(
 REACTIVATE_CONFIRM_MANUFACTURING_PLAN=This Manufacturing Plan is currently inactive. Would you like to reactivate?
 TM_SKILL_LEVEL = Skill Level
 INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE = Inventory item status is set to inactive.
+APQ_MULTI_SELECT=APQ Advanced Product Quality
+CM_MULTI_SELECT=CM Change Management
+FME_MULTI_SELECT=FME Failure Mode & Effects
+RSK_MULTI_SELECT=RSK Risk Management
+DERIVED_TARGET = Derived Target
+PLEASE_SET_CRITERIA_CODE_TARGET_VALUE = Please set a Criteria Code %1% "Target" value before continuing
+PASS_FAIL_MAY_CHANGE_IF_TARGET_CHANGES = Changing the Target after the Variable Actual has been recorded may change the Pass/Fail for the Criteria %1%. Do you wish to continue?
+
