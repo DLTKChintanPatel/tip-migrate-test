@@ -5,7 +5,7 @@
    date: 11/03/2023
    versions: 10.18
    issue: 1994962
-   desc:  Add column 'WAREHOUSE' in GT_MASTER, GT_MASTER_HIST and STG_GAGE_MASTER table and columns 'WAREHOUSE_VALIDATE' and 'LOCK_WAREHOUSE' in GT_TYPE table.
+   desc:  Add column 'WAREHOUSE' in GT_MASTER, GT_MASTER_HIST and STG_GAGE_MASTER table and columns 'WAREHOUSE_VALIDATE' and 'LOCK_WAREHOUSE' in GT_TYPE and GT_TYPE_HIST tables.
 */
 
 DECLARE @filename varchar(10)
@@ -33,6 +33,18 @@ Begin
 	end;
 
     set @ex = dbo.columnExists('GT_TYPE', 'LOCK_WAREHOUSE');
+	if @ex < 1
+	begin
+	  ALTER TABLE GT_TYPE ADD LOCK_WAREHOUSE nvarchar(1) DEFAULT ('F') NOT NULL;
+	end;
+
+	set @ex = dbo.columnExists('GT_TYPE_HIST', 'WAREHOUSE_VALIDATE');
+	if @ex < 1
+	begin
+	  ALTER TABLE GT_TYPE ADD WAREHOUSE_VALIDATE nvarchar(1) DEFAULT ('O') NOT NULL;
+	end;
+
+    set @ex = dbo.columnExists('GT_TYPE_HIST', 'LOCK_WAREHOUSE');
 	if @ex < 1
 	begin
 	  ALTER TABLE GT_TYPE ADD LOCK_WAREHOUSE nvarchar(1) DEFAULT ('F') NOT NULL;
