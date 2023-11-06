@@ -5946,10 +5946,9 @@ public class NonconformanceService {
     }
 
     private boolean wasPhysicalAccountabilityCheckedIn(Nonconform aNonconformance) {
-        List<NonconformHist> hist = nonconformanceDAO.getNcHist(aNonconformance.getNcnumber(), aNonconformance.getBusinessUnit());
-        List<NonconformHist> checkedInNcHist = hist.stream().filter(l -> "I".equals(l.getCheckedStatus())).collect(Collectors.toList());
+        List<NonconformHist> hist = nonconformanceDAO.getNcHistByPhyAccountabilityStatus(aNonconformance.getNcnumber(), aNonconformance.getBusinessUnit(), "I");
 
-        return checkedInNcHist.size() > 0;
+        return hist.size() > 0;
     }
 
     public boolean isCaClosed(Nonconform ncRecord){
