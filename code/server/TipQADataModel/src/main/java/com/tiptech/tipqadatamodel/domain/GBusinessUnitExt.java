@@ -26,6 +26,8 @@ public class GBusinessUnitExt {
     private String prvntNonHostStepLaborChrg;
 
     private String enableEmailAgent;
+    private String suppHostOrderForWip;
+    private String suppHostOrderForCompleted;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -171,5 +173,21 @@ public class GBusinessUnitExt {
 
     public void setEnableEmailAgent(String enableEmailAgent) {
         this.enableEmailAgent = enableEmailAgent;
+    }
+
+    public String getSuppHostOrderForWip() {
+        return suppHostOrderForWip;
+    }
+
+    public void setSuppHostOrderForWip(String suppHostOrderForWip) {
+        this.suppHostOrderForWip = suppHostOrderForWip;
+    }
+
+    public String getSuppHostOrderForCompleted() {
+        return suppHostOrderForCompleted;
+    }
+
+    public void setSuppHostOrderForCompleted(String suppHostOrderForCompleted) {
+        this.suppHostOrderForCompleted = suppHostOrderForCompleted;
     }
 }

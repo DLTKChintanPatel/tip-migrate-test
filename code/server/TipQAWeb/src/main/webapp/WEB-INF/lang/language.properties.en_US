@@ -11750,4 +11750,6 @@ RSK_MULTI_SELECT=RSK Risk Management
 DERIVED_TARGET = Derived Target
 PLEASE_SET_CRITERIA_CODE_TARGET_VALUE = Please set a Criteria Code %1% "Target" value before continuing
 PASS_FAIL_MAY_CHANGE_IF_TARGET_CHANGES = Changing the Target after the Variable Actual has been recorded may change the Pass/Fail for the Criteria %1%. Do you wish to continue?
-
+HOST_ORDER_SUPPRESSION = Host Order Suppression
+SUPPRESS_HOST_ORDER_COMPLETION_UPDATES_FOR_WIP_ORDERS = Suppress Host Order Completion updates for WIP Orders
+SUPPRESS_HOST_ORDER_UPDATES_FOR_COMPLETED_ORDERS = Suppress Host Order updates for Completed Orders
