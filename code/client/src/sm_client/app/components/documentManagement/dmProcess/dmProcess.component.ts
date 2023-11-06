@@ -838,10 +838,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                             if (data.validationFailed){
                                 this.handleValidationErrors(data.message, data.validationFailed);
                                 this.domain.dmData.attachedDocuments = this.attachedDocuments;
-                            }else{
+                            } else {
                                 this.showWarningMessage(data.message);
                             }
-                            this.domain.dmData.attachedDocuments = this.attachedDocuments;
                         } else if (data.dmDocument) {
                             if (!this.domain.dmData.dmRecord.dmsn) {
                                 this.domain.dmResults.push(data.dmDocument);
