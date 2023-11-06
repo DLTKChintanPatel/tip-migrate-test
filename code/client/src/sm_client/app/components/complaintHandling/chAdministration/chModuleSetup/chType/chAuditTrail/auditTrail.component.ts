@@ -98,7 +98,8 @@ import lodash from "lodash";
         "modulesn":        moduleParams.modulesn,
         "businessUnit": moduleParams.businessUnit, 
         "letter": moduleParams.letter,
-        "moduleName": moduleParams.moduleName
+        "moduleName": moduleParams.moduleName,
+        "fromAuditTrail": true
     };
 
     this.auditTrailService.get5WhyPopupDataforAudit(params).subscribe(data => {

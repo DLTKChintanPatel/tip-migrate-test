@@ -147,14 +147,15 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             "modulesn":         this.moduleSn,
             "businessUnit": this.record.businessUnit, 
             "letter": this.letter,
-            "moduleName": this.moduleType
+            "moduleName": this.moduleType,
+            "fromAuditTrail": false
         };
 
         this.popup5WhyService.get5WhyPopupData(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.popup5WhyData = data.whyPopUPList[0];
+                this.popup5WhyData = data.whyPopUPList[0]? data.whyPopUPList[0] : {};
             }
         });
     }

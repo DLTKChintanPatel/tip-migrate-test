@@ -3,4 +3,5 @@ export interface Get5WhyPopupRequestDTO extends BaseRequestDTO {
     letter?: string;
     modulesn?: number;
     moduleName?: string;
+    fromAuditTrail?: boolean;
 }
