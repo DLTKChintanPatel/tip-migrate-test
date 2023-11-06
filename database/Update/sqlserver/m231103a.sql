@@ -41,13 +41,13 @@ Begin
 	set @ex = dbo.columnExists('GT_TYPE_HIST', 'WAREHOUSE_VALIDATE');
 	if @ex < 1
 	begin
-	  ALTER TABLE GT_TYPE ADD WAREHOUSE_VALIDATE nvarchar(1) DEFAULT ('O') NOT NULL;
+	  ALTER TABLE GT_TYPE_HIST ADD WAREHOUSE_VALIDATE nvarchar(1) DEFAULT ('O') NOT NULL;
 	end;
 
     set @ex = dbo.columnExists('GT_TYPE_HIST', 'LOCK_WAREHOUSE');
 	if @ex < 1
 	begin
-	  ALTER TABLE GT_TYPE ADD LOCK_WAREHOUSE nvarchar(1) DEFAULT ('F') NOT NULL;
+	  ALTER TABLE GT_TYPE_HIST ADD LOCK_WAREHOUSE nvarchar(1) DEFAULT ('F') NOT NULL;
 	end;
 
     set @ex = dbo.columnExists('GT_MASTER', 'WAREHOUSE');
