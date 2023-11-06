@@ -113,9 +113,9 @@ public class CodeMaintenanceUtilService {
         return message;
     }
 
-    public boolean checkAnyMemoNullOrEmpty(List<Long> mtsns, String businessUnit) {
+    public boolean checkAnyMemoNullOrEmpty(List<Long> mtsns, String businessUnit, String moduleType) {
         for (Long mtsn: mtsns) {
-            MemoRequestDTO mreq = new MemoRequestDTO("CH", "A", mtsn);
+            MemoRequestDTO mreq = new MemoRequestDTO(moduleType, "A", mtsn);
             MemoResponseDTO memo = memoService.getMemoText(mreq, businessUnit);
             if (isNullorEmpty(memo.getText())) {
                 return true;

@@ -2,61 +2,15 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service.iFrame;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
-import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
-import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
-import com.tiptech.tipqadatamodel.dao.TransactionDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
-import com.tiptech.tipqadatamodel.dto.NcLineDTO;
-import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
-import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
-import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
-import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
-import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.*;
-import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.DefectDTO;
-import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
-import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableElementDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.service.AgingService;
-import com.tiptech.tipqaservices.service.BusinessUnitService;
-import com.tiptech.tipqaservices.service.EmailService;
-import com.tiptech.tipqaservices.service.ExportLicenseService;
-import com.tiptech.tipqaservices.service.MemoService;
-import com.tiptech.tipqaservices.service.NonconformanceClosureService;
-import com.tiptech.tipqaservices.service.RecordLockingService;
-import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaservices.service.ValidationService;
+import com.tiptech.tipqaservices.service.*;
 import com.tiptech.tipqaservices.util.*;
-
-import java.util.Collections;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -68,22 +22,12 @@ import org.springframework.stereotype.Service;
 import org.zefer.pd4ml.PD4Constants;
 import org.zefer.pd4ml.PD4ML;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
+import java.io.*;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -2268,7 +2212,7 @@ public class NonconformanceService {
                 stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
         allMtsns.addAll(popUpData.
                 stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
-        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit);
+        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
     }
     
 }

@@ -4883,6 +4883,6 @@ public class ComplaintHandlingService {
                 stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
         allMtsns.addAll(popUpData.
                 stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
-        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit);
+        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CH");
     }
 }
