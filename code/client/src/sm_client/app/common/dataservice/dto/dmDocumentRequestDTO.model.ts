@@ -16,4 +16,5 @@ export interface DmDocumentRequestDTO {
     reqLevel?: number;
     suppliers?: DmSupplierDTO[];
     customers?: DmCustomersDTO[];
+    childWarningAcknowledged?: boolean;
 }

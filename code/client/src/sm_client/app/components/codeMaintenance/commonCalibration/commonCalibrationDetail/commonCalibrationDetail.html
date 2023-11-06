@@ -341,6 +341,12 @@
                             {{vari[0].DATA_COLLECTION}}
                         </label>
                     </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].DERIVED_TARGET }}">
+                            <input id='commonCalibrationDetail28' type="radio" [(ngModel)]="critRecord.toleranceType" value="R" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType">
+                            {{vari[0].DERIVED_TARGET}}
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
