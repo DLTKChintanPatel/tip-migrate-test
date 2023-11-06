@@ -109,6 +109,11 @@
         <property name="forceActionDueDate" type="string">
             <column length="1" name="FORCE_ACTION_DUE_DATE" not-null="true" default="'F'"></column>
         </property>
+        <property name="tabOptForContainmentAction" type="string">
+            <column length="1" name="TAB_OPT_FOR_CONTAINMENT_ACTION" not-null="true" default="'D'">
+                <comment>A flag to determine in which tab Containment Action group box will be shown</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

@@ -509,7 +509,7 @@ public class RiskManagementService extends BaseDAO {
         return shouldUpdateEscalation;
     }
 
-    private void updateActionHistory(Session session,RskRecord rskRecord, String businessUnit, String loginId,
+    public void updateActionHistory(Session session,RskRecord rskRecord, String businessUnit, String loginId,
                                      String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
         agingService.saveAgingInfo(session, "RSK", rskRecord.getRsksn(), beforeStatus, afterStatus, rskRecord.getRskWhoResp(), rskRecord.getRskDeptResp(),
                 rskRecord.getRskRev(), agingMemo, loginId, businessUnit, attachmentGrp);
@@ -1157,7 +1157,7 @@ public class RiskManagementService extends BaseDAO {
         return reassignTo;
     }
 
-    private Set<String> populateReassignFieldsAndSendEmail(RskRecord rskRecord, RskTypeHist typeHist,
+    public Set<String> populateReassignFieldsAndSendEmail(RskRecord rskRecord, RskTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<RskAppr> rskApprList) {
         rskRecord.setRskWhoResp(assignedTo);
