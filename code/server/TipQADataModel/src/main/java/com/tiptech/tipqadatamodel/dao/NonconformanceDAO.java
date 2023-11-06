@@ -6662,4 +6662,17 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public List<NonconformHist> getNcHist(String ncNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getNcHist(session, ncNumber, businessUnit);
+    }
+
+    public List<NonconformHist> getNcHist(Session session, String ncNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<NonconformHist> ncHistList = queryList(NonconformHist.class, conditions, session);
+        return ncHistList;
+    }
 }
