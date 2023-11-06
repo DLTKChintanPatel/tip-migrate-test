@@ -62,6 +62,7 @@ import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-w
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -225,6 +226,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncSubscriptionComponent = new LazyLoadedChildHelper<NcSubscriptionComponent>();
     @ViewChild(NcSubscriptionComponent) set ncSubscriptionComponentInit(element: NcSubscriptionComponent) {
         this.ncSubscriptionComponent.componentSetter(element);
+    }
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.domain.popup5WhyComponent.componentSetter(element);
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,

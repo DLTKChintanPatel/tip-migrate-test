@@ -46,6 +46,9 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("standardTextHtmlEditor") summaryRemarksMemo: DxHtmlEditorComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+        @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.popup5WhyComponent.componentSetter(element);
+    }
 
     constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -336,6 +339,22 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             }
         ];
         return columns;
+    }
+
+    popupModified() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeDisPopup == 0) {
+            this.domain.currentSelectedRecord.frcCmpltDisPop = "F";
+            this.domain.currentSelectedRecord.frcDsplyDisPop = "F";
+        }
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeCaPopup == 0) {
+            this.domain.currentSelectedRecord.frcCmpltCaPop = "F";
+            this.domain.currentSelectedRecord.frcDsplyCaPop = "F";
+        }
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeFlwPopup == 0) {
+            this.domain.currentSelectedRecord.frcCmpltFlwPop = "F";
+            this.domain.currentSelectedRecord.frcDsplyFlwPop = "F";
+        }
+        this.dataModified();
     }
 
 }

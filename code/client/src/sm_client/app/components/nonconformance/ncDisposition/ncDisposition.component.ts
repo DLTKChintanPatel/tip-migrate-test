@@ -2901,11 +2901,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     changeState(): void {
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            super.navigateToPage('ncclosure');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T' && this.ncRecord.ncStatus == 'CLS' && this.ncType.typeClsPopup == 84) : false;
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         } else if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
         } else if (this.ncRecord.ncStatus == 'WCA') {
-            super.navigateToPage('nccausecorrectiveaction');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyCaPop == 'T' && this.ncType.typeCaPopup == 84) : false;
+            super.navigateToPage( 'nccausecorrectiveaction' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
     }
 

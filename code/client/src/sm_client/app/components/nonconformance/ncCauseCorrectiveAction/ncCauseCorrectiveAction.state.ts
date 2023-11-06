@@ -6,6 +6,7 @@ export const NcCauseCorrectiveActionState: Ng2StateDeclaration = {
   url: "/nccausecorrectiveaction",
   component: NcCauseCorrectiveActionComponent,
   params: {
-    "reverse":        false
+    "reverse":        false,
+    "autoDisplayPopup82": false,
   }
 };

@@ -1517,7 +1517,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 record : chRecord,
                 isRequired : isRequired 
             };
-            this.fiveWhyPopUpTitle = "Popup Id 83 - CH 5 Why Popup";
+            this.fiveWhyPopUpTitle = "Popup Id 82 - CA 5 Why Popup";
             element.openPopup5Why(params);
          });
     }

@@ -39,6 +39,7 @@ import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/o
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/tip-email-report.component";
+import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -114,6 +115,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.reassignFindForm.componentSetter(element);
     }
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.domain.popup5WhyComponent.componentSetter(element);
+    }
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,

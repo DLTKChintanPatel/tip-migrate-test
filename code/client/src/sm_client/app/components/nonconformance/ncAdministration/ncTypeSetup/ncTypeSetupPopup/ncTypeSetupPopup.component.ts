@@ -21,6 +21,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popupListforWD: GDllForms[];
     popupListforWPD: GDllForms[];
     popupListforCLS: GDllForms[];
+    popupListforCA: GDllForms[];
 
     constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, ncTypeSetupDomain: NcTypeSetupDomain, 
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
@@ -33,8 +34,12 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         super.onInit();
         this.manageScreenAccess();
         this.popupListforWPD = [];
+        this.popupListforWD = [];
+        this.popupListforCA = [];
+        this.popupListforCLS = [];
         this.getPopupListForWPD();
         this.getPopupListForWD();
+        this.get5WhyPopupList();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -81,6 +86,29 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         });
     }
 
+    get5WhyPopupList() {
+        let params = {
+            "businessUnit": this.domain.ncType.businessUnit,
+            "module":       "NC",
+            "dllFormSn":    84
+        };
+        this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.popupListforWPD.concat(data.gDllFormsList);
+                this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                this.popupListforCA.concat(data.gDllFormsList);
+                this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                this.popupListforWD.concat(data.gDllFormsList);
+                this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                this.popupListforCLS.concat(data.gDllFormsList);
+                this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+            }
+        });
+    }
+
     getPopupListForWD() {
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
@@ -108,6 +136,10 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         if (this.domain.ncType && this.domain.ncType.typeDisPopup == 0) {
             this.domain.ncType.frcCmpltDisPop = "F";
             this.domain.ncType.frcDsplyDisPop = "F";
+        }
+        if (this.domain.ncType && this.domain.ncType.typeCaPopup == 0) {
+            this.domain.ncType.frcCmpltCaPop = "F";
+            this.domain.ncType.frcDsplyCaPop = "F";
         }
         if (this.domain.ncType && this.domain.ncType.typeClsPopup == 0) {
             this.domain.ncType.frcCmpltClsPop = "F";

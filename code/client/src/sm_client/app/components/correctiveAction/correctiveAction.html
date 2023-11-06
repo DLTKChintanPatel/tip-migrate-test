@@ -432,3 +432,5 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
+
+<tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>

@@ -24,6 +24,7 @@ import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContact
 import { CalineD } from "../../common/dataservice/domain/calineD.model";
 import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
+import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED";
 
@@ -126,6 +127,9 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     defaultContacts: SupplierContactDTO[] = [];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 	canLoadFollowUpCommentData: boolean;
+    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+	firstLetterAdded: boolean;
+	addedNewLine: boolean;
    
     
     constructor () {

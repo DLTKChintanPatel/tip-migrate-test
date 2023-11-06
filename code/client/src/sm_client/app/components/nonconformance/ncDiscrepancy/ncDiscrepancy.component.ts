@@ -2429,15 +2429,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         $log.info ('changeState from ' + this.ncRecord.ncStatus);
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WCA') {
-            super.navigateToPage('nccausecorrectiveaction');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyCaPop == 'T' && this.ncType.typeCaPopup == 84) : false;
+            super.navigateToPage( 'nccausecorrectiveaction' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         } else if (this.ncRecord.ncStatus == 'WD' && this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
             super.navigateToPage('ncidentification');
         } else if (this.ncRecord.ncStatus == 'WD') {
-            super.navigateToPage('ncdisposition');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncType.typeDisPopup == 84) : false;
+            super.navigateToPage( 'ncdisposition' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         } else if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals', {}, true);
         } else if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            super.navigateToPage('ncclosure');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T' && this.ncRecord.ncStatus == 'CLS' && this.ncType.typeClsPopup == 84) : false;
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
     }
 

@@ -1096,17 +1096,21 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WPD') {
             let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 75) : false;
-            super.navigateToPage('ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75 });
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
+            super.navigateToPage('ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75,
+        "autoDisplayPopup84":  isAutoDisplayPopup84});
         } else if (this.ncRecord.ncStatus == 'WD') {
             if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F') {
                 super.navigateToPage('ncidentification');
             } else {
-                super.navigateToPage('ncdisposition');
+                let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncType.typeDisPopup == 84) : false;
+                super.navigateToPage( 'ncdisposition' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
             }
         } else if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
         } else if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            super.navigateToPage('ncclosure');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T' && this.ncRecord.ncStatus == 'CLS' && this.ncType.typeClsPopup == 84) : false;
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
     }
 

@@ -178,10 +178,6 @@ class CaTypeCommonController extends BaseComponentController {
         item.fillPcNew = item.fillPcNewValue == true ? 'T' : 'F';
         item.fillCcWca = item.fillCcWcaValue == true ? 'T' : 'F';
         item.fillCaWca = item.fillCaWcaValue == true ? 'T' : 'F';
-        item.frcCmpltDisPop = item.frcCmpltDisPopValue == true ? 'T' : 'F';
-        item.frcCmpltCaPop = item.frcCmpltCaPopValue == true ? 'T' : 'F';
-        item.frcCmpltFlwPop = item.frcCmpltFlwPopValue == true ? 'T' : 'F';
-
         item.alwVdFromNew = item.alwVdFromNewValue == true ? 'T' : 'F';
         item.alwVdFromWca = item.alwVdFromWcaValue == true ? 'T' : 'F';
         item.alwVdFromWa = item.alwVdFromWaValue == true ? 'T' : 'F';

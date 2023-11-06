@@ -22,7 +22,6 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() modalTitle: string;
     @Input() moduleType: any;
-    @Output() onOkClicked = new EventEmitter();
     angularDataService: AngularDataService;
     userData: any;
     vari: any[];
@@ -85,7 +84,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
 
     clickPopup5WhyOkFunction() {
-        if (this.isPreview) {
+        if (this.isPreview || !this.popUpDataEdited()) {
             hideModal('#popup5WhyForm');
         } else {
             let params: Common5WhyPopupResponseDTO = this.prepareParamsFor5WhyOkFunction();
@@ -94,18 +93,18 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
                     this.showWarningMessage(data.message);
                 } else {
                     hideModal('#popup5WhyForm');
-                    this.onOkClicked.emit(this.checkAllTextPopulated());
                 }
             });
         }
     }
 
-    checkAllTextPopulated() {
-        return isNullOrEmpty(this.popup5WhyData.fiveWhyText1)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText2)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText3)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText4)
-        || isNullOrEmpty(this.popup5WhyData.fiveWhyText5);
+    popUpDataEdited() {
+        return this.popup5WhyData.fiveWhyText1Revised
+        || this.popup5WhyData.fiveWhyText2Revised
+        || this.popup5WhyData.fiveWhyText3Revised
+        || this.popup5WhyData.fiveWhyText4Revised
+        || this.popup5WhyData.fiveWhyText5Revised
+
     }
 
     prepareParamsFor5WhyOkFunction() {

@@ -228,6 +228,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    fiveWhyPopUpTitle: string;
+    moduleName: string;
     
    
 
@@ -2040,5 +2042,23 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     setScreenReadOnly() {
         this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
+
+    openPopup84(isScreenViewOnly: boolean, ncRecord, isRequired, letter) {
+        return new Promise((resolve, reject) => {
+            this.domain.popup5WhyComponent.loadComponent().then((element) => {
+                let params = {
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : ncRecord.casn,
+                    letter : letter,
+                    record : ncRecord,
+                    isRequired : isRequired 
+                };
+                this.fiveWhyPopUpTitle = "Popup Id 84 - NC 5 Why Popup";
+                this.moduleName = "NC";
+                element.openPopup5Why(params);
+                resolve('');
+             });
+        });
     }
 }
