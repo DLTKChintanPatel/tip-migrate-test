@@ -3686,6 +3686,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                     this.setScreenViewOnly(true);
+                } else {
+                    if (this.stateParams.autoDisplayPopup84) {
+                        this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                    }
                 }
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);

@@ -72,6 +72,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    isScreenViewOnly: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
@@ -245,6 +246,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     loadData(): void {
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
+        this.isScreenViewOnly = false;
         this.ncData = this.domain.getNcData();
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
@@ -1053,6 +1055,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.isScreenViewOnly = true;
     }
 
     setIsStatusViewOnly(disabled: boolean): void {
@@ -1176,6 +1179,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
                 if (this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
                     this.setScreenViewOnly();
+                }
+                if (this.stateParams.autoDisplayPopup84) {
+                    this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
                 }
                 // this.updateViews();
                 this.drawAsterisks();

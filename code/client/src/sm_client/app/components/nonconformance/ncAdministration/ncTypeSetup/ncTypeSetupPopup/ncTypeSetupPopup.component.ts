@@ -1,7 +1,7 @@
 // LINT_TAG EB22FC438F18737F8D387E17083822E5823835B0990C9836BFE61DF4271B16EB
 'use strict';
 import $log from 'hlog';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupPopupService } from './ncTypeSetupPopup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -9,6 +9,8 @@ import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
+import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'nc-type-setup-popup',
@@ -22,6 +24,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     popupListforWPD: GDllForms[];
     popupListforCLS: GDllForms[];
     popupListforCA: GDllForms[];
+    fiveWhyPopUpTitle: string;
+    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.popup5WhyComponent.componentSetter(element);
+    }
 
     constructor(public ncTypeSetupPopupService: NcTypeSetupPopupService, ncTypeSetupDomain: NcTypeSetupDomain, 
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
@@ -97,13 +104,14 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.popupListforWPD.concat(data.gDllFormsList);
+                let popup5WhyData = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.dllFormSn === 84)) : [];
+                this.popupListforWPD = this.popupListforWPD.concat(popup5WhyData);
                 this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCA.concat(data.gDllFormsList);
+                this.popupListforCA = this.popupListforCA.concat(data.gDllFormsList);
                 this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforWD.concat(data.gDllFormsList);
+                this.popupListforWD = this.popupListforWD.concat(popup5WhyData);
                 this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCLS.concat(data.gDllFormsList);
+                this.popupListforCLS = this.popupListforCLS.concat(popup5WhyData);
                 this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
             }
         });
@@ -172,5 +180,19 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 break;
         }
         return doLogout;
+    }
+
+    clickPreviewPopUp(typePopup, isRequired?) {
+        if (typePopup === 84) {
+            this.popup5WhyComponent.loadComponent().then((element) => {
+                let params = {
+                    screenIsViewOnly: true,
+                    isPreview:  true,
+                    isRequired: (isRequired === 'T') ? true : false,
+                }
+                this.fiveWhyPopUpTitle = "Popup Id 84 - NC 5 Why Popup";
+                element.openPopup5Why(params);
+             });
+        }
     }
 }

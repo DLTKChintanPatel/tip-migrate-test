@@ -124,6 +124,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 	
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    addedNewLine: boolean;
 	@ViewChild("partNumberFindFormDisc") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
@@ -2094,6 +2095,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         if (!this.processClick) {
                                             this.checkFromState();
                                         }
+                                        let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
+                                        if ((this.addedNewLine || this.domain.firstLetterAdded) && isAutoDisplayPopup84) {
+                                            this.openPopup84(false, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                                            this.domain.firstLetterAdded = false;
+                                        }
+                                        this.addedNewLine = false;
                                         if (currentLine && !isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
                                             return this.checkAddTaskTemplate().then(() => resolveFunc());
                                         }
@@ -2601,7 +2608,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.shouldLoadDefaultDiscrepancyText()) {
             this.handleDefaultDiscrepanyDesc(this.ncType.discrepancyDesc);
         }
-
+        this.addedNewLine = true;
         if (this.ncType.forceCcPre) {
             this.ncLineItem.causeCode = this.ncType.forceCcPre;
         }
@@ -2700,6 +2707,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.checkModifyNcline();
         this.updateViews();
         this.disableCaGenerate();
+        this.addedNewLine = false;
     }
 
     checkModifyNcline() {
@@ -3060,7 +3068,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
                     }
                     let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    if (!this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold());
+                    if (isScreenViewOnly) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
                     this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
@@ -3071,6 +3080,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     || !this.domain.relatedNcTypeAllowsEdit);
                     if (this.stateParams.autoDisplayPopup75) {
                         this.openPopup75();
+                    }
+                    if (this.stateParams.autoDisplayPopup84) {
+                        this.openPopup84(isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
                     }
                 }
                 this.enableDisableFields();

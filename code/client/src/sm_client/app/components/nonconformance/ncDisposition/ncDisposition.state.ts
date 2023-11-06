@@ -9,6 +9,6 @@ export const NcDispositionState: Ng2StateDeclaration = {
     "reverse":       false,
     "currentNumber": null,
     "ncsn":          null,
-    "autoDisplayPopup82": false,
+    "autoDisplayPopup84": false,
   }
 };

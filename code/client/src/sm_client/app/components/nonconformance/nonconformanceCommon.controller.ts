@@ -243,7 +243,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     onInit() {
         super.onInit();
         this.getPwAdmin();
-        
+        this.moduleName = "NC";
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }

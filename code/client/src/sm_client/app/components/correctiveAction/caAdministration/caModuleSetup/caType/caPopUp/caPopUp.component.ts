@@ -46,7 +46,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("standardTextHtmlEditor") summaryRemarksMemo: DxHtmlEditorComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-        @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.popup5WhyComponent.componentSetter(element);
     }
 

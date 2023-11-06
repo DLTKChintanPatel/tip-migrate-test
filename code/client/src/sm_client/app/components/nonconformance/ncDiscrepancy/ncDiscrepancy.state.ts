@@ -11,6 +11,6 @@ export const NcDiscrepancyState: Ng2StateDeclaration = {
     "reverse":            false,
     "currentNumber":      null,
     "stateToReturn":      null,
-    "autoDisplayPopup82": false,
+    "autoDisplayPopup84": false,
   }
 };

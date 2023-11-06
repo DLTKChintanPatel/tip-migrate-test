@@ -1269,7 +1269,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         super.ncDataWasSaved();
                         if (!this.stateParams.isCreateFromOtherMod) {
                             let isautoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
-                            this.tipSharedService.uiRouter.stateService.go('ncdiscrepancy', {'autoDisplayPopup82': isautoDisplayPopup84});
+                            this.tipSharedService.uiRouter.stateService.go('ncdiscrepancy', {'autoDisplayPopup84': isautoDisplayPopup84});
                         }
                     }
                     if (this.userData.restrictSupplier) {

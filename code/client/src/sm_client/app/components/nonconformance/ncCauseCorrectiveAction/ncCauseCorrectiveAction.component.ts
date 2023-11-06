@@ -38,6 +38,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { StateParams } from "@uirouter/core";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -49,6 +50,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    isScreenViewOnly: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
@@ -83,6 +85,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     zoomElement: TipQaUiElement;
     splittedWarningMsgs: string[];
+    stateParams: StateParams;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -101,6 +104,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 	ngOnInit(): void {		
 		super.onInit();
+        this.isScreenViewOnly = false;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
@@ -810,6 +815,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.isScreenViewOnly = true;
     }
 
     setIsStatusViewOnly(disabled: boolean, canEditThisStatus: boolean = false): void {
@@ -1217,6 +1223,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 } else {
+                    if (this.stateParams.autoDisplayPopup84) {
+                        this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                    }
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
