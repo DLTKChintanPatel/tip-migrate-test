@@ -195,7 +195,7 @@
             </column>
         </property>
         <property name="reasonForAdjustmentMtsn" type="long">
-            <column name="REASON_FOR_ADJUSTMENT_MTSN" precision="18" scale="0">
+            <column name="REASON_FOR_ADJUSTMENT_MTSN" precision="18" scale="0" default="0">
                 <comment> Comment stating the Reason for Inventory Quantity adjustment </comment>
             </column>
         </property>
