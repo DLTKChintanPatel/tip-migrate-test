@@ -224,4 +224,6 @@ export interface CaType extends DomainBase, BaseInterface {
     calcWflDueWithDefFlwDays?: string;
     subtierSupplierValidate?: string;
     caTypeExt?: CaTypeExt;
+    validateAssignedToDueDateWca? : string;
+    validateAssignedToDueDateWfl?: string;
 }

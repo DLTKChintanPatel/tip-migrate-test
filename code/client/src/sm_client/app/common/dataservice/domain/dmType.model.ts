@@ -87,4 +87,6 @@ export class DmType implements BaseInterface{
     escNotifyRelViewNoti?: number;
     defaultDocPath?: string;
     dmTypeExt?: DmTypeExt;
+    validateAssignedToDueDateWe?: string;
+    validateAssignedToDueDateWr?: string;
 }

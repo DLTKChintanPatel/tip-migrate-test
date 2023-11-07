@@ -541,7 +541,11 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
                 "reqApprRejectComment":    "N",
                 "editOwnerWoReverseValue": false,
                 "forceActionDueDate":      "F"
-            }
+            },
+            "validateAssignedToDueDateWca": "F",
+            "validateAssignedToDueDateWcaValue": false,
+            "validateAssignedToDueDateWfl": "F",
+            "validateAssignedToDueDateWflValue": false
         };
     }
 

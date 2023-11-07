@@ -87,4 +87,6 @@ export interface DmTypePageHeaderRequestDTO extends DomainBase {
     defaultDocPath?: string;
     dmTypeExt?: DmTypeExt;
     useHistory?: string;
+    validateAssignedToDueDateWe?: string;
+    validateAssignedToDueDateWr?: string;
 }

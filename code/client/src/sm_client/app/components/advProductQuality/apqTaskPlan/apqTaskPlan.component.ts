@@ -43,6 +43,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { isNullOrUndefined } from "../../../utils/objectUtils";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -164,6 +165,28 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         this.deregisterTransitionOnStart();
         this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
+            let failedRowData = null;
+            this.apqTaskPlanGridData.forEach(row => {
+                let validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
+    
+                if(!isNullOrEmpty(validationMsg)){
+                    if (!failedRowData) {
+                        failedRowData = row;
+                    }
+                }
+    
+                if(validationMsg.length > 0 ){
+                     this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                     this.isModified = false;
+                     let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+                     let index = dataGrid.getRowIndexByKey(failedRowData);
+                     dataGrid.editRow(index);
+                 });
+                 }
+            });
+            if(!isNullOrUndefined(failedRowData)){
+                return false;
+            }
             if (this.isModified) {
                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -623,9 +646,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    saveTaskPlans() {
+    saveTaskPlans(fromInsertTask?: boolean) {
         let errorMsg = "";
+        let validationMsg = "";
         let failedRowData = null;
+        let validateAssignedToDueDateWpflag = false;
         this.apqTaskPlanGridData.forEach(row => {
             if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
@@ -636,8 +661,27 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     failedRowData = row;
                 }
             }
+
+            validationMsg = this.validateDueDateAssignedToforTaskCode(row, fromInsertTask);
+
+            if(!isNullOrEmpty(validationMsg)){
+                if (!failedRowData) {
+                    failedRowData = row;
+                }
+            }
+           
         });
-        if (errorMsg.length > 0) {
+        if (errorMsg.length > 0 || validationMsg.length > 0 ) {
+            if(validationMsg.length > 0 ){
+               return this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.isModified = false;
+                let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+                let index = dataGrid.getRowIndexByKey(failedRowData);
+                //dataGrid.focus(dataGrid.getRowElement(index));
+                dataGrid.editRow(index);
+                return false;
+            });
+            }else{
             errorMsg = errorMsg.slice(2);
             let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
             return this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -648,6 +692,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 dataGrid.editCell(index, "dateActionDue");
                 return false;
             });
+        }
         } else {
             this.populateManualCompletionTaskCompleteFlag();
             return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
@@ -899,17 +944,64 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     closeAndNavBack() {
+        let failedRowData = null;
+        let validationMsg = "";
+         
 		if (this.isModified) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-		} else {
-			this.navBackToApqProcessing();
+		}  else {
+            this.apqTaskPlanGridData.forEach(row => {
+                validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
+    
+                if(!isNullOrEmpty(validationMsg)){
+                    if (!failedRowData) {
+                        failedRowData = row;
+                    }
+                }
+    
+                if(validationMsg.length > 0 ){
+                     this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                     this.isModified = false;
+                     let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+                     let index = dataGrid.getRowIndexByKey(failedRowData);
+                     //dataGrid.focus(dataGrid.getRowElement(index));
+                     dataGrid.editRow(index);
+                 });
+                 }
+            });
+            if(isNullOrUndefined(failedRowData)) {
+                this.navBackToApqProcessing();
+            } 
 		}
 	}
 
     cancelAndNavBack() {
+        let failedRowData = null;
+        let validationMsg = "";
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             this.isModified = false;
-            this.navBackToApqProcessing();
+            this.apqTaskPlanGridData.forEach(row => {
+                validationMsg =  this.validateDueDateAssignedToforTaskCode(row, false);
+    
+                if(!isNullOrEmpty(validationMsg)){
+                    if (!failedRowData) {
+                        failedRowData = row;
+                    }
+                }
+    
+                if(validationMsg.length > 0 ){
+                     this.tipSharedService.messageDialogBoxService.show(validationMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                     this.isModified = false;
+                     let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+                     let index = dataGrid.getRowIndexByKey(failedRowData);
+                     //dataGrid.focus(dataGrid.getRowElement(index));
+                     dataGrid.editRow(index);
+                 });
+                 }
+            });
+            if(isNullOrUndefined(failedRowData)) {
+                this.navBackToApqProcessing();
+            }
         });
     }
 
@@ -1005,7 +1097,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             });
             this.apqTaskPlanGridData.push(taskObject);
         }
-        this.saveTaskPlans();
+        this.saveTaskPlans(true);
     }
 
     findLastSequenceNumber() {
@@ -1561,5 +1653,25 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     element.showInfoDrilldown(caption, params);
                 })
         }
+    }
+
+    validateDueDateAssignedToforTaskCode(row, fromInsertTask){
+        let validationMsg = "";
+        if((!isNullOrUndefined(fromInsertTask) && !fromInsertTask) || isNullOrUndefined(fromInsertTask))
+        {
+            if(this.domain.apqData.apqRecord?.apqStatus == 'WP' && this.domain.apqData.apqType?.validateAssignedToDueDateWp == 'T' && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue)))
+            {
+
+                if(isNullOrEmpty(row.dateActionDue) && isNullOrEmpty(row.assignTo)){
+                    validationMsg = this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
+                }else if (isNullOrEmpty(row.dateActionDue) && !isNullOrEmpty(row.assignTo)){
+                    validationMsg = this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
+                }else if(isNullOrEmpty(row.assignTo) && !isNullOrEmpty(row.dateActionDue)){
+                    validationMsg = this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode;
+                }
+                
+            }
+        }
+        return validationMsg;
     }
 }

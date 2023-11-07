@@ -409,7 +409,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						//     }
 						// });
 						if (this.isModified) {
-							this.saveTaskPlans(false, false, true).then(() => {
+							this.saveTaskPlans(false, false).then(() => {
 								e.component.selectRowsByIndexes([currentRow]);
 								this.updateViews();
 							});
@@ -561,13 +561,36 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 	}
 
-	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, doNotSaveAttachmentBars: boolean = false): Promise<void> {
+	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, fromInsertTask: boolean = false): Promise<void> {
 		// let deferred = this.$q.defer();
 		// deferred.resolve([]);
 		this.validFail = false;
 		$log.info('saveTaskPlans');
 		if (this.isModified) {
 			for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
+				if(!fromInsertTask)
+				{
+					if(((this.caRecord.caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
+						if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))
+						{
+							this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+this.caTaskPlanGridData[i].correctCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+							this.validFail = true;
+							return Promise.resolve();
+						}else if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && !isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)){
+
+							this.tipSharedService.messageDialogBoxService.show(this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+this.caTaskPlanGridData[i].correctCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+							this.validFail = true;
+							return Promise.resolve();
+						}else if(isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue) && !isNullOrEmpty(this.caTaskPlanGridData[i].assignTo)){
+
+							this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE+","+this.caTaskPlanGridData[i].correctCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+							this.validFail = true;
+							return Promise.resolve();
+						}
+						
+					}
+				}
+
 				if (!isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && this.caData?.caTypes?.caTypeExt?.reqTaskActionDueDate == "T"
 					&& isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)) {
 					let message = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE");
@@ -699,17 +722,25 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	closeAndNavBack() {
+		let validationMsg = "";
 		if (this.isModified) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else {
-			this.changeStateOnCloseOrCancel();
+			validationMsg = this.validateDueDateAssignToForTaskCode();
+			if(isNullOrEmpty(validationMsg)){
+				this.changeStateOnCloseOrCancel();
+			}
 		}
 	}
 
 	cancelAndNavBack() {
+		let validationMsg = "";
 		TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
 			this.isModified = false;
-			this.changeStateOnCloseOrCancel();
+			validationMsg = this.validateDueDateAssignToForTaskCode();
+			if(isNullOrEmpty(validationMsg)){
+				this.changeStateOnCloseOrCancel();
+			}	
 		});
 	}
 
@@ -838,7 +869,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             this.caTaskPlanGridData.push( taskObject );
         }
         this.isModified = true;
-        this.saveTaskPlans( true );
+        this.saveTaskPlans( true, false, true);
         this.isModified = false;
     }
 
@@ -1230,12 +1261,37 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		});
 	}
 
+validateDueDateAssignToForTaskCode(){
+	let validationMsg = "";
+	for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
+		if(((this.caRecord.caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
+				if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))
+				{
+					validationMsg = this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE;
+				}else if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && !isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)){
+					validationMsg = this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE;	
+				}else if(isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue) && !isNullOrEmpty(this.caTaskPlanGridData[i].assignTo)){
+					validationMsg = this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE;
+				}
+				if(validationMsg.length > 0)
+				{
+					this.tipSharedService.messageDialogBoxService.show(validationMsg+","+this.caTaskPlanGridData[i].correctCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+				}	
+			}
+		}
+	return validationMsg;
+}	
+
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
 				if (this.isModified) {
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+					return false;
+				}
+				let validationMsg = this.validateDueDateAssignToForTaskCode();
+				if(!isNullOrEmpty(validationMsg)){
 					return false;
 				}
                 super.cleanup();
