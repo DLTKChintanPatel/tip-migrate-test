@@ -38,13 +38,15 @@ export class DmActionHistoryService {
                 "alignment": 'center',
                 "dataField": 'afterResp',
                 "dataType":  'string',
-                "caption":   lang.AFTER_RESP
+                "caption":   lang.AFTER_RESP,
+                "cellTemplate": "afterRespViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterDept',
                 "dataType":  'string',
-                "caption":   lang.AFTER_DEPT
+                "caption":   lang.AFTER_DEPT,
+                "cellTemplate": "departmentViewTemplate",
             },
             {
                 "alignment": 'center',

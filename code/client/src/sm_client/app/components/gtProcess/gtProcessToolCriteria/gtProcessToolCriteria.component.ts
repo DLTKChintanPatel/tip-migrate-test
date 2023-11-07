@@ -46,6 +46,7 @@ import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'gt-process-query',
@@ -184,7 +185,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         let self = this;
         this.subscribeToEventQueueService(this.domain as any, 'SAVE_DATA', function () {
-            self.saveCritRows();
+            self.saveData();
         } );
         this.subscribeToEventQueueService(this.domain as any, 'CANCEL_DATA', function () {
             self.domain.resetToolCriteria();
@@ -384,6 +385,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0 && this.selectedCriteria && (e.selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != e.selectedRowsData[0].critType)) {
+                if (this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+                    this.showWarningIfTargetNull();
+                    return;
+                }
                 if (this.domain.recordEdited) {
                     this.futureRowIndex = this.getIndexOfCriteriaInGrid(e.selectedRowsData[0]);
                     if (this.checkPassFail() && this.checkResultText()) {
@@ -407,6 +412,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     } else {
                         e.component.selectRowsByIndexes( [this.selectedRowIndex] );
                     }
+                   
                 } else {
                     this.selectedCriteria = e.selectedRowsData[0];
                     this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
@@ -443,6 +449,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onCellClick = ( e ) => {
             $log.info( 'onCellClick', e );
             e.component.selectRowsByIndexes( [e.rowIndex] );
+            if (e.data?.toleranceType == "R") {
+                e.component.columnOption("target", "allowEditing", true);
+            } else {
+                e.component.columnOption("target", "allowEditing", false);
+            }
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
@@ -574,6 +585,31 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
+                        if (e.dataField == "target") {
+                            $log.info('onValueChanged', args);
+                            if(args.previousValue === null || e.row.data.measure === null) {
+                                e.row.data.target = args.value;
+                                e.row.data.specMin = e.row.data.target - e.row.data.positiveTolerance;
+                                e.row.data.specMax = e.row.data.target + e.row.data.negativeTolerance;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                            } else {
+                                let warning = self.getVariMessage("PASS_FAIL_MAY_CHANGE_IF_TARGET_CHANGES");
+                                warning = warning.replace("%1%", e.row?.data.critCode);
+                                self.tipSharedService.messageDialogBoxService.show(warning, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                    if (response === MESSAGE_DIALOG_BOX.YES) {
+                                        e.row.data.target = args.value;
+                                        e.row.data.specMin = e.row.data.target - e.row.data.positiveTolerance;
+                                        e.row.data.specMax = e.row.data.target + e.row.data.negativeTolerance;
+                                        e.row.data.isEdited = true;
+                                        self.onMeasurementChange(e.row.data, e.row.data.measure); 
+                                    } else {
+                                        e.row.data.target = args.previousValue;
+                                       
+                                    }
+                                });
+                            }
+                        }
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                             let params = {
@@ -596,6 +632,26 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.stateStoring = this.gtToolCriteriaGridDataGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gtToolCriteriaGridDataGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    showWarningIfTargetNull() {
+        let warning = this.getVariMessage("PLEASE_SET_CRITERIA_CODE_TARGET_VALUE");
+        warning = warning.replace("%1%", this.selectedCriteria.critCode);
+        this.tipSharedService.messageDialogBoxService.show(warning, MESSAGE_DIALOG_BOX.OK).then(response => {
+            if (response === MESSAGE_DIALOG_BOX.OK) {
+                this.focusTarget();
+            }
+        });
+    }
+
+    focusTarget () {
+        let gridInstance =  this.gtToolCriteriaGrid.getGridInstance();
+        let index = this.selectedRowIndex;
+        gridInstance.beginUpdate();
+        gridInstance.selectRowsByIndexes([ index ]);
+        gridInstance.focus(gridInstance.getCellElement(index, "target"));
+        gridInstance.editCell(index, "target");
+        gridInstance.endUpdate();
     }
 
     onMeasurementChange(rowData, newMeaurementValue) {
@@ -1038,6 +1094,14 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     recalculateRowOrder () {
         for ( let i = 0; i < this.gtToolCriteriaGridData.length; i++ ) {
             this.gtToolCriteriaGridData[i].rowOrder = i + 1;
+        }
+    }
+    saveData() {
+        if (this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+            this.showWarningIfTargetNull();
+            return;
+        } else {
+            this.saveCritRows();
         }
     }
 

@@ -882,6 +882,13 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
+        } else if ( this.critRecord.toleranceType == "R" ) {
+            this.specMinDisable = true;
+            this.specMaxDisable = true;
+            this.bilateralToleranceDisable = true;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
+            this.targetDisable = true;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();

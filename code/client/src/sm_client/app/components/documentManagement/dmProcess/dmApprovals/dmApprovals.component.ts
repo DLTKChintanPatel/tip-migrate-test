@@ -9,7 +9,7 @@ import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLoc
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import config from 'devextreme/core/config';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DmApprRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprRequestDTO.model';
 import lodash from 'lodash';
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
@@ -584,7 +584,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     validateAppr(): void {
-        showModal('#changeApprovalModel');
+        hideModal('#changeApprovalModel');
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.changeAppr.userId,
             "passwd":             this.changeAppr.password,

@@ -35,12 +35,14 @@ export class CaActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'afterResp',
-                "caption":   lang["AFTER_RESP"]
+                "caption":   lang["AFTER_RESP"],
+                "cellTemplate": "afterRespDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterDept',
-                "caption":   lang["AFTER_DEPT"]
+                "caption":   lang["AFTER_DEPT"],
+                "cellTemplate": "afterDeptDrillDown"
             },
             {
                 "alignment": 'center',
