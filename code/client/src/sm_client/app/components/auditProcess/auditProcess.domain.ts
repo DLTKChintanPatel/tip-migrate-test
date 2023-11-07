@@ -88,6 +88,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     previewCritDataList: CriteriaDetailsResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     addCol: {[key: string]: QueryBuilderField;};
+    allSelectedListRows: AuditListResultDTO[];
+    auditListGridData: AuditListResultDTO[];
     
     constructor() {
         super();
