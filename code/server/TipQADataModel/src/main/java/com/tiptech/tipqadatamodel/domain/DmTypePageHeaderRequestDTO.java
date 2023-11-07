@@ -106,6 +106,27 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
      private String useHistory;
 
+    private String validateAssignedToDueDateWe;
+
+    public String getValidateAssignedToDueDateWe() {
+        return validateAssignedToDueDateWe;
+    }
+
+    public void setValidateAssignedToDueDateWe(String validateAssignedToDueDateWe) {
+        this.validateAssignedToDueDateWe = validateAssignedToDueDateWe;
+    }
+
+    public String getValidateAssignedToDueDateWr() {
+        return validateAssignedToDueDateWr;
+    }
+
+    public void setValidateAssignedToDueDateWr(String validateAssignedToDueDateWr) {
+        this.validateAssignedToDueDateWr = validateAssignedToDueDateWr;
+    }
+
+    private String validateAssignedToDueDateWr;
+
+
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
     }
