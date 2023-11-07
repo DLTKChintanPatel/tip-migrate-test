@@ -9,7 +9,11 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
-import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
+import com.tiptech.tipqadatamodel.domain.AmResult;
+import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.dto.AmReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -23,11 +27,15 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,18 +49,25 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -87,6 +102,9 @@ public class AuditProcessReportService {
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
 
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
     public Map<String, String> getAuditProcessReportProperties(String filedir) throws FileNotFoundException, IOException{
         String contextPath = context.getRealPath("");
         logger.info("Language file path: "+contextPath + "WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport");
@@ -111,18 +129,180 @@ public class AuditProcessReportService {
         }
    }
     
-   public ReportResponseDTO generateAuditProcessReport(AmProcessReportDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
+   public ReportResponseDTO generateAuditProcessReport(AmReportRequestDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
-        response = this.fillJasperReport(compiledReportFilePath, request);
-        return response; 
+
+        if (request.getReportOption().equals("selectedCurAm") || ((request.getReportOption().equals(
+               "allAmInCq") && request.getAmsnList().size() == 1) || (request.getReportOption().equals(
+               "selectedAm") && request.getAmsnList().size() == 1))) {
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
+            AttachmentManager attachMgr = new AttachmentManager();
+            response = this.fillJasperReport(compiledReportFilePath, request, attachMgr);
+            if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
+                String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "AmProcReport";
+                File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+                String strDate = getCurrentLocalDateTimeStamp();
+                String zipFileName = "AmProcessReport";
+                String folderName = zipFileName + "_" + strDate;
+                String actualfolderPath = reportTempFolder + File.separator + folderName;
+                File file = new File(actualfolderPath);
+                if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                    //for (Map.Entry attach : attachmentsList.entrySet()) {
+                    for (int i = 0; i < attachMgr.size(); i++) {
+                        try {
+                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + attachMgr.getNewName(i));
+                            AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                            if (attach != null && attach.getAttachment() != null) {
+                                attachOutStream.write(attach.getAttachment());
+                            }
+                            attachOutStream.close();
+                        } catch (FileNotFoundException fnfe) {
+                            fnfe.printStackTrace(); //File does not exist
+                        }
+                    }
+                    OutputStream pdfOutStream = new FileOutputStream(
+                            actualfolderPath + File.separator + response.getFilename());
+                    if (response.getAttachment() != null) {
+                        pdfOutStream.write(response.getAttachment());
+                    }
+                    pdfOutStream.close();
+
+                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                    reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                    reportZip.close();
+                    File zipFile = new File(actualfolderPath + ".zip");
+                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                    response.setAttachment(zipByteArr);
+                    response.setFilename(zipFileName + ".zip");
+                    if (file.exists()) {
+                        FileUtils.forceDelete(file);
+                    }
+                    if (zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
+                }
+            }
+        } else if (request.getReportOption().equals("allAmInCq") || request.getReportOption().equals("selectedAm")) {
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
+            String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
+                    "AmProcReport";
+            File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+            String strDate = getCurrentLocalDateTimeStamp();
+            String zipFileName = "AmProcessReport";
+            String folderName = zipFileName + "_" + strDate;
+            String actualfolderPath = reportTempFolder + File.separator + folderName;
+            File file = new File(actualfolderPath);
+            if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+                for (Long amsn : request.getAmsnList()) {
+                    request.setAmsn(amsn);
+                    AttachmentManager attachMgr = new AttachmentManager();
+                    ReportResponseDTO attachment = this.fillJasperReport(compiledReportFilePath, request, attachMgr);
+                    reports.add(Triple.of(amsn, attachment, attachMgr));
+                }
+
+                for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
+                    ReportResponseDTO responsePdf = triple.getMiddle();
+                    AttachmentManager attachMgr = triple.getRight();
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    if (insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(
+                                actualfolderPath + File.separator + insideFolderName + File.separator + responsePdf.getFilename());
+                        if (responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
+                        pdfOutStream.close();
+                        if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
+                            for (int i = 0; i < attachMgr.size(); i++) {
+                                OutputStream attachOutStream = null;
+                                try {
+                                    attachOutStream = new FileOutputStream(
+                                            actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
+                                                    i));
+                                    AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                                    if (attach != null && attach.getAttachment() != null) {
+                                        attachOutStream.write(attach.getAttachment());
+                                    }
+                                    attachOutStream.close();
+                                } catch (FileNotFoundException fnfe) {
+                                    fnfe.printStackTrace(); //File does not exist
+                                    if (attachOutStream != null) {
+                                        attachOutStream.close();
+                                    }
+                                    attachOutStream = null;
+                                }
+                            }
+                        }
+                    } else {
+                        //TODO
+                        throw new IOException("No write permission");
+                    }
+                }
+                if (!reports.isEmpty()) {
+                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                    reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                    reportZip.close();
+                    File zipFile = new File(actualfolderPath + ".zip");
+                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                    response.setAttachment(zipByteArr);
+                    response.setFilename(zipFileName + ".zip");
+                    if (file.exists()) {
+                        FileUtils.forceDelete(file);
+                    }
+                    if (zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
+                } else {
+                    response.setFilename("No selection found.pdf");
+                }
+            }
+        } else if (request.getReportOption().equals("listOfAllAm")) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getAmBusinessUnit());
+            response = generateAuditListingResultReport(request.getAmsnList(), businessUnitList, request.isHeaderImage());
+        }
+
+        return response;
    }
+
+    private ReportResponseDTO generateAuditListingResultReport(List<Long> amsnList, List<String> businessUnitList, boolean isHeaderImage) throws IOException, JRException {
+        List<AmRecord> amRecordList = auditDAO.getAmRecordList(amsnList, businessUnitList);
+        JRBeanCollectionDataSource amRecordListSource = new JRBeanCollectionDataSource(amRecordList);
+
+        // Jaspersoft converts null in database to 'null'
+        for (AmRecord record : amRecordList) {
+            if(isNull(record.getSummary())) record.setSummary("");
+        }
+
+        /* Map to hold Jasper report Parameters */
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("ItemDataSource", amRecordListSource);
+        parameters.put("companyLogo", reportService.getCompanyLogo());
+        parameters.put("showGraphicHeader", isHeaderImage ? "T": "F");
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath =
+                webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+                        "amProcessReport" + File.separator + "amProcessListReport.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                new JREmptyDataSource());
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Audit Process Report For All Audits.pdf");
+        return response;
+    }
+
+    private String getCurrentLocalDateTimeStamp() throws SQLException {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
     
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmProcessReportDTO request) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
+    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmReportRequestDTO request, AttachmentManager attachMgr) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
         long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
-        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getAmBusinessUnit());
+        List<AmResult> amCriteria = auditDAO.getSavedCriteriaList(amRecord.getAmsn(), amRecord.getBusinessUnit());
         amRecord = timeZoneConvertService.convertTimeZoneForAmRecord(amRecord);
         String webAppContextPath = context.getRealPath("");
         webAppContextPath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"amProcessReport"+File.separator + "amProcessReport.properties";
@@ -165,13 +345,33 @@ public class AuditProcessReportService {
 
 //        
         Map parameters = new HashMap();
-        byte[] companyLogo = userInfo.getReportHeaderImage();
+        byte[] companyLogo = new byte[0];
+        if(request.isHeaderImage()) {
+            companyLogo = userInfo.getReportHeaderImage();
+        }
 //        byte dearr[] = Base64.decodeBase64(companyLogo); //getting java.lang.IllegalArgumentException exception and also not populating image in report header.
         if(companyLogo != null){
             InputStream companyLogoStream = new ByteArrayInputStream(companyLogo);
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
         }
+
+        // Add Attachments...
+        List<String> list;
+        if(!isNull(amRecord.getAttachmentGrp()) && (amRecord.getAttachmentGrp() > 0)) list = reportService.getAttachmentList(attachMgr,
+                    new AttachmentRequestDTO("AM", "A", amRecord.getAttachmentGrp(), amRecord.getBusinessUnit()), request.isPrintRelatedAttachments());
+        if(!isNull(amRecord.getAttachmentGrp2()) &&(amRecord.getAttachmentGrp2() > 0)) list = reportService.getAttachmentList(attachMgr,
+                    new AttachmentRequestDTO("AM", "A", amRecord.getAttachmentGrp2(), amRecord.getBusinessUnit()), request.isPrintRelatedAttachments());
+
+        if((amCriteria != null) && amCriteria.size() > 0) {
+            for(AmResult criteria : amCriteria) {
+                if(!isNull(criteria.getInstAttachmentGrp()) && (criteria.getInstAttachmentGrp() > 0)) list = reportService.getAttachmentList(attachMgr,
+                        new AttachmentRequestDTO("AM", "A", criteria.getInstAttachmentGrp(), criteria.getBusinessUnit()), request.isPrintRelatedAttachments());
+                if(!isNull(criteria.getResultAttachmentGrp()) && (criteria.getResultAttachmentGrp() > 0)) list = reportService.getAttachmentList(attachMgr,
+                        new AttachmentRequestDTO("AM", "A", criteria.getResultAttachmentGrp(), criteria.getBusinessUnit()), request.isPrintRelatedAttachments());
+            }
+        }
+
         parameters.put("reportHeader", "Audit Process Report");
         parameters.put("printedBy", userInfo.getLoginId());
 
