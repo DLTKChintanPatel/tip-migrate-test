@@ -10,6 +10,7 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import lodash from "lodash";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: 'audit-trail',
@@ -34,6 +35,7 @@ import lodash from "lodash";
     @ViewChild('5WhyHTMLEditor4') fiveWhyHTMLEditor4: DxHtmlEditorComponent;
     @ViewChild('5WhyHTMLEditor5') fiveWhyHTMLEditor5: DxHtmlEditorComponent;
     @ViewChild('5WhyRootCauseHTMLEditor') fiveWhyRootCauseHTMLEditor: DxHtmlEditorComponent; 
+    gridHelper: GridHelper;
     
     constructor(public  angularDataService: AngularDataService, public auditTrailService: AuditTrailService, public tipSharedService: TipSharedService) {
        
@@ -52,6 +54,8 @@ import lodash from "lodash";
     }
     
     ngAfterViewInit(): void {
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.auditTrailGridContainer, 
+        this.auditTrailGenericName, this.auditGrid.getGridInstance());
         this.auditTrailGridConfigs= this.getGridConfig();
     }
 
@@ -60,13 +64,13 @@ import lodash from "lodash";
     gridConfig.columns = this.auditTrailService.getAuditTrailGridColumns(this.vari[0]);
     gridConfig.columnAutoWidth = true;
     gridConfig.wordWrapEnabled = true;
-    // this.gridConfigs.stateStoring = this.auditTrailGridHelper.initGridStateStoring();
-    // this.gridConfigs.toolbar = this.auditTrailGridHelpers.getToolBarConfig(gridConfig.columns);
+ 
 
     gridConfig.onContentReady = (e) => {
         let keys = e.component.getSelectedRowKeys();
-        if ( keys.length == 0) {
-            this.currentSelectedRecord = e.component.selectRowsByIndexes([0]);
+        if ( keys != null && keys.length == 0) {
+             e.component.selectRowsByIndexes([0]);
+            // this.currentSelectedRecord = this.auditTrailGridData[0];
         }
     };
     gridConfig.onSelectionChanged = ( e ) => {
@@ -75,6 +79,8 @@ import lodash from "lodash";
         }
     };
 
+    gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+   
     return gridConfig;
 
   }
