@@ -194,6 +194,11 @@
                 <comment> Remaining Container Quantity for allocation/transaction of an Inventory</comment>
             </column>
         </property>
+        <property name="reasonForAdjustmentMtsn" type="long">
+            <column name="REASON_FOR_ADJUSTMENT_MTSN" precision="18" scale="0">
+                <comment> Comment stating the Reason for Inventory Quantity adjustment </comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

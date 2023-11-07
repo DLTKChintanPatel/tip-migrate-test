@@ -39,18 +39,30 @@ Begin
             ALTER TABLE TCM_INVENTORY_HIST ADD REMAINING_CONTAINER_QTY NUMERIC(14, 4);
         end;
 		
-		select @ex = count(1) from Q_FIELD where ID = 1415;
+		select @ex = count(1) from Q_FIELD where ID = 1416;
 		if @ex < 1
         begin
-			Insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) values (1415, 'REMAINING_CONTAINER_QTY', 'TCM_INFO_GROUP', 'number', 'TCM_INVENTORY.REMAINING_CONTAINER_QTY', 'F');
+			Insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) values (1416, 'REMAINING_CONTAINER_QTY', 'TCM_INFO_GROUP', 'number', 'TCM_INVENTORY.REMAINING_CONTAINER_QTY', 'F');
 		end;
 		
-		select @ex = count(1) from q_type_fields where q_field_id = 1415 and q_type = 'TCM';
+		select @ex = count(1) from q_type_fields where q_field_id = 1416 and q_type = 'TCM';
 		if @ex < 1
 		BEGIN
-		  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES('TCM', 1415, 31, 'TCM_INFO_GROUP', NULL, NULL, NULL);
+		  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES('TCM', 1416, 31, 'TCM_INFO_GROUP', NULL, NULL, NULL);
 		End;
+		
+		set @ex = dbo.columnExists('TCM_INVENTORY', 'REASON_FOR_ADJUSTMENT_MTSN');
+        if @ex < 1
+        begin
+            ALTER TABLE TCM_INVENTORY ADD REASON_FOR_ADJUSTMENT_MTSN NUMERIC(18, 0);
+        end;
 
+        set @ex = dbo.columnExists('TCM_INVENTORY_HIST', 'REASON_FOR_ADJUSTMENT_MTSN');
+        if @ex < 1
+        begin
+            ALTER TABLE TCM_INVENTORY_HIST ADD REASON_FOR_ADJUSTMENT_MTSN NUMERIC(18, 0);
+        end;
+		
 
 
 	-- ----------------------------------------------------------------------

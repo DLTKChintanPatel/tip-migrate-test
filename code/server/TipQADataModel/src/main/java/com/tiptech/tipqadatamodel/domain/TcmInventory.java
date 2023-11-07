@@ -98,6 +98,7 @@ public class TcmInventory extends DomainBase {
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
     private BigDecimal remainingContainerQty;
+    private long reasonForAdjustmentMtsn;
 
 //    non db fields
     private String partDesc;
@@ -652,5 +653,13 @@ public class TcmInventory extends DomainBase {
     
     public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
         this.remainingContainerQty = remainingContainerQty;
+    }
+    
+    public long getReasonForAdjustmentMtsn() {
+        return reasonForAdjustmentMtsn;
+    }
+    
+    public void setReasonForAdjustmentMtsn(long reasonForAdjustmentMtsn) {
+        this.reasonForAdjustmentMtsn = reasonForAdjustmentMtsn;
     }
 }
