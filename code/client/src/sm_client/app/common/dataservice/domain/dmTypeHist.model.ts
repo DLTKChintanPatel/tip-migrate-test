@@ -86,4 +86,6 @@ export interface DmTypeHist extends DomainBase {
     escNotifyRelViewNoti?: number;
     defaultDocPath?: string;
     dmTypeExtHist?: DmTypeExtHist;
+    validateAssignedToDueDateWe?: string;
+    validateAssignedToDueDateWr?: string;
 }

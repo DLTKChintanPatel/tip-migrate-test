@@ -225,4 +225,6 @@ export interface CaTypeHist extends DomainBase, BaseInterface {
     calcWflDueWithDefFlwDays?: string;
     subtierSupplierValidate?: string;
     caTypeExt?: CaTypeExtHist;
+    validateAssignedToDueDateWca? : string;
+    validateAssignedToDueDateWfl?: string;
 }
