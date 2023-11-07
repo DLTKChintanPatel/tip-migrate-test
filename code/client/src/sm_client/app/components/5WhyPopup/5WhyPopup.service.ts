@@ -12,9 +12,7 @@ import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopu
   providedIn: 'root',
 })
 export class Popup5WhyService {
-    getpopup5WhyData(params: Get5WhyPopupRequestDTO) {
-        throw new Error('Method not implemented.');
-    }
+
     constructor(private angularDataService: AngularDataService) {}
 
     get5WhyPopupData(params: Get5WhyPopupRequestDTO) {

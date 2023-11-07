@@ -243,7 +243,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     onInit() {
         super.onInit();
         this.getPwAdmin();
-        this.moduleName = "NC";
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
@@ -2049,13 +2048,12 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
                     screenIsViewOnly : isScreenViewOnly,
-                    moduleSn : ncRecord.casn,
+                    moduleSn : ncRecord.ncsn,
                     letter : letter,
                     record : ncRecord,
                     isRequired : isRequired 
                 };
                 this.fiveWhyPopUpTitle = "Popup Id 84 - NC 5 Why Popup";
-                this.moduleName = "NC";
                 element.openPopup5Why(params);
                 resolve('');
              });

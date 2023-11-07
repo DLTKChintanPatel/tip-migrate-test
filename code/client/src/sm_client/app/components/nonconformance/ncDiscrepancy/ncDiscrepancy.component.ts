@@ -3079,7 +3079,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F'))
                     || !this.domain.relatedNcTypeAllowsEdit);
                     if (this.stateParams.autoDisplayPopup75) {
-                        this.openPopup75();
+                        this.openPopup(75);
                     }
                     if (this.stateParams.autoDisplayPopup84) {
                         this.openPopup84(isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
@@ -3856,9 +3856,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
-    openPopup75(): void {
-        this.initializePopup75AndLoadData();
-        showModal("#popUp75Modal");
+    openPopup(popupVal): void {
+        if (popupVal === 75) {
+            this.initializePopup75AndLoadData();
+            showModal("#popUp75Modal");
+        } else if (popupVal === 84) {
+            this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
     }
 
     initializePopup75AndLoadData(): void {

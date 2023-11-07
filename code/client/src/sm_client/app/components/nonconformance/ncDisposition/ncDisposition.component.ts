@@ -6288,4 +6288,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             $("#dispPn").trigger("focus");
         }
     }
+
+    openPopup(popupVal): void {
+        if (popupVal === 67) {
+            this.openPopup67();
+        } else if (popupVal === 84) {
+            this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltDisPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
+    }
 }

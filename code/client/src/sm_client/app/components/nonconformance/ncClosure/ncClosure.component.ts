@@ -2007,4 +2007,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     //     this.dataSegmentFindForm.loadComponent()
     //         .then(element => super.testAddDataSegment(element))
     // }
+
+    openPopup(popupVal): void {
+        if (popupVal === 67) {
+            this.openPopup67();
+        } else if (popupVal === 84) {
+            this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
+    }
 }

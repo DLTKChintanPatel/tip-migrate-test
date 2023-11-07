@@ -278,7 +278,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.domain.isShopFloorNc) {
             this.updateNcTabUrls(true);
         }
-
+        this.moduleName = "NC";
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
