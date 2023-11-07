@@ -187,6 +187,41 @@ export class GenericHistory implements AfterViewInit {
 		}
     }
 
+    
+    drillDownAfterResp(index: number): void {
+        let datagrid = this.dataGrid.getGridInstance();
+        let key = datagrid.getKeyByRowIndex(index);
+		if (key) {
+			datagrid.byKey(key).then(data => {
+                this.infoDrillDown.loadComponent()
+                    .then(element => {
+                        element.showInfoDrilldown(this.vari[0].AFTER_RESPONSIBLE, {
+                            drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                            drilldownValue: data.afterResp,
+                            businessUnit: data.businessUnit
+                        });
+                    })
+            });
+		}
+    }
+
+    drillDownAfterDept(index: number): void {
+        let datagrid = this.dataGrid.getGridInstance();
+        let key = datagrid.getKeyByRowIndex(index);
+		if (key) {
+			datagrid.byKey(key).then(data => {
+                this.infoDrillDown.loadComponent()
+                    .then(element => {
+                        element.showInfoDrilldown(this.vari[0].DEPARTMENT_DETAILS, {
+                            drilldownType: new Enums().INFO_DRILLDOWN_TYPE.DEPARTMENT,
+                            drilldownValue: data.afterDept,
+                            businessUnit: data.businessUnit
+                        });
+                    })
+            });
+		}
+    }
+
     commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         if (this.saveAttachmentGrp) {
             this.saveAttachmentGrp.emit(attachmentGrp);
