@@ -13,4 +13,8 @@ export interface TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO {
     commentUpdated?: boolean;
     preReleaseNumber?: string;
     clearPreReleaseNumber?: string;
+    shelfLifeCalcDateType?: string;
+    manufactureDate?: string;
+    newRemainingContainerQty?: number;
+    remainingContainerQtyUpdate?: number;
 }

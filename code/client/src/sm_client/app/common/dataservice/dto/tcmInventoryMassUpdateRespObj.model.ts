@@ -13,4 +13,5 @@ export interface TcmInventoryMassUpdateRespObj {
     remainingRoomMinutes?: number;
     requalificationPerformed?: number;
     preReleaseNumber?: string;
+    remainingContainerQty?: number;
 }
