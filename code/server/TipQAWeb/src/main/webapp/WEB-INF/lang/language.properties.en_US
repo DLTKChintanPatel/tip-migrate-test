@@ -11763,3 +11763,5 @@ NEW_REMAINING_CONTAINER_QUANTITY = New Remaining Container Quantity
 ADJUSTMENT_QUANTITY_PLUS_MINUS = Adjustment Quantity +/-
 REASON_FOR_ADJUSTMENT = Reason for Adjustment
 PLEASE_ENTER_EITHER_A_POSITIVE_OR_NEGATIVE_ADJUSGTMENT_QUANTITY = Please enter either a positvie or negative adjustment quantity
+REMAINING_CONTAINER_QTY_UPDATE = Remaining Container Quantity Update
+PLEASE_ENTER_RASON_FOR_ADJUSTMENT = Please enter a Reason for Adjustment Comment

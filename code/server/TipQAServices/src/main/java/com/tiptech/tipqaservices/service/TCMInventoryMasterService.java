@@ -1553,6 +1553,17 @@ public class TCMInventoryMasterService {
         if(isNull(req.getRequalificationRecord().getNewShelfLifeExpirationDate())) {
             req.getRequalificationRecord().setNewShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
         }
+
+        if (!isNull(req.getRemainingContainerQtyUpdate())) {
+            BigDecimal newRemainingContainerQty = req.getRemainingContainerQtyUpdate().add(
+                    inventory.getRemainingContainerQty() == null ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
+            newRemainingContainerQty = newRemainingContainerQty.max(BigDecimal.ZERO);
+            inventory.setRemainingContainerQty(newRemainingContainerQty);
+        }
+
+        if (!isNull(req.getNewRemainingContainerQty())) {
+            inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
+        }
     }
 
     public void  tcmUpdateTransactionRecordForOutStatus(TcmTransaction transactionOutRecord,  TcmInventory inventory){
@@ -1563,6 +1574,7 @@ public class TCMInventoryMasterService {
         transactionOutRecord.setRevisedBy(userInfo.getLoginId());
         transactionOutRecord.setDateRevised(dateUtils.getCurrentUTCDate());
         transactionOutRecord.setInventoryStatus(inventory.getInventoryStatus());
+        transactionOutRecord.setRemainingContainerQty(inventory.getRemainingContainerQty());
         List<Object> saveObjectList = new ArrayList<>();
         saveObjectList.add(transactionOutRecord);
         temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
@@ -1618,7 +1630,9 @@ public class TCMInventoryMasterService {
                     existingMemoText = existingMemoText.concat(" <br> <br>");
                 }
                 existingMemoText = existingMemoText.concat(request.getCommentText());
-                inventory.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn()));
+                long mtsn = memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
+                inventory.setCommentMtsn(mtsn);
+                inventory.setReasonForAdjustmentMtsn(mtsn);
             }
 
             if(!isNull(request.getAttachmentGroup()) && request.getAttachmentGroup() > 0 ){
@@ -2206,6 +2220,17 @@ public class TCMInventoryMasterService {
         if(!isNull(req.getNewRemainingRoomMinutes())) {
             inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
         }
+
+        if (!isNull(req.getRemainingContainerQtyUpdate())) {
+            BigDecimal newRemainingContainerQty = req.getRemainingContainerQtyUpdate().add(
+                    inventory.getRemainingContainerQty() == null ? BigDecimal.ZERO : inventory.getRemainingContainerQty());
+            newRemainingContainerQty = newRemainingContainerQty.max(BigDecimal.ZERO);
+            inventory.setRemainingContainerQty(newRemainingContainerQty);
+        }
+
+        if (!isNull(req.getNewRemainingContainerQty())) {
+            inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
+        }
     }
 
     private void calculateExpirationDates(TcmInventory inventory, TCMInventoryPartResponseDTO partData) {
@@ -2257,6 +2282,8 @@ public class TCMInventoryMasterService {
         } else if (!isNullorEmpty(req.getPreReleaseNumber())) {
             requalificationRec.setPreReleaseNumber(req.getPreReleaseNumber());
         }
+        requestDTO.setNewRemainingContainerQty(req.getNewRemainingContainerQty());
+        requestDTO.setRemainingContainerQtyUpdate(req.getRemainingContainerQtyUpdate());
         return  requestDTO;
     }
 
@@ -2274,6 +2301,7 @@ public class TCMInventoryMasterService {
         respObj.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
         respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
         respObj.setPreReleaseNumber(inventory.getPreReleaseNumber());
+        respObj.setRemainingContainerQty(inventory.getRemainingContainerQty());
     }
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
@@ -2324,7 +2352,9 @@ public class TCMInventoryMasterService {
                         existingMemoText = existingMemoText.concat(" <br> <br>");
                     }
                     existingMemoText = existingMemoText.concat(req.getMassComments());
-                    inventory.setCommentMtsn(memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn()));
+                    long mtsn = memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
+                    inventory.setCommentMtsn(mtsn);
+                    inventory.setReasonForAdjustmentMtsn(mtsn);
                 }
 
                 if(!isNull(req.getAttachmentGroup()) && req.getAttachmentGroup() > 0 ){
