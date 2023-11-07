@@ -50,7 +50,7 @@ type ProcessReportOption = {
 	includeTaskPlanning?: boolean;
 	businessUnit?: string;
     useEmail?: boolean;
-    includePopUpInformation?: any;
+    includePopUpInformation?: boolean;
 }
 
 @Component({
@@ -688,6 +688,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             params.casnList = this.domain.gridList.map(item => item.casn);
         }
         params.casn = this.domain.selectedListRow.casn;
+        params.includePopUpInformation = this.processReport.includePopUpInformation;
         return params;
     }
 

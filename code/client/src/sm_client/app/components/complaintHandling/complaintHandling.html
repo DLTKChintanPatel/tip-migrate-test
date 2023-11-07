@@ -390,6 +390,14 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
+                                        <label class="tipitem">{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
+                                        <input id='complaintHandling5' type="checkbox"  [(ngModel)]="processParams.includePopUpInformation"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
                                         <label class="tipitem">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
                                         <input id='complaintHandling5' type="checkbox" [disabled]="processParams.reportOption == 'listOfAllCh'" [(ngModel)]="processParams.printAttach"/>
                                     </div>
