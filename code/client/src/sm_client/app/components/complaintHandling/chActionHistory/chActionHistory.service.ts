@@ -44,14 +44,16 @@ export class ChActionHistoryService {
                 "alignment": 'center',
                 "dataField": 'afterResp',
                 "dataType":  'string',
-                "caption":   lang['AFTER_RESP']
+                "caption":   lang['AFTER_RESP'],
+                "cellTemplate": "afterRespDrillDown"
             },
             {
 				"id":	'chActionHistoryGrid4',
                 "alignment": 'center',
                 "dataField": 'afterDept',
                 "dataType":  'string',
-                "caption":   lang['AFTER_DEPT']
+                "caption":   lang['AFTER_DEPT'],
+                "cellTemplate": "afterDeptDrillDown"
             },
             {
 				"id":	'chActionHistoryGrid5',

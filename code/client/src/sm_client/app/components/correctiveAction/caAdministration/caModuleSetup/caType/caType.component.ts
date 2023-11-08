@@ -542,7 +542,8 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
                 "reqApprRejectReason":     "N",
                 "reqApprRejectComment":    "N",
                 "editOwnerWoReverseValue": false,
-                "forceActionDueDate":      "F"
+                "forceActionDueDate":      "F",
+                'tabOptForContainmentAction': 'D'
             }
         };
     }

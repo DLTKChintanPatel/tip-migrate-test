@@ -2839,6 +2839,7 @@ export enum INFO_DRILLDOWN_TYPE {
   COMMODITY =    9,
   CUSTOMER =     10,
   MANUFACTURER = 11,
+  DEPARTMENT = 12,
 };
 
 export enum STATUS_CODE_TYPE {

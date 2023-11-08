@@ -48,18 +48,24 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
 
         this.moduleListForAssignedTo = [
             { "value": 'AM', "text": this.vari[0].AM_MULTI_SELECT },
+            { "value": 'APQ', "text": this.vari[0].APQ_MULTI_SELECT },
             { "value": 'CA', "text": this.vari[0].CA_MULTI_SELECT },
             { "value": 'CH', "text": this.vari[0].CH_MULTI_SELECT },
+            { "value": 'CM', "text": this.vari[0].CM_MULTI_SELECT },
             { "value": 'DM', "text": this.vari[0].DM_MULTI_SELECT },
+            { "value": 'FME', "text": this.vari[0].FME_MULTI_SELECT },
             { "value": 'NC', "text": this.vari[0].NC_MULTI_SELECT },
-            { "value": 'SPR', "text": this.vari[0].SPR_MULTI_SELECT }
+            { "value": 'RSK', "text": this.vari[0].RSK_MULTI_SELECT }
         ];
         this.moduleListForAuthor = [
+            { "value": 'APQ', "text": this.vari[0].APQ_MULTI_SELECT },
             { "value": 'CA', "text": this.vari[0].CA_MULTI_SELECT },
             { "value": 'CH', "text": this.vari[0].CH_MULTI_SELECT },
+            { "value": 'CM', "text": this.vari[0].CM_MULTI_SELECT },
             { "value": 'DM', "text": this.vari[0].DM_MULTI_SELECT },
+            { "value": 'FME', "text": this.vari[0].FME_MULTI_SELECT },
             { "value": 'NC', "text": this.vari[0].NC_MULTI_SELECT },
-            { "value": 'SPR', "text": this.vari[0].SPR_MULTI_SELECT }
+            { "value": 'RSK', "text": this.vari[0].RSK_MULTI_SELECT }
         ];
 
         /** First entering this component */

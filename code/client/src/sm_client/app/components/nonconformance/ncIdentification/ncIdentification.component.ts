@@ -7396,15 +7396,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
-        let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
-        let ncLineList = [];
+        //let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
+        let parentLines = lodash.get(this.stateParams, "ncDataInfo.ncRecordParams.ncLineList", []);
+       
+        let ncLineList:any[] = [];
         for (let j = 0; j < parentLines.length; j++) {
-            if (selectLinesNotSerialNumbers ||
-               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
                     parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
-            }
+            
         }
         if (!listNullOrEmpty(ncLineList)) {
             let param_B: NclineListDTO = {
