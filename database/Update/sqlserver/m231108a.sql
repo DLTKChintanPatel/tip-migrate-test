@@ -5,7 +5,7 @@
        date: 11/08/2023
    versions: 10.18
       issue: 1963590
-       desc: Add Date Effectiveness Due and re-group in query builder for CA
+       desc: Add Date Effectiveness Due and re-group DATA_CONTAINMENT_DUE in query builder for CA
 */
 
 DECLARE @filename varchar(10)
