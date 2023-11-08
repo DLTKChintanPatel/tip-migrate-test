@@ -16,6 +16,7 @@ import java.util.List;
 public class DocumentFamilyViewResponseDTO extends BaseDTO{
     private List<DocumentFamilyTreeView> documentFamilyTreeView = new ArrayList<>();
     private DocumentFamilyNodeView DocumentFamilyNodeView;
+    private List<DocumentFamilyNodeView> documentFamilyNodeViewList = new ArrayList<>();
 
     public List<DocumentFamilyTreeView> getDocumentFamilyTreeView() {
         return documentFamilyTreeView;
@@ -35,5 +36,13 @@ public class DocumentFamilyViewResponseDTO extends BaseDTO{
 
     public void addDocumentFamilyTreeView(List<DocumentFamilyTreeView> documentFamilyTreeView) {
         this.documentFamilyTreeView.addAll(documentFamilyTreeView);
+    }
+
+    public List<DocumentFamilyNodeView> getDocumentFamilyNodeViewList() {
+        return documentFamilyNodeViewList;
+    }
+
+    public void setDocumentFamilyNodeViewList(List<DocumentFamilyNodeView> documentFamilyNodeViewList) {
+        this.documentFamilyNodeViewList = documentFamilyNodeViewList;
     }
 }
