@@ -45,6 +45,9 @@ import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonc
 import { Observable } from 'rxjs';
 import { FracasIdentifierListResponseDTO } from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListResponseDTO.model";
 import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model";
+import { LocationWorkCenterRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -215,6 +218,14 @@ export class NcIdentificationService {
 
     nonconformanceCreateFromLinked(request: NonconformanceLinkedCreateRequestDTO): Observable<NonconformanceDTO> {
         return this.angularDataService.nonconformanceCreateFromLinked(request).pipe(map(result => result.body));
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO): Observable<LocationFactoryRelListResponseDTO> {
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
+    }
+
+    getLocationWorkCenterRelList(params: LocationCodeListRequestDTO): Observable<LocationWorkCenterRelListResponseDTO> {
+        return this.angularDataService.getLocationWorkCenterRelList(params).pipe(map(response => response.body));
     }
 
     getAssociatedReceiversGridColumns(lang: Map<string, string>): TipGridColumn[] {

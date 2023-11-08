@@ -502,6 +502,9 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             "dispositionDesc":            null,
             "editReportableOnDispTab":    "F",
             "validateResponsibleUser":    "O",
+            "useLocationFactoryRel":      "F",
+            "useLocationWorkCenterRel":   "F",
+            "validateResponsibleUser":    "O",
             "validateAssignedToDueDateWd": "F",
             "validateAssignedToDueDateWcl": "F"
         };

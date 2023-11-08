@@ -30,7 +30,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
                         <input id='codeUsage3' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.caShowCcDescValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.caShowCcDesc" 
                         (focus)="helpModalListener(vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:2')" />
                     </div>
                 </div>
@@ -38,7 +38,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
                         <input id='codeUsage4' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.caShowCaDescValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.caShowCaDesc" 
                         (focus)="helpModalListener(vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:3')" />
                     </div>
                 </div>
@@ -51,7 +51,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION}}</label>
                         <input id='codeUsage5' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCcValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCc" 
                         (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_CAUSE_CODE_RELATION, 'Use_CA_Type_Cause_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:4')" />
                     </div>
                 </div>
@@ -59,7 +59,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION}}</label>
                         <input id='codeUsage6' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCaValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCa" 
                         (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_CORRECTIVE_ACTION_RELATION, 'Use_CA_Type_Corr_Act', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:5')" />
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION}}</label>
                         <input id='codeUsage7' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToStdTextValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToStdText" 
                         (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_STANDARD_TEXT_RELATION, 'Use_CA_Type_Stand_Text', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:6')" />
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION}}</label>
                         <input id='codeUsage8' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCategoryValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToCategory" 
                         (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_CATEGORY_CODE_RELATION, 'Use_CA_Type_to_Category', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:7')" />
                     </div>
                 </div>
@@ -83,7 +83,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION}}</label>
                         <input id='codeUsage9' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToProcessValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToProcess" 
                         (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_PROCESS_CODE_RELATION, 'Use_CA_Type_to_Process', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:8')" />
                     </div>
                 </div>
@@ -91,7 +91,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION}}</label>
                         <input id='codeUsage10' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaTypeToFactoryValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaTypeToFactory" 
                         (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_FACTORY_CODE_RELATION, 'Use_CA_Type_to_Factory', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:9')" />
                     </div>
                 </div>
@@ -99,7 +99,7 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION}}</label>
                         <input id='codeUsage11' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToDefectLocationValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useCaToDefectLocation" 
                         (focus)="helpModalListener(vari[0].USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION, 'Use_CA_Type_Def_Loc_Rel', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:10')" />
                     </div>
                 </div>
@@ -107,8 +107,24 @@
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
                         <input id='codeUsage12' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useProjectToProgramValue" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useProjectToProgram" 
                         (focus)="helpModalListener(vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION, 'Use_Project_to_Program_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:11')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vari[0].USE_LOCATION_FACTORY_RELATION}}</label>
+                        <input id='codeUsage20' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useLocationFactoryRel" 
+                        (focus)="helpModalListener(vari[0].USE_LOCATION_FACTORY_RELATION, 'Use_Location_Factory_Relation', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:19')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vari[0].USE_LOCATION_WORK_CENTER_RELATION}}</label>
+                        <input id='codeUsage21' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useLocationWorkCenterRel" 
+                        (focus)="helpModalListener(vari[0].USE_LOCATION_WORK_CENTER_RELATION, 'Use_Location_Work_Center_Relation', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:20')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -117,7 +133,7 @@
                             <legend class="scheduler-border">{{vari[0].ENABLE_ADDITIONAL_CA_TYPE_TO_APPROVAL_RELATIONS}}</legend>
                             <label>{{vari[0].LOCATION_CODE}}</label>
                             <input id='codeUsage13' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
-                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.enableApprovalRelationValue" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.enableApprovalRelation" 
                             (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:12')" />
                         </fieldset>
                     </div>
@@ -137,7 +153,7 @@
                                 <div class="col-sm-12 text-center">
                                     <label>{{vari[0].CATEGORY_CODE}}</label>
                                     <input id='codeUsage14' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
-                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCatNewValue"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCatNew"
                                         (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:13')" />
                                 </div>
                             </div>
@@ -145,7 +161,7 @@
                                 <div class="col-sm-12 text-center">
                                     <label>{{vari[0].PROCESS_CODE}}</label>
                                     <input id='codeUsage15' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
-                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillPcNewValue"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillPcNew"
                                         (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:14')" />
                                 </div>
                             </div>
@@ -158,7 +174,7 @@
                                 <div class="col-sm-12 text-center">
                                     <label>{{vari[0].CAUSE_CODE}}</label>
                                     <input id='codeUsage16' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
-                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCcWcaValue"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCcWca"
                                         (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:15')" />
                                 </div>
                             </div>
@@ -166,7 +182,7 @@
                                 <div class="col-sm-12 text-center">
                                     <label>{{vari[0].CORRECTIVE_ACTION}}</label>
                                     <input id='codeUsage17' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCaWcaValue"
+                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fillCaWca"
                                     (focus)="helpModalListener(vari[0].CORRECTIVE_ACTION, 'Require_These_Codes', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:16')" />
                                 </div>
                             </div>

@@ -224,6 +224,8 @@ export interface CaTypeHist extends DomainBase, BaseInterface {
     limitReassignToAuthor?: string;
     calcWflDueWithDefFlwDays?: string;
     subtierSupplierValidate?: string;
+    useLocationFactoryRel?: string;
+    useLocationWorkCenterRel?: string;
     caTypeExt?: CaTypeExtHist;
     validateAssignedToDueDateWca? : string;
     validateAssignedToDueDateWfl?: string;

@@ -19,7 +19,7 @@ import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
@@ -73,6 +73,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
+import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
 import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
@@ -1886,6 +1889,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "dropdownselection":       "locationCodeList",
                 "ngClickEvent":        	   this.openLocationFindForm.bind(this),
                 "ngChangeEvent":      	   this.dataModified.bind(this),
+				"ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
@@ -1925,6 +1929,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "bindValue":               "workCenter",
                 "ngChangeEvent":           this.changeWorkCenter.bind(this),
                 "ngClickEvent":        	   this.openWorkCenterFindForm.bind(this),
+				"ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
@@ -2516,6 +2521,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "dataSource":              this.caRecord,
                 "bindValue":               "caFactoryCode",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
+				"ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
                 "dropdownselection":       "factoryList",
                 "ngClickEvent":        		(this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? null : this.openFactoryFindForm.bind(this),
                 "maxlength":               10,
@@ -2996,6 +3002,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.caRecord && selectedRow[0]) {
 			this.caRecord.caLocation = selectedRow[0].locateCode;
 			this.dataModified();
+			this.locationFactoryWorkCenterChanged();
 			// this.focusId = "caLocation";
 			// this.doFocus();
 		}
@@ -3020,7 +3027,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openWorkCenterFindForm(): void {
 		this.workCenterFindForm.loadComponent().then(element => {
-			element.showFindForm(false);
+			element.showFindForm(false, this.caType.useLocationWorkCenterRel ? this.caRecord.caLocation : null);
 		});
 	}
 
@@ -3175,7 +3182,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openFactoryFindForm(): void {
 		this.factoryFindForm.loadComponent().then(element => {
-			element.showFindForm("CA", false);
+			element.showFindForm("CA", false, this.caType.useLocationFactoryRel ? this.caRecord.caLocation : null);
 		});
 	}
 
@@ -4969,6 +4976,45 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                             resolve([]);
                         }
                     });
+            });
+        }
+    }
+
+    locationFactoryWorkCenterChanged(): void {
+        if (this.caType.useLocationFactoryRel == "T" && !isNullOrEmptyString(this.caRecord.caFactoryCode) && !isNullOrEmptyString(this.caRecord.caLocation)) {
+            let params: LocationCodeListRequestDTO = {
+                locateCode:     this.caRecord.caLocation,
+                businessUnit:   this.userData.businessUnit
+            }
+            this.caIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                    let exist: boolean = relations.some(rel => rel.factoryCode == this.caRecord.caFactoryCode);
+                    if (!exist) {
+                        this.caRecord.caFactoryCode = "";
+                        this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
+        if (this.caType.useLocationWorkCenterRel == "T" && !isNullOrEmptyString(this.caRecord.workCenter) && !isNullOrEmptyString(this.caRecord.caLocation)) {
+            let params: LocationCodeListRequestDTO = {
+                locateCode:     this.caRecord.caLocation,
+                businessUnit:   this.userData.businessUnit
+            }
+            this.caIdentificationService.getLocationWorkCenterRelList(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let relations: LocationWorkCenterRelDTO[] = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                    let exist: boolean = relations.some(rel => rel.workCenter == this.caRecord.workCenter);
+                    if (!exist) {
+                        this.caRecord.workCenter = "";
+                        this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
             });
         }
     }

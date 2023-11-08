@@ -28,6 +28,8 @@ import { NclineListDTO } from "../../../common/dataservice/dto/nclineListDTO.mod
 import { RskTaskPlanListResponseDTO } from "../../../common/dataservice/dto/rskTaskPlanListResponseDTO.model";
 import { RskTaskPlanSaveRequestDTO } from "../../../common/dataservice/dto/rskTaskPlanSaveRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model";
+import { LocationWorkCenterRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -138,6 +140,14 @@ export class CaIdentificationService {
     
     saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
         return this.angularDataService.saveOrUpdateCmRecord(params).pipe(map(result => result.body));
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO): Observable<LocationFactoryRelListResponseDTO> {
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
+    }
+
+    getLocationWorkCenterRelList(params: LocationCodeListRequestDTO): Observable<LocationWorkCenterRelListResponseDTO> {
+        return this.angularDataService.getLocationWorkCenterRelList(params).pipe(map(response => response.body));
     }
 
     getAssociatedPartNumbersColumns(lang: Map<string, string>, self: any): TipGridColumn[] {

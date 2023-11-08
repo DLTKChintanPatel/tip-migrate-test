@@ -161,6 +161,8 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+import { LocationToFactoryRelationModule } from "./nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelation.module";
+import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.module";
 
 @NgModule({
   imports: [
@@ -329,6 +331,8 @@ import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/d
     TestInspectModule,
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,
+    LocationToFactoryRelationModule,
+    LocationToWorkCenterRelationModule,
   ],
   entryComponents: []
 })
