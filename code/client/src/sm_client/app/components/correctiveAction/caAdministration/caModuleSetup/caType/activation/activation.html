@@ -228,6 +228,28 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12">
+                                <label>{{vari[0].TAB_OPTION}}</label>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <label>
+                                        <input id='tabOptionDiscrepancy' type="radio" name="tabOption" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.tabOptForContainmentAction"
+                                             [disabled]="!enableTabOption()" (change)="dataModified()" value="D"/>
+                                        {{vari[0].DISCREPANCY}}
+                                    </label>
+                                </div>
+                            
+                                <div class="col-sm-6">
+                                    <label>
+                                        <input id='tabOptionCCA' type="radio" name="tabOption" [(ngModel)]="domain.currentSelectedRecord.caTypeExt.tabOptForContainmentAction"
+                                             [disabled]="!enableTabOption()" (change)="dataModified()" value="C"/>
+                                        {{vari[0].CAUSE_CORRECTIVE_ACTION}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12">
                                 <label>{{vari[0].EFFECTIVENESS}}</label>
                                 <input id='activation22' type="checkbox" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeStyle != 'S'" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.effectiveness" 

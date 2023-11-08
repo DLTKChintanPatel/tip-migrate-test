@@ -44,7 +44,7 @@ export class CmActionHistoryService {
                 "dataField":    'afterResp',
                 "dataType":     'string',
                 "caption":      lang['AFTER_RESP'],
-                "cellTemplate": "actionByViewTemplate"
+                "cellTemplate": "afterRespViewTemplate"
             },
             {
                 "alignment":    'center',

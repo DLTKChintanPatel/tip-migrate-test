@@ -3437,7 +3437,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.changedMemotext();
                 }

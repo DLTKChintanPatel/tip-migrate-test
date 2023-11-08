@@ -1413,7 +1413,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 resolve(false);
             }
     
-            if (this.ncRecord.ncQtyNc > this.ncRecord.ncLotQty) {
+            if (Number(this.ncRecord.ncQtyNc) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
                 this.warningMessage = (this.domain.isShopFloorNc && this.domain.sfeOperation?.woOperationStepRecord?.stepQty) ? this.getVariMessage("NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY").replace("%1%", this.domain.sfeOperation.woOperationStepRecord.stepQty.toString()) : this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
@@ -1424,7 +1424,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = false;
             }
     
-            if (this.ncRecord.ncQtyInsp > this.ncRecord.ncLotQty) {
+            if (Number(this.ncRecord.ncQtyInsp) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
                 this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_LOT_QTY;
@@ -2982,11 +2982,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 super.lockNc(this.ncRecord.ncsn);
             }
         }
-        if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
-            this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-        } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
-            this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
-        }
+        setTimeout( () => {
+            if (this.ncRecord.ncLotQty && Number(this.ncRecord.ncLotQty) == 1) {
+                this.ncRecord.ncQtyNc =  Number(this.ncRecord.ncLotQty);
+            } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
+                this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
+            }
+        }, 0);
     }
 
     receiverModified(): void {
@@ -7378,15 +7380,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
-        let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
-        let ncLineList = [];
+        //let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
+        let parentLines = lodash.get(this.stateParams, "ncDataInfo.ncRecordParams.ncLineList", []);
+       
+        let ncLineList:any[] = [];
         for (let j = 0; j < parentLines.length; j++) {
-            if (selectLinesNotSerialNumbers ||
-               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
                     parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
-            }
+            
         }
         if (!listNullOrEmpty(ncLineList)) {
             let param_B: NclineListDTO = {

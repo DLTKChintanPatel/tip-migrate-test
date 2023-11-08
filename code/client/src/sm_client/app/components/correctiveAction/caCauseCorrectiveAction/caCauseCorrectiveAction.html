@@ -125,6 +125,21 @@
         <tip-ui-sortable
             connectWith="#CACauseParentId .tipitem" 
             className="row tipitem margin-betn-divs"
+            [(list)]="containmentActionView"
+            [options]="sortableOptionsContainmentActionView"
+            *ngIf="caType?.caTypeExt?.tabOptForContainmentAction == 'C' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
+            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
+            <div *ngFor="let element of containmentActionView"
+                class="tip-ui-sortable-item"
+                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
+                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            </div>
+        <div style="clear: both;"></div>
+        </tip-ui-sortable>
+
+        <tip-ui-sortable
+            connectWith="#CACauseParentId .tipitem" 
+            className="row tipitem margin-betn-divs"
             [(list)]="rootCauseView"
             [options]="sortableOptionsRootCauseView"
             *ngIf="caData?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (rootCauseView && rootCauseView.length > 0))">
@@ -172,7 +187,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="popupView"
             [options]="sortableOptionsPopupView"
-            *ngIf="isFromCaUIConfig || (popupView && popupView.length > 0)">
+            *ngIf="(popupView && popupView.length > 0)">
         <div *ngFor="let element of popupView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
