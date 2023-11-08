@@ -2898,6 +2898,7 @@ import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.m
 import { AmTypeToPfCodeRelListRequestDTO } from './dto/amTypeToPfCodeRelListRequestDTO.model';
 import { AmTypeToPfCodeRelListResponseDTO } from './dto/amTypeToPfCodeRelListResponseDTO.model';
 import { SaveAmTypeToPfCodeRelRequestDTO } from './dto/saveAmTypeToPfCodeRelRequestDTO.model';
+import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4237,6 +4238,10 @@ export class AngularDataService {
 
     getPartNumberList(params: FindPartNumberRequestDTO) {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
+    }
+
+    getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('itemMaster/getPartNumberInfoList', params).pipe(map(response => response.body));
     }
 
     findCauseCodeList(params: FindFormCauseCodeRequestDTO) {

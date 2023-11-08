@@ -37,6 +37,7 @@ import { ValidatePasswordRequestDTO } from "src/sm_client/app/common/dataservice
 import { ValidatePasswordResponseDTO } from "src/sm_client/app/common/dataservice/dto/validatePasswordResponseDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { FindPartNumberRequestDTO } from "../../../../../common/dataservice/dto/findPartNumberRequestDTO.model";
+import { PartNumberInfoRequestDTO } from "../../../../../common/dataservice/dto/partNumberInfoRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -110,8 +111,8 @@ export class CheckOutTransactionService {
             .pipe(map(response => response.body));
     }
 
-    getPartNumberList(params: FindPartNumberRequestDTO) {
-        return this.angularDataService.getPartNumberList(params);
+    getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
+        return this.angularDataService.getPartNumberInfoList(params);
     }
 
     getPreventDefaultColumns(lang: Map<string, string>): Array<TipGridColumn> {

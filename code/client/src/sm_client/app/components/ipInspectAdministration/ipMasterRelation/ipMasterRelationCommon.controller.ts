@@ -26,7 +26,6 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         this.domain = ipMasterRelationDomain;
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('ipmasterrelation')) {
             this.domain.ipSetup = null;
-            this.domain.partInformationList = null;
         }
     }
 
@@ -121,33 +120,6 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     isEmptyOrNull ( fieldValue: string ) {
         if ( !fieldValue || fieldValue.trim() == "" ) {
             return true;
-        }
-    }
-
-    findPartInformation () {
-        if (this.domain.currentSelectedRecord.partNumber && this.domain.currentSelectedRecord.partNumber != "") {
-            if (!this.domain.partInformationList || this.domain.partInformationList.length <= 0) {
-                let params = {
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.ipMasterRelationService.getPartNumberList( params ).subscribe( data =>{
-                    if ( data.message ) {
-                        let warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.gItemMasterList.length > 0) {
-                            this.domain.partInformationList = data.gItemMasterList;
-                            let selectedPartList = this.domain.partInformationList.find(x => x.partNumber == this.domain.currentSelectedRecord.partNumber);
-                            this.domain.currentSelectedRecord.partRevision = selectedPartList ? selectedPartList.partRevision : "";
-                        }
-                    }
-                } );
-            } else {
-                let selectedPartList = this.domain.partInformationList.find(x => x.partNumber == this.domain.currentSelectedRecord.partNumber);
-                this.domain.currentSelectedRecord.partRevision = selectedPartList ? selectedPartList.partRevision : "";
-            }
-        } else {
-            this.domain.currentSelectedRecord.partRevision = "";
         }
     }
 

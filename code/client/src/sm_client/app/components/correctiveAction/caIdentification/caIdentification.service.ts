@@ -119,10 +119,6 @@ export class CaIdentificationService {
     saveCaDiscrepancy(params: PartCriticalityCodeListRequestDTO) {
         return this.angularDataService.saveCaDiscrepancy(params).pipe(map(response => response.body))
     }
-
-    getPartNumberList(params: FindPartNumberRequestDTO) {
-        return this.angularDataService.getPartNumberList(params);
-      }
     
     saveNcDiscrepancy(request: NclineListDTO) {
         return this.angularDataService.saveNcDiscrepancy(request).pipe(map(result => result.body));

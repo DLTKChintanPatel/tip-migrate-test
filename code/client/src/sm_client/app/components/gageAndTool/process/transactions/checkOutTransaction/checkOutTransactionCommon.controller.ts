@@ -10,6 +10,7 @@ import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/componen
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { FindPartNumberRequestDTO } from "../../../../../common/dataservice/dto/findPartNumberRequestDTO.model";
+import { PartNumberInfoRequestDTO } from "../../../../../common/dataservice/dto/partNumberInfoRequestDTO.model";
 import { CheckOutTransactionDomain } from "./checkOutTransaction.domain";
 import { CheckOutTransactionService } from "./checkOutTransaction.service";
 
@@ -26,7 +27,8 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     currentSelectedKey: string;
     treeListConfig: TipTreeListConfig<GtTransUseInfoObj>;
     currentCustomerFindFormField: string;
-    partNumberList: any[];
+    partNumberList: string[];
+    partNumberInfoList: any[];
 
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -37,6 +39,8 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         super.onInit();
         this.domain.selectAll = false;
         this.toolNumbers = [];
+        this.partNumberList = [];
+        this.partNumberInfoList = [];
         this.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
         this.childList = new Map<string, GtTransUseInfoObj[]>();
         this.subscribeToEventQueueService(this.domain, 'GT_TRANSACTION_DATA_FETCHED', () => {
@@ -49,17 +53,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                     this.showWarningMessage('A_DUPLICATE_ASSET_NUMBER_ALREADY_EXISTS_IN_THE_TRANSACTION_LISTING');
                 }
                 this.generateTree();
-                let params: FindPartNumberRequestDTO = {
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.checkOutTransactionService.getPartNumberList(params).subscribe(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.partNumberList = lodash.clone(data.gItemMasterList);
-                        this.populatePartDescription();
-                    }
-                });
+                this.populatePartDescription();
             }
         });
 
@@ -105,21 +99,42 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     populatePartDescription() {
+        this.partNumberList = [];
         this.domain.originalTreeListData.forEach(row => {
             if (row.partNumber && !row.partDesc){
-                let itemMaster = this.partNumberList.find(item => {
-                    if (item.partNumber === row.partNumber) {
-                        return item;
-                    }
-                });
-                if (itemMaster) {
-                    row.partDesc = itemMaster.partDesc;
-                }
-            }
-            if (row.parentIdExpr) {
-                this.domain.childList[row.parentIdExpr].push(row);
+                this.partNumberList.push(row.partNumber);
             }
         });
+
+        if (this.partNumberList.length > 0) {
+            let params : PartNumberInfoRequestDTO = {
+                "partNumberList": this.partNumberList,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.checkOutTransactionService.getPartNumberInfoList(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.partNumberInfoList = lodash.clone(data.gItemMasterList);
+                    this.domain.originalTreeListData.forEach(row => {
+                        if (row.partNumber && !row.partDesc){
+                            let itemMaster = this.partNumberInfoList.find(item => {
+                                if (item.partNumber === row.partNumber) {
+                                    return item;
+                                }
+                            });
+                            if (itemMaster) {
+                                row.partDesc = itemMaster.partDesc;
+                            }
+                        }
+                        if (row.parentIdExpr) {
+                            this.domain.childList[row.parentIdExpr].push(row);
+                        }
+                    });
+                }
+            });
+        
+        }
     }
 
     valueChanged(): void {
