@@ -980,27 +980,31 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         if (!this.dataLoading && this.domain.record) {
             switch ( this.domain.record.toleranceType ) {
                 case "B":
-                    if (this.domain.record.target != null) {
-                        this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
-                        this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.bilateralTolerance);
-                        this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.bilateralTolerance);
-                        this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
-                        this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
-                        this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
-                        this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
+                    this.domain.record.target = this.domain.record.target ?? 0;
+                    this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
+                    if (isNaN(this.domain.record.bilateralTolerance)) {
+                        break;
                     }
+                    this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.bilateralTolerance);
+                    this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.bilateralTolerance);
+                    this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
+                    this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
+                    this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
+                    this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
                     break;
                 case "U":
-                    if (this.domain.record.target != null) {
-                        this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
-                        this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.negativeTolerance);
-                        this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.positiveTolerance);
-                        this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
-                        this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
-                        this.domain.record.negativeTolerance = this.convertToDecimalPlaces(this.domain.record.negativeTolerance);
-                        this.domain.record.positiveTolerance = this.convertToDecimalPlaces(this.domain.record.positiveTolerance);
-                        this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
+                    this.domain.record.target = this.domain.record.target ?? 0;
+                    this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
+                    if (isNaN(this.domain.record.bilateralTolerance)) {
+                        break;
                     }
+                    this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.negativeTolerance);
+                    this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.positiveTolerance);
+                    this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
+                    this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
+                    this.domain.record.negativeTolerance = this.convertToDecimalPlaces(this.domain.record.negativeTolerance);
+                    this.domain.record.positiveTolerance = this.convertToDecimalPlaces(this.domain.record.positiveTolerance);
+                    this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
                     break;
                 default:
                     break;

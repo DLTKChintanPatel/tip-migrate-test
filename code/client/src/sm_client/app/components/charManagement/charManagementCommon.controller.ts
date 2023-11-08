@@ -44,6 +44,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     onInit(): void {
+        super.onInit();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_LIST_CONTAINER;
 
