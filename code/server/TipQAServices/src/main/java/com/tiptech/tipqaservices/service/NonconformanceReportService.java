@@ -603,7 +603,7 @@ public class NonconformanceReportService {
         
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(ncTaskPlanData, ncRecord, "T".equals(ncProcessReport.getPrintTaskPlanEnd()) ? attachmentList : new ArrayList<>());
+        fillTaskPlanData(ncTaskPlanData, ncRecord, "T".equals(ncProcessReport.getPrintTaskPlanEnd()) ? attachmentList : new ArrayList<>(), selectedLetters);
         JRBeanCollectionDataSource ncTaskPlanDataSource = !ncTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(ncTaskPlanData) : null;
 
         // get NcHoldRel
@@ -808,7 +808,7 @@ public class NonconformanceReportService {
         
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(ncTaskPlanData, ncRecord, new ArrayList<>());
+        fillTaskPlanData(ncTaskPlanData, ncRecord, new ArrayList<>(), null);
         JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
         
         Map parameters = new HashMap();
@@ -1646,7 +1646,7 @@ public class NonconformanceReportService {
         }
     }
     
-    private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord, List<Long> attachmentList) throws SQLException {  //NOPMD
+    private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord, List<Long> attachmentList, List<String> selectedLetters) throws SQLException {  //NOPMD
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         Collections.sort(ncTaskPlansFromDb, new Comparator() {
@@ -1672,6 +1672,9 @@ public class NonconformanceReportService {
             }
         });
         for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb){
+            if(selectedLetters != null && !selectedLetters.contains(ncTaskPlan.getNcLetter())) {
+                continue;
+            }
             NcTaskPlanReportDTO row = new NcTaskPlanReportDTO();
             BeanUtils.copyProperties(ncTaskPlan, row);
             row.setLineNumber(ncTaskPlan.getLineNumber());
