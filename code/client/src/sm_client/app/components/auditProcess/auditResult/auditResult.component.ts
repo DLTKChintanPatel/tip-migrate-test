@@ -3115,8 +3115,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     
     mapPfCodeToStatus() {
         this.pfCodeToStatus = new Map<string, string>();
-        this.auditCriteriaAndDetails.passFailCodesListDTO.forEach(e => {
-            this.pfCodeToStatus.set(e.pfCode, e.pfCodeStaus);
+        this.auditCriteriaAndDetails.passFailCodesListDTO.forEach(item => {
+            this.pfCodeToStatus.set(item.pfCode, item.pfCodeStaus);
         });
     }
 
