@@ -11752,3 +11752,5 @@ RSK_MULTI_SELECT=RSK Risk Management
 DERIVED_TARGET = Derived Target
 PLEASE_SET_CRITERIA_CODE_TARGET_VALUE = Please set a Criteria Code %1% "Target" value before continuing
 PASS_FAIL_MAY_CHANGE_IF_TARGET_CHANGES = Changing the Target after the Variable Actual has been recorded may change the Pass/Fail for the Criteria %1%. Do you wish to continue?
+INITIATE_RI_WITHOUT_REQUIRING_INSPECTION = This Receiver is set to not require inspection do you wish to flag the receipt as inspection required and continue? Continue with no Inspection or cancel?
+UPDATE_CONTINUE = Update and Continue
