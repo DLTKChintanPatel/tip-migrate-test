@@ -173,6 +173,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     } = {};
     clickNo: Function;
     clickYes: Function;
+    pfCodeToStatus: Map<string, string>;
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -1318,6 +1319,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
                     this.setAuditToCaListGrid();
+                    this.mapPfCodeToStatus();
                     if (params && params.isAuditViewOnly) {
                         this.setScreenViewOnly();
                     } else if (this.userData.restrictSupplier) {
@@ -1883,6 +1885,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     }
                     this.auditCriteriaAndDetails = data;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
+                    this.mapPfCodeToStatus();
                     this.storeCriteriaIndexeddb(this.auditCriteriaAndDetails);
                     this.getAuditRemarksIndexeddb(this.auditCriteriaAndDetails.auditRecord.businessUnit, this.auditCriteriaAndDetails.auditRecord.inspMtsn);
                 });
@@ -3108,5 +3111,16 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.auditCriteriaAndDetails.amType.freqNumber);
         }
         return scheduledDate;
+    }
+    
+    mapPfCodeToStatus() {
+        this.pfCodeToStatus = new Map<string, string>();
+        this.auditCriteriaAndDetails.passFailCodesListDTO.forEach(e => {
+            this.pfCodeToStatus.set(e.pfCode, e.pfCodeStaus);
+        });
+    }
+
+    getPfStatusFromCode(code: string): string {
+        return this.pfCodeToStatus.get(code);
     }
 }
