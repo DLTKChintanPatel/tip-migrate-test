@@ -380,6 +380,8 @@ public class NcType  extends DomainBase {
      private String suppressMrpDispUpdates;//360
      private String validateOnSubassyAppliesTo;
      private String editReportableOnDispTab;
+    private String useLocationFactoryRel;
+    private String useLocationWorkCenterRel;
      // one-to-one
      private NcTypeExt ncTypeExt;
 
@@ -3026,6 +3028,22 @@ public class NcType  extends DomainBase {
 
     public void setEditReportableOnDispTab(String editReportableOnDispTab) {
         this.editReportableOnDispTab = editReportableOnDispTab;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getUseLocationWorkCenterRel() {
+        return useLocationWorkCenterRel;
+    }
+
+    public void setUseLocationWorkCenterRel(String useLocationWorkCenterRel) {
+        this.useLocationWorkCenterRel = useLocationWorkCenterRel;
     }
 
     public String getLockCommodity() {
