@@ -73,6 +73,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
+import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -157,7 +158,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	findFormRowIndex: number;
 	newMaster: ExtendedCaLinkedDocuments;
 	linkNcLetter: any;
-	partNumberList: any;
 	currentDateExtended?: string;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -3269,7 +3269,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	validatePartNumber(partNumber, options) {
         this.addingAssociatedPN = true;
         partNumber = partNumber?.value.toUpperCase();
-        options.setValue(partNumber);
 
         let dataGrid = this.associatedPartListGrid.getGridInstance();
         let idx = dataGrid.getRowIndexByKey(options.key);
@@ -3288,41 +3287,33 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			return;
         }
 
-        this.getPartNumberList().then(() => {
-            itemMaster = this.partNumberList.find(item => {
-                if (item.partNumber === partNumber) {
-                    return item;
-                }
-            });
-            if (itemMaster) {
-                dataGrid.cellValue(idx, "partDescription", itemMaster.partDescription);
-                dataGrid.cellValue(idx, "partRevision", itemMaster.partRevision);
-            } else if (this.caType.pnValidate == 'V') {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PART_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK);
-				dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
-                dataGrid.cellValue(idx, "partDescription", "");
-                dataGrid.cellValue(idx, "partRevision", "");
-            }
-        });
-    }
+		
+		if (partNumber && (options.value != partNumber)) {
+			options.setValue(partNumber);
+			let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+			    "businessUnit": this.userData.businessUnit
+		    };
 
-	getPartNumberList(): Promise<void> {
-		if (this.partNumberList && this.partNumberList.length > 0) {
-			return Promise.resolve();
+		    this.caIdentificationService.getItemMaster( params ).subscribe( data =>{
+			    if ( data.message ) {
+				    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+				    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+			    } else {
+				    if (data.itemMaster) {
+					    dataGrid.cellValue(idx, "partDescription", data.itemMaster.partDesc);
+                        dataGrid.cellValue(idx, "partRevision", data.itemMaster.partRevision);
+						this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+					} else {
+					    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PART_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK);
+				        dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
+                        dataGrid.cellValue(idx, "partDescription", "");
+                        dataGrid.cellValue(idx, "partRevision", "");
+				    }
+			    }
+		    } );
 		}
-		return new Promise((resolve) => {
-			let params = {
-				"businessUnit": this.userData.businessUnit
-			};
-			this.caIdentificationService.getPartNumberList(params).subscribe(data => {
-				if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-				} else {
-					this.partNumberList = lodash.clone(data.gItemMasterList);
-				}
-			});
-		});
-	}
+    }
 
 	populateProjectRelatedFields(projectRecord: GProject): void {
 		if (this.caRecord) {
@@ -3682,7 +3673,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	disableDeleteAssociatedPN() {
-		return (this.associatedPartNumbersListResult && this.associatedPartNumbersListResult.length == 0) || this.addingAssociatedPN;
+		return (this.associatedPartNumbersListResult && this.associatedPartNumbersListResult.length == 0) || this.addingAssociatedPN || !this.selectedAssociatedPN;
 	}
 
 	closeAssociatedPNModal() {

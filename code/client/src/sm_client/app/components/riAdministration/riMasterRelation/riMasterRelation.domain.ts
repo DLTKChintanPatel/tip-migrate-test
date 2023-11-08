@@ -46,7 +46,6 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     customTabSettings: CustomTabInfoListSettings;
     copycurrentSelectedRecord: RiMasterQueryResultRecordDTO;
     readOnly: boolean;
-    partInformationList: GItemMaster[];
     siteCodeArray: string[];
     riPwAdmin: RiPwadmin;
     riSetup: RiSetup;
