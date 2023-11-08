@@ -36,7 +36,11 @@
                     </tip-tree-list>
                 </div>
                 <div id="showNode" [hidden]="showChartView == 'true'">
-                    <tip-node-view></tip-node-view>
+                    <div *ngFor="let item of dmNodeViewList">
+                        <div class="col-md-6">
+                            <tip-node-view></tip-node-view>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

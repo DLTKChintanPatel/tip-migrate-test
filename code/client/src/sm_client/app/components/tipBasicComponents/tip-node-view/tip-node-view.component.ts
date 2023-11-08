@@ -52,16 +52,17 @@ export class TipNodeViewComponent{
 	ngOnChanges() {
 	}
 
-	updateChart(data: TipChartNode) {
+	updateChart(data: TipChartNode, isMoreThanTwoTree?: boolean) {
 		if (!this.chart) {
 			this.chart = new OrgChart();
 		}
 		if (!data) {
 			return; 
 		}
+		let attrs = this.chart.getChartState()
 		this.prepareData(data);
 		this.chart
-			.container(this.chartContainer.nativeElement)
+		.container(this.chartContainer.nativeElement)
 			.data(this.nodeList)
 			.expandLevel(100)
 			.nodeWidth((n) => 200)
@@ -78,7 +79,11 @@ export class TipNodeViewComponent{
 			})
 			.render()
 			.expandAll();
-
+		if(isMoreThanTwoTree) {
+			this.chart.container(this.chartContainer.nativeElement)
+				.svgHeight(434)
+				.render()
+		}
 		
 		$('#chart-container').find('.nc-icon').on('click', (e) => {
 			console.log("elem Nc", e);
