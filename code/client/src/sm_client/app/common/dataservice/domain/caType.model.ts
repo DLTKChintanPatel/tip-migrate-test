@@ -223,5 +223,7 @@ export interface CaType extends DomainBase, BaseInterface {
     limitReassignToAuthor?: string;
     calcWflDueWithDefFlwDays?: string;
     subtierSupplierValidate?: string;
+    useLocationFactoryRel?: string;
+    useLocationWorkCenterRel?: string;
     caTypeExt?: CaTypeExt;
 }

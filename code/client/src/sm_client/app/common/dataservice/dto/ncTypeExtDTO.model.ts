@@ -365,6 +365,8 @@ export interface NcTypeExtDTO extends BaseDTO {
     validateOnSubassyAppliesTo?: string;
     editDateDueWoReverse?: string;
     editReportableOnDispTab?: string;
+    useLocationFactoryRel?: string;
+    useLocationWorkCenterRel?: string;
     // ext only field
     lockCommodity?: string;
     lockPnRevFldGen?: string;

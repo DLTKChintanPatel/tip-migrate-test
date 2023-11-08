@@ -85,5 +85,6 @@ export interface DmTypeHist extends DomainBase {
     escOverdueRelViewNoti?: number;
     escNotifyRelViewNoti?: number;
     defaultDocPath?: string;
+    useLocationFactoryRel?: string;
     dmTypeExtHist?: DmTypeExtHist;
 }

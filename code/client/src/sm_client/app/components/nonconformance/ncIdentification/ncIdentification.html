@@ -196,7 +196,8 @@
                     <div class="row" style="margin-top:10px; margin-left:0px">
                         <label class="col-sm-3 col-xs-12">{{vari[0].LOCATION_CODE}}</label>
                         <div class=" col-xs-6">
-                            <input id='ncIdentification7' type="text" class="form-control" [(ngModel)]="currentPhysAccountability.ncLocation" name="none" autocomplete="off"
+                            <input id='ncIdentification7' type="text" class="form-control" [(ngModel)]="currentPhysAccountability.ncLocation" 
+                            name="none" autocomplete="off" (blur)="locationFactoryWorkCenterChanged()"
                             (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:7')" >
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                 (click)="openLocationForm()"><i class="fa fa-ellipsis-v"></i></span>
