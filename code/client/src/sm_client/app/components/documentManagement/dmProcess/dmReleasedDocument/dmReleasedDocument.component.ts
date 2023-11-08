@@ -38,9 +38,11 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     dmNodeViewList: DocumentFamilyNodeView[] = [];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChildren(TipNodeViewComponent) tipNodeViewComponent: QueryList<TipNodeViewComponent>;
+    @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
     angularDataService: AngularDataService;
     isDmNodeViewDataUpdated: boolean = true;
+    currentNodeViewRecIndex: number = 0;
+    parentDmDocRevList: string[] = [];
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
@@ -78,6 +80,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+        this.parentDmDocRevList = [""];
         
     }
 
@@ -90,14 +93,14 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     ngAfterViewChecked(): void {
-        if(!this.isDmNodeViewDataUpdated && this.dmNodeViewList.length == this.tipNodeViewComponent.length) {
-            let index = 0;
-            let isMoreThanTwoTree = this.dmNodeViewList.length > 2 ? true : false;
-            this.tipNodeViewComponent.toArray().forEach(component => {
-                component.updateChart(this.dmNodeViewList[index++] as TipChartNode, isMoreThanTwoTree);
-            });
-            this.isDmNodeViewDataUpdated = true;
-        }
+        // if(!this.isDmNodeViewDataUpdated && this.dmNodeViewList.length == this.tipNodeViewComponent.length) {
+        //     let index = 0;
+        //     let isMoreThanTwoTree = this.dmNodeViewList.length > 2 ? true : false;
+        //     this.tipNodeViewComponent.toArray().forEach(component => {
+        //         component.updateChart(this.dmNodeViewList[index++] as TipChartNode, isMoreThanTwoTree);
+        //     });
+        //     this.isDmNodeViewDataUpdated = true;
+        // }
     }
 
     viewDocFamily(): void {
@@ -165,6 +168,11 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                     this.dmNodeViewList = data.documentFamilyNodeViewList;
                     this.treeListOptions = this.getTreeListGridConfig();
                     this.isDmNodeViewDataUpdated = false;
+                    this.parentDmDocRevList = data.parentDmDocRevList;
+                    if(this.dmNodeViewList.length > 0) {
+                        this.currentNodeViewRecIndex = 0;
+                        this.updateNodeViewData(this.currentNodeViewRecIndex);
+                    }
                 }
             });
     }
@@ -206,6 +214,28 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             });
         });
         
+    }
+
+    updateNodeViewData(index: number): void {
+        this.tipNodeViewComponent.updateChart(this.dmNodeViewList[this.currentNodeViewRecIndex] as TipChartNode);
+    }
+
+    allowPrev(): boolean {
+        return this.dmNodeViewList && this.dmNodeViewList.length > 0 && this.currentNodeViewRecIndex > 0;
+    }
+
+    allowNext(): boolean {
+        return this.dmNodeViewList && this.dmNodeViewList.length > 0 && this.currentNodeViewRecIndex < (this.dmNodeViewList.length -1);
+    }
+
+    prevRecord(): void {
+        this.currentNodeViewRecIndex--;
+        this.updateNodeViewData(this.currentNodeViewRecIndex);
+    }
+
+    nextRecord(): void {
+        this.currentNodeViewRecIndex++;
+        this.updateNodeViewData(this.currentNodeViewRecIndex);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

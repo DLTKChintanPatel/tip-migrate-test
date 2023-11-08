@@ -4,7 +4,7 @@
         <div class="{{chartWidth}}">
             <div class="white-bk">
                 <div class="row">
-                    <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="col-lg-6 col-md-4 col-sm-6">
                         <fieldset class="scheduler-border">
                             <div class="col-md-12 col-sm-12">
                                 <div class="row" id="radioset">
@@ -22,6 +22,8 @@
                             </div>
                         </fieldset>
                     </div>
+
+                    <div class="col-md-4 pull-right" *ngIf="showChartView != 'true'">Revision  : &nbsp; {{parentDmDocRevList[currentNodeViewRecIndex]}}</div>
                 </div>
                 <hr />
                 <div id="showChart" [hidden]="showChartView == 'false'">
@@ -36,8 +38,23 @@
                     </tip-tree-list>
                 </div>
                 <div id="showNode" [hidden]="showChartView == 'true'">
-                    <div *ngFor="let item of dmNodeViewList">
+                    <div class="row">
                         <div class="col-md-6">
+                            <div class="pull-right">
+                                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pull-left">
+                                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 30px;">
+                        <div class="row text-center" >
+                            <label>Revison {{currentNodeViewRecIndex+1}} Of {{dmNodeViewList.length}}</label>
+                        </div>
+                        <div style="margin-top: 10px;">
                             <tip-node-view></tip-node-view>
                         </div>
                     </div>
