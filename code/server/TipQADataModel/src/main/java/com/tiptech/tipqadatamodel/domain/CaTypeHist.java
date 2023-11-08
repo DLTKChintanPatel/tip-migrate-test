@@ -239,6 +239,8 @@ public class CaTypeHist  extends DomainBase {
      private String limitReassignToAuthor;
      private String calcWflDueWithDefFlwDays;
      private String subtierSupplierValidate;
+    private String useLocationFactoryRel;
+    private String useLocationWorkCenterRel;
 
     private String validateAssignedToDueDateWca;
 
@@ -2213,6 +2215,22 @@ public class CaTypeHist  extends DomainBase {
 
     public void setSubtierSupplierValidate(String subtierSupplierValidate) {
         this.subtierSupplierValidate = subtierSupplierValidate;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getUseLocationWorkCenterRel() {
+        return useLocationWorkCenterRel;
+    }
+
+    public void setUseLocationWorkCenterRel(String useLocationWorkCenterRel) {
+        this.useLocationWorkCenterRel = useLocationWorkCenterRel;
     }
 
     public CaTypeExtHist getCaTypeExt() {

@@ -89,6 +89,7 @@ public class AmType  extends DomainBase {
      private String showTabPartGroup;
      private String showTabPartNumber;
      private Long amTypeKey;
+    private String useLocationFactoryRel;
      
      // one-to-one
      private AmTypeExt amTypeExt;
@@ -718,6 +719,14 @@ public class AmType  extends DomainBase {
 
     public void setAmTypeKey(Long amTypeKey) {
         this.amTypeKey = amTypeKey;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 
     public String getNotiTempltWarnUser() {

@@ -412,6 +412,11 @@
         <comment>Default document checkout path.</comment>
       </column>
     </property>
+    <property name="useLocationFactoryRel" type="string">
+      <column name="USE_LOCATION_FACTORY_REL" length="1" default="'F'">
+        <comment>Use Location Code To Factory Code Relation. When set True (T) this parameter will force DM Process records to use the G_LOCATION_FACTORY_REL Table.</comment>
+      </column>
+    </property>
     <one-to-one name="dmTypeExt" cascade="all" />
     <property name="validateAssignedToDueDateWe" type="string">
       <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WE"  default="'F'" not-null="true"/>

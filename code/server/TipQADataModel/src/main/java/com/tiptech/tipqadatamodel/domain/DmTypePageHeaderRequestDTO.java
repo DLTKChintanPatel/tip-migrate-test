@@ -106,6 +106,8 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
      private String useHistory;
 
+     private String useLocationFactoryRel;
+
     private String validateAssignedToDueDateWe;
 
     private String validateAssignedToDueDateWr;
@@ -734,6 +736,14 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
     public void setDmTypeExt(DmTypeExt dmTypeExt) {
         this.dmTypeExt = dmTypeExt;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 }
 
