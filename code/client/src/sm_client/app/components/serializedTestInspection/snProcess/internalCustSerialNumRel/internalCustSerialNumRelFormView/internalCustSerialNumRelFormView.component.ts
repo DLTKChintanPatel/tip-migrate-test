@@ -373,7 +373,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
-
+            this.currentAuditTrailSelectedRow = e.component.getSelectedRowsData[0];
         };
         gridConfig.stateStoring = this.internalCustSnRelHistoryListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.internalCustSnRelHistoryListGridHelper.getToolBarConfig(gridConfig.columns);
