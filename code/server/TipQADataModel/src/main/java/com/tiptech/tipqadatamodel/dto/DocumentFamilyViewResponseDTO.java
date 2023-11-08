@@ -17,6 +17,7 @@ public class DocumentFamilyViewResponseDTO extends BaseDTO{
     private List<DocumentFamilyTreeView> documentFamilyTreeView = new ArrayList<>();
     private DocumentFamilyNodeView DocumentFamilyNodeView;
     private List<DocumentFamilyNodeView> documentFamilyNodeViewList = new ArrayList<>();
+    private List<String> parentDmDocRevList = new ArrayList<>();
 
     public List<DocumentFamilyTreeView> getDocumentFamilyTreeView() {
         return documentFamilyTreeView;
@@ -44,5 +45,12 @@ public class DocumentFamilyViewResponseDTO extends BaseDTO{
 
     public void setDocumentFamilyNodeViewList(List<DocumentFamilyNodeView> documentFamilyNodeViewList) {
         this.documentFamilyNodeViewList = documentFamilyNodeViewList;
+    }
+    public List<String> getParentDmDocRevList() {
+        return parentDmDocRevList;
+    }
+
+    public void setParentDmDocRevList(List<String> parentDmDocRevList) {
+        this.parentDmDocRevList = parentDmDocRevList;
     }
 }

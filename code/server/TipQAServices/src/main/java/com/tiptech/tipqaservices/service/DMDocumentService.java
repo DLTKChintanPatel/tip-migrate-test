@@ -561,6 +561,7 @@ public class DMDocumentService {
 //            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel, req.isShowAll());
         Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
         Boolean isLatestRivRec = true;
+        List<String> parentDmDocRevList = new ArrayList<>();
         for(DmDocumentHist upperLevel : upperLevelList) {
             String major = majorRev(upperLevel.getDocRev());
             if (StringUtils.isEmpty(major)) {
@@ -584,11 +585,13 @@ public class DMDocumentService {
                     isLatestRivRec = false;
                 }
                 dmNodeViewList.add(tempResponse.getDocumentFamilyNodeView());
+                parentDmDocRevList.add(upperLevel.getDocRev());
             }
         }
         if(!dmNodeViewList.isEmpty()) {
             response.setDocumentFamilyNodeView(dmNodeViewList.get(0));
             response.setDocumentFamilyNodeViewList(dmNodeViewList);
+            response.setParentDmDocRevList(parentDmDocRevList);
         }
         return response;
     }
