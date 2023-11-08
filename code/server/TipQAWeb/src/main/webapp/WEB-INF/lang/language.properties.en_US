@@ -11745,6 +11745,9 @@ REACTIVATE_CONFIRM_MANUFACTURING_PLAN=This Manufacturing Plan is currently inact
 INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE = Inventory item status is set to inactive.
 TM_SKILL_LEVEL = Skill Level
 INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE = Inventory item status is set to inactive.
+DEPARTMENT_DETAILS = Department Details
+AFTER_RESPONSIBLE = After Responsible
+
 APQ_MULTI_SELECT=APQ Advanced Product Quality
 CM_MULTI_SELECT=CM Change Management
 FME_MULTI_SELECT=FME Failure Mode & Effects
