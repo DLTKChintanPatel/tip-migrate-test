@@ -13,7 +13,6 @@ import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataserv
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';

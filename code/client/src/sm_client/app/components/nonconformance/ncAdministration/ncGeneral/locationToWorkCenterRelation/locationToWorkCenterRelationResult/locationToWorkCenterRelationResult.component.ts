@@ -88,7 +88,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.relationGridData = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                    this.relationGridData = data.locationWorkCenterRelList ?? [];
                 }
             });
         }
@@ -151,7 +151,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
 
         gridConfig.onEditingStart = (e: EditingStartEvent<LocationWorkCenterRelDTO, LocationWorkCenterRelDTO>) => {
             $log.info('onEditingStart', e);
-            let index: number = this.relationGridData.indexOf(e.data);
+            let index = this.relationGridData.indexOf(e.data);
             if (this.relationDataEdited && index != this.selectedRelationIndex) {
                 e.cancel = true;
             }
@@ -233,7 +233,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                 if (lodash.size(this.duplicateWorkCenterList)) {
                     let message: string = "";
                     if (this.insertMultiple) {
-                        this.relationGridData = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                        this.relationGridData = data.locationWorkCenterRelList ?? [];
                         message = this.getVariMessage("DUPLICATE_WORK_CENTERS_ARE_NOT_ADDED");
                         message = message.replace("%1%", this.duplicateWorkCenterList.join(", "));
                     } else {
@@ -242,7 +242,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                     this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.duplicateWorkCenterList = [];
                 } else {
-                    this.relationGridData = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                    this.relationGridData = data.locationWorkCenterRelList ?? [];
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
                 }
@@ -324,7 +324,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
 
     removeFromRelationGrid(): void {
         if (lodash.size(this.relationGridData)) {
-            let index: number = this.relationGridData.indexOf(this.selectedRelation);
+            let index = this.relationGridData.indexOf(this.selectedRelation);
             if (index != -1) {
                 this.relationGridData.splice(index, 1);
                 if (lodash.size(this.relationGridData)) {

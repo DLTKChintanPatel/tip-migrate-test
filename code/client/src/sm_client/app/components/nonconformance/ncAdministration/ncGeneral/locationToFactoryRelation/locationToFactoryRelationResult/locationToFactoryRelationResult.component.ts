@@ -88,7 +88,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                    this.relationGridData = data.locationFactoryRelList ?? [];
                 }
             });
         }
@@ -151,7 +151,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
         gridConfig.onEditingStart = (e: EditingStartEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
             $log.info('onEditingStart', e);
-            let index: number = this.relationGridData.indexOf(e.data);
+            let index = this.relationGridData.indexOf(e.data);
             if (this.relationDataEdited && index != this.selectedRelationIndex) {
                 e.cancel = true;
             }
@@ -244,7 +244,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                 if (lodash.size(this.duplicateFactoryList)) {
                     let message: string = "";
                     if (this.insertMultiple) {
-                        this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                        this.relationGridData = data.locationFactoryRelList ?? [];
                         message = this.getVariMessage("DUPLICATE_FACTORY_CODES_ARE_NOT_ADDED");
                         message = message.replace("%1%", this.duplicateFactoryList.join(", "));
                     } else {
@@ -253,7 +253,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                     promise.then(res => this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK));
                     this.duplicateFactoryList = [];
                 } else {
-                    this.relationGridData = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                    this.relationGridData = data.locationFactoryRelList ?? [];
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
                 }
@@ -335,7 +335,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
     removeFromRelationGrid(): void {
         if (lodash.size(this.relationGridData)) {
-            let index: number = this.relationGridData.indexOf(this.selectedRelation);
+            let index = this.relationGridData.indexOf(this.selectedRelation);
             if (index != -1) {
                 this.relationGridData.splice(index, 1);
                 if (lodash.size(this.relationGridData)) {
