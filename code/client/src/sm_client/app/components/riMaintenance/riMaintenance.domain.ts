@@ -20,6 +20,7 @@ import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/recei
 import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
 import { CommCodeClauseCodeRelationDTO } from '../../common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
 import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
+import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
 
@@ -34,7 +35,7 @@ export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECO
 export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEventTypes, any> implements DomainInterface{
     gridDataSource: TipGridDataSource<any>;
     isScreenReadOnly: boolean;
-    riSetup:any;
+    riSetup: RiSetup;
     riPwAdmin:any;
     focusId:string;
     savedDataConfirmMsgs:Array<string>[];;

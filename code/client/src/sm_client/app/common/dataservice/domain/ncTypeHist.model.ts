@@ -366,5 +366,7 @@ export interface NcTypeHist extends DomainBase {
     validateOnSubassyAppliesTo?: string;
     limitSpecificOperationSteps?: string;
     editReportableOnDispTab?: string;
+    useLocationFactoryRel?: string;
+    useLocationWorkCenterRel?: string;
     ncTypeExtHist?: NcTypeExtHist;
 }
