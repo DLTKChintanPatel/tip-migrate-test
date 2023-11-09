@@ -43,7 +43,7 @@ public class NonconformanceListDTO {
         if ((queryResponse != null) && (queryResponse.length != 19)) {
             throw new UnsupportedOperationException("Supports only 19 elements.");
         }
-        this.sn = (String)queryResponse[0];
+        this.sn = String.valueOf(queryResponse[0]);
         this.supplier = (String)queryResponse[1];
         this.po = (String)queryResponse[2];
         this.ncnumber = (String)queryResponse[3];

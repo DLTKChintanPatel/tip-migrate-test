@@ -35,6 +35,11 @@
 //        } else {
 //            setRelayState(request.getParameter("moduleId"));
 //        }
+//        try {
+////            super.commence(request, response, authenticationException);
+//        } catch (Exception ex) {
+//            logger.error("exception occured on commence: ", ex.getMessage());
+//        }
 //    }
 //
 //    public WebSSOProfileOptions getProfileOptions(SAMLMessageContext samlMessageContext, AuthenticationException authenticationException) throws MetadataProviderException {
