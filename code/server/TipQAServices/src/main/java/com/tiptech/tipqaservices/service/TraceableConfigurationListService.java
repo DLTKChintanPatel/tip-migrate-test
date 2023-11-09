@@ -1443,7 +1443,8 @@ public class TraceableConfigurationListService {
 
                     updateMaterialAllocation(newSnLowerLevel.getSnLowerLevelPk(), oldSnLowerLevel);
                     if (isMaterialAllocationNeededToAdd(oldSnLowerLevel)) {
-                        if ((requestDTO.getIssuedQuantity().compareTo(new BigDecimal(0L)) < 0) &&
+                        if (!isNull(requestDTO.getIssuedQuantity()) &&
+                                (requestDTO.getIssuedQuantity().compareTo(new BigDecimal(0L)) < 0) &&
                                 !isNullorEmpty(oldSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber()) &&
                                 isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())) {
                             newSnLowerLevel.getSnLowerLevelExt().setInventoryItemNumber(oldSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());

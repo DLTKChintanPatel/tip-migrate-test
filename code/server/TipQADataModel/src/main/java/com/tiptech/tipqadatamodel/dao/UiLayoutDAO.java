@@ -35,7 +35,7 @@ public class UiLayoutDAO extends BaseDAO{
     
     public GUiLayout loadUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
         StringBuilder sql = new StringBuilder();
-        sql.append( " SELECT * " );
+        sql.append( " SELECT SCREEN_NAME, TYPE_CODE, BUSINESS_UNIT, LAYOUT, TYPE_REV " );
         sql.append( " FROM G_UI_LAYOUT " );
         sql.append( " WHERE SCREEN_NAME = :screenName" );
         sql.append( " AND TYPE_CODE = :typeCode" );

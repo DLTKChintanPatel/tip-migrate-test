@@ -6660,4 +6660,13 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public List<NonconformHist> getNcHistByPhyAccountabilityStatus(String ncNumber, String businessUnit, String status) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "checkedStatus", status));
+
+        List<NonconformHist> ncHistList = queryList(NonconformHist.class, conditions);
+        return ncHistList;
+    }
 }

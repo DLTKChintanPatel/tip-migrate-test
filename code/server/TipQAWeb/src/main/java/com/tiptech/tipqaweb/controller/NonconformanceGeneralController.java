@@ -1,6 +1,7 @@
 // LINT_TAG 48BF93445883E2CDA50BCACEF3894BDC99E10E9ED2FAEB5725E9D5208A4ECDD9
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DayOfWeekRequestDTO;
@@ -9,6 +10,13 @@ import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
@@ -1300,5 +1308,137 @@ public class NonconformanceGeneralController {
         return response;
     }
 
+    @RequestMapping(value = "/ncGeneral/getLocationFactoryRelList", method = RequestMethod.PUT)
+    public @ResponseBody
+    LocationFactoryRelListResponseDTO getLocationFactoryRelList(@RequestBody LocationCodeListRequestDTO req) {
+        LocationFactoryRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmLocationToFactoryCode953"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getLocationFactoryRelList(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            response = new LocationFactoryRelListResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "/ncGeneral/saveUpdateLocationFactoryRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    LocationFactoryRelListResponseDTO saveUpdateLocationFactoryRel(@RequestBody LocationFactoryRelSaveUpdateRequestDTO req) {
+        LocationFactoryRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmLocationToFactoryCode953"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.saveUpdateLocationFactoryRel(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            response = new LocationFactoryRelListResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteLocationFactoryRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO deleteLocationFactoryRel(@RequestBody LocationFactoryRelDeleteRequestDTO req) {
+        BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmLocationToFactoryCode953"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteLocationFactoryRel(req);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            response = new BaseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getLocationWorkCenterRelList", method = RequestMethod.PUT)
+    public @ResponseBody
+    LocationWorkCenterRelListResponseDTO getLocationWorkCenterRelList(@RequestBody LocationCodeListRequestDTO req) {
+        LocationWorkCenterRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenter953"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getLocationWorkCenterRelList(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            response = new LocationWorkCenterRelListResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveUpdateLocationWorkCenterRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    LocationWorkCenterRelListResponseDTO saveUpdateLocationWorkCenterRel(@RequestBody LocationWorkCenterRelSaveUpdateRequestDTO req) {
+        LocationWorkCenterRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenter953"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.saveUpdateLocationWorkCenterRel(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            response = new LocationWorkCenterRelListResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteLocationWorkCenterRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO deleteLocationWorkCenterRel(@RequestBody LocationWorkCenterRelDeleteRequestDTO req) {
+        BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmLocationToWorkCenter953"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteLocationWorkCenterRel(req);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            response = new BaseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
 }

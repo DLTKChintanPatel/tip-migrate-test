@@ -100,6 +100,7 @@ public class DmTypeHist  extends DomainBase {
     private Integer escOverdueRelViewNoti;
     private Integer escNotifyRelViewNoti;
     private String defaultDocPath;
+    private String useLocationFactoryRel;
 
     // one-to-one
     private DmTypeExtHist dmTypeExtHist;
@@ -859,6 +860,14 @@ public class DmTypeHist  extends DomainBase {
 
     public void setDefaultDocPath(String defaultDocPath) {
         this.defaultDocPath = defaultDocPath;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 
     public DmTypeExtHist getDmTypeExtHist() {

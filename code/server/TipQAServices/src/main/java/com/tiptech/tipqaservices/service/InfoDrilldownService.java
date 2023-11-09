@@ -56,6 +56,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 
 /**
  *
@@ -154,6 +155,9 @@ public class InfoDrilldownService {
                 break;
             case MANUFACTURER:
                 response.setItems(getManufacturerInfo(request));
+                break;
+            case DEPARTMENT:
+                response.setItems(getDepartmentInfo(buList, request));
                 break;
             default:  
                 String err = "Unsupported Drilldown Type was passed into getInfoDrilldown() : Type = " + request.getDrilldownType().toString();
@@ -513,6 +517,20 @@ public class InfoDrilldownService {
             response.put("DESCRIPTION", commodityCode.getCommDesc());
             response.put("OPPORTUNITY_COUNT", new Long(commodityCode.getOpportunityCount()).toString());
             response.put("BUSINESS_UNIT", commodityCode.getBusinessUnit());
+        }
+        return response;
+    }
+
+    private Map<String, String> getDepartmentInfo(List<String> businessUnits, InfoDrilldownRequestDTO request){
+        Map<String,String> response = new LinkedHashMap();
+        GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(request.getDrilldownValue(), businessUnits);
+
+        if (gDepartment == null) {
+            response.put("RECORD_NOT_FOUND", "");
+        }else{
+            response.put("DEPARTMENT_NUMBER", gDepartment.getDeptNumber());
+            response.put("DEPARTMENT_CODE", gDepartment.getDeptCode());
+            response.put("DEPARTMENT_NAME", gDepartment.getDeptName());
         }
         return response;
     }

@@ -381,6 +381,8 @@ public class NcTypeExtDTO {
     private String validateOnSubassyAppliesTo;
     private String editDateDueWoReverse;
     private String editReportableOnDispTab;
+    private String useLocationFactoryRel;
+    private String useLocationWorkCenterRel;
     // ext only fields
     private String lockCommodity;
     private String lockPnRevFldGen;
@@ -3328,6 +3330,22 @@ public class NcTypeExtDTO {
 
     public void setValidateOnSubassyAppliesTo(String validateOnSubassyAppliesTo) {
         this.validateOnSubassyAppliesTo = validateOnSubassyAppliesTo;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getUseLocationWorkCenterRel() {
+        return useLocationWorkCenterRel;
+    }
+
+    public void setUseLocationWorkCenterRel(String useLocationWorkCenterRel) {
+        this.useLocationWorkCenterRel = useLocationWorkCenterRel;
     }
 
     public String getLockCommodity() {
