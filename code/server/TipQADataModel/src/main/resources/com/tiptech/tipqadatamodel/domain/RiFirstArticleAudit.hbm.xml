@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.RiFirstArticleAudit" optimistic-lock="version" table="RI_FIRST_ARTICLE_AUDIT">
     <id name="riFirstArticleAuditPk" type="long">
       <column name="RI_FIRST_ARTICLE_AUDIT_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
           <param name="sequence">RI_FIRST_ARTICLE_AUDIT_SEQ</param>
         </generator>
     </id>

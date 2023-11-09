@@ -6,7 +6,7 @@
     <comment>In-Process Inspection Memo History Table.</comment>
     <id name="ipMemoHistPk" type="long">
       <column name="IP_MEMO_HIST_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">IP_MEMO_HIST_SEQ</param>
         </generator>
     </id>

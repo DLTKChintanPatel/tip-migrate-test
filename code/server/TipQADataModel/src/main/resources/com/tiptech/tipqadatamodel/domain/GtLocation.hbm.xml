@@ -6,7 +6,7 @@
     <comment>Stock Room Location Code Master Table.</comment>
     <id name="gtLocationPk" type="long">
       <column name="GT_LOCATION_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_LOCATION_SEQ</param>
       </generator>
     </id>

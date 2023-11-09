@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IpComponentUsageHist" optimistic-lock="version" table="IP_COMPONENT_USAGE_HIST">
     <id name="ipComponentUsageHistPk" type="long">
       <column name="IP_COMPONENT_USAGE_HIST_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">IP_COMPONENT_USAGE_HIST_SEQ</param>
       </generator>
     </id>

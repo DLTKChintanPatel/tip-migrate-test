@@ -6,7 +6,7 @@
     <comment>Bin Location Codes Master Table.</comment>
     <id name="fmeFailureModePk" type="long">
       <column name="FME_FAILURE_MODE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">FME_FAILURE_MODE_SEQ</param>
       </generator>
     </id>

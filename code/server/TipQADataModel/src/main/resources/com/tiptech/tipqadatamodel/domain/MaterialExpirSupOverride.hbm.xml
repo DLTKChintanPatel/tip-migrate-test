@@ -4,7 +4,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride" optimistic-lock="version" table="MATERIAL_EXPIR_SUP_OVERRIDE">
         <id name="materialExpirSupOverridePk" type="long">
             <column name="MATERIAL_EXPIR_SUP_OVERRIDE_PK" precision="10" scale="0" />
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">MAT_EXPIRE_SUP_OVERRIDE_SEQ</param>
             </generator>
         </id>

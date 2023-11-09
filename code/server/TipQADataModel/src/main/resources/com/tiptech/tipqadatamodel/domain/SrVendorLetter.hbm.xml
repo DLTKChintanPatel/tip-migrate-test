@@ -6,7 +6,7 @@
     <comment>Supplier Rating Monthly Letter Setup Table.</comment>
     <id name="srVendorLetterPk" type="long">
       <column name="SR_VENDOR_LETTER_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">SR_VENDOR_LETTER_SEQ</param>
         </generator>
     </id>

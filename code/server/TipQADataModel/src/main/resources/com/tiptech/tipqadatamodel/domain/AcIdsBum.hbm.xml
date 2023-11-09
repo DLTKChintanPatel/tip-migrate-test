@@ -7,7 +7,7 @@
         information for each user.</comment>
     <id name="acIdsBumPk" type="long">
       <column name="AC_IDS_BUM_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AC_IDS_BUM_SEQ</param>
       </generator>
     </id>

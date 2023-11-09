@@ -8,7 +8,7 @@
             <column name="STG_ALT_ITEM_ID" precision="10" scale="0" not-null="true">
                 <comment>System Generated field for Id</comment>
             </column>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">STG_ALT_ITEM_SEQ</param>
             </generator>
         </id>

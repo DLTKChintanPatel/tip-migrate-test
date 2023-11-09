@@ -5,8 +5,8 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders" optimistic-lock="version" table="NC_MULTIPLE_WORK_ORDERS">
     <id name="ncMultipleWorkOrdersPk" type="long">
       <column name="NC_MULTIPLE_WORK_ORDERS_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_MULTIPLE_WORK_ORDERS_SEQ</param>
       </generator>
     </id>

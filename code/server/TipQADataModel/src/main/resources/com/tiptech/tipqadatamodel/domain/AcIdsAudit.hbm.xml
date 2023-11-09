@@ -6,7 +6,7 @@
     <comment>Login ID Audit Trail Master Table</comment>
     <id name="acIdsAuditPk" type="long">
       <column name="AC_IDS_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AC_IDS_AUDIT_SEQ</param>
       </generator>
     </id>

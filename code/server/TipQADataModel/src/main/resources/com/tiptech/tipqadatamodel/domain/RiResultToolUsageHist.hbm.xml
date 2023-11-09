@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.RiResultToolUsageHist" optimistic-lock="version" table="RI_RESULT_TOOL_USAGE_HIST">
     <id name="riResultToolUsageHistPk" type="long">
       <column name="RI_RESULT_TOOL_USAGE_HIST_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">RI_RESULT_TOOL_USAGE_HIST_SEQ</param>
       </generator>
     </id>

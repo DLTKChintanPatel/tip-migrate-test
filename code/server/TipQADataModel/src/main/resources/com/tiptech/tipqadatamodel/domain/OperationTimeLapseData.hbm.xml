@@ -6,7 +6,7 @@
     <comment>OPERATION_TIME_LAPSE_DATA Table.</comment>
     <id name="operationTimeLapseDataPk" type="long">
         <column name="OPERATION_TIME_LAPSE_DATA_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
           <param name="sequence">OPERATION_TIME_LAPSE_DATA_SEQ</param>
         </generator>
     </id>

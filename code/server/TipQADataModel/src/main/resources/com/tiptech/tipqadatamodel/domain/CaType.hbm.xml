@@ -6,7 +6,7 @@
     <comment>Corrective Action Type Master Table. Corrective ActionTypes determine how the CA's process and flow.</comment>
     <id name="caTypePk" type="long">
       <column name="CA_TYPE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CA_TYPE_SEQ</param>
       </generator>
     </id>

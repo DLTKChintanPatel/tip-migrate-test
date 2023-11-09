@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GNotification" table="G_NOTIFICATION" optimistic-lock="version">
         <id name="GNotificationPk" type="long">
             <column name="G_NOTIFICATION_PK" precision="10" scale="0" />
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_NOTIFICATION_SEQ</param>
             </generator>
         </id>

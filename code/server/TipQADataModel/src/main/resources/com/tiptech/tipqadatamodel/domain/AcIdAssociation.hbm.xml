@@ -6,7 +6,7 @@
     <comment>Relationship table linking a login id to Association.</comment>
     <id name="acIdAssociationPk" type="long">
       <column name="AC_ID_ASSOCIATION_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AC_ID_ASSOCIATION_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Training Management Criteria Attachment Table.</comment>
     <id name="tmCritAttachPk" type="long">
       <column name="TM_CRIT_ATTACH_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">TM_CRIT_ATTACH_SEQ</param>
         </generator>
     </id>

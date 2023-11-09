@@ -6,7 +6,7 @@
     <comment>Interface table used for outgoing Supplier / Part Number combination Certifications.</comment>
     <id name="GHostVendorPncertPk" type="long">
       <column name="G_HOST_VENDOR_PNCERT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_HOST_VENDOR_PNCERT_SEQ</param>
       </generator>
     </id>

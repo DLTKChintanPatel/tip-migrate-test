@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtResultToolUsage" optimistic-lock="version" table="GT_RESULT_TOOL_USAGE">
     <id name="gtResultToolUsagePk" type="long">
       <column name="GT_RESULT_TOOL_USAGE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_RESULT_TOOL_USAGE_SEQ</param>
       </generator>
     </id>

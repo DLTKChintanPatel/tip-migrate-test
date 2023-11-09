@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus" optimistic-lock="version" table="G_HOST_VENDOR_COMMODITY_STATUS">
         <id name="GHostVendorCommStatusPk" type="long">
             <column name="G_HOST_VENDOR_COMM_STATUS_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_HOST_VENDOR_COMM_STATUS_SEQ</param>
             </generator>
         </id>

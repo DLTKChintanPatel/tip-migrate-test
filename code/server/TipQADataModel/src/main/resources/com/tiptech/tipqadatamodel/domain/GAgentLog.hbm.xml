@@ -9,7 +9,7 @@
                     Primary key of G_AGENT_LOG table.
                 </comment>
             </column>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_AGENT_LOG_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>Gage and Tool Attachment Group to Attachment Table.</comment>
     <id name="gtGrpToAttachPk" type="long">
       <column name="GT_GRP_TO_ATTACH_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_GRP_TO_ATTACH_SEQ</param>
       </generator>
     </id>

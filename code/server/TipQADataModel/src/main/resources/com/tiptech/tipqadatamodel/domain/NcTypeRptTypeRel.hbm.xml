@@ -6,8 +6,8 @@
     <comment>NC Type to NC Report Type Relation table.</comment>
     <id name="ncTypeRptTypeRelPk" type="long">
       <column name="NC_TYPE_RPT_TYPE_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_TYPE_RPT_TYPE_REL_SEQ</param>
       </generator>
     </id>

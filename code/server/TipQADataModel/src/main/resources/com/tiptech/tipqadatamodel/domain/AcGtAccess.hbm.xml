@@ -6,7 +6,7 @@
     <comment>Security Group to Tool Type/Stock Room Relationship table. Used for GT Security</comment>
     <id name="acGtAccessPk" type="long">
       <column name="AC_GT_ACCESS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AC_GT_ACCESS_SEQ</param>
       </generator>
     </id>

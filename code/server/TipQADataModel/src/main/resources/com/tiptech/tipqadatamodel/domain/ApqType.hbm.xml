@@ -6,7 +6,7 @@
         <comment>Adv. Product Quality Type Master Table. Adv. Product Quality Types determine how the APQ's process and flow.</comment>
         <id name="apqTypePk" type="long">
             <column name="APQ_TYPE_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">APQ_TYPE_SEQ</param>
             </generator>
         </id>

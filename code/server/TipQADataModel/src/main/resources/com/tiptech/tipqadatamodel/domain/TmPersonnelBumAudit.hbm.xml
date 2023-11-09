@@ -6,7 +6,7 @@
     <comment>Training Management Personnel Master Business Unit Management Audit Trail table.</comment>
     <id name="tmPersonnelBumAuditPk" type="long">
       <column name="TM_PERSONNEL_BUM_AUDIT_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">TM_PERSONNEL_BUM_AUDIT_SEQ</param>
         </generator>
     </id>

@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.OpCritRequiredTools" optimistic-lock="version" table="OP_CRIT_REQ_TOOLS">
    <id name="opCritReqToolsPk" type="long">
       <column name="OP_CRIT_REQ_TOOLS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">OP_CRIT_REQ_TOOLS_SEQ</param>
         </generator>
    </id>

@@ -6,7 +6,7 @@
     <comment>Complaint Handling Approvals Tab data. This data corresponds to the Complaint Handing status of 'WA'</comment>
     <id name="chApprPk" type="long">
       <column name="CH_APPR_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_APPR_SEQ</param>
       </generator>
     </id>

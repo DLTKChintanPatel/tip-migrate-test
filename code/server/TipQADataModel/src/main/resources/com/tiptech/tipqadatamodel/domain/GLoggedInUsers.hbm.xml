@@ -6,7 +6,7 @@
         <comment>Logged In Users master table</comment>
         <id name="gLoggedInUsersPk" type="long">
             <column name="G_LOGGED_IN_USERS_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_LOGGED_IN_USERS_SEQ</param>
             </generator>
         </id>

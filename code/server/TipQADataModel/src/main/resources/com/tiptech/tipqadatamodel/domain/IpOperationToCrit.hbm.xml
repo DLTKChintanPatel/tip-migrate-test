@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IpOperationToCrit" optimistic-lock="version" table="IP_OPERATION_TO_CRIT">
     <id name="ipOperationToCritPk" type="long">
       <column name="IP_OPERATION_TO_CRIT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">IP_OPERATION_TO_CRIT_SEQ</param>
         </generator>
     </id>

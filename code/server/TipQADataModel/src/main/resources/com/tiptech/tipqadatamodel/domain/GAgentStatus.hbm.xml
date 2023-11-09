@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GAgentStatus" optimistic-lock="version" table="G_AGENT_STATUS">
     <id name="agentStatusPk" type="long">
       <column name="AGENT_STATUS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_AGENT_STATUS_SEQ</param>
       </generator>
     </id>

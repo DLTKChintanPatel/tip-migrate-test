@@ -6,7 +6,7 @@
     <comment>TM Skill to Training Course Template master relationship table.</comment>
     <id name="tmSkillToCourseTemplPk" type="long">
       <column name="TM_SKILL_TO_COURSE_TEMPL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
             <param name="sequence">TM_SKILL_TO_COURSE_TEMPL_SEQ</param>
       </generator>
     </id>

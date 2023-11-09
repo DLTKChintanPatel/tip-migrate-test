@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist" table="SN_CUST_DATA_CALC_HIST" optimistic-lock="version">
        <id name="snCustDataCalcHistPk" type="long">
             <column name="SN_CUST_DATA_CALC_HIST_PK" precision="10" scale="0" />
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">SN_CUST_DATA_CALC_HIST_SEQ</param>
             </generator>
         </id>

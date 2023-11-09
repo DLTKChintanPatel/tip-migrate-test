@@ -6,7 +6,7 @@
     <comment>CH Type to CH Report Type Relation table.</comment>
     <id name="chTypeRptTypeRelPk" type="long">
       <column name="CH_TYPE_RPT_TYPE_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_TYPE_RPT_TYPE_REL_SEQ</param>
       </generator>
     </id>

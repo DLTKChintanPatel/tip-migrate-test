@@ -6,7 +6,7 @@
     <comment>RSK Type to RSK Report Type Relation table.</comment>
     <id name="RskTypeRptTypeRelPk" type="long">
       <column name="RSK_TYPE_RPT_TYPE_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">RSK_TYPE_RPT_TYPE_REL_SEQ</param>
       </generator>
     </id>

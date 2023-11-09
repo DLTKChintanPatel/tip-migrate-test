@@ -6,7 +6,7 @@
     <comment>Audit results table</comment>
     <id name="amResultPk" type="long">
       <column name="AM_RESULT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AM_RESULT_SEQ</param>
       </generator>
     </id>

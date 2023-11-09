@@ -6,7 +6,7 @@
     <comment>Complaint Handling Evaluation Tab Standard data. This data corresponds to the Complaint Handling status of 'WE' for Standard Complaints.</comment>
     <id name="chEvaluationStdPk" type="long">
       <column name="CH_EVALUATION_STD_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_EVALUATION_STD_SEQ</param>
       </generator>
     </id>

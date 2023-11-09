@@ -6,7 +6,7 @@
     <comment>Statistical Process Control Criteria Attachment Table.</comment>
     <id name="spcCritAttachPk" type="long">
       <column name="SPC_CRIT_ATTACH_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">SPC_CRIT_ATTACH_SEQ</param>
         </generator>
     </id>

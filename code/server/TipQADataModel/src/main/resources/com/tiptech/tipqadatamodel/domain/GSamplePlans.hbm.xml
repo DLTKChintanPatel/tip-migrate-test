@@ -6,7 +6,7 @@
     <comment>Sample Plan Master Table.</comment>
     <id name="GSamplePlansPk" type="long">
       <column name="G_SAMPLE_PLANS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_SAMPLE_PLANS_SEQ</param>
       </generator>
     </id>

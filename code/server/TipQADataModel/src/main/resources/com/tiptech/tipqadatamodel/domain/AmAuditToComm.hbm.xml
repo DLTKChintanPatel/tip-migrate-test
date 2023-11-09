@@ -6,7 +6,7 @@
     <comment>Audit to Commodity Code Relationship Table. Each Audit can be associated to multiple Commodity Codes to be audited</comment>
     <id name="amAuditToCommPk" type="long">
       <column name="AM_AUDIT_TO_COMM_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AM_AUDIT_TO_COMM_SEQ</param>
       </generator>
     </id>

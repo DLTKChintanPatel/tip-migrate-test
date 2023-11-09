@@ -6,7 +6,7 @@
         <comment>Interface Profile Master table.</comment>
 <!--        <id name="profileId" type="long">
             <column name="PROFILE_ID" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_INTERFACE_PROFILE_SEQ</param>
             </generator>
         </id>-->

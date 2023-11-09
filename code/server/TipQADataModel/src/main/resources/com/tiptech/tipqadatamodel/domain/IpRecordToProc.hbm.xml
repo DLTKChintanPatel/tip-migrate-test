@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IpRecordToProc" optimistic-lock="version" table="IP_RECORD_TO_PROC">
     <id name="ipRecordToProcPk" type="long">
       <column name="IP_RECORD_TO_PROC_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">IP_RECORD_TO_PROC_SEQ</param>
         </generator>
     </id>

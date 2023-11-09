@@ -6,7 +6,7 @@
     <comment>System maintained Master Table of Corrective Action Status. Used for Reporting Purposes.</comment>
     <id name="caStatusPk" type="long">
       <column name="CA_STATUS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CA_STATUS_SEQ</param>
       </generator>
     </id>

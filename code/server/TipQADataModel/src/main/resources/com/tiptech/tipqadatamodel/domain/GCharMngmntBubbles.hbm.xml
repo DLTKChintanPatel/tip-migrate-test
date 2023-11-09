@@ -5,8 +5,8 @@
     <comment>Charecteristic Management for RI/IP</comment>
     <id name="gCharMngmntBubblesPk" type="long">
       <column name="G_CHAR_MNGMNT_BUBBLES_PK" precision="10" scale="0"/>
-      <generator class="increment">
-        <!--      <generator class="increment">-->
+      <generator class="native">
+        <!--      <generator class="native">-->
         <param name="sequence">G_CHAR_MANAGEMENT_SEQ</param>
       </generator>
     </id>

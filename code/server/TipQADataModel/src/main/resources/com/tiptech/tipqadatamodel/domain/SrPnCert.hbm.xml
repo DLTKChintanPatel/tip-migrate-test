@@ -6,7 +6,7 @@
     <comment>Supplier to Part Number Certification Relationship Table. Each Supplier can be associated to multiple Part Numbers</comment>
     <id name="srPnCertPk" type="long">
       <column name="SR_PN_CERT_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">SR_PN_CERT_SEQ</param>
         </generator>
     </id>

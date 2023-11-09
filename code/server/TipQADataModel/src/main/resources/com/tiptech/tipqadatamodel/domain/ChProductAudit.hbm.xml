@@ -6,7 +6,7 @@
     <comment>Complaint Handling Product Tab Audit Trail data. This historical data corresponds to the Complaint Handing status of 'NEW'.</comment>
     <id name="chProductAuditPk" type="long">
       <column name="CH_PRODUCT_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_PRODUCT_AUDIT_SEQ</param>
       </generator>
     </id>

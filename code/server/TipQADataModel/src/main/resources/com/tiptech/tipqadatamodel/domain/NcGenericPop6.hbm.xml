@@ -6,8 +6,8 @@
     <comment>Custom Popup Table</comment>
     <id name="ncGenericPop6Pk" type="long">
       <column name="NC_GENERIC_POP6_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_GENERIC_POP6_SEQ</param>
       </generator>
     </id>

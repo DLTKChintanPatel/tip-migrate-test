@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.AmAuditReport" optimistic-lock="version" table="AM_AUDIT_REPORT">
     <id name="amAuditReportPk" type="long">
       <column name="AM_AUDIT_REPORT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AM_AUDIT_REPORT_SEQ</param>
       </generator>
     </id>

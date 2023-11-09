@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GLocToBinLocRel" optimistic-lock="version" table="G_LOC_TO_BIN_LOC_REL">
     <id name="GLocToBinLocRelPk" type="long">
       <column name="G_LOC_TO_BIN_LOC_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_LOC_TO_BIN_LOC_REL_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>In-Process Inspection Memo Table.</comment>
     <id name="ipMemoTextPk" type="long">
       <column name="IP_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">IP_MEMO_TEXT_SEQ</param>
         </generator>
     </id>

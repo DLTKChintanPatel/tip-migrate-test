@@ -6,7 +6,7 @@
     <comment>Potential Areas Of Impact Records</comment>
     <id name="rskPotAreaOfImpactPk" type="long">
       <column name="RSK_POT_AREA_OF_IMPACT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">RSK_POT_AREA_OF_IMPACT_SEQ</param>
       </generator>
     </id>

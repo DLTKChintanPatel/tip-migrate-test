@@ -6,7 +6,7 @@
     <comment>Global Security group to NC Type denail relationship table.</comment>
     <id name="GSecToNcTypePk" type="long">
       <column name="G_SEC_TO_NC_TYPE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_SEC_TO_NC_TYPE_SEQ</param>
       </generator>
     </id>

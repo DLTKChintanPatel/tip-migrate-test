@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel" optimistic-lock="version" table="G_PART_GROUP_TO_CLAUSE_REL">
     <id name="GPartGroupToClauseRelPk" type="long">
       <column name="G_PART_GROUP_TO_CLAUSE_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_PART_GROUP_TO_CLAUSE_REL_SEQ</param>
       </generator>
     </id>

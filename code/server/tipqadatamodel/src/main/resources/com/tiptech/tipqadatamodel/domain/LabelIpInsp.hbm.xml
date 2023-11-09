@@ -6,7 +6,7 @@
         <comment>Ip Inspection CSV label data table</comment>
         <id name="labelIpInspId" type="long">
             <column name="LABEL_IP_INSP_ID" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">LABEL_IP_INSP_SEQ</param>
             </generator>
         </id>

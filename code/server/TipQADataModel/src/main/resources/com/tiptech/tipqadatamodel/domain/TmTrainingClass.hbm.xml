@@ -6,7 +6,7 @@
     <comment>TM Traning Class Master Table.</comment>
     <id name="tmTrainingClassPk" type="long">
       <column name="TM_TRAINING_CLASS_PK" precision="10" scale="0"/>
-      	<generator class="increment">
+      	<generator class="native">
 			<param name="sequence">TM_TRAINING_CLASS_SEQ</param>
 		</generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Contains the various forms available within DLL's to be called from a module.</comment>
     <id name="GDllFormsPk" type="long">
       <column name="G_DLL_FORMS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_DLL_FORMS_SEQ</param>
       </generator>
     </id>

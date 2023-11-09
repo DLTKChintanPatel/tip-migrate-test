@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Memo Table.</comment>
     <id name="riMemoTextPk" type="long">
       <column name="RI_MEMO_TEXT_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
           <param name="sequence">RI_MEMO_TEXT_SEQ</param>
         </generator>
     </id>

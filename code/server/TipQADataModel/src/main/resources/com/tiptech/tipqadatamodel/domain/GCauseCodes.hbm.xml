@@ -6,7 +6,7 @@
     <comment>Cause Code Master Table.</comment>
     <id name="GCauseCodesPk" type="long">
       <column name="G_CAUSE_CODES_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_CAUSE_CODES_SEQ</param>
       </generator>
     </id>

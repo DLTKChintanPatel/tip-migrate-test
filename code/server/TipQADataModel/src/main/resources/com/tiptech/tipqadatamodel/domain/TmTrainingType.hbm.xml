@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.TmTrainingType" optimistic-lock="version" table="TM_TRAINING_TYPE">
     <id name="tmTrainingTypePk" type="long">
       <column name="TM_TRAINING_TYPE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">TM_TRAINING_TYPE_SEQ</param>
       </generator>
     </id>

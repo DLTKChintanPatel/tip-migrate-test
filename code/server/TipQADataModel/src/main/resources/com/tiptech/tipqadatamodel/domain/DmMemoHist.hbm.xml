@@ -6,7 +6,7 @@
     <comment>Document Management Memo History Table.</comment>
     <id name="dmMemoHistPk" type="long">
       <column name="DM_MEMO_HIST_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">DM_MEMO_HIST_SEQ</param>
       </generator>
     </id>

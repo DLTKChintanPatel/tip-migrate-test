@@ -6,7 +6,7 @@
         <comment>Global Attachment Group to Attachment Table.</comment>
         <id name="gGrpToAttachPk" type="long">
             <column name="G_GRP_TO_ATTACH_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_GRP_TO_ATTACH_SEQ</param>
             </generator>
         </id>

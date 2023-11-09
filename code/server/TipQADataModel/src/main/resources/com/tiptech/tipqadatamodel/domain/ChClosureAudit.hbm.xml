@@ -6,7 +6,7 @@
     <comment>Complaint Handling Closure Tab Audit Trail data. This historical data corresponds to the Complaint Handing status of 'WCL'.</comment>
     <id name="chClosureAuditPk" type="long">
       <column name="CH_CLOSURE_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_CLOSURE_AUDIT_SEQ</param>
       </generator>
     </id>

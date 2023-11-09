@@ -11,7 +11,7 @@ and open the template in the editor.
     <comment>DM Document to Keyword relationship table.</comment>
     <id name="dmDocumentToKeywordPk" type="long">
       <column name="DM_DOCUMENT_TO_KEYWORD_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">DM_DOCUMENT_TO_KEYWORD_SEQ</param>
       </generator>
     </id>

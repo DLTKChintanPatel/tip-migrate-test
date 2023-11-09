@@ -6,7 +6,7 @@
     <comment>Global Commodity code to Login Id relationship table.</comment>
     <id name="GCommCodeToLoginRelPk" type="long">
       <column name="G_COMM_CODE_TO_LOGIN_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_COMM_CODE_TO_LOGIN_REL_SEQ</param>
       </generator>
     </id>

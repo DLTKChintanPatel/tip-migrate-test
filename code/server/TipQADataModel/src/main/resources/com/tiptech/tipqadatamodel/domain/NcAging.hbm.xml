@@ -7,8 +7,8 @@
         what the status was, who processed it to the next status and when it was processed.</comment>
     <id name="ncAgingPk" type="long">
       <column name="NC_AGING_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_AGING_SEQ</param>
       </generator>
     </id>

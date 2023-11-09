@@ -6,7 +6,7 @@
         <comment>Document Management Document History</comment>
         <id name="dmDocumentHistPk" type="long">
             <column name="DM_DOCUMENT_HIST_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">DM_DOCUMENT_HIST_SEQ</param>
             </generator>
         </id>

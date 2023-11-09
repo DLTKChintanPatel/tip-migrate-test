@@ -6,7 +6,7 @@
     <comment>Tool Standards used during Calibration.</comment>
     <id name="gtCalStdUsedPk" type="long">
       <column name="GT_CAL_STD_USED_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_CAL_STD_USED_SEQ</param>
       </generator>
     </id>

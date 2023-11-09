@@ -6,7 +6,7 @@
     <comment>Complaint Handling Identification Tab data. This data corresponds to the Complaint Handling status of 'NEW'</comment>
     <id name="chIdentificationPk" type="long">
       <column name="CH_IDENTIFICATION_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_IDENTIFICATION_SEQ</param>
       </generator>
     </id>

@@ -6,8 +6,8 @@
     <comment>Nonconformance Criteria Attachment Table.</comment>
     <id name="ncCritAttachPk" type="long">
       <column name="NC_CRIT_ATTACH_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_CRIT_ATTACH_SEQ</param>
       </generator>
     </id>

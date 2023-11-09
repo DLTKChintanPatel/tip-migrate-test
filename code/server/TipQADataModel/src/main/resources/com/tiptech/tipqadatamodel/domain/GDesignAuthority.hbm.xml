@@ -6,7 +6,7 @@
     <comment>Design Authority code master table.</comment>
     <id name="GDesignAuthorityPk" type="long">
       <column name="G_DESIGN_AUTHORITY_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_DESIGN_AUTHORITY_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Federal Supply Code Master Table</comment>
     <id name="gtFedSupplyCodePk" type="long">
       <column name="GT_FED_SUPPLY_CODE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_FED_SUPPLY_CODE_SEQ</param>
       </generator>
     </id>

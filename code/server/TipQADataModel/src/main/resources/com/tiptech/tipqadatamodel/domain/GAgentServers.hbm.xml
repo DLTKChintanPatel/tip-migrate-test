@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GAgentServers" optimistic-lock="version" table="G_AGENT_SERVERS">
     <id name="agentServersPk" type="long">
       <column name="AGENT_SERVERS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_AGENT_SERVERS_SEQ</param>
       </generator>
     </id>

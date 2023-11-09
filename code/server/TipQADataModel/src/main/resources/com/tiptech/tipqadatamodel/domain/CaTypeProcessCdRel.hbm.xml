@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel" optimistic-lock="version" table="CA_TYPE_PROCESS_CD_REL">
     <id name="caTypeProcessCdRelPk" type="long">
       <column name="CA_TYPE_PROCESS_CD_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CA_TYPE_PROCESS_CD_REL_SEQ</param>
       </generator>
     </id>

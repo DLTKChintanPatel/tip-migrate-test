@@ -6,8 +6,8 @@
     <comment>Nonconformance Serial Number Allocation Master Table</comment>
     <id name="ncSerialMasterPk" type="long">
       <column name="NC_SERIAL_MASTER_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_SERIAL_MASTER_SEQ</param>
       </generator>
     </id>

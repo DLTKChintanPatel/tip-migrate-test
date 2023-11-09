@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit" optimistic-lock="version" table="CA_SUPREC_POP_DETAIL_AUDIT">
     <id name="caSuprecPopDetailAuditPk" type="long">
       <column name="CA_SUPREC_POP_DETAIL_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CA_SUPREC_POP_DETAIL_AUDIT_SEQ</param>
       </generator>
     </id>

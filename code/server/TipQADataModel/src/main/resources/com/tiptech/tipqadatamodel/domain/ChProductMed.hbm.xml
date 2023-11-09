@@ -6,7 +6,7 @@
     <comment>Complaint Handling Product Tab Medical data. This data corresponds to the Complaint Handling status of 'NEW' for Medical Complaints.</comment>
     <id name="chProductMedPk" type="long">
       <column name="CH_PRODUCT_MED_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_PRODUCT_MED_SEQ</param>
       </generator>
     </id>

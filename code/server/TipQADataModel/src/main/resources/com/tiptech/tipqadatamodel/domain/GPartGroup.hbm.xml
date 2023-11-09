@@ -6,7 +6,7 @@
     <comment>Part Group Master Table.</comment>
     <id name="GPartGroupPk" type="long">
       <column name="G_PART_GROUP_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_PART_GROUP_SEQ</param>
       </generator>
     </id>

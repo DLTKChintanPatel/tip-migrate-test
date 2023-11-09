@@ -6,7 +6,7 @@
     <comment>TM Class Schedule Master Table.</comment>
     <id name="tmClassScheduleHistPk" type="long">
       <column name="TM_CLASS_SCHEDULE_HIST_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">TM_CLASS_SCHEDULE_HIST_SEQ</param>
         </generator>
     </id>

@@ -7,7 +7,7 @@
         <comment>Check Out Tool Number CSV label data table</comment>
         <id name="labelCheckOutToolNumId" type="long">
             <column name="LABEL_CHECK_OUT_TOOL_NUM_ID" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">LABEL_CHECK_OUT_TOOL_NUM_SEQ</param>
             </generator>
         </id>

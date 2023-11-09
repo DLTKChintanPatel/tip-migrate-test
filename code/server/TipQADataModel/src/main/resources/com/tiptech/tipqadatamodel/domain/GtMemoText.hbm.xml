@@ -6,7 +6,7 @@
     <comment>Gage and Tool Memo Table.</comment>
     <id name="gtMemoTextPk" type="long">
       <column name="GT_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_MEMO_TEXT_SEQ</param>
       </generator>
     </id>

@@ -5,8 +5,8 @@
     <class name="com.tiptech.tipqadatamodel.domain.NcCostPopup" optimistic-lock="version" table="NC_COST_POPUP">
         <id name="ncCostPopupPk" type="long">
             <column name="NC_COST_POPUP_PK" precision="10" scale="0"/>
-            <generator class="increment">
-                <!--      <generator class="increment">-->
+            <generator class="native">
+                <!--      <generator class="native">-->
                 <param name="sequence">NC_COST_POPUP_SEQ</param>
             </generator>
         </id>

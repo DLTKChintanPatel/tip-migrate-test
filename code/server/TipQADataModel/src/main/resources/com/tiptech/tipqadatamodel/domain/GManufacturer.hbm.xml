@@ -6,7 +6,7 @@
     <comment>Manufacturer Master Table.</comment>
     <id name="GManufacturerPk" type="long">
       <column name="G_MANUFACTURER_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_MANUFACTURER_SEQ</param>
       </generator>
     </id>

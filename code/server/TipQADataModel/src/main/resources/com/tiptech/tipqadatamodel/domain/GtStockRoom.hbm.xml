@@ -6,7 +6,7 @@
     <comment>Stock Room Master Table.</comment>
     <id name="gtStockRoomPk" type="long">
       <column name="GT_STOCK_ROOM_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_STOCK_ROOM_SEQ</param>
         </generator>
     </id>

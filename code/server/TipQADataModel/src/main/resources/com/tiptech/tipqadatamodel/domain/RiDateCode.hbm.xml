@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Date Code Table</comment>
     <id name="riDateCodePk" type="long">
       <column name="RI_DATE_CODE_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
           <param name="sequence">RI_DATE_CODE_SEQ</param>
         </generator>
     </id>

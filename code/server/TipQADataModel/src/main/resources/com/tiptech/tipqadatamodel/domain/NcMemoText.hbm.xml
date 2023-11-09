@@ -6,8 +6,8 @@
     <comment>Nonconformance Memo Table.</comment>
     <id name="ncMemoTextPk" type="long">
       <column name="NC_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_MEMO_TEXT_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Training Management Personnel Business Unit to Job Code master relationship table.</comment>
     <id name="tmPersonnelBumJobPk" type="long">
       <column name="TM_PERSONNEL_BUM_JOB_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">TM_PERSONNEL_BUM_JOB_SEQ</param>
         </generator>
     </id>

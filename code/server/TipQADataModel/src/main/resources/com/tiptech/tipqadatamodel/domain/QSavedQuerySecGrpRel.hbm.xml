@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel" optimistic-lock="version" table="Q_SAVED_QUERY_SEC_GRP_REL">
         <id name="qSavedQuerySecGrpRelPk" type="long">
             <column name="Q_SAVED_QUERY_SEC_GRP_REL_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">Q_SAVED_QUERY_SEC_GRP_REL_SEQ</param>
             </generator>
         </id>

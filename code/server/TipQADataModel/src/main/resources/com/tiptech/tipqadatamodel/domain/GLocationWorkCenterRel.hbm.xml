@@ -7,7 +7,7 @@
         </comment>
         <id name="GLocationWorkCenterRelPk" type="long">
             <column name="G_LOCATION_WORK_CENTER_REL_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_LOCATION_WORK_CENTER_REL_SEQ</param>
             </generator>
         </id>

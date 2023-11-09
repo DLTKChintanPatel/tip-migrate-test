@@ -6,7 +6,7 @@
     <comment>Interface table used for outgoing transactions for Suppliers.</comment>
     <id name="GHostVendorProcessPk" type="long">
       <column name="G_HOST_VENDOR_PROCESS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_HOST_VENDOR_PROCESS_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Part Number to Operation Code Relationship Table. Each Part Number can be associated to multiple Operation Codes.</comment>
     <id name="GPnToOperationPk" type="long">
       <column name="G_PN_TO_OPERATION_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_PN_TO_OPERATION_SEQ</param>
       </generator>
     </id>

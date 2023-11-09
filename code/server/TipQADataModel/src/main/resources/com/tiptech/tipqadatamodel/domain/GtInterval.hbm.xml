@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtInterval" optimistic-lock="version" table="GT_INTERVAL">
     <id name="gtIntervalPk" type="long">
       <column name="GT_INTERVAL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_INTERVAL_SEQ</param>
       </generator>
     </id>

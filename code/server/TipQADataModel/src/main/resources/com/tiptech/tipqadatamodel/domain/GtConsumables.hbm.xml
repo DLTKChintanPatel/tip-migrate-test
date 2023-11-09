@@ -6,7 +6,7 @@
         <comment>Global table for country codes.</comment>
         <id name="gtConsumablesPk" type="long">
             <column name="GT_CONSUMABLES_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">GT_CONSUMABLES_SEQ</param>
             </generator>
         </id>

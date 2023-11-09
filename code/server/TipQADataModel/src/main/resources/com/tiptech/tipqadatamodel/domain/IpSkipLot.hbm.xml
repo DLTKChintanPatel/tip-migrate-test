@@ -6,7 +6,7 @@
         <comment>In-Process Inspection Skip Lot Records</comment>
         <id name="ipSkipLotPk" type="long">
             <column name="IP_SKIP_LOT_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">IP_SKIP_LOT_SEQ</param>
             </generator>
         </id>

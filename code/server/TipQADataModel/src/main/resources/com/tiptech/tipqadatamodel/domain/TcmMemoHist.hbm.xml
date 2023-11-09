@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="tcmMemoHistPk" type="long">
             <column name="TCM_MEMO_HIST_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">TCM_MEMO_HIST_SEQ</param>
             </generator>
         </id>

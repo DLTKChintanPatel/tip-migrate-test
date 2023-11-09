@@ -6,7 +6,7 @@
     <comment>Gage and Tool Type Master Table.</comment>
     <id name="gtTypePk" type="long">
       <column name="GT_TYPE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_TYPE_SEQ</param>
         </generator>
     </id>

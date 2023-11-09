@@ -6,7 +6,7 @@
     <comment>Disposition Code Master Table.</comment>
     <id name="GDispCodesPk" type="long">
 	  <column name="G_DISP_CODES_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_DISP_CODES_SEQ</param>
       </generator>
     </id>

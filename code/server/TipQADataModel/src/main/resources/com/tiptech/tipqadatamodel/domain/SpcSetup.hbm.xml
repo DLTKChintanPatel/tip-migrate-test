@@ -6,7 +6,7 @@
     <comment>Statistical Process Control Module Setup Parameters.</comment>
     <id name="spcSetupPk" type="long">
       <column name="SPC_SETUP_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">SPC_SETUP_SEQ</param>
         </generator>
     </id>

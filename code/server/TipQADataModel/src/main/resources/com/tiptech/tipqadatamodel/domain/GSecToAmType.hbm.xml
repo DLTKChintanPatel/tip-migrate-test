@@ -6,7 +6,7 @@
     <comment>Global Security Group To Audit Module Type denial relation.</comment>
     <id name="GSecToAmTypePk" type="long">
       <column name="G_SEC_TO_AM_TYPE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_SEC_TO_AM_TYPE_SEQ</param>
       </generator>
     </id>

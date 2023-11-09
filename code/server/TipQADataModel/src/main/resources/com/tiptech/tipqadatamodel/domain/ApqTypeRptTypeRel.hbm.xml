@@ -6,7 +6,7 @@
         <comment>APQ Type to APQ Report Type Relation table.</comment>
         <id name="apqTypeRptTypeRelPk" type="long">
             <column name="APQ_TYPE_RPT_TYPE_REL_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">APQ_TYPE_RPT_TYPE_REL_SEQ</param>
             </generator>
         </id>

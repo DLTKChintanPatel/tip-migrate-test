@@ -6,7 +6,7 @@
         <comment>stg table for TIPQA Project Interface</comment>
         <id name="projectId" type="long">
           <column name="PROJECT_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">STG_PROJECT_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
         <comment>Business Unit Master Table.</comment>
         <id name="GBusinessUnitPk" type="long">
             <column name="G_BUSINESS_UNIT_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_BUSINESS_UNIT_SEQ</param>
             </generator>
         </id>

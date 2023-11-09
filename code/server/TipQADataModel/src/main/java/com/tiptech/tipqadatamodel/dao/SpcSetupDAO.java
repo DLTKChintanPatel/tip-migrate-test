@@ -92,7 +92,7 @@ public class SpcSetupDAO extends BaseDAO {
         Root<SpcWecoSetup> wecoRoot = wecoCriteria.from(SpcWecoSetup.class);
         predicates = new ArrayList<>(2);
         predicates.add(builder.in(wecoRoot.get("businessUnit")).value(businessUnits));
-        wecoCriteria.orderBy(builder.desc(root.get("spcsetupSn")));
+        wecoCriteria.orderBy(builder.desc(wecoRoot.get("spcsetupSn")));
         
         wecoCriteria.select(wecoRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcWecoSetup> spcWecoSetups = session.createQuery(wecoCriteria).setMaxResults(1).getResultList();

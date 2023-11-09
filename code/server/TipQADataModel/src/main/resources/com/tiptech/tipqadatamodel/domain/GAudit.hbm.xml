@@ -6,8 +6,8 @@
     <comment>Stores current logged-in user information</comment>
     <id name="GAuditPk" type="long">
       <column name="G_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">G_AUDIT_SEQ</param>
       </generator>
     </id>

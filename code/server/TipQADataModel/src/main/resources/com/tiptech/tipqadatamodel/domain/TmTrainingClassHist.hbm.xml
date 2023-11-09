@@ -6,7 +6,7 @@
     <comment>TM Traning Class Master Audit Trail Table.</comment>
     <id name="tmTrainingClassHistPk" type="long">
       <column name="TM_TRAINING_CLASS_HIST_PK" precision="10" scale="0"/>
-      	<generator class="increment">
+      	<generator class="native">
 			<param name="sequence">TM_TRAINING_CLASS_HIST_SEQ</param>
 		</generator>
     </id>

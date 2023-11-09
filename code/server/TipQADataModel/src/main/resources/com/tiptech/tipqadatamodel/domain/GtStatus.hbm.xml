@@ -6,7 +6,7 @@
     <comment>Tool Status Master Table.</comment>
     <id name="gtStatusPk" type="long">
       <column name="GT_STATUS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_STATUS_SEQ</param>
         </generator>
     </id>

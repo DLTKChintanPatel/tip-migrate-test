@@ -6,7 +6,7 @@
         <comment>Global Security Group To Risk Type denial relation.</comment>
         <id name="GSecToRskTypePk" type="long">
             <column name="G_SEC_TO_RSK_TYPE_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_SEC_TO_RSK_TYPE_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>Defect Per Million Opportunities (DPM) Results Table.</comment>
     <id name="GDpmResultsPk" type="long">
       <column name="G_DPM_RESULTS_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_DPM_RESULTS_SEQ</param>
       </generator>
     </id>

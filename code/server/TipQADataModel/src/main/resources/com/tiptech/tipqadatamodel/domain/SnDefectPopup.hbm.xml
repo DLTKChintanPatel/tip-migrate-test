@@ -6,7 +6,7 @@
     <comment>Custom Popup Table</comment>
     <id name="snDefectPopupPk" type="long">
       <column name="SN_DEFECT_POPUP_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">SN_DEFECT_POPUP_SEQ</param>
         </generator>
     </id>

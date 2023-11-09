@@ -6,7 +6,7 @@
     <comment>Additiona Supplier Rating Security Parameters by Security Group.</comment>
     <id name="srPwadminPk" type="long">
       <column name="SR_PWADMIN_PK" precision="10" scale="0"/>
-        <generator class="increment">
+        <generator class="native">
             <param name="sequence">SR_PWADMIN_SEQ</param>
         </generator>
     </id>

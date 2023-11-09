@@ -6,8 +6,8 @@
     <comment>Nonconformance Process Report Setup Table</comment>
     <id name="ncProcessReportPk" type="long">
       <column name="NC_PROCESS_REPORT_PK" precision="10" scale="0"/>
-      <generator class="increment">
-<!--      <generator class="increment">-->
+      <generator class="native">
+<!--      <generator class="native">-->
           <param name="sequence">NC_PROCESS_REPORT_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Factory Code Master Table.</comment>
     <id name="GFactoryCodePk" type="long">
       <column name="G_FACTORY_CODE_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_FACTORY_CODE_SEQ</param>
       </generator>
     </id>

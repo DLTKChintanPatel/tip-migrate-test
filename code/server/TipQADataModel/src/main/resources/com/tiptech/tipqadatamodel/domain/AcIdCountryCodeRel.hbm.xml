@@ -6,7 +6,7 @@
     <comment>Relationship table linking a login id to a country code.</comment>
     <id name="acIdCountryCodeRelPk" type="long">
       <column name="AC_ID_COUNTRY_CODE_REL_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">AC_ID_COUNTRY_CODE_REL_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
         <comment>Adv Product Quality Process Report Setup Table</comment>
         <id name="rskProcessReportPk" type="long">
             <column name="RSK_PROCESS_REPORT_PK" precision="10" scale="0"/>
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">RSK_PROCESS_REPORT_SEQ</param>
             </generator>
         </id>

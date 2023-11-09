@@ -6,8 +6,8 @@
         <comment>Nonconformance Master Table</comment>
         <id name="nonconformPk" type="long">
             <column name="NONCONFORM_PK" precision="10" scale="0"/>
-            <generator class="increment">
-                <!--      <generator class="increment">-->
+            <generator class="native">
+                <!--      <generator class="native">-->
                 <param name="sequence">NONCONFORM_SEQ</param>
             </generator>
         </id>

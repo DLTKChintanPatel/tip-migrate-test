@@ -5,7 +5,7 @@
     <comment>Gage and Tool Calibration Records.</comment>
     <id name="stgGtCalRecordId" type="long">
       <column name="STG_GT_CAL_RECORD_ID" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">STG_GT_CAL_RECORD_SEQ</param>
       </generator>
     </id>

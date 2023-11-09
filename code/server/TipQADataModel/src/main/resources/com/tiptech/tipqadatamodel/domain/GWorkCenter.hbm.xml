@@ -6,7 +6,7 @@
     <comment>Work Center Master Table.</comment>
     <id name="GWorkCenterPk" type="long">
       <column name="G_WORK_CENTER_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">G_WORK_CENTER_SEQ</param>
       </generator>
     </id>

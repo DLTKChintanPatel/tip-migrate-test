@@ -6,7 +6,7 @@
     <comment>Complaint Handling Cause / Corrective Action Tab Audit Trail data. This historical data corresponds to the Complaint Handing status of 'WCA'.</comment>
     <id name="chCcaAuditPk" type="long">
       <column name="CH_CCA_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_CCA_AUDIT_SEQ</param>
       </generator>
     </id>

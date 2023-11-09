@@ -6,7 +6,7 @@
     <comment>Complaint Handling Serial Number Allocations for Product</comment>
     <id name="chSerialProductPk" type="long">
       <column name="CH_SERIAL_PRODUCT_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">CH_SERIAL_PRODUCT_SEQ</param>
       </generator>
     </id>

@@ -7,7 +7,7 @@
       what the status was, who processed it to the next status and when it was processed</comment>
     <id name="rskAgingPk" type="long">
       <column name="RSK_AGING_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
         <param name="sequence">RSK_AGING_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GUiAssetSpecData" table="G_UI_ASSET_SPEC_DATA" optimistic-lock="version">
         <id name="GUiAssetSepecDataPk" type="long">
             <column name="G_UI_ASSET_SPEC_DATA_PK" precision="10" scale="0" />
-            <generator class="increment">
+            <generator class="native">
                 <param name="sequence">G_UI_ASSET_SPEC_DATA_SEQ</param>
             </generator>
         </id>

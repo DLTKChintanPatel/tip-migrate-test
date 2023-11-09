@@ -6,7 +6,7 @@
     <comment>Category Code Master Table.</comment>
     <id name="gtCategoryPk" type="long">
       <column name="GT_CATEGORY_PK" precision="10" scale="0"/>
-      <generator class="increment">
+      <generator class="native">
           <param name="sequence">GT_CATEGORY_SEQ</param>
       </generator>
     </id>
