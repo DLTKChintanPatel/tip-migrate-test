@@ -200,7 +200,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     loadAuditTrailCommentsTextData() {
-        this.snAuditTrailAttachmentSettings.attachmentGrp = 0;
         if (this.currentAuditTrailSelectedRow) {
             this.snAuditTrailAttachmentSettings.attachmentGrp = this.currentAuditTrailSelectedRow.custSnAttachmentGrp;
             let memoTextReqDto = {
@@ -224,6 +223,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             }
         } else {
             this.snAuditTrailComments = "";
+            this.snAuditTrailAttachmentSettings.attachmentGrp = 0;
         }
     }
 
@@ -368,12 +368,8 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            this.initAuditTrailAttachmentBars();
-            let keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
-            }
-            this.currentAuditTrailSelectedRow = e.component.getSelectedRowsData[0];
+            this.initAuditTrailAttachmentBars(); 
+            e.component.selectRowsByIndexes([0]);
         };
         gridConfig.stateStoring = this.internalCustSnRelHistoryListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.internalCustSnRelHistoryListGridHelper.getToolBarConfig(gridConfig.columns);
