@@ -2543,7 +2543,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
             if (this.caData.caTypes.typeCaPopup == 81) {
                 let params = {
-                    "isStatusViewOnly": this.isStatusViewOnly,
+                    "isStatusViewOnly": this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
                     "caRecord": this.caRecord,
                     "caLineItem": this.caLineItem
                 };
@@ -2568,18 +2568,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
 							caLineItem: this.caLineItem,
 							caRecord: this.caRecord,
-							isStatusViewOnly: this.isStatusViewOnly,
+							isStatusViewOnly: this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
 						}
 						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
                     }
                 });
             }
         }
-    }
-
-	shouldDisableRootCauseTextButton() {
-        //root cause text button should not be editable when caStatus is passed WCA state
-        return !this.caRecord || !(this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA');
     }
 
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {
@@ -2678,4 +2673,32 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
 		}
 	}
+
+	shouldDisableRootCauseTextButton() {
+        return !this.caRecord || this.caRecord.caStatus !== 'WCA';
+    }
+
+    shouldHideRootCauseTextButton() {
+        return this.isStatusViewOnly;
+    }
+
+    shouldDisableTaskPlanningButton() {
+        return this.caLineItem.detailTaskPlanReq == 'F' || this.isStatusViewOnly;
+    }
+
+    shouldHideTaskPlanningButton() {
+        return this.caData?.caTypes?.disableTaskPlan === 'T';
+    }
+
+    shouldDisablePopUpDetailsButton() {
+        return this.caData?.caTypes?.typeCaPopup == null || (this.caData?.caTypes?.typeCaPopup != null && this.caData?.caTypes?.typeCaPopup == 0)
+    }
+
+    shouldHidePopUpDetailsButton() {
+        return this.isStatusViewOnly;
+    }
+
+    shouldHideAddDataSegmentButton() {
+        return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
+    }
 }
