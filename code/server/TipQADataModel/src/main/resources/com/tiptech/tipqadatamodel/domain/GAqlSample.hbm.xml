@@ -6,7 +6,7 @@
         <comment>The AQL To Sample Detail defines a variety of sampling quantity levels and what the reject quantity would be for that sampling quantity.</comment>
         <id name="gAqlSamplePk" type="long">
             <column name="G_AQL_SAMPLE_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_AQL_SAMPLE_SEQ</param>
             </generator>
         </id>

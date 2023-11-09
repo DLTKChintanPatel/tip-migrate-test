@@ -6,7 +6,7 @@
     <comment>Corrective Action Discrepancy Tab History data.</comment>
     <id name="calineDHistPk" type="long">
       <column name="CALINE_D_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CALINE_D_HIST_SEQ</param>
       </generator>
     </id>

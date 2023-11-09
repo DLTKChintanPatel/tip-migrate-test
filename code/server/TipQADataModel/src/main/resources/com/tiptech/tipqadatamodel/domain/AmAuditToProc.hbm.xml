@@ -6,7 +6,7 @@
     <comment>Audit to Process Code Relationship Table. Each Audit can be associated to multiple Process Codes to be audited</comment>
     <id name="amAuditToProcPk" type="long">
       <column name="AM_AUDIT_TO_PROC_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AM_AUDIT_TO_PROC_SEQ</param>
       </generator>
     </id>

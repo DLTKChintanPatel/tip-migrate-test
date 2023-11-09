@@ -6,7 +6,7 @@
     <comment>System Table used to maintain Host/Version Relationships.</comment>
     <id name="GHostInfoPk" type="long">
       <column name="G_HOST_INFO_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_HOST_INFO_SEQ</param>
       </generator>
     </id>

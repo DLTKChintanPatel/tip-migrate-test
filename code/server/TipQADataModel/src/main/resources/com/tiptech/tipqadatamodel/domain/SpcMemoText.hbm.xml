@@ -6,7 +6,7 @@
     <comment>Statistical Process Control Memo Table.</comment>
     <id name="spcMemoTextPk" type="long">
       <column name="SPC_MEMO_TEXT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SPC_MEMO_TEXT_SEQ</param>
         </generator>
     </id>

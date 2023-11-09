@@ -6,7 +6,7 @@
         <comment>Audit Management Objective Comments Master Table.</comment>
         <id name="amObjCommentsPk" type="long">
             <column name="AM_OBJ_COMMENTS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">AM_OBJ_COMMENTS_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>Serialized Test and Inspection Memo History Table.</comment>
     <id name="snMemoHistPk" type="long">
       <column name="SN_MEMO_HIST_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SN_MEMO_HIST_SEQ</param>
         </generator>
     </id>

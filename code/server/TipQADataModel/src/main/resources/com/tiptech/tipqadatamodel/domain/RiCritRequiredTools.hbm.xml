@@ -5,7 +5,7 @@
     <comment>Specific criteria tool.</comment>
    <id name="riCritReqToolsPk" type="long">
       <column name="RI_CRIT_REQ_TOOLS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">RI_CRIT_REQ_TOOLS_SEQ</param>
         </generator>
    </id>

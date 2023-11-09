@@ -6,7 +6,7 @@
     <comment>Supplier Rating Vendor Type Master table.</comment>
     <id name="srVendorTypePk" type="long">
       <column name="SR_VENDOR_TYPE_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_VENDOR_TYPE_SEQ</param>
         </generator>
     </id>

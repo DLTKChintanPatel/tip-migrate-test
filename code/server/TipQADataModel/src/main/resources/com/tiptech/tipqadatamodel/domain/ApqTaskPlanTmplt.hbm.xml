@@ -6,7 +6,7 @@
         <comment>APQ Type to APQ Task Plan Template Relation table.</comment>
         <id name="apqTypeTaskPlanTmpltPk" type="long">
             <column name="APQ_TYPE_TASK_PLAN_TMPLT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">APQ_TYPE_TASK_PLAN_TMPLT_SEQ</param>
             </generator>
         </id>

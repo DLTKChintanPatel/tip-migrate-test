@@ -6,7 +6,7 @@
     <comment>FRACAS Identifier master code table.</comment>
     <id name="GFracasIdentifierPk" type="long">
       <column name="G_FRACAS_IDENTIFIER_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_FRACAS_IDENTIFIER_SEQ</param>
       </generator>
     </id>

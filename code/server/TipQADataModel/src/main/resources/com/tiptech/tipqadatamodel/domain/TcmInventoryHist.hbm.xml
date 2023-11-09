@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="tcmInventoryHistPk" type="long">
             <column name="TCM_INVENTORY_HIST_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">TCM_INVENTORY_HIST_SEQ</param>
             </generator>
         </id>

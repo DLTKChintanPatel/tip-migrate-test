@@ -6,7 +6,7 @@
     <comment>Message of the Day (MOTD) Master Table.</comment>
     <id name="GMotdPk" type="long">
       <column name="G_MOTD_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_MOTD_SEQ</param>
       </generator>
     </id>

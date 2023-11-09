@@ -6,7 +6,7 @@
     <comment>GT Preventative Maintenance master table.</comment>
     <id name="gtPreventMaintenancePk" type="long">
       <column name="GT_PREVENT_MAINTENANCE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">GT_PREVENT_MAINTENANCE_SEQ</param>
       </generator>
     </id>

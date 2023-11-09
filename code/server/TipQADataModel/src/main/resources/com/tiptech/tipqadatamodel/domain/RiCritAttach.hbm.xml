@@ -6,8 +6,8 @@
     <comment>Receiving Inspection Criteria Attachment Table.</comment>
     <id name="riCritAttachPk" type="long">
       <column name="RI_CRIT_ATTACH_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">RI_CRIT_ATTACH_SEQ</param>
       </generator>
     </id>

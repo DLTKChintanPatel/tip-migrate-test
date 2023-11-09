@@ -6,7 +6,7 @@
         <comment>Risk Management Type Master Table. Risk Management Types determine how the RSK's process and flow.</comment>
         <id name="rskTypeHistPk" type="long">
             <column name="RSK_TYPE_HIST_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_TYPE_HIST_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>Factory code to Operation code master relation table.</comment>
     <id name="GFactoryOperationRelPk" type="long">
       <column name="G_FACTORY_OPERATION_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_FACTORY_OPERATION_REL_SEQ</param>
       </generator>
     </id>

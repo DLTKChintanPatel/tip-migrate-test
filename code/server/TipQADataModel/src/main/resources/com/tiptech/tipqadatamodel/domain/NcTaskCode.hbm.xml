@@ -6,8 +6,8 @@
     <comment>NC Task Plan Code master table.</comment>
     <id name="ncTaskCodePk" type="long">
       <column name="NC_TASK_CODE_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NC_TASK_CODE_SEQ</param>
       </generator>
     </id>

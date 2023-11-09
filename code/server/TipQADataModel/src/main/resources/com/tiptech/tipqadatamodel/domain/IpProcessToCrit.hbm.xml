@@ -6,7 +6,7 @@
     <comment>Process Code to Common Criteria Relationship Table. Each Process Code can be associated to multiple Common Criteria.</comment>
     <id name="ipProcessToCritPk" type="long">
       <column name="IP_PROCESS_TO_CRIT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">IP_PROCESS_TO_CRIT_SEQ</param>
         </generator>
     </id>

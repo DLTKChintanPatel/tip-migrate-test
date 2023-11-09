@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="tcmPwadminPk" type="long">
             <column name="TCM_PWADMIN_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">TCM_PWADMIN_SEQ</param>
             </generator>
         </id>

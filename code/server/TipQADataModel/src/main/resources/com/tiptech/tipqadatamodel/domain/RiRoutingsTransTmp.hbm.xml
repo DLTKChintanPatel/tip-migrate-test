@@ -6,7 +6,7 @@
     <comment>RI Transaction Routing Cron output temp table.</comment>
     <id name="riRoutingsTransTmpPk" type="long">
       <column name="RI_ROUTINGS_TRANS_TMP_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_ROUTINGS_TRANS_TMP_SEQ</param>
         </generator>
     </id>

@@ -6,7 +6,7 @@
         <comment>Advance Production Quality Planning Attachment Group to Attachment Table.</comment>
         <id name="rskGrpToAttachPk" type="long">
             <column name="RSK_GRP_TO_ATTACH_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_GRP_TO_ATTACH_SEQ</param>
             </generator>
         </id>

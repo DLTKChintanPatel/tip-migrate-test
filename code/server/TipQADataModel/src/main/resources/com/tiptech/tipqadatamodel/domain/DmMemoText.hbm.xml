@@ -6,7 +6,7 @@
     <comment>Document Management Memo Table.</comment>
     <id name="dmMemoTextPk" type="long">
 	  <column name="DM_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">DM_MEMO_TEXT_SEQ</param>
       </generator>
     </id>

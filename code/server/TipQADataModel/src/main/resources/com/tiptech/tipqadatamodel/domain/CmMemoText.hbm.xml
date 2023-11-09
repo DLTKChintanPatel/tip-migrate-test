@@ -5,7 +5,7 @@
         <comment>Corrective Action Memo Table.</comment>
         <id name="cmMemoTextPk" type="long">
             <column name="CM_MEMO_TEXT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">CM_MEMO_TEXT_SEQ</param>
             </generator>
         </id>

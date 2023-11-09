@@ -6,7 +6,7 @@
         <comment>Inspection Level Master Table.</comment>
         <id name="GSampleLevelsPk" type="long">
             <column name="G_SAMPLE_LEVELS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_SAMPLE_LEVELS_SEQ</param>
             </generator>
         </id>

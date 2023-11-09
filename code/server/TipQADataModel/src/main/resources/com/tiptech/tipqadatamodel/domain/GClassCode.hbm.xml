@@ -6,7 +6,7 @@
         <comment>Classification Code Master Table.</comment>
         <id name="GClassCodePk" type="long">
             <column name="G_CLASS_CODE_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_CLASS_CODE_SEQ</param>
             </generator>
         </id>

@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GUiCustomRecords" table="G_UI_CUSTOM_RECORDS" optimistic-lock="version">
         <id name="GUiCustomRecordsPk" type="long">
             <column name="G_UI_CUSTOM_RECORDS_PK" precision="10" scale="0" />
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_UI_CUSTOM_RECORDS_SEQ</param>
             </generator>
         </id>

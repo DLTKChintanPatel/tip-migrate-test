@@ -6,7 +6,7 @@
     <comment>Access Control Criteria Attachment Table.</comment>
     <id name="acCritAttachPk" type="long">
       <column name="AC_CRIT_ATTACH_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AC_CRIT_ATTACH_SEQ</param>
       </generator>
     </id>

@@ -3,7 +3,7 @@
 <hibernate-mapping>    <class name="com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig" optimistic-lock="version" table="AC_ITEM_MASTER_UI_CONFIG">
         <id name="acItemMasterUiConfigPk" type="long">
             <column name="AC_ITEM_MASTER_UI_CONFIG_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">AC_ITEM_MASTER_UI_CONFIG_SEQ</param>
             </generator>
         </id>

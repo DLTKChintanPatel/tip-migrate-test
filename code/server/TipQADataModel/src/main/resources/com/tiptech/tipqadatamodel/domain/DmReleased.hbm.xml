@@ -6,7 +6,7 @@
     <comment>Document Management Released Document master table.</comment>
     <id name="dmReleasedPk" type="long">
       <column name="DM_RELEASED_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">DM_RELEASED_SEQ</param>
       </generator>
     </id>

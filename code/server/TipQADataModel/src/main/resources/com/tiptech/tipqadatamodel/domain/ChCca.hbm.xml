@@ -6,7 +6,7 @@
     <comment>Complaint Handling Cause / Corrective Action Tab data. This data corresponds to the Complaint Handing status of 'WCA'</comment>
     <id name="chCcaPk" type="long">
       <column name="CH_CCA_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_CCA_SEQ</param>
       </generator>
     </id>

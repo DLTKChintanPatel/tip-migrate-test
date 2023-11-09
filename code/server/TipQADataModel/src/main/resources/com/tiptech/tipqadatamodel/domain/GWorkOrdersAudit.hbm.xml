@@ -6,7 +6,7 @@
         <comment>Work Order Master Table.</comment>
         <id name="gWorkOrdersAuditPk" type="long">
             <column name="G_WORK_ORDERS_AUDIT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_WORK_ORDERS_AUDIT_SEQ</param>
             </generator>
         </id>

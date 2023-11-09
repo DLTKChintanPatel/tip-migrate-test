@@ -5,7 +5,7 @@
     <comment>Dashboard value web table</comment>
     <id name="gDashboardValueWebPk" type="long">
       <column name="G_DASHBOARD_VALUE_WEB_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_DASHBOARD_VALUE_WEB_SEQ</param>
       </generator>
     </id>

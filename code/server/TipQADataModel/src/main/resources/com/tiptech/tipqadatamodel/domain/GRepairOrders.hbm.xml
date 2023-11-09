@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GRepairOrders" optimistic-lock="version" table="G_REPAIR_ORDERS">
     <id name="GRepairOrdersPk" type="long">
       <column name="G_REPAIR_ORDERS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_REPAIR_ORDERS_SEQ</param>
       </generator>
     </id>

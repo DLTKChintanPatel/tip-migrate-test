@@ -6,7 +6,7 @@
     <comment>Change Disposition Master Table</comment>
     <id name="CmChangeDispositionPk" type="long">
       <column name="CM_CHANGE_DISPOSITION_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CM_CHANGE_DISPOSITION_SEQ</param>
       </generator>
     </id>

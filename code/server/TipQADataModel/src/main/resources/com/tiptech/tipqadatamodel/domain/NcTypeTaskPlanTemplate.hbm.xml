@@ -5,8 +5,8 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate" optimistic-lock="version" table="NC_TYPE_TASK_PLAN_TEMPLATE">
     <id name="ncTypeTaskPlanTemplatePk" type="long">
       <column name="NC_TYPE_TASK_PLAN_TEMPLATE_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NC_TYPE_TASK_PLAN_TEMPLATE_SEQ</param>
       </generator>
     </id>

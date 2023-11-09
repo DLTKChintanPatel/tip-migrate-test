@@ -6,7 +6,7 @@
     <comment>Supplier Rating Monthly Calculation Result History</comment>
     <id name="srVendorRateHistPk" type="long">
       <column name="SR_VENDOR_RATE_HIST_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_VENDOR_RATE_HIST_SEQ</param>
         </generator>
     </id>

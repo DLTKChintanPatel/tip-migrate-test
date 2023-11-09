@@ -6,7 +6,7 @@
         <comment>RSK Task Planning table.</comment>
         <id name="rskTaskPlanPk" type="long">
             <column name="RSK_TASK_PLAN_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_TASK_PLAN_SEQ</param>
             </generator>
         </id>

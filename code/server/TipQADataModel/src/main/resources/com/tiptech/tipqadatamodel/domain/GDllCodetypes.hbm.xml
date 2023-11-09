@@ -6,7 +6,7 @@
     <comment>The different lookup code types that are avaiable within various DLL forms.</comment>
     <id name="GDllCodetypesPk" type="long">
       <column name="G_DLL_CODETYPES_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_DLL_CODETYPES_SEQ</param>
       </generator>
     </id>

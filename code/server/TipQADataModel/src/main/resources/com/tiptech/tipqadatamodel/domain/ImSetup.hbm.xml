@@ -6,7 +6,7 @@
         <comment>IM Module Setup Parameters.</comment>
         <id name="imSetupPk" type="long">
             <column name="TCM_SETUP_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">TCM_SETUP_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>Contract to Location Code Relationship Table. Each Contract can be associated to multiple Location Codes.</comment>
     <id name="GContractLocationRelPk" type="long">
       <column name="G_CONTRACT_LOCATION_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_CONTRACT_LOCATION_REL_SEQ</param>
       </generator>
     </id>

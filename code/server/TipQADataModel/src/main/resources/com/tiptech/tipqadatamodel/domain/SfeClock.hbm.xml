@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.SfeClock" optimistic-lock="version" table="SFE_CLOCK">
         <id name="sfeClockPk" type="long">
             <column name="SFE_CLOCK_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">SFE_CLOCK_SEQ</param>
             </generator>
         </id>

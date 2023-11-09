@@ -6,7 +6,7 @@
         <comment>CM Type to CM Task Plan Template Relation table.</comment>
         <id name="cmTypeTaskPlanTmpltPk" type="long">
             <column name="CM_TYPE_TASK_PLAN_TMPLT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">CM_TYPE_TASK_PLAN_TMPLT_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>In-Process Inspection Time Management Records</comment>
     <id name="ipTimePk" type="long">
       <column name="IP_TIME_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">IP_TIME_SEQ</param>
         </generator>
     </id>

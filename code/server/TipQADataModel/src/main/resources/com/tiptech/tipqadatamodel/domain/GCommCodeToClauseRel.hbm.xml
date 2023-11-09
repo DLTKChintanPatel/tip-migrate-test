@@ -6,7 +6,7 @@
     <comment>Commodity Code to Clause Code relation table.</comment>
     <id name="GCommCodeToClauseRelPk" type="long">
       <column name="G_COMM_CODE_TO_CLAUSE_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_COMM_CODE_TO_CLAUSE_REL_SEQ</param>
       </generator>
     </id>

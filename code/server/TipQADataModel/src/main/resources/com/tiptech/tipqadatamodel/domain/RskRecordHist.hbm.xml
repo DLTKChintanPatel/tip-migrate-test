@@ -6,7 +6,7 @@
         <comment>Risk Management planning master Table</comment>
         <id name="rskRecordHistPk" type="long">
             <column name="RSK_RECORD_HIST_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_RECORD_HIST_SEQ</param>
             </generator>
         </id>

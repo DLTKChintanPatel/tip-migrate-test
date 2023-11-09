@@ -6,7 +6,7 @@
     <comment>In-Process Inspection Measurement Results.</comment>
     <id name="ipNumResultPk" type="long">
       <column name="IP_NUM_RESULT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">IP_NUM_RESULT_SEQ</param>
         </generator>
     </id>

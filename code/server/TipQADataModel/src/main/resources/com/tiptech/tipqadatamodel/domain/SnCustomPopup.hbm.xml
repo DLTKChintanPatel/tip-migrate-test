@@ -6,7 +6,7 @@
     <comment>All fields in this table are Data fields for Custom SN Popup.</comment>
     <id name="snCustomPopupPk" type="long">
       <column name="SN_CUSTOM_POPUP_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SN_CUSTOM_POPUP_SEQ</param>
         </generator>
     </id>

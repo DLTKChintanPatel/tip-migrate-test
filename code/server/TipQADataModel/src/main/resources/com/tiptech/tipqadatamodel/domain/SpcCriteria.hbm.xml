@@ -6,7 +6,7 @@
     <comment>Statistical Process Control Specific Criteria.</comment>
     <id name="spcCriteriaPk" type="long">
       <column name="SPC_CRITERIA_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SPC_CRITERIA_SEQ</param>
         </generator>
     </id>

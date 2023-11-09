@@ -6,7 +6,7 @@
 
         <id name="tcmInvStatPk" type="long">
             <column name="TCM_INV_STAT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">TCM_INV_STAT_SEQ</param>
             </generator>
         </id>

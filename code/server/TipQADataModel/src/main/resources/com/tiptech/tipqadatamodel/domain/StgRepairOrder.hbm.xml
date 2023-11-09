@@ -6,7 +6,7 @@
         <comment>Staging table for TIPQA Repair Order Interface</comment>
         <id name="repairOrderId" type="long">
             <column name="REPAIR_ORDER_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_REPAIR_ORDER_SEQ</param>
             </generator>
         </id>

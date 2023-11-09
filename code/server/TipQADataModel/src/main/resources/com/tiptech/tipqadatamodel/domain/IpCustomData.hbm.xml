@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.IpCustomData" table="IP_CUSTOM_DATA" optimistic-lock="version">
         <id name="IpCustomDataPk" type="long">
             <column name="IP_CUSTOM_DATA_PK" precision="10" scale="0" />
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">IP_CUSTOM_DATA_SEQ</param>
             </generator>
         </id>

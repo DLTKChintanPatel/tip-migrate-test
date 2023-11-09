@@ -6,8 +6,8 @@
     <comment>Receiving Inspection Common Criteria History.</comment>
     <id name="riCommCritHistPk" type="long">
       <column name="RI_COMM_CRIT_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">RI_COMM_CRIT_HIST_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Customer Master Table</comment>
     <id name="GCustomerPk" type="long">
       <column name="G_CUSTOMER_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_CUSTOMER_SEQ</param>
       </generator>
     </id>

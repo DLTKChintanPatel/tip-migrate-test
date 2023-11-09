@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment" table="G_ITEM_MASTER_REL_SEGMENT" optimistic-lock="version">
         <id name="GItemMasterRelSegmentPk" type="long">
             <column name="G_ITEM_MASTER_REL_SEGMENT_PK" precision="10" scale="0" />
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_ITEM_MASTER_REL_SEGMENT_SEQ</param>
             </generator>
         </id>

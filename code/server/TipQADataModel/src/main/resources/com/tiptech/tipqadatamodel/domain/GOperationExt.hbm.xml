@@ -8,7 +8,7 @@
             <column precision="10" scale="0" name="OPERATION_EXT_ID">
                 <comment>Operation Ext ID</comment>
             </column>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_OPERATION_EXT_SEQ</param>
             </generator>
         </id>

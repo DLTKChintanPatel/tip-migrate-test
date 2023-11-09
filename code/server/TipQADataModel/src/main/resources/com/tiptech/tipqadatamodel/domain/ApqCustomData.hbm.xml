@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.ApqCustomData" table="APQ_CUSTOM_DATA" optimistic-lock="version">
     <id name="apqCustomDataPk" type="long">
       <column name="APQ_CUSTOM_DATA_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
         <param name="sequence">APQ_CUSTOM_DATA_SEQ</param>
       </generator>
     </id>

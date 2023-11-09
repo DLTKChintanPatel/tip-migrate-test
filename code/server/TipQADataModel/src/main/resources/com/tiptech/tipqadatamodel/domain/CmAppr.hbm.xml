@@ -5,7 +5,7 @@
         <comment>Change Management Approvals Tab data. This data corresponds to the Change Management status of 'WA'</comment>
         <id name="cmApprPk" type="long">
             <column name="CM_APPR_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">CM_APPR_SEQ</param>
             </generator>
         </id>

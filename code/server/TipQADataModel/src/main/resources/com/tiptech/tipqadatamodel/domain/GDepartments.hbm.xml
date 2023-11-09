@@ -6,7 +6,7 @@
     <comment>Department Code Master Table.</comment>
     <id name="gdepartmentsPk" type="long">
       <column name="G_DEPARTMENTS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_DEPARTMENTS_SEQ</param>
       </generator>
     </id>

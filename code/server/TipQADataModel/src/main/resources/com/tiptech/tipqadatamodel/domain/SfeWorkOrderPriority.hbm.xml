@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority" optimistic-lock="version" table="SFE_WORK_ORDER_PRIORITY">
     <id name="sfeWorkOrderPriorityPk" type="long">
       <column name="SFE_WORK_ORDER_PRIORITY_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
             <param name="sequence">SFE_WORK_ORDER_PRIORITY_SEQ</param>
       </generator>
     </id>

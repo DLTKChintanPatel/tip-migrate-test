@@ -6,7 +6,7 @@
     <comment>Corrective Action Closure Tab data. This data corresponds to the Corrective Action status of 'WCL'</comment>
     <id name="calineClsPk" type="long">
       <column name="CALINE_CLS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CALINE_CLS_SEQ</param>
       </generator>
     </id>

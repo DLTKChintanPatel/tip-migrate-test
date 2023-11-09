@@ -6,7 +6,7 @@
     <comment>Supplier Rating Dispostion Scale Table for Nonconformance Rating Calculations</comment>
     <id name="srNcScalePk" type="long">
       <column name="SR_NC_SCALE_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_NC_SCALE_SEQ</param>
         </generator>
     </id>

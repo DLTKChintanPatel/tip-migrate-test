@@ -6,7 +6,7 @@
     <comment>Training Management Inspection Skill Level to Applicable Procedures relationship table.</comment>
     <id name="tmSkillToProcPk" type="long">
       <column name="TM_SKILL_TO_PROC_PK" precision="10" scale="0"/>
-		<generator class="native">
+		<generator class="increment">
 			<param name="sequence">TM_SKILL_TO_PROC_SEQ</param>
 		</generator>
     </id>

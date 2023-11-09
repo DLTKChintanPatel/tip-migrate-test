@@ -6,7 +6,7 @@
     <comment>Training Management Memo Table.</comment>
     <id name="tmMemoTextPk" type="long">
       <column name="TM_MEMO_TEXT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">TM_MEMO_TEXT_SEQ</param>
         </generator>
     </id>

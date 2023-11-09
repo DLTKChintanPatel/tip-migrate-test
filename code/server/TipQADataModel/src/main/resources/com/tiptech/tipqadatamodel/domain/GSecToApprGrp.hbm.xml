@@ -6,7 +6,7 @@
     <comment>Security Group to Approval Group Relationship Table. Each Security Group can be associated to multiple Approval Groups.</comment>
     <id name="GSecToApprGrpPk" type="long">
       <column name="G_SEC_TO_APPR_GRP_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_SEC_TO_APPR_GRP_SEQ</param>
       </generator>
     </id>

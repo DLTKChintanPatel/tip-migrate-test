@@ -6,7 +6,7 @@
 		<comment>Dashboard user web table</comment>
 		<id name="gDashboardChartPK" type="java.lang.Long">
 			<column name="G_DASHBOARD_CHART_PK" precision="10" scale="0" />
-			<generator class="native">
+			<generator class="increment">
 				<param name="sequence">G_DASHBOARD_CHART_SEQ</param>
 			</generator>
 		</id>

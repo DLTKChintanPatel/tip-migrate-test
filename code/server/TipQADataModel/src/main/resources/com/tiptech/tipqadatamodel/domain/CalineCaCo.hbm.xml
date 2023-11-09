@@ -6,7 +6,7 @@
     <comment>Corrective Action Cause/Corrective Action Tab data. This data corresponds to the Corrective Action status of 'WCA'</comment>
     <id name="calineCaCoPk" type="long">
       <column name="CALINE_CA_CO_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CALINE_CA_CO_SEQ</param>
       </generator>
     </id>

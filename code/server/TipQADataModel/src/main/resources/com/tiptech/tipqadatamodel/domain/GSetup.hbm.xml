@@ -6,7 +6,7 @@
         <comment>Global Module Setup Table.</comment>
         <id name="GSetupPk" type="long">
             <column name="G_SETUP_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_SETUP_SEQ</param>
             </generator>
         </id>

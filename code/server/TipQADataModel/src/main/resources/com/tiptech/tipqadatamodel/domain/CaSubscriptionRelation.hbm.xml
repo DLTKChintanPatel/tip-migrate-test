@@ -6,7 +6,7 @@
     <comment>Corrective Action Document Subscription master relation table.</comment>
     <id name="caSubscriptionRelationPk" type="long">
       <column name="CA_SUBSCRIPTION_RELATION_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_SUBSCRIPTION_RELATION_SEQ</param>
       </generator>
     </id>

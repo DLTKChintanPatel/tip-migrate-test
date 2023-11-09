@@ -6,7 +6,7 @@
         <comment>G_MANUFACTURING_CHANGE_RECORD</comment>
         <id name="manufacturingChangeRecordPk" type="long">
             <column name="MANUFACTURING_CHANGE_RECORD_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_MANUFACTURING_CHANGE_REC_SEQ</param>
             </generator>
         </id>

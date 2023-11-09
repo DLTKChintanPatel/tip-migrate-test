@@ -5,7 +5,7 @@
   <comment></comment>
     <id name="riSubTierAssoAuditPk" type="long">
         <column name="RI_SUB_TIER_ASSO_AUDIT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">RI_SUB_TIER_ASSO_AUDIT_SEQ</param>
         </generator>
      </id>

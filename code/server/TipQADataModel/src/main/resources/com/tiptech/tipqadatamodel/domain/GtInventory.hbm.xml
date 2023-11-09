@@ -6,7 +6,7 @@
     <comment>Consumable Inventory Table.</comment>
     <id name="gtInventoryPk" type="long">
       <column name="GT_INVENTORY_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">GT_INVENTORY_SEQ</param>
       </generator>
     </id>

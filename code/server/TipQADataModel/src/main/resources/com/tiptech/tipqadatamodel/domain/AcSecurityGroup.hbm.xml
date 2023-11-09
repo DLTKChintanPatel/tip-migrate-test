@@ -6,7 +6,7 @@
         <comment>Security Group Master Table</comment>
         <id name="acSecurityGroupPk" type="long">
             <column name="AC_SECURITY_GROUP_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">AC_SECURITY_GROUP_SEQ</param>
             </generator>
         </id>

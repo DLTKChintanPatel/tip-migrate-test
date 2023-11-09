@@ -6,7 +6,7 @@
     <comment>Supplier Rating Monthly Calculation Results by Commodity Code</comment>
     <id name="srVendorRateCcPk" type="long">
       <column name="SR_VENDOR_RATE_CC_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_VENDOR_RATE_CC_SEQ</param>
         </generator>
     </id>

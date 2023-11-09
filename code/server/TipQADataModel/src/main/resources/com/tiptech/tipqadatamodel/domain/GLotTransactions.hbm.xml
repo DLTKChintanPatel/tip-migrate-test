@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="gLotTransactionsPk" type="long">
             <column name="G_LOT_TRANSACTIONS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_LOT_TRANSACTIONS_SEQ</param>
             </generator>
         </id>

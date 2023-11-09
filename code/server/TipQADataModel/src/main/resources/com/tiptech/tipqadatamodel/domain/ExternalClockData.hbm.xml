@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.ExternalClockData" optimistic-lock="version" table="EXTERNAL_CLOCK_DATA">
         <id name="externalClockDataPk" type="long">
             <column name="EXTERNAL_CLOCK_DATA_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">EXTERNAL_CLOCK_DATA_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
         <comment>Login ID Supplier Table</comment>
         <id name="aCIdSupplierRelPk" type="long">
             <column name="AC_ID_SUPPLIER_REL_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">AC_ID_SUPPLIER_REL_SEQ</param>
             </generator>
         </id>

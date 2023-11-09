@@ -6,7 +6,7 @@
     <comment>Document Management Approvals Tab data. This data corresponds to the Document status of 'WA'.</comment>
     <id name="dmApprPk" type="long">
       <column name="DM_APPR_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">DM_APPR_SEQ</param>
       </generator>
     </id>

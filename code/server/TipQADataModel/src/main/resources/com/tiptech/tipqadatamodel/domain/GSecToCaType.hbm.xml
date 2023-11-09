@@ -6,7 +6,7 @@
     <comment>Global Security Group to CA Type denial relationship table.</comment>
     <id name="GSecToCaTypePk" type="long">
       <column name="G_SEC_TO_CA_TYPE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_SEC_TO_CA_TYPE_SEQ</param>
       </generator>
     </id>

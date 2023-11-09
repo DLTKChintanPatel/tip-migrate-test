@@ -6,7 +6,7 @@
     <comment>Complaint Handling Complaint Tab Medical data. This data corresponds to the Complaint Handling status of 'WC' for Medical Complaints.</comment>
     <id name="chComplaintMedPk" type="long">
       <column name="CH_COMPLAINT_MED_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_COMPLAINT_MED_SEQ</param>
       </generator>
     </id>

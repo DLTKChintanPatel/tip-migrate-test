@@ -6,7 +6,7 @@
     <comment>Routing to Operation Code Relationship Table. Each Routing can be associated to multiple Operation Codes.</comment>
     <id name="GRouteOperationStepsPk" type="long">
       <column name="G_ROUTE_OPERATION_STEPS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_ROUTE_OPERATION_STEPS_SEQ</param>
       </generator>
     </id>

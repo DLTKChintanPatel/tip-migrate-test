@@ -6,7 +6,7 @@
     <comment>Additional In-Process Inspection Security Parameters by Security Group.</comment>
     <id name="ipPwadminPk" type="long">
       <column name="IP_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">IP_PWADMIN_SEQ</param>
         </generator>
     </id>

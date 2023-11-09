@@ -6,7 +6,7 @@
     <comment>Corrective Action Type to Standard Discrepancy Relationship Table. Each Corrective Action Type can be associated to multiple Standard Discrepancy's.</comment>
     <id name="caTypeStdLnRelPk" type="long">
       <column name="CA_TYPE_STD_LN_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_TYPE_STD_LN_REL_SEQ</param>
       </generator>
     </id>

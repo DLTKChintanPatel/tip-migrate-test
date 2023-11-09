@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Measurement Results.</comment>
     <id name="riNumResultPk" type="long">
       <column name="RI_NUM_RESULT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_NUM_RESULT_SEQ</param>
         </generator>
     </id>

@@ -6,7 +6,7 @@
         <comment>RSK Task Planning History table.</comment>
         <id name="rskTaskPlanHistPk" type="long">
             <column name="RSK_TASK_PLAN_HIST_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_TASK_PLAN_HIST_SEQ</param>
             </generator>
         </id>

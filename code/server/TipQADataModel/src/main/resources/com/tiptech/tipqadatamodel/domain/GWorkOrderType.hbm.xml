@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GWorkOrderType" optimistic-lock="version" table="G_WORK_ORDER_TYPE">
         <id name="GWorkOrderTypePk" type="long">
             <column name="G_WORK_ORDER_TYPE_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_WORK_ORDER_TYPE_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>In-Process Inspection Common Criteria History.</comment>
     <id name="ipCommCritHistPk" type="long">
       <column name="IP_COMM_CRIT_HIST_PK" precision="10" scale="0"/>
-       <generator class="native">
+       <generator class="increment">
           <param name="sequence">IP_COMM_CRIT_HIST_SEQ</param>
         </generator>
     </id>

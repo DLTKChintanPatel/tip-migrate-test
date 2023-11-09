@@ -6,7 +6,7 @@
     <comment>Serialized Test and Inspection History of Transactions Audit Trail table.</comment>
     <id name="snTransHistAuditPk" type="long">
       <column name="SN_TRANS_HIST_AUDIT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SN_TRANS_HIST_AUDIT_SEQ</param>
         </generator>
     </id>

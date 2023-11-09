@@ -6,7 +6,7 @@
     <comment>Document Management Type to Approval Griup Relationship Table. Each Document Type can be associated to multiple Approval Groups.</comment>
     <id name="dmTypeToAprovalsPk" type="long">
       <column name="DM_TYPE_TO_APROVALS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">DM_TYPE_TO_APROVALS_SEQ</param>
       </generator>
     </id>

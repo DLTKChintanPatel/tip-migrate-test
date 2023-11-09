@@ -6,7 +6,7 @@
     <comment>Receiver Clause Code table.</comment>
     <id name="riReceiverClausePk" type="long">
       <column name="RI_RECEIVER_CLAUSE_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_RECEIVER_CLAUSE_SEQ</param>
         </generator>
     </id>

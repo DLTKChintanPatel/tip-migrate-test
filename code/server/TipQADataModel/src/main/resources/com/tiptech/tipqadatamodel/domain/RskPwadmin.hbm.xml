@@ -6,7 +6,7 @@
     <comment>Risk Management Security Parameters by Security Group.</comment>
     <id name="rskPwadminPk" type="long">
       <column name="RSK_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">RSK_PWADMIN_SEQ</param>
       </generator>
     </id>

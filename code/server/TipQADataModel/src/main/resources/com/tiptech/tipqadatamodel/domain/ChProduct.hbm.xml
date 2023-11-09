@@ -6,7 +6,7 @@
     <comment>Complaint Handling Product Tab data. This data corresponds to the Complaint Handling status of 'NEW'</comment>
     <id name="chProductPk" type="long">
       <column name="CH_PRODUCT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_PRODUCT_SEQ</param>
       </generator>
     </id>

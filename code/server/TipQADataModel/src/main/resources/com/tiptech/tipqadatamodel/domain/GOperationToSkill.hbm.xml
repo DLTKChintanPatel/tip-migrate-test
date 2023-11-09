@@ -6,7 +6,7 @@
     <comment>Operation Code to Skill Level Relationship Table. Each Operation Codecan be associated to multiple Skill Levels.</comment>
     <id name="GOperationToSkillPk" type="long">
       <column name="G_OPERATION_TO_SKILL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_OPERATION_TO_SKILL_SEQ</param>
       </generator>
     </id>

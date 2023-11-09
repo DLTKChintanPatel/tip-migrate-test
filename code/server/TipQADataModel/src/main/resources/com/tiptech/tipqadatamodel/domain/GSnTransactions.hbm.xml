@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="gSnTransactionsPk" type="long">
             <column name="G_SN_TRANSACTIONS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_SN_TRANSACTIONS_SEQ</param>
             </generator>
         </id>

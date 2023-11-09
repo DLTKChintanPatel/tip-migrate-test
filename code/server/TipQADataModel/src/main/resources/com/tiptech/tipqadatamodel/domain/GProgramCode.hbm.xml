@@ -6,7 +6,7 @@
     <comment>Program Code Master Table.</comment>
     <id name="GProgramCodePk" type="long">
       <column name="G_PROGRAM_CODE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_PROGRAM_CODE_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
         <comment>Supplier Letter Distribution Table</comment>
         <id name="srLetterDistributionPk" type="long">
             <column name="SR_LETTER_DISTRIBUTION_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">SR_LETTER_DISTRIBUTION_SEQ</param>
             </generator>
         </id>

@@ -9,7 +9,7 @@ and open the template in the editor.
   <class name="com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification" optimistic-lock="version" table="TCM_INVENTORY_REQUALIFICATION">
     <id name="tcmInventoryRequalificationPk" type="long">
       <column name="TCM_INV_REQUALIFICATION_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">TCM_INV_REQUALIFICATION_SEQ</param>
       </generator>
     </id>

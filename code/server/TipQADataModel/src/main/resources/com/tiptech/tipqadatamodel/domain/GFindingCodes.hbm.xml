@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GFindingCodes" optimistic-lock="version" table="G_FINDING_CODES">
     <id name="GFindingCodesPk" type="long">
       <column name="G_FINDING_CODES_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_FINDING_CODES_SEQ</param>
       </generator>
     </id>

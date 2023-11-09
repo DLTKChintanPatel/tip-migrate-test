@@ -6,7 +6,7 @@
         <comment>RSK Type to RSK Task Plan Template Relation table.</comment>
         <id name="rskTypeTaskPlanTmpltPk" type="long">
             <column name="RSK_TYPE_TASK_PLAN_TMPLT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_TYPE_TASK_PLAN_TMPLT_SEQ</param>
             </generator>
         </id>

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrPCodeStatus" optimistic-lock="version" table="SR_P_CODE_STATUS">
     <id name="srPCodeStatusPk" type="long">
       <column name="SR_P_CODE_STATUS_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_P_CODE_STATUS_SEQ</param>
         </generator>
     </id>

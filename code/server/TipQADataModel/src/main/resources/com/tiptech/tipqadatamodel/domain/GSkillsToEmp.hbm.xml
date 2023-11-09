@@ -6,7 +6,7 @@
     <comment>Employee To Skill Level master relationship table.</comment>
     <id name="GSkillsToEmpPk" type="long">
       <column name="G_SKILLS_TO_EMP_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_SKILLS_TO_EMP_SEQ</param>
       </generator>
     </id>

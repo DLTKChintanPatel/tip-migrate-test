@@ -6,7 +6,7 @@
     <comment>Complaint Handling Type to Complaint Code Relationship Table. Each Complaint Handling Type can be associated to multiple Complaint Codes.</comment>
     <id name="chTypeToComplaintPk" type="long">
       <column name="CH_TYPE_TO_COMPLAINT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_TYPE_TO_COMPLAINT_SEQ</param>
       </generator>
     </id>

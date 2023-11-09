@@ -6,7 +6,7 @@
     <comment>Standard Disposition Text Master Table.</comment>
     <id name="GStandardDispPk" type="long">
       <column name="G_STANDARD_DISP_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_STANDARD_DISP_SEQ</param>
       </generator>
     </id>

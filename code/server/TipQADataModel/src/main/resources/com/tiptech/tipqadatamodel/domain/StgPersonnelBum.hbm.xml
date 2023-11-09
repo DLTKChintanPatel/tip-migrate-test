@@ -6,7 +6,7 @@
         <comment>Interface Loginid and Personnel Business Unit table.</comment>
         <id name="personnelBumId" type="long">
             <column name="PERSONNEL_BUM_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_PERSONNEL_BUM_SEQ</param>
             </generator>
         </id>

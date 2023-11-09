@@ -6,7 +6,7 @@
         <comment>Advance Product Quality Planning Attachment Table.</comment>
         <id name="fmeCritAttachPk" type="long">
             <column name="FME_CRIT_ATTACH_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">FME_CRIT_ATTACH_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
     <comment>Upper Level Serialized BOM Records</comment>
     <id name="snBomUpperPk" type="long">
       <column name="SN_BOM_UPPER_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SN_BOM_UPPER_SEQ</param>
         </generator>
     </id>

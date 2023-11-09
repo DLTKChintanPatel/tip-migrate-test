@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.AmCustomData" table="AM_CUSTOM_DATA" optimistic-lock="version">
         <id name="AmCustomDataPk" type="long">
             <column name="AM_CUSTOM_DATA_PK" precision="10" scale="0" />
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">AM_CUSTOM_DATA_SEQ</param>
             </generator>
         </id>

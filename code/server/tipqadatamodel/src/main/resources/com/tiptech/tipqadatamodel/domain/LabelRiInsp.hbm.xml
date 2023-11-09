@@ -6,7 +6,7 @@
         <comment>Receiver inspection CSV label data table</comment>
         <id name="labelRiInspId" type="long">
             <column name="LABEL_RI_INSP_ID" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">LABEL_RI_INSP_SEQ</param>
             </generator>
         </id>

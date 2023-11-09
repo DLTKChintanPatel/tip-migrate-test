@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GUserSettings" table="G_USER_SETTINGS">
     <id name="GUserSettingsPk" type="long">
       <column name="G_USER_SETTINGS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_USER_SETTINGS_SEQ</param>
        </generator>
       

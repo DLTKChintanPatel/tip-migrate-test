@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="serialNumId" type="long">
             <column name="SERIAL_NUM_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_SERIAL_NUM_SEQ</param>
             </generator>
         </id>

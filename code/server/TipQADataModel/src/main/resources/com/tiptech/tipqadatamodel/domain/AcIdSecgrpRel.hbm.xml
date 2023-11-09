@@ -6,7 +6,7 @@
     <comment>Security Group to Loginid Relationship table. Each loginid can be associated to multiple Security Groups.</comment>
     <id name="acIdSecgrpRelPk" type="long">
       <column name="AC_ID_SECGRP_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AC_ID_SECGRP_REL_SEQ</param>
       </generator>
     </id>

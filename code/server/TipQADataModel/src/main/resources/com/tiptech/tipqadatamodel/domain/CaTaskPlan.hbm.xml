@@ -6,7 +6,7 @@
     <comment>Corrective Action Task Planning table.</comment>
     <id name="caTaskPlanPk" type="long">
       <column name="CA_TASK_PLAN_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_TASK_PLAN_SEQ</param>
       </generator>
     </id>

@@ -6,8 +6,8 @@
     <comment>Nonconformance Create/Pre-Disposition/Supervisor Review Tab data. This data corresponds to the Nonconformance status of 'NEW'/'WPD'/'SPR'.</comment>
     <id name="nclinePk" type="long">
       <column name="NCLINE_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NCLINE_SEQ</param>
       </generator>
     </id>

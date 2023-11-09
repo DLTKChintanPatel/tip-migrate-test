@@ -6,7 +6,7 @@
     <comment>Serial Number Assignments Master Table</comment>
     <id name="GSerialAssignPk" type="long">
       <column name="G_SERIAL_ASSIGN_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_SERIAL_ASSIGN_SEQ</param>
       </generator>
     </id>

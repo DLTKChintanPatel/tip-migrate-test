@@ -6,7 +6,7 @@
     <comment>Bin Location Codes Master Table.</comment>
     <id name="snEventHistPk" type="long">
       <column name="SN_EVENT_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">SN_EVENT_HIST_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="poDistributionsId" type="long">
             <column name="PO_DISTRIBUTIONS_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_PO_DISTRIBUTIONS_SEQ</param>
             </generator>
         </id>

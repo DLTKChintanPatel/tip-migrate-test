@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Priority Table for setting inspection priorities prior to receipt.</comment>
     <id name="riPriorityPk" type="long">
       <column name="RI_PRIORITY_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_PRIORITY_SEQ</param>
         </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Approval Groups to Login ID Relationship table.</comment>
     <id name="GApprGroupsToLoginRelPk" type="long">
       <column name="G_APPR_GROUPS_TO_LOGIN_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_APPR_GROUPS_TO_LOGIN_REL_SEQ</param>
       </generator>
     </id>

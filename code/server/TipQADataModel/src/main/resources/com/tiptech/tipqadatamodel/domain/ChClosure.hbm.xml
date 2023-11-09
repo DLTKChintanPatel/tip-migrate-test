@@ -6,7 +6,7 @@
     <comment>Complaint Handling Closure Tab data. This data corresponds to the Complaint Handling status of 'WCL'</comment>
     <id name="chClosurePk" type="long">
       <column name="CH_CLOSURE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_CLOSURE_SEQ</param>
       </generator>
     </id>

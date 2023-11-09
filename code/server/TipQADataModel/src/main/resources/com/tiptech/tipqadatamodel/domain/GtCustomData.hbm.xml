@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GtCustomData" table="GT_CUSTOM_DATA" optimistic-lock="version">
         <id name="GtCustomDataPk" type="long">
             <column name="GT_CUSTOM_DATA_PK" precision="10" scale="0" />
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">GT_CUSTOM_DATA_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
         <comment>Serial Test Inspection CSV label data table</comment>
         <id name="labelSnInspId" type="long">
             <column name="LABEL_SN_INSP_ID" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">LABEL_SN_INSP_SEQ</param>
             </generator>
         </id>

@@ -7,7 +7,7 @@
         displays what the status was, who processed it to the next status and when it was processed.</comment>
     <id name="caAgingPk" type="long">
       <column name="CA_AGING_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_AGING_SEQ</param>
       </generator>
     </id>

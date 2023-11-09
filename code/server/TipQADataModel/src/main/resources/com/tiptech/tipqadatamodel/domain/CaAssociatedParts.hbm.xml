@@ -6,7 +6,7 @@
         <comment>CA Associated Parts table where additional part numbers associated to a Corrective Action record are stored.</comment>
         <id name="caAssociatedPartsPk" type="long">
             <column name="CA_ASSOCIATED_PARTS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">CA_ASSOCIATED_PARTS_SEQ</param>
             </generator>
         </id>

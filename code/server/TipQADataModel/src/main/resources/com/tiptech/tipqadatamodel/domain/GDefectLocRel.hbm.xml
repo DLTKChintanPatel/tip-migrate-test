@@ -6,7 +6,7 @@
     <comment>Defect Location to Defect Code Relationship Table. Each Defect Location can be associated to multiple Defect Codes.</comment>
     <id name="GDefectLocRelPk" type="long">
       <column name="G_DEFECT_LOC_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_DEFECT_LOC_REL_SEQ</param>
       </generator>
     </id>

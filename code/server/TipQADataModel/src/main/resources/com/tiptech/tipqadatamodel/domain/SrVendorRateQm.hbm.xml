@@ -6,7 +6,7 @@
     <comment>Supplier Rating Monthly Calculation Results Extended</comment>
     <id name="srVendorRateQmPk" type="long">
       <column name="SR_VENDOR_RATE_QM_PK" precision="10" scale="0"></column>
-      <generator class="native">
+      <generator class="increment">
         <param name="sequence">SR_VENDOR_RATE_QM_SEQ</param>
       </generator>
     </id>

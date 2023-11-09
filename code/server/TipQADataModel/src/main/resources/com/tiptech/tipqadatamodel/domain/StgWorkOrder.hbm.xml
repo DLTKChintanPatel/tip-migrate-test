@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="workOrderId" type="long">
             <column name="WORK_ORDER_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_WORK_ORDER_SEQ</param>
             </generator>
         </id>

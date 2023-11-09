@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GWoOpStepSerialRel" optimistic-lock="version" table="G_WO_OP_STEP_SERIAL_REL">
         <id name="gWoOpStepSerialRelPk" type="long">
             <column name="G_WO_OP_STEP_SERIAL_REL_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_WO_OP_STEP_SERIAL_REL_SEQ</param>
             </generator>
         </id>

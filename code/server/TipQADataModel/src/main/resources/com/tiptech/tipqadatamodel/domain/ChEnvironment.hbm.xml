@@ -6,7 +6,7 @@
     <comment>Complaint Handing Enviroment code records.</comment>
     <id name="chEnvironmentPk" type="long">
       <column name="CH_ENVIRONMENT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_ENVIRONMENT_SEQ</param>
       </generator>
     </id>

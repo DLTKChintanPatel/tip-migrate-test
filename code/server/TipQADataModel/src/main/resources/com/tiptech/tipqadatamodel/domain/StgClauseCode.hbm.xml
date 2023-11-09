@@ -6,7 +6,7 @@
     <comment></comment>
     <id name="clauseCodeId" type="long">
         <column name="CLAUSE_CODE_ID" precision="10" scale="0" not-null="true"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">STG_CLAUSE_CODE_SEQ</param>
         </generator>
     </id>

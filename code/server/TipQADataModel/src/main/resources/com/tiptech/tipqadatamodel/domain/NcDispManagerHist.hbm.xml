@@ -4,8 +4,8 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcDispManagerHist" optimistic-lock="version" table="NC_DISP_MANAGER_HIST">
     <id name="ncDispManagerHistPk" type="long">
       <column name="NC_DISP_MANAGER_HIST_PK" precision="10" scale="0"/>
-        <generator class="native">
-<!--      <generator class="sequence">-->
+        <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NC_DISP_MANAGER_HIST_SEQ</param>
         </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Job Code master table.</comment>
     <id name="tmJobCodePk" type="long">
       <column name="TM_JOB_CODE_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">TM_JOB_CODE_SEQ</param>
         </generator>
     </id>

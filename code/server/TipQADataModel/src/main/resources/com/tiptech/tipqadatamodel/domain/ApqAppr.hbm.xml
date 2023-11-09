@@ -6,7 +6,7 @@
         <comment>Adv Product Quality Approvals Tab data. This data corresponds to the Adv Product Quality status of 'WA'</comment>
         <id name="ApqApprPk" type="long">
             <column name="APQ_APPR_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">APQ_APPR_SEQ</param>
             </generator>
         </id>

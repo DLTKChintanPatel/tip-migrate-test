@@ -6,7 +6,7 @@
     <comment>TM Training Room Setup Master Table.</comment>
     <id name="tmRoomSetupPk" type="long">
       <column name="TM_ROOM_SETUP_PK" precision="10" scale="0"/>
-		<generator class="native">
+		<generator class="increment">
 			<param name="sequence">TM_ROOM_SETUP_SEQ</param>
 		</generator>
     </id>

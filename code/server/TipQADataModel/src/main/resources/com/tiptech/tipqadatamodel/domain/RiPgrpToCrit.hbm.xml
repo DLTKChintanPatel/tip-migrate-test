@@ -6,7 +6,7 @@
     <comment>Part Group to Common Criteria Relationship Table. Each Part Group can be associated to multiple Common Criteria.</comment>
     <id name="riPgrpToCritPk" type="long">
       <column name="RI_PGRP_TO_CRIT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_PGRP_TO_CRIT_SEQ</param>
         </generator>
     </id>

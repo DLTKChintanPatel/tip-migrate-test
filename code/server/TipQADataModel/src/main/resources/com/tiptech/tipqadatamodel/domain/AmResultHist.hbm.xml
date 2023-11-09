@@ -6,7 +6,7 @@
     <comment>Audit results history table. Used for audit trail revisions.</comment>
     <id name="amResultHistPk" type="long">
       <column name="AM_RESULT_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AM_RESULT_HIST_SEQ</param>
       </generator>
     </id>

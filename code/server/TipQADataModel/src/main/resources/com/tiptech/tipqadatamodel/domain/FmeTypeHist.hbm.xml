@@ -6,7 +6,7 @@
         <comment>Adv. Product Quality Type History Table.</comment>
         <id name="fmeTypeHistPk" type="long">
             <column name="FME_TYPE_HIST_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">FME_TYPE_HIST_SEQ</param>
             </generator>
         </id>

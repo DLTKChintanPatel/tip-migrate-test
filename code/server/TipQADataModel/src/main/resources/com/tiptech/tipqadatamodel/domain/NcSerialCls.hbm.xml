@@ -6,8 +6,8 @@
     <comment>Nonconformance Serial Number Allocations at status of Closure (WCL)</comment>
     <id name="ncSerialClsPk" type="long">
       <column name="NC_SERIAL_CLS_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NC_SERIAL_CLS_SEQ</param>
       </generator>
     </id>

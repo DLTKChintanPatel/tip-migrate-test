@@ -6,7 +6,7 @@
     <comment>SN Log Event Table.</comment>
     <id name="snLogEventPk" type="long">
       <column name="SN_LOG_EVENT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">SN_LOG_EVENT_SEQ</param>
       </generator>
     </id>

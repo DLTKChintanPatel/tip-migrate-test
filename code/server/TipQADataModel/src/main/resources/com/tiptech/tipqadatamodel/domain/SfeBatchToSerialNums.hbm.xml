@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums" table = "SFE_BATCH_TO_SERIAL_NUMS"  optimistic-lock="version">
       <id name="sfeBatchToSerialNumsPk" type="long">
             <column name="SFE_BATCH_TO_SERIAL_NUMS_PK" precision="10" scale="0" />
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">SFE_BATCH_TO_SERIAL_NUMS_SEQ</param>
             </generator>
         </id>

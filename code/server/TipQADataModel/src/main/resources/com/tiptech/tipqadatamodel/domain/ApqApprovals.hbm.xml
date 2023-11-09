@@ -7,7 +7,7 @@
             multiple Login IDs/Approval Groups.</comment>
         <id name="apqApprovalsPk" type="long">
             <column name="APQ_APPROVALS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">APQ_APPROVALS_SEQ</param>
             </generator>
         </id>

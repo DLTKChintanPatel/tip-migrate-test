@@ -18,7 +18,7 @@
     >
 
 <column name="AM_TYPE_PK" precision="10" scale="0" />
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AM_TYPE_SEQ</param>
       </generator>
     </id>

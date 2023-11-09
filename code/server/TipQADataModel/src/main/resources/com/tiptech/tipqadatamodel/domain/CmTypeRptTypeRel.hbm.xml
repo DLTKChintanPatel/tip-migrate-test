@@ -6,7 +6,7 @@
         <comment>CM Type to CM Report Type Relation table.</comment>
         <id name="cmTypeRptTypeRelPk" type="long">
             <column name="CM_TYPE_RPT_TYPE_REL_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">CM_TYPE_RPT_TYPE_REL_SEQ</param>
             </generator>
         </id>

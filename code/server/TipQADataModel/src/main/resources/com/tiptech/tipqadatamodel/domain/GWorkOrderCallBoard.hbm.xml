@@ -6,7 +6,7 @@
     <comment>Work Order Callboard table for dashboard</comment>
     <id name="gWorkOrderCallBoardPk" type="long">
       <column name="G_WORK_ORDER_CALL_BOARD_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_WORK_ORDER_CALL_BOARD_SEQ</param>
       </generator>
     </id>

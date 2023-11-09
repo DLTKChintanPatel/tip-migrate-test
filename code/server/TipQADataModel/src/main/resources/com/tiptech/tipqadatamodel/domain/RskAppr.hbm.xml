@@ -6,7 +6,7 @@
         <comment>Risk Management Approvals Tab data. This data corresponds to the Risk Management status of 'WA'</comment>
         <id name="RskApprPk" type="long">
             <column name="RSK_APPR_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_APPR_SEQ</param>
             </generator>
         </id>

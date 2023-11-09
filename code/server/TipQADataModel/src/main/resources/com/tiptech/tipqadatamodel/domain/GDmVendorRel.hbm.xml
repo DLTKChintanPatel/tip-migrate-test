@@ -6,7 +6,7 @@
     <comment>DM Document to Supplier master relationship table.</comment>
     <id name="GDmVendorRelPk" type="long">
       <column name="G_DM_VENDOR_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_DM_VENDOR_REL_SEQ</param>
       </generator>
     </id>

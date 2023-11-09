@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory" optimistic-lock="version" table="CA_HUMAN_FACTOR_CATEGORY">
     <id name="caHumanFactorCategoryPk" type="long">
       <column name="CA_HUMAN_FACTOR_CATEGORY_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_HUMAN_FACTOR_CATEGORY_SEQ</param>
       </generator>
     </id>

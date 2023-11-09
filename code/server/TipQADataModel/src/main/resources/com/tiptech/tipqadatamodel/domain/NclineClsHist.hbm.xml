@@ -6,8 +6,8 @@
     <comment>Nonconformance Closure Tab History data.</comment>
     <id name="nclineClsHistPk" type="long">
       <column name="NCLINE_CLS_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NCLINE_CLS_HIST_SEQ</param>
       </generator>
     </id>

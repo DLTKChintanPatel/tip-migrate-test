@@ -6,7 +6,7 @@
     <comment>Corrective Action Standard Discrepancy Lines</comment>
     <id name="caStdLinesPk" type="long">
       <column name="CA_STD_LINES_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_STD_LINES_SEQ</param>
       </generator>
     </id>

@@ -5,7 +5,7 @@
         <comment>Dashboard user web table</comment>
         <id name="gDBUserWebPk" type="long">
             <column name="G_DASHBOARD_USER_WEB_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_DASHBOARD_USER_WEB_SEQ</param>
             </generator>
         </id>

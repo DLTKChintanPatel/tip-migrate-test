@@ -6,8 +6,8 @@
     <comment>Nonconformance Closure Tab data. This data corresponds to the Nonconformance status of 'WCL'.</comment>
     <id name="nclineClsPk" type="long">
       <column name="NCLINE_CLS_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NCLINE_CLS_SEQ</param>
       </generator>
     </id>

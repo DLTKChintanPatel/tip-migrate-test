@@ -6,8 +6,8 @@
     <comment>Nonconformance Daily Activity Log Report Table. This table populated while running the Daily Activity Log Report.</comment>
     <id name="ncActivityLogPk" type="long">
       <column name="NC_ACTIVITY_LOG_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">NC_ACTIVITY_LOG_SEQ</param>
       </generator>
     </id>

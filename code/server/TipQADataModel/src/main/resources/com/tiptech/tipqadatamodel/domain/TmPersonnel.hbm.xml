@@ -6,7 +6,7 @@
     <comment>Training Module Personnel Master table.</comment>
     <id name="tmPersonnelPk" type="long">
       <column name="TM_PERSONNEL_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">TM_PERSONNEL_SEQ</param>
         </generator>
     </id>

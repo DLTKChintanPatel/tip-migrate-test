@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="conditionalFormatEmailRecipientPk" type="long">
             <column name="CONDTNL_FRMT_EMAIL_RCPNT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">CONDTNL_FRMT_EMAIL_RCPNT_SEQ</param>
             </generator>
         </id>

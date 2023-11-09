@@ -6,7 +6,7 @@
     <comment>Supplier Status Change Transaction Table.</comment>
     <id name="srStatChangePk" type="long">
       <column name="SR_STAT_CHANGE_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_STAT_CHANGE_SEQ</param>
         </generator>
     </id>

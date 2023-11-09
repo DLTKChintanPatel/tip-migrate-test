@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit" optimistic-lock="version" table="G_INSP_SKILL_LEVEL_AUDIT">
     <id name="GInspSkillLevelAuditPk" type="long">
       <column name="G_INSP_SKILL_LEVEL_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_INSP_SKILL_LEVEL_AUDIT_SEQ</param>
       </generator>
     </id>

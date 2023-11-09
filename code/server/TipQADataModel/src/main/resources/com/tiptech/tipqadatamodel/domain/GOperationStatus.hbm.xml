@@ -6,7 +6,7 @@
         <comment>Criteria Operation Code Master Table.</comment>
         <id name="gOperationStatusPk" type="long">
             <column name="G_OPERATION_STATUS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_OPERATION_STATUS_SEQ</param>
             </generator>
         </id>

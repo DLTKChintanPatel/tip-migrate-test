@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.ChManufacturerSite" optimistic-lock="version" table="CH_MANUFACTURER_SITE">
     <id name="chManufacturerSitePk" type="long">
       <column name="CH_MANUFACTURER_SITE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_MANUFACTURER_SITE_SEQ</param>
       </generator>
     </id>

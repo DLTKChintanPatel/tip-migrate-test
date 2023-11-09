@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GHostTransDeliver" optimistic-lock="version" table="G_HOST_TRANS_DELIVER">
     <id name="GHostTransDeliverPk" type="long">
       <column name="G_HOST_TRANS_DELIVER_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_HOST_TRANS_DELIVER_SEQ</param>
       </generator>
     </id>

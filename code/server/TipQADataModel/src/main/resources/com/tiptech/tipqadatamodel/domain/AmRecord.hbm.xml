@@ -6,7 +6,7 @@
     <comment>Audit Record Master Table</comment>
     <id name="amRecordPk" type="long">
       <column name="AM_RECORD_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AM_RECORD_SEQ</param>
       </generator>
     </id>

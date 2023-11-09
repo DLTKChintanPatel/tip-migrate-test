@@ -6,7 +6,7 @@
         <comment>GT Calculate CSV label data table</comment>
         <id name="labelGtCalId" type="long">
             <column name="LABEL_GT_CAL_ID" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">LABEL_GT_CAL_SEQ</param>
             </generator>
         </id>

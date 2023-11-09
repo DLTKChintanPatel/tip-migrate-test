@@ -6,7 +6,7 @@
     <comment>Statistical Process Control Memo History Table.</comment>
     <id name="spcMemoHistPk" type="long">
       <column name="SPC_MEMO_HIST_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SPC_MEMO_HIST_SEQ</param>
         </generator>
     </id>

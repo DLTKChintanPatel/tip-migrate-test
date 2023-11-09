@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SfePwadmin" optimistic-lock="version" table="SFE_PWADMIN">
     <id name="sfePwadminPk" type="long">
       <column name="SFE_PWADMIN_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SFE_PWADMIN_SEQ</param>
         </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Software Problem Reporting Type Master Table. SPR Types determine how the SPR's process and flow.</comment>
     <id name="sprTypePk" type="long">
       <column name="SPR_TYPE_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SPR_TYPE_SEQ</param>
         </generator>
     </id>

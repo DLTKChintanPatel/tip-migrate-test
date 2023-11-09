@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.TCMWORelation" table="TCM_WO_RELATION">
         <id name="tcmWoRelationPk" type="long">
             <column name="TCM_WO_RELATION_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">TCM_WO_RELATION_SEQ</param>
             </generator>
         </id>

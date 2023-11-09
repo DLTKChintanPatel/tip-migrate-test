@@ -5,8 +5,8 @@
     <comment>Charecteristic Management Drawing for RI/IP</comment>
     <id name="gCharManagementDrawingPk" type="long">
       <column name="G_CHAR_MANAGEMENT_DRAWING_PK" precision="10" scale="0" not-null="true"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">G_CHAR_MANAGEMENT_SEQ</param>
       </generator>
     </id>

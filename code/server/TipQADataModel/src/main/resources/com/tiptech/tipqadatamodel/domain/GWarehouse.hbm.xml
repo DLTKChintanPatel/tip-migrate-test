@@ -6,7 +6,7 @@
     <comment>Warehouse maintenance table.</comment>
     <id name="GWarehousePk" type="long">
       <column name="G_WAREHOUSE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_WAREHOUSE_SEQ</param>
       </generator>
     </id>

@@ -7,7 +7,7 @@
         <comment>Serial Assign CSV label data table</comment>
         <id name="labelSerialAssignId" type="long">
             <column name="LABEL_SERIAL_ASSIGN_ID" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">LABEL_SERIAL_ASSIGN_SEQ</param>
             </generator>
         </id>

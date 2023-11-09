@@ -6,7 +6,7 @@
     <comment>Log table for auditing of User Licenses.</comment>
     <id name="GAuditHourlyCntPk" type="long">
       <column name="G_AUDIT_HOURLY_CNT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_AUDIT_HOURLY_CNT_SEQ</param>
       </generator>
     </id>

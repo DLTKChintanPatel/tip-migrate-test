@@ -6,7 +6,7 @@
         <comment>Adv Product Quality Process Report Setup Table</comment>
         <id name="fmeProcessReportPk" type="long">
             <column name="FME_PROCESS_REPORT_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">FME_PROCESS_REPORT_SEQ</param>
             </generator>
         </id>

@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="stgInvTransactionId" type="long">
             <column name="STG_INV_TRANSACTION_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_INV_TRANSACTION_SEQ</param>
             </generator>
         </id>

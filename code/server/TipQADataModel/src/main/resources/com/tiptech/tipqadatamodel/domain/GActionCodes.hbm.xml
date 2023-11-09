@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GActionCodes" optimistic-lock="version" table="G_ACTION_CODES">
     <id name="GActionCodesPk" type="long">
       <column name="G_ACTION_CODES_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_ACTION_CODES_SEQ</param>
       </generator>
     </id>

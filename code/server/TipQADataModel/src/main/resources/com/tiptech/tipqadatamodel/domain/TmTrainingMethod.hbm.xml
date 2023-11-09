@@ -6,7 +6,7 @@
     <comment>TM Traning Methods Master Table.</comment>
     <id name="tmTrainingMethodPk" type="long">
       <column name="TM_TRAINING_METHOD_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">TM_TRAINING_METHOD_SEQ</param>
       </generator>
     </id>

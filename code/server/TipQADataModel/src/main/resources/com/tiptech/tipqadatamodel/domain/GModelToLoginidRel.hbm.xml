@@ -6,7 +6,7 @@
     <comment>Model Number to Login ID relation.</comment>
     <id name="GModelToLoginidRelPk" type="long">
       <column name="G_MODEL_TO_LOGINID_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_MODEL_TO_LOGINID_REL_SEQ</param>
       </generator>
     </id>

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrPartNumberStatus" optimistic-lock="version" table="SR_PART_NUMBER_STATUS">
     <id name="srPartNumberStatusPk" type="long">
       <column name="SR_PART_NUMBER_STATUS_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_PART_NUMBER_STATUS_SEQ</param>
         </generator>
     </id>

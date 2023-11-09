@@ -6,7 +6,7 @@
     <comment>Complaint Handing Cost Work type records.</comment>
     <id name="chCostWorkTypePk" type="long">
 	  <column name="CH_COST_WORK_TYPE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_COST_WORK_TYPE_SEQ</param>
       </generator>
     </id>

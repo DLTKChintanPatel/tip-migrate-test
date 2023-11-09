@@ -7,7 +7,7 @@
         Complaints.</comment>
     <id name="chIdentMedAuditPk" type="long">
       <column name="CH_IDENT_MED_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_IDENT_MED_AUDIT_SEQ</param>
       </generator>
     </id>

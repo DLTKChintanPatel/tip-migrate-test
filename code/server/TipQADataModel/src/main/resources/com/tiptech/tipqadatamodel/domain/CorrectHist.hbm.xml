@@ -6,7 +6,7 @@
     <comment>Corrective Action Master History Table.</comment>
     <id name="correctHistPk" type="long">
       <column name="CORRECT_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CORRECT_HIST_SEQ</param>
       </generator>
     </id>

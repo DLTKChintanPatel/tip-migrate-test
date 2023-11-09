@@ -6,7 +6,7 @@
     <comment>System table used to maintain record locking with all TIPQA Applications.</comment>
     <id name="GLockFilePk" type="long">
       <column name="G_LOCK_FILE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_LOCK_FILE_SEQ</param>
       </generator>
     </id>

@@ -6,8 +6,8 @@
     <comment>Receiving Inspection Specific Criteria.</comment>
     <id name="riCriteriaPk" type="long">
       <column name="RI_CRITERIA_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">RI_CRITERIA_SEQ</param>
       </generator>
     </id>

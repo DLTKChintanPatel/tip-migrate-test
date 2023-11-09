@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtCustTrans" optimistic-lock="version" table="GT_CUST_TRANS">
     <id name="gtCustTransPk" type="long">
       <column name="GT_CUST_TRANS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">GT_CUST_TRANS_SEQ</param>
       </generator>
     </id>

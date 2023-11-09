@@ -6,7 +6,7 @@
         <comment>Customer to Part Number master relationship table.</comment>
         <id name="GCustomerPartsPk" type="long">
             <column name="G_CUSTOMER_PARTS_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_CUSTOMER_PARTS_SEQ</param>
             </generator>
         </id>

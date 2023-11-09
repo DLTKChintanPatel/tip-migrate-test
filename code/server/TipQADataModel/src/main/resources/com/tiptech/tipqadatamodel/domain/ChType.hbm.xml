@@ -6,7 +6,7 @@
     <comment>Complaint Handling Type Master Table. Complaint Handling Types determine how the CH's process and flow.</comment>
     <id name="chTypePk" type="long">
       <column name="CH_TYPE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_TYPE_SEQ</param>
       </generator>
     </id>

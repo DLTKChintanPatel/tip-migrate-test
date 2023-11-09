@@ -6,7 +6,7 @@
     <comment>Complaint Handling Type to Device Code Relationship Table. Each Complaint Handling Type can be associated to multiple Device Codes.</comment>
     <id name="chTypeToDevicePk" type="long">
       <column name="CH_TYPE_TO_DEVICE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_TYPE_TO_DEVICE_SEQ</param>
       </generator>
     </id>

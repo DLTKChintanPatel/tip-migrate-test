@@ -6,7 +6,7 @@
     <comment>Device History Report Setup Table</comment>
     <id name="snDevHistRptPk" type="long">
       <column name="SN_DEV_HIST_RPT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SN_DEV_HIST_RPT_SEQ</param>
         </generator>
     </id>

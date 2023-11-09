@@ -7,7 +7,7 @@
         <comment>This table will store the acknowledgement for Revision Change warnings in Shop Floor screen</comment>
         <id name="snSpecInstReviewHistPk" type="long">
             <column name="SN_SPEC_INST_REVIEW_HIST_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">SN_SPEC_INST_REVIEW_HIST_SEQ</param>
             </generator>
         </id>

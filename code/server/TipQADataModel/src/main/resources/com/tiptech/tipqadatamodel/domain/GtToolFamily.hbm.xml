@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtToolFamily" optimistic-lock="version" table="GT_TOOL_FAMILY">
     <id name="gtToolFamilyPk" type="long">
       <column name="GT_TOOL_FAMILY_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">GT_TOOL_FAMILY_SEQ</param>
         </generator>
     </id>

@@ -6,7 +6,7 @@
 <!--    <comment>Commodity Code to Common Criteria Relationship Extended Table. Each Commodity Code can be associated to multiple Common Criteria.</comment>-->
 <!--    <id name="ipCommToCritPk" type="long">
       <column name="IP_COMM_TO_CRIT_PK" precision="10" scale="0" not-null="true"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">IP_COMM_TO_CRIT_SEQ</param>
         </generator>
     </id>-->

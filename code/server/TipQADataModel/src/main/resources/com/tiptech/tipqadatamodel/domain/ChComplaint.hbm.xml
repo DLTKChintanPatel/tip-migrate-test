@@ -6,7 +6,7 @@
     <comment>Complaint Handling Complaint Tab data. This data corresponds to the Complaint Handling status of 'WC'.</comment>
     <id name="chComplaintPk" type="long">
       <column name="CH_COMPLAINT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CH_COMPLAINT_SEQ</param>
       </generator>
     </id>

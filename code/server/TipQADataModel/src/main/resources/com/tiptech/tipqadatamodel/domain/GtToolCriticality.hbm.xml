@@ -5,8 +5,8 @@
     <comment>GT Tool Criticality Table.</comment>
     <id name="gtToolCriticalityPk" type="long">
       <column name="GT_TOOL_CRITICALITY_PK" precision="10" scale="0"/>
-      <generator class="native">
-<!--      <generator class="sequence">-->
+      <generator class="increment">
+<!--      <generator class="increment">-->
           <param name="sequence">GT_TOOL_CRITICALITY_SEQ</param>
       </generator>
     </id>

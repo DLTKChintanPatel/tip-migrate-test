@@ -6,7 +6,7 @@
         <comment>Adv Product Quality Task Planning table.</comment>
         <id name="ApqTaskPlanPk" type="long">
             <column name="APQ_TASK_PLAN_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">APQ_TASK_PLAN_SEQ</param>
             </generator>
         </id>

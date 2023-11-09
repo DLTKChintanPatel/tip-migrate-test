@@ -6,7 +6,7 @@
     <comment>Supplier Rating Criteria Attachment Table.</comment>
     <id name="srCritAttachPk" type="long">
       <column name="SR_CRIT_ATTACH_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_CRIT_ATTACH_SEQ</param>
         </generator>
     </id>

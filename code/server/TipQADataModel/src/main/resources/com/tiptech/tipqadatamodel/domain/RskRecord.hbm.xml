@@ -6,7 +6,7 @@
         <comment>Advance Product quality planning master Table</comment>
         <id name="rskRecordPk" type="long">
             <column name="RSK_RECORD_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">RSK_RECORD_SEQ</param>
             </generator>
         </id>

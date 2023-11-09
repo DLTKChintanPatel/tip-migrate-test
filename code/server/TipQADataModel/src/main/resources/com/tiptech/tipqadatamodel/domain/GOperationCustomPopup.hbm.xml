@@ -6,7 +6,7 @@
     <comment>Operation Custom Popup table. All fields in this table used to build custom SN popup based on Operation Code.</comment>
     <id name="GOperationCustomPopupPk" type="long">
       <column name="G_OPERATION_CUSTOM_POPUP_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_OPERATION_CUSTOM_POPUP_SEQ</param>
       </generator>
     </id>

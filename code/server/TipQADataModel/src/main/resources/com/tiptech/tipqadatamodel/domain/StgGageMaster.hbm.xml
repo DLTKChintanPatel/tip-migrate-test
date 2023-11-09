@@ -6,7 +6,7 @@
     <comment>STG_GAGE_MASTER</comment>
     <id name="stgGageMasterPk" type="long">
         <column name="STG_GAGE_MASTER_PK" precision="10" scale="0" not-null="true"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">STG_GAGE_MASTER_SEQ</param>
         </generator>
     </id>

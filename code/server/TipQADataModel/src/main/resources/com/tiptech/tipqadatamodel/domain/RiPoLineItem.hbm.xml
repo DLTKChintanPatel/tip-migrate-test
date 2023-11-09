@@ -6,7 +6,7 @@
     <comment>Receving Inspection PO Line Item Master Table (From Host)</comment>
     <id name="riPoLineItemPk" type="long">
       <column name="RI_PO_LINE_ITEM_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_PO_LINE_ITEM_SEQ</param>
         </generator>
     </id>

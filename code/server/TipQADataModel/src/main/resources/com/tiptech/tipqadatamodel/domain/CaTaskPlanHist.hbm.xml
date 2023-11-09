@@ -6,7 +6,7 @@
     <comment>Corrective Action Task Planning History table.</comment>
     <id name="caTaskPlanHistPk" type="long">
       <column name="CA_TASK_PLAN_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_TASK_PLAN_HIST_SEQ</param>
       </generator>
     </id>

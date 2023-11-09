@@ -6,7 +6,7 @@
     <comment></comment>
     <id name="bomLowerId" type="long">
       <column name="BOM_LOWER_ID" precision="10" scale="0" not-null="true"/>
-      <generator class="native">
+      <generator class="increment">
         <param name="sequence">STG_BOM_LOWER_SEQ</param>
       </generator>
     </id>

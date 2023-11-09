@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SnTransHistTools" optimistic-lock="version" table="SN_TRANS_HIST_TOOLS">
     <id name="snTransHistToolsPk" type="long">
       <column name="SN_TRANS_HIST_TOOLS_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SN_TRANS_HIST_TOOLS_SEQ</param>
         </generator>
     </id>

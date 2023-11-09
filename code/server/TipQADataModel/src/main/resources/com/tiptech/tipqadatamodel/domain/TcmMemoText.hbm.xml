@@ -6,7 +6,7 @@
     <comment></comment>
     <id name="tcmMemoTextPk" type="long">
       <column name="TCM_MEMO_TEXT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">TCM_MEMO_TEXT_SEQ</param>
         </generator>
     </id>

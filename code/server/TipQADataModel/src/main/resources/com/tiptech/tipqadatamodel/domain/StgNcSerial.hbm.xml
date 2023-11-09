@@ -4,7 +4,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgNcSerial" optimistic-lock="version" table="STG_NC_SERIAL">
         <id name="detailSnId" type="long">
             <column name="DETAIL_SN_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_NC_SERIAL_SEQ</param>
             </generator>
         </id>

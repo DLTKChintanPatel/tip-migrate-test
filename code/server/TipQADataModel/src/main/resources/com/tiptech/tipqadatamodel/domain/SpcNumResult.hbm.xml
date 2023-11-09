@@ -6,7 +6,7 @@
     <comment>Statistical Process Control Inspection Measurement Results.</comment>
     <id name="spcNumResultPk" type="long">
       <column name="SPC_NUM_RESULT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SPC_NUM_RESULT_SEQ</param>
         </generator>
     </id>

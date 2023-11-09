@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrDelivery" optimistic-lock="version" table="SR_DELIVERY">
     <id name="srDeliveryPk" type="long">
       <column name="SR_DELIVERY_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
             <param name="sequence">SR_DELIVERY_SEQ</param>
         </generator>
     </id>

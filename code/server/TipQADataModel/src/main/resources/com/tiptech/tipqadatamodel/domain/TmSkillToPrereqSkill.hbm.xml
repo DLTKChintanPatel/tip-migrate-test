@@ -6,7 +6,7 @@
     <comment>Traning Management Inspection Skill Level to Prerequisite Skills relationship table.</comment>
     <id name="tmSkillToPrereqSkillPk" type="long">
       <column name="TM_SKILL_TO_PREREQ_SKILL_PK" precision="10" scale="0"/>
-		<generator class="native">
+		<generator class="increment">
 			<param name="sequence">TM_SKILL_TO_PREREQ_SKILL_SEQ</param>
 		</generator>
     </id>

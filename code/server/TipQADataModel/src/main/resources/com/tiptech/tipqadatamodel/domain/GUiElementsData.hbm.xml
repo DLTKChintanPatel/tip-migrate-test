@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GUiElementsData" table="G_UI_ELEMENTS_DATA" optimistic-lock="version">
         <id name="GUiElementsDataPk" type="long">
             <column name="G_UI_ELEMENTS_DATA_PK" precision="10" scale="0" />
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_UI_ELEMENTS_DATA_SEQ</param>
             </generator>
         </id>

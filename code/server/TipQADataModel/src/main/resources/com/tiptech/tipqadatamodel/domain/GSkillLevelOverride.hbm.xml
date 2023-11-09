@@ -5,7 +5,7 @@
         <comment>Table for Skill Overrides</comment>
         <id name="skillLevelOvrPk" type="long">
             <column name="SKILL_LEVEL_OVR_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">G_SKILL_LEVEL_OVERRIDE_SEQ</param>
             </generator>
         </id>

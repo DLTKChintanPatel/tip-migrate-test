@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="stgLotTransactionsId" type="long">
             <column name="STG_LOT_TRANSACTIONS_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_LOT_TRANSACTIONS_SEQ</param>
             </generator>
         </id>

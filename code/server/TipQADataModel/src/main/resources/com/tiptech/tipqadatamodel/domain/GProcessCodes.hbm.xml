@@ -6,7 +6,7 @@
     <comment>Process Code Master Table.</comment>
     <id name="GProcessCodesPk" type="long">
       <column name="G_PROCESS_CODES_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_PROCESS_CODES_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Master Inspection Audit Trail Table.</comment>
     <id name="riRecordAuditPk" type="long">
       <column name="RI_RECORD_AUDIT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_RECORD_AUDIT_SEQ</param>
         </generator>
     </id>

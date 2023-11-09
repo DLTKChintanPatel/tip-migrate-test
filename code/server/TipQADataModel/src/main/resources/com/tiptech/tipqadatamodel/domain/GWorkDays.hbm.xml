@@ -6,7 +6,7 @@
     <comment>Work Day Master Table. Used for calculating dates into the future using company calendar.</comment>
     <id name="GWorkDaysPk" type="long">
       <column name="G_WORK_DAYS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_WORK_DAYS_SEQ</param>
       </generator>
     </id>

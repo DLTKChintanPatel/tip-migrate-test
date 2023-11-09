@@ -6,7 +6,7 @@
     <comment>Global Subscription Identifier Master Table.</comment>
     <id name="GSubscriptionIdentPk" type="long">
       <column name="G_SUBSCRIPTION_IDENT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_SUBSCRIPTION_IDENT_SEQ</param>
       </generator>
     </id>

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GInspSkillClass" optimistic-lock="version" table="G_INSP_SKILL_CLASS">
     <id name="GInspSkillClassPk" type="long">
       <column name="G_INSP_SKILL_CLASS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_INSP_SKILL_CLASS_SEQ</param>
       </generator>
     </id>

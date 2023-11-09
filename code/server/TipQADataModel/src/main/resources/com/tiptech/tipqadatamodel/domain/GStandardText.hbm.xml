@@ -6,7 +6,7 @@
     <comment>Standard Criteria Result Text master table.</comment>
     <id name="GStandardTextPk" type="long">
       <column name="G_STANDARD_TEXT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_STANDARD_TEXT_SEQ</param>
       </generator>
     </id>

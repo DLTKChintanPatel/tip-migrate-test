@@ -6,7 +6,7 @@
         <comment>Supplier Delivery Detail Information for each Receipt</comment>
         <id name="srReceiverPk" type="long">
             <column name="SR_RECEIVER_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">SR_RECEIVER_SEQ</param>
             </generator>
         </id>

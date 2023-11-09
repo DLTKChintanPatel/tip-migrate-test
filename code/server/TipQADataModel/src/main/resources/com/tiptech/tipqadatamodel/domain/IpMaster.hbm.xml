@@ -7,7 +7,7 @@
         relationship.</comment>
     <id name="ipMasterPk" type="long">
       <column name="IP_MASTER_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">IP_MASTER_SEQ</param>
         </generator>
     </id>

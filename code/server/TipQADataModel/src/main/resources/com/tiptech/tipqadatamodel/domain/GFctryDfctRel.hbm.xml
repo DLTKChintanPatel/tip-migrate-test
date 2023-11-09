@@ -6,7 +6,7 @@
     <comment>Factory Code to Defect Code Relationship Table. Each Factory Code can be associated to multiple Defect Codes.</comment>
     <id name="GFctryDfctRelPk" type="long">
       <column name="G_FCTRY_DFCT_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_FCTRY_DFCT_REL_SEQ</param>
       </generator>
     </id>

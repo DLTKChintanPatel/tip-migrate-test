@@ -6,7 +6,7 @@
     <comment>Login ID to Project Security Relationship Table. Each Login ID can be associated to multiple Projects.</comment>
     <id name="GProjectIdRelAuditPk" type="long">
       <column name="G_PROJECT_ID_REL_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_PROJECT_ID_REL_AUDIT_SEQ</param>
       </generator>
     </id>

@@ -6,7 +6,7 @@
     <comment>Receiving Inspection Skip Lot Template for Part Groups</comment>
     <id name="riSkipLotTmplPk" type="long">
       <column name="RI_SKIP_LOT_TMPL_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_SKIP_LOT_TMPL_SEQ</param>
         </generator>
     </id>

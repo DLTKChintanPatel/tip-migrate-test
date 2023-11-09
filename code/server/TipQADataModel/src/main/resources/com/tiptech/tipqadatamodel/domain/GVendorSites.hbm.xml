@@ -6,7 +6,7 @@
     <comment>Supplier Site Addresses.</comment>
     <id name="GVendorSitesPk" type="long">
       <column name="G_VENDOR_SITES_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_VENDOR_SITES_SEQ</param>
       </generator>
     </id>

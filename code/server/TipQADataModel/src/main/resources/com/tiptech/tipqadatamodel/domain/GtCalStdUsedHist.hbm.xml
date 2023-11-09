@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtCalStdUsedHist" optimistic-lock="version" table="GT_CAL_STD_USED_HIST">
     <id name="gtCalStdUsedHistPk" type="long">
       <column name="GT_CAL_STD_USED_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">GT_CAL_STD_USED_HIST_SEQ</param>
       </generator>
     </id>

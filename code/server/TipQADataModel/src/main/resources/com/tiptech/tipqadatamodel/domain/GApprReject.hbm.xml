@@ -6,7 +6,7 @@
     <comment>Cause Code Master Table.</comment>
     <id name="gApprRejectPk" type="long">
       <column name="G_APPR_REJECT_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_APPR_REJECT_SEQ</param>
       </generator>
     </id>

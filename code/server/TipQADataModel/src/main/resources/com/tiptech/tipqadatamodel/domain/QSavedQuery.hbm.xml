@@ -43,7 +43,7 @@ Contributor(s):
   <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.QSavedQuery" optimistic-lock="version" table="Q_SAVED_QUERY">
     <id name="id" type="long">
       <column name="ID" precision="10" scale="0" not-null="true"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">Q_SAVED_QUERY_SEQ</param>
       </generator>
     </id>

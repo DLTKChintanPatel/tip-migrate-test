@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass" optimistic-lock="version" table="GT_INDUSTRIAL_SEC_CLASS">
     <id name="gtIndustrialSecClassPk" type="long">
       <column name="GT_INDUSTRIAL_SEC_CLASS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">GT_INDUSTRIAL_SEC_CLASS_SEQ</param>
       </generator>
     </id>

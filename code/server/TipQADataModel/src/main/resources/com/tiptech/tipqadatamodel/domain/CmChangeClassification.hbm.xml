@@ -6,7 +6,7 @@
     <comment>Change Classification Master Table</comment>
     <id name="CmChangeClassificationPk" type="long">
       <column name="CM_CHANGE_CLASSIFICATION_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CM_CHANGE_CLASSIFICATION_SEQ</param>
       </generator>
     </id>

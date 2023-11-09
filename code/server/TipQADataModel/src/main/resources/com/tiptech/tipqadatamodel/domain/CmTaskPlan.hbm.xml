@@ -6,7 +6,7 @@
         <comment>Change Management Task Planning table.</comment>
         <id name="cmTaskPlanPk" type="long">
             <column name="CM_TASK_PLAN_PK" precision="10" scale="0"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">CM_TASK_PLAN_SEQ</param>
             </generator>
         </id>

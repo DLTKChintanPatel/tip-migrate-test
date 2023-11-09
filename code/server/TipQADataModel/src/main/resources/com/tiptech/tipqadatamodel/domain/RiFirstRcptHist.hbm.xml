@@ -6,7 +6,7 @@
     <comment>Receiving Inspection First Receipt History Table.</comment>
     <id name="riFirstRcptHistPk" type="long">
       <column name="RI_FIRST_RCPT_HIST_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_FIRST_RCPT_HIST_SEQ</param>
         </generator>
     </id>

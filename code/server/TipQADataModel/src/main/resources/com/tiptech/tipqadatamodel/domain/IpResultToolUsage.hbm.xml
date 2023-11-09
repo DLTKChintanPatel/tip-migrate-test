@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IpResultToolUsage" optimistic-lock="version" table="IP_RESULT_TOOL_USAGE">
     <id name="ipResultToolUsagePk" type="long">
       <column name="IP_RESULT_TOOL_USAGE_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">IP_RESULT_TOOL_USAGE_SEQ</param>
         </generator>
     </id>

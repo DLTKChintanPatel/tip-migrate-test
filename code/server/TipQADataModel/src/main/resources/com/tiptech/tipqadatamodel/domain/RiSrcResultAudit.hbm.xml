@@ -6,7 +6,7 @@
     <comment>Receiving Source Inspection Criteria Results Audit Trail table.</comment>
     <id name="riSrcResultAuditPk" type="long">
       <column name="RI_SRC_RESULT_AUDIT_PK" precision="10" scale="0"/>
-        <generator class="native">
+        <generator class="increment">
           <param name="sequence">RI_SRC_RESULT_AUDIT_SEQ</param>
         </generator>
     </id>

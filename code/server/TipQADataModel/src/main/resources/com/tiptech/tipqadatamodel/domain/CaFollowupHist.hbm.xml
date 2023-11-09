@@ -6,7 +6,7 @@
     <comment>Corrective Action Follow-up History Table. This table corresponds to the Corrective Action status of 'WFL'.</comment>
     <id name="caFollowupHistPk" type="long">
       <column name="CA_FOLLOWUP_HIST_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">CA_FOLLOWUP_HIST_SEQ</param>
       </generator>
     </id>

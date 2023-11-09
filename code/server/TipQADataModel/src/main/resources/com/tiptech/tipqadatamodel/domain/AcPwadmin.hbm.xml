@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.AcPwadmin" optimistic-lock="version" table="AC_PWADMIN">
     <id name="acPwadminPk" type="long">
       <column name="AC_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AC_PWADMIN_SEQ</param>
       </generator>
     </id>

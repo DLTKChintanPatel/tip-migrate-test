@@ -6,7 +6,7 @@
         <comment></comment>
         <id name="customerId" type="long">
             <column name="CUSTOMER_ID" precision="10" scale="0" not-null="true"/>
-            <generator class="native">
+            <generator class="increment">
                 <param name="sequence">STG_CUSTOMER_SEQ</param>
             </generator>
         </id>

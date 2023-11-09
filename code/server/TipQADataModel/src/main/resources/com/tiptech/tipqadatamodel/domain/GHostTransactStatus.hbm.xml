@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GHostTransactStatus" optimistic-lock="version" table="G_HOST_TRANSACT_STATUS">
     <id name="GHostTransactStatusPk" type="long">
       <column name="G_HOST_TRANSACT_STATUS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">G_HOST_TRANSACT_STATUS_SEQ</param>
       </generator>
     </id>

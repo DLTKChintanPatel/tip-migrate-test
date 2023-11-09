@@ -6,7 +6,7 @@
     <comment>Application Security settings by Security Group.</comment>
     <id name="acModuleAccessPk" type="long">
       <column name="AC_MODULE_ACCESS_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
           <param name="sequence">AC_MODULE_ACCESS_SEQ</param>
       </generator>
     </id>

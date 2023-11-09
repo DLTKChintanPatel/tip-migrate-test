@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel" optimistic-lock="version" table="SN_TRANS_SPEC_INST_REL">
     <id name="snTransSpecInstRelPk" type="long">
       <column name="SN_TRANS_SPEC_INST_REL_PK" precision="10" scale="0"/>
-      <generator class="native">
+      <generator class="increment">
             <param name="sequence">SN_TRANS_SPEC_INST_REL_SEQ</param>
       </generator>
     </id>
