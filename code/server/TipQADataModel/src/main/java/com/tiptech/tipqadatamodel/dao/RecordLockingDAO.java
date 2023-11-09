@@ -55,10 +55,8 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("LOCKSN", lockSN);
         query.setParameter("MODULE_CODE", moduleCode);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setMaxResults(2); //Workaround since our tables do not use UNIQUE Indices. // After updating to hibernate 6 we need to set max results  2.
-        List records = query.getResultList();
-        Object lockRecord = null;
-        if(records.size() > 0 ) lockRecord = records.get(0);
+        query.setMaxResults(1); //Workaround since our tables do not use UNIQUE Indices. // After updating to hibernate 6 we need to set max results  2.
+        Object lockRecord = query.uniqueResult();
         return (Object[])lockRecord;
     }
 

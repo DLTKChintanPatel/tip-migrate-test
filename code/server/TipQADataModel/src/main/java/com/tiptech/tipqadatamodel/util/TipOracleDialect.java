@@ -64,9 +64,8 @@ public class TipOracleDialect extends OracleDialect {
                 jdbcTypeRegistry.addDescriptor(customVarcharJdbcType);
                 break;
             case Types.INTEGER:
-            case Types.BIGINT:
-                 jdbcTypeRegistry.addDescriptor(c);
-                 break;
+            case Types.NUMERIC:
+                 return jdbcTypeRegistry.getDescriptor(3);
         }
 
         return super.resolveSqlTypeDescriptor(
