@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
+import com.tiptech.tipqadatamodel.dto.PartNumberInfoRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -696,6 +697,18 @@ public class ItemMasterService {
         itemDAO.saveOrUpdateObjects(saveUpdateRelatedSegmentList);
         itemDAO.deleteObjects(deleteRelatedSegmentList);
         response.setRelatedSegmentList(itemDAO.getRelatedSegmentList(req.getBusinessUnit(), req.getPartNumber(), null));
+        return response;
+    }
+
+    public FindPartNumberResponseDTO getPartNumberInfoList(PartNumberInfoRequestDTO req) throws Exception {
+        FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+
+        List<GItemMaster> res = itemDAO.getPartNumberInfoList(req.getPartNumberList(), buList);
+
+        response.setgItemMasterList(res);
+
         return response;
     }
 }
