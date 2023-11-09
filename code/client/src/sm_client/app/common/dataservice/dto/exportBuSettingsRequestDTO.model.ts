@@ -43,4 +43,5 @@ export interface ExportBuSettingsRequestDTO extends BaseRequestDTO {
     includeUiConfig?: string;
     exportDataSegments?: string;
     approvalGroupList?: string[];
+    securityGroupList?: string[];
 }

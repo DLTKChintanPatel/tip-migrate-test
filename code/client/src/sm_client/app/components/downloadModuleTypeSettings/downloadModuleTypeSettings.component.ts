@@ -225,6 +225,11 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
                     approvalGroupList: [this.type]
                 };
                 break;
+            case "SEC_GRP": 
+                dto = {
+                    securityGroupList: [this.type]
+                };
+                break;
             default:
                 dto = {};
         }
