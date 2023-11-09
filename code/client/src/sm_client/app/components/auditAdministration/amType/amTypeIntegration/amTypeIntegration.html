@@ -137,5 +137,26 @@
             </div>
         </div>
     </div>
+
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" [attr.title]="vari[0].GENERAL" >{{ vari[0].GENERAL }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='useLocationFactoryRelId' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()"
+                                [(ngModel)]="domain.currentSelectedRecord.useLocationFactoryRel"
+                            />
+                            {{vari[0].USE_LOCATION_FACTORY_RELATION}}
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 

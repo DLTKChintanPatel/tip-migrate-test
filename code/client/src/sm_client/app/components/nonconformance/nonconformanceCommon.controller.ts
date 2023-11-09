@@ -2041,4 +2041,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     setScreenReadOnly() {
         this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
+
+    showMessageBox(msg: string, modalMode: string): Promise<string> {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
+    }
 }

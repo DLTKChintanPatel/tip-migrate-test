@@ -1041,6 +1041,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                         this.materialExpirSupOverrides.push(params);
                     }
                 });
+                this.appendGridData(this.validInventoryListAppend);
                 this.appendGridData(this.tempInventoryGridData);
                 this.tempInventoryGridData = [];
                 this.drawRedBorder = false;
@@ -1206,11 +1207,14 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     transactionInAndOutWarningModalClickOk(transactionInAndOutWarningEvent: TransactionInAndOutWarningEvent): void {
         hideModal('#transactionInAndOutWarningId');
         if(!lodash.isEmpty(transactionInAndOutWarningEvent)) {
-            this.appendGridData(this.validInventoryListAppend);
-            this.appendGridData(transactionInAndOutWarningEvent.allowedRecordList);
+            if (lodash.size(transactionInAndOutWarningEvent.allowedRecordList)) {
+                this.validInventoryListAppend = this.validInventoryListAppend.concat(transactionInAndOutWarningEvent.allowedRecordList);
+            }
             if (lodash.size(transactionInAndOutWarningEvent.recordsToOverride)) {
                 this.tempInventoryGridData = transactionInAndOutWarningEvent.recordsToOverride;
                 this.openMaterialExpirSupervisorOverrideModal();
+            } else {
+                this.appendGridData(this.validInventoryListAppend);
             }
         }
     }
