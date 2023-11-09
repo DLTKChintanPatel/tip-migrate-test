@@ -58,6 +58,8 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
     private List<String> tmParamsList;
     private List<String> approvalGroupList;
 
+    private List<String> securityGroupList;
+
     public String getExportAcParameters() {
         return exportAcParameters;
     }
@@ -400,5 +402,13 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
 
     public void setApprovalGroupList(List<String> approvalGroupList) {
         this.approvalGroupList = approvalGroupList;
+    }
+
+    public List<String> getSecurityGroupList() {
+        return securityGroupList;
+    }
+
+    public void setSecurityGroupList(List<String> securityGroupList) {
+        this.securityGroupList = securityGroupList;
     }
 }

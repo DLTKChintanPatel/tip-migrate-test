@@ -3,6 +3,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -73,6 +76,17 @@ import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSecToAmType;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSecToApqType;
+import com.tiptech.tipqadatamodel.domain.GSecToCaType;
+import com.tiptech.tipqadatamodel.domain.GSecToChType;
+import com.tiptech.tipqadatamodel.domain.GSecToCmType;
+import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
+import com.tiptech.tipqadatamodel.domain.GSecToDmType;
+import com.tiptech.tipqadatamodel.domain.GSecToFmeType;
+import com.tiptech.tipqadatamodel.domain.GSecToNcType;
+import com.tiptech.tipqadatamodel.domain.GSecToRskType;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -127,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RefactorBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -177,11 +192,13 @@ import com.tiptech.tipqaservices.dto.migration.RecordMapForImport;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RiParameterMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RskTypeMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.SecurityGroupMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SkillLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SrCategoryMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.migration.AcBusinessUnitMigrationService;
 import com.tiptech.tipqaservices.service.migration.AcParameterMigrationService;
+import com.tiptech.tipqaservices.service.migration.AcSecurityGroupMigrationService;
 import com.tiptech.tipqaservices.service.migration.AmTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.ApprovalGroupMigrationService;
 import com.tiptech.tipqaservices.service.migration.ApqTypeMigrationService;
@@ -372,6 +389,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private ApprovalGroupMigrationService approvalGroupMigrationService;
+
+    @Autowired
+    private AcSecurityGroupMigrationService acSecurityGroupMigrationService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -970,6 +990,9 @@ public class ImportExportBuSettingsService {
                     break;
                 case "AC_APPR":
                     exportData = getAcApprovalGroups(req, tracker);
+                    break;
+                case "SEC_GRP":
+                    exportData = getSecurityGroups(req, tracker);
                     break;
                 default:
                     logger.info("No module found");
@@ -1929,5 +1952,67 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(apprGroupMigrationDTOList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getSecurityGroups(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        acSecurityGroupMigrationService.exportBatch(migrationDTO, tracker, tracker.getRequestParams().getSecurityGroupList(), businessUnitList, true);
+
+        List<SecurityGroupMigrationDTO> securityGroupMigrationDTOList = migrationDTO.getSecurityGroupMigrationDTOList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (SecurityGroupMigrationDTO securityGroupMigrationDTO : securityGroupMigrationDTOList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            AcSecurityGroup securityGroup = securityGroupMigrationDTO.getAcSecurityGroup();
+            String[] extIgnoreProps = {"acSecurityGroupPk"};
+            PropertyHelper.copyProperties(securityGroup.getAcSecurityGroupExt(), securityGroup, extIgnoreProps);
+
+            List<String> ignoreProperties = Arrays.asList("acSecurityGroupPk", "acSecurityGroupExt");
+            populateSheetWithData(workbook, "Security Group", securityGroup, ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToApprGrpPk");
+            populateSheetWithDataList(workbook, "Approval Group Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToApprGrpList(), GSecToApprGrp.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "Login Id List", getRelationDataArray(securityGroupMigrationDTO.getSecGroupLoginRelDTOList(), SecGroupLoginRelDTO.class), new ArrayList<>());
+
+            ignoreProperties = Arrays.asList("GSecToNcTypePk");
+            populateSheetWithDataList(workbook, "NC Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToNcTypeList(), GSecToNcType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToCaTypePk");
+            populateSheetWithDataList(workbook, "CA Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToCaTypeList(), GSecToCaType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToAmTypePk");
+            populateSheetWithDataList(workbook, "AM Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToAmTypeList(), GSecToAmType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToDmTypePk");
+            populateSheetWithDataList(workbook, "DM Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToDmTypeList(), GSecToDmType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToChTypePk");
+            populateSheetWithDataList(workbook, "CH Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToChTypeList(), GSecToChType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("acGtAccessPk");
+            populateSheetWithDataList(workbook, "Stock Room - Asset Type Rel", getRelationDataArray(securityGroupMigrationDTO.getAcGtAccessList(), AcGtAccess.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToDisCdRelPk");
+            populateSheetWithDataList(workbook, "NC Disposition Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToDisCdRelList(), GSecToDisCdRel.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("acItemMasterUiConfigPk");
+            populateSheetWithDataList(workbook, "Item Master UI Configuration", getRelationDataArray(securityGroupMigrationDTO.getAcItemMasterUiConfigList(), AcItemMasterUiConfig.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToApqTypePk");
+            populateSheetWithDataList(workbook, "APQ Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToApqTypeList(), GSecToApqType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToFmeTypePk");
+            populateSheetWithDataList(workbook, "FME Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToFmeTypeList(), GSecToFmeType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToRskTypePk");
+            populateSheetWithDataList(workbook, "RSK Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToRskTypeList(), GSecToRskType.class), ignoreProperties);
+            ignoreProperties = Arrays.asList("GSecToCmTypePk");
+            populateSheetWithDataList(workbook, "CM Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToCmTypeList(), GSecToCmType.class), ignoreProperties);
+
+
+            fileName = getReadableSetupFileName("Security Group", securityGroup.getSecurityGroup(), securityGroup.getSecurityDesc(), null, securityGroup.getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (securityGroupMigrationDTOList.size() > 1) {
+            fileName = getReadableSetupZipFileName("Security Group", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(securityGroupMigrationDTOList.size(), fileLocation, fileName, tracker);
     }
 }

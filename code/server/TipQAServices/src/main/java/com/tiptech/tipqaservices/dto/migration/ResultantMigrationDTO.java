@@ -154,6 +154,8 @@ public class ResultantMigrationDTO {
 
     private List<GApprGroupMigrationDTO> gApprGroupMigrationDTOList = new ArrayList<>();
 
+    private List<SecurityGroupMigrationDTO> securityGroupMigrationDTOList = new ArrayList<>();
+
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -817,5 +819,13 @@ public class ResultantMigrationDTO {
 
     public void setgApprGroupMigrationDTOList(List<GApprGroupMigrationDTO> gApprGroupMigrationDTOList) {
         this.gApprGroupMigrationDTOList = gApprGroupMigrationDTOList;
+    }
+
+    public List<SecurityGroupMigrationDTO> getSecurityGroupMigrationDTOList() {
+        return securityGroupMigrationDTOList;
+    }
+
+    public void setSecurityGroupMigrationDTOList(List<SecurityGroupMigrationDTO> securityGroupMigrationDTOList) {
+        this.securityGroupMigrationDTOList = securityGroupMigrationDTOList;
     }
 }

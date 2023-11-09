@@ -1519,21 +1519,30 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
+        List<String> securityGroupList = new ArrayList<>();
+        List<String> businessUnitList = new ArrayList<>();
+        securityGroupList.add(securityGroup);
+        businessUnitList.add(businessUnit);
+        return getSecGrpToLoginIdList(securityGroupList, businessUnitList);
+    }
+
+    public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(List<String> securityGroupList, List<String> businessUnitList) {
         List<SecGroupLoginRelDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
-        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID, ID.PHONE, ID.PHONE_EXTENSION, ID.EMAIL, (SELECT PERSONNEL_TITLE FROM AC_IDS_bum WHERE LOGINID = ID.LOGINID AND BUSINESS_UNIT = :businessUnit) AS PERSONNEL_TITLE \n"
+        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID, ID.PHONE, ID.PHONE_EXTENSION, ID.EMAIL, (SELECT PERSONNEL_TITLE FROM AC_IDS_bum WHERE LOGINID = ID.LOGINID AND BUSINESS_UNIT = AC.BUSINESS_UNIT) AS PERSONNEL_TITLE, \n"
+                + " AC.SECURITY_GROUP, AC.BUSINESS_UNIT \n"
                 + " FROM AC_ID_SECGRP_REL AC, AC_IDS ID, AC_IDS_BUM AB \n"
                 + " WHERE     (AC.LOGINID = ID.LOGINID) \n"
                 + " AND (ID.R_STATUS = 'A') \n"
                 + " AND (AC.LOGINID = AB.LOGINID) \n"
                 + " AND (AC.BUSINESS_UNIT = AB.BUSINESS_UNIT) \n"
-                + " AND (AC.SECURITY_GROUP = :securityGroup) \n"
-                + " AND (AC.BUSINESS_UNIT = :businessUnit) \n"
+                + " AND (AC.SECURITY_GROUP IN ( :securityGroup )) \n"
+                + " AND (AC.BUSINESS_UNIT IN ( :businessUnit )) \n"
                 + " ORDER BY ID.LOGINID ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("securityGroup", securityGroup);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("securityGroup", securityGroupList);
+        query.setParameterList("businessUnit", businessUnitList);
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             SecGroupLoginRelDTO dto = new SecGroupLoginRelDTO();
@@ -1547,6 +1556,8 @@ public class SecurityDAO extends BaseDAO {
             dto.setPhoneExtension((String) item[7]);
             dto.setEmail((String) item[8]);
             dto.setPersonnelTitle((String) item[9]);
+            dto.setSecurityGroup((String) item[10]);
+            dto.setBusinessUnit((String) item[11]);
             response.add(dto);
         }
         return response;
@@ -1778,5 +1789,39 @@ public class SecurityDAO extends BaseDAO {
 
         List<GSecToApprGrp> securityGroups = session.createQuery(criteria).getResultList();
         return securityGroups != null && securityGroups.size() > 0;
+    }
+
+//    public List<AcSecurityGroup> getSecurityGroups(List<String> securityGroups, List<String> businessUnitList) {
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+//        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroups));
+//        List<AcSecurityGroup> acSecurityGroups = queryList(AcSecurityGroup.class, conditions);
+//        return acSecurityGroups;
+//    }
+
+    public <T> List<T> getSecGrpRelList(List<String> securityGroupList, List<String> businessUnitList, Class<T> classType) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
+        return securityGroupRelObjList;
+    }
+
+    public List<AcItemMasterUiConfig> getMaxRevisionItemMasterUiConfigBySecurityGroups(List<String> securityGroupList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1064);
+        sql.append(" SELECT aimuc.* \n");
+        sql.append(" FROM AC_ITEM_MASTER_UI_CONFIG aimuc  \n");
+        sql.append(" WHERE UI_CONFIG_REV = ( SELECT MAX(UI_CONFIG_REV)\n");
+        sql.append(" FROM AC_ITEM_MASTER_UI_CONFIG aimuc2 \n");
+        sql.append(" WHERE aimuc2.SECURITY_GROUP = aimuc.SECURITY_GROUP)\n");
+        sql.append(" AND aimuc.SECURITY_GROUP IN (:securityGroups) ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("securityGroups", securityGroupList);
+        query.addEntity(AcItemMasterUiConfig.class);
+        List<AcItemMasterUiConfig> itemMasterUiConfigs = query.list();
+        return itemMasterUiConfigs;
     }
 }
