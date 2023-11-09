@@ -1693,6 +1693,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     attemptInitiation() {
         if(this.domain.currentSelectedRI.inspRequired === "T") {
+            this.domain.requireRiInspection = "T";
             this.openInitiationModal();
         } else {
             this.openInspectionNotRequiredWarningModal();
