@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/
 import { buildfailedOpCode, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -378,6 +378,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         // } else if (this.parentScope && !objectIsEmpty(this.userData.userParameters)) {
         //     this.parentScope.createIPInspect();
         // }
+    }
+
+    getIpStatus(){
+        let inspStatus = this.domain.inspectDetails?.ipRec?.inspStatus;
+        if(isNullOrUndefined(inspStatus)){
+            inspStatus = this.domain.ipSelectRow?.inspStatus;
+        }
+        return this.domain.ipStatus.get(inspStatus) ?? "";
     }
 
     getIpPwAdmin () {
