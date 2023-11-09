@@ -2906,6 +2906,7 @@ import { LocationWorkCenterRelListResponseDTO } from './dto/locationWorkCenterRe
 import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCenterRelSaveUpdateRequestDTO.model';
 import { FindFormWorkCenterRequestDTO } from './dto/findFormWorkCenterRequestDTO.model';
 import { FindFormFactoryCodeRequestDTO } from './dto/findFormFactoryCodeRequestDTO.model';
+import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4245,6 +4246,10 @@ export class AngularDataService {
 
     getPartNumberList(params: FindPartNumberRequestDTO) {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
+    }
+
+    getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('itemMaster/getPartNumberInfoList', params).pipe(map(response => response.body));
     }
 
     findCauseCodeList(params: FindFormCauseCodeRequestDTO) {
