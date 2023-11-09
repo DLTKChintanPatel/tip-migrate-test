@@ -163,6 +163,7 @@ public class IpType  extends DomainBase {
      private String reportFooterCommentsText;
      private String isHeaderTextRevised;
      private String isFooterTextRevised;
+    private String useLocationFactoryRel;
 
      //one to one field
     private IpTypeExt ipTypeExt;
@@ -1383,6 +1384,14 @@ public class IpType  extends DomainBase {
 
     public void setIsFooterTextRevised(String isFooterTextRevised) {
         this.isFooterTextRevised = isFooterTextRevised;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 
     public IpTypeExt getIpTypeExt() {
