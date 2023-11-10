@@ -1181,14 +1181,15 @@ public class GtReportsDAO {
         sql.append(" GT_MASTER.GT_STATUS_CODE, GT_MASTER.STATUS_CODE_LOGIN, GT_TOOL_USE.WORK_CENTER, \n");
         sql.append(" GT_STATUS.GT_STATUS_CODE, GT_STATUS.PREVENT_TOOLS_FROM_REPORT \n");
         //Order
-        sql.append(" Order By GT_MASTER.LOCATION, GT_MASTER.GTYPE, GT_MASTER.STOCK_ROOM, \n");
+        sql.append(" Order By \n");
         if("D".equals(req.getOrderBy())){
-           sql.append(" GT_MASTER.CAL_DUE_DATE, GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
+           sql.append(" GT_MASTER.CAL_DUE_DATE, GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN, \n");
         } else if ("A".equals(req.getOrderBy())){
-            sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN\n");
+            sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.STATUS_CODE_LOGIN, \n");
         } else if ("G".equals(req.getOrderBy())){
-            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM\n");
+            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM, \n");
         }
+        sql.append(" GT_MASTER.LOCATION, GT_MASTER.GTYPE, GT_MASTER.STOCK_ROOM \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

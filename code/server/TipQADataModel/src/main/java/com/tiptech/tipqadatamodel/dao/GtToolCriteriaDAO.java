@@ -61,10 +61,17 @@ public class GtToolCriteriaDAO extends BaseDAO{
         sql.append(" cal.CRIT_DESC, \n");
         sql.append(" cal.BLANK_INST_MTSN, \n");
         sql.append(" num.NUM_RESULT_SN, num.MEASURE, num.R_STATUS, num.PIECE, num.ATTRIBUTE, num.MEASUREMENT_TYPE, \n");
-        sql.append(" num.WHO_MODIFIED, num.DATE_MODIFIED, num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK, num.DISPLAY_NUMBER \n");
+        sql.append(" num.WHO_MODIFIED, num.DATE_MODIFIED, num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK, num.DISPLAY_NUMBER, \n");
+        sql.append(" crit.TOLERANCE_TYPE, \n");
+        sql.append(" spec.TOLERANCE_TYPE as SPEC_TOL_TYPE, \n");
+        sql.append(" cal.TARGET, \n");
+        sql.append(" cal.SPEC_MAX, \n");
+        sql.append(" cal.SPEC_MIN \n");
         sql.append(" FROM GT_CAL_RESULT cal \n");
         sql.append(" LEFT JOIN GT_NUM_RESULT num ON cal.CRIT_CODE = num.CRIT_CODE AND cal.BUSINESS_UNIT = num.BUSINESS_UNIT \n");
         sql.append("      AND cal.GTSN = num.GTSN and cal.CRIT_TYPE = num.CRIT_TYPE and cal.CRIT_SN = num.CRIT_SN AND num.R_STATUS = 'A' \n");
+        sql.append(" LEFT JOIN GT_COMM_CRIT crit ON cal.CRIT_SN = crit.CRIT_SN AND cal.BUSINESS_UNIT = crit.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN GT_CAL_CRITERIA spec ON cal.CRIT_SN = spec.CRIT_SN AND cal.BUSINESS_UNIT = spec.BUSINESS_UNIT \n");
         sql.append(" WHERE cal.GTSN = :gtsn \n");
         sql.append(" AND cal.BUSINESS_UNIT IN (:businessUnits) \n");
         sql.append(" ORDER BY cal.CRIT_CODE_ORDER ASC ");
