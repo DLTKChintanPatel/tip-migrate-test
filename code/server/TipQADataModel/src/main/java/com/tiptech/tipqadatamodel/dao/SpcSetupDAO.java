@@ -66,7 +66,7 @@ public class SpcSetupDAO extends BaseDAO {
         if(!isNull(spcsetupSn)) {
             predicates.add(builder.equal(wecoRoot.get("spcsetupSn"), spcsetupSn));
         }
-        wecoCriteria.orderBy(builder.desc(root.get("spcsetupSn")));
+        wecoCriteria.orderBy(builder.desc(wecoRoot.get("spcsetupSn")));
 
         wecoCriteria.select(wecoRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SpcWecoSetup> spcWecoSetups = session.createQuery(wecoCriteria).getResultList();
