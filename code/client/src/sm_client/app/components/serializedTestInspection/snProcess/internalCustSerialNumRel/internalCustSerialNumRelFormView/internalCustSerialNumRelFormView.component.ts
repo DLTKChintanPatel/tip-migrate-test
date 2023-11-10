@@ -56,6 +56,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     @ViewChild("auditTrailcommentsAttachment") internalCustRelAuditTrailAttachments: TipAttachmentBarComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
+    @ViewChild("AuditCommentsTextEditor") auditCommentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("TipAttachmentBarComponent") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('internalCustSnRelAuditModal', { static: false }) auditTrailElement: ElementRef;
 
@@ -117,6 +118,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
     ngAfterViewInit(): void {
         this.setCommentsTextEditor();
+        this.setAuditCommentsTextEditor();
         this.initAttachmentBars();
         this.domain.internalCustRelAttachmentBarComponent = this.internalCustRelAttachments;
         this.internalCustSnRelHistoryListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer,
@@ -416,6 +418,22 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             });
         };
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
+    }
+
+    setAuditCommentsTextEditor() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.commentChanged();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.auditCommentsTextEditor, editorConfig);
     }
 
 
