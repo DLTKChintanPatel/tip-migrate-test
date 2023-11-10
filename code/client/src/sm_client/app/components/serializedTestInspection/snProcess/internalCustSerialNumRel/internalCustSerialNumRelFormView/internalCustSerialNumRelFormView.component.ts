@@ -114,7 +114,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
         this.initAttachmentBars();
         this.internalCustSerialNumRelViewOnly = this.isInternalCustSerialNumRelViewOnly();
-        this.loadCommentData();
     }
     ngAfterViewInit(): void {
         this.setCommentsTextEditor();
@@ -122,6 +121,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         this.domain.internalCustRelAttachmentBarComponent = this.internalCustRelAttachments;
         this.internalCustSnRelHistoryListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer,
             this.historyListGenericName, this.dataGrid.getGridInstance());
+        this.loadCommentData();
     }
 
 
