@@ -541,7 +541,7 @@
                                                                     <i class="glyphicon glyphicon-plus noMargin"></i>
                                                                 </button>
                                                                 <!-- !openDeleteConfirmModal() not found, didn't get error either! -->
-                                                                <button id='dataSegmentDetailButton7' class="btn" title="Delete" (click)="openDeleteConfirmModal()" [disabled]="domain.buttonDisableState.delete || domain.viewOnly || screenIsViewOnly">
+                                                                <button id='dataSegmentDetailButton7' class="btn" title="Delete" (click)="openDeleteConfirmModal()" [disabled]=" domain.viewOnly || screenIsViewOnly">
                                                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                                                 </button>
                                                             </div>
