@@ -16,6 +16,7 @@ import {
     ZoomElementDataType
 } from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
+// import Delta from 'quill-delta'
 
 @Component({
 	selector: 'ca-process-report-type-introduction',
@@ -87,6 +88,18 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
                     this.introTextEdit();
                 }
             });
+            quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
+                delta.ops = delta.ops.map(op => {
+                    if (op.attributes !== undefined && op.attributes !== null) {
+                        op.attributes.font = 'Unifont';
+                    }
+                    return {
+                        attributes: op.attributes,
+                        insert: op.insert
+                    }
+                })
+                return delta;
+            })  
         };
         setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
     }
@@ -101,7 +114,31 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
                 if (source == 'user') {
                     this.pageHeaderTextEdit();
                 }
-            });
+            }); 
+            // quillInstane.clipboard.addMatcher(Node.TEXT_NODE, function(node, delta) {
+            //     delta.ops = delta.ops.map(op => {  
+            //         if(op.attributes !== undefined && op.attributes !== null) {
+            //             op.attributes.font = 'Unifont';
+            //         }
+            //         return {
+            //             attributes: op.attributes,
+            //             insert: op.insert
+            //         } 
+            //     })  
+            //     return delta
+            //   });
+            quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => {  
+                delta.ops = delta.ops.map(op => {  
+                    if(op.attributes !== undefined && op.attributes !== null) {
+                        op.attributes.font = 'Unifont';
+                    }
+                    return {
+                        attributes: op.attributes,
+                        insert: op.insert
+                    } 
+                })  
+                return delta  
+            })  
         };
         setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
     }

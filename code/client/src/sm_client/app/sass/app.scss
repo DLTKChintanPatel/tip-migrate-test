@@ -4332,6 +4332,11 @@ input[type=checkbox], input[type=radio] {
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Unifont';
+  src: url('../../fonts/unifont-15.1.01.otf') format('opentype');
+}
+
 //.form-group {
 //  position: relative;
 //  display: flex;
@@ -4850,6 +4855,10 @@ div.camera-modal > div.modal-dialog {
 
 .dx-htmleditor {
   overflow : auto
+}
+
+.dx-htmleditor-content {  
+  font-family: Unifont;  
 }
 
 .customElementInputBox {

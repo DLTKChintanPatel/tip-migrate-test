@@ -20,10 +20,11 @@ export function getDefaultHtmlEditorConfig() {
                 {
                     "name":           "size",
                     "acceptedValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
-                /* {
-                    "name":           "font",
-                    "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
-                }, */
+                // {
+                //      "name":           "font",
+                //      // "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                //      "acceptedValues": ["Unifont", "Arial", "Calibri", "Simsun", "Malgun Gothic", "MingLiU" ]
+                // }, 
                 "separator",
                 "bold",
                 "italic",
@@ -64,7 +65,8 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
             component.instance.option(key, editorConfig[key]);
         }
     }
-    component.instance.format("toolbar.font", "'Liberation Sans', Arial");
+    // component.instance.format("toolbar.font", "'Liberation Sans', Arial");
+    component.instance.format("toolbar.font", "Unifont");
     component.instance.repaint();
 }
 
