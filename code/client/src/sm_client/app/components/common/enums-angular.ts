@@ -2779,6 +2779,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // Mass Process and Mass Reverse Validation Report Grid
   MASS_VALIDATION_REPORT_GRID_CONTAINER = "massValidationReportGridContainer",
+
+  //TCM -> Transaction IN -> Split Record
+  TCM_SPLIT_RECORD_LIST_GRID_CONTAINER = 'tcmSplitRecordListGridContainer',
     
 }
 
