@@ -148,16 +148,17 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6 form-inline">
-                                    <label class="formText">{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label><br>
+                                    <label class="formText">{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
+                                    <br>
                                     <tip-date-field
                                         [(value)]="dateOfInvManRecShi"
                                         type="datetime"
                                         showMessageInModal="true"
                                         [cssClassMap]="{'form-control': true}">
                                     </tip-date-field>
-                                    <button id='inventoryMasterListButton2' class="btn" attr.title="'Refresh'"
+                                    <button id='inventoryMasterListButton2' class="btn btn-default" attr.title="{{vari[0].REFRESH}}"
                                             [disabled]="dateOfInvManRecShi == null" (click)="confirmShelfLifeExpirationRecalculation()">
-                                        <i class="fa fa-history"></i>
+                                        <i class="fa fa-refresh"></i>
                                     </button>
                                 </div>
                             </fieldset>
@@ -184,16 +185,18 @@
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows">
                                 <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
-                                <input id="inventoryMasterList7" type="text" validate-number class="form-control" (keypress)="onKeyPress($event)"
-                                    [disabled]="remainingContainerQtyUpdate || statusUpdateOnly" [(ngModel)]="newRemainingContainerQty" style="width:80%">
+                                <input id="inventoryMasterList7" type="text" class="form-control" style="width:80%" 
+                                    validate-number min="0" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" 
+                                    [(ngModel)]="newRemainingContainerQty" [disabled]="remainingContainerQtyUpdate || statusUpdateOnly">
                             </div>
                             <div class="row margin-btn-rows">
                                 <fieldset class="scheduler-border">
                                     <div class ="row">
                                         <div class = "col-md-6">
                                             <label class="formText">{{vari[0].REMAINING_CONTAINER_QTY_UPDATE}}</label>
-                                            <input id='inventoryMasterList8' type="text" validate-number class="form-control" (keypress)="onKeyPress($event)"
-                                                [(ngModel)]="remainingContainerQtyUpdate" [disabled]="newRemainingContainerQty || statusUpdateOnly" style="width:80%">
+                                            <input id='inventoryMasterList8' type="text" class="form-control" style="width:80%" 
+                                            validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" 
+                                                [(ngModel)]="remainingContainerQtyUpdate" [disabled]="newRemainingContainerQty || statusUpdateOnly">
                                         </div>
                                         <div class ="col-md-6">
                                             <label>{{vari[0].INCREASE}}</label>
