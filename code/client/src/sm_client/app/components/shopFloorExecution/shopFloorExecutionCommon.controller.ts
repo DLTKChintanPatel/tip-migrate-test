@@ -111,6 +111,7 @@ import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilld
 import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
 import { TCMAllocationStatusReasonCode } from "../../common/dataservice/domain/tcmAllocationStatusReasonCode.model";
+import { isNull } from "@uirouter/core";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -7706,7 +7707,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    saveSessionVars(): void {
+    saveSessionVars(data?: any): void {
         let QEChoice = this.domain.QEChoice == "NO_COND" ? "WO" : this.domain.QEChoice;
         let queryType = this.domain.getQueryType();
         let userPref = {
@@ -7725,7 +7726,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.showWarningMessageOk(result.message);
             }
         });
+        if(!isNullOrUndefined(data)) {
+            this.domain.showDataCapture = data.groupOp === "T";
+        }
     }
+
 
     validateLessSerialNumerOnWorkOrder(numberOfAssignedSerials = lodash.size(this.domain.workOrderSerialNumbers),
     workOrderQty = lodash.get(this, "domain.selectedWorkOrderData.orderQty", 0)): boolean {
