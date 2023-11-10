@@ -151,7 +151,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_WORK_ORDERS.ORDER_QTY, \n");
         sql.append("    TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER, \n");
         sql.append("    RI_RECORD.LOT_QTY, \n");
-        sql.append("    TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE \n");
+        sql.append("    TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE, \n");
+        sql.append("    TCM_INVENTORY.REMAINING_CONTAINER_QTY \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -342,6 +343,7 @@ public class TcmInventoryDAO extends BaseDAO{
             }
             inventory.setReceiverQuantity((BigDecimal) item[67]);
             inventory.setShelfLifeCalcDateType((String) item[68]);
+            inventory.setRemainingContainerQty(((BigDecimal) item[69]));
             results.add(inventory);
         }
 
