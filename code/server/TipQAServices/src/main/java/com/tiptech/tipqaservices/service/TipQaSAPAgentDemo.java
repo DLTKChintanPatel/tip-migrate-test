@@ -8,7 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import java.net.InetAddress;
 import static java.util.Objects.isNull;
-import javax.xml.ws.Endpoint;
+import jakarta.xml.ws.Endpoint;
 import org.springframework.test.util.TestSocketUtils;
 
 /**

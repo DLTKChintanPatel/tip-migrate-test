@@ -1,8 +1,7 @@
 // LINT_TAG C3ECBB7DDAD70128783094C38DD57B4E4DF2560E667C203322A180669740126
 package com.tiptech.tipqaservices.service;
 
-import org.apache.hc.client5.http.classic.HttpClient;
-import org.apache.http.impl.client.HttpClientBuilder;
+import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -22,7 +21,7 @@ public class InterfaceRestService {
 
     public InterfaceRestService() {
         HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory(
-                (HttpClient) HttpClientBuilder.create().build());
+                 HttpClientBuilder.create().build());
         restTemplate = new RestTemplate(clientHttpRequestFactory);
         httpHeaders = new HttpHeaders();
         httpHeaders.add("Content-Type", MediaType.APPLICATION_JSON);
