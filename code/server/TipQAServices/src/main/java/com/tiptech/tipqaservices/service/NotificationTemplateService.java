@@ -1581,7 +1581,7 @@ public class NotificationTemplateService {
                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                 Map<String, String> emailByLogin, Map<String, String> nameByLogin, CaTaskPlan caTaskPlan) throws SQLException {
         logger.debug(nameByLogin);
-        processInactiveLoginsForShowingLog("CA", primaryLogins, true, escalation);
+        processInactiveLoginsForShowingLog("CA", primaryLogins, true, escalation, caRecord.getBusinessUnit());
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
             String formattedWhoResp = "";
@@ -1604,7 +1604,7 @@ public class NotificationTemplateService {
 
             populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp, caTaskPlan);
 
-            processInactiveLoginsForShowingLog("CA", ccLogins, false, escalation);
+            processInactiveLoginsForShowingLog("CA", ccLogins, false, escalation, caRecord.getBusinessUnit());
 
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -2223,7 +2223,7 @@ public class NotificationTemplateService {
             GApprGroups gApprGroups = new GApprGroups();
             if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("CA", gApprGroups, escalation);
+                showErrorLogForInactiveApprovalGroups("CA", gApprGroups, escalation, caRecord.getBusinessUnit());
             } else {
                 response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, caTaskPlan, false, false);
             }
@@ -5916,10 +5916,10 @@ public class NotificationTemplateService {
         return false;
     }
 
-    private void processInactiveLoginsForShowingLog(String moduleName, Set<String> logins, Boolean isForPrimaryLogins, Boolean escalation) {
+    private void processInactiveLoginsForShowingLog(String moduleName, Set<String> logins, Boolean isForPrimaryLogins, Boolean escalation, String businessUnit) {
         Set<String> inactiveLogins = new HashSet<>();
         removeInactiveLoginsFromLogins(logins, inactiveLogins);
-        showErrorLogForInactiveLogins(moduleName, inactiveLogins, isForPrimaryLogins, escalation);
+        showErrorLogForInactiveLogins(moduleName, inactiveLogins, isForPrimaryLogins, escalation, businessUnit);
     }
 
     private void removeInactiveLoginsFromLogins(Set<String> logins, Set<String> inactiveLogins) {
@@ -5936,19 +5936,19 @@ public class NotificationTemplateService {
         return "I".equals(acIds.getRStatus());
     }
 
-    private void showErrorLogForInactiveLogins(String moduleName, Set<String> inactiveLogins, boolean isForPrimaryLogins, boolean escalation) {
+    private void showErrorLogForInactiveLogins(String moduleName, Set<String> inactiveLogins, boolean isForPrimaryLogins, boolean escalation, String businessUnit) {
         for (String inactiveLogin : inactiveLogins) {
             AcIds acIds = businessUnitDAO.getAcIds(inactiveLogin);
             if(acIds!=null) {
                 String messageText = isForPrimaryLogins ? getErrorMessageTextForInactivePrimaryLogins(acIds) : getErrorMessageForInactiveCcLogins(acIds);
-                generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E");
+                generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit);
             }
         }
     }
 
-    private void showErrorLogForInactiveApprovalGroups(String moduleName, GApprGroups gApprGroups, boolean escalation) {
+    private void showErrorLogForInactiveApprovalGroups(String moduleName, GApprGroups gApprGroups, boolean escalation, String businessUnit) {
         String messageText = getErrorMessageForInactiveApprovalGroup(gApprGroups);
-        generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E");
+        generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit);
     }
 
     private String getErrorMessageTextForInactivePrimaryLogins(AcIds acIds) {
@@ -5969,7 +5969,7 @@ public class NotificationTemplateService {
         return "Primary Email Recipient "+ gApprGroups.getApprovalGroup()+ " is an inactive Approval Group. Email not sent.";
     }
 
-    private void generateEventViewerRecordForInactiveUsers(String moduleName, String messageText, boolean escalation, String recordStatus) {
+    private void generateEventViewerRecordForInactiveUsers(String moduleName, String messageText, boolean escalation, String recordStatus, String businessUnit) {
         Date today = dateUtils.getCurrentUTCDate();
         GEmailMsgWeb emailMsg = new GEmailMsgWeb();
         String messageType = escalation ? "ESC" + moduleName : moduleName;
@@ -5977,6 +5977,7 @@ public class NotificationTemplateService {
         emailMsg.setMessageText(messageText);
         emailMsg.setrStatus(recordStatus);
         emailMsg.setEnteredDate(today);
+        emailMsg.setBusinessUnit(businessUnit);
         emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
     }
 }
