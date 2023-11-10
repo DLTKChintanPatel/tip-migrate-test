@@ -191,6 +191,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         return (this.domain.getApqRecord() && [ 'NEW', 'WP' ].includes(this.domain.getApqRecord().apqStatus));
     }
 
+    isTaskPlanningDisable() {
+        let rowStatus = this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'NEW';
+        if(rowStatus === undefined || rowStatus === null) {
+            return true;
+        }
+        return rowStatus;
+    }
+
     isApqStatusWp() {
         return (this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'WP');
     }
