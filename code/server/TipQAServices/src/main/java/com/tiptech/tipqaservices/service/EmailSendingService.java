@@ -14,15 +14,17 @@ import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.activation.DataHandler;
-import javax.mail.Message;
-import javax.mail.Multipart;
-import javax.mail.SendFailedException;
-import javax.mail.Transport;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeBodyPart;
-import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeMultipart;
+import jakarta.activation.DataHandler;
+import jakarta.activation.DataSource;
+
+import jakarta.mail.Message;
+import jakarta.mail.Multipart;
+import jakarta.mail.SendFailedException;
+import jakarta.mail.Transport;
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeBodyPart;
+import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.internet.MimeMultipart;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.Date;
@@ -47,7 +49,7 @@ public class EmailSendingService implements Callable<Boolean> {
     
     private SendEmailInfoDTO emailInfoDto;
     private Session hibernateSession;
-    private javax.mail.Session emailSession;
+    private jakarta.mail.Session emailSession;
     
     public EmailSendingService() {
         
@@ -72,7 +74,7 @@ public class EmailSendingService implements Callable<Boolean> {
     }
     
     //Pass already created email session
-    public EmailSendingService(SendEmailInfoDTO emailInfoDto, javax.mail.Session emailSession,
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, jakarta.mail.Session emailSession,
                                NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;
@@ -156,7 +158,7 @@ public class EmailSendingService implements Callable<Boolean> {
         }
     }
 
-    public Boolean sendEmailAndInsertLogEmail(javax.mail.Session emailSession, Session session, GEmailMsgWeb emailMsg, Date today,
+    public Boolean sendEmailAndInsertLogEmail(jakarta.mail.Session emailSession, Session session, GEmailMsgWeb emailMsg, Date today,
                                               String errorMsgHeader, String successMessage,
                                               TEmailOptions emailOptions, boolean isHtmlContent, boolean updateEmailMsg) {
         Boolean response = false;
@@ -249,7 +251,7 @@ public class EmailSendingService implements Callable<Boolean> {
         }
     }
     
-    public void sendEmail(javax.mail.Session emailSession, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String body,
+    public void sendEmail(jakarta.mail.Session emailSession, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String body,
                           boolean isHtmlContent) throws Exception {
         try {
 
@@ -280,7 +282,7 @@ public class EmailSendingService implements Callable<Boolean> {
         }
     }
 
-    public boolean sendIntefaceReportMail(javax.mail.Session emailSession, byte[] bytearray, String title,
+    public boolean sendIntefaceReportMail(jakarta.mail.Session emailSession, byte[] bytearray, String title,
                                           String emailRecipients, String ccRecipients,
                                           TEmailOptions emailOptions, String bodyText, String subject,
                                           String fromEmail) throws Exception {
@@ -288,7 +290,7 @@ public class EmailSendingService implements Callable<Boolean> {
                 emailOptions, bodyText, subject, fromEmail, fromEmail, false);
     }
 
-    public boolean sendServerLogEmail(javax.mail.Session emailSession, byte[] bytearray, String title,
+    public boolean sendServerLogEmail(jakarta.mail.Session emailSession, byte[] bytearray, String title,
                                           String emailRecipients, String ccRecipients,
                                           TEmailOptions emailOptions, String bodyText, String subject,
                                           String fromEmail, String userName) throws Exception {
@@ -296,7 +298,7 @@ public class EmailSendingService implements Callable<Boolean> {
                 emailOptions, bodyText, subject, fromEmail, userName, true);
     }
 
-    public boolean sendEmailWithAttachment(javax.mail.Session emailSession, byte[] bytearray, String title,
+    public boolean sendEmailWithAttachment(jakarta.mail.Session emailSession, byte[] bytearray, String title,
                                            String emailRecipients, String ccRecipients,
                                            TEmailOptions emailOptions, String bodyText, String subject,
                                            String fromEmail, String userName, boolean isHtmlContent) throws Exception {
@@ -355,7 +357,7 @@ public class EmailSendingService implements Callable<Boolean> {
         return multipart;
     }
     
-    public MimeMessage createBasicMimeMessageWithoutContentAndRecipient(javax.mail.Session emailSession, String fromEmail, String username, String subject) throws Exception {
+    public MimeMessage createBasicMimeMessageWithoutContentAndRecipient(jakarta.mail.Session emailSession, String fromEmail, String username, String subject) throws Exception {
         MimeMessage msg = new MimeMessage(emailSession);
         msg.addHeader("format", "flowed");
         fromEmail = notificationService.getUpdatedFromEmail(fromEmail);

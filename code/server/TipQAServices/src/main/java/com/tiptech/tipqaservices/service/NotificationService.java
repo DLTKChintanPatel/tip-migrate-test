@@ -55,12 +55,12 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.PostConstruct;
-import javax.mail.AuthenticationFailedException;
-import javax.mail.Authenticator;
-import javax.mail.MessagingException;
-import javax.mail.PasswordAuthentication;
-import javax.mail.Session;
-import javax.mail.Transport;
+import jakarta.mail.AuthenticationFailedException;
+import jakarta.mail.Authenticator;
+import jakarta.mail.MessagingException;
+import jakarta.mail.PasswordAuthentication;
+import jakarta.mail.Session;
+import jakarta.mail.Transport;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.sql.SQLException;
@@ -401,7 +401,7 @@ public class NotificationService {
     }
     
     /** 
-     * @param session javax.mail.Session, if null will load the default configuration
+     * @param session jakarta.mail.Session, if null will load the default configuration
      * @param fromEmail alias for from email
      * @param userName SMTP user name
      * @param toEmail the email recipients email address
