@@ -87,6 +87,7 @@ import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -103,6 +104,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -1813,9 +1815,15 @@ public class DashboardService {
         try {
             tx = session.beginTransaction();
             NativeQuery query = session.createNativeQuery(request.getQuerySQL());
-            int queryResult = (int)query.uniqueResult();
-            tx.commit();
-            response.setQueryResult(queryResult);
+            if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
+                BigDecimal queryResult = (BigDecimal)query.uniqueResult();
+                tx.commit();
+                response.setQueryResult(queryResult.intValue());
+            } else {
+                int queryResult = (int)query.uniqueResult();
+                tx.commit();
+                response.setQueryResult(queryResult);
+            }
         }catch(NonUniqueResultException e){
             response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
         }
