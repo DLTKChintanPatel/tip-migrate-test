@@ -102,6 +102,7 @@ public class DmType  extends DomainBase {
      private Integer escOverdueRelViewNoti;
      private Integer escNotifyRelViewNoti;
      private String defaultDocPath;
+    private String useLocationFactoryRel;
 
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
@@ -860,6 +861,14 @@ public class DmType  extends DomainBase {
 
     public void setDefaultDocPath(String defaultDocPath) {
         this.defaultDocPath = defaultDocPath;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 
     public DmTypeExt getDmTypeExt() {
