@@ -516,19 +516,19 @@
                                                             <input type="text" id="invItemNumberMaterialAllocation" class="form-control" width = "700px" maxlength="60"
                                                             name="invItemNumberMaterialAllocation" autocomplete="off" capitalize="true"
                                                             [(ngModel)]="submitData.invItemNumber"
-                                                            [disabled]="domain.viewOnly || screenIsViewOnly"
+                                                            disabled
                                                             (keydown)="keypressOnInvItemNumber($event)" >
-                                                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                                                            <span class="form-control-feedback" style="pointer-events: none;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                             *ngIf="!domain.viewOnly && !screenIsViewOnly"
                                                             (click)="!domain.viewOnly || openInventoryItemNumberFindForm()" >
                                                                 <i class="fa fa-ellipsis-v"></i>
                                                             </span>
-                                                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                                                            <span class="form-control-feedback" style="pointer-events: none;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
                                                             *ngIf="!domain.viewOnly && !screenIsViewOnly"
                                                             (click)="!domain.viewOnly || clearInventoryItemNumber()" >
                                                                 <i class="fa fa-eraser"></i>
                                                             </span>
-                                                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                                                            <span class="form-control-feedback" style="pointer-events: none;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                                                             *ngIf="!domain.viewOnly && !screenIsViewOnly"
                                                             (click)="!domain.viewOnly || getInvItemNumberGridDataList()" >
                                                                 <i class="fa fa-refresh"></i>
@@ -537,11 +537,11 @@
 
                                                         <div class="col-md-3">
                                                             <div class="pull-right">
-                                                                <button id='dataSegmentDetailButton6' class="btn" title="New" (click)="addNew()" [disabled]="domain.viewOnly || screenIsViewOnly">
+                                                                <button id='dataSegmentDetailButton6' class="btn" title="New" (click)="addNew()" disabled>
                                                                     <i class="glyphicon glyphicon-plus noMargin"></i>
                                                                 </button>
                                                                 <!-- !openDeleteConfirmModal() not found, didn't get error either! -->
-                                                                <button id='dataSegmentDetailButton7' class="btn" title="Delete" (click)="openDeleteConfirmModal()" [disabled]=" domain.viewOnly || screenIsViewOnly">
+                                                                <button id='dataSegmentDetailButton7' class="btn" title="Delete" (click)="openDeleteConfirmModal()" disabled>
                                                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                                                 </button>
                                                             </div>

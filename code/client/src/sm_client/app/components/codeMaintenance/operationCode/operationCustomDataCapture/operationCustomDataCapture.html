@@ -155,25 +155,26 @@
                                                 capitalize = "true"
                                                 width = "700px"
                                                 maxlength="15"
+                                                disabled
                                                 class="form-control"
                                                 (keydown)="keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                                             <span
                                                 (click)="openInventoryItemNumberFindForm()" 
-                                                style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                                                style="pointer-events: none;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                 class="form-control-feedback">
                                                 <i class="fa fa-ellipsis-v">
                                                 </i>
                                             </span>
                                             <span
                                                 (click)="clearInventoryItemNumber()"
-                                                style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                                                style="pointer-events: none;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
                                                 class="form-control-feedback">
                                                 <i class="fa fa-eraser">
                                                 </i>
                                             </span>
                                             <span
                                                 (click)="getInvItemNumberGridDataList()"
-                                                style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                                                style="pointer-events: none;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                                                 class="form-control-feedback">
                                                 <i class="fa fa-refresh">
                                                 </i>
@@ -182,11 +183,11 @@
                                         
                                         <div class="col-md-3">
                                             <div class="pull-right">
-                                                <button id='operationCustomDataCaptureButton9' class="btn" title="New" (click)="addNew()" [disabled]="screenIsViewOnly"><i 
+                                                <button id='operationCustomDataCaptureButton9' class="btn" title="New" (click)="addNew()" disabled><i 
                                                     class="glyphicon glyphicon-plus noMargin"></i>
                                                 </button>
                                                 <button id='operationCustomDataCaptureButton10' class="btn" title="Delete" (click)="openDeleteConfirmModal()"
-                                                        [disabled]="screenIsViewOnly"><i
+                                                        disabled><i
                                                         class="glyphicon glyphicon-minus noMargin"></i>
                                                 </button>
                                             </div>
