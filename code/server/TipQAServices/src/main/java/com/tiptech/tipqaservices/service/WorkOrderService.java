@@ -453,6 +453,23 @@ public class WorkOrderService {
         return stepsThatWereChangedInApprovedChangeEvent;
     }
 
+    public boolean specificInstructionHasDataSegment(String operation, List<String> businessUnitList) throws SQLException {
+        SFEInstructionDataRequestDTO specificInstruction = new SFEInstructionDataRequestDTO();
+        specificInstruction.setOperationCode(operation);
+        specificInstruction.setrStatus("A");
+        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
+        boolean specInstHasDataSegment = false;
+        for(SnSpecInstructions snSpecInstruction: specificInstructions.getSpecificInstructionList()) {
+            CustomElementGetRequestDTO customElementGetRequestDTO =
+                    new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(), snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS","specificInstructions" );
+            CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
+            if(customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
+                specInstHasDataSegment = true;
+            }
+        }
+        return specInstHasDataSegment;
+    }
+
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) throws Exception {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -462,13 +479,9 @@ public class WorkOrderService {
         logger.debug("TWJ-8149: Started Fetching Operation List.");
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
         for(WorkOrderOperationsResponseDTO opStep: resultList) {
-            List<Long> operationPkList = new ArrayList<>();
-            operationPkList.add(opStep.getGOperationPk());
-            List<GUiCustomRecords> dataSegmentList = customElementDao.getCustomRecordsByList(operationPkList, "SN");
-            SFEInstructionDataRequestDTO specificInstruction = new SFEInstructionDataRequestDTO();
-            specificInstruction.setOperationCode(opStep.getOperationCode());
-            SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
-            if(dataSegmentList.size() > 0 || specificInstructions.getSpecificInstructionList().size() > 0) {
+            GOperation operationData = operationDAO.getOperationByPk(opStep.getGOperationPk());
+            GUiCustomRecords gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationData.getGOperationPk(), operationData.getRevision(), "SN");
+            if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getOperationCode(),businessUnitList )) {
                 opStep.setDataCapture("T");
             } else {
                 opStep.setDataCapture("F");
