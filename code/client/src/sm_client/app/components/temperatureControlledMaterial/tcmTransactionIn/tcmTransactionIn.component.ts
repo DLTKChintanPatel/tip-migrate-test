@@ -159,6 +159,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     ngOnInit(): void {
+        super.onInit();
         this.visibleItems = [];
         this.tcmSetup = {};
         if (!this.vari) {
