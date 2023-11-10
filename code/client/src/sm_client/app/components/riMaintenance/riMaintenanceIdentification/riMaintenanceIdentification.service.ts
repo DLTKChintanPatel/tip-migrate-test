@@ -11,6 +11,7 @@ import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice
 import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 @Injectable({
     providedIn: 'root',
   })
@@ -35,6 +36,10 @@ export class ReceivingInspectionIdentificationService {
 
     getProjectList(params: FindFormProjectListRequestDTO) {
         return this.angularDataService.getProjectList(params).pipe(map(response => response.body));
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang:  Map<string, string>) {

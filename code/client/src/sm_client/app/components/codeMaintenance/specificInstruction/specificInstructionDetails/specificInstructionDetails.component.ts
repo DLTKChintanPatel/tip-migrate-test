@@ -2426,9 +2426,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     setFocusAtCursorPosition() {
-        $('#summernote').summernote('editor.saveRange');
-        $('#summernote').summernote('editor.restoreRange');
-        $('#summernote').summernote('editor.focus');
+        // $('#summernote').summernote('editor.saveRange');
+        // $('#summernote').summernote('editor.restoreRange');
+        // $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {

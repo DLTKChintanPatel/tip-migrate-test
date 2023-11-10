@@ -10,6 +10,7 @@ import { DMDocumentQueryRequestDTO } from "src/sm_client/app/common/dataservice/
 import { DocumentFamilyViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
@@ -75,5 +76,9 @@ export class DmParentDocumentService {
     
     validateAssignToData(request: NcBaseDTO, hideLoadPanel: boolean) {
         return this.angularDataService.validateAssignToData(request, hideLoadPanel);
+    }
+
+    getLocationFactoryRelList(request: LocationCodeListRequestDTO) {
+        return this.angularDataService.getLocationFactoryRelList(request).pipe(map(result => result.body));
     }
 }

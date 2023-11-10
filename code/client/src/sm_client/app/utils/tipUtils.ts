@@ -1,3 +1,4 @@
+import dxDataGrid from "devextreme/ui/data_grid";
 import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
 import {isNullOrEmpty} from "./objectUtils";
 
@@ -168,3 +169,9 @@ export function getCircularReplacer() {
       return value;
     };
 };
+
+export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
+    const state = dataGrid.state();
+    delete state.selectedRowKeys;
+    setter(dataGrid.state());
+}

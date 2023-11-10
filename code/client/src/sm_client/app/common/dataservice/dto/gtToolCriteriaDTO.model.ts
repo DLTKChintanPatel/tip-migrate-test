@@ -60,4 +60,5 @@ export interface gtToolCriteriaDTO extends BaseDTO {
     sampleSize?: number;
     numberRowsPerPiece?: number;
     attachmentGrpTemplate?: number;
+    toleranceType?: string;
 }

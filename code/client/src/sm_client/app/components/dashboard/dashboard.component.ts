@@ -516,7 +516,7 @@ export class DashboardComponent
         columns.forEach((column) => {
             let fieldName = column.dataField;
             if (fieldName == "loginid" || fieldName == "name" 
-                || fieldName == "approvalGroup" || fieldName =="businessUnit") {
+                || fieldName == "approvalGroup" || fieldName =="businessUnit" || fieldName == "groupName") {
                 newColumnList.push(column);
             } else {
                 if (isNullOrUndefined(this.mappingValue.get(fieldName))) {
@@ -1743,7 +1743,8 @@ export class DashboardComponent
     }
 
     showDataForCurrentSupervisor() {
-        this.reqLoginId = this.currentSelectedActionCountGridRow.loginid;
+        this.reqLoginId = (this.currentSelectedActionCountGridRow && this.currentSelectedActionCountGridRow.loginid != null)? 
+                            this.currentSelectedActionCountGridRow.loginid : this.userData.loginId;
         this.viewSupervised = true;
         this.refreshGridsForUser();
     }

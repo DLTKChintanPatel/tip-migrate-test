@@ -25,7 +25,7 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -47,6 +47,9 @@ import { RITraceability } from '../receivingInspectionModals/RITraceability/RITr
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
+import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
@@ -1137,7 +1140,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             {
                 "id":                      "unitOfMeasure",
                 "elementType":             "input",
-                "displayLabelID":          "UNIT_OF_MEASURE",
+                "displayLabelID":          "INVENTORY_UOM",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
@@ -1152,6 +1155,25 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "UNIT_OF_MEASURE"
+            },
+            {
+                "id":                      "purchaseUom",
+                "elementType":             "input",
+                "displayLabelID":          "PURCHASE_UOM",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               255,
+                "bindValue":               "purchasingUom",
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PURCHASE_UOM"
             },
             {
                 "id":                      "stepOrder",
@@ -1601,6 +1623,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isValidationIconVisible":  true,
                 "isAppliesToSiIconVisible": true,
                 "ngClickEvent":             this.openFactoryFindForm.bind(this),
+                "ngBlurEvent":              this.locationCodeOrFactoryCodeChanged.bind(this),
                 "helpdoc_key":              "FACTORY_CODE"
             },
             {
@@ -1643,6 +1666,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isValidationIconVisible":  true,
                 "isAppliesToSiIconVisible": true,
                 "ngClickEvent":             this.openLocationFindForm.bind(this),
+                "ngBlurEvent":              this.locationCodeOrFactoryCodeChanged.bind(this),
                 "helpdoc_key":              "LOCATION_CODE"
             },
             {
@@ -2172,19 +2196,20 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     openFactoryFindForm() {
         this.findFormLoaded.tipfactoryfindform = true;
+        let useLocatioToFactoryRel: boolean = this.domain.riSetup.useLocationFactoryRel == 'T'
         this.factoryFindForm.loadComponent().then(element=>{
-            element.showFindForm();
+            element.showFindForm("RI", false, useLocatioToFactoryRel ? this.domain.modifiedRiIdentRec.riRecord.location : null);
         });
     }
     factoryFindFormGridClickOK(rowData: FactoryFindFormEvent) {
         this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
-        this.valueChanged();
+        this.locationCodeOrFactoryCodeChanged();
     }
 
     openProgramFindForm() {
         this.findFormLoaded.tipprogramfindform = true;
         let params = {};
-        let riRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+        let riRecord: RiRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
 
         if (!isNullOrEmpty(riRecord)) {
             params = {
@@ -2221,6 +2246,35 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
     locationFindFormGridClickOK(rowData: LocationFindFormEvent) {
         this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
+        this.locationCodeOrFactoryCodeChanged();
+    }
+
+    locationCodeOrFactoryCodeChanged(){
+        let self = this;
+        if(self.domain.riSetup?.useLocationFactoryRel=='T'){
+            if(!isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.factoryCode) && !isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.location)){
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     self.domain.modifiedRiIdentRec.riRecord.location,
+                    appliesToRi:    'T',
+                    businessUnit:   self.userData.businessUnit,
+                    queryLbu:       false,
+                }
+                self.receivingInspectionIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = self.getVariMessage(data.message);
+                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.modifiedRiIdentRec.riRecord.factoryCode);
+                        if(!isMatchFound){
+                            self.domain.modifiedRiIdentRec.riRecord.factoryCode = "";
+                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            }
+        }
         this.valueChanged();
     }
 

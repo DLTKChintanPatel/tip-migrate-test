@@ -6,6 +6,7 @@ import { DmActionHistory } from "./dmActionHistory.component";
 import { dmActionHistoryState } from "./dmActionHistory.state";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -13,6 +14,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
       GridModule,
       TipAttachmentBarModule,
       DxHtmlEditorModule,
+      TipInfoDrilldownModule,
       UIRouterModule.forChild({
         states: [
           dmActionHistoryState
@@ -20,5 +22,8 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
       }),
     ],
     declarations: [ DmActionHistory ],
+    exports: [
+      DmActionHistory
+    ]
   })
 export class DmActionHistoryModule { }

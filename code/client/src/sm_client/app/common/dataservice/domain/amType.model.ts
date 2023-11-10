@@ -72,5 +72,6 @@ export interface AmType extends BaseInterface {
     showTabPartGroup?: string;
     showTabPartNumber?: string;
     amTypeKey?: number;
+    useLocationFactoryRel?: string;
     amTypeExt?: AmTypeExt;
 }

@@ -130,8 +130,8 @@
                                     <button id='caSupplierRecoveryPopUpButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                     <button id='caSupplierRecoveryPopUpButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                     <button id='caSupplierRecoveryPopUpButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                    <button id='caSupplierRecoveryPopUpButton6' class="btn" title="New" [disabled]="(isRecordReadOnly || gridDataEdited == true )" (click)="addSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                    <button id='caSupplierRecoveryPopUpButton7' class="btn" title="Delete" [disabled]="disableDeleteButton" (click)="confirmDeleteSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton6' class="btn" title="New" [disabled]="disableAddSupplierRecoveryButton()" (click)="addSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton7' class="btn" title="Delete" [disabled]="disableRemoveSupplierRecoveryButton()" (click)="confirmDeleteSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                     <button id='caSupplierRecoveryPopUpButton8' class="btn" title="Save" [disabled]="saveDataDisable" (click)="saveUpdateSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                     <button id='caSupplierRecoveryPopUpButton9' class="btn" title="Cancel" [disabled]="(isRecordReadOnly || gridDataEdited == false)" (click)="rowCancelChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                 </div>
@@ -193,8 +193,10 @@
                 <button id='caSupplierRecoveryPopUpButton11' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
                     <div class="fixed-length">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button id='caSupplierRecoveryPopUpButton12' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="clickCaSupplierRecoveryPopUpOkFunction()">
-                    <div class="fixed-length">{{ vari[0].OK }}</div>
+                <button id='caSupplierRecoveryPopUpButton12' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" 
+                    (click)="clickCaSupplierRecoveryPopUpOkFunction()"
+                    [disabled]="disableOkButton()">
+                        <div class="fixed-length">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>

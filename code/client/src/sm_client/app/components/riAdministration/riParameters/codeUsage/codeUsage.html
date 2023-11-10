@@ -4,7 +4,7 @@
         <div class="col-md-6">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border"> {{vari[0].GENERAL}} </legend>
-                <div class="row" style="">
+                <div class="row">
                     <div class="col-md-12">
                         <div>
                             <label>
@@ -15,7 +15,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row" style="">
+                <div class="row">
                     <div class="col-md-12">
                         <label>{{vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
                         <select id='codeUsageDropdown1' (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.frcDefectCodeFailCrit" class="form-control" [disabled]="isFieldReadOnly() || domain.currentSelectedRevision.allowDefectCode == 'F'"
@@ -24,7 +24,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="row" style="">
+                <div class="row">
                     <div class="col-md-12">
                         <div>
                             <label>
@@ -35,12 +35,24 @@
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='useLocationFactoryRelCheckbox' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.useLocationFactoryRel" />
+                                {{vari[0].USE_LOCATION_FACTORY_RELATION}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
             </fieldset>
         </div>
         <div class="col-md-6">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border"> {{vari[0].TRACE_CODE_MANAGEMENT}} </legend>
-                <div class="row" style="">
+                <div class="row">
                     <div class="col-md-12">
                         <div>
                             <label>
@@ -70,7 +82,7 @@
                         </div>
                     </div>
                 </fieldset>
-                <div class="row" style="">
+                <div class="row">
                     <div class="col-md-7">
                         <label>{{vari[0].LAST_SHORT_VALUE_USED}}</label>
                         <input id='codeUsage6' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"

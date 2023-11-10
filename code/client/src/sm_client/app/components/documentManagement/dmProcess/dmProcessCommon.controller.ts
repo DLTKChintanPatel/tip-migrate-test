@@ -1124,5 +1124,9 @@ export class DmProcessCommonController extends BaseComponentController {
             }
         });
     }
+
+    showMessageBox(msg: string, modalMode: string): Promise<string> {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
+    }
 }
 
