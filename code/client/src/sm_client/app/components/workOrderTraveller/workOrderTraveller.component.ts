@@ -178,6 +178,8 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
                 let warningMessage = this.getVariMessage(reportCheckResult.message);
                 if (reportCheckResult.planApprovalStatus != null) {
                     warningMessage = warningMessage.replace("%1%", reportCheckResult.planApprovalStatus);
+                } else {
+                    warningMessage = warningMessage.replace("%1%", null);
                 }
 
                 if (reportCheckResult.commaSeparatedUnApprovedWorkOrderList != null) {
