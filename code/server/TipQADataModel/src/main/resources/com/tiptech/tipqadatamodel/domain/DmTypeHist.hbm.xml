@@ -421,6 +421,12 @@
       </column>
     </property>
     <one-to-one name="dmTypeExtHist" cascade="save-update" />
+    <property name="validateAssignedToDueDateWe" type="string">
+      <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WE"  default="'F'" not-null="true"/>
+    </property>
+    <property name="validateAssignedToDueDateWr" type="string">
+      <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WR"  default="'F'" not-null="true"/>
+    </property>
   </class>
 
   <database-object>

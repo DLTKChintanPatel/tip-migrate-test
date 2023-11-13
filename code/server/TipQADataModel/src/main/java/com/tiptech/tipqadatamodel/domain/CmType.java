@@ -110,6 +110,7 @@ public class CmType extends DomainBase {
     private String ownerValidate;
     private String forceChangeDisposition;
 
+    private String validateAssignedToDueDateWp;
 
     public CmType() {
     }
@@ -804,5 +805,13 @@ public class CmType extends DomainBase {
 
     public String getRecordBusinessUnitKey() {
         return type + '-' + businessUnit;
+    }
+
+    public String getValidateAssignedToDueDateWp() {
+        return validateAssignedToDueDateWp;
+    }
+
+    public void setValidateAssignedToDueDateWp(String validateAssignedToDueDateWp) {
+        this.validateAssignedToDueDateWp = validateAssignedToDueDateWp;
     }
 }
