@@ -16,6 +16,7 @@ public class MassDocumentReassignRequestDTO extends BaseRequestDTO{
     private Long seqNumber;
     private String assignedTo;
     private String author;
+    private String supervisor;
     private List<String> moduleList;
 
     public Long getSeqNumber() {
@@ -40,6 +41,14 @@ public class MassDocumentReassignRequestDTO extends BaseRequestDTO{
 
     public void setAuthor(String author) {
         this.author = author;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
     }
 
     public List<String> getModuleList() {

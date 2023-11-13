@@ -11772,3 +11772,4 @@ DUPLICATE_LOCATION_WORK_CENTER_REL_EXIST = A duplicate Location to Work Center R
 WORK_CENTER_INVAILD_AGAINST_LOCATION = The entered Work Center is not valid with this Location.
 USE_LOCATION_WORK_CENTER_RELATION = Use Location to Work Center Relation
 DM_AUTO_SAVE_VALIDATION_ERROR = Autosave cannot complete due to the following fields being required and validated
+NEW_SUPERVISOR=New Supervisor
