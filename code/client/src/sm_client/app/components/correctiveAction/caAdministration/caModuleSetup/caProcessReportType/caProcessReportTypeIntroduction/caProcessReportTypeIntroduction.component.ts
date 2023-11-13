@@ -10,7 +10,7 @@ import { AngularDataService } from "../../../../../../common/dataservice/angular
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -88,18 +88,7 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
                     this.introTextEdit();
                 }
             });
-            quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
-                delta.ops = delta.ops.map(op => {
-                    if (op.attributes !== undefined && op.attributes !== null) {
-                        op.attributes.font = 'Unifont';
-                    }
-                    return {
-                        attributes: op.attributes,
-                        insert: op.insert
-                    }
-                })
-                return delta;
-            })  
+            removeFontOnPasteFromHtml(quillInstane); 
         };
         setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
     }
@@ -115,30 +104,7 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
                     this.pageHeaderTextEdit();
                 }
             }); 
-            // quillInstane.clipboard.addMatcher(Node.TEXT_NODE, function(node, delta) {
-            //     delta.ops = delta.ops.map(op => {  
-            //         if(op.attributes !== undefined && op.attributes !== null) {
-            //             op.attributes.font = 'Unifont';
-            //         }
-            //         return {
-            //             attributes: op.attributes,
-            //             insert: op.insert
-            //         } 
-            //     })  
-            //     return delta
-            //   });
-            quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => {  
-                delta.ops = delta.ops.map(op => {  
-                    if(op.attributes !== undefined && op.attributes !== null) {
-                        op.attributes.font = 'Unifont';
-                    }
-                    return {
-                        attributes: op.attributes,
-                        insert: op.insert
-                    } 
-                })  
-                return delta  
-            })  
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
     }

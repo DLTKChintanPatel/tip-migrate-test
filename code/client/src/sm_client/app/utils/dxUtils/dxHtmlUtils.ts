@@ -80,3 +80,18 @@ export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
     $log.info( 'Modified text with Head and Body removed :' + memoText );
     return memoText;
 }
+
+export function removeFontOnPasteFromHtml(quillInstane: any){
+    quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
+        delta.ops = delta.ops.map(op => {
+            if (op.attributes !== undefined && op.attributes !== null) {
+                op.attributes.font = 'Unifont';
+            }
+            return {
+                attributes: op.attributes,
+                insert: op.insert
+            }
+        })
+        return delta;
+    })
+}
