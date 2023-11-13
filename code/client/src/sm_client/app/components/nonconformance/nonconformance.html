@@ -236,17 +236,17 @@
 <!-- Nc Document Reversal: Warning Model -->
 <div class="modal" id="ncDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-header">
-            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_REVERSALS}}</h5>
-        </div>
         <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].DOCUMENT_REVERSALS}}</h5>
+            </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">{{vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vari[0].NONCONFORMANCE).replace('%2%', documentReversalNcStatus)}}</div>
                 <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <div [ngStyle]="{'border-color' : '#f44336', 'border-style' : 'solid', 'border-width' : '1px', 'border-radius' : '3px'}">
+                        <div [ngClass]="{'tip-red-border': this.domain?.ncTypeObject?.forceReverseComment === 'T'}">
                             <dx-html-editor id='nonconformanceHTMLEditor1' 
                                 #documentReversalCommentsContainer
                                 [(value)]="documentReversalCommentModel"
@@ -260,6 +260,22 @@
                 <button id='nonconformanceButton29' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].CLEAR}}</button>
                 <button id='nonconformanceButton30' type="button" class="btn btn-primary" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
                 <button id='nonconformanceButton31' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Nc Document Reversal: OK Message dialog -->
+<div class="modal" id="ncDocumentReversalOk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;">
+                    <div class="row">{{vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING}}</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='nonconformanceButton64' type="button" class="btn btn-primary" (click)="ncDocumentReversalOkClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
