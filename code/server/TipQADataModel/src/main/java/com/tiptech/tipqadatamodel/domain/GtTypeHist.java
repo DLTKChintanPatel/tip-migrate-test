@@ -131,6 +131,7 @@ public class GtTypeHist  extends DomainBase {
      private String ccSecondaryLocationContact;
      private String ccAlternateLocationContact;
      private String manageCalibByStatus;
+     private String requireToolClass;
      
      private GtTypeExtHist gtTypeExt;
 
@@ -1129,5 +1130,13 @@ public class GtTypeHist  extends DomainBase {
 
     public void setGtTypeExt(GtTypeExtHist gtTypeExt) {
         this.gtTypeExt = gtTypeExt;
+    }
+
+    public String getRequireToolClass() {
+        return requireToolClass;
+    }
+
+    public void setRequireToolClass(String requireToolClass) {
+        this.requireToolClass = requireToolClass;
     }
 }
