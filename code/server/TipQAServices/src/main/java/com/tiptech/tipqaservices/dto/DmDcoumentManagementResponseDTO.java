@@ -21,6 +21,15 @@ public class DmDcoumentManagementResponseDTO extends BaseDTO {
    private  DmDocument dmDocument;
    private List<DmDocumentToKeyword> dmDocumentToKeywordList;
    private List<DmAppr> dmApprGroup;
+   private boolean validationFailed;
+
+    public boolean isValidationFailed() {
+        return validationFailed;
+    }
+
+    public void setValidationFailed(boolean validationFailed) {
+        this.validationFailed = validationFailed;
+    }
 
     public List<DmAppr> getDmApprGroup() {
         return dmApprGroup;
