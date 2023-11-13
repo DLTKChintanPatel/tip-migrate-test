@@ -1603,10 +1603,13 @@ public class NotificationTemplateService {
 
             populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp, caTaskPlan);
 
+            //removing inactive logins from primary logins
             processInactiveLoginsForShowingLog("CA", primaryLogins, true, escalation, caRecord.getBusinessUnit(), caRecord.getCaWhoResp(), rtype, notificationTemplate, emailByLogin);
             if (primaryLogins.isEmpty()) {
                 return true;
             }
+
+            //removing inactive logins from cc logins
             processInactiveLoginsForShowingLog("CA", ccLogins, false, escalation, caRecord.getBusinessUnit(), caRecord.getCaWhoResp(), rtype, notificationTemplate, emailByLogin);
 
             String sep = System.lineSeparator();
@@ -5921,15 +5924,17 @@ public class NotificationTemplateService {
 
     private void processInactiveLoginsForShowingLog(String moduleName, Set<String> logins, Boolean isForPrimaryLogins, Boolean escalation, String businessUnit, String recipient,
                                                     String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
-        Set<String> inactiveLogins = new HashSet<>();
-        removeInactiveLoginsFromLogins(logins, inactiveLogins);
-        showErrorLogForInactiveLogins(moduleName, inactiveLogins, isForPrimaryLogins, escalation, businessUnit, recipient, rtype, template, emailByLogin);
+        Set<AcIds> inactiveAcIds = new HashSet<>();
+        removeInactiveLogins(logins, inactiveAcIds);
+        showErrorLogForInactiveLogins(moduleName, inactiveAcIds, isForPrimaryLogins, escalation, businessUnit, recipient, rtype, template, emailByLogin);
     }
 
-    private void removeInactiveLoginsFromLogins(Set<String> logins, Set<String> inactiveLogins) {
+    private void removeInactiveLogins(Set<String> logins, Set<AcIds> inactiveAcIds) {
+        Set<String> inactiveLogins = new HashSet<>();
         for (String login : logins) {
             AcIds acIds = businessUnitDAO.getAcIds(login);
             if (acIds != null && isLoginIdInactive(acIds)) {
+                inactiveAcIds.add(acIds);
                 inactiveLogins.add(login);
             }
         }
@@ -5940,15 +5945,14 @@ public class NotificationTemplateService {
         return "I".equals(acIds.getRStatus());
     }
 
-    private void showErrorLogForInactiveLogins(String moduleName, Set<String> inactiveLogins, boolean isForPrimaryLogins, boolean escalation, String businessUnit,
+    private void showErrorLogForInactiveLogins(String moduleName, Set<AcIds> inactiveAcIds, boolean isForPrimaryLogins, boolean escalation, String businessUnit,
                                                String recipient, String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
-        for (String inactiveLogin : inactiveLogins) {
-            AcIds acIds = businessUnitDAO.getAcIds(inactiveLogin);
+        for (AcIds acIds : inactiveAcIds) {
             if(acIds != null) {
                 String messageText = isForPrimaryLogins ? getErrorMessageTextForInactivePrimaryLogins(acIds) : getErrorMessageForInactiveCcLogins(acIds);
-                String email = emailByLogin.get(inactiveLogin);
-                String primaryLogin = isForPrimaryLogins ? inactiveLogin : "";
-                String ccLogin = !isForPrimaryLogins ? inactiveLogin : "";
+                String email = emailByLogin.get(acIds.getLoginid());
+                String primaryLogin = isForPrimaryLogins ? acIds.getLoginid() : "";
+                String ccLogin = !isForPrimaryLogins ? acIds.getLoginid() : "";
                 String email1 = isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
                 String cc1 = !isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
                 generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit, recipient, rtype, template, primaryLogin, ccLogin, email1, cc1);
