@@ -104,7 +104,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -1815,15 +1814,9 @@ public class DashboardService {
         try {
             tx = session.beginTransaction();
             NativeQuery query = session.createNativeQuery(request.getQuerySQL());
-            if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-                BigDecimal queryResult = (BigDecimal)query.uniqueResult();
-                tx.commit();
-                response.setQueryResult(queryResult.intValue());
-            } else {
-                int queryResult = (int)query.uniqueResult();
-                tx.commit();
-                response.setQueryResult(queryResult);
-            }
+            long queryResult = ((Number) query.uniqueResult()).longValue();
+            tx.commit();
+            response.setQueryResult((int) queryResult);
         }catch(NonUniqueResultException e){
             response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
         }
