@@ -1686,7 +1686,8 @@ public class TrainingManagementService {
 
                 // Insert personnel to skill relation
                 List<GSkillsToEmp> tmPersonnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(tmPersonnelBumJob.getPisn(), tmPersonnelBumJob.getBusinessUnit(), null);
-                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillList(tmPersonnelBumJob.getJobCode(), tmPersonnelBumJob.getBusinessUnit());
+                //For a job code Skill can be added from MBU and CBU. So we are querying skill from MBU and CBU
+                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillListUsingBuList(tmPersonnelBumJob.getJobCode(), buList);
                 boolean skillExist = false;
                 if (tmJobCodeToSkillList.size() > 0) {
                     for(TmJobCodeToSkills jobCodeToskill : tmJobCodeToSkillList) {
@@ -1701,7 +1702,7 @@ public class TrainingManagementService {
                                 gSkillsToEmpDTO.setPisn(tmPersonnelBumJob.getPisn());
                                 gSkillsToEmpDTO.setGSkillsToEmpPk(0);
                                 gSkillsToEmpDTO.setSkillLevel(skillLevelFromDb.getSkillLevel());
-                                gSkillsToEmpDTO.setBusinessUnit(skillLevelFromDb.getBusinessUnit());
+                                gSkillsToEmpDTO.setBusinessUnit(req.getBusinessUnit());
                                 gSkillsToEmpDTO.setOrigBusinessUnit(skillLevelFromDb.getBusinessUnit());
                                 gSkillsToEmpDTO.setRStatus("A");
                                 gSkillsToEmpDTO.setRevision(1);
