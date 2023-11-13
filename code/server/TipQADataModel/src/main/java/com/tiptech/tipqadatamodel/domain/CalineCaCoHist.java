@@ -71,6 +71,20 @@ public class CalineCaCoHist  extends DomainBase {
      private String humanFactorCategory;
      private String humanFactorContribution;
      private String subtierSupplier;
+     private String containImplemented;
+     private String containPerformedBy;
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
+     private Date dateContainComplete;
+
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
+     private Date dateContainmentDue;
+     private Long containMtsn;
+     private long containAttachmentGrp;
+     private String isContainTextRevised;
+     private String isContainAttachmentRevised;
+     private String containmentText;
 
     public CalineCaCoHist() {
     }
@@ -427,6 +441,77 @@ public class CalineCaCoHist  extends DomainBase {
         this.subtierSupplier = subtierSupplier;
     }
 
+    public String getContainImplemented() {
+        return containImplemented;
+    }
+
+    public void setContainImplemented(String containImplemented) {
+        this.containImplemented = containImplemented;
+    }
+
+    public String getContainPerformedBy() {
+        return containPerformedBy;
+    }
+
+    public void setContainPerformedBy(String containPerformedBy) {
+        this.containPerformedBy = containPerformedBy;
+    }
+
+    public Date getDateContainComplete() {
+        return dateContainComplete;
+    }
+
+    public void setDateContainComplete(Date dateContainComplete) {
+        this.dateContainComplete = dateContainComplete;
+    }
+
+    public Date getDateContainmentDue() {
+        return dateContainmentDue;
+    }
+
+    public void setDateContainmentDue(Date dateContainmentDue) {
+        this.dateContainmentDue = dateContainmentDue;
+    }
+
+    public Long getContainMtsn() {
+        return containMtsn;
+    }
+
+    public void setContainMtsn(Long containMtsn) {
+        this.containMtsn = containMtsn;
+    }
+
+    public long getContainAttachmentGrp() {
+        return containAttachmentGrp;
+    }
+
+    public void setContainAttachmentGrp(long containAttachmentGrp) {
+        this.containAttachmentGrp = containAttachmentGrp;
+    }
+
+    public String getIsContainTextRevised() {
+        return isContainTextRevised;
+    }
+
+    public void setIsContainTextRevised(String isContainTextRevised) {
+        this.isContainTextRevised = isContainTextRevised;
+    }
+
+    public String getIsContainAttachmentRevised() {
+        return isContainAttachmentRevised;
+    }
+
+    public void setIsContainAttachmentRevised(String isContainAttachmentRevised) {
+        this.isContainAttachmentRevised = isContainAttachmentRevised;
+    }
+
+    public String getContainmentText() {
+        return containmentText;
+    }
+
+    public void setContainmentText(String containmentText) {
+        this.containmentText = containmentText;
+    }
 }
 
 

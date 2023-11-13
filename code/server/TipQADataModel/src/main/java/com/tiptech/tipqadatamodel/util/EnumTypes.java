@@ -233,7 +233,9 @@ public final class EnumTypes {
         SUPPLIER(8),
         COMMODITY(9),
         CUSTOMER(10),
-        MANUFACTURER(11);
+        MANUFACTURER(11),
+
+        DEPARTMENT(12);
         
         private final int value;
         private INFO_DRILLDOWN_TYPE(int value) {

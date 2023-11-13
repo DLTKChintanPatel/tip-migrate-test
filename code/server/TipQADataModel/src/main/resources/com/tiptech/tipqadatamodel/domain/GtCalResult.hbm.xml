@@ -118,6 +118,21 @@
     <property name="blankInstMtsn" type="long">
       <column name="BLANK_INST_MTSN" precision="10" scale="0"/>
     </property>
+    <property name="target" type="big_decimal">
+      <column name="TARGET" precision="13" scale="6">
+        <comment>Target: Desired measurement.</comment>
+      </column>
+    </property>
+    <property name="specMin" type="big_decimal">
+      <column name="SPEC_MIN" precision="13" scale="6">
+        <comment>Minimum Measurement: Minimum acceptable measurement.</comment>
+      </column>
+    </property>
+    <property name="specMax" type="big_decimal">
+      <column name="SPEC_MAX" precision="13" scale="6">
+        <comment>Maximum Measurement: Maximum acceptable measurement.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

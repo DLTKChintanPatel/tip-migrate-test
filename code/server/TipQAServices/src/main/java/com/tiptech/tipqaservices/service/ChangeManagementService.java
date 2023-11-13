@@ -293,8 +293,10 @@ public class ChangeManagementService {
         qOptions.getCriteria().add(cond);
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
-        List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
+        List<String> cmTypesToView = securityDAO.getUserCMTypesView(userInfo.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> cmTypesToEdit = securityDAO.getUserCMTypesEdit(userInfo.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        allowDenyMap.put("CMTypesView", cmTypesToView);
+        allowDenyMap.put("CMTypesEdit", cmTypesToEdit);
 
         List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(request.getSupplierSiteCodeMap(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
@@ -547,7 +549,7 @@ public class ChangeManagementService {
         return previousCmRecord == null || dateEqual(previousCmRecord.getDueDate(), updatedCmRecord.getDueDate()); // TODO: need to update the condition as per req
     }
 
-    private void updateActionHistory(Session session, CmRecord cmRecord, String businessUnit, String loginId,
+    public void updateActionHistory(Session session, CmRecord cmRecord, String businessUnit, String loginId,
                                      String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
         agingService.saveAgingInfo(session, moduleShortName, cmRecord.getCmsn(), beforeStatus, afterStatus, cmRecord.getCmWhoResp(), cmRecord.getCmDeptResp(),
                 cmRecord.getCmRev(), agingMemo, loginId, businessUnit, attachmentGrp);
@@ -1099,7 +1101,7 @@ public class ChangeManagementService {
         return cmAppr;
     }
 
-    private Set<String> populateReassignFieldsAndSendEmail(CmRecord cmRecord, CmTypeHist typeHist,
+    public Set<String> populateReassignFieldsAndSendEmail(CmRecord cmRecord, CmTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<CmAppr> cmApprList) throws  Exception {
         cmRecord.setCmWhoResp(assignedTo);
