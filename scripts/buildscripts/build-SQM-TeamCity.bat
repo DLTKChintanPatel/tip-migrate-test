@@ -80,7 +80,7 @@ REM cd .\product\DBscripts
 REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 REM RMDIR /S /Q .\oracle .\sqlserver
 
-del .\apache-tomcat.zip
+REM del .\apache-tomcat.zip
 
 cd product
 mkdir domainXmlFiles
