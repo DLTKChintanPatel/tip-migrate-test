@@ -2119,16 +2119,35 @@ public class NonconformanceReportService {
 
         fillNcPareto(ncParetoData, request, groupMap);
 
-        int partitionSize = 10;
-        List<List<NcParetoDTO>> partitionedLists = new ArrayList<>();
-        for(int iterator = 0; iterator < ncParetoData.size(); iterator+= partitionSize){
-            partitionedLists.add(ncParetoData.subList(iterator, Math.min(iterator + partitionSize, ncParetoData.size())));
-        }
-//        partitionedLists.add(ncParetoData.subList(0,1));
-        List<JasperPrint> printList = new ArrayList<>();
+        ReportResponseDTO response = new ReportResponseDTO();
 
-        for(List<NcParetoDTO> shortNcParetoDTO : partitionedLists){
-            JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(shortNcParetoDTO);
+        if(request.getReportStyle().equals("C")) {
+            int partitionSize = 10;
+            List<List<NcParetoDTO>> partitionedLists = new ArrayList<>();
+            for (int iterator = 0; iterator < ncParetoData.size(); iterator += partitionSize) {
+                partitionedLists.add(ncParetoData.subList(iterator, Math.min(iterator + partitionSize, ncParetoData.size())));
+            }
+//        partitionedLists.add(ncParetoData.subList(0,1));
+            List<JasperPrint> printList = new ArrayList<>();
+
+            for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
+                JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(shortNcParetoDTO);
+                Map parameters = new HashMap();
+                parameters.put("reportHeader", "NC Pareto");
+                parameters.put("dateRange", dateRange);
+                parameters.put("groupByName", groupMap.get("columnHeader2"));
+                parameters.put("columnHeader1", "Nonconformance Count");
+                parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+                parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+//                parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
+                JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
+                printList.add(jasperPrint);
+            }
+
+            reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
+        } else {
+            JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
+
             Map parameters = new HashMap();
             parameters.put("reportHeader", "NC Pareto");
             parameters.put("dateRange", dateRange);
@@ -2137,26 +2156,13 @@ public class NonconformanceReportService {
             parameters.put("columnHeader2", groupMap.get("columnHeader2"));
             parameters.put("columnHeader3", groupMap.get("columnHeader3"));
             parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
-            printList.add(jasperPrint);
-        }
-        /*JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
 
-        Map parameters = new HashMap();
-        parameters.put("reportHeader", "NC Pareto");
-        parameters.put("dateRange", dateRange);
-        parameters.put("groupByName", groupMap.get("columnHeader2"));
-        parameters.put("columnHeader1", "Nonconformance Count");
-        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
-        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
-        parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);*/
-               
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
+        }
         long start = System.currentTimeMillis();
 
-//        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
         
         return response;
     }

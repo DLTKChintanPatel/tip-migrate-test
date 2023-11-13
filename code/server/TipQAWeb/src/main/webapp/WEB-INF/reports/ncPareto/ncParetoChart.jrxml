@@ -36,7 +36,7 @@
 	<detail>
 		<band height="50">
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="1" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+				<reportElement positionType="Float" isPrintRepeatedValues="false" x="0" y="1" width="555" height="40" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -74,7 +74,7 @@
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="13" width="159" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="8" y="13" width="159" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textElement>
 					<font size="12"/>
 				</textElement>
