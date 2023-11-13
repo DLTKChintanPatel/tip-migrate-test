@@ -23,17 +23,8 @@
 		<groupHeader>
 			<band height="400" splitType="Stretch">
 				<barChart>
-					<chart evaluationTime="Report">
-						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="400" uuid="249ab6a7-e555-4174-b65d-e049cd22ab15">
-							<property name="net.sf.jasperreports.customizer.1.maxValue" value="400"/>
-							<property name="net.sf.jasperreports.customizer.1.tickUnit" value="50"/>
-							<property name="net.sf.jasperreports.customizer.class.1" value="net.sf.jasperreports.customizers.axis.RangeAxisCustomizer"/>
-							<property name="net.sf.jasperreports.customizer.0.selectionMode" value="itemIndex"/>
-							<property name="net.sf.jasperreports.customizer.class.0" value="net.sf.jasperreports.customizers.LevelRenderCustomizer"/>
-							<property name="net.sf.jasperreports.customizer.0.itemIndex" value="28"/>
-							<property name="net.sf.jasperreports.customizer.0.maxItemWidth" value="0.01"/>
-							<property name="net.sf.jasperreports.customizer.0.itemMargin" value="1"/>
-							<property name="net.sf.jasperreports.customizer.1.minValue" value="0"/>
+					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.BarChartCustomizer">
+						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="400" uuid="920f9299-6e18-4855-8082-781836598207">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						</reportElement>
 						<chartTitle>
@@ -51,9 +42,9 @@
 						<dataset resetType="Report"/>
 						<categorySeries>
 							<seriesExpression><![CDATA["SERIES 1"]]></seriesExpression>
-							<categoryExpression><![CDATA[$F{headerValue2}]]></categoryExpression>
+							<categoryExpression><![CDATA[($F{headerValue2} == null ) ? "<Blank>" : $F{headerValue2}]]></categoryExpression>
 							<valueExpression><![CDATA[$F{headerValue1}]]></valueExpression>
-							<labelExpression><![CDATA[$F{headerValue2}]]></labelExpression>
+							<labelExpression><![CDATA[($F{headerValue2} == null ) ? "<Blank>" : $F{headerValue2}]]></labelExpression>
 						</categorySeries>
 					</categoryDataset>
 					<barPlot isShowLabels="true" isShowTickLabels="true">

@@ -32,10 +32,11 @@ public class BarChartCustomizer implements JRChartCustomizer
         //The space between 2 series within a category is controlled by the attribute itemMargin(width of a bar)
         renderer.setItemMargin(-3.5);
         categoryPlot.setRenderer(renderer);
+        renderer.setMaximumBarWidth(0.2);
 
         //The space between 2 categories is controlled by the categoryMargin attribute of the CategoryAxis //for the plot 
         CategoryAxis domainAxis = categoryPlot.getDomainAxis();
-        domainAxis.setCategoryMargin(0.2f);
+        domainAxis.setCategoryMargin(0.5f);
         //set distance between bar and value
         renderer.setItemLabelAnchorOffset(0.1);
         //set distance between bar and value

@@ -2139,7 +2139,7 @@ public class NonconformanceReportService {
                 parameters.put("columnHeader1", "Nonconformance Count");
                 parameters.put("columnHeader2", groupMap.get("columnHeader2"));
                 parameters.put("columnHeader3", groupMap.get("columnHeader3"));
-//                parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
+                parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
                 JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
                 printList.add(jasperPrint);
             }
