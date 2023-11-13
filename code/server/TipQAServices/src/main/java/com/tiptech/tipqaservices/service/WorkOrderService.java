@@ -459,12 +459,14 @@ public class WorkOrderService {
         specificInstruction.setrStatus("A");
         SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
         boolean specInstHasDataSegment = false;
-        for(SnSpecInstructions snSpecInstruction: specificInstructions.getSpecificInstructionList()) {
-            CustomElementGetRequestDTO customElementGetRequestDTO =
-                    new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(), snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS","specificInstructions" );
-            CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
-            if(customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
-                specInstHasDataSegment = true;
+        if(specificInstructions != null) {
+            for (SnSpecInstructions snSpecInstruction : specificInstructions.getSpecificInstructionList()) {
+                CustomElementGetRequestDTO customElementGetRequestDTO =
+                        new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(), snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
+                CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
+                if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
+                    specInstHasDataSegment = true;
+                }
             }
         }
         return specInstHasDataSegment;
