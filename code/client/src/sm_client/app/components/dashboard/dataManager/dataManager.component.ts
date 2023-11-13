@@ -1408,9 +1408,9 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         sqlQuery = sqlQuery.toUpperCase();
         let res: any = {};
         if (sqlQuery.indexOf("WHERE") > -1) {
-            let tokens = sqlQuery.split("WHERE");
-            res.whereClause = tokens[1].trim();
-            sqlQuery = tokens[0];
+            let whereClauseIndex = sqlQuery.indexOf("WHERE");
+            res.whereClause = sqlQuery.substring(whereClauseIndex).trim();
+            sqlQuery = sqlQuery.substring(0,whereClauseIndex);
         }
         if (sqlQuery.indexOf("FROM") > -1) {
             let tokens = sqlQuery.split("FROM");

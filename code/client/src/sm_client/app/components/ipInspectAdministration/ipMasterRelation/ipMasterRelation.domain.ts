@@ -42,7 +42,6 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     operationCodeDisabled: boolean;
     newQueryExecuted: boolean;
     ipSetup: IpSetup;
-    partInformationList: any;
     selectedIpMasterRec: boolean;
     ipMasterRelGridData: IpMaster[];
     currentIpMasterRelRecordIndex: number;
@@ -127,7 +126,6 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 
         this.partNumberDisabled = true;
         this.operationCodeDisabled = true;
-        this.partInformationList = [];
         this.ipPwAdmin = {};
     }
 
