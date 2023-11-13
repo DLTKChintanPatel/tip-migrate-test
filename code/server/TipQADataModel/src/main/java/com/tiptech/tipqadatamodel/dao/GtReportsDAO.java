@@ -1136,7 +1136,7 @@ public class GtReportsDAO {
             sql.append(" (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As \n");
         }
         sql.append(" STAT_CODE_LOGIN_FULLNAME , \n");
-        sql.append(" GT_STATUS.PREVENT_TOOLS_FROM_REPORT FROM  GT_MASTER LEFT JOIN GT_LOCATION ON \n");
+        sql.append(" GT_STATUS.PREVENT_TOOLS_FROM_REPORT, GT_MASTER.LOCATION_CMNTS FROM  GT_MASTER LEFT JOIN GT_LOCATION ON \n");
         sql.append(" (GT_MASTER.LOCATION=GT_LOCATION.LOCATION)  AND  \n");
         sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_LOCATION.BUSINESS_UNIT)  AND \n");
         sql.append(" (GT_MASTER.GTYPE=GT_LOCATION.GTYPE)  AND \n");
@@ -1179,7 +1179,8 @@ public class GtReportsDAO {
         sql.append(" GT_MASTER.CAL_STANDARD , \n");
         sql.append(" GT_MASTER.CAL_STATUS, GT_MASTER.STOCK_ROOM, GT_LOCATION.LOCATION_DESC, \n");
         sql.append(" GT_MASTER.GT_STATUS_CODE, GT_MASTER.STATUS_CODE_LOGIN, GT_TOOL_USE.WORK_CENTER, \n");
-        sql.append(" GT_STATUS.GT_STATUS_CODE, GT_STATUS.PREVENT_TOOLS_FROM_REPORT \n");
+        sql.append(" GT_STATUS.GT_STATUS_CODE, GT_STATUS.PREVENT_TOOLS_FROM_REPORT, \n");
+        sql.append(" GT_MASTER.LOCATION_CMNTS \n");
         //Order
         sql.append(" Order By \n");
         if("D".equals(req.getOrderBy())){
@@ -1460,7 +1461,7 @@ public class GtReportsDAO {
             sql.append(" GT_TOOL_USE.WORK_CENTER, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where \n");
         }
         sql.append(" (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As STAT_CODE_LOGIN_FULLNAME , \n");
-        sql.append(" GT_STATUS.PREVENT_TOOLS_FROM_REPORT FROM  GT_MASTER LEFT \n");
+        sql.append(" GT_STATUS.PREVENT_TOOLS_FROM_REPORT, GT_MASTER.LOCATION_CMNTS FROM  GT_MASTER LEFT \n");
         sql.append(" JOIN GT_LOCATION ON  (GT_MASTER.LOCATION=GT_LOCATION.LOCATION)  AND   \n");
         sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_LOCATION.BUSINESS_UNIT)  AND \n");
         sql.append(" (GT_MASTER.GTYPE=GT_LOCATION.GTYPE)  AND \n");
@@ -1495,7 +1496,8 @@ public class GtReportsDAO {
         sql.append(" GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, GT_PREVENT_MAINTENANCE.PM_FREQUENCY, \n");
         sql.append(" GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, GT_LOCATION.LOCATION_DESC, \n");
         sql.append(" GT_TOOL_USE.WORK_CENTER \n");
-        sql.append(" , GT_STATUS.GT_STATUS_CODE, GT_STATUS.PREVENT_TOOLS_FROM_REPORT \n");
+        sql.append(" , GT_STATUS.GT_STATUS_CODE, GT_STATUS.PREVENT_TOOLS_FROM_REPORT, \n");
+        sql.append(" GT_MASTER.LOCATION_CMNTS \n");
         
         //Order
         sql.append(" ORDER BY GT_MASTER.LOCATION, GT_MASTER.GTYPE, GT_MASTER.STOCK_ROOM, \n");
