@@ -3738,9 +3738,14 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
-                    toId, null, true,
-                    isTaskAssignee, taskPlanRecord, false).getLeft();
+            List<String> buList = businessUnitService.getBusinessUnitList(apqRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                isEmailSent = false;
+                showErrorLogForInactiveApprovalGroups("APQ", gApprGroups, true, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), "G");
+            } else {
+                isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments, toId, null, true, isTaskAssignee, taskPlanRecord, false).getLeft();
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
@@ -3959,6 +3964,16 @@ public class NotificationTemplateService {
             //Format assigned to ends
 
             populateTemplateFieldsForApq(notificationTemplate, apqRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("APQ", primaryLogins, true, escalation, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("APQ", ccLogins, false, escalation, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), rtype, notificationTemplate, emailByLogin);
+
 
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
