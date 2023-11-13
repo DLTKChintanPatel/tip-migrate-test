@@ -417,9 +417,6 @@
                             <origin>sm_installation_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPInstallationGuide.pdf</origin>
-                        </distributionFile>
-                        <distributionFile>
                             <origin>sm_installation_root/system.properties.READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
