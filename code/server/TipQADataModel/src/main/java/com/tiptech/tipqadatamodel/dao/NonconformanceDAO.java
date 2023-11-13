@@ -2331,6 +2331,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(isEnableApprovalByLocateCode) {
             groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR,
                     List.of(new QueryCondition(ConditionType.NULL, "locateCode", null),
+                            new QueryCondition(ConditionType.EQ, "locateCode", ""),
                             new QueryCondition(ConditionType.EQ, "locateCode", locateCode))));
         } else {
             groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR,
