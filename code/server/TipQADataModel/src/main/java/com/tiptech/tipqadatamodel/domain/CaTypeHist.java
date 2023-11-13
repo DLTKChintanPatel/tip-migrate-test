@@ -244,6 +244,10 @@ public class CaTypeHist  extends DomainBase {
 
     private String validateAssignedToDueDateWfl;
 
+    private String validateAssignedToDueDateWca;
+
+    private String validateAssignedToDueDateWfl;
+
      private CaTypeExtHist caTypeExt;
 
     public CaTypeHist() {

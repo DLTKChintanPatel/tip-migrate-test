@@ -107,6 +107,10 @@ public class DmType  extends DomainBase {
 
      private String validateAssignedToDueDateWr;
 
+     private String validateAssignedToDueDateWe;
+
+     private String validateAssignedToDueDateWr;
+
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
     }
