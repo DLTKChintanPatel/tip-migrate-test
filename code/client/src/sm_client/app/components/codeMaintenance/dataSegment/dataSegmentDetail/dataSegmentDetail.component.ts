@@ -73,6 +73,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     updatedRecordAssetRowIndex: number;
     dataSegmentTypeList: any[];
     vari: any[];
+    segmentNameMaxLength: number = 40;
     
     //* grid containers
     customDataCalcGridContainer: string;
@@ -2088,6 +2089,13 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         } else if (!this.objectIsEmpty(this.segmentRecord)) {
             this.dataModified();
             this.updatePreviewElement();
+        }
+        if(this.selectedElementType.id == 'spcDataEntry' && this.segmentNameMaxLength == 40) {
+            this.segmentRecord.label = '';
+            this.segmentNameMaxLength = 20;
+        } else if(this.segmentNameMaxLength == 20) {
+            this.segmentRecord.label = '';
+            this.segmentNameMaxLength = 40;
         }
     }
 

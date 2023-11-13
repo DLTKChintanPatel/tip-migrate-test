@@ -12,7 +12,7 @@
             <div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEGMENT_NAME}}">{{vari[0].SEGMENT_NAME}}</label>
-                    <input type="text" id="label" class="form-control" maxlength="20" name="label" autocomplete="off"
+                    <input type="text" id="label" class="form-control" [maxlength]="segmentNameMaxLength" name="label" autocomplete="off"
                     [(ngModel)]="segmentRecord.label" (ngModelChange)="dataModified(); updatePreviewElement();"
                     [readonly]="screenIsViewOnly || !newRecord || domain.viewOnly" (blur)="segmentNameLostFocus()"
                     (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
