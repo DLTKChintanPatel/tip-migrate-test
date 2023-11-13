@@ -85,17 +85,17 @@
                 <form class="datasetDetails">
                     <div class="form-group col-md-3"  [hidden]="isFreeFormDataset">
                         <label for="datasetName" class="label-block"> {{ vari[0].DATASET_NAME }} </label>
-                        <input id='dataManager6' type="text" name="dataSetName" class="form-control" [(ngModel)]="addDataSet.dataSetName" name="none" autocomplete="off">
+                        <input id='dataManager6' type="text" name="dataSetName" class="form-control" [(ngModel)]="addDataSet.dataSetName" name="none" autocomplete="off" class="required-field">
                     </div>
                     <div class="form-group col-md-3" [hidden]="isFreeFormDataset">
                         <label for="dataSource" class="label-block"> {{ vari[0].DATA_SOURCE }} </label>
-                        <select id='dataManagerDropdown1' class="form-control" name="dataSource" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" >
+                        <select id='dataManagerDropdown1' class="form-control" name="dataSource" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" class="required-field" >
                             <option *ngFor="let option of dataSourcesData" value="{{option.qType}}">{{option.displayName}}</option>
                         </select>
                     </div>
                     <div class="form-group col-md-3">
                         <label for="updateFrequency" class="label-block"> {{ vari[0].UPDATE_FREQUENCY }} </label>
-                        <select id='dataManagerDropdown2' class="form-control" name="updateFrequency" [(ngModel)]="addDataSet.updateFrequency" >
+                        <select id='dataManagerDropdown2' class="form-control" name="updateFrequency" [(ngModel)]="addDataSet.updateFrequency" class="required-field" >
                             <option *ngFor="let option of frequencyOptions" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
@@ -172,7 +172,7 @@
                                             <label> {{ vari[0].DESCRIPTION}} </label>
                                         </div>
                                         <div class="col-md-10 col-sm-10 col-xs-10">
-                                            <span><input id='dataManager8' size="50px" type="text" [disabled]="screenIsViewOnly" [(ngModel)]="addDataSet.description"> </span>
+                                            <span><input id='dataManager8' size="50px" type="text" [disabled]="screenIsViewOnly" [(ngModel)]="addDataSet.description" class="required-field"> </span>
                                         </div>
                                     </div>
                                     <div class="col-md-5 col-sm-5 col-xs-5">
@@ -181,7 +181,7 @@
                                         </div>
                                         <div class="col-md-4 col-sm-4 col-xs-4">
                                             <select id='dataManagerDropdown4' class="form-control" class="form-control inline-form-control frequency-selection-select-box"
-                                            [(ngModel)]="addDataSet.cronBusinessUnit"
+                                            [(ngModel)]="addDataSet.cronBusinessUnit" class="required-field"
                                            >
 
                                             <option *ngFor="let option of avaliableBusinessUnitList" value="{{option.value}}">{{option.value}}</option>
@@ -199,7 +199,7 @@
                                             <div class="col-md-12 col-sm-12">
                                                 <div class="col-md-4 col-sm-4 col-xs-4">
                                                     <label class="label-block"> {{ vari[0].SELECT}} </label>
-                                                    <span><input id='dataManager9' size="20px" type="text" [(ngModel)]="addDataSet.selectClause"> </span>
+                                                    <span><input id='dataManager9' size="20px" type="text" [(ngModel)]="addDataSet.selectClause" class="required-field"> </span>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 col-xs-4">
                                                     <div class="col-md-2 col-sm-2 col-xs-2">
@@ -207,7 +207,7 @@
                                                     </div>
                                                     <div class="col-md-10 col-sm-10 col-xs-10">
                                                         <select id='dataManagerDropdown5' class="form-control" class="form-control inline-form-control frequency-selection-select-box"
-                                                        [(ngModel)]="addDataSet.fromClause"
+                                                        [(ngModel)]="addDataSet.fromClause" class="required-field"
                                                         >
                                                         <option *ngFor="let option of dataSourceForFreeForm" value="{{option.value}}">{{option.value}}</option>
 

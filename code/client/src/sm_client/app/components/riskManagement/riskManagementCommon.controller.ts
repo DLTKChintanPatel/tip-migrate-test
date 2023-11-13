@@ -1218,6 +1218,10 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.viewInfoDrilldown(this.domain.headerInfo.rskWhoResp, this.vari[0].ASSIGNED_TO, INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
+    viewDeptDrillDown(drilldownValue: string, caption: string){
+        this.viewInfoDrilldown(drilldownValue, caption, INFO_DRILLDOWN_TYPE.DEPARTMENT);
+    }
+
     viewInfoDrilldown(drilldownValue: string, caption: string, drilldownType?: INFO_DRILLDOWN_TYPE): void {
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(drilldownValue, caption, drilldownType ?? INFO_DRILLDOWN_TYPE.ASSIGNTO);

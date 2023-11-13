@@ -30,6 +30,8 @@ import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable
 import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { IpMainIdentComponent } from "./ipMainIdent.component";
 import { ipMainIdentState } from "./ipMainIdent.state";
+import { FactoryFindFormModule } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 
 
 @NgModule({
@@ -60,6 +62,8 @@ import { ipMainIdentState } from "./ipMainIdent.state";
         TipQaUiModule,
         TipUiSortableModule,
         TipAuditTrailModule,
+        LocationFindFormModule,
+        FactoryFindFormModule,
         UIRouterModule.forChild({
             states: [
                 ipMainIdentState

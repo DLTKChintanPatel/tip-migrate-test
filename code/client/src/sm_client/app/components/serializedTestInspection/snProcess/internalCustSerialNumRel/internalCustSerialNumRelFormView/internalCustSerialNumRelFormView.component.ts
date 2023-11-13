@@ -43,14 +43,20 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     internalCustSnRelHistoryListGridHelper: GridHelper;
     internalCustSnRelHistoryListGridConfig: TipGridConfig<GSerialAssignAudit>;
     historyList: GSerialAssignAudit[];
+    currentAuditTrailSelectedRow: any;
     snAttachmentSettings: TipAttachmentSettings;
+    snAuditTrailAttachmentSettings: TipAttachmentSettings;
     stdTextElement:any;
+    stdAuditTrailTextElement: any;
     snComments:string;
+    snAuditTrailComments: string;
     fromModule:string;
 
     @ViewChild("commentsAttachment") internalCustRelAttachments: TipAttachmentBarComponent;
+    @ViewChild("auditTrailcommentsAttachment") internalCustRelAuditTrailAttachments: TipAttachmentBarComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
+    @ViewChild("AuditCommentsTextEditor") auditCommentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("TipAttachmentBarComponent") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('internalCustSnRelAuditModal', { static: false }) auditTrailElement: ElementRef;
 
@@ -95,6 +101,13 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             "bindValue":     "snComments"
         };
 
+        this.stdAuditTrailTextElement = {
+            "id":            "tastdaudittrailtext",
+            "isReadOnly":    true,
+            "dataSource":    this,
+            "bindValue":     "snAuditTrailComments"
+        };
+
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", (event) => {
             this.internalCustSerialNumRelViewOnly = this.isInternalCustSerialNumRelViewOnly();
             this.loadCommentData();
@@ -102,14 +115,15 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
         this.initAttachmentBars();
         this.internalCustSerialNumRelViewOnly = this.isInternalCustSerialNumRelViewOnly();
-        this.loadCommentData();
     }
     ngAfterViewInit(): void {
         this.setCommentsTextEditor();
+        this.setAuditCommentsTextEditor();
         this.initAttachmentBars();
         this.domain.internalCustRelAttachmentBarComponent = this.internalCustRelAttachments;
         this.internalCustSnRelHistoryListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer,
             this.historyListGenericName, this.dataGrid.getGridInstance());
+        this.loadCommentData();
     }
 
 
@@ -132,6 +146,22 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
         this.setupAttachBars( this.snAttachmentSettings );
         this.domain.allAttachmentBarSettings = [ this.snAttachmentSettings ];
+    }
+
+    initAuditTrailAttachmentBars () {
+        this.snAuditTrailAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.domain.selectedListRow.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+        };
+
+        this.setupAttachBars( this.snAuditTrailAttachmentSettings );
     }
 
     loadCommentData() {
@@ -171,6 +201,34 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         }
     }
 
+    loadAuditTrailCommentsTextData() {
+        if (this.currentAuditTrailSelectedRow) {
+            this.snAuditTrailAttachmentSettings.attachmentGrp = this.currentAuditTrailSelectedRow.custSnAttachmentGrp;
+            let memoTextReqDto = {
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         this.currentAuditTrailSelectedRow.custSnMtsn,
+                "businessUnit": this.currentAuditTrailSelectedRow.businessUnit
+            };
+
+            if (this.currentAuditTrailSelectedRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return firstValueFrom(this.internalCustSerialNumRelFormViewService.getMemoText(memoTextReqDto))
+                    .then(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.snAuditTrailComments = data.memoHtml;
+                        } else {
+                            this.snAuditTrailComments = "";
+                        }
+                    });
+            } else {
+                this.snAuditTrailComments = "";
+            }
+        } else {
+            this.snAuditTrailComments = "";
+            this.snAuditTrailAttachmentSettings.attachmentGrp = 0;
+        }
+    }
+
     snAttachmentSaveEvent(attachmentGrp) {
         this.domain.selectedListRow.custSnAttachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isCustSnAttachmentRevised = "T";
@@ -188,6 +246,17 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
         this.zoomMemoForm.openZoomMemoForm(this.stdTextElement);
 
+    }
+
+    openAuditTrailZoomMemoForm ( element ) {
+        this.stdAuditTrailTextElement = {
+            "id":            "tastdaudittrailtext",
+            "isReadOnly":    true,
+            "dataSource":    this,
+            "bindValue":     "snAuditTrailComments"
+        };
+
+        this.zoomMemoForm.openZoomMemoForm(this.stdAuditTrailTextElement);
     }
 
     commentChanged() {
@@ -289,12 +358,20 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.currentAuditTrailSelectedRow = e.selectedRowsData[0];  
+            this.loadAuditTrailCommentsTextData();
+        };
         gridConfig.height = 300;
         gridConfig["pageSize"] = 10;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+
+            this.initAuditTrailAttachmentBars(); 
+            e.component.selectRowsByIndexes([0]);
         };
         gridConfig.stateStoring = this.internalCustSnRelHistoryListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.internalCustSnRelHistoryListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -341,6 +418,22 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             });
         };
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
+    }
+
+    setAuditCommentsTextEditor() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.commentChanged();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.auditCommentsTextEditor, editorConfig);
     }
 
 

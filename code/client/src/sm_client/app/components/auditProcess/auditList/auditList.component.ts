@@ -293,7 +293,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     }
                     this.pivotGridConfig = {};
                     this.loadPivotGrid = false;
-                    this.domain.clearAndInitiate();
+                    this.domain.clearAndInitiate(false);
                     this.domain.setQuery(params);
                     this.auditListGridData = data.auditResponseDTO;
                     this.mapSource = new DataSource({
