@@ -245,14 +245,17 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.tipSharedService.uiRouter.stateService.go('error', {'data': data.message});
                 } else {
                     this.reloadList(data);
+                    this.uiRouter.stateService.go('app.auditprocess.auditlist');
                 }
             });
     }
 
     reloadList(data: AuditListResponseDTO) {
         this.domain.clearAndInitiate(false);
+        
         this.domain.setAuditList(data.auditResponseDTO);
         this.domain.setCurrentGridResults(data.auditResponseDTO);
+
         if (data.auditResponseDTO.length > 0 && data.auditResponseDTO.length - 1 > this.domain.currentAuditRecordIndex - 1) {
             this.domain.currentAuditRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
@@ -263,11 +266,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             this.domain.currentAuditRecordIndex = 0;
         }
 
-        if(this.tipSharedService.stateInfoService.getCurrentState() === 'app.auditprocess.auditlist') {
-            this.domain.dispatchEvent("AM_RELOAD");
-        } else {
-            this.uiRouter.stateService.go('app.auditprocess.auditlist', {}, {"reload": true});
-        }        
+        this.domain.dispatchEvent("AM_RELOAD");       
     }
 
     //Schedule Audit

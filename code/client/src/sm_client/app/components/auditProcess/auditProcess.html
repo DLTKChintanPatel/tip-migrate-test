@@ -214,21 +214,6 @@
     </div>
 </div> 
 
-<!-- Reactivate Warning -->
-<div class="modal" id="reactivateWarning" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vari[0].REACTIVATE_AUDIT}}
-            </div>
-            <div class="modal-footer">
-                <button id='auditProcessButton29' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='auditProcessButton30' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reactivateAudit()">{{vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div> 
-
 <!-- General AM Warning -->
 <div class="modal" id="generalWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -242,6 +227,21 @@
         </div>
     </div>
 </div>
+
+<!-- Reactivate Warning -->
+<div class="modal" id="reactivateWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].REACTIVATE_AUDIT}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton32' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='auditProcessButton33' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reactivateAudit()">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
 
 <tip-email-report [vari]="vari" (reportSelectChoice)="reportSelectChoice($event)"></tip-email-report>
 <tip-download-file [vari]="vari"></tip-download-file>
