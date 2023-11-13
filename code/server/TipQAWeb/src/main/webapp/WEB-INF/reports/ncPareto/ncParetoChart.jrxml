@@ -18,32 +18,7 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<group name="ReportContents" isReprintHeaderOnEachPage="true">
-		<groupHeader>
-			<band height="21">
-				<subreport overflowType="Stretch">
-					<reportElement positionType="Float" x="0" y="1" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<subreportParameter name="groupByName">
-						<subreportParameterExpression><![CDATA[$P{groupByName}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="columnHeader1">
-						<subreportParameterExpression><![CDATA[$P{columnHeader1}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="columnHeader2">
-						<subreportParameterExpression><![CDATA[$P{columnHeader2}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="columnHeader3">
-						<subreportParameterExpression><![CDATA[$P{columnHeader3}]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{ncParetoGroupDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncParetoSubreportChart.jasper"]]></subreportExpression>
-				</subreport>
-			</band>
-		</groupHeader>
-	</group>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true"/>
 	<title>
 		<band height="64" splitType="Stretch">
 			<textField>
@@ -58,6 +33,30 @@
 	<pageHeader>
 		<band height="23" splitType="Immediate"/>
 	</pageHeader>
+	<detail>
+		<band height="50">
+			<subreport overflowType="Stretch">
+				<reportElement positionType="Float" x="0" y="1" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="groupByName">
+					<subreportParameterExpression><![CDATA[$P{groupByName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader1">
+					<subreportParameterExpression><![CDATA[$P{columnHeader1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader2">
+					<subreportParameterExpression><![CDATA[$P{columnHeader2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader3">
+					<subreportParameterExpression><![CDATA[$P{columnHeader3}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{ncParetoGroupDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncParetoSubreportChart.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
 	<pageFooter>
 		<band height="32">
 			<textField>
