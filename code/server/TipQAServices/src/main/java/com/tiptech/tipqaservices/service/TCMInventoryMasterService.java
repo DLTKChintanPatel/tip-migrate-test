@@ -112,6 +112,7 @@ import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -484,10 +485,12 @@ public class TCMInventoryMasterService {
 
         if(inventory != null && newLocationCode != null && !newLocationCode.equals(previousLocationCode)) {
             TcmTransaction latestTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventory.getTransactionSn(), buList);
-            latestTransaction.setLocationCode(newLocationCode);
-            List<Object> updatedObjects = new ArrayList<>();
-            updatedObjects.add(latestTransaction);
-            temperatureControlledMaterialDAO.saveOrUpdateObjects(updatedObjects);
+            if (!isNull(latestTransaction)) {
+                latestTransaction.setLocationCode(newLocationCode);
+                List<Object> updatedObjects = new ArrayList<>();
+                updatedObjects.add(latestTransaction);
+                temperatureControlledMaterialDAO.saveOrUpdateObjects(updatedObjects);
+            }
         }
 
         if(inventory != null && req.isIsNew()) {
@@ -517,6 +520,17 @@ public class TCMInventoryMasterService {
         if ( StringUtils.isEmpty(response.getMessage())&& "T".equals(partObj.getRequireManufactureDate())
                 && reqInventory.getManufactureDate() == null && !req.isManufactureDateValidationIgnored()) {
             response.setMessage("PLEASE_ENTER_MANUFACTURE_DATE");
+        }
+
+        if (isNullorEmpty(response.getMessage())) {
+            boolean initContainerQtyBlank = isNull(reqInventory.getInitialContainerQty());
+            if (!initContainerQtyBlank && !isNull(req.getCopyInventoryRecordList())) {
+                initContainerQtyBlank = req.getCopyInventoryRecordList().stream()
+                        .anyMatch(inv -> isNull(inv.getInitialContainerQty()));
+            }
+            if (initContainerQtyBlank) {
+                response.setMessage(PropertyUtil.getString("INITIAL_CONTAINER_QTY_BLANK"));
+            }
         }
 
         TCMInventorySaveOrUpdateResponseDTO processedResponse = response;
@@ -587,10 +601,13 @@ public class TCMInventoryMasterService {
         String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
 
-        if(req.isFromAPI() && isNullorEmpty(reqInventory.getStockRoomLocation())) {
-            ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
-                    req.getBusinessUnit()), req.getBusinessUnit());
-            reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
+        if (req.isFromAPI()) {
+            if (isNullorEmpty(reqInventory.getStockRoomLocation())) {
+                ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
+                        req.getBusinessUnit()), req.getBusinessUnit());
+                reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
+            }
+            reqInventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
         }
 
         if (req.isIsNew()) {
