@@ -4160,6 +4160,15 @@ public class NotificationTemplateService {
 
             populateTemplateFieldsForCm(notificationTemplate, cmRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
 
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("CM", primaryLogins, true, escalation, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("CM", ccLogins, false, escalation, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), rtype, notificationTemplate, emailByLogin);
+
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
                     "Change Management", cmRecord.getCmWhoResp(), rtype, cmRecord.getCmnumber(),
@@ -5711,9 +5720,16 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
-                    toId, null, true,
-                    isTaskAssignee, taskPlanRecord, false).getLeft();
+            List<String> buList = businessUnitService.getBusinessUnitList(cmRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                isEmailSent = false;
+                showErrorLogForInactiveApprovalGroups("CM", gApprGroups, true, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), "G");
+            } else {
+                isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
+                        toId, null, true,
+                        isTaskAssignee, taskPlanRecord, false).getLeft();
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
