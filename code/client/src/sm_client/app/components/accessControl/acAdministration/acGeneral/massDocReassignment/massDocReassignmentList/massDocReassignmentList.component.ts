@@ -75,7 +75,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
 
     promptUpdateCall() {
         let selectedRowDataList = this.domain.originalGridData;
-        if ((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor)) {
+        if ((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor || this.domain.newSupervisor)) {
             this.warningMessageYesNo = this.vari[0].REASSIGN_WANING_MESSAGE;
             this.listWarningMessageClickYes = this.performMassRecReassignment;
             showModal("#massDocReassignmentListWarningYesNoModal");
@@ -103,6 +103,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
             docList:       selectedRowDataList,
             newAssignedTo: this.domain.newAssignedTo,
             newAuthor:     this.domain.newAuthor,
+            newSupervisor: this.domain.newSupervisor,
             businessUnit:  this.userData.businessUnit
         };
         let self = this;
