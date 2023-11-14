@@ -790,7 +790,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
         this.setElementState("fedSupplyClass", "F", gtType.fedSupplyClassValidate, "F");
         this.setElementState("manufacturer", "F", gtType.manufacturerValidate, "F");
-        this.setElementState("toolClass", "F", gtType.toolClassValidate, "F");
+        this.setElementState("toolClass", "F", gtType.toolClassValidate, gtType.requireToolClass);
         this.setElementState("poNumber", "F", gtType.poValidate, "F");
         this.setElementState("lineNumber", "F", gtType.poValidate, "F");
         this.setElementState("partNumber", "F", gtType.pnValidate, "F");
@@ -825,6 +825,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.gtTypeDomain.gtType.fedSupplyClassValidate = this.lookUpUIElementById.get("fedSupplyClass").validationType;
             this.gtTypeDomain.gtType.manufacturerValidate = this.lookUpUIElementById.get("manufacturer").validationType;
             this.gtTypeDomain.gtType.toolClassValidate = this.lookUpUIElementById.get("toolClass").validationType;
+            this.gtTypeDomain.gtType.requireToolClass = this.lookUpUIElementById.get("toolClass").forceRequired ? "T" : "F";
             this.gtTypeDomain.gtType.poValidate = this.lookUpUIElementById.get("poNumber").validationType;
 
             this.gtTypeDomain.setRecordEdited();
