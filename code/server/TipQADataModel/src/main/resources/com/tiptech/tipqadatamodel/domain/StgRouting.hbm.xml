@@ -29,7 +29,7 @@
             <column name="WORK_ORDER" length="50"/>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column name="MRP_ROUTE_REV" length="6"/>
+            <column name="MRP_ROUTE_REV" length="20"/>
         </property>
         <property name="routeDesc" type="string">
             <column name="ROUTE_DESC" length="60"/>
