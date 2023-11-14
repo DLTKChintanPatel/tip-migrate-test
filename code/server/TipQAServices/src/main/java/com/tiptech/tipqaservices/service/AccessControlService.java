@@ -2,19 +2,27 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
+import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
+import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
+import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
+import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
@@ -32,13 +40,22 @@ import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
+import com.tiptech.tipqadatamodel.domain.ApqAppr;
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.CmAppr;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import com.tiptech.tipqadatamodel.domain.FmeAppr;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
+import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -54,6 +71,9 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.SprIdentification;
 import com.tiptech.tipqadatamodel.domain.SprIdentificationHist;
+import com.tiptech.tipqadatamodel.domain.RskAppr;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
@@ -255,7 +275,44 @@ public class AccessControlService {
 
     @Autowired
     private GUserSettingsDAO gUserSettingsDAO;
-    
+
+    @Autowired
+    private ChangeManagementDAO changeManagementDAO;
+
+    @Autowired
+    private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private ChangeManagementService changeManagementService;
+
+    @Autowired
+    private AdvProductQualityDAO advProductQualityDAO;
+
+    @Autowired
+    private ApqTypeDAO apqTypeDAO;
+
+    @Autowired
+    private AdvProductQualityService advProductQualityService;
+
+    @Autowired
+    private FailureModeEffectsDAO failureModeEffectsDAO;
+
+    @Autowired
+    private FmeTypeDAO fmeTypeDAO;
+
+    @Autowired
+    private FailureModeEffectsService failureModeEffectsService;
+
+    @Autowired
+    private RiskManagementDAO riskManagementDAO;
+
+    @Autowired
+    private RskTypeDAO rskTypeDAO;
+
+    @Autowired
+    private RiskManagementService riskManagementService;
+
+
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
@@ -1034,26 +1091,39 @@ public class AccessControlService {
                             case "NC":
                                 this.updateNcRecord(session, docRecord, whoModified, currDbDate, newAssignedTo, newAuthor);
                                 break;
-                            case "SPR":
-                                SprIdentification sprRecord = supplierPerformanceDAO.getSprIdentificationRecord(session, docRecord.getSequence(), docRecord.getBusinessUnit()) ;
-                                if (!isNull(sprRecord)) {
-                                    SprIdentificationHist sprRecordHist = new SprIdentificationHist();
-                                    if(!isNullorEmpty(newAssignedTo)){
-                                        sprRecord.setWhoResp(newAssignedTo);
-                                        docRecord.setAssigned(newAssignedTo);
-                                    }
-                                    else if(!isNullorEmpty(newAuthor)){
-                                        sprRecord.setSprInspector(newAuthor);
-                                        docRecord.setAuthor(newAuthor);
-                                    }
-                                    sprRecord.setRevision(sprRecord.getRevision() + 1);
-                                    sprRecord.setWhoModified(whoModified);
-                                    sprRecord.setDateModified(currDbDate);
-                                    BeanUtils.copyProperties(sprRecord, sprRecordHist);
-                                    session.update(sprRecord);
-                                    session.save(sprRecordHist);
-                                }
+                            case "CM":
+                                this.updateCmRecord(session, docRecord, whoModified, currDbDate, newAssignedTo, newAuthor);
                                 break;
+                            case "APQ":
+                                this.updateApqRecord(session, docRecord, whoModified, currDbDate, newAssignedTo, newAuthor);
+                                break;
+                            case "FME":
+                                this.updateFmeRecord(session, docRecord, whoModified, currDbDate, newAssignedTo, newAuthor);
+                                break;
+                            case "RSK":
+                                this.updateRskRecord(session, docRecord, whoModified, currDbDate, newAssignedTo, newAuthor);
+                                break;
+//                            Commented out this code as we are not sure about the other use cases of this module
+//                            case "SPR":
+//                            SprIdentification sprRecord = supplierPerformanceDAO.getSprIdentificationRecord(session, docRecord.getSequence(), docRecord.getBusinessUnit()) ;
+//                            if (!isNull(sprRecord)) {
+//                                SprIdentificationHist sprRecordHist = new SprIdentificationHist();
+//                                if(!isNullorEmpty(newAssignedTo)){
+//                                    sprRecord.setWhoResp(newAssignedTo);
+//                                    docRecord.setAssigned(newAssignedTo);
+//                                }
+//                                else if(!isNullorEmpty(newAuthor)){
+//                                    sprRecord.setSprInspector(newAuthor);
+//                                    docRecord.setAuthor(newAuthor);
+//                                }
+//                                sprRecord.setRevision(sprRecord.getRevision() + 1);
+//                                sprRecord.setWhoModified(whoModified);
+//                                sprRecord.setDateModified(currDbDate);
+//                                BeanUtils.copyProperties(sprRecord, sprRecordHist);
+//                                session.update(sprRecord);
+//                                session.save(sprRecordHist);
+//                            }
+//                            break;
                             default:
                                 break;
                     }
@@ -1266,6 +1336,104 @@ public class AccessControlService {
             }
         }
  
+    }
+
+    private void updateCmRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws Exception {
+        CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
+        if (!isNull(cmRecord)) {
+            if(!isNullorEmpty(newAssignedTo)) {
+                List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
+                CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(session, cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+                changeManagementService.prepareCmRecordForSaving(cmRecord, whoModified, currDbDate);
+                cmRecord.setLastEscLoginid(null);
+                List<CmAppr> cmApprList = changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(typeHist.getUseEmailForCm()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
+                changeManagementService.populateReassignFieldsAndSendEmail(cmRecord, typeHist, newAssignedTo, "",
+                        "", sendEmail, false, cmApprList);
+                docRecord.setAssigned(newAssignedTo);
+            } else if (!isNullorEmpty(newAuthor)) {
+                changeManagementService.prepareCmRecordForSaving(cmRecord, whoModified, currDbDate);
+                cmRecord.setCmInspector(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
+            changeManagementService.updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), cmRecord.getCmStatus(),
+                    cmRecord.getCmStatus(), "", 0L);
+        }
+    }
+
+    private void updateApqRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws Exception {
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
+        if (!isNull(apqRecord)) {
+            if(!isNullorEmpty(newAssignedTo)) {
+                List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
+                ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(session, apqRecord.getApqType(), apqRecord.getTypeRev(), buList);
+                advProductQualityService.prepareApqRecordForSaving(apqRecord, whoModified, currDbDate);
+                List<ApqAppr> apqApprList = advProductQualityDAO.getApprovalsForApqRecord(session, apqRecord.getApqsn(), apqRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
+                advProductQualityService.populateReassignFieldsAndSendEmail(apqRecord, typeHist, newAssignedTo, "",
+                        "", sendEmail, false, apqApprList);
+                docRecord.setAssigned(newAssignedTo);
+            } else if (!isNullorEmpty(newAuthor)) {
+                advProductQualityService.prepareApqRecordForSaving(apqRecord, whoModified, currDbDate);
+                apqRecord.setApqInspector(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            advProductQualityDAO.updateApqRecord(session, apqRecord);
+            advProductQualityService.updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), userInfo.getLoginId(), apqRecord.getApqStatus(),
+                    apqRecord.getApqStatus(), "", 0L);
+        }
+    }
+
+    private void updateFmeRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws Exception {
+        FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
+        if (!isNull(fmeRecord)) {
+            if(!isNullorEmpty(newAssignedTo)) {
+                List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
+                FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(session, fmeRecord.getFmeType(), fmeRecord.getTypeRev(), buList);
+                failureModeEffectsService.prepareFmeRecordForSaving(fmeRecord, whoModified, currDbDate);
+                List<FmeAppr> fmeApprList = failureModeEffectsDAO.getApprovalsForFmeRecord(session, fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
+                failureModeEffectsService.populateReassignFieldsAndSendEmail(fmeRecord, typeHist, newAssignedTo, "",
+                        "", sendEmail, false, fmeApprList);
+                docRecord.setAssigned(newAssignedTo);
+            } else if(!isNullorEmpty(newAuthor)) {
+                failureModeEffectsService.prepareFmeRecordForSaving(fmeRecord, whoModified, currDbDate);
+                fmeRecord.setFmeInspector(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
+            failureModeEffectsService.updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), userInfo.getLoginId(), fmeRecord.getFmeStatus(),
+                    fmeRecord.getFmeStatus(), "", 0L);
+        }
+    }
+
+    private void updateRskRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws Exception {
+        RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(session, docRecord.getSequence(), docRecord.getBusinessUnit());
+        if (!isNull(rskRecord)) {
+            if(!isNullorEmpty(newAssignedTo)) {
+                List<String> buList = businessUnitService.getBusinessUnitList(session, docRecord.getBusinessUnit());
+                RskTypeHist typeHist = rskTypeDAO.getRskTypeHist(session, rskRecord.getRskType(), rskRecord.getTypeRev(), buList);
+                riskManagementService.prepareRskRecordForSaving(rskRecord, whoModified, currDbDate);
+                List<RskAppr> rskApprList = riskManagementDAO.getApprovalsForRskRecord(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(typeHist.getUseEmailForRsk()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
+                riskManagementService.populateReassignFieldsAndSendEmail(rskRecord, typeHist, newAssignedTo, "",
+                        "", sendEmail, false, rskApprList);
+                docRecord.setAssigned(newAssignedTo);
+            } else if(!isNullorEmpty(newAuthor)) {
+                riskManagementService.prepareRskRecordForSaving(rskRecord, whoModified, currDbDate);
+                rskRecord.setRskInspector(newAuthor);
+                docRecord.setAuthor(newAuthor);
+            }
+            riskManagementDAO.updateRskRecord(session, rskRecord);
+            riskManagementService.updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getWhoModified(), rskRecord.getRskStatus(),
+                    rskRecord.getRskStatus(), "", 0L);
+
+        }
     }
     
     private void setEscalationDate(Session session, ChType chTypeObj, ChIdentification chRecord, String businessUnit) throws SQLException{

@@ -1249,6 +1249,8 @@ public class DMDocumentService {
         String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings()  || isNull(req.isFromDmEvaluation()));
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
             return response;
         }
         
@@ -2035,6 +2037,7 @@ public class DMDocumentService {
         String generalValidate = genValidation(req, dmDocument);
         if(!isNullorEmpty(generalValidate)){
             response.setMessage(generalValidate);
+            response.setDmSnListToAcknowledge(getDmSnListToAcknowledge(req));
             return response;
         }  
         
@@ -2042,7 +2045,8 @@ public class DMDocumentService {
             case "WE":  
                 //validate WE process
                 String validateWe = dmWeValidation(req, dmDocument, dmType);
-                if(!isNullorEmpty(validateWe)){
+                if(!isNullorEmpty(validateWe) &&
+                        !("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN".equals(validateWe) && req.getReqLevel() > 0)) {
                     response.setMessage(validateWe);
                     return response;
                 }
@@ -2361,6 +2365,13 @@ public class DMDocumentService {
                         DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(),
                                 child.getChildDmsn(), child.getChildDmStatus());
                         tempRequest.setChildCheckConfirmed(true);
+                        if (req.isChildWarningAcknowledged()) {
+                            tempRequest.setChildWarningAcknowledged(true);
+                            tempRequest.setByPassSecondary(true);
+                            tempRequest.setUseSystemCalculatedDate("T");
+                        } else {
+                            tempRequest.setUseSystemCalculatedDate("F");
+                        }
                         tempRequest.setReqLevel(req.getReqLevel() + 1);
                         DmDocumentNextStatusResponseDTO tempResponse = documentProcessToNextStatus(tempRequest);
                         if(!isNullorEmpty(tempResponse.getMessage())){
@@ -3926,5 +3937,44 @@ public class DMDocumentService {
         response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(req.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
 
         return response;
+    }
+
+    public List<Long> getDmSnListToAcknowledge(DmDocumentRequestDTO req) {
+        List<Long> dmSnListToAcknowledge = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+
+        switch (req.getDmStatus()) {
+            case "WE" -> {
+                String validateWe = dmWeValidation(req, dmDocument, dmType);
+                if ("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN".equals(validateWe)) {
+                    dmSnListToAcknowledge.add(dmDocument.getDmsn());
+                }
+            }
+            case "WR" -> {
+                List<DmChildDocsResponseDTO> validateWr = dmWrValidation(req, dmDocument);
+                boolean childDocsReadyToRelease = (isNull(validateWr) || validateWr.isEmpty());
+                boolean softWarnWhenDocReviewed = (!isNullorEmpty(dmType.getFrequencyType()) && !isNull(dmType.getFrequencyNumber()) &&
+                        "T".equals(dmType.getReqReviewScheduled()) && "M".equals(dmType.getAlwEditPeriodicReview()) &&
+                        isNullorEmpty(req.getUseSystemCalculatedDate()) && !isNull(dmDocument.getDocReviewDate()));
+                if (childDocsReadyToRelease && softWarnWhenDocReviewed) {
+                    dmSnListToAcknowledge.add(dmDocument.getDmsn());
+                }
+            }
+        }
+
+        List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
+                dmDocument.getBusinessUnit());
+        for (DmChildDocsResponseDTO child : childDocs) {
+            if ("T".equals(child.getOwnedByParent()) && child.getChildDmStatus().equals(req.getDmStatus())) {
+                DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(),
+                        child.getChildDmsn(), child.getChildDmStatus());
+                List<Long> tempResponse = getDmSnListToAcknowledge(tempRequest);
+                dmSnListToAcknowledge.addAll(tempResponse);
+            }
+        }
+
+        return dmSnListToAcknowledge;
     }
 }

@@ -228,6 +228,7 @@ public class RiSetup  extends DomainBase {
      private String appliesToSiPartGroup;
      private String promptUserForComInpRev;
      private String forceReversalComment;
+    private String useLocationFactoryRel;
 
     public String getPromptUserForComInpRev() {
         return promptUserForComInpRev;
@@ -1680,6 +1681,14 @@ public class RiSetup  extends DomainBase {
 
     public void setLockPartGroupFld(String lockPartGroupFld) {
         this.lockPartGroupFld = lockPartGroupFld;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 
 

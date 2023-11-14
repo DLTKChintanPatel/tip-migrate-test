@@ -106,6 +106,30 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
      private String useHistory;
 
+     private String useLocationFactoryRel;
+
+    private String validateAssignedToDueDateWe;
+
+    public String getValidateAssignedToDueDateWe() {
+        return validateAssignedToDueDateWe;
+    }
+
+    public void setValidateAssignedToDueDateWe(String validateAssignedToDueDateWe) {
+        this.validateAssignedToDueDateWe = validateAssignedToDueDateWe;
+    }
+
+    public String getValidateAssignedToDueDateWr() {
+        return validateAssignedToDueDateWr;
+    }
+
+    public void setValidateAssignedToDueDateWr(String validateAssignedToDueDateWr) {
+        this.validateAssignedToDueDateWr = validateAssignedToDueDateWr;
+    }
+
+    private String validateAssignedToDueDateWr;
+
+
+
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
     }
@@ -714,6 +738,14 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
 
     public void setDmTypeExt(DmTypeExt dmTypeExt) {
         this.dmTypeExt = dmTypeExt;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
     }
 }
 

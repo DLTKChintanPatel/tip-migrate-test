@@ -29,6 +29,7 @@ public class DmDocumentNextStatusResponseDTO extends BaseDTO {
 
     //used for WR-REL Validation and processing DM's in same state
     List<DmChildDocsResponseDTO> childDocsFailures;
+    List<Long> dmSnListToAcknowledge;
 
     public List<DmChildDocsResponseDTO> getChildDocsFailures() {
         return childDocsFailures;
@@ -85,5 +86,13 @@ public class DmDocumentNextStatusResponseDTO extends BaseDTO {
 
     public void setLoginIdList(List<GApprGroupsToLoginRel> loginIdList) {
         this.loginIdList = loginIdList;
+    }
+
+    public List<Long> getDmSnListToAcknowledge() {
+        return dmSnListToAcknowledge;
+    }
+
+    public void setDmSnListToAcknowledge(List<Long> dmSnListToAcknowledge) {
+        this.dmSnListToAcknowledge = dmSnListToAcknowledge;
     }
 }
