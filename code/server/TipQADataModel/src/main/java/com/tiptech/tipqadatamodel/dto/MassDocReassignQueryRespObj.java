@@ -15,6 +15,9 @@ public class MassDocReassignQueryRespObj {
     private String newAssigned;
     private String author;
     private String newAuthor;
+    private String loginId;
+    private String supervisor;
+    private String newSupervisor;
     private String revisedBy;
     private String module;
     private long revision;
@@ -77,6 +80,30 @@ public class MassDocReassignQueryRespObj {
 
     public void setNewAuthor(String newAuthor) {
         this.newAuthor = newAuthor;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    public String getNewSupervisor() {
+        return newSupervisor;
+    }
+
+    public void setNewSupervisor(String newSupervisor) {
+        this.newSupervisor = newSupervisor;
     }
 
     public String getRevisedBy() {
