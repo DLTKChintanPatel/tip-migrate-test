@@ -88,4 +88,6 @@ export class DmType implements BaseInterface{
     defaultDocPath?: string;
     useLocationFactoryRel?: string;
     dmTypeExt?: DmTypeExt;
+    validateAssignedToDueDateWe?: string;
+    validateAssignedToDueDateWr?: string;
 }

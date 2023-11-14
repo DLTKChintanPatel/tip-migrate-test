@@ -39,6 +39,7 @@ import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoo
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'dm-task-plan',
@@ -444,18 +445,29 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     cancelAndNavBack(): void {
-        this.isRowUpdated = false;
-        this.uiRouter.stateService.go(this.fromState);
+        let validationMsg = "";
+        validationMsg = this.validateDueDateAssignToForTaskCode();
+        if(isNullOrEmpty(validationMsg))
+        {
+            this.isRowUpdated = false;
+            this.uiRouter.stateService.go(this.fromState);
+        }
+
     }
 
     closeAndNavBack(): void {
+        let validationMsg = "";
         if (this.isRowUpdated) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease');
-            } else {
-                this.uiRouter.stateService.go(this.fromState);
+            validationMsg = this.validateDueDateAssignToForTaskCode();
+            if(isNullOrEmpty(validationMsg))
+            {
+                if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease');
+                } else {
+                    this.uiRouter.stateService.go(this.fromState);
+                }
             }
         }
     }
@@ -531,16 +543,32 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
     }
 
-    saveTaskPlans(hideLoadPanel: boolean = false): Promise<void> {
+    saveTaskPlans(hideLoadPanel: boolean = false, fromInsertTask: boolean = false): Promise<void> {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             return Promise.resolve();
         }
-
         $log.info('saveTaskPlans');
         this.dmTaskPlanGridData.forEach(row => {
             row.dateActionDue = dateToFrmtDateDetailed(row.dateActionDue);
             row.dateExtended = dateToFrmtDateDetailed(row.dateExtended);
-        });
+            if(!fromInsertTask){
+			if(((this.domain.dmData.dmRecord.dmStatus == 'WE' && this.domain.dmData.dmType.validateAssignedToDueDateWe == 'T') || (this.domain.dmData.dmRecord.dmStatus == 'WR' && this.domain.dmData.dmType.validateAssignedToDueDateWr == 'T')) && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue))){
+                if(isNullOrEmpty(row.assignTo) && isNullOrEmpty(row.dateActionDue))
+                {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return Promise.resolve();
+                }else if(isNullOrEmpty(row.assignTo) && !isNullOrEmpty(row.dateActionDue)){
+
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+row.taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return Promise.resolve();
+                }else if(isNullOrEmpty(row.dateActionDue) && !isNullOrEmpty(row.assignTo)){
+
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE+","+row.taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return Promise.resolve();
+                }	
+            }
+        }		
+    });
         let request: GTaskPlanUpdateDTO = {
             "businessUnit": this.userData.businessUnit,
             "sn":           this.domain.dmData.dmRecord.dmsn,
@@ -806,7 +834,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             };
             this.dmTaskPlanGridData.push(taskObject);
         }
-        this.saveTaskPlans(true);
+        this.saveTaskPlans(true, true);
     }
 
     updateAttachmentAndMemoText(selectedRows: GTaskPlanTemplateLowerDetailsDTO[], lastSequence: number): void {
@@ -1039,6 +1067,10 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                             });
                         return false;
                     }
+                    let validationMsg = this.validateDueDateAssignToForTaskCode();
+                    if(!isNullOrEmpty(validationMsg)){
+                        return false;
+                    }
                     if (this.isRowUpdated) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 					    return false;
@@ -1156,5 +1188,28 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 		options.setValue(event.value);
 	}
 
+    validateDueDateAssignToForTaskCode(){
+        let validationMsg = "";
+        this.dmTaskPlanGridData.forEach(row => {
+            if(((this.domain.dmData.dmRecord.dmStatus == 'WE' && this.domain.dmData.dmType.validateAssignedToDueDateWe == 'T') || (this.domain.dmData.dmRecord.dmStatus == 'WR' && this.domain.dmData.dmType.validateAssignedToDueDateWr == 'T')) && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue))){
+                if(isNullOrEmpty(row.assignTo) && isNullOrEmpty(row.dateActionDue))
+                {
+                    validationMsg = this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE;
+                }else if(isNullOrEmpty(row.assignTo) && !isNullOrEmpty(row.dateActionDue)){
+                    validationMsg = this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE;
+                    
+                }else if(isNullOrEmpty(row.dateActionDue) && !isNullOrEmpty(row.assignTo)){
+                    validationMsg = this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE;
+                }	
+                if(validationMsg.length > 0)
+                {
+                 this.tipSharedService.messageDialogBoxService.show(validationMsg+","+row.taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        }); 
+
+        return validationMsg;
+
+    }
 
 }

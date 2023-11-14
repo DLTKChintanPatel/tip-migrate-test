@@ -406,5 +406,7 @@ export interface NcTypeExtDTO extends BaseDTO {
     commentText?: string;
     ownerValidate?: string;
     validateResponsibleUser?: string;
-
+    //Non DB fields end
+    validateAssignedToDueDateWd?: string;
+    validateAssignedToDueDateWcl?: string;
 }

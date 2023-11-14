@@ -472,6 +472,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             this.domain.setIsCmUpdating(false);
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+                this.domain.setIsCmCreating(false);
+                this.domain.setIsCmUpdating(false);
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
                 this.uiRouter.stateService.go('app.changemanagement.cmlist');
