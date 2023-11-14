@@ -1148,6 +1148,8 @@ public class GtTypeHist  extends DomainBase {
 
     public void setLockWarehouse(String lockWarehouse) {
         this.lockWarehouse = lockWarehouse;
+    }
+
     public String getRequireToolClass() {
         return requireToolClass;
     }

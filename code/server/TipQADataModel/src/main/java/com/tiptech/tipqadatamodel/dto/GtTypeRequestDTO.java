@@ -1129,6 +1129,8 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
 
     public void setWarehouseValidate(String warehouseValidate) {
         this.warehouseValidate = warehouseValidate;
+    }
+    
     public String getRequireToolClass() {
         return requireToolClass;
     }
