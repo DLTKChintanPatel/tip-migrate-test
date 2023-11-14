@@ -18,13 +18,12 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { TipChartNode, TipNodeViewComponent } from '../../../tipBasicComponents/tip-node-view/tip-node-view.component';
 import { DmNotificationListRequestDTO } from '../../../../common/dataservice/service/dmNotificationListRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { element } from 'angular';
 
 @Component({
     selector: 'dm-released-document',
     templateUrl: './dmReleasedDocument.html'
 })
-export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
+export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     chartWidth: string = "col-md-12";
     stateName: string;
@@ -34,7 +33,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     releasedRow: DocumentFamilyTreeView = {};
     dmTreeGridList: DocumentFamilyTreeView[];
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    dmNodeView: DocumentFamilyNodeView;
     dmNodeViewList: DocumentFamilyNodeView[] = [];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -43,6 +41,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     isDmNodeViewDataUpdated: boolean = true;
     currentNodeViewRecIndex: number = 0;
     parentDmDocRevList: string[] = [];
+    nodeViewPage: string = "";
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
@@ -90,17 +89,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
 
     ngAfterViewInit(): void {
         this.viewDocFamily();
-    }
-
-    ngAfterViewChecked(): void {
-        // if(!this.isDmNodeViewDataUpdated && this.dmNodeViewList.length == this.tipNodeViewComponent.length) {
-        //     let index = 0;
-        //     let isMoreThanTwoTree = this.dmNodeViewList.length > 2 ? true : false;
-        //     this.tipNodeViewComponent.toArray().forEach(component => {
-        //         component.updateChart(this.dmNodeViewList[index++] as TipChartNode, isMoreThanTwoTree);
-        //     });
-        //     this.isDmNodeViewDataUpdated = true;
-        // }
     }
 
     viewDocFamily(): void {
@@ -164,7 +152,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.dmNodeView = data.documentFamilyNodeView;
                     this.dmNodeViewList = data.documentFamilyNodeViewList;
                     this.treeListOptions = this.getTreeListGridConfig();
                     this.isDmNodeViewDataUpdated = false;
@@ -217,6 +204,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     updateNodeViewData(index: number): void {
+        this.nodeViewPage = this.vari[0].REVISION_OF.replace('%1%', this.currentNodeViewRecIndex + 1).replace('%2%', this.dmNodeViewList.length);
         this.tipNodeViewComponent.updateChart(this.dmNodeViewList[this.currentNodeViewRecIndex] as TipChartNode);
     }
 
