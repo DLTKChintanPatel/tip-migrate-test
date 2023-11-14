@@ -887,6 +887,15 @@ public class NotificationTemplateService {
         if (!primaryLogins.isEmpty()) {
             populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
 
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("CH", primaryLogins, true, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("CH", ccLogins, false, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), rtype, notificationTemplate, emailByLogin);
+
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
             if (primlog.length() > 200) {
@@ -2316,7 +2325,14 @@ public class NotificationTemplateService {
             if(!TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
-            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false, isProcessing);
+            List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("CH", gApprGroups, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), "G");
+            } else {
+                response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false, isProcessing);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
