@@ -102,14 +102,14 @@
                     </div>
                     <div class="col-md-6">
                         <fieldset class="scheduler-border">
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" style="padding-left:1.2em">
                                 <label class="formText">{{vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
                                 <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
                                     [(ngModel)]="newRemainingRoomMinutes" (keypress)="onKeyPress($event)" style="width:80%">
                             </div>
                             <div class="row margin-btn-rows">
-                                <fieldset class="scheduler-border">
-                                    <div class ="row">
+                                <fieldset class="scheduler-border" style="width:80%">
+                                    <div class ="row margin-btn-rows">
                                         <div class = "col-md-6">
                                             <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
                                             <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
@@ -183,16 +183,16 @@
                     </div>
                     <div class="col-md-6">
                         <fieldset class="scheduler-border">
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" style="padding-left:1.2em">
                                 <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
                                 <input id="inventoryMasterList7" type="text" class="form-control" style="width:80%" 
                                     validate-number min="0" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" 
                                     [(ngModel)]="newRemainingContainerQty" [disabled]="remainingContainerQtyUpdate || statusUpdateOnly">
                             </div>
                             <div class="row margin-btn-rows">
-                                <fieldset class="scheduler-border">
-                                    <div class ="row">
-                                        <div class = "col-md-6">
+                                <fieldset class="scheduler-border" style="width:80%">
+                                    <div class ="row margin-btn-rows">
+                                        <div class="col-md-6">
                                             <label class="formText">{{vari[0].REMAINING_CONTAINER_QTY_UPDATE}}</label>
                                             <input id='inventoryMasterList8' type="text" class="form-control" style="width:80%" 
                                             validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" 

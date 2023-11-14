@@ -1044,7 +1044,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                     if (!this.isValidInitialContainerQuantity(newValue)) {
                         e.cancel = true;
                     } else {
-                        this.updateSpliModalCalculation(args.previousValue, newValue);
+                        this.updateSplitModalCalculation(args.previousValue, newValue);
                         e.row.data.initialContainerQty = newValue;
                     }
                 };
@@ -1060,7 +1060,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     isValidInitialContainerQuantity(value: number): boolean {
         let warningMessage: string;
         let min = 0;
-        let max = 100000000000;
+        let max = 10000000000;
         if ( value <= min ) {
             warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MIN").replace('%1%', min.toString());
         } else if ( value >= max ) {
@@ -1073,7 +1073,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         return true;
     }
 
-    updateSpliModalCalculation(previousValue: number, newValue: number) {
+    updateSplitModalCalculation(previousValue: number, newValue: number): void {
         this.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.gridListTotal) + 
             this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
         this.newRemainingContainerQty = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.currentSelectedRecord.remainingContainerQty) - 

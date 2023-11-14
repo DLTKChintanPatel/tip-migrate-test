@@ -478,7 +478,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     massUpdateClickOk() {
         if ((this.newRemainingContainerQty || this.remainingContainerQtyUpdate) && isNullOrEmptyString(this.massCommentsText)) {
-            let warningMessage: string = this.getVariMessage("PLEASE_ENTER_RASON_FOR_ADJUSTMENT");
+            let warningMessage: string = this.getVariMessage("PLEASE_ENTER_REASON_FOR_ADJUSTMENT");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.massCommentsEditorComponent.instance.focus();
             });
