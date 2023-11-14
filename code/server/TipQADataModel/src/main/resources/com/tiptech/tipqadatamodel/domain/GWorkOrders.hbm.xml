@@ -138,7 +138,7 @@
             </column>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column length="6" name="MRP_ROUTE_REV"/>
+            <column length="20" name="MRP_ROUTE_REV"/>
         </property>
         <property name="woRoutingTemplate" type="string">
             <column length="50" name="WO_ROUTING_TEMPLATE"/>
