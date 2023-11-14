@@ -118,4 +118,6 @@ export interface GtTypeHist extends BaseInterface {
      manageCalibByStatus?: string;
      requireToolClass?: string;
      gtTypeExt?: GtTypeExtHist;
+     warehouseValidate?: string;
+     lockWarehouse?: string;
 }
