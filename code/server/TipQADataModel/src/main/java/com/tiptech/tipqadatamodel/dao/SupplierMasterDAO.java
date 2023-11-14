@@ -190,8 +190,8 @@ public class SupplierMasterDAO extends BaseDAO{
         }      
         sql.append("G_VENDOR.V_BUSS_CODE, \n");         //  4
         sql.append("G_VENDOR.V_LABOR_TYPE, \n");        //  5
-        sql.append("G_VENDOR.V_QUALITY_RATE, \n");      //  6
-        sql.append("G_VENDOR.V_DELIVER_RATE, \n");      //  7
+        sql.append("vr.RI_QUALITY, \n");      //  6
+        sql.append("vr.RI_DELIVERY, \n");      //  7
         sql.append("G_VENDOR.V_PRICE_RATE, \n");        //  8
         sql.append("G_VENDOR.V_OTHER_RATE, \n");        //  9
         sql.append("G_VENDOR.V_OVERALL, \n");           // 10
@@ -397,8 +397,8 @@ public class SupplierMasterDAO extends BaseDAO{
             supplier.setLastReceipt(date);
             supplier.setBusinessCode((String)item[4]);
             supplier.setLaborType((String)item[5]);
-            supplier.setQualityRating((String)item[6]);
-            supplier.setDeliveryRating((String)item[7]);
+            supplier.setQualityRating(item[6] != null ? item[6].toString() : null );
+            supplier.setDeliveryRating(item[7] != null ?  item[7].toString() : null );
             supplier.setPriceRating((String)item[8]);
             supplier.setOtherRating((String)item[9]);
 //            supplier.setOverall1Month((item[10] != null)?((BigDecimal)item[10]) : null);

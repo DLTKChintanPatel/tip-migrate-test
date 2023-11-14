@@ -138,6 +138,7 @@ public class GtType  extends DomainBase {
     private String notiTempltWarnUser;
     private String notiTempltEscalation;
     private String gtPrgNotifTemplt;
+    private String requireToolClass;
 
     public GtType() {
     }
@@ -1153,5 +1154,13 @@ public class GtType  extends DomainBase {
 
     public void setGtPrgNotifTemplt(String gtPrgNotifTemplt) {
         this.gtPrgNotifTemplt = gtPrgNotifTemplt;
+    }
+
+    public String getRequireToolClass() {
+        return requireToolClass;
+    }
+
+    public void setRequireToolClass(String requireToolClass) {
+        this.requireToolClass = requireToolClass;
     }
 }

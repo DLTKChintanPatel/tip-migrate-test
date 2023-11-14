@@ -1962,6 +1962,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         getQueryForSerialAssign(req, sb, ignorWildCard);
 
+        sb.append("LEFT JOIN SN_TRANS_CURR ON ( G_WORK_ORDERS.WORK_ORDER =  SN_TRANS_CURR.WORK_ORDER )  \n");
+        sb.append("      AND SN_TRANS_CURR.BUSINESS_UNIT IN ( :businessUnitList )  \n");
+
         if(!isNullorEmpty(req.getGroupNumber())) {
             sb.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS \n ");
             sb.append("      ON G_WORK_ORDERS.WORK_ORDER = WOS.WORK_ORDER \n ");
@@ -2276,6 +2279,10 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" AND G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED = :templateRouteNumberUsed ");
         }
 
+        if(!isNullorEmpty( req.getWorkCenter()) ){
+            sb.append(" AND (SN_TRANS_CURR.WORK_CENTER = :workCenter) \n ");
+        }
+
         sb.append(projectAccessCondition);
         sb.append("\n");
 
@@ -2496,6 +2503,10 @@ public class WorkOrderDAO extends BaseDAO {
 
         if(req.getTemplateRouteNumberUsed() > 0) {
             query.setParameter("templateRouteNumberUsed", req.getTemplateRouteNumberUsed());
+        }
+
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
         }
         //Execute query and get response:
         logger.error("TWJ-8760: query.list process Started ");

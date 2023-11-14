@@ -87,6 +87,7 @@ import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -1813,9 +1814,9 @@ public class DashboardService {
         try {
             tx = session.beginTransaction();
             NativeQuery query = session.createNativeQuery(request.getQuerySQL());
-            int queryResult = (int)query.uniqueResult();
+            long queryResult = ((Number) query.uniqueResult()).longValue();
             tx.commit();
-            response.setQueryResult(queryResult);
+            response.setQueryResult((int) queryResult);
         }catch(NonUniqueResultException e){
             response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
         }

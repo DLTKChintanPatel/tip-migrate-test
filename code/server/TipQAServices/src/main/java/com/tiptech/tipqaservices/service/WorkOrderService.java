@@ -1509,17 +1509,19 @@ public class WorkOrderService {
                 String reportName = workOrder + " Traveler Report.pdf";
                 reportName = reportService.removeSpecialCharacters(reportName);
 
-                reportService.exportToPdf(jasperPrint, responsePdf, reportName);
-                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
-                if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                    stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
-                }
-                if (stepToAttachmentsMap.size() > 0) {
-                    fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
-                    String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
-                    reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
-                } else {
-                    reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
+                if (!isNull(jasperPrint) && jasperPrint.size() != 0) {
+                    reportService.exportToPdf(jasperPrint, responsePdf, reportName);
+                    Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+                    if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                        stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                    }
+                    if (stepToAttachmentsMap.size() > 0) {
+                        fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
+                        String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
+                        reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
+                    } else {
+                        reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
+                    }
                 }
             }
         }

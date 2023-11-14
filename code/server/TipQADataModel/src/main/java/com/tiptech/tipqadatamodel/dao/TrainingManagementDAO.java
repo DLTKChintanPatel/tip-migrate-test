@@ -862,6 +862,14 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmJobCodeToSkills;
     }
 
+    public List<TmJobCodeToSkills> getTmJobCodeToSkillListUsingBuList(String jobCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "jobCode", jobCode));
+        List<TmJobCodeToSkills>  tmJobCodeToSkills = queryList(TmJobCodeToSkills.class, conditions);
+        return tmJobCodeToSkills;
+    }
+
     public List<TmJobCodeToSkillLevelRelationDetailsDTO> getTmJobCodeToSkillRelationList(String jobCode, List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT TM_JOB_CODE_TO_SKILLS.JOB_CODE,");
