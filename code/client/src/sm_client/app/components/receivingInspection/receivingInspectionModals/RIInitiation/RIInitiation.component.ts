@@ -147,6 +147,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
                 this.domain.initiationRecordsSavedLocally = false;
                 this.okOrCancelClickedInInitiationModal = true;
+                this.domain.modifiedRiIdentRec.riRecord.inspRequired = this.domain.requireRiInspection === "T" ? "T" : "F";
                 this.saveRiRecord().then(() => {
                     this.okfunction.emit();
                 });
