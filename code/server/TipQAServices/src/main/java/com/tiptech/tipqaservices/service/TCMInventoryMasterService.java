@@ -666,6 +666,8 @@ public class TCMInventoryMasterService {
         if(req.isCommentUpdated()){
             inventory.setCommentMtsn(memosDAO.updateMemo(session, "TCM", req.getCommentText(), req.getBusinessUnit(), inventory.getCommentMtsn()));
         }
+        
+        inventory.setReasonForAdjustmentMtsn(memosDAO.updateMemo(session, "TCM", req.getReasonForAdjustmentText(), req.getBusinessUnit(), inventory.getReasonForAdjustmentMtsn()));
 
         TipUtils.dateEqual(now, now);
         Long days = partObj.getShelfLife();
