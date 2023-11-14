@@ -239,6 +239,12 @@ public class CaTypeHist  extends DomainBase {
      private String limitReassignToAuthor;
      private String calcWflDueWithDefFlwDays;
      private String subtierSupplierValidate;
+    private String useLocationFactoryRel;
+    private String useLocationWorkCenterRel;
+
+    private String validateAssignedToDueDateWca;
+
+    private String validateAssignedToDueDateWfl;
 
      private CaTypeExtHist caTypeExt;
 
@@ -2211,12 +2217,44 @@ public class CaTypeHist  extends DomainBase {
         this.subtierSupplierValidate = subtierSupplierValidate;
     }
 
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getUseLocationWorkCenterRel() {
+        return useLocationWorkCenterRel;
+    }
+
+    public void setUseLocationWorkCenterRel(String useLocationWorkCenterRel) {
+        this.useLocationWorkCenterRel = useLocationWorkCenterRel;
+    }
+
     public CaTypeExtHist getCaTypeExt() {
         return  this.caTypeExt;
     }
 
     public void setCaTypeExt(CaTypeExtHist caTypeExt) {
         this.caTypeExt = caTypeExt;
+    }
+
+    public String getValidateAssignedToDueDateWca() {
+        return validateAssignedToDueDateWca;
+    }
+
+    public void setValidateAssignedToDueDateWca(String validateAssignedToDueDateWca) {
+        this.validateAssignedToDueDateWca = validateAssignedToDueDateWca;
+    }
+
+    public String getValidateAssignedToDueDateWfl() {
+        return validateAssignedToDueDateWfl;
+    }
+
+    public void setValidateAssignedToDueDateWfl(String validateAssignedToDueDateWfl) {
+        this.validateAssignedToDueDateWfl = validateAssignedToDueDateWfl;
     }
 
     @Override

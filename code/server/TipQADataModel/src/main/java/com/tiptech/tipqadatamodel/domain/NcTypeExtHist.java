@@ -74,6 +74,7 @@ public class NcTypeExtHist {
         this.lockNcEndItemSn = "F";
         this.forceDefectLoc = "F";
         this.validateResponsibleUser = "O";
+
     }
 
     public long getNcTypeHistPk() {

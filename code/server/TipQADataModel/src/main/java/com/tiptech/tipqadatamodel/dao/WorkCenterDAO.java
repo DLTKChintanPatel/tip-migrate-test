@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.GLocationWorkCenterRel;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
@@ -17,6 +19,10 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,34 +45,50 @@ public class WorkCenterDAO extends BaseDAO {
     }
     
     public List<GWorkCenter> getWorkCenterList(FindFormWorkCenterRequestDTO req, List<String> businessUnits){
-        List<QueryCondition> conditions = new ArrayList<>();
-        List<OrderCondition> orders = new ArrayList<>();
-        
-        if(!StringHelper.isNullorEmpty(req.getrStatus())){
-            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getrStatus()));
-        }else{
-            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GWorkCenter> criteria = builder.createQuery(GWorkCenter.class);
+        Root<GWorkCenter> root = criteria.from(GWorkCenter.class);
+        Root<GLocationWorkCenterRel> subRoot = criteria.from(GLocationWorkCenterRel.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        if (!StringHelper.isNullorEmpty(req.getrStatus())) {
+            predicates.add(builder.equal(root.get("RStatus"), req.getrStatus()));
+        } else {
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
         
-        if(!StringHelper.isNullorEmpty(req.getWorkCenter())){
-            if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "workCenter", req.getWorkCenter()));
-            }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", req.getWorkCenter()));
-            }
-        }
-        if(!StringHelper.isNullorEmpty(req.getDescription())){
-            if(req.getDescription().contains("%") || req.getDescription().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "wcDesc", req.getDescription()));
-            }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "wcDesc", req.getDescription()));
+        if (!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+            if (req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
+                predicates.add(builder.like(root.get("workCenter"), req.getWorkCenter()));
+            } else {
+                predicates.add(builder.equal(root.get("workCenter"), req.getWorkCenter()));
             }
         }
 
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "workCenter"));
-        List<GWorkCenter> response = queryList(GWorkCenter.class, conditions, orders);
-        return response;
+        if (!StringHelper.isNullorEmpty(req.getDescription())) {
+            if (req.getDescription().contains("%") || req.getDescription().contains("_")) {
+                predicates.add(builder.like(root.get("wcDesc"), req.getDescription()));
+            } else {
+                predicates.add(builder.equal(root.get("wcDesc"), req.getDescription()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getLocateCode())) {
+            predicates.add(builder.equal(root.get("workCenter"), subRoot.get("workCenter")));
+            predicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            predicates.add(builder.equal(subRoot.get("locateCode"), req.getLocateCode()));
+        }
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("workCenter")))
+                .distinct(true);
+
+        List<GWorkCenter> resultList = session.createQuery(criteria).getResultList();
+        return resultList;
     }
     
     public GWorkCenter getWorkCenterRecord(String workCenter, String businessUnit) {
