@@ -85,6 +85,8 @@ public class ApqType extends DomainBase {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date nextRunDate;
 
+    private String validateAssignedToDueDateWp;
+
     public long getApqTypePk() {
         return apqTypePk;
     }
@@ -641,4 +643,11 @@ public class ApqType extends DomainBase {
         return type + '-' + businessUnit;
     }
 
+    public String getValidateAssignedToDueDateWp() {
+        return validateAssignedToDueDateWp;
+    }
+
+    public void setValidateAssignedToDueDateWp(String validateAssignedToDueDateWp) {
+        this.validateAssignedToDueDateWp = validateAssignedToDueDateWp;
+    }
 }

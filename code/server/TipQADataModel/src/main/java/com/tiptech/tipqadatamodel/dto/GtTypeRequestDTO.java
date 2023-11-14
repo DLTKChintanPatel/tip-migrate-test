@@ -143,6 +143,7 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
      private Boolean useHistory;
      private GtTypeExt gtTypeExt;
      private boolean currentBUOnly;
+     private String requireToolClass;
 
     public String getCcPrimaryLocationContact() {
         return ccPrimaryLocationContact;
@@ -1110,6 +1111,14 @@ public class GtTypeRequestDTO extends BaseRequestDTO {
 
     public void setCurrentBUOnly(boolean currentBUOnly) {
         this.currentBUOnly = currentBUOnly;
+    }
+
+    public String getRequireToolClass() {
+        return requireToolClass;
+    }
+
+    public void setRequireToolClass(String requireToolClass) {
+        this.requireToolClass = requireToolClass;
     }
 
     @Override

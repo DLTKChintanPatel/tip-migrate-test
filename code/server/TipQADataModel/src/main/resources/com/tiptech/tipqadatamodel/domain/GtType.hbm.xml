@@ -704,6 +704,13 @@
     <property name="manageCalibByStatus" type="string">
       <column length="1" name="MANAGE_CALIB_BY_STATUS" default="'N'"/>
     </property>
+    <property name="requireToolClass" type="string">
+      <column length="1" name="REQUIRE_TOOL_CLASS" not-null="true">
+        <comment>
+            Define validation type required for 'Assset Classification'.
+        </comment>
+      </column>
+    </property>
     <one-to-one name="gtTypeExt" cascade="all" />
   </class>
 
