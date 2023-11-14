@@ -104,6 +104,10 @@ public class DmType  extends DomainBase {
      private String defaultDocPath;
     private String useLocationFactoryRel;
 
+     private String validateAssignedToDueDateWe;
+
+     private String validateAssignedToDueDateWr;
+
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
     }
@@ -934,6 +938,22 @@ public class DmType  extends DomainBase {
     @Override
     public String toString() {
         return "DmType{" + "dmTypePk=" + dmTypePk + ", dmTypeCode=" + dmTypeCode + ", typeDesc=" + typeDesc + ", typeRestricted=" + typeRestricted + ", frequencyType=" + frequencyType + ", frequencyNumber=" + frequencyNumber + ", assignAuthOwner=" + assignAuthOwner + ", reqReviewScheduled=" + reqReviewScheduled + ", alwViewObsDoc=" + alwViewObsDoc + ", alwViewExpReviewDateDoc=" + alwViewExpReviewDateDoc + ", alwViewSupersededDoc=" + alwViewSupersededDoc + ", promptForCommentsReassign=" + promptForCommentsReassign + ", promptForCommentsReverse=" + promptForCommentsReverse + ", reassignResetEscalation=" + reassignResetEscalation + ", escNotifyWe=" + escNotifyWe + ", escNotifyWa=" + escNotifyWa + ", escNotifyWr=" + escNotifyWr + ", escNotifyRel=" + escNotifyRel + ", escOverdueWe=" + escOverdueWe + ", escOverdueWa=" + escOverdueWa + ", escOverdueWr=" + escOverdueWr + ", escOverdueRel=" + escOverdueRel + ", revisedBy=" + revisedBy + ", revisionDate=" + revisionDate + ", commentsMtsn=" + commentsMtsn + ", commentsStringMtsn=" + commentsStringMtsn + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", revision=" + revision + ", enableLinkedPc=" + enableLinkedPc + ", appliesToDmViewer=" + appliesToDmViewer + ", autoReleaseDoc=" + autoReleaseDoc + ", autoLinkDoc=" + autoLinkDoc + ", autoAssignDocAuthor=" + autoAssignDocAuthor + ", autoAssignDocOwner=" + autoAssignDocOwner + ", alwVdFromWe=" + alwVdFromWe + ", alwVdFromApp=" + alwVdFromApp + ", alwVdFromWrel=" + alwVdFromWrel + ", alwVdFromRel=" + alwVdFromRel + ", autoFillTitle=" + autoFillTitle + ", autoSaveDoc=" + autoSaveDoc + ", autoProcessFromWe=" + autoProcessFromWe + ", usingNcTrace=" + usingNcTrace + ", forceReassignComment=" + forceReassignComment + ", forceReverseComment=" + forceReverseComment + ", forcePriorRevSuperseded=" + forcePriorRevSuperseded + ", rptHeader=" + rptHeader + ", contractValidate=" + contractValidate + ", projectValidate=" + projectValidate + ", priorityValidate=" + priorityValidate + ", lockProjectFld=" + lockProjectFld + ", lockContractFld=" + lockContractFld + ", lockPriorityFld=" + lockPriorityFld + ", pnValidate=" + pnValidate + ", lockSupersededFld=" + lockSupersededFld + ", useAsFillInTemplate=" + useAsFillInTemplate + ", useDmTypeToCatRel=" + useDmTypeToCatRel + ", activateSecdDocManagement=" + activateSecdDocManagement + ", alwProcessPrimaryOnly=" + alwProcessPrimaryOnly + ", alwReleaseSecdOnly=" + alwReleaseSecdOnly + ", lockReleaseSecdOnly=" + lockReleaseSecdOnly + ", alwEditPeriodicReview=" + alwEditPeriodicReview + ", identifierValidate=" + identifierValidate + ", titleValidate=" + titleValidate + ", referencedocValidate=" + referencedocValidate + ", categoryValidate=" + categoryValidate + ", documentrevValidate=" + documentrevValidate + ", factoryValidate=" + factoryValidate + ", editCommentsWoReverse=" + editCommentsWoReverse + ", editKeywordsWoReverse=" + editKeywordsWoReverse + ", editParentdocWoReverse=" + editParentdocWoReverse + ", promptForCommentsStatus=" + promptForCommentsStatus + ", activateParallelEmails=" + activateParallelEmails + ", alwRvrsFromObs=" + alwRvrsFromObs + ", resetObsStatusToWe=" + resetObsStatusToWe + ", editTitleWoReverse=" + editTitleWoReverse + ", editIdentifierWoReverse=" + editIdentifierWoReverse + ", editAuthorWoReverse=" + editAuthorWoReverse + ", editOwnerWoReverse=" + editOwnerWoReverse + ", editDocRevisionWoReverse=" + editDocRevisionWoReverse + ", activeViewReleasedNoti=" + activeViewReleasedNoti + '}';
+    }
+
+    public String getValidateAssignedToDueDateWe() {
+        return validateAssignedToDueDateWe;
+    }
+
+    public void setValidateAssignedToDueDateWe(String validateAssignedToDueDateWe) {
+        this.validateAssignedToDueDateWe = validateAssignedToDueDateWe;
+    }
+
+    public String getValidateAssignedToDueDateWr() {
+        return validateAssignedToDueDateWr;
+    }
+
+    public void setValidateAssignedToDueDateWr(String validateAssignedToDueDateWr) {
+        this.validateAssignedToDueDateWr = validateAssignedToDueDateWr;
     }
     
     
