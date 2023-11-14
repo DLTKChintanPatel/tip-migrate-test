@@ -138,4 +138,5 @@ export interface GtMasterRequestDTO extends BaseDTO {
     fromCopyWizard?: string;
     sourceToolNum?: string;
     useAssetStockLocRel?: string;
+    warehouse?: string;
 }

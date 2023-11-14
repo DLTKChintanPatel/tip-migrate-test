@@ -1455,7 +1455,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.warningMessage = this.vari[0].THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED + " " + this.vari[0].QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO + "\n\n" + this.warningMessage;
         }
 
-        //Check for missing criteria status
+           //Check for missing criteria status
         if ( this.inspectionData.ipTypeObj.statusRequired == "T" ) {
             let criteriaCodes = [];
             for ( let b = 0;b < this.inspectionData.specificCriteriaDTOList.length;b++ ) {
