@@ -67,7 +67,7 @@ export interface GtType  extends BaseInterface {
      attachmentGrp?: number;
      manufacturerValidate?: string;
      employeeValidateTrans?: string;
-    promptPasswd?: string;
+     promptPasswd?: string;
      reqNcCalComplete?: string;
      reqNcClsCalComplete?: string;
      escNotifyPm?: number;
@@ -117,6 +117,7 @@ export interface GtType  extends BaseInterface {
      ccAlternateLocationContact?: string;
      manageCalibByStatus?: string;
      warehouseValidate?: string;
+     requireToolClass?: string;
     
    // one-to-one
      gtTypeExt?: GtTypeExt;

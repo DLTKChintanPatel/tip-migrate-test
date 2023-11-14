@@ -116,6 +116,7 @@ export interface GtTypeHist extends BaseInterface {
      ccSecondaryLocationContact?: string;
      ccAlternateLocationContact?: string;
      manageCalibByStatus?: string;
+     requireToolClass?: string;
      gtTypeExt?: GtTypeExtHist;
      warehouseValidate?: string;
      lockWarehouse?: string;
