@@ -445,6 +445,9 @@
                 <comment>Next Run Date: Indicates next run date of the scheduler to update schedule status.</comment>
             </column>
         </property>
+        <property name="validateAssignedToDueDateWp" type="string">
+            <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WP"  default="'F'" not-null="true"/>
+        </property>
     </class>
 
     <database-object>

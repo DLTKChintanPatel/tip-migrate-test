@@ -267,9 +267,12 @@ public class CaType  extends DomainBase {
     private String discrepancyDescTable;
     private String followUpDesc;
     private String followUpDescTable;
+
     private String tabOptForContainmentAction;
 
+    private String validateAssignedToDueDateWca;
 
+    private String validateAssignedToDueDateWfl;
 
     public CaType() {
     }
@@ -2436,12 +2439,30 @@ public class CaType  extends DomainBase {
         return type + '-' + businessUnit;
     }
 
+
     public String getTabOptForContainmentAction() {
         return tabOptForContainmentAction;
     }
 
     public void setTabOptForContainmentAction(String tabOptForContainmentAction) {
         this.tabOptForContainmentAction = tabOptForContainmentAction;
+    }
+
+
+    public String getValidateAssignedToDueDateWca() {
+        return validateAssignedToDueDateWca;
+    }
+
+    public void setValidateAssignedToDueDateWca(String validateAssignedToDueDateWca) {
+        this.validateAssignedToDueDateWca = validateAssignedToDueDateWca;
+    }
+
+    public String getValidateAssignedToDueDateWfl() {
+        return validateAssignedToDueDateWfl;
+    }
+
+    public void setValidateAssignedToDueDateWfl(String validateAssignedToDueDateWfl) {
+        this.validateAssignedToDueDateWfl = validateAssignedToDueDateWfl;
     }
 
     @Override
