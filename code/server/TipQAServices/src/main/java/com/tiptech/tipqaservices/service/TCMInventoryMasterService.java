@@ -408,6 +408,8 @@ public class TCMInventoryMasterService {
         inventory.setRevisedBy(loginId);
         inventory.setDateRevised(currentDate);
         inventory.setShelfLifeCalcDateType("I");
+        inventory.setInitialContainerQty(BigDecimal.ONE);
+        inventory.setRemainingContainerQty(BigDecimal.ONE);
 
         InvAndInStatusResponseDTO statusResponseDTO = temperatureControlledMaterialDAO.getInvAndInInventoryStatuses(businessUnitList);
         inventory.setInventoryStatus(statusResponseDTO.getDefaultStatus());
