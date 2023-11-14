@@ -30,12 +30,11 @@ public class NcParetoBarChartCustomizer implements JRChartCustomizer {
         //Print value on top of each bar
         renderer.setBaseItemLabelGenerator(new StandardCategoryItemLabelGenerator());
         renderer.setBaseItemLabelsVisible(true);
-//        //Hide list of series
-//        renderer.setBaseSeriesVisible(false);
-//        //Reduce the font size of label on top of Bar
+
+//      Reduce the font size of label on top of Bar
         Font font = new Font("Dialog", Font.LAYOUT_LEFT_TO_RIGHT, 6);
         renderer.setBaseItemLabelFont(font);
-//        //Reduce the font size of Label in Base
+//      Reduce the font size of Label in Base
         CategoryAxis axis = categoryPlot.getDomainAxis();
         axis.setTickLabelFont(font);
     }
