@@ -673,6 +673,7 @@ public class ValidationService {
             req.setBusinessUnit(aBusinessUnit);
             req.setUseContractToLocation(useContractToLocation);
             req.setContract(contract);
+            req.setIgnoreLikeOp(true);
 
             List<GLocationCodes> locationCodes = locationDAO.getLocationCodesPerModule(session, businessUnits, req);
             resultPair.isSuccessful = (!locationCodes.isEmpty());
@@ -762,7 +763,7 @@ public class ValidationService {
             req.setUseProgramToProject(useProgramToProject);
             req.setProgramCode(programCode);
             req.setBusinessUnit(aBusinessUnit);
-
+            req.setIngoreLikeOp(true);
             List<GProject> projects;
             if(session == null) {
                 projects = projectDAO.getProjectCodesPerModule(businessUnits, req, null, null);

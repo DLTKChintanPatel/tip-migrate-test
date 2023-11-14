@@ -18,6 +18,7 @@ public class FindFormLocationCodeRequestDTO extends BaseRequestDTO {
     private String alternateContact;
     private String useContractToLocation;
     private String contract;
+    private boolean ignoreLikeOp;
 
     public String getPrimaryContact() {
         return primaryContact;
@@ -82,7 +83,15 @@ public class FindFormLocationCodeRequestDTO extends BaseRequestDTO {
     public void setContract(String contract) {
         this.contract = contract;
     }
-    
+
+    public boolean isIgnoreLikeOp() {
+        return ignoreLikeOp;
+    }
+
+    public void setIgnoreLikeOp(boolean ignoreLikeOp) {
+        this.ignoreLikeOp = ignoreLikeOp;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
