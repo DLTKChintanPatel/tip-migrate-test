@@ -130,6 +130,8 @@ public class GtType  extends DomainBase {
      private String ccSecondaryLocationContact;
      private String ccAlternateLocationContact;
      private String manageCalibByStatus;
+     private String lockWarehouse;
+     private String warehouseValidate;
      
     // one-to-one
     private GtTypeExt gtTypeExt;
@@ -138,6 +140,7 @@ public class GtType  extends DomainBase {
     private String notiTempltWarnUser;
     private String notiTempltEscalation;
     private String gtPrgNotifTemplt;
+    private String requireToolClass;
 
     public GtType() {
     }
@@ -1151,7 +1154,31 @@ public class GtType  extends DomainBase {
         return gtPrgNotifTemplt;
     }
 
+    public String getLockWarehouse() {
+        return lockWarehouse;
+    }
+
+    public void setLockWarehouse(String lockWarehouse) {
+        this.lockWarehouse = lockWarehouse;
+    }
+
+    public String getWarehouseValidate() {
+        return warehouseValidate;
+    }
+
+    public void setWarehouseValidate(String warehouseValidate) {
+        this.warehouseValidate = warehouseValidate;
+    }
+
     public void setGtPrgNotifTemplt(String gtPrgNotifTemplt) {
         this.gtPrgNotifTemplt = gtPrgNotifTemplt;
+    }
+
+    public String getRequireToolClass() {
+        return requireToolClass;
+    }
+
+    public void setRequireToolClass(String requireToolClass) {
+        this.requireToolClass = requireToolClass;
     }
 }

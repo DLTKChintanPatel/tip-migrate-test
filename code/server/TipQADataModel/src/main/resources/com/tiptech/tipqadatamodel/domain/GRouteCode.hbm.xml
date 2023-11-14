@@ -74,7 +74,7 @@
       </column>
     </property>
     <property name="mrpRouteRev" type="string">
-      <column length="6" name="MRP_ROUTE_REV"/>
+      <column length="20" name="MRP_ROUTE_REV"/>
     </property>
     <property name="supersedePrev" type="string">
       <column length="1" name="SUPERSEDE_PREV" not-null="true" default="'F'"/>
