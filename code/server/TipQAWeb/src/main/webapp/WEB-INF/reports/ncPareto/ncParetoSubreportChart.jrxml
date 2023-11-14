@@ -23,7 +23,7 @@
 		<groupHeader>
 			<band height="400" splitType="Stretch">
 				<barChart>
-					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.BarChartCustomizer">
+					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.NcParetoBarChartCustomizer">
 						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="400" uuid="920f9299-6e18-4855-8082-781836598207">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						</reportElement>
