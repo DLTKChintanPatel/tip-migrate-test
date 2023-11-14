@@ -8,7 +8,7 @@ import { InventoryMasterDomain } from "../inventoryMaster.domain";
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, dateToFrmtLocalDateTime, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -44,6 +44,7 @@ import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TCMTransactionUpdateLocationCodeDTO } from 'src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -71,6 +72,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     locationCodeEdited: boolean;
     previousLocation: string;
     shelfLifeCalcDateType: string;
+    reasonForAdjustmentText: string;
+    adjustmentQty: number;
+    newRemainingContainerQty: number;
+    updateRemainingQty: boolean = false;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -228,6 +233,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.stockRoomLocation = this.domain.imSetup.stockRoomLocation;
             this.gtLocationList = lodash.cloneDeep(this.domain.gtLocationList);
             this.record.initialContainerQty = this.initContainerQtyFromModal;
+            this.record.remainingContainerQty = this.record.initialContainerQty;
             this.updateShelfLifeCalcDateType();
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
@@ -527,7 +533,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.tipSharedService.angularDataService.addMRUEntry('storageLocMRU', this.record.toolNum);
         }
 
-        let params = {
+        let params: TCMInventorySaveOrUpdateRequestDTO = {
             "inventory": {
                 ...this.record,
                 "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
@@ -548,8 +554,14 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "validationSuppress":      validationSuppress ? true : false,
             "acceptedWarn":            acceptedWarn ? true : false,
             "numberOfCopies":          this.domain.numberOfCopies,
-            "copyInventoryRecordList": this.domain.copyRecordGenerateList
+            "copyInventoryRecordList": this.domain.copyRecordGenerateList,
+            "reasonForAdjustmentText": this.reasonForAdjustmentText,
         };
+
+        if (this.updateRemainingQty) {
+            params.inventory.remainingContainerQty = this.newRemainingContainerQty;
+            this.updateRemainingQty = false;
+        }
 
         this.queryCurrentReceiverNumber(receiverData => {
             if (this.domain.newRecord && receiverData && receiverData.inspStatus.toUpperCase() == "C") {
@@ -1074,6 +1086,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.memoEdited = false;
         this.record = {} ;
         this.record = lodash.cloneDeep(this.domain.currentSelectedIM);
+        this.record.remainingContainerQty = this.record.initialContainerQty;
         this.record.inventoryItemNumber = "";
         this.record.container = "";
         this.record.requalificationPerformed = 0;
@@ -1504,7 +1517,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         let initConainerQtyValidation = this.validateInitContainerQty(this.initContainerQtyFromModal);
 
         if (initConainerQtyValidation.validation == true) {
-            this.record.remainingContainerQty = this.record.initialContainerQty;
             hideModal('#initContainerQtyModal');
             this.handleInventoryRecordChange();
             this.findStorageLocationOnBlur();
@@ -1577,5 +1589,35 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         } else {
             this.shelfLifeCalcDateType = 'N/A';
         }
+    }
+
+    openAdjustmentModal() {
+        this.adjustmentQty = null;
+        this.newRemainingContainerQty = null;
+        this.reasonForAdjustmentText = null;
+        showModal("#adjustmentModal");
+    }
+
+    adjustmentModalClickOk() {
+        console.log("closeModal");
+        if (isNullOrEmptyZeroAsNotNull(this.reasonForAdjustmentText)) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_RASON_FOR_ADJUSTMENT'), 
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus("reasonForAdjustmentTextId");
+                });
+        } else {
+            hideModal("#adjustmentModal");
+            this.updateRemainingQty = true;
+            this.saveData();
+        }
+    }
+
+    refreshAdjustmentQty() {
+        console.log("refresh");
+        this.newRemainingContainerQty = this.record.remainingContainerQty + this.adjustmentQty;
+    }
+
+    isNullOrUndefined(field: any): boolean {
+        return isNullOrUndefined(field);
     }
 }
