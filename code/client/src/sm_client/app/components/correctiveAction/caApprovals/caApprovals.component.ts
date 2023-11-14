@@ -5,7 +5,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import $log from 'hlog';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -171,6 +171,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	setEditorConfig() {
 		let editorConfig = getDefaultHtmlEditorConfig();
+		editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
 		setHtmlConfigToComponent(this.approvalComments, editorConfig);
 		setHtmlConfigToComponent(this.instructionComments, editorConfig);
 		setHtmlConfigToComponent(this.apprRejectComments, editorConfig);

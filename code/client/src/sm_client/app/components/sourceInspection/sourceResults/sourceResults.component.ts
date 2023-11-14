@@ -5,7 +5,7 @@ import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceResultsService } from "./sourceResults.service";
 import $log from 'hlog';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -2838,7 +2838,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
      
@@ -2860,6 +2862,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     this.resultsRemarksChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.recordIsViewOnly || this.currentRowIsReadOnly || this.suppressCriteria;
 
@@ -2882,6 +2885,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     // this.inspectorRemarksChanged();  During migration we did not find this method.
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.recordIsViewOnly ;
        

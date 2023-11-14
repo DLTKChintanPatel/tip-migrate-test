@@ -18,7 +18,7 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { CaTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/CaTaskPlanTemplateUpper.model';
 import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/CaTaskPlanCaCodeTemplateSaveRequestDTO.model';
 import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/CaTaskPlanTemplateLowerDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -160,6 +160,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.caCodeHtmlEditorComponent, editorConfig);
     }

@@ -27,7 +27,7 @@ import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/datas
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
@@ -529,6 +529,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.updateTaskDescriptionText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         setHtmlConfigToComponent(this.taskDescriptionComponent, editorConfig);
@@ -555,6 +556,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.updateTaskResultsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         setHtmlConfigToComponent(this.taskResultComponent, editorConfig);
@@ -699,6 +701,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.cmTaskCodeTextComponent, editorConfig);
     }
 

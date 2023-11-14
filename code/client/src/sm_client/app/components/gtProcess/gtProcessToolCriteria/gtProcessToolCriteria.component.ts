@@ -27,7 +27,7 @@ import { TipSkillValidationComponent } from '../../common/tipSkillValidation/tip
 import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
@@ -1546,6 +1546,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     setEditorConfigForIns() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.instructionHtmlEditorComponent, editorConfig);
     }
 
@@ -1562,6 +1567,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     self.changedMemotext();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.resultHtmlEditorComponent, editorConfig);
     }

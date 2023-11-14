@@ -30,7 +30,7 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { CaStdLines } from "src/sm_client/app/common/dataservice/domain/caStdLines.model";
@@ -1625,6 +1625,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.standardTextComments, editorConfig);
 	}
 

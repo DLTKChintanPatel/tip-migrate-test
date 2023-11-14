@@ -9,7 +9,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
 import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
@@ -1537,6 +1537,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.clauseIdNotesHtmlEditorComponent, editorConfig);
     }
 
@@ -1544,6 +1549,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.poLineTextHtmlEditorComponent, editorConfig);
 
     }
@@ -1552,6 +1562,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.poLineHeaderTextHtmlEditorComponent, editorConfig);
     }
 
@@ -1651,6 +1666,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
@@ -1658,6 +1678,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
     }
 

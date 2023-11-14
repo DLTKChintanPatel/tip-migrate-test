@@ -8,7 +8,7 @@ import { TraceElementStatusQueryRequestDTO } from "src/sm_client/app/common/data
 import { TraceElementQueryResponseObj } from "src/sm_client/app/common/dataservice/dto/traceElementQueryResponseObj.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -319,6 +319,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
                     this.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.snCommentsTextContainer, editorConfig);
     }

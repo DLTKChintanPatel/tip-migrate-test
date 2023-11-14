@@ -7,7 +7,7 @@ import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeHistoryService } from './gtTypeHistory.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GtTypeHist } from 'src/sm_client/app/common/dataservice/domain/gtTypeHist.model';
@@ -192,6 +192,11 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
 		setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
 		setHtmlConfigToComponent(this.ertificationReportHtmlEditorComponent, editorConfig);
     }

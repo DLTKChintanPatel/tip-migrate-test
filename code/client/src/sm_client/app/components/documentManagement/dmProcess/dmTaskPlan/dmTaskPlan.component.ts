@@ -10,7 +10,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
@@ -470,17 +470,28 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     this.updateTaskPlanText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
     }
 
     setEditorConfigForTaskCodeSelect(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.dmTaskCodeComments, editorConfig);
     }
 
     setEditorConfigForTemplateSelect(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.dmTaskTemplateComments, editorConfig);
     }
 
@@ -495,6 +506,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     this.updateResultText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.resultsComments, editorConfig);
     }

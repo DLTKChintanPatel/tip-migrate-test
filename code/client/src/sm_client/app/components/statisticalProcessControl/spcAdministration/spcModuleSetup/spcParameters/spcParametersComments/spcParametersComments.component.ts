@@ -3,7 +3,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
@@ -94,6 +94,7 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
                     this.updateTcmParamsCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
     }

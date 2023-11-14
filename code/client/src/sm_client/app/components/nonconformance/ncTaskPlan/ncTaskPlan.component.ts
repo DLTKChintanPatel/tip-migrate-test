@@ -28,7 +28,7 @@ import { NcTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataserv
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -1578,6 +1578,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.updateTaskPlanText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
     }
@@ -1592,6 +1593,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.updateResultText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.resultsComments, editorConfig);
         setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
@@ -1599,11 +1601,21 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     setEditorConfigForTaskCodeSelect() {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
     }
 
     setEditorConfigForTemplateSelect() {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
     }
 
