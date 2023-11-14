@@ -193,6 +193,7 @@ public class GtMasterRequestDTO extends BaseRequestDTO {
     private String storageType;
     private String setAllocMatCureOnOpComp;
     private String initMachHandlExpInSfe;
+    private String warehouse;
 
 
     //is call from Interface - Agent variable
@@ -2007,6 +2008,14 @@ public class GtMasterRequestDTO extends BaseRequestDTO {
 
     public String getUseAssetStockLocRel() {
         return useAssetStockLocRel;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 
     public void setUseAssetStockLocRel(String useAssetStockLocRel) {

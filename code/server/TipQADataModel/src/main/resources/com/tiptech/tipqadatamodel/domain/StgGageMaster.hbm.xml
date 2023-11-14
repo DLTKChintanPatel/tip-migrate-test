@@ -223,6 +223,9 @@
     <property name="gtMasterTextClob" type="clob">
         <column name="GT_MASTER_TEXT"/>
     </property>
+    <property name="warehouse" type="string">
+        <column name="WAREHOUSE" length="8"/>
+    </property>
 
 </class>
     <database-object>

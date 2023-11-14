@@ -1540,6 +1540,12 @@ public class GageAndToolService {
             fails.put("toolFamily", validation.getText());
         }
 
+        validation = ValidationType.fromString(gtType.getWarehouseValidate());
+        resultPair = validationService.validateWarehouse(gtMaster.getWarehouse(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("warehouse", validation.getText());
+        }
+
 
         //Without validation parameter
         //Skill Level

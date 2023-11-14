@@ -131,6 +131,8 @@ public class GtTypeHist  extends DomainBase {
      private String ccSecondaryLocationContact;
      private String ccAlternateLocationContact;
      private String manageCalibByStatus;
+     private String warehouseValidate;
+     private String lockWarehouse;
      private String requireToolClass;
      
      private GtTypeExtHist gtTypeExt;
@@ -1132,6 +1134,20 @@ public class GtTypeHist  extends DomainBase {
         this.gtTypeExt = gtTypeExt;
     }
 
+    public String getWarehouseValidate() {
+        return warehouseValidate;
+    }
+
+    public void setWarehouseValidate(String warehouseValidate) {
+        this.warehouseValidate = warehouseValidate;
+    }
+
+    public String getLockWarehouse() {
+        return lockWarehouse;
+    }
+
+    public void setLockWarehouse(String lockWarehouse) {
+        this.lockWarehouse = lockWarehouse;
     public String getRequireToolClass() {
         return requireToolClass;
     }
