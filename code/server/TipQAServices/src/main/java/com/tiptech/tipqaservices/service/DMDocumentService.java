@@ -557,8 +557,7 @@ public class DMDocumentService {
         } else {
             upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
         }
-//        if (upperLevel != null) {
-//            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel, req.isShowAll());
+
         Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
         Boolean isLatestRivRec = true;
         List<String> parentDmDocRevList = new ArrayList<>();
@@ -581,6 +580,7 @@ public class DMDocumentService {
                 parentTree.setParentId(0L);
                 tempTree.add(parentTree);
                 if(isLatestRivRec) {
+                    // Adding the latest doc rev for screens(like DMViewer > List  >  View DM Family) that display the most recent document revision tree only.
                     response.setDocumentFamilyTreeView(tempTree);
                     isLatestRivRec = false;
                 }

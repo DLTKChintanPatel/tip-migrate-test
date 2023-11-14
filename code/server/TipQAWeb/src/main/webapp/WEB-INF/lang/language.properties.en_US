@@ -11743,3 +11743,4 @@ PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING = Please enter Score for Criteria(
 REACTIVATE_CONFIRM_MANUFACTURING_PLAN=This Manufacturing Plan is currently inactive. Would you like to reactivate?
 TM_SKILL_LEVEL = Skill Level
 INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE = Inventory item status is set to inactive.
+REVISION_OF=Revision %1% of %2%
