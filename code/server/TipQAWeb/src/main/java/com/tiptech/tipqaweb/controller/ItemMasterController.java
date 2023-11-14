@@ -9,6 +9,7 @@ import com.tiptech.tipqaservices.dto.GetRelatedSegmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRelatedSegmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartNumberInfoRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRelatedSegmentRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
@@ -45,7 +46,7 @@ public class ItemMasterController {
         "MDfrmItemMaster953", "IPfrmIpCriteria121","CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHfrmChType506", "CAfrmCaProcess1", "SFEfrmIpFirstReceipt827",
         "FMEfrmFmeProcess1098","IPfrmIpInspect4", "IPfrmIpRecord121","IPfrmIpSkipLot121", "SNfrmSnLogEvents5","MDfrmRouting953","SFEfrmManufacturingPlan822", "NCtsDisposition349", "NCfrmNcProcess65",
          "RIfrmRIInspect2", "RIfrmRiRecord70", "RSKfrmRskProcess1114","RSKfrmRskType1124", "SFEfrmGSerialAssignments822", "SNfrmGSerialAssignments5", "SNfrmSnTransHist214", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5","SNfrmSnBOM5",
-         "SPCfrmSpcPastResults302", "TCMfrmMaterialAllocation998", "TCMfrmInventoryMaster998","SNfrmSnConfiguration5", "SNfrmSnSetup482", "SNfrmSnConfiguration5"};
+         "SPCfrmSpcPastResults302", "TCMfrmMaterialAllocation998", "TCMfrmInventoryMaster998","SNfrmSnConfiguration5", "SNfrmSnSetup482", "SNfrmSnConfiguration5", "RIfrmRiMaster70"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -158,6 +159,27 @@ public class ItemMasterController {
         try {
             if (req != null && req.validate()) {
                 response =  itemMasterService.getPartFamilies( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new FindPartNumberResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "itemMaster/getPartNumberInfoList", method = RequestMethod.PUT)
+    public @ResponseBody FindPartNumberResponseDTO getPartNumberInfoList(@RequestBody PartNumberInfoRequestDTO req) {
+        FindPartNumberResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = itemMasterService.getPartNumberInfoList(req);
+                } else {
+                    throw new IllegalStateException("Unauthorized Access");
+                }
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

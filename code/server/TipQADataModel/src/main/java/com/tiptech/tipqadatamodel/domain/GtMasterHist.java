@@ -178,6 +178,7 @@ public class GtMasterHist  extends DomainBase {
      private String storageType;
      private String setAllocMatCureOnOpComp;
     private String initMachHandlExpInSfe;
+    private String warehouse;
 
     //Agent Fields
     @JsonSerialize(using = UTCDateSerializer.class)
@@ -1220,6 +1221,14 @@ public class GtMasterHist  extends DomainBase {
 
     public void setUseAssetStockLocRel(String useAssetStockLocRel) {
         this.useAssetStockLocRel = useAssetStockLocRel;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 }
 

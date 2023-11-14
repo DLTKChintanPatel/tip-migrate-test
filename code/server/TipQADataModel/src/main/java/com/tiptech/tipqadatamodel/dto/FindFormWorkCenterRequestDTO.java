@@ -13,6 +13,7 @@ public class FindFormWorkCenterRequestDTO extends BaseRequestDTO{
     
     private String workCenter;
     private String description;
+    private String locateCode;
 
     public String getWorkCenter() {
         return workCenter;
@@ -29,5 +30,12 @@ public class FindFormWorkCenterRequestDTO extends BaseRequestDTO{
     public void setDescription(String description) {
         this.description = description;
     }
-    
+
+    public String getLocateCode() {
+        return locateCode;
+    }
+
+    public void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
+    }
 }

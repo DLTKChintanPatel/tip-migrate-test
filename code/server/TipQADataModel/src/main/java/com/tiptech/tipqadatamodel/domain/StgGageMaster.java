@@ -108,6 +108,7 @@ public class StgGageMaster extends StgMasterBase {
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "gtMasterText", columnDefinition = "CLOB", nullable = true)
     private Clob gtMasterTextClob;
+    private String warehouse;
 
     public long getStgGageMasterPk() {
         return stgGageMasterPk;
@@ -623,6 +624,14 @@ public class StgGageMaster extends StgMasterBase {
         this.gtMasterText = clobToString(gtMasterTextClob);
     }
 
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
     @Override
     public String toString() {
         return "StgGageMaster{" +
@@ -689,7 +698,8 @@ public class StgGageMaster extends StgMasterBase {
                 ", fedSupplyClass='" + fedSupplyClass + '\'' +
                 ", locationCode='" + locationCode + '\'' +
                 ", gtMasterText='" + gtMasterText + '\'' +
-                ", gtMasterTextClob=" + gtMasterTextClob +
+                ", gtMasterTextClob=" + gtMasterTextClob + '\'' +
+                ", warehouse=" + warehouse +
                 '}';
     }
 }

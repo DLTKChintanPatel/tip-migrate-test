@@ -1217,6 +1217,8 @@ public class DMDocumentService {
         String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings()  || isNull(req.isFromDmEvaluation()));
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
             return response;
         }
         
