@@ -14,6 +14,8 @@
 	<parameter name="columnHeader1" class="java.lang.String"/>
 	<parameter name="columnHeader2" class="java.lang.String"/>
 	<parameter name="columnHeader3" class="java.lang.String"/>
+	<parameter name="highestCount" class="java.lang.String"/>
+	<parameter name="countInterval" class="java.lang.String"/>
 	<parameter name="ncParetoGroupDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
@@ -36,7 +38,7 @@
 	<detail>
 		<band height="50">
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" isPrintRepeatedValues="false" x="0" y="1" width="555" height="40" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+				<reportElement positionType="Float" x="0" y="1" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -51,6 +53,12 @@
 				</subreportParameter>
 				<subreportParameter name="columnHeader3">
 					<subreportParameterExpression><![CDATA[$P{columnHeader3}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="highestCount">
+					<subreportParameterExpression><![CDATA[$P{highestCount}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="countInterval">
+					<subreportParameterExpression><![CDATA[$P{countInterval}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncParetoGroupDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncParetoSubreportChart.jasper"]]></subreportExpression>

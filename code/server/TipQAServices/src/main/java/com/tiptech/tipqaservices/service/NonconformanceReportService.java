@@ -2071,32 +2071,74 @@ public class NonconformanceReportService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
                                                          
         ncParetoData = nonconformanceDAO.ncParetoCountList(request, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
-        
-        JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
-        Map parameters = new HashMap();
-        parameters.put("reportHeader", "NC Pareto");
-        parameters.put("dateRange", dateRange);
-        parameters.put("groupByName", groupMap.get("columnHeader2"));
-        
-        //setheader names depending on quantity type
-        if(request.getParetoOption().equals("Q")){
-            parameters.put("columnHeader1", "Quantity Nonconforming");
+
+        List<NcParetoCountDTO> filteredList = new ArrayList<>();
+        NcParetoCountDTO tempNcParetoDTO = null;
+        // collect records containing null or empty string in headerValue2
+        for(NcParetoCountDTO record: ncParetoData) {
+            if("".equals(record.getGroup()) || isNullorEmpty(record.getGroup())) {
+                if(tempNcParetoDTO == null) {
+                    record.setGroup("<BLANK>");
+                    tempNcParetoDTO = record;
+                } else {
+                    tempNcParetoDTO.setQtySum(tempNcParetoDTO.getQtySum() + record.getQtySum());
+                }
+            } else {
+                filteredList.add(record);
+            }
         }
-        if(request.getParetoOption().equals("D")){
-            parameters.put("columnHeader1", "Defect Quantity");
+        if(tempNcParetoDTO != null) {
+            int index;
+            for (index = 0; index < filteredList.size(); index++) {
+                if (tempNcParetoDTO.getQtySum() >= filteredList.get(index).getQtySum()) {
+                    break;
+                }
+            }
+            filteredList.add(index, tempNcParetoDTO);
         }
-        if(request.getParetoOption().equals("C")){
-            parameters.put("columnHeader1", "Cost of Quality");
+
+        int partitionSize = 30;
+        List<List<NcParetoCountDTO>> partitionedLists = new ArrayList<>();
+        for (int iterator = 0; iterator < filteredList.size(); iterator += partitionSize) {
+            partitionedLists.add(filteredList.subList(iterator, Math.min(iterator + partitionSize, filteredList.size())));
         }
-        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
-        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+        List<JasperPrint> printList = new ArrayList<>();
+        Long highestCount = (filteredList.get(0).getQtySum()/20 + 1) * 20;
+        highestCount += highestCount/10;
+        Long countInterval = (highestCount / 10);
+
+
+
+        for (List<NcParetoCountDTO> shortNcParetoDTO : partitionedLists) {
+            JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(shortNcParetoDTO);
+            Map parameters = new HashMap();
+            parameters.put("reportHeader", "NC Pareto");
+            parameters.put("dateRange", dateRange);
+            parameters.put("groupByName", groupMap.get("columnHeader2"));
+
+            //setheader names depending on quantity type
+            if(request.getParetoOption().equals("Q")){
+                parameters.put("columnHeader1", "Quantity Nonconforming");
+            }
+            if(request.getParetoOption().equals("D")){
+                parameters.put("columnHeader1", "Defect Quantity");
+            }
+            if(request.getParetoOption().equals("C")){
+                parameters.put("columnHeader1", "Cost of Quality");
+            }
+            parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+            parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+//            parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
+            parameters.put("highestCount", highestCount.toString());
+            parameters.put("countInterval", countInterval.toString());
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
+            printList.add(jasperPrint);
+        }
         
         long start = System.currentTimeMillis();
-        
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        reportService.exportToPdf(printList, response, "NC Pareto.pdf");
         return response;
     }
     
@@ -2119,35 +2161,44 @@ public class NonconformanceReportService {
 
         fillNcPareto(ncParetoData, request, groupMap);
 
-        ReportResponseDTO response = new ReportResponseDTO();
-
-        if(request.getReportStyle().equals("C")) {
-            int partitionSize = 10;
-            List<List<NcParetoDTO>> partitionedLists = new ArrayList<>();
-            for (int iterator = 0; iterator < ncParetoData.size(); iterator += partitionSize) {
-                partitionedLists.add(ncParetoData.subList(iterator, Math.min(iterator + partitionSize, ncParetoData.size())));
+        List<NcParetoDTO> filteredList = new ArrayList<>();
+        NcParetoDTO tempNcParetoDTO = null;
+        // collect records containing null or empty string in headerValue2
+        for(NcParetoDTO record: ncParetoData) {
+            if("<BLANK>".equals(record.getHeaderValue2())) {
+                if(tempNcParetoDTO == null) {
+                    tempNcParetoDTO = record;
+                } else {
+                    tempNcParetoDTO.setHeaderValue1(tempNcParetoDTO.getHeaderValue1() + record.getHeaderValue1());
+                }
+            } else {
+                filteredList.add(record);
             }
-//        partitionedLists.add(ncParetoData.subList(0,1));
-            List<JasperPrint> printList = new ArrayList<>();
-
-            for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
-                JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(shortNcParetoDTO);
-                Map parameters = new HashMap();
-                parameters.put("reportHeader", "NC Pareto");
-                parameters.put("dateRange", dateRange);
-                parameters.put("groupByName", groupMap.get("columnHeader2"));
-                parameters.put("columnHeader1", "Nonconformance Count");
-                parameters.put("columnHeader2", groupMap.get("columnHeader2"));
-                parameters.put("columnHeader3", groupMap.get("columnHeader3"));
-                parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
-                JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
-                printList.add(jasperPrint);
+        }
+        if(tempNcParetoDTO != null) {
+            int index;
+            for (index = 0; index < filteredList.size(); index++) {
+                if (tempNcParetoDTO.getHeaderValue1() >= filteredList.get(index).getHeaderValue1()) {
+                    break;
+                }
             }
+            filteredList.add(index, tempNcParetoDTO);
+        }
 
-            reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
-        } else {
-            JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
+        int partitionSize = 30;
+        List<List<NcParetoDTO>> partitionedLists = new ArrayList<>();
+        for (int iterator = 0; iterator < filteredList.size(); iterator += partitionSize) {
+            partitionedLists.add(filteredList.subList(iterator, Math.min(iterator + partitionSize, filteredList.size())));
+        }
+        List<JasperPrint> printList = new ArrayList<>();
+        Long highestCount = (filteredList.get(0).getHeaderValue1()/20 + 1) * 20;
+        highestCount += highestCount/10;
+        Long countInterval = (highestCount / 10);
 
+
+
+        for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
+            JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(shortNcParetoDTO);
             Map parameters = new HashMap();
             parameters.put("reportHeader", "NC Pareto");
             parameters.put("dateRange", dateRange);
@@ -2156,13 +2207,17 @@ public class NonconformanceReportService {
             parameters.put("columnHeader2", groupMap.get("columnHeader2"));
             parameters.put("columnHeader3", groupMap.get("columnHeader3"));
             parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
-
+            parameters.put("highestCount", highestCount.toString());
+            parameters.put("countInterval", countInterval.toString());
             JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-            reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
+            printList.add(jasperPrint);
         }
+               
         long start = System.currentTimeMillis();
 
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
         
         return response;
     }

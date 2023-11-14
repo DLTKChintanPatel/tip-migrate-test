@@ -9,6 +9,8 @@
 	<parameter name="columnHeader1" class="java.lang.String"/>
 	<parameter name="columnHeader2" class="java.lang.String"/>
 	<parameter name="columnHeader3" class="java.lang.String"/>
+	<parameter name="highestCount" class="java.lang.String"/>
+	<parameter name="countInterval" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -21,11 +23,15 @@
 	</variable>
 	<group name="ReportContents">
 		<groupHeader>
-			<band height="400" splitType="Stretch">
+			<band height="550">
 				<barChart>
-					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.NcParetoBarChartCustomizer">
-						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="400" uuid="920f9299-6e18-4855-8082-781836598207">
+					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.BarChartCustomizer">
+						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="550" uuid="f6208e41-550b-4207-953b-e76ee3b50f8d">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="net.sf.jasperreports.customizer.0.minValue" value="0"/>
+							<property name="net.sf.jasperreports.customizer.class.0" value="net.sf.jasperreports.customizers.axis.RangeAxisCustomizer"/>
+							<propertyExpression name="net.sf.jasperreports.customizer.0.maxValue"><![CDATA[$P{highestCount}]]></propertyExpression>
+							<propertyExpression name="net.sf.jasperreports.customizer.0.tickUnit"><![CDATA[$P{countInterval}]]></propertyExpression>
 						</reportElement>
 						<chartTitle>
 							<font size="12"/>
