@@ -4230,9 +4230,16 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            isEmailSent = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
-                    toId, null, true,
-                    isTaskAssignee, taskPlanRecord, false).getLeft();
+            List<String> buList = businessUnitService.getBusinessUnitList(rskRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                isEmailSent = false;
+                showErrorLogForInactiveApprovalGroups("RSK", gApprGroups, true, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), "G");
+            } else {
+                isEmailSent = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
+                        toId, null, true,
+                        isTaskAssignee, taskPlanRecord, false).getLeft();
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
@@ -4888,6 +4895,15 @@ public class NotificationTemplateService {
             //Format assigned to ends
 
             populateTemplateFieldsForRsk(notificationTemplate, rskRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("RSK", primaryLogins, true, escalation, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("RSK", ccLogins, false, escalation, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), rtype, notificationTemplate, emailByLogin);
 
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
