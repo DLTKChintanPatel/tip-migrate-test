@@ -446,7 +446,14 @@ public class NotificationTemplateService {
             toId = ncRecord.getNcWhoResp();
         }
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null);
+            List<String> buList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("NC", gApprGroups, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
+            } else {
+                response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -834,6 +841,16 @@ public class NotificationTemplateService {
 
             populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp, taskCodeList);
             //notificationTemplate.setSubject(populateFieldsForNC(notificationTemplate.getSubject(), ncRecord, true, comments, emailOptions, ncRecord.getNcWhoResp()));
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("NC", primaryLogins, true, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("NC", ccLogins, false, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), rtype, notificationTemplate, emailByLogin);
+
 
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -2192,8 +2209,15 @@ public class NotificationTemplateService {
         }
 
         if (!isNullorEmpty(toId) && !userLogin.equals(toId)) {
-            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
-                    ncTaskPlanAssignTo, false, false, false, null);
+            List<String> buList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("NC", gApprGroups, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
+            } else {
+                response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
+                        ncTaskPlanAssignTo, false, false, false, null);
+            }
             if(toId != null && !TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
