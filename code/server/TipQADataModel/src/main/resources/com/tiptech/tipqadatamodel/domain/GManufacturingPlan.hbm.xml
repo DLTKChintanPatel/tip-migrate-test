@@ -73,7 +73,7 @@
             </column>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column length="6" name="MRP_ROUTE_REV"/>
+            <column length="20" name="MRP_ROUTE_REV"/>
         </property>
         <property name="cmRecordPk" type="java.lang.Long">
             <column name="CM_RECORD_PK" precision="10" scale="0">

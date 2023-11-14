@@ -720,6 +720,7 @@
             data.V = Validate (there must be a warehouse and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in tool
             the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
       </column>
+    </property>
     <property name="requireToolClass" type="string">
         <column length="1" name="REQUIRE_TOOL_CLASS" not-null="true">
             <comment>
