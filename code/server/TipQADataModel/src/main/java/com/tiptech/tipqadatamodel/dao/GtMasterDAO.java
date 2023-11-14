@@ -557,7 +557,8 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.STORAGE_TYPE, \n");
         sql.append("GT_MASTER.SET_ALLOC_MAT_CURE_ON_OP_COMP, \n");
         sql.append("GT_MASTER.INIT_MACH_HANDL_EXP_IN_SFE, \n");
-        sql.append("GT_MASTER.USE_ASSET_STOCK_LOC_REL \n");
+        sql.append("GT_MASTER.USE_ASSET_STOCK_LOC_REL, \n");
+        sql.append("GT_MASTER.WAREHOUSE \n");
     }
 
     public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
@@ -811,6 +812,8 @@ public class GtMasterDAO extends BaseDAO {
         obj.setInitMachHandlExpInSfe(StringHelper.getStringValueFromQueryResult(item[idx]));
  	    idx++;
  	    obj.setUseAssetStockLocRel(StringHelper.getStringValueFromQueryResult(item[idx]));
+        idx++;
+        obj.setWarehouse(StringHelper.getStringValueFromQueryResult(item[idx]));
         return idx;
     }
     

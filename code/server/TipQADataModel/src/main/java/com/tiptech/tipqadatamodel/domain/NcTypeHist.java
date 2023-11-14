@@ -382,6 +382,12 @@ public class NcTypeHist extends DomainBase {
     private String validateOnSubassyAppliesTo;
     private String limitSpecificOperationSteps;
     private String editReportableOnDispTab;
+
+    private String useLocationFactoryRel;
+    private String useLocationWorkCenterRel;
+
+    private String validateAssignedToDueDateWd;
+    private String validateAssignedToDueDateWcl;
     // one-to-one
     private NcTypeExtHist ncTypeExtHist;
 
@@ -3306,6 +3312,38 @@ public class NcTypeHist extends DomainBase {
 
     public void setEditReportableOnDispTab(String editReportableOnDispTab) {
         this.editReportableOnDispTab = editReportableOnDispTab;
+    }
+
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getUseLocationWorkCenterRel() {
+        return useLocationWorkCenterRel;
+    }
+
+    public void setUseLocationWorkCenterRel(String useLocationWorkCenterRel) {
+        this.useLocationWorkCenterRel = useLocationWorkCenterRel;
+    }
+
+    public String getValidateAssignedToDueDateWd() {
+        return validateAssignedToDueDateWd;
+    }
+
+    public void setValidateAssignedToDueDateWd(String validateAssignedToDueDateWd) {
+        this.validateAssignedToDueDateWd = validateAssignedToDueDateWd;
+    }
+
+    public String getValidateAssignedToDueDateWcl() {
+        return validateAssignedToDueDateWcl;
+    }
+
+    public void setValidateAssignedToDueDateWcl(String validateAssignedToDueDateWcl) {
+        this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
     }
 
     public NcTypeExtHist getNcTypeExtHist() {

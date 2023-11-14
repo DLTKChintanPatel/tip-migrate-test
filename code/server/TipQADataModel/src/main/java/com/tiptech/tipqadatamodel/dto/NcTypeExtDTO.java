@@ -381,6 +381,8 @@ public class NcTypeExtDTO {
     private String validateOnSubassyAppliesTo;
     private String editDateDueWoReverse;
     private String editReportableOnDispTab;
+    private String useLocationFactoryRel;
+    private String useLocationWorkCenterRel;
     // ext only fields
     private String lockCommodity;
     private String lockPnRevFldGen;
@@ -421,6 +423,10 @@ public class NcTypeExtDTO {
     private String isAttachmentModified;
     private String commentText;
     private String ownerValidate;
+
+    private String validateAssignedToDueDateWd;
+
+    private String validateAssignedToDueDateWcl;
 
     
     public NcTypeExtDTO() {
@@ -3330,6 +3336,22 @@ public class NcTypeExtDTO {
         this.validateOnSubassyAppliesTo = validateOnSubassyAppliesTo;
     }
 
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
+    public String getUseLocationWorkCenterRel() {
+        return useLocationWorkCenterRel;
+    }
+
+    public void setUseLocationWorkCenterRel(String useLocationWorkCenterRel) {
+        this.useLocationWorkCenterRel = useLocationWorkCenterRel;
+    }
+
     public String getLockCommodity() {
         return lockCommodity;
     }
@@ -3627,4 +3649,21 @@ public class NcTypeExtDTO {
     public void setValidateResponsibleUser(String validateResponsibleUser) {
         this.validateResponsibleUser = validateResponsibleUser;
     }
+
+    public String getValidateAssignedToDueDateWd() {
+        return validateAssignedToDueDateWd;
+    }
+
+    public void setValidateAssignedToDueDateWd(String validateAssignedToDueDateWd) {
+        this.validateAssignedToDueDateWd = validateAssignedToDueDateWd;
+    }
+
+    public String getValidateAssignedToDueDateWcl() {
+        return validateAssignedToDueDateWcl;
+    }
+
+    public void setValidateAssignedToDueDateWcl(String validateAssignedToDueDateWcl) {
+        this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
+    }
+
 }

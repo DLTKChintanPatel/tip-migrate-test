@@ -4937,4 +4937,31 @@ public class ItemDAO extends BaseDAO {
         }
         return query;
     }
+
+    @Transactional
+    public List<GItemMaster> getPartNumberInfoList(List<String> partNumberList, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getPartNumberInfoList(session, partNumberList, buList);
+    }
+
+    public List<GItemMaster> getPartNumberInfoList(Session session, List<String> partNumberList, List<String> buList) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GItemMaster> criteria = builder.createQuery(GItemMaster.class);
+        Root<GItemMaster> root = criteria.from(GItemMaster.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.in(root.get("partNumber")).value(partNumberList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.asc(root.get("partNumber")));
+
+        TypedQuery query = session.createQuery(criteria);
+
+        List<GItemMaster> result = query.getResultList();
+
+        return result;
+    }
 }
