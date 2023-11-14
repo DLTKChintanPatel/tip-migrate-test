@@ -2,11 +2,11 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
-import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -33,8 +33,8 @@ export class RiMasterRelationService {
       .pipe(map(response => response.body));
   }
 
-  getPartNumberList(params: FindPartNumberRequestDTO) {
-    return this.angularDataService.getPartNumberList(params);
+  getPartNumberInfo(params: ItemMasterRequestDTO) {
+    return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {

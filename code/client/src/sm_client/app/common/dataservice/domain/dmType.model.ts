@@ -86,5 +86,6 @@ export class DmType implements BaseInterface{
     escOverdueRelViewNoti?: number;
     escNotifyRelViewNoti?: number;
     defaultDocPath?: string;
+    useLocationFactoryRel?: string;
     dmTypeExt?: DmTypeExt;
 }

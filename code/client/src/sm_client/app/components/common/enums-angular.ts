@@ -2780,6 +2780,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Mass Process and Mass Reverse Validation Report Grid
   MASS_VALIDATION_REPORT_GRID_CONTAINER = "massValidationReportGridContainer",
 
+  // MD > Location to Factory Code
+  LOCATION_CODE_LIST_GRID_CONTAINER = "locationCodeListGridContainer",
+  LOCATION_CODE_LIST_GRID_GENERIC_NAME = "ocationCodeListGridGenericName",
+  LOCATION_TO_FACTORY_RELATION_GRID_CONTAINER = "locationToFactoryRelationGridContainer",
+  LOCATION_TO_FACTORY_RELATION_GRID_GENERIC_NAME = "locationToFactoryRelationGridGenericName",
+  
   //TCM -> Transaction IN -> Split Record
   TCM_SPLIT_RECORD_LIST_GRID_CONTAINER = 'tcmSplitRecordListGridContainer',
     

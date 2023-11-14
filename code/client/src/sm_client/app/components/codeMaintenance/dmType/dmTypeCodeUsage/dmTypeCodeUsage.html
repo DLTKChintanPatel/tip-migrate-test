@@ -13,6 +13,15 @@
             </div>
             <div class="row">
                 <label>
+                    <input id='useLocationFactoryRelId' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly"
+                        [(ngModel)]="domain.dmType.useLocationFactoryRel" (ngModelChange)="domain.setEditedDMType('useLocationFactoryRel', domain.dmType.useLocationFactoryRel);"
+                        tipTrueFalseValue trueValue="T" falseValue="F"
+                    />
+                    {{vari[0].USE_LOCATION_FACTORY_RELATION}}
+                </label>
+            </div>
+            <div class="row">
+                <label>
                     <input id='dmTypeCodeUsage2' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly"
                         tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.setEditedDMType('appliesToDmViewer', domain.dmType.appliesToDmViewer);"
                         [(ngModel)]="domain.dmType.appliesToDmViewer"

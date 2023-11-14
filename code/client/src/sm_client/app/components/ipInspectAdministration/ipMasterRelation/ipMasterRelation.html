@@ -12,7 +12,7 @@
             </div>
             <div class="col-md-8 col-sm-6 has-feedback">
                 <input id='ipMasterRelation1' type="text" list="partNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.partNumber" class="form-control" capitalize="true"
-                 [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="partNum" autocomplete="off" (blur)="findPartInformation()">
+                 [disabled]="objectIsNullOrEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.ipMasterPk > 0 || domain.partNumberDisabled || domain.isViewOnly()" name="partNum" autocomplete="off">
                  <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>

@@ -6,7 +6,7 @@
             <select class="form-control col-md-2" id="allow-deny"
                 [disabled]="domain.isScreenReadOnly"
                 (ngModelChange)="programCodeAccessChanged()"
-                [(value)]="domain.currentBusinessUnitDetail.programCodeAccess"> 
+                [(ngModel)]="domain.currentBusinessUnitDetail.programCodeAccess"> 
                 <option value = "A">A</option>
                 <option value = "D">D</option>
             </select>

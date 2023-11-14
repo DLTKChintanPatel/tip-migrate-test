@@ -473,6 +473,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling.mode = "standard";
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps() && !this.viewOnly,

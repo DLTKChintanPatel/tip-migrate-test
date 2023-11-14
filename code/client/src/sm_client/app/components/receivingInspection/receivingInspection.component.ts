@@ -382,7 +382,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                         }
                     });
-                }
+                } 
+                
                 this.domain.riAssociatedSubTierSuppliersGridData = [];
                 this.riSelectSIModalHasClosed = false;
                 this.findFormLoaded.riinitiationmodal = true;
@@ -1688,6 +1689,30 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.stateToReturn = null;
             this.domain.sessionSn = null;
         }
+    }
+
+    attemptInitiation() {
+        if(this.domain.currentSelectedRI.inspRequired === "T") {
+            this.domain.requireRiInspection = "T";
+            this.openInitiationModal();
+        } else {
+            this.openInspectionNotRequiredWarningModal();
+        }
+    }
+
+    openInspectionNotRequiredWarningModal() {
+        showModal("#initiateWithoutInspRequired");
+    }
+
+    closeInspectionNotRequiredWarningModal() {
+        hideModal("#initiateWithoutInspRequired");
+    }
+
+    startInitiationProcess(inspReq: boolean = false) {
+        this.domain.requireRiInspection = inspReq ? "T" : "F";
+
+        this.closeInspectionNotRequiredWarningModal();
+        this.openInitiationModal();
     }
 }
 

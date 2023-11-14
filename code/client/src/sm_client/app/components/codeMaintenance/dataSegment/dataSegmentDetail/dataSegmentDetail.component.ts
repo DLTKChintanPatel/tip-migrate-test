@@ -73,6 +73,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     updatedRecordAssetRowIndex: number;
     dataSegmentTypeList: any[];
     vari: any[];
+    segmentNameMaxLength: number;
     
     //* grid containers
     customDataCalcGridContainer: string;
@@ -202,6 +203,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if(this.uiRouter.globals.params['initNew']){
             this.initNew();
         }
+
+        this.segmentNameMaxLength = 40;
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -2088,6 +2091,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         } else if (!this.objectIsEmpty(this.segmentRecord)) {
             this.dataModified();
             this.updatePreviewElement();
+        }
+        if(this.selectedElementType.id == 'spcDataEntry' && this.segmentNameMaxLength == 40) {
+            this.segmentRecord.label = this.segmentRecord.label.slice(0,20);
+            this.segmentNameMaxLength = 20;
+        } else if(this.segmentNameMaxLength == 20) {
+            this.segmentNameMaxLength = 40;
         }
     }
 

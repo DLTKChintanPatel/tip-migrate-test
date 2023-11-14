@@ -2898,6 +2898,15 @@ import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.m
 import { AmTypeToPfCodeRelListRequestDTO } from './dto/amTypeToPfCodeRelListRequestDTO.model';
 import { AmTypeToPfCodeRelListResponseDTO } from './dto/amTypeToPfCodeRelListResponseDTO.model';
 import { SaveAmTypeToPfCodeRelRequestDTO } from './dto/saveAmTypeToPfCodeRelRequestDTO.model';
+import { LocationFactoryRelDeleteRequestDTO } from './dto/locationFactoryRelDeleteRequestDTO.model';
+import { LocationFactoryRelListResponseDTO } from './dto/locationFactoryRelListResponseDTO.model';
+import { LocationFactoryRelSaveUpdateRequestDTO } from './dto/locationFactoryRelSaveUpdateRequestDTO.model';
+import { LocationWorkCenterRelDeleteRequestDTO } from './dto/locationWorkCenterRelDeleteRequestDTO.model';
+import { LocationWorkCenterRelListResponseDTO } from './dto/locationWorkCenterRelListResponseDTO.model';
+import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCenterRelSaveUpdateRequestDTO.model';
+import { FindFormWorkCenterRequestDTO } from './dto/findFormWorkCenterRequestDTO.model';
+import { FindFormFactoryCodeRequestDTO } from './dto/findFormFactoryCodeRequestDTO.model';
+import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4239,6 +4248,10 @@ export class AngularDataService {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
     }
 
+    getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('itemMaster/getPartNumberInfoList', params).pipe(map(response => response.body));
+    }
+
     findCauseCodeList(params: FindFormCauseCodeRequestDTO) {
         return this.doPut<FindFormCauseCodeResponseDTO>('find/getCauseCode', params).pipe(map(response => response.body));
     }
@@ -4279,7 +4292,7 @@ export class AngularDataService {
         return this.doPut<FindFormPartCriticalityListResponseDTO>('find/partCriticality', params, hideLoadPanel).pipe(map(response => response.body));
     }
 
-    getFactoryList(params: FactoryCodeListRequestDTO) {
+    getFactoryList(params: FindFormFactoryCodeRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesPerModule', params).pipe(map(response => response.body));
     }
 
@@ -4414,7 +4427,7 @@ export class AngularDataService {
         return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params).pipe(map(response => response.body));
     }
 
-    findWorkCenterListFindForm(params: WorkCenterListRequestDTO) {
+    findWorkCenterListFindForm(params: FindFormWorkCenterRequestDTO) {
         return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params).pipe(map(response => response.body));
     }
 
@@ -13380,5 +13393,29 @@ saveOrUpdateAccessControlModule(params) {
 
     saveAmTypeToPfCodeRel(params: SaveAmTypeToPfCodeRelRequestDTO) {
         return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/saveAmTypeToPfCodeRel', params);
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
+        return this.doPut<LocationFactoryRelListResponseDTO>('ncGeneral/getLocationFactoryRelList', params);
+    }
+
+    saveUpdateLocationFactoryRel(params: LocationFactoryRelSaveUpdateRequestDTO) {
+        return this.doPut<LocationFactoryRelListResponseDTO>('ncGeneral/saveUpdateLocationFactoryRel', params);
+    }
+
+    deleteLocationFactoryRel(params: LocationFactoryRelDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ncGeneral/deleteLocationFactoryRel', params);
+    }
+
+    getLocationWorkCenterRelList(params: LocationCodeListRequestDTO) {
+        return this.doPut<LocationWorkCenterRelListResponseDTO>('ncGeneral/getLocationWorkCenterRelList', params);
+    }
+
+    saveUpdateLocationWorkCenterRel(params: LocationWorkCenterRelSaveUpdateRequestDTO) {
+        return this.doPut<LocationWorkCenterRelListResponseDTO>('ncGeneral/saveUpdateLocationWorkCenterRel', params);
+    }
+
+    deleteLocationWorkCenterRel(params: LocationWorkCenterRelDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ncGeneral/deleteLocationWorkCenterRel', params);
     }
 }

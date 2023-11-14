@@ -77,6 +77,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     lockedSn:number;
     uiLayout: any;
     saveRiSubTiersFromInitiation: boolean;
+    requireRiInspection: string;
     queryCheckBoxData:any;
     validationMap:any;
     recordIsEdited:boolean;

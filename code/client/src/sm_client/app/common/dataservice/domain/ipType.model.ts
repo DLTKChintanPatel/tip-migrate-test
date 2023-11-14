@@ -141,5 +141,6 @@ export interface IpType extends DomainBase {
     reportFooterCommentsText?: string;
     isHeaderTextRevised?: string;
     isFooterTextRevised?: string;
+    useLocationFactoryRel?: string;
     ipTypeExt?: IpTypeExt;
 }

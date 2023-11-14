@@ -2390,6 +2390,20 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmFactoryToOperation953 ? this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('MDfrmLocationToFactoryCode953'),
+                                        "name":       lang.LOCATION_TO_FACTORY_CODE,
+                                        "url":        "app.locationtofactoryrelation.locationtofactoryrelationquery",
+                                        "parentName": "app.locationtofactoryrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToFactoryCode953 ? this.userData.menuAccessMap.MDfrmLocationToFactoryCode953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmLocationToWorkCenter953'),
+                                        "name":       lang.LOCATION_TO_WORK_CENTER,
+                                        "url":        "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
+                                        "parentName": "app.locationtoworkCenterrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToWorkCenter953 ? this.userData.menuAccessMap.MDfrmLocationToWorkCenter953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmProcessToDefect953'),
                                         "name":       lang.PROCESS_TO_DEFECT,
                                         "url":        "app.processtodefectrelation.processtodefectrelationquery",
