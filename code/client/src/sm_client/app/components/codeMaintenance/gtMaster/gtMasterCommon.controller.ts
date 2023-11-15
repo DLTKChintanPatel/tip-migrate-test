@@ -1245,9 +1245,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (this.domain.gtType.autoSequenceToolnumbers == "T") {
             if (this.domain.gtType.toolNumPrefix) {
                 toolNum = this.domain.gtType.toolNumPrefix + '-';
-            } else {
-                toolNum = '';
-            }
+            } 
+            
             toolNum += 'NEW';
         }
 
