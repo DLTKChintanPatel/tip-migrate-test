@@ -11,6 +11,7 @@ public class DocumentFamilyViewRequestDTO extends BaseRequestDTO{
     boolean showAll;
 
     private boolean unAuthorizedDmViewer;
+    private boolean fromRelDocScreen;
 
     public Long getDmsn() {
         return dmsn;
@@ -34,5 +35,13 @@ public class DocumentFamilyViewRequestDTO extends BaseRequestDTO{
 
     public void setUnAuthorizedDmViewer(boolean unAuthorizedDmViewer) {
         this.unAuthorizedDmViewer = unAuthorizedDmViewer;
+    }
+
+    public boolean getFromRelDocScreen() {
+        return fromRelDocScreen;
+    }
+
+    public void setFromRelDocScreen(boolean fromRelDocScreen) {
+        this.fromRelDocScreen = fromRelDocScreen;
     }
 }

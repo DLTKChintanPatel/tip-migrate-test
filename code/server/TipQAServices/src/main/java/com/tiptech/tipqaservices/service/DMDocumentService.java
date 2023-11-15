@@ -544,28 +544,59 @@ public class DMDocumentService {
     public DocumentFamilyViewResponseDTO getDocumentFamilyView(
             DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+        List<DocumentFamilyNodeView> dmNodeViewList = new ArrayList<>();
+        List<DmDocumentHist> upperLevelList = new ArrayList<>();
 
-        //Get a parent level dm document
-        DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
-                req.isShowAll());
-        if (upperLevel != null) {
-            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel, req.isShowAll());
+        if(!req.getFromRelDocScreen()) {
+            //Get a parent level dm document
+            DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
+                    req.isShowAll());
+            DmDocumentHist dmDocumentHistTemp = new DmDocumentHist();
+            BeanUtils.copyProperties(dmDocumentHistTemp, upperLevelDm);
+            upperLevelList.add(dmDocumentHistTemp);
+        } else {
+            upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
+        }
 
-        //setting parent record for tree view with parentId of 0(top node)
-        List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
-        DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
-            BeanUtils.copyProperties(parentTree, upperLevel);
-            parentTree.setKeyId(upperLevel.getDmsn());
-            parentTree.setParentId(0L);
-            tempTree.add(parentTree);
-            tempResponse.setDocumentFamilyTreeView(tempTree);
-
-        response = tempResponse;
+        Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
+        Boolean isLatestRivRec = true;
+        List<String> parentDmDocRevList = new ArrayList<>();
+        for(DmDocumentHist upperLevel : upperLevelList) {
+            String major = majorRev(upperLevel.getDocRev());
+            if (StringUtils.isEmpty(major)) {
+                continue;
+            }
+            String minor = upperLevel.getDocRev().substring(major.length());
+            if (StringUtils.isEmpty(minor)) {
+                continue;
+            }
+            if (minor.equals(majorMinor.get(major))) {
+                DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel, req.isShowAll());
+                //setting parent record for tree view with parentId of 0(top node)
+                List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+                DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+                BeanUtils.copyProperties(parentTree, upperLevel);
+                parentTree.setKeyId(upperLevel.getDmsn());
+                parentTree.setParentId(0L);
+                tempTree.add(parentTree);
+                if(isLatestRivRec) {
+                    // Adding the latest doc rev for screens(like DMViewer > List  >  View DM Family) that display the most recent document revision tree only.
+                    response.setDocumentFamilyTreeView(tempTree);
+                    isLatestRivRec = false;
+                }
+                dmNodeViewList.add(tempResponse.getDocumentFamilyNodeView());
+                parentDmDocRevList.add(upperLevel.getDocRev());
+            }
+        }
+        if(!dmNodeViewList.isEmpty()) {
+            response.setDocumentFamilyNodeView(dmNodeViewList.get(0));
+            response.setDocumentFamilyNodeViewList(dmNodeViewList);
+            response.setParentDmDocRevList(parentDmDocRevList);
         }
         return response;
     }
 
-    public DocumentFamilyViewResponseDTO documentFamilyViews(DmDocument req,
+    public DocumentFamilyViewResponseDTO documentFamilyViews(DmDocumentHist req,
                                                              boolean showAllDocs) throws IllegalAccessException,
             InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
@@ -586,7 +617,8 @@ public class DMDocumentService {
                         lowerList1.getChildDmsn(), true);
                 DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
-                
+                DmDocumentHist dmDocumentHist = new DmDocumentHist();
+                BeanUtils.copyProperties(dmDocumentHist, upperLevel);
                 BeanUtils.copyProperties( tempTree, upperLevel );
                 tempTree.setParentId( req.getDmsn() );
                 tempTree.setOwnedByParent(lowerList1.getOwnedByParent());
@@ -603,7 +635,7 @@ public class DMDocumentService {
 
                 if ( upperLevel != null ) {
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
-                    responseTemp = documentFamilyViews( upperLevel, showAllDocs );
+                    responseTemp = documentFamilyViews( dmDocumentHist, showAllDocs );
                     childChart = responseTemp.getDocumentFamilyNodeView();
                     chartChildren.add( childChart );
                     BeanUtils.copyProperties( tempTree, upperLevel );

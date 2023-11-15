@@ -190,6 +190,7 @@ public class GtMasterResponseDTO extends BaseDTO {
     private List<CustomDataDTO> additionalFields;
 
     private String useAssetStockLocRel;
+    private String warehouse;
 
     /**
      * @return the toolNum
@@ -1861,5 +1862,13 @@ public class GtMasterResponseDTO extends BaseDTO {
 
     public void setUseAssetStockLocRel(String useAssetStockLocRel) {
         this.useAssetStockLocRel = useAssetStockLocRel;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 }

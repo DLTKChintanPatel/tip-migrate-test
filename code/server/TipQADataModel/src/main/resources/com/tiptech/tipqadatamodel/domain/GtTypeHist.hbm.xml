@@ -707,6 +707,20 @@
     <property name="manageCalibByStatus" type="string">
       <column length="1" name="MANAGE_CALIB_BY_STATUS" default="'N'"/>
     </property>
+    <property name="lockWarehouse" type="string">
+      <column length="1" name="LOCK_WAREHOUSE" default="'F'" not-null="true">
+        <comment>If checked, warehouse field will be readonly</comment>
+      </column>
+    </property>
+    <property name="warehouseValidate" type="string">
+      <column length="1" name="WAREHOUSE_VALIDATE" default="'O'" not-null="true">
+        <comment>Lookup Validation Warehouse: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+            the field will be accepted)L = Look up (any warehouse, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+            system will query the user 'The warehouse you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+            data.V = Validate (there must be a warehouse and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in tool
+            the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
     <property name="requireToolClass" type="string">
         <column length="1" name="REQUIRE_TOOL_CLASS" not-null="true">
             <comment>
