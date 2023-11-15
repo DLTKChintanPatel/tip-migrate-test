@@ -2892,7 +2892,14 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
+            List<String> buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("AM", gApprGroups, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), "G");
+            } else {
+                response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -3039,6 +3046,16 @@ public class NotificationTemplateService {
 
                 // String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
                 populateTemplateFieldsForAM(notificationTemplate, amRecord, comments, emailOptions);
+
+                //removing inactive logins from primary logins
+                processInactiveLoginsForShowingLog("AM", primaryLogins, true, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), rtype, notificationTemplate, emailByLogin);
+                if (primaryLogins.isEmpty()) {
+                    return true;
+                }
+
+                //removing inactive logins from cc logins
+                processInactiveLoginsForShowingLog("AM", ccLogins, false, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), rtype, notificationTemplate, emailByLogin);
+
 
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
