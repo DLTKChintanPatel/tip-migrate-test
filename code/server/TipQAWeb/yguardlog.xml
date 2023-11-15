@@ -129564,7 +129564,7 @@ to act on classes which have been obfuscated.
   <method class="com.tiptech.tipqadatamodel.dao.GStandardTextDAO" name="com.tiptech.tipqadatamodel.domain.GStandardText getStandardText(java.lang.String, java.lang.Long)" map="D"/>
   <method class="com.tiptech.tipqadatamodel.dao.GStandardTextDAO" name="java.util.List getCriteriaStatusList(com.tiptech.tipqadatamodel.domain.GStandardText, java.lang.String, java.util.List)" map="B"/>
   <class name="com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO$1" map="1"/>
-  <method class="com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO$1" name="javax.mail.PasswordAuthentication getPasswordAuthentication()" map="getPasswordAuthentication"/>
+  <method class="com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO$1" name="jakarta.mail.PasswordAuthentication getPasswordAuthentication()" map="getPasswordAuthentication"/>
   <class name="com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO" map="KB"/>
   <method class="com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO" name="byte[] exportReportToByteArray(net.sf.jasperreports.engine.JasperPrint)" map="A"/>
   <method class="com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO" name="boolean sendMail(net.sf.jasperreports.engine.JasperPrint, java.util.List)" map="A"/>
@@ -136922,12 +136922,12 @@ to act on classes which have been obfuscated.
   <class name="com.tiptech.tipqaservices.service.NotificationService$2" map="2"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService$2" name="val$smtpPassword" map="A"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService$2" name="val$smtpUserName" map="B"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService$2" name="javax.mail.PasswordAuthentication getPasswordAuthentication()" map="getPasswordAuthentication"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService$2" name="jakarta.mail.PasswordAuthentication getPasswordAuthentication()" map="getPasswordAuthentication"/>
   <class name="com.tiptech.tipqaservices.service.NotificationService$1" map="1"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService$1" name="this$0" map="A"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService$1" name="val$smtpPassword" map="B"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService$1" name="val$smtpUserName" map="C"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService$1" name="javax.mail.PasswordAuthentication getPasswordAuthentication()" map="getPasswordAuthentication"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService$1" name="jakarta.mail.PasswordAuthentication getPasswordAuthentication()" map="getPasswordAuthentication"/>
   <class name="com.tiptech.tipqaservices.service.NotificationService" map="WA"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService" name="RETRY_LIMIT" map="A"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService" name="gNotificationDao" map="B"/>
@@ -136944,19 +136944,19 @@ to act on classes which have been obfuscated.
   <field class="com.tiptech.tipqaservices.service.NotificationService" name="userInfo" map="M"/>
   <field class="com.tiptech.tipqaservices.service.NotificationService" name="logger" map="N"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendNotificationForSessionOut(java.lang.String, java.lang.String)" map="A"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendMultiPart(javax.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date, java.util.List)" map="A"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendMultiPart(jakarta.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date, java.util.List)" map="A"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="java.lang.String testSmtpConnection(java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, boolean)" map="A"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService" name="javax.mail.Session getDefaultEmailSession()" map="A"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService" name="jakarta.mail.Session getDefaultEmailSession()" map="A"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="void reinitializeNotifications()" map="B"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="void scheduleNotificationThread(com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO, java.util.Date)" map="A"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="void initNotifications()" map="C"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService" name="javax.mail.Session createEmailSession(java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, boolean)" map="B"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendMultiPart(javax.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date, javax.activation.DataSource, java.lang.String)" map="A"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendEmail(javax.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date)" map="A"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendHTMLEmail(javax.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date)" map="A"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService" name="jakarta.mail.Session createEmailSession(java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, boolean)" map="B"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendMultiPart(jakarta.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date, javax.activation.DataSource, java.lang.String)" map="A"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendEmail(jakarta.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date)" map="A"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendHTMLEmail(jakarta.mail.Session, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Date)" map="A"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateResponseDTO createOrUpdateNotification(com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO)" map="A"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateResponseDTO deleteNotification(com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO)" map="B"/>
-  <method class="com.tiptech.tipqaservices.service.NotificationService" name="javax.mail.Session createEmailSession(java.lang.String, java.lang.String, java.lang.String, java.lang.String)" map="A"/>
+  <method class="com.tiptech.tipqaservices.service.NotificationService" name="jakarta.mail.Session createEmailSession(java.lang.String, java.lang.String, java.lang.String, java.lang.String)" map="A"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="void sendEmail(java.lang.String, java.lang.String, java.lang.String, java.lang.String)" map="B"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="java.lang.String testSmtpConnection(java.lang.String, java.lang.String, java.lang.String, java.lang.String)" map="C"/>
   <method class="com.tiptech.tipqaservices.service.NotificationService" name="com.tiptech.tipqadatamodel.dto.SendNotificationResponseDTO sendNotification(com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO)" map="A"/>
