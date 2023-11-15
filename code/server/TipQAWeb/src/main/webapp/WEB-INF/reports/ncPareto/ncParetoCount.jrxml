@@ -20,9 +20,9 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="qtySum" class="java.lang.Long"/>
-	<field name="group" class="java.lang.String"/>
-	<field name="groupDesc" class="java.lang.String"/>
+	<field name="headerValue1" class="java.lang.Long"/>
+	<field name="headerValue2" class="java.lang.String"/>
+	<field name="headerValue3" class="java.lang.String"/>
 	<title>
 		<band height="67" splitType="Stretch">
 			<textField>
@@ -104,21 +104,21 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{qtySum}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{headerValue1}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="100" y="1" width="150" height="20" uuid="1a8620f7-aaf6-4726-b824-bbb1d94ffd4d"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{group} != null ? $F{group} : "<Blank>"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{headerValue2} != null ? $F{headerValue2} : "<Blank>"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="260" y="2" width="295" height="19" uuid="6ae004a3-1ebe-460a-b043-e18a4e6e1625"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{groupDesc}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{headerValue3}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
