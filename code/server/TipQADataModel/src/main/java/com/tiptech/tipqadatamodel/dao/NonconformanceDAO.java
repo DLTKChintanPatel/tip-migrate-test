@@ -1322,7 +1322,7 @@ public class NonconformanceDAO extends BaseDAO {
         Root<NcSerialMaster> root = criteria.from(NcSerialMaster.class);
         List<Predicate> predicates = new ArrayList<>();
 
-        Subquery<String> subquery = criteria.subquery(String.class);
+        Subquery<Long> subquery = criteria.subquery(Long.class);
         Root<NcSerialCreate> subRoot = subquery.from(NcSerialCreate.class);
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
@@ -5203,7 +5203,7 @@ public class NonconformanceDAO extends BaseDAO {
       List<Nonconform> response = new ArrayList<>();
       
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT *  \n");
+        sb.append(" SELECT n.*  \n");
         sb.append(" FROM nonconform n, nc_serial_master nsm  \n");
         sb.append(" WHERE n.business_unit = :businessUnit  \n");
         sb.append(" AND n.business_unit = nsm.business_unit  \n");
@@ -5234,7 +5234,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.addEntity(Nonconform.class);
+        query.addEntity("n", Nonconform.class);
         query.setParameter("businessUnit", businessUnit);
 
         if (StringUtils.isNotEmpty(pn)) {
