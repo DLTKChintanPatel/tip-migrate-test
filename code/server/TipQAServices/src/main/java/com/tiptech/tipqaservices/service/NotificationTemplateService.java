@@ -1294,6 +1294,15 @@ public class NotificationTemplateService {
             if (!primaryLogins.isEmpty()) {
                 populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
+                //removing inactive logins from primary logins
+                processInactiveLoginsForShowingLog("DM", primaryLogins, true, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
+                if (primaryLogins.isEmpty()) {
+                    return true;
+                }
+
+                //removing inactive logins from cc logins
+                processInactiveLoginsForShowingLog("DM", ccLogins, false, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
+
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
                 if (primlog.length() > 200) {
@@ -2583,7 +2592,14 @@ public class NotificationTemplateService {
                 if(!TipUtils.isApprovalGroup(toId)) {
                     acIds = businessUnitDAO.getAcIds(toId);
                 }
-                response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "", false);
+                List<String> buList = businessUnitService.getBusinessUnitList(dmRecord.getBusinessUnit());
+                GApprGroups gApprGroups = new GApprGroups();
+                if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                    response = false;
+                    showErrorLogForInactiveApprovalGroups("DM", gApprGroups, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), "G");
+                } else {
+                    response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "", false);
+                }
             } else {
                 emailResponse.setSupervisorNotFound(true);
                 emailResponse.setSentSuccess(true);
