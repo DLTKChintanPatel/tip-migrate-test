@@ -6,4 +6,5 @@ export interface MassDocReassignQueryRequestDTO extends BaseRequestDTO {
     author?: string;
     supervisor?: string;
     moduleList?: string[];
+    queryBy?: string;
 }

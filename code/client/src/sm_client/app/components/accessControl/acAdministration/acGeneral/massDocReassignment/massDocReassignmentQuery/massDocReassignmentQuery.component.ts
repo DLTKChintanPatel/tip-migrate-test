@@ -83,6 +83,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
         this.domain.queryData.seqNumber = null;
         this.domain.queryData.assignedTo = "";
         this.domain.queryData.author = "";
+        this.domain.queryData.supervisor = "";
         this.domain.queryData.moduleList = lodash.clone(this.moduleListForAssignedTo);
         this.domain.queryData.moduleListLocal = lodash.clone(this.moduleListForAssignedTo);
         this.domain.queryData.usingChildren = false;
@@ -109,7 +110,8 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
                 author:       this.domain.queryData.author,
                 supervisor:   this.domain.queryData.supervisor,
                 moduleList:   this.domain.queryData.moduleList.map(element => element.value),
-                queryLbu:     this.domain.queryData.usingChildren
+                queryLbu:     this.domain.queryData.usingChildren,
+                queryBy:      this.domain.queryData.queryBy
             };
             this.massDocReassignmentQueryService.getMassDocReassignmentQueryList(params).subscribe(data =>{
                 if (data?.message) {
@@ -120,6 +122,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
                     this.domain.currentSelectedRecord = {};
                     this.domain.newAssignedTo = "";
                     this.domain.newAuthor = "";
+                    this.domain.newSupervisor = "";
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
