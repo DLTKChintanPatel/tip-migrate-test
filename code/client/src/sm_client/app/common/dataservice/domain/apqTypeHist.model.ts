@@ -71,4 +71,5 @@ export interface ApqTypeHist extends DomainBase, BaseInterface {
     apqTypeHistPk?: number;
     scheduleAutomation?: string;
     nextRunDate?: string | Date;
+    validateAssignedToDueDateWp?: string;
 }

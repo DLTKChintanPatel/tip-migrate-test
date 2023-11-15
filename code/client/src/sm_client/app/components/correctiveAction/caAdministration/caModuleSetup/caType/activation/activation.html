@@ -380,6 +380,23 @@
                                 (focus)="helpModalListener(vari[0].MUST_FILL_IN_ASSIGNED_TO_ON_AT_LEAST_ONE_TASK_FOR_EACH_DISCREPANCY_BEFORE, 'Must_fill_in_Assigned_To', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:32')" />
                             </div>
                         </div>
+                        <div class ="row equal-margin">
+                            <div class="col-sm-8">
+                                <label class="wrap-lablel">{{vari[0].VALIDATE_ASSIGNED_TO_AND_DUE_DATE}}</label> 
+                            </div>
+                            <div class="col-sm-2">
+                                        <label>{{vari[0].WCA_ONLY}}</label>
+                                        <input id='validateAssignedToDueDateWca' type="checkbox" [disabled]="domain.isScreenReadOnly || (domain.currentSelectedRecord.enableTaskPlan == 'F')" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.validateAssignedToDueDateWca" 
+                                        (focus)="helpModalListener(vari[0].WCA_ONLY, 'Validate_Assigned_To_And_Due_Date', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:38')" />
+                            </div>
+                            <div class="col-sm-2">
+                                        <label>{{vari[0].WFL_ONLY}}</label>
+                                        <input id='validateAssignedToDueDateWfl' type="checkbox" [disabled]="domain.isScreenReadOnly || (domain.currentSelectedRecord.enableTaskPlan == 'F')" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.validateAssignedToDueDateWfl" 
+                                        (focus)="helpModalListener(vari[0].WFL_ONLY, 'Validate_Assigned_To_And_Due_Date', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:39')" />
+                            </div>
+                        </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="row equal-margin">
@@ -415,11 +432,10 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                    </div>
             </fieldset>
         </div>
     </div>
-
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
