@@ -25,7 +25,7 @@
 		<groupHeader>
 			<band height="550">
 				<barChart>
-					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.BarChartCustomizer">
+					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.NcParetoBarChartCustomizer">
 						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="550" uuid="f6208e41-550b-4207-953b-e76ee3b50f8d">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<property name="net.sf.jasperreports.customizer.0.minValue" value="0"/>

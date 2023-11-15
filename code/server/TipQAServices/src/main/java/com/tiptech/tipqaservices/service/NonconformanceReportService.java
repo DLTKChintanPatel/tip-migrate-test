@@ -2051,123 +2051,16 @@ public class NonconformanceReportService {
         
         return response;
     }
-    
-    public ReportResponseDTO fillParetoCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
-        if(!isNull(userInfo.getRestrictCustomer())) {
-            request.setCustomerNumber(userInfo.getRestrictCustomer());
-        }
-        //get map of joins and column headers
-        Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
-        //set date
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedTo());
-        String dateFrom = df.format(request.getDateCreatedFrom());
-        String dateRange = dateFrom + " TO " + dateTo;
-        request.setDateFrom(dateFrom);
-        request.setDateTo(dateTo);
-        
-        //get count list
-        List<NcParetoCountDTO> ncParetoData = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-                                                         
-        ncParetoData = nonconformanceDAO.ncParetoCountList(request, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
 
-        List<NcParetoCountDTO> filteredList = new ArrayList<>();
-        NcParetoCountDTO tempNcParetoDTO = null;
-        // collect records containing null or empty string in headerValue2
-        for(NcParetoCountDTO record: ncParetoData) {
-            if("".equals(record.getGroup()) || isNullorEmpty(record.getGroup())) {
-                if(tempNcParetoDTO == null) {
-                    record.setGroup("<BLANK>");
-                    tempNcParetoDTO = record;
-                } else {
-                    tempNcParetoDTO.setQtySum(tempNcParetoDTO.getQtySum() + record.getQtySum());
-                }
-            } else {
-                filteredList.add(record);
-            }
-        }
-        if(tempNcParetoDTO != null) {
-            int index;
-            for (index = 0; index < filteredList.size(); index++) {
-                if (tempNcParetoDTO.getQtySum() >= filteredList.get(index).getQtySum()) {
-                    break;
-                }
-            }
-            filteredList.add(index, tempNcParetoDTO);
-        }
-
-        int partitionSize = 30;
-        List<List<NcParetoCountDTO>> partitionedLists = new ArrayList<>();
-        for (int iterator = 0; iterator < filteredList.size(); iterator += partitionSize) {
-            partitionedLists.add(filteredList.subList(iterator, Math.min(iterator + partitionSize, filteredList.size())));
-        }
-        List<JasperPrint> printList = new ArrayList<>();
-        Long highestCount = (filteredList.get(0).getQtySum()/20 + 1) * 20;
-        highestCount += highestCount/10;
-        Long countInterval = (highestCount / 10);
-
-
-
-        for (List<NcParetoCountDTO> shortNcParetoDTO : partitionedLists) {
-            JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(shortNcParetoDTO);
-            Map parameters = new HashMap();
-            parameters.put("reportHeader", "NC Pareto");
-            parameters.put("dateRange", dateRange);
-            parameters.put("groupByName", groupMap.get("columnHeader2"));
-
-            //setheader names depending on quantity type
-            if(request.getParetoOption().equals("Q")){
-                parameters.put("columnHeader1", "Quantity Nonconforming");
-            }
-            if(request.getParetoOption().equals("D")){
-                parameters.put("columnHeader1", "Defect Quantity");
-            }
-            if(request.getParetoOption().equals("C")){
-                parameters.put("columnHeader1", "Cost of Quality");
-            }
-            parameters.put("columnHeader2", groupMap.get("columnHeader2"));
-            parameters.put("columnHeader3", groupMap.get("columnHeader3"));
-//            parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
-            parameters.put("highestCount", highestCount.toString());
-            parameters.put("countInterval", countInterval.toString());
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
-            printList.add(jasperPrint);
-        }
-        
-        long start = System.currentTimeMillis();
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(printList, response, "NC Pareto.pdf");
-        return response;
-    }
-    
-    public ReportResponseDTO fillParetoNcCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
-        if(!isNull(userInfo.getRestrictCustomer())) {
-            request.setCustomerNumber(userInfo.getRestrictCustomer());
-        }
-        //get map of joins and column headers
-        Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
-        //set date
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedTo());
-        String dateFrom = df.format(request.getDateCreatedFrom());
-        String dateRange = dateFrom + " TO " + dateTo;
-        request.setDateFrom(dateFrom);
-        request.setDateTo(dateTo);
-        
-        //NC Pareto Data      
-        List<NcParetoDTO> ncParetoData = new ArrayList<>();
-
-        fillNcPareto(ncParetoData, request, groupMap);
-
+    public List<List<NcParetoDTO>> partitionNcParetoList(List<NcParetoDTO> ncParetoData) {
         List<NcParetoDTO> filteredList = new ArrayList<>();
         NcParetoDTO tempNcParetoDTO = null;
         // collect records containing null or empty string in headerValue2
         for(NcParetoDTO record: ncParetoData) {
-            if("<BLANK>".equals(record.getHeaderValue2())) {
+            if(isNull(record.getHeaderValue2()) || "".equals(record.getHeaderValue2())) {
                 if(tempNcParetoDTO == null) {
                     tempNcParetoDTO = record;
+                    tempNcParetoDTO.setHeaderValue2("<BLANK>");
                 } else {
                     tempNcParetoDTO.setHeaderValue1(tempNcParetoDTO.getHeaderValue1() + record.getHeaderValue1());
                 }
@@ -2190,35 +2083,141 @@ public class NonconformanceReportService {
         for (int iterator = 0; iterator < filteredList.size(); iterator += partitionSize) {
             partitionedLists.add(filteredList.subList(iterator, Math.min(iterator + partitionSize, filteredList.size())));
         }
-        List<JasperPrint> printList = new ArrayList<>();
-        Long highestCount = (filteredList.get(0).getHeaderValue1()/20 + 1) * 20;
-        highestCount += highestCount/10;
-        Long countInterval = (highestCount / 10);
 
+        return partitionedLists;
+    }
 
+    public JasperPrint createNcParetoCountJasperReport(String compiledReportFilePath, List<NcParetoDTO> ncParetoData, String dateRange, Map<String, String> groupMap, NcParetoRequestDTO request, Long highestCount, Long countInterval) throws JRException {
+        JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC Pareto");
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
 
-        for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
-            JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(shortNcParetoDTO);
-            Map parameters = new HashMap();
-            parameters.put("reportHeader", "NC Pareto");
-            parameters.put("dateRange", dateRange);
-            parameters.put("groupByName", groupMap.get("columnHeader2"));
-            parameters.put("columnHeader1", "Nonconformance Count");
-            parameters.put("columnHeader2", groupMap.get("columnHeader2"));
-            parameters.put("columnHeader3", groupMap.get("columnHeader3"));
-            parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
+        //setheader names depending on quantity type
+        if (request.getParetoOption().equals("Q")) {
+            parameters.put("columnHeader1", "Quantity Nonconforming");
+        }
+        if (request.getParetoOption().equals("D")) {
+            parameters.put("columnHeader1", "Defect Quantity");
+        }
+        if (request.getParetoOption().equals("C")) {
+            parameters.put("columnHeader1", "Cost of Quality");
+        }
+        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+        if("C".equals(request.getReportStyle())) {
             parameters.put("highestCount", highestCount.toString());
             parameters.put("countInterval", countInterval.toString());
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-            printList.add(jasperPrint);
         }
-               
-        long start = System.currentTimeMillis();
-
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
+        return jasperPrint;
+    }
+    
+    public ReportResponseDTO fillParetoCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
+        //get map of joins and column headers
+        Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
         
+        //get count list
+        List<NcParetoDTO> ncParetoData = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+
+        ncParetoData = nonconformanceDAO.ncParetoCountList(request, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
+
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        if("C".equals(request.getReportStyle())) {
+            List<List<NcParetoDTO>> partitionedLists = this.partitionNcParetoList(ncParetoData);
+            List<JasperPrint> printList = new ArrayList<>();
+            Long highestCount = (partitionedLists.get(0).get(0).getHeaderValue1() / 20 + 1) * 20;
+            highestCount += highestCount / 10;
+            Long countInterval = (highestCount / 10);
+
+            for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
+                JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);;
+                printList.add(jasperPrint);
+            }
+            reportService.exportToPdf(printList, response, "NC Pareto.pdf");
+        } else {
+            JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
+            reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        }
+
+        long start = System.currentTimeMillis();
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+
+        return response;
+    }
+
+    public JasperPrint createNcParetoJasperReport(String compiledReportFilePath, List<NcParetoDTO> ncParetoData, String dateRange, Map<String,String> groupMap, NcParetoRequestDTO request, Long highestCount, Long countInterval) throws JRException {
+        JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC Pareto");
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader1", "Nonconformance Count");
+        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+        parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
+        if("C".equals(request.getReportStyle())) {
+            parameters.put("highestCount", highestCount.toString());
+            parameters.put("countInterval", countInterval.toString());
+        }
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        return jasperPrint;
+    }
+    
+    public ReportResponseDTO fillParetoNcCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
+        //get map of joins and column headers
+        Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        //NC Pareto Data      
+        List<NcParetoDTO> ncParetoData = new ArrayList<>();
+
+        fillNcPareto(ncParetoData, request, groupMap);
+
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        if("C".equals(request.getReportStyle())) {
+            List<List<NcParetoDTO>> partitionedLists = this.partitionNcParetoList(ncParetoData);
+            List<JasperPrint> printList = new ArrayList<>();
+            Long highestCount = (partitionedLists.get(0).get(0).getHeaderValue1() / 20 + 1) * 20;
+            highestCount += highestCount / 10;
+            Long countInterval = (highestCount / 10);
+
+            for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
+                JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
+                printList.add(jasperPrint);
+            }
+            reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
+        } else {
+            JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
+            reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
+        }
+
+        long start = System.currentTimeMillis();
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+
         return response;
     }
 

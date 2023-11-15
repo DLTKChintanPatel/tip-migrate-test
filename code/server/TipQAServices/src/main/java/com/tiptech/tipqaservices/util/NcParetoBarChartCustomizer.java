@@ -19,7 +19,7 @@ public class NcParetoBarChartCustomizer implements JRChartCustomizer {
         //The space between 2 series within a category is controlled by the attribute itemMargin(width of a bar)
         renderer.setItemMargin(-3.5);
         categoryPlot.setRenderer(renderer);
-        renderer.setMaximumBarWidth(0.05);
+        renderer.setMaximumBarWidth(0.02);
         //The space between 2 categories is controlled by the categoryMargin attribute of the CategoryAxis //for the plot
         CategoryAxis domainAxis = categoryPlot.getDomainAxis();
         domainAxis.setCategoryMargin(-0.6f);
