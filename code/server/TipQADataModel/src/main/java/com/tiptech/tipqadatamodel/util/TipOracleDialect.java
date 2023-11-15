@@ -52,8 +52,6 @@ public class TipOracleDialect extends OracleDialect {
 
         CustomJdbcType customNVarcharJdbctype = new CustomJdbcType();
         CustomVarcharJdbcType customVarcharJdbcType = new CustomVarcharJdbcType();
-        DecimalJdbcType decimalJdbcType = new DecimalJdbcType();
-        CustomIntegerJdbcType c = new CustomIntegerJdbcType();
 
         switch ( jdbcTypeCode ) {
 

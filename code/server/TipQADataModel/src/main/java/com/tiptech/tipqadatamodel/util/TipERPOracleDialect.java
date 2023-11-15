@@ -4,6 +4,9 @@ package com.tiptech.tipqadatamodel.util;
 //import org.hibernate.dialect.Oracle10gDialect;
 import org.hibernate.dialect.Oracle12cDialect;
 import org.hibernate.dialect.OracleDialect;
+import org.hibernate.type.descriptor.jdbc.DecimalJdbcType;
+import org.hibernate.type.descriptor.jdbc.JdbcType;
+import org.hibernate.type.descriptor.jdbc.spi.JdbcTypeRegistry;
 
 import java.sql.Types;
 
@@ -38,5 +41,38 @@ public class TipERPOracleDialect extends OracleDialect {
 //        registerColumnType(Types.DATE, "DATE");
 //        registerColumnType(Types.TIMESTAMP, "DATE");
 //        registerColumnType(Types.TIME, "DATE");
+    }
+
+    @Override
+    public JdbcType resolveSqlTypeDescriptor(String columnTypeName,
+                                             int jdbcTypeCode,
+                                             int precision,
+                                             int scale,
+                                             JdbcTypeRegistry jdbcTypeRegistry) {
+
+
+        CustomJdbcType customNVarcharJdbctype = new CustomJdbcType();
+        CustomVarcharJdbcType customVarcharJdbcType = new CustomVarcharJdbcType();
+
+        switch ( jdbcTypeCode ) {
+
+            case Types.NVARCHAR:
+                jdbcTypeRegistry.addDescriptor(customNVarcharJdbctype);
+                break;
+            case Types.VARCHAR:
+                jdbcTypeRegistry.addDescriptor(customVarcharJdbcType);
+                break;
+            case Types.INTEGER:
+            case Types.NUMERIC:
+                return jdbcTypeRegistry.getDescriptor(3);
+        }
+
+        return super.resolveSqlTypeDescriptor(
+                columnTypeName,
+                jdbcTypeCode,
+                precision,
+                scale,
+                jdbcTypeRegistry
+        );
     }
 }
