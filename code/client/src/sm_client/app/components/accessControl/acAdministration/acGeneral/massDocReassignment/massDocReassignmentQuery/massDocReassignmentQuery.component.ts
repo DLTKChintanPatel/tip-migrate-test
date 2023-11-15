@@ -143,7 +143,6 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
 
     openLoginIdFindFormModal() {
         if (this.domain.queryData.queryBy == 'AUTHOR' || this.domain.queryData.queryBy == 'SUPERVISOR') {
-            // TODO: verify that this find form is suitable for supervisor
             this.assignedToFindForm.showFindForm();
         }
     }
