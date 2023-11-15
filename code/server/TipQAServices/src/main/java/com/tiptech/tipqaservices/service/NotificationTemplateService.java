@@ -1567,13 +1567,13 @@ public class NotificationTemplateService {
             populateTemplateFieldsForTm(notificationTemplate, templateFieldsDTO, emailOptions);
 
             //removing inactive logins from primary logins
-            processInactiveLoginsForShowingLog("TM", primaryLogins, true, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
+            processInactivePersonnelForShowingLog("TM", primaryLogins, true, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
             if (primaryLogins.isEmpty()) {
                 return true;
             }
 
             //removing inactive logins from cc logins
-            processInactiveLoginsForShowingLog("TM", ccLogins, false, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
+            processInactivePersonnelForShowingLog("TM", ccLogins, false, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
 
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
             if (primlog.length() > 200) {
@@ -6144,6 +6144,50 @@ public class NotificationTemplateService {
 
     private String getErrorMessageForInactiveApprovalGroup(GApprGroups gApprGroups) {
         return "Primary Email Recipient "+ gApprGroups.getApprovalGroup()+ " is an inactive Approval Group. Email not sent.";
+    }
+
+    private void processInactivePersonnelForShowingLog(String moduleName, Set<String> personnel, Boolean isForPrimaryLogins, Boolean escalation, String businessUnit, String recipient,
+                                                       String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
+        Set<TmPersonnel> inactiveTmPersonnel = new HashSet<>();
+        removeInactivePersonnel(personnel, inactiveTmPersonnel);
+        showErrorLogForInactivePersonnel(moduleName, inactiveTmPersonnel, isForPrimaryLogins, escalation, businessUnit, recipient, rtype, template, emailByLogin);
+    }
+
+    private void removeInactivePersonnel(Set<String> personnelIds, Set<TmPersonnel> inactiveTmPersonnel) {
+        Set<String> inactivePersonnelIds = new HashSet<>();
+        for (String personnelId : personnelIds) {
+            List<TmPersonnel> tmPersonnel = trainingManagementDAO.getTmPersonnelByPersonnelId(personnelId);
+            if (tmPersonnel != null && "I".equals(tmPersonnel.get(0).getRStatus())) {
+                inactiveTmPersonnel.add(tmPersonnel.get(0));
+                inactivePersonnelIds.add(personnelId);
+            }
+        }
+        personnelIds.removeAll(inactivePersonnelIds);
+    }
+
+    private void showErrorLogForInactivePersonnel(String moduleName, Set<TmPersonnel> inactiveTmPersonnel, boolean isForPrimaryLogins, boolean escalation, String businessUnit,
+                                                  String recipient, String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
+        for (TmPersonnel tmPersonnel: inactiveTmPersonnel) {
+            if(tmPersonnel != null) {
+                String messageText = getErrorMessageTextForInactivePersonnel(tmPersonnel, isForPrimaryLogins);
+                String email = emailByLogin.get(tmPersonnel.getPersonnelId());
+                String primaryLogin = isForPrimaryLogins ? tmPersonnel.getPersonnelId() : "";
+                String ccLogin = !isForPrimaryLogins ? tmPersonnel.getPersonnelId() : "";
+                String email1 = isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
+                String cc1 = !isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
+                generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit, recipient, rtype, template, primaryLogin, ccLogin, email1, cc1);
+            }
+        }
+    }
+
+    private String getErrorMessageTextForInactivePersonnel(TmPersonnel tmPersonnel, boolean isForPrimaryLogins) {
+        String personnelId = tmPersonnel.getPersonnelId() + " ";
+        String firstName = isNullorEmpty(tmPersonnel.getFirstname()) ? "" : tmPersonnel.getFirstname() + " ";
+        String lastName = isNullorEmpty(tmPersonnel.getLastname()) ? "" : tmPersonnel.getLastname() + " ";
+        if(isForPrimaryLogins){
+            return "Primary Email Recipient " + personnelId + firstName + lastName + "is an inactive Personnel. Email not sent.";
+        } // else
+        return "CC... Email Recipient " + personnelId + firstName + lastName + "is an inactive Personnel and not included in the Email.";
     }
 
     private void generateEventViewerRecordForInactiveUsers(String moduleName, String messageText, boolean escalation, String recordStatus, String businessUnit,
