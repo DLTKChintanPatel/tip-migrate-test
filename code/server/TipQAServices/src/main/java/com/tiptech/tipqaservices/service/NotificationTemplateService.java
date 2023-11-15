@@ -3141,8 +3141,15 @@ public class NotificationTemplateService {
             toId = record.getStatusCodeLogin();
         }
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
-                    ccLoginIdList);
+            List<String> buList = businessUnitService.getBusinessUnitList(pmRecord.getBusinessUnit());
+            GApprGroups gApprGroups = new GApprGroups();
+            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("GT", gApprGroups, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), "G");
+            } else {
+                response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
+                        ccLoginIdList);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -3298,6 +3305,16 @@ public class NotificationTemplateService {
 
 //                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
                 populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, emailOptions, customerNumber);
+
+                //removing inactive logins from primary logins
+                processInactiveLoginsForShowingLog("GT", primaryLogins, true, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+                if (primaryLogins.isEmpty()) {
+                    return true;
+                }
+
+                //removing inactive logins from cc logins
+                processInactiveLoginsForShowingLog("GT", ccLogins, false, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+
 
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
