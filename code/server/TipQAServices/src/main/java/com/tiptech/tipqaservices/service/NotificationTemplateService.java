@@ -1565,6 +1565,16 @@ public class NotificationTemplateService {
         if (!primaryLogins.isEmpty()) {
             String sep = System.lineSeparator();
             populateTemplateFieldsForTm(notificationTemplate, templateFieldsDTO, emailOptions);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("TM", primaryLogins, true, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("TM", ccLogins, false, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
+
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
             if (primlog.length() > 200) {
                 primlog = primlog.substring(0, 197) + "...";
