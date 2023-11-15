@@ -2018,12 +2018,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["processCode"] = true;
         setTimeout( () => {
-            this.processFindFormComponent.showFindForm(this.findElementMulti);
+            this.processFindFormComponent.showFindForm(null, this.findElementMulti);
         });
     }
 
+   
     processCodeFindFormGridClickOK(rows: ProcessFindFormEvent) {
-        let res = rows.map(item => item.commRefNum).join();
+        let res = rows.map(item => item.processCode).join();
         this.setFindValue(res);
     }
 
