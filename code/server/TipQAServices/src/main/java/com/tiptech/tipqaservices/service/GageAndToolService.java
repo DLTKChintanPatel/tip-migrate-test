@@ -1243,15 +1243,15 @@ public class GageAndToolService {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
         GtMaster gtMaster = null;
         String loginid = (req.isFromInterface() || isNull(userInfo.getLoginId())) ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtType gtType = gtTypeDao.getGtType(req.getGtype(), req.getBusinessUnit(), buList);
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
-        if(gtMaster != null && req.isIsNew()) {
+        if(!req.getToolNum().equals(getDefaultToolNumber(gtType)) && gtMaster != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GTMASTER");
         } else {
-            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            GtType gtType = gtTypeDao.getGtType(req.getGtype(), req.getBusinessUnit(), buList);
-
             String resp = validateGtMasterData(req, gtType, req.isUserAcceptedAllWarnings());
             if (!("".equals(resp))) {
                 response.setMessage(resp);
@@ -5961,15 +5961,17 @@ public class GageAndToolService {
 
     public GtMasterResponseDTO validateGtMaster(GtMasterRequestDTO req) throws Exception {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
-
-        if(gtMaster != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_GTMASTER");
-            return response;
-        }
-        gtMaster = new GtMaster();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtType gtType = gtTypeDao.getGtType(req.getGtype(), req.getBusinessUnit(), buList);
+
+        if(!req.getToolNum().equals(getDefaultToolNumber(gtType))) {
+            GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+
+            if(gtMaster != null && req.isIsNew()) {
+                response.setMessage("DUPLICATE_GTMASTER");
+                return response;
+            }
+        }
 
         String resp = validateGtMasterData(req, gtType, req.isUserAcceptedAllWarnings());
         if (!("".equals(resp))) {
@@ -5977,6 +5979,19 @@ public class GageAndToolService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    }
+
+    private String getDefaultToolNumber(GtType gtType) {
+        String toolNum = "";
+        if(gtType.getAutoSequenceToolnumbers().equals("T")) {
+            if(!isNullorEmpty(gtType.getToolNumPrefix())) {
+                toolNum = gtType.getToolNumPrefix() + "-";
+            }
+
+            toolNum += "NEW";
+        }
+
+        return toolNum;
     }
 
     public ReportResponseDTO generateGtCalCsv(String fileName, GtCalCSVGenerateRequestDTO req){
