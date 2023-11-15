@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class MassDocReassignQueryRespObj {
-    private long sequence;
+    private Long sequence;
     private String assigned;
     private String newAssigned;
     private String author;
@@ -39,14 +39,21 @@ public class MassDocReassignQueryRespObj {
         this.revision = ((Number)element[8]).longValue();
         this.businessUnit = (String)element[9];
     }
+
+    public MassDocReassignQueryRespObj(String loginId, long revision, String businessUnit, String supervisor) {
+        this.loginId = loginId;
+        this.revision = revision;
+        this.businessUnit = businessUnit;
+        this.supervisor = supervisor;
+    }
     
     
 
-    public long getSequence() {
+    public Long getSequence() {
         return sequence;
     }
 
-    public void setSequence(long sequence) {
+    public void setSequence(Long sequence) {
         this.sequence = sequence;
     }
 

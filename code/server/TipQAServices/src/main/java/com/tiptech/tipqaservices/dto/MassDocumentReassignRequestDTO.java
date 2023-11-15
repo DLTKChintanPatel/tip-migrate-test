@@ -18,6 +18,7 @@ public class MassDocumentReassignRequestDTO extends BaseRequestDTO{
     private String author;
     private String supervisor;
     private List<String> moduleList;
+    private String queryBy;
 
     public Long getSeqNumber() {
         return seqNumber;
@@ -58,7 +59,12 @@ public class MassDocumentReassignRequestDTO extends BaseRequestDTO{
     public void setModuleList(List<String> moduleList) {
         this.moduleList = moduleList;
     }
-    
-    
-    
+
+    public String getQueryBy() {
+        return queryBy;
+    }
+
+    public void setQueryBy(String queryBy) {
+        this.queryBy = queryBy;
+    }
 }

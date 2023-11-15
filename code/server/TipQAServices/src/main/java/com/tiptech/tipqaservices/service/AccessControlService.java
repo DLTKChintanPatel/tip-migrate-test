@@ -1041,7 +1041,9 @@ public class AccessControlService {
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        response = accessControlDAO.getMassDocReassignQueryResult(request.getSeqNumber(), request.getAssignedTo(), request.getAuthor(), request.getModuleList(), businessUnitList);
+        response = "SUPERVISOR".equals(request.getQueryBy())
+                    ? accessControlDAO.getMassDocReassignQueryResult(request.getSupervisor(), businessUnitList)
+                    : accessControlDAO.getMassDocReassignQueryResult(request.getSeqNumber(), request.getAssignedTo(), request.getAuthor(), request.getModuleList(), businessUnitList);
         return response;
     }
     
