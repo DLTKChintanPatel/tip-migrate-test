@@ -23,7 +23,7 @@
             <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column name="MRP_ROUTE_REV" length="6"/>
+            <column name="MRP_ROUTE_REV" length="20"/>
         </property>
 
         <property name="errorCode" type="java.lang.Integer">
