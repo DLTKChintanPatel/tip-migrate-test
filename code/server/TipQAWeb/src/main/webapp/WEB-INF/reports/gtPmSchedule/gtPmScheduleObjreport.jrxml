@@ -22,6 +22,7 @@
 	<field name="locationCode" class="java.lang.String"/>
 	<field name="masterStatus" class="java.lang.String"/>
 	<field name="pmStatus" class="java.lang.String"/>
+	<field name="locationCmnts" class="java.lang.String"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -118,6 +119,16 @@
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{statCodeLoginFullName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="14" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{locationCmnts} != null]]></printWhenExpression>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="20" y="0" width="77" height="14" isRemoveLineWhenBlank="true" uuid="5cf0aca5-5ad3-4eaa-b4ea-cf472930dc41"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{locationCmnts}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
