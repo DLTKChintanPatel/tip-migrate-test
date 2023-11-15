@@ -81,6 +81,11 @@ export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
     return memoText;
 }
 
+/*
+function argument: quillInstance
+This function converts font of pasted html to Unifont.
+Basically, it overrides the font attribute of pasted html.
+*/
 export function removeFontOnPasteFromHtml(quillInstane: any){
     quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
         delta.ops = delta.ops.map(op => {
