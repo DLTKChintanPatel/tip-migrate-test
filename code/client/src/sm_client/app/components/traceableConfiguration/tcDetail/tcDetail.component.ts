@@ -5811,7 +5811,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "elementType":    "input",
                 "displayLabelID": key,
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":     this.isElementReadonly(key),
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":     this.snUpperLevel,
@@ -6499,6 +6499,28 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     canModifyKeyData() {
         return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && !this.isScreenViewOnly;
+    }
+    
+    isUpperLevelElementsReadonly() {
+        return this.isFromUIConfig || this.snUpperLevel.rstatus !== 'A' || this.isScreenViewOnly || this.configurationComplete;
+    }
+
+    isPartRevisionReadOnly(): boolean {
+        return this.isUpperLevelElementsReadonly() || this.snSetupObj.lockPartRev === 'T';
+    }
+
+    canOpenUidModal(): boolean {
+        return !(!this.snUpperLevel.ulSerialNumber || this.isUpperLevelElementsReadonly());
+    }
+
+    isElementReadonly(element: string): boolean {
+        let isReadonly = true;
+
+        if(element === "PART_REVISION") {
+            isReadonly = this.isPartRevisionReadOnly();
+        }
+
+        return isReadonly;
     }
 }
 
