@@ -716,6 +716,7 @@ public class ValidationService {
             req.setUseProjectToProgram(useProjectToProgram);
             req.setProject(project);
             req.setBusinessUnit(aBusinessUnit);
+            req.setIgnoreLikeOp(true);
             List<GProgramCode> programCodes;
             if(session == null) {
                 programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
@@ -763,7 +764,6 @@ public class ValidationService {
             req.setUseProgramToProject(useProgramToProject);
             req.setProgramCode(programCode);
             req.setBusinessUnit(aBusinessUnit);
-            req.setIngoreLikeOp(true);
             List<GProject> projects;
             if(session == null) {
                 projects = projectDAO.getProjectCodesPerModule(businessUnits, req, null, null);
