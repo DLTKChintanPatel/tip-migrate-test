@@ -1255,6 +1255,6 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     isToolNumEditable(): boolean {
-        return this.domain.gtType.autoSequenceToolnumbers != "T" || this.domain.gtType.forceAutoSequenceUse == "F";
+        return this.domain.gtType.autoSequenceToolnumbers != "T" || this.domain.gtType.forceAutoSequenceUse != "T";
     }
 }
