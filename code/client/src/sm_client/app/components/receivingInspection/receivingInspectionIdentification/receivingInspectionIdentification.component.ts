@@ -1140,7 +1140,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             {
                 "id":                      "unitOfMeasure",
                 "elementType":             "input",
-                "displayLabelID":          "UNIT_OF_MEASURE",
+                "displayLabelID":          "INVENTORY_UOM",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
@@ -1155,6 +1155,25 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "UNIT_OF_MEASURE"
+            },
+            {
+                "id":                      "purchaseUom",
+                "elementType":             "input",
+                "displayLabelID":          "PURCHASE_UOM",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
+                "maxlength":               255,
+                "bindValue":               "purchasingUom",
+                "ngChangeEvent":           this.valueChanged.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PURCHASE_UOM"
             },
             {
                 "id":                      "stepOrder",

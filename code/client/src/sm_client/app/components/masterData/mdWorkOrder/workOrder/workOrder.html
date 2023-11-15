@@ -59,7 +59,7 @@
                 <input id="mrpRouteRev" class="form-control input-sm"
                     [ngClass]="{'required-field': domain.newRecord && isManufacturingPlanRequired()}"
                     [disabled]="viewOnlyState" [(ngModel)]="workOrderData.mrpRouteRev" capitalize="true"
-                    (ngModelChange)="dataChanged()" (blur)="getWorkOrderAssociatedPlan()" maxlength="6"
+                    (ngModelChange)="dataChanged()" (blur)="getWorkOrderAssociatedPlan()" maxlength="20"
                     (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:37')">
             </div>
         </div>
@@ -305,7 +305,7 @@
                     <!--<input id='workOrder28' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="mrpRouteRev">{{vari[0].ROUTING_HEADER_REVISION}}</label>
+                    <label for="workOrder29">{{vari[0].ROUTING_HEADER_REVISION}}</label>
                     <input id='workOrder29' type="text" validate-number min="0" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.routeRev"
                     (focus)="helpModalListener(vari[0].ROUTING_HEADER_REVISION, 'Route_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:38')" >
                 </div>

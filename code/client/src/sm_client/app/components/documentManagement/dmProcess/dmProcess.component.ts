@@ -835,7 +835,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                         $log.info("saveOrUpdateDmDocument response: ", data);
                         if (data.message && data.message != "AUTO_PROCESS") {
-                            this.showWarningMessage(data.message);
+                            if (data.validationFailed){
+                                this.handleValidationErrors(data.message, data.validationFailed);
+                                this.domain.dmData.attachedDocuments = this.attachedDocuments;
+                            } else {
+                                this.showWarningMessage(data.message);
+                            }
                         } else if (data.dmDocument) {
                             if (!this.domain.dmData.dmRecord.dmsn) {
                                 this.domain.dmResults.push(data.dmDocument);
@@ -849,15 +854,16 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                             this.domain.deleteDisable = false;
                             this.domain.saveDataDisable = true;
                             this.domain.makeDmCopy();
-                            if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
-                                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
-                            } else {
-                                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
-                            }
                             if (data.message && data.message === "AUTO_PROCESS") {
                                 this.processDm();
                             }
                         }
+                        if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
+                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                        } else {
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        }
+                        
                     });
                 }
             });

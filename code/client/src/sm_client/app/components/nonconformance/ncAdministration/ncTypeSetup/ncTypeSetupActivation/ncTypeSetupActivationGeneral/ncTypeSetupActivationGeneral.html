@@ -242,12 +242,6 @@
                             (focus)="helpModalListener(vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:33')" />
                             <label>{{vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN}}</label>
                         </div>
-                        <div>
-                            <input type="checkbox" id="activateMultiWoSnInt" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly || domain.ncType.allowMultipleWorkOrders == 'F'" tipTrueFalseValue trueValue="T" falseValue="F"
-                            [(ngModel)]="domain.ncType.activateMultiWoSnInt" (ngModelChange)="domain.setEditedNcType('activateMultiWoSnInt', domain.ncType.activateMultiWoSnInt);"
-                            (focus)="helpModalListener(vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:34')" />
-                            <label>{{vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT}}</label>
-                        </div>
                     </div>
                         <!--2nd half-->
                     <div class="col-md-6 col-xs-12">
@@ -268,12 +262,6 @@
                             [(ngModel)]="domain.ncType.autoAllocateRiSnTrace" (ngModelChange)="domain.setEditedNcType('autoAllocateRiSnTrace', domain.ncType.autoAllocateRiSnTrace);"
                             (focus)="helpModalListener(vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:37')" />
                             <label>{{vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE}}</label>
-                        </div>
-                        <div>
-                            <input type="checkbox" id="activateMultiRecTraceInt" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly || domain.ncType.allowMultipleReceivers == 'F'" tipTrueFalseValue trueValue="T" falseValue="F"
-                            [(ngModel)]="domain.ncType.activateMultiRecTraceInt" (ngModelChange)="domain.setEditedNcType('activateMultiRecTraceInt', domain.ncType.activateMultiRecTraceInt);"
-                            (focus)="helpModalListener(vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:38')" />
-                            <label>{{vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT}}</label>
                         </div>
                     </div>
                 </div>
@@ -323,6 +311,25 @@
                 (focus)="helpModalListener(vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE, 'Require_Task_Codes_to', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:44')" >
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                 </select>
+            </div>
+            <div class = "equal-margin">
+            <div class="row">
+                    <div class="col-sm-6">
+                        <label class="wrap-lablel">{{vari[0].VALIDATE_ASSIGNED_TO_AND_DUE_DATE}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>WD - {{vari[0].WD}}</label>
+                        <input id='validateAssignedToDueDateWd' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="domain.setEditedNcType('validateAssignedToDueDateWd', domain.ncType.validateAssignedToDueDateWd);" [(ngModel)]="domain.ncType.validateAssignedToDueDateWd" 
+                        (focus)="helpModalListener(vari[0].WD, 'Validate_Assigned_To_And_Due_Date', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:50')" />
+                    </div>
+                    <div class="col-sm-3">
+                        <label>WCL - {{vari[0].WCL}}</label>
+                        <input id='validateAssignedToDueDateWcl' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="domain.setEditedNcType('validateAssignedToDueDateWcl', domain.ncType.validateAssignedToDueDateWcl);" [(ngModel)]="domain.ncType.validateAssignedToDueDateWcl" 
+                        (focus)="helpModalListener(vari[0].WCL, 'Validate_Assigned_To_And_Due_Date', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:51')" />
+                    </div>
+                </div>
             </div>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].SELECT_ONLY_ONE}}">{{vari[0].SELECT_ONLY_ONE}}</legend>        

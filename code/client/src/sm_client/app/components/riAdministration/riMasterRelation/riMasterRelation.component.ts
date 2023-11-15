@@ -16,12 +16,12 @@ import { PartFamilyFindFormComponent, PartFamilyFindFormEvent } from '../../comm
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
 	selector: 'ri-master-relation',
@@ -165,27 +165,22 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
 
     findPartInformation () {
         if (!isNullOrEmpty(this.domain.record.partNumber)) {
-            if (!this.domain.partInformationList || this.domain.partInformationList.length <= 0) {
-                let params: FindPartNumberRequestDTO = {
-                    businessUnit: this.userData.businessUnit
-                };
-                this.riMasterRelationService.getPartNumberList( params ).subscribe( data =>{
-                    if ( data.message ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        // angular.element( '#partNumberQuery' ).modal( 'hide' );
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   this.domain.record.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.riMasterRelationService.getPartNumberInfo( params ).subscribe( data =>{
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.itemMaster && data.itemMaster.partRevision) {
+                        this.domain.record.partRevision = data.itemMaster.partRevision;
                     } else {
-                        if (data.gItemMasterList.length > 0) {
-                            this.domain.partInformationList = data.gItemMasterList;
-                            let selectedPartList = this.domain.partInformationList.find(x => x.partNumber == this.domain.record.partNumber);
-                            this.domain.record.partRevision = selectedPartList ? selectedPartList.partRevision : "";
-                        }
+                        this.domain.record.partRevision = "";
                     }
-                } );
-            } else {
-                let selectedPartList = this.domain.partInformationList.find(x => x.partNumber == this.domain.record.partNumber);
-                this.domain.record.partRevision = selectedPartList ? selectedPartList.partRevision : "";
-            }
+                }
+            } );
         } else {
             this.domain.record.partRevision = "";
         }

@@ -948,6 +948,17 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.selectedRecord = currentSelectedRecord;
     }
 
+    disableAddSupplierRecoveryButton() {
+        return this.isRecordReadOnly || this.gridDataEdited == true;
+    }
+
+    disableRemoveSupplierRecoveryButton() {
+        return this.disableDeleteButton || this.isRecordReadOnly || this.gridDataEdited == true;
+    }
+
+    disableOkButton() {
+        return this.isRecordReadOnly;
+    }
 }
 
 

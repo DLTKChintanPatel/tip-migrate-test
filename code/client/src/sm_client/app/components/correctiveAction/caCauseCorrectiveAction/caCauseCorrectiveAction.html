@@ -21,10 +21,22 @@
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
-                    <button id='caCauseCorrectiveActionButton6' class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showCAPopUp()" [ngClass]="{'required-field': caData?.caTypes?.typeCaPopup != null && caData?.caTypes?.typeCaPopup > 0 && caData?.caTypes?.frcCmpltCaPop == 'T'}" [disabled]="caData?.caTypes?.typeCaPopup == null || (caData?.caTypes?.typeCaPopup != null && caData?.caTypes?.typeCaPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
-                    <button id='caCauseCorrectiveActionButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly" [disabled]="shouldDisableRootCauseTextButton()">{{vari[0].ROOT_CAUSE_TEXT}}</button>
-                    <button id='caCauseCorrectiveActionButton8' class="btn btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()" *ngIf="caData?.caTypes?.disableTaskPlan == 'F'" [disabled]="caLineItem.detailTaskPlanReq == 'F' || isStatusViewOnly">{{vari[0].TASK_PLANNING}}</button>
-                    <button id='caCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button id='caCauseCorrectiveActionButton6' class="btn btn-primary btn-md has-feedback" type="button" name="button" 
+                        (click)="showCAPopUp()" 
+                        [ngClass]="{'required-field': caData?.caTypes?.typeCaPopup != null && caData?.caTypes?.typeCaPopup > 0 && caData?.caTypes?.frcCmpltCaPop == 'T'}" 
+                        [disabled]="shouldDisablePopUpDetailsButton()" 
+                        *ngIf="!shouldHidePopUpDetailsButton()">{{vari[0].POP_UP}}</button>
+                    <button id='caCauseCorrectiveActionButton7' class="btn btn-primary btn-md" type="button" name="button" 
+                        (click)="showStandardText()" 
+                        *ngIf="!shouldHideRootCauseTextButton()" 
+                        [disabled]="shouldDisableRootCauseTextButton()">{{vari[0].ROOT_CAUSE_TEXT}}</button>
+                    <button id='caCauseCorrectiveActionButton8' class="btn btn-primary btn-md" type="button" name="button" 
+                        (click)="openTaskPlanning()" 
+                        *ngIf="!shouldHideTaskPlanningButton()" 
+                        [disabled]="shouldDisableTaskPlanningButton()">{{vari[0].TASK_PLANNING}}</button>
+                    <button id='caCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" 
+                        [hidden]="shouldHideAddDataSegmentButton()" 
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>

@@ -123,4 +123,5 @@ export interface GtTypeRequestDTO extends BaseRequestDTO {
      useHistory?: boolean;
      gtTypeExt?: GtTypeExt;
      currentBUOnly?: boolean;
+     requireToolClass?: string;
 }
