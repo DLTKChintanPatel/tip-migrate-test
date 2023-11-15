@@ -863,20 +863,35 @@
                                     [gridHelper]="ncSerialListGridHelper"
                                     [lang]="vari[0]"
                                     [results]="ncSerialListGridData"
+                                    [templates] = "[
+                                        {
+                                            templateName: 'NcNumberViewTemplate',
+                                            template: NcNumberViewTemplate
+                                        },
+                                    
+                                    ]"
                                 ></tip-grid>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button id='ncIdentificationButton54' type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                        (click)="processNextFromSerialModel()">{{vari[0].OK}}</button>
+                        (click)="processToDiscrepancy()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
+<ng-template #NcNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="glyphicon glyphicon-info-sign" (click)="openNc(options)">
+        </i>   
+    </div>
+</ng-template>
 
 <tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
 <tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
