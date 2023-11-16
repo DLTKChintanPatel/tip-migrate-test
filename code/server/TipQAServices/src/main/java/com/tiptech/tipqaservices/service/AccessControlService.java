@@ -56,7 +56,6 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -1081,13 +1080,9 @@ public class AccessControlService {
                     Date currDbDate = dateUtils.getCurrentUTCDate();
                     if(!isNullorEmpty(newSupervisor)) {
                         this.updateLoginRecord(session, docRecord, whoModified, currDbDate, newSupervisor);
-                        continue;
-                    }
-                    if(isNullorEmpty(docRecord.getModule())) {
-                        break;
-                    }
-                    String module = docRecord.getModule();
-                    switch(module){
+                    } else {
+                        String module = docRecord.getModule();
+                        switch(module){
                             case "AM":
                                 this.updateAmRecord(session, docRecord, whoModified, currDbDate, newAssignedTo);
                                 break;
@@ -1138,6 +1133,7 @@ public class AccessControlService {
 //                            break;
                             default:
                                 break;
+                        }
                     }
                 }
 
