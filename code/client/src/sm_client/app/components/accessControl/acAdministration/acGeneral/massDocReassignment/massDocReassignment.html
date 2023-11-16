@@ -24,7 +24,7 @@
                         <label>{{ vari[0].NEW_SUPERVISOR}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 has-feedback">
-                        <input id="mdrHeaderNewSupervisor" type="text" class="form-control" [(ngModel)]="domain.newSupervisor" toLowerCase="true" maxlength="8" (focus)="helpModalListener(vari[0].NEW_SUPERVISOR, 'New_Supervisor')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'SUPERVISOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy === 'SUPERVISOR' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="mdrHeaderNewSupervisor" type="text" class="form-control" [(ngModel)]="domain.newSupervisor" toLowerCase="true" maxlength="8" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'SUPERVISOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy === 'SUPERVISOR' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
