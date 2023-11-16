@@ -11781,3 +11781,4 @@ DUE_DATE_REQUIRED_FOR_TASK_CODE = Please enter a valid Due Date as Date Due is r
 ASSIGNED_TO_REQUIRED_FOR_TASK_CODE = Please enter a valid Assignee as Assigned To is required for the Task Code
 DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE = Please enter valid Due Date and Assignee for the Task Code
 NEW_SUPERVISOR=New Supervisor
+REASSIGN_SUPERVISOR_WANING_MESSAGE=You are about to change the Supervisor value for all selected records including any module Escalation records to the new Supervisor value. Do you wish to continue?

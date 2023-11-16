@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.FmeAppr;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -80,6 +81,8 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
@@ -1050,13 +1053,14 @@ public class AccessControlService {
     public MassDocumentReassignmentUpdateRequestDTO updateMassDocsReassignment(MassDocumentReassignmentUpdateRequestDTO request) throws SQLException, Exception{
         MassDocumentReassignmentUpdateRequestDTO response = new MassDocumentReassignmentUpdateRequestDTO();
         List<MassDocReassignQueryRespObj> docList = request.getDocList();
-        if(!isNull(docList) && !docList.isEmpty() && (!isNullorEmpty(request.getNewAssignedTo()) || !isNullorEmpty(request.getNewAuthor()))){
+        if(!isNull(docList) && !docList.isEmpty() && (!isNullorEmpty(request.getNewAssignedTo()) || !isNullorEmpty(request.getNewAuthor()) || !isNullorEmpty(request.getNewSupervisor()))){
             BaseDTO baseResponse = null;
             if(!isNullorEmpty(request.getNewAssignedTo())){
                 baseResponse = nonconformanceService.validateAssignToData(request.getNewAssignedTo());
-            }
-            else{
+            } else if(!isNullorEmpty(request.getNewAuthor())){
                 baseResponse = nonconformanceService.validateAssignToData(request.getNewAuthor());
+            } else if(!isNullorEmpty(request.getNewSupervisor())) {
+                baseResponse = nonconformanceService.validateAssignToData(request.getNewSupervisor());
             }
             if(!isNullorEmpty(baseResponse.getMessage())){
                 response.setMessage(baseResponse.getMessage());
@@ -1070,12 +1074,20 @@ public class AccessControlService {
                 transaction.setTimeout(1000);
                 String newAssignedTo = request.getNewAssignedTo();
                 String newAuthor = request.getNewAuthor();
+                String newSupervisor = request.getNewSupervisor();
                 String whoModified = userInfo.getLoginId();
                 for(MassDocReassignQueryRespObj docRecord: docList){
                     if(!docRecord.getBusinessUnit().equals(request.getBusinessUnit())){
                         continue;
                     }
                     Date currDbDate = dateUtils.getCurrentUTCDate();
+                    if(!isNullorEmpty(newSupervisor)) {
+                        this.updateLoginRecord(session, docRecord, whoModified, currDbDate, newSupervisor);
+                        continue;
+                    }
+                    if(isNullorEmpty(docRecord.getModule())) {
+                        break;
+                    }
                     String module = docRecord.getModule();
                     switch(module){
                             case "AM":
@@ -1942,5 +1954,17 @@ public class AccessControlService {
         }
 
         return isValidLoginId && isValidCcLoginId;
+    }
+
+    private void updateLoginRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newSupervisor ) throws SQLException, Exception{
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(docRecord.getLoginId(), docRecord.getBusinessUnit());
+        if (!isNull(acIdsBum)) {
+            acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+            acIdsBum.setDateRevised(currDbDate);
+            acIdsBum.setRevisedBy(whoModified);
+            acIdsBum.setSupervisor(newSupervisor);
+            docRecord.setSupervisor(newSupervisor);
+            accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, false, session);
+        }
     }
 }
