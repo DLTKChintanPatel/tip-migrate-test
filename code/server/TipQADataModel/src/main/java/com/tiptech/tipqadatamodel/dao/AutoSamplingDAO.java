@@ -470,7 +470,7 @@ public class AutoSamplingDAO extends BaseDAO {
     public IpSetup GetSetUpParametersIP(SetupParameters setupParameters){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
@@ -518,7 +518,7 @@ public class AutoSamplingDAO extends BaseDAO {
     public RiSetup GetSetUpParametersRI(SetupParameters setupParameters){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM RI_SETUP A" );
         sb.append( " WHERE A.RISETUP_SN = " );
         sb.append( " (SELECT MAX(B.RISETUP_SN) " );

@@ -1109,7 +1109,7 @@ public class AttachmentsDAO extends BaseDAO {
             docRev = dmDocumentDAO.getLatestReleasedDocRev(session, busUnit, dmsn);
         }
         
-        sql.append("select * ");
+        sql.append("select DM_REPOSITORY.* ");
         sql.append(" from DM_REPOSITORY ");
         sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
         sql.append(" DMSN = :DMSN ");

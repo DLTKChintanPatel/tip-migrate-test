@@ -314,7 +314,7 @@ public class ApqTypeDAO extends BaseDAO {
 
     public List<ApqTypeHist> getApqTypeHistWithMaxRev(List<String> apqTypes, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT a.* \n");
         sql.append(" FROM \n");
         sql.append(" 	APQ_TYPE_HIST a \n");
         sql.append(" WHERE \n");

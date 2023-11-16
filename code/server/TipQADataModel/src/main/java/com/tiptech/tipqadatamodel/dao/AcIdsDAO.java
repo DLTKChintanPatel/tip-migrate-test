@@ -84,7 +84,7 @@ public class AcIdsDAO extends BaseDAO {
             if(acIds == null || isNull(acIds)) {
                 sql = new StringBuilder(1024);
                 sql.append("Select\n" +
-                        " *\n" +
+                        " AC.*\n" +
                         " FROM\n" +
                         " AC_IDS AC\n" +
                         " WHERE\n" +

@@ -314,7 +314,7 @@ public class SfeClockDAO extends BaseDAO {
     //TODO this will eventually have to deal with multiple logged on/off work orders
     public SfeClock getClockState ( String loginid, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 1048 );
-        sb.append( "SELECT * \n" );
+        sb.append( "SELECT SFE_CLOCK.* \n" );
         sb.append( "FROM SFE_CLOCK \n" );
         sb.append( "WHERE LOGINID = :loginId \n" );
         sb.append( "AND BUSINESS_UNIT = :busUnit \n" );
@@ -339,7 +339,7 @@ public class SfeClockDAO extends BaseDAO {
 
     public SfeClock getClockState ( Session session, String loginid, String businessUnit, String workOrder, String operationCode, Long stepOrder, Long stepOrderSub ) {
         StringBuilder sb = new StringBuilder( 1048 );
-        sb.append( "SELECT * \n" );
+        sb.append( "SELECT SFE_CLOCK.* \n" );
         sb.append( "FROM SFE_CLOCK \n" );
         sb.append( "WHERE LOGINID = :loginId \n" );
         sb.append( "AND BUSINESS_UNIT = :busUnit \n" );
@@ -646,7 +646,7 @@ public class SfeClockDAO extends BaseDAO {
     public List<ExternalClockData> getClockedInExternalClockDataForLaborDataCron(String loginId, String businessUnit, Date clockoutTime) {
         // Removed R Status from Query because we do not care if the record was sent to Deltek or Not
         StringBuilder sql = new StringBuilder( 1048 );
-        sql.append(" SELECT * FROM EXTERNAL_CLOCK_DATA ecd  \n");
+        sql.append(" SELECT ecd.* FROM EXTERNAL_CLOCK_DATA ecd  \n");
         sql.append(" WHERE ecd.TRANSACT_TYPE = 'I' \n");
         sql.append(" AND ecd.LOGINID = :loginId \n");
         sql.append(" AND ecd.BUSINESS_UNIT = :businessUnit \n");
@@ -725,7 +725,7 @@ public class SfeClockDAO extends BaseDAO {
 
     public List<ExternalClockData> getCurrentClockedInExternalClockDataForLaborDataCron() {
         StringBuilder sql = new StringBuilder( 1048 );
-        sql.append(" SELECT * FROM EXTERNAL_CLOCK_DATA ecd  \n");
+        sql.append(" SELECT ecd.* FROM EXTERNAL_CLOCK_DATA ecd  \n");
         sql.append(" WHERE ecd.TRANSACT_TYPE = 'I' \n");
         sql.append(" AND ecd.EXTERNAL_CLOCK_DATA_PK IN ( \n");
         sql.append(" SELECT MAX(EXTERNAL_CLOCK_DATA_PK) FROM EXTERNAL_CLOCK_DATA ecd2 \n");

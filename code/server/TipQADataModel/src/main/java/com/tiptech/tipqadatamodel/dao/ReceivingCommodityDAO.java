@@ -22,7 +22,7 @@ public class ReceivingCommodityDAO extends BaseDAO {
     public List<SrCommodityStatus> getReceivingCommodities(String supplier, List<String> businessUnits){
         try {
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT * FROM SR_COMMODITY_STATUS WHERE SUPPLIER_NUMBER = :SUPPLIER AND (BUSINESS_UNIT in :BUSINESS_UNITS) ORDER BY COMM_REF_NUM ASC");
+            sql.append("SELECT SR_COMMODITY_STATUS.* FROM SR_COMMODITY_STATUS WHERE SUPPLIER_NUMBER = :SUPPLIER AND (BUSINESS_UNIT in :BUSINESS_UNITS) ORDER BY COMM_REF_NUM ASC");
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
 

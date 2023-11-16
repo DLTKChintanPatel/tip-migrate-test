@@ -89,7 +89,7 @@ public class RiResultDAO extends BaseDAO {
     
     public RiNumResult getRiNumResultForImport ( RiNumResult request) {
         StringBuilder sb = new StringBuilder( 256 );
-        sb.append( "SELECT * \n" );
+        sb.append( "SELECT RI_NUM_RESULT.* \n" );
         sb.append( "FROM RI_NUM_RESULT WHERE R_STATUS = 'A'\n" );
 	sb.append( "AND (CRIT_CODE = :critCode)\n" ); 
 	sb.append( "AND CRIT_TYPE = 'S'\n" );

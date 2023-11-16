@@ -200,7 +200,7 @@ public class GWorkDaysDAO extends BaseDAO{
     public List<GWorkDays> getWorkDaysList(Session session, String busUnit, Date from, Date to) {
         StringBuilder sql = new StringBuilder(512);
 
-        sql.append("SELECT * FROM G_WORK_DAYS \n");
+        sql.append("SELECT G_WORK_DAYS.* FROM G_WORK_DAYS \n");
         sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
 
         if(from != null) {

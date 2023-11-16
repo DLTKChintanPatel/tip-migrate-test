@@ -41,7 +41,7 @@ public class GProcessCodesDAO extends BaseDAO {
      public List<GProcessCodes>  getCaProcessCodes (List<String> businessUnitList, String caType, String useCaToProcess){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT G_PROCESS_CODES.* \n");
         sql.append("FROM G_PROCESS_CODES \n");
         sql.append("WHERE \n");
         if(useCaToProcess.equalsIgnoreCase("T")){

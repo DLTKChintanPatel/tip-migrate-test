@@ -1489,7 +1489,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" SELECT A.* FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
@@ -1524,7 +1524,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT *\n");
+        sb.append(" SELECT A.*\n");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA A\n");
         sb.append(" WHERE A.MODULE_PK  in (:modulePkList)\n");
         sb.append(" AND A.OP_CODE_REVISION  = (\n");

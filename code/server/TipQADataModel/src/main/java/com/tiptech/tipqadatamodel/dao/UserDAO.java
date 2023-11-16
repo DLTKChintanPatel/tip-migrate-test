@@ -79,7 +79,7 @@ public class UserDAO extends BaseDAO {
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT * \n");
+        sql.append("SELECT G_SKILLS_TO_EMP.* \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
         sql.append("WHERE ((LOGINID = :loginId) \n");
         sql.append(" OR (PISN = (SELECT TM_PERSONNEL.PISN FROM TM_PERSONNEL WHERE TM_PERSONNEL.LOGINID = :loginId AND TM_PERSONNEL.R_STATUS = 'A'))) \n");

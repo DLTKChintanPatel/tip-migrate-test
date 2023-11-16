@@ -613,7 +613,7 @@ public class TmCodeMaintDAO extends BaseDAO{
     public List<TmSetup> getLatestTmSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM TM_SETUP A" );
         sb.append( " WHERE A.TMSETUP_SN = " );
         sb.append( " (SELECT MAX(B.TMSETUP_SN) " );

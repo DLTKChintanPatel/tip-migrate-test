@@ -155,7 +155,7 @@ public class CriteriaDAO extends BaseDAO{
      public List<RiCommCrit> getCriteriaByPGForReceivingInspection(String partGroup, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_COMM_CRIT.* \n");
         sql.append("FROM RI_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -187,7 +187,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByPgrpForAudit(String partGroup, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -211,7 +211,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByCommodityForAudit(String commRefNum, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -235,7 +235,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByProcessForAudit(String processCode, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -259,7 +259,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByAuditTypeForAudit(String auditTypeCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT AM_COMM_CRIT.* \n");
         sql.append("FROM AM_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -283,7 +283,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<RiCommCrit> getCriteriaByClause (List clauseCodesList, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_COMM_CRIT.* \n");
         sql.append("FROM RI_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -319,7 +319,7 @@ public class CriteriaDAO extends BaseDAO{
     public List<RiCommCrit> getCriteriaByComm(String commRefNum, List<String> businessUnits, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_COMM_CRIT.* \n");
         sql.append("FROM RI_COMM_CRIT \n");
         sql.append("WHERE \n");
         sql.append("    CRIT_CODE IN ( \n");
@@ -359,7 +359,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         if (supplier != null || partNumber != null || poNumber != null || partRevision != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append(" SELECT * \n");
+            sql.append(" SELECT RI_CRITERIA.* \n");
             sql.append(" FROM RI_CRITERIA \n");
             sql.append(" WHERE \n");
 
@@ -544,7 +544,7 @@ public class CriteriaDAO extends BaseDAO{
        Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT RI_CRITERIA.* \n");
         sql.append("FROM RI_CRITERIA \n");
         sql.append("WHERE \n");
         sql.append("    BUSINESS_UNIT = :businessUnit \n");

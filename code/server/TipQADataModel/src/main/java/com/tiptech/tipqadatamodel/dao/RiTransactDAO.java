@@ -164,7 +164,7 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public List<RiTransact> getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum, String inventoryItemNumber) {
        StringBuilder sb = new StringBuilder(1048);
-        sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
+        sb.append("Select RI_TRANSACT.* from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
                 + " AND RI_TRANSACT.R_STATUS = 'A' \n"
                 + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
                 + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n");
@@ -196,7 +196,7 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public List<RiTransact> getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum) {
         StringBuilder sb = new StringBuilder(1048);
-        sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
+        sb.append("Select RI_TRANSACT.* from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
                 + " AND RI_TRANSACT.R_STATUS = 'A' \n"
                 + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
                 + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n"
@@ -253,7 +253,7 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public boolean isRIHasReturnedAndAcceptedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
         StringBuilder sb = new StringBuilder(1048);
-        sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n"
+        sb.append("Select RI_TRANSACT.* from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n"
                 + " AND RI_TRANSACT.R_STATUS = 'A' \n"
                 + " AND RI_TRANSACT.BEGINNING_SN = :serialNumber \n"
                 + " AND RI_TRANSACT_SN IN \n"

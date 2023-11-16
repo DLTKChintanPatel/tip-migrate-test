@@ -228,7 +228,7 @@ public class GLotTransactionsDAO extends BaseDAO {
         try {
             Session session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT * FROM G_LOT_TRANSACTIONS WHERE PART_NUMBER ");
+            sql.append(" SELECT G_LOT_TRANSACTIONS.* FROM G_LOT_TRANSACTIONS WHERE PART_NUMBER ");
             if (StringHelper.isNullorEmpty(request.getPartNumber())) {
                 sql.append(" IS NULL ") ;
             } else {

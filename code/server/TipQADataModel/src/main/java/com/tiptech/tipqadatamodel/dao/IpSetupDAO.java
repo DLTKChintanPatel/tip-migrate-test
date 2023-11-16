@@ -91,7 +91,7 @@ public class IpSetupDAO extends BaseDAO{
 
     public IpSetup getIpSetupObject ( Session session, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
@@ -135,7 +135,7 @@ public class IpSetupDAO extends BaseDAO{
 
     public List<IpSetup> getIpSetupList ( List<String> businessUnitList ) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );

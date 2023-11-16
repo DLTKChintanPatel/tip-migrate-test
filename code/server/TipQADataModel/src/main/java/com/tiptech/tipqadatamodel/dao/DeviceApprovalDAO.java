@@ -791,7 +791,7 @@ public class DeviceApprovalDAO extends BaseDAO{
             boolean useDeviceHistoryOnly, boolean removeFailChainChildRecs) {
 
         StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT * ");
+        sb.append("SELECT SN.* ");
         sb.append("from SN_TRANS_HIST SN  ");
         sb.append("where (SERIALNUM = :SERIALNUM) ");
         sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
@@ -870,7 +870,7 @@ public class DeviceApprovalDAO extends BaseDAO{
 
             if (hasRouting) {
                 sb.setLength(0);
-                sb.append("SELECT * ");
+                sb.append("SELECT gwo.* ");
                 sb.append("from g_work_order_operation_steps gwo ");
                 sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
                 if (useAltOpDeviceApproval) {

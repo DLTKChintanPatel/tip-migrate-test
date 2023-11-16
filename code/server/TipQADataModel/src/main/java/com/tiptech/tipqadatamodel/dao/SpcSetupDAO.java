@@ -191,7 +191,7 @@ public class SpcSetupDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM SPC_SETUP A" );
         sb.append( " WHERE A.SPCSETUP_SN = " );
         sb.append( " (SELECT MAX(B.SPCSETUP_SN) " );
@@ -212,7 +212,7 @@ public class SpcSetupDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM SPC_WECO_SETUP A" );
         sb.append( " WHERE A.SPCSETUP_SN = " );
         sb.append( " (SELECT MAX(B.SPCSETUP_SN) " );

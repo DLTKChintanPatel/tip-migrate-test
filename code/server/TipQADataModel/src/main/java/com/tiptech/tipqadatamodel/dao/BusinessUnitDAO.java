@@ -453,7 +453,7 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getAllBusinessUnitList() {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT *\n" +
+        sql.append("SELECT BU.*\n" +
                     "  FROM G_BUSINESS_UNIT BU\n" +
                     " WHERE     (BUSINESS_UNIT_REV =\n" +
                     "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
@@ -690,7 +690,7 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public List<GBusinessUnit> getAllBusinessUnitList(List<String> buList) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT *\n" +
+        sql.append("SELECT BU.*\n" +
                 "  FROM G_BUSINESS_UNIT BU\n" +
                 " WHERE     (BUSINESS_UNIT_REV =\n" +
                 "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +

@@ -62,7 +62,7 @@ public class SupplierDAO extends BaseDAO {
 
     public List<GVendorSites> getSupplierSiteCodesWithReports(Session session, String supplier, String businessUnit, String masterBusinessUnit, String useForReports) {
         StringBuilder sql = new StringBuilder();
-        sql.append("Select * ");
+        sql.append("Select G_VENDOR_SITES.* ");
         sql.append("from G_VENDOR_SITES ");
         sql.append("where V_NUMBER = :supplier ");
         if(!isNullorEmpty(useForReports)) {

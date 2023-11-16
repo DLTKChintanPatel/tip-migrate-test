@@ -334,7 +334,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         if(req.getBusinessUnit() != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT * ");
+            sql.append("SELECT CORRECT.* ");
             sql.append("FROM CORRECT CORRECT ");
             sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
             if(req.getNcTypeToLimitTo() != null) {
@@ -4475,7 +4475,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public List<GItemMaster> getCaAssociatedPartsForReport(long casn, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_ITEM_MASTER gim  \n");
+        sql.append(" SELECT gim.* FROM G_ITEM_MASTER gim  \n");
         sql.append(" WHERE gim.PART_NUMBER IN ( \n");
         sql.append(" 	SELECT cap.PART_NUMBER FROM CA_ASSOCIATED_PARTS cap \n");
         sql.append(" 	WHERE cap.CASN = :casn AND cap.BUSINESS_UNIT = :businessUnit) \n");
@@ -4577,7 +4577,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                " SELECT * FROM CORRECT  " +
+                " SELECT CORRECT.* FROM CORRECT  " +
                         " WHERE CASN = :casn  AND BUSINESS_UNIT = :businessUnit "
         );
         sql.append(projectAccessCondition);

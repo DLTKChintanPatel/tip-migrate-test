@@ -101,7 +101,7 @@ public class ProjectDAO extends BaseDAO {
         List<GProject> response = new ArrayList<>();
         if(request != null){
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT *\n" +
+            sql.append("SELECT G_PROJECT.*\n" +
                         "  FROM G_PROJECT\n" +
                         " WHERE  \n");
                         if(!isNullorEmpty(request.getProject())){
