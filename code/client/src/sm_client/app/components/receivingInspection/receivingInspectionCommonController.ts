@@ -6,7 +6,7 @@ import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
-import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -26,6 +26,8 @@ import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
 import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -1351,7 +1353,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             params.riRecord.srcDateInserted = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
         }
         params.validationNotRequired = true;
-        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate));
         return firstValueFrom(this.receivingInspectionService.updateRiIdentificationRecord(params)).then(data => {
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
@@ -1730,6 +1732,40 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 
     warningClickOk() {
         this.doFocus();
+    }
+
+    hasRelLocationCodeWithFactoryCode(factoryCode: string, location: string){
+        return new Promise((resolve, reject) => {
+            let self = this;
+            if(self.domain.riSetup?.useLocationFactoryRel=='T'){
+                if(!isNullOrEmptyString(factoryCode) && !isNullOrEmptyString(location)){
+                    let params: LocationCodeListRequestDTO = {
+                        locateCode:     location,
+                        appliesToRi:    'T',
+                        businessUnit:   self.userData.businessUnit,
+                        queryLbu:       false,
+                    }
+                    return firstValueFrom(self.receivingInspectionService.getLocationFactoryRelList(params)).then(data => {
+                        if (data.message) {
+                            let warningMessage = self.getVariMessage(data.message);
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            reject(false);
+                        } else {
+                            let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                            let isMatchFound = relations.some(relation => relation.factoryCode == factoryCode);
+                            if(!isMatchFound){
+                                resolve(false);
+                            } else {
+                                resolve(true);
+                            }
+                        }
+                    });
+                }
+            } else {
+                resolve(true);
+            }
+            
+        });
     }
 }
 
