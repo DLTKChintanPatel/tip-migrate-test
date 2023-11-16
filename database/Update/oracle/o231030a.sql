@@ -13,7 +13,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o231019a';
+  filename := 'o231030a';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
@@ -30,7 +30,7 @@ BEGIN
     BEGIN
 		UPDATE q_join SET join_text = 'LEFT JOIN G_SKILLS_TO_EMP ON G_SKILLS_TO_EMP.PISN = TM_PERSONNEL_BUM.PISN AND G_SKILLS_TO_EMP.BUSINESS_UNIT = TM_PERSONNEL_BUM.BUSINESS_UNIT 
        AND G_SKILLS_TO_EMP.R_STATUS = ''A'' ' 
-		WHERE join_table = 'G_SKILLS_TO_EMP' AND q_type = 'TM_PTS' AND join_level = 1
+		WHERE join_table = 'G_SKILLS_TO_EMP' AND q_type = 'TM_PTS' AND join_level = 1;
 	END;
 
 

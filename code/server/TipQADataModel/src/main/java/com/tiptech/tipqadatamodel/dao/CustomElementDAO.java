@@ -893,7 +893,10 @@ public class CustomElementDAO extends BaseDAO {
         GUiCustomRecords result = session.createQuery(criteria).uniqueResult();
         return result;
     }
-
+    public List<GUiCustomRecords> getCustomRecordsByList( List<Long> moduleFk, String moduleName ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCustomRecordsByList(session, moduleFk, moduleName);
+    }
     public List<GUiCustomRecords> getCustomRecordsByList(Session session, List<Long> moduleFk, String moduleName) {
         List<GUiCustomRecords> response = new ArrayList<>();
 
