@@ -1165,17 +1165,24 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     documentReversalClickOk(): void {
         let comments = this.documentReversalCommentModel;
+        let test = false;
         if (this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T') {
             if (this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '') {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+                showModal('#ncDocumentReversalOk');
                 return;
             } else {
+                test = true;
                 hideModal('#ncDocumentReversalMess');
             }
         } else {
+            test = true;
             hideModal('#ncDocumentReversalMess');
         }
-        this.doReverseNc(comments);
+        if(test) this.doReverseNc(comments); 
+    }
+
+    ncDocumentReversalOkClickOk() {
+        hideModal('#ncDocumentReversalOk');
     }
     
     doReverseNc(comments: string, forceReassignLogin?: string, approvalGroup?: string, newWhoResp?: string): void {
