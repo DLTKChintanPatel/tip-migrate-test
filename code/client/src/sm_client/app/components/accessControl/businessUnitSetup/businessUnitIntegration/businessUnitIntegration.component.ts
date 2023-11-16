@@ -95,7 +95,7 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
     }
 
     showSMWarningMessage(): void {
-        if (this.domain.currentBuRecord.activateSupplierBySiteCode == 'T') {
+         if (this.domain.currentBuRecord.activateSupplierBySiteCode == 'F') {
             let warningYesNoMessage = this.vari[0].ACTIVATE_SUPPLIER_MANAGEMENT_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
             then(res => {
