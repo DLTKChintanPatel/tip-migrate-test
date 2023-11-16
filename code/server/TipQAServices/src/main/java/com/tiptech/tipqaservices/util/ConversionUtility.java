@@ -5,8 +5,8 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import com.tiptech.tipqadatamodel.util.Pair;
-import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
-import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
+//import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
+//import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.fop.apps.FOPException;
 import org.apache.fop.apps.FOUserAgent;
@@ -301,8 +301,8 @@ public class ConversionUtility {
         ){
 
             XWPFDocument xwpfDocument = new XWPFDocument(src);
-            PdfOptions options = PdfOptions.create();
-            PdfConverter.getInstance().convert(xwpfDocument, out, options);
+//            PdfOptions options = PdfOptions.create();
+//            PdfConverter.getInstance().convert(xwpfDocument, out, options);
 
         } catch (IOException e) {
             e.printStackTrace();
