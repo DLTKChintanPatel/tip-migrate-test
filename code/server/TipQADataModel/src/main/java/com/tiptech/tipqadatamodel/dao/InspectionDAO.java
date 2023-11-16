@@ -803,7 +803,7 @@ public class InspectionDAO extends BaseDAO {
             String useDefectLocRel,
             List<String> processCodeList ) {
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT G_DEFECT_CODES.* " );
         sb.append( " FROM G_DEFECT_CODES  " );
         sb.append( " WHERE BUSINESS_UNIT IN ( :BUSINESS_UNITS )  " );
         sb.append( " AND APPLIES_TO_IP = 'T'  " );
@@ -845,7 +845,7 @@ public class InspectionDAO extends BaseDAO {
 
     public List<GDefectCodes> getSiDefectCodeList ( List<String> businessUnits ) {
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT G_DEFECT_CODES.* " );
         sb.append( " FROM G_DEFECT_CODES " );
         sb.append( " WHERE BUSINESS_UNIT IN :BUSINESS_UNITS " );
         sb.append( " AND APPLIES_TO_IP = 'T' " );
@@ -1524,7 +1524,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpSetup getIpSetup ( Session session, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM IP_SETUP A" );
         sb.append( " WHERE A.IPSETUP_SN = " );
         sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
@@ -1618,7 +1618,7 @@ public class InspectionDAO extends BaseDAO {
 
     public IpType retrieveLatestIpTypeRevision ( String typeCode, String businessUnit ) throws Exception {
         StringBuilder sql = new StringBuilder( 256 );
-        sql.append( " select * " );
+        sql.append( " select A.* " );
         sql.append( " from IP_TYPE A" );
         sql.append( " where TYPE_REV = (select max(TYPE_REV) " );
         sql.append( "                     from IP_TYPE B" );
@@ -4185,7 +4185,7 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
 
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT iptc.* \n");
         sql.append(" FROM \n");
         sql.append("    IP_PGRP_TO_CRIT iptc \n");
         sql.append(" LEFT JOIN IP_PGRP_TO_CRIT_EXT iptce ON \n");

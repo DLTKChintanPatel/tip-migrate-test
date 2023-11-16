@@ -75,7 +75,7 @@ public class AgentStatusDAO {
 
     public boolean isAgentServerUsed(String agentServer) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append(" SELECT * FROM G_AGENT_SERVERS ");
+        sb.append(" SELECT G_AGENT_SERVERS.* FROM G_AGENT_SERVERS ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GAgentServers.class);

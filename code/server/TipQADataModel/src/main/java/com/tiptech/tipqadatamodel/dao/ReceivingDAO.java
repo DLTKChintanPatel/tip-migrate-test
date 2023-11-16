@@ -3986,7 +3986,7 @@ public class ReceivingDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select * from RI_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
+        sql.append("select RI_PWADMIN.* from RI_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
         sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         Session session = sessionFactory.getCurrentSession();
@@ -4343,7 +4343,7 @@ public class ReceivingDAO extends BaseDAO {
     public List<RiSetup> getLatestRiSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM RI_SETUP A" );
         sb.append( " WHERE A.RISETUP_SN = " );
         sb.append( " (SELECT MAX(B.RISETUP_SN) " );

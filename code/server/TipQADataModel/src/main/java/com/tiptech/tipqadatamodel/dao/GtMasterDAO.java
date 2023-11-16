@@ -1712,7 +1712,7 @@ public class GtMasterDAO extends BaseDAO {
 
     public List<GtMaster> getGtMasterRecordWithAssocaitedStatusParamPreventModUsedNotCheckedByToolNum(String toolNum, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * \n");
+        sb.append(" SELECT GT_MASTER.* \n");
         sb.append(" FROM GT_MASTER \n");
         sb.append(" LEFT JOIN GT_STATUS \n");
         sb.append(" ON GT_MASTER.GT_STATUS_CODE = GT_STATUS.GT_STATUS_CODE \n");

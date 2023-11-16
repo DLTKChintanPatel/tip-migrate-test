@@ -182,7 +182,7 @@ public class PoLineItemDAO extends BaseDAO{
       
         List<RiCriteria> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(1048);
-        sql.append("SELECT *\n"
+        sql.append("SELECT RI_CRITERIA.*\n"
                 + "    FROM RI_CRITERIA\n"
                 + "   WHERE     (   (PART_NUMBER = :PART_NUMBER )\n"
                 + "              OR ( (PART_NUMBER IS NULL) OR (PART_NUMBER = '')))\n"

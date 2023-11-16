@@ -350,7 +350,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                " SELECT * FROM NONCONFORM  " +
+                " SELECT NONCONFORM.* FROM NONCONFORM  " +
                         " WHERE NCSN = :ncsn  AND BUSINESS_UNIT = :businessUnit "
         );
         String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", loginId, businessUnit, true);
@@ -1177,7 +1177,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcSerialMaster> getNcSerialMasterByWorkOrder(String workOrder, String aBusinessUnit, long ncsn) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT NC_SERIAL_MASTER.* \n");
         sql.append("FROM NC_SERIAL_MASTER \n");
         sql.append("WHERE \n");
         sql.append("    NCSN = :ncsn \n");
@@ -1898,7 +1898,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcPwadmin> getNcPwadmins(String aLoginId, String aBusinessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select * from NC_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
+        sql.append("select NC_PWADMIN.* from NC_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
         sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3560,7 +3560,7 @@ public class NonconformanceDAO extends BaseDAO {
             excludedStatusList.add("VD");
             StringBuilder sql = new StringBuilder(2048);
 
-            sql.append("SELECT * \n");
+            sql.append("SELECT NONCONFORM.* \n");
             sql.append("FROM NONCONFORM \n");
             sql.append("WHERE NC_STATUS not in (:excludedStatusList) \n");
             sql.append(" AND " + getInClause("ncsn", ncsn));
@@ -6181,7 +6181,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<Nonconform> getRemainingOpenNcPerSerial(Long closingNcsn, String sn, String aBusinessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append(" SELECT * FROM NONCONFORM   ");
+        sql.append(" SELECT NONCONFORM.* FROM NONCONFORM   ");
         sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
         sql.append(" AND NCSN != :closingNcsn AND NC_STATUS != 'VD' AND NC_STATUS != 'CLS' ");
         sql.append(" AND NCSN IN (SELECT NC_SERIAL_MASTER.NCSN  FROM NC_SERIAL_MASTER WHERE NC_SERIAL_MASTER.SN = :sn AND BUSINESS_UNIT = :businessUnit) ");

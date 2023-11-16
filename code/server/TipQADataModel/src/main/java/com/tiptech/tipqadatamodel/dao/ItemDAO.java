@@ -562,7 +562,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(256);
-        sb.append("select * ");
+        sb.append("select gim.* ");
         sb.append("from G_ITEM_MASTER gim ");
         sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS ");
         sb.append("and gim.PART_NUMBER = (select PART_NUMBER  ");
@@ -1079,7 +1079,7 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public List<SnUpperLevel> getLevels(String businessUnit, String serialNumber, Long ulsn, String partNumber) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append(" SELECT * ");
+        sb.append(" SELECT U.* ");
         sb.append(" FROM SN_UPPER_LEVEL U, SN_LOWER_LEVEL L ");
         sb.append(" WHERE (L.LL_SERIAL_NUMBER = :llSerialNumber) ");
         sb.append("   AND (U.ULSN = L.LL_ULSN) ");
@@ -1401,7 +1401,7 @@ public class ItemDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) && maxRecordCount > 0) {
             sql.append("SELECT TOP (:numberOfRows) * \n");
         } else {
-            sql.append("SELECT * \n");
+            sql.append("SELECT G_ITEM_MASTER.* \n");
         }
         sql.append("FROM G_ITEM_MASTER \n");
         sql.append("WHERE \n");

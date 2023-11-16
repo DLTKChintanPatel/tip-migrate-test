@@ -43,7 +43,7 @@ public class GHostTransDeliverDAO {
         try {
             session = sessionFactory.openSession();
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT * FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'W' ");
+            sql.append(" SELECT G_HOST_TRANS_DELIVER.* FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'W' ");
             sql.append(" AND PARENT_TRANSACTION_ID = :parentTransactionID");
             sql.append(" AND BUSINESS_UNIT = :businessUnit");
 

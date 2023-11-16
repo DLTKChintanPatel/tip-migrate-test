@@ -308,7 +308,7 @@ public class SnSpecInstDAO extends BaseDAO {
     public List<SnSpecInstructions> getSnSpecInstructionForChangeEventByWorkOrder(Session session, String workOrder, String businessUnit, long changeEventNum) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
+                " SELECT sn1.* FROM SN_SPEC_INSTRUCTIONS sn1  " +
                         " WHERE sn1.WORK_ORDER = :workOrder  \n" +
                         " AND sn1.BUSINESS_UNIT = :businessUnit \n" +
                         " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and sn2.CHANGE_EVENT_NUM = :changeEventNum) ");
@@ -343,7 +343,7 @@ public class SnSpecInstDAO extends BaseDAO {
         String zeroString = "0";
         StringBuilder sql = new StringBuilder();
         sql.append(
-                " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
+                " SELECT sn1.* FROM SN_SPEC_INSTRUCTIONS sn1  " +
                         " WHERE sn1.WORK_ORDER = :workOrder  \n" +
                         " AND sn1.BUSINESS_UNIT IN (:businessUnits) \n" +
                         " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and (sn2.CHANGE_EVENT_NUM <= :changeEventNum OR sn2.CHANGE_EVENT_NUM IS NULL)) ");

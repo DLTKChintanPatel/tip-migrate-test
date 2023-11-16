@@ -690,7 +690,7 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public RiMaster getRiMasterRecord(String partNumber, String supplier, String partRevision, String siteCode, String manufacturer, String partFamily, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT RI_MASTER.* \n");
         sql.append( " FROM RI_MASTER WHERE 1 = 1 AND \n" );
         if(!isNullorEmpty(partNumber)){
             sql.append(" ((PART_NUMBER = :partNumber) or ");

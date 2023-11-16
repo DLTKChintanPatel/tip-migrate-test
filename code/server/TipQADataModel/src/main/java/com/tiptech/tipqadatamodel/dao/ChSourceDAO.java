@@ -61,7 +61,7 @@ public class ChSourceDAO extends BaseDAO{
     public List<ChSource> getSourceCodeBasedOnChType(List<String> businessUnits, String chType){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT CH_SOURCE.* \n");
         sql.append("FROM CH_SOURCE \n");
         sql.append("WHERE \n");
         sql.append("SOURCE_CODE IN ( \n");

@@ -236,7 +236,7 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
     public List<GtPreventMaintenance> getGtPreventMaintenanceByToolStatus(String businessUnit, List<String> toolStatus) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT GT_PREVENT_MAINTENANCE.* \n");
         sql.append("FROM GT_PREVENT_MAINTENANCE \n");
         sql.append("WHERE \n");
         sql.append("    TOOL_NUM IN ( \n");

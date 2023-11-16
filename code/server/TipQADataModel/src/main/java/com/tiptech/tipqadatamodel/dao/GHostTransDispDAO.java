@@ -121,7 +121,7 @@ public class GHostTransDispDAO extends BaseDAO{
         try {
             session = sessionFactory.openSession();
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT * FROM G_HOST_TRANS_DISP ");
+            sql.append(" SELECT G_HOST_TRANS_DISP.* FROM G_HOST_TRANS_DISP ");
             sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
             sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
             if (!StringHelper.isNullorEmpty(gHostTrans.getHostOrderNumber())) {

@@ -103,7 +103,7 @@ public class ToolDAO extends BaseDAO {
     public List<GtMaster> getTestStationTools(String testStation, String businessUnit, String toolType, String stockRoom) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT * \n");
+        sql.append("SELECT GT_MASTER.* \n");
         sql.append("FROM GT_MASTER \n");
         sql.append("WHERE TOOL_NUM IN (SELECT SUB_TOOL_NUM FROM GT_TST_STATION WHERE BUSINESS_UNIT = :bu AND TOOL_NUM = :testStation) \n");
         sql.append("AND BUSINESS_UNIT = :bu \n");

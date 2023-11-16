@@ -475,7 +475,7 @@ public class SupplierRatingDAO {
     public SrVendorLetter getChartPeriods(List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("select * from SR_VENDOR_LETTER ");
+        sql.append("select SR_VENDOR_LETTER.* from SR_VENDOR_LETTER ");
         sql.append(" where CONFIG_NAME = ");
         sql.append(" (select CONFIG_NAME from SR_VENDOR_LETTER ");
         sql.append(" where (BUSINESS_UNIT = :BUSINESS_UNIT) and (USE_AS_PORTAL_DEFAULT = 'T'))");

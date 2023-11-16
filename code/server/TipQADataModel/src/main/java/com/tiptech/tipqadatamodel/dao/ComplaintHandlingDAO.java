@@ -994,7 +994,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
                                                                      boolean forAssigned) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * \n");
+        sql.append("SELECT CH_SERIAL_MASTER.* \n");
         sql.append("FROM CH_SERIAL_MASTER \n");
         sql.append("WHERE \n");
         if(forAssigned) {

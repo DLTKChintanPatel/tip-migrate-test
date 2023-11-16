@@ -139,7 +139,7 @@ public class SnSetupDAO extends BaseDAO {
 
     public List<SnSetupDTO> getSnSetupList(List<String> businessUnitList) {
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM SN_SETUP A" );
         sb.append( " WHERE A.SNSETUP_SN = " );
         sb.append( " (SELECT MAX(B.SNSETUP_SN) " );

@@ -898,7 +898,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     public List<ImSetup> getLatestImSetupList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( " SELECT * " );
+        sb.append( " SELECT A.* " );
         sb.append( " FROM TCM_SETUP A" );
         sb.append( " WHERE A.REVISION = " );
         sb.append( " (SELECT MAX(B.REVISION) " );

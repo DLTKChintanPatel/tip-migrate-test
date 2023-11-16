@@ -118,7 +118,7 @@ public class UiLayoutDAO extends BaseDAO{
 
     public List<GUiLayout> getUILayoutList(String typeCode, Long typeRev, List<String> screenNames, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * \n");
+        sql.append(" SELECT a.* \n");
         sql.append(" FROM \n");
         sql.append(" 	G_UI_LAYOUT a \n");
         sql.append(" WHERE \n");

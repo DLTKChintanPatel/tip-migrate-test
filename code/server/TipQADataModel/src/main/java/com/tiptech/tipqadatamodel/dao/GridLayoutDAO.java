@@ -169,7 +169,7 @@ public class GridLayoutDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("SELECT * FROM G_USER_SETTINGS WHERE G_USER_SETTINGS_PK IN ( ");
+        sb.append("SELECT G_USER_SETTINGS.* FROM G_USER_SETTINGS WHERE G_USER_SETTINGS_PK IN ( ");
         sb.append("SELECT DISTINCT US.G_USER_SETTINGS_PK FROM G_USER_SETTINGS US, G_USER_SETTINGS_TO_SECURITY USTS\n" +
                 "WHERE \n" +
                 "USTS.AC_SECURITY_GROUP_PK IN (:SECURITY_GROUPS) AND\n" +
