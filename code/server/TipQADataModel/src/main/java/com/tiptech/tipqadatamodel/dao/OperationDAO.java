@@ -94,6 +94,13 @@ public class OperationDAO extends BaseDAO {
         return gOp;
     }
 
+    public GOperation getOperationByPk(Long gOperationPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", gOperationPk));
+        return querySingle(session, GOperation.class, conditions);
+    }
+
     public GOperation getOperationByHist(Long gOperationHistPk) {
         return getOperationByHist(gOperationHistPk, sessionFactory.getCurrentSession());
     }
