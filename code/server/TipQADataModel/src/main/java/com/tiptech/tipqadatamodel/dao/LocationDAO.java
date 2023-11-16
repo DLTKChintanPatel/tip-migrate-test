@@ -135,7 +135,7 @@ public class LocationDAO extends BaseDAO{
         }
         if(!StringHelper.isNullorEmpty(req.getLocationCode())){
             String locCode = req.getLocationCode();
-            if(locCode.contains("%") || locCode.contains("_")) {
+            if((locCode.contains("%") || locCode.contains("_")) && !req.isIgnoreLikeOp()) {
                 predicates.add(builder.like(root.get("locateCode"), locCode));
             } else {
                 predicates.add(builder.equal(root.get("locateCode"), locCode));
