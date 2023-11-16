@@ -37,6 +37,9 @@ import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseReque
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { IPInspectDetailRequestDTO } from '../../common/dataservice/dto/iPInspectDetailRequestDTO.model';
 import { IPInspectionResponseDTO } from '../../common/dataservice/dto/iPInspectionResponseDTO.model';
+import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelListResponseDTO } from '../../common/dataservice/dto/locationFactoryRelListResponseDTO.model';
+import { Observable } from 'rxjs';
 
 
 @Injectable({
@@ -252,6 +255,10 @@ export class IpInspectService {
 
     getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
         return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body));
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO): Observable<LocationFactoryRelListResponseDTO> {
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
     getModifyKeyDataColumns(lang: any) {

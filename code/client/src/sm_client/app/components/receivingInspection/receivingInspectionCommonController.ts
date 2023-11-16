@@ -1353,7 +1353,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
             params.riRecord.srcDateInserted = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
         }
         params.validationNotRequired = true;
-        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate));
         return firstValueFrom(this.receivingInspectionService.updateRiIdentificationRecord(params)).then(data => {
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
