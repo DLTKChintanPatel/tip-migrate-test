@@ -2,20 +2,32 @@
 <tip-code-maintenance titleLabel="MASS_DOC_REASSIGNMENT_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
 
     <div headerFields>
-        <div class="col-md-2 col-sm-4">
-            <button id='massDocReassignmentButton1' class="btn btn-default" (click)="reassignSelectedPrompt()" [disabled]="isMassDocViewOnly() || (!domain.newAssignedTo && !domain.newAuthor)">{{ vari[0].REASSIGN_SELECTED }}</button>
-        </div>
-        <div class="col-md-2 col-sm-4">
-            <label>{{ vari[0].NEW_ASSIGNMENT_TO}}</label>
-        </div>
-        <div class="col-md-3 col-sm-4 has-feedback">
-            <input id="mdrHeaderNewAssignment" type="text" class="form-control" [(ngModel)]="domain.newAssignedTo" (focus)="helpModalListener(vari[0].NEW_ASSIGNMENT_TO, 'New_Assignment_To')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy == 'AUTHOR'" name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'AUTHOR' && openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-        </div>
-        <div class="col-md-2 col-sm-4">
-            <label>{{ vari[0].NEW_AUTHOR}}</label>
-        </div>
-        <div class="col-md-3 col-sm-4 has-feedback">
-            <input id="mdrHeaderNewAuthor" type="text" class="form-control" [(ngModel)]="domain.newAuthor" (focus)="helpModalListener(vari[0].NEW_AUTHOR, 'New_Author')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy == 'ASSIGNED'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'ASSIGNED' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-6">
+                <button id='massDocReassignmentButton1' class="btn btn-default" (click)="reassignSelectedPrompt()" [disabled]="isMassDocViewOnly() || (!domain.newAssignedTo && !domain.newAuthor && !domain.newSupervisor)">{{ vari[0].REASSIGN_SELECTED }}</button>
+            </div>
+            <div class="col-md-10 col-sm-6">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-6">
+                        <label>{{ vari[0].NEW_ASSIGNMENT_TO}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 has-feedback">
+                        <input id="mdrHeaderNewAssignment" type="text" class="form-control" [(ngModel)]="domain.newAssignedTo" maxlength="8" (focus)="helpModalListener(vari[0].NEW_ASSIGNMENT_TO, 'New_Assignment_To')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'ASSIGNED'" name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'AUTHOR' && openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label>{{ vari[0].NEW_AUTHOR}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 has-feedback">
+                        <input id="mdrHeaderNewAuthor" type="text" class="form-control" [(ngModel)]="domain.newAuthor" maxlength="8" (focus)="helpModalListener(vari[0].NEW_AUTHOR, 'New_Author')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'AUTHOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'ASSIGNED' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label>{{ vari[0].NEW_SUPERVISOR}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 has-feedback">
+                        <input id="mdrHeaderNewSupervisor" type="text" class="form-control" [(ngModel)]="domain.newSupervisor" maxlength="8" (focus)="helpModalListener(vari[0].NEW_SUPERVISOR, 'New_Supervisor')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'SUPERVISOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'ASSIGNED' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 

@@ -13,6 +13,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../code
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 
 @Component({
 	selector: 'mass-doc-reassignment',
@@ -90,9 +91,13 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
         this.loginIdFindForm.showFindForm();
     }
 
-    loginIdFindFormGridClickOK(data) {
+    loginIdFindFormGridClickOK(data: FindFormLoginIdDTO[]) {
         if (data && data[0].loginId) {
-            this.domain.newAuthor = data[0].loginId;
+            if (this.domain.queryData.queryBy == 'AUTHOR') {
+                this.domain.newAuthor = data[0].loginId;
+            } else if (this.domain.queryData.queryBy == 'SUPERVISOR') {
+                this.domain.newSupervisor = data[0].loginId;
+            }
         }
     }
 
