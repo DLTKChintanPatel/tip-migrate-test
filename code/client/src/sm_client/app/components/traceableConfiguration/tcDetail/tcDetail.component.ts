@@ -34,7 +34,7 @@ import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngul
 
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
-import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
@@ -583,9 +583,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.setEditorConfigForUpperComm1();
         this.setEditorConfigForLowerComm1();
         this.setEditorConfigForModifyUpperCom();
-        this.setEditorConfigForNewUpperCom();
-       
-       
+        this.setEditorConfigForNewUpperCom();    
 
         if ( this.domain.isShopFloorTc ) {
             this.domain.externalDomain = this.shopfloorexecutiondomain;
@@ -603,9 +601,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         } else {
             this.domain.externalDomain = null;
         }
-
-
- }
+    }
 
     populateDataSource(){
         this.tcLowerLevelListGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
@@ -5466,6 +5462,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if(this.domain.allAttachmentBarComponents == null){
                 this.domain.allAttachmentBarComponents = [];
             }
+            
+            this.enableDisableFields(); 
         });
     }
 
@@ -5811,7 +5809,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "elementType":    "input",
                 "displayLabelID": key,
                 "isVisible":      true,
-                "isReadOnly":     this.isElementReadonly(key),
+                "isReadOnly":     true,
+                "ngChangeEvent":  this.dataModified.bind(this),
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":     this.snUpperLevel,
@@ -6497,6 +6496,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         options.setValue(e.value);
     }
 
+    setElementState(element: TipQaUiElementId, readOnlyValue: string) {
+        this.lookUpUIElementById.get(element).isReadOnly = readOnlyValue === "T" ? true : false;
+    }
+
+    enableDisableFields() {
+        this.setElementState("ulPartRev", this.isElementReadonly("ulPartRev") ? "T" : "F");
+    }
+
     canModifyKeyData() {
         return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && !this.isScreenViewOnly;
     }
@@ -6516,7 +6523,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     isElementReadonly(element: string): boolean {
         let isReadonly = true;
 
-        if(element === "PART_REVISION") {
+        if(element === "ulPartRev") {
             isReadonly = this.isPartRevisionReadOnly();
         }
 
