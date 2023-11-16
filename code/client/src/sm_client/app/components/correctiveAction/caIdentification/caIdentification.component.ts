@@ -5012,6 +5012,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     let exist: boolean = relations.some(rel => rel.workCenter == this.caRecord.workCenter);
                     if (!exist) {
                         this.caRecord.workCenter = "";
+						this.caRecord.workCenterDesc = "";
                         this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
