@@ -28,7 +28,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].AUTHOR">{{vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input id="mdrQueryAuthor" type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.author" [disabled]="domain.queryData.queryBy !== 'AUTHOR'" tolowercase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:2')" ><span (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="mdrQueryAuthor" type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.author" [disabled]="domain.queryData.queryBy !== 'AUTHOR'" toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:2')" ><span (click)="domain.queryData.queryBy === 'AUTHOR' && openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -36,7 +36,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].SUPERVISOR">{{vari[0].SUPERVISOR}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input id="mdrQuerySupervisor" type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.supervisor" [disabled]="domain.queryData.queryBy !== 'SUPERVISOR'" tolowercase="true" name="none" autocomplete="off"><span (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="mdrQuerySupervisor" type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.supervisor" [disabled]="domain.queryData.queryBy !== 'SUPERVISOR'" toLowerCase="true" name="none" autocomplete="off"><span (click)="domain.queryData.queryBy === 'SUPERVISOR' && openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

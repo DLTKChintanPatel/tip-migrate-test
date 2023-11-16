@@ -12,19 +12,19 @@
                         <label>{{ vari[0].NEW_ASSIGNMENT_TO}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 has-feedback">
-                        <input id="mdrHeaderNewAssignment" type="text" class="form-control" [(ngModel)]="domain.newAssignedTo" maxlength="8" (focus)="helpModalListener(vari[0].NEW_ASSIGNMENT_TO, 'New_Assignment_To')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'ASSIGNED'" name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'AUTHOR' && openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="mdrHeaderNewAssignment" type="text" class="form-control" [(ngModel)]="domain.newAssignedTo" maxlength="8" (focus)="helpModalListener(vari[0].NEW_ASSIGNMENT_TO, 'New_Assignment_To')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'ASSIGNED'" name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy === 'ASSIGNED' && openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-md-2 col-sm-6">
                         <label>{{ vari[0].NEW_AUTHOR}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 has-feedback">
-                        <input id="mdrHeaderNewAuthor" type="text" class="form-control" [(ngModel)]="domain.newAuthor" maxlength="8" (focus)="helpModalListener(vari[0].NEW_AUTHOR, 'New_Author')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'AUTHOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'ASSIGNED' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="mdrHeaderNewAuthor" type="text" class="form-control" [(ngModel)]="domain.newAuthor" toLowerCase="true" maxlength="8" (focus)="helpModalListener(vari[0].NEW_AUTHOR, 'New_Author')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'AUTHOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy === 'AUTHOR' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-md-2 col-sm-6">
                         <label>{{ vari[0].NEW_SUPERVISOR}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 has-feedback">
-                        <input id="mdrHeaderNewSupervisor" type="text" class="form-control" [(ngModel)]="domain.newSupervisor" maxlength="8" (focus)="helpModalListener(vari[0].NEW_SUPERVISOR, 'New_Supervisor')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'SUPERVISOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'ASSIGNED' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="mdrHeaderNewSupervisor" type="text" class="form-control" [(ngModel)]="domain.newSupervisor" toLowerCase="true" maxlength="8" (focus)="helpModalListener(vari[0].NEW_SUPERVISOR, 'New_Supervisor')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy !== 'SUPERVISOR'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy === 'SUPERVISOR' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
