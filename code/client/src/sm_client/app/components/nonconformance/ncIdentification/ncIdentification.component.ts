@@ -5962,7 +5962,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openWorkCenterFindForm(): void {
         this.workCenterFindForm.loadComponent().then(element => {
-            element.showFindForm(false, this.ncType.useLocationFactoryRel == "T" ? this.ncRecord.ncLocation : null);
+            element.showFindForm(false, this.ncType.useLocationWorkCenterRel == "T" ? this.ncRecord.ncLocation : null);
         });
     }
 
