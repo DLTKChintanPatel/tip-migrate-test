@@ -3,7 +3,7 @@
     <div class="white-bk">
         <div class="row">
             <div *ngIf="purchasingDetailService.userCanEdit" class="col-sm-12">
-                <button id='gridViewButton1' class="btn" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 86px;">{{vari[0].MASS_UPDATE }}</div></button>
+                <button id='gridViewButton1' class="btn btn-primary" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" (click)="massUpdatePopup()" [disabled]="this.massUpdateDisabled"><div class="fixed-length" style="width: 86px;">{{vari[0].MASS_UPDATE }}</div></button>
                 <label>
                     <input type="checkbox" id="multipleSelection" [(ngModel)]="purchasingDetailService.multipleSelection" (ngModelChange)="toggleSelection()">
                     {{vari[0].MULTIPLE_SELECTIONS}}
