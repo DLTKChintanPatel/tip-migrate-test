@@ -146,13 +146,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.uidForm.componentSetter(element);
     }
 
-
-    riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
         this.riNcHistoryModal.componentSetter(element);
     }
 
-   
     @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(e);
     }
@@ -307,6 +304,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
         this.RiResultControllerFunctionalities();
         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+
+        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+            this.openRiNcHistoryModal();
+        }
     }
 
     clearTraceableResultQuantities() {
