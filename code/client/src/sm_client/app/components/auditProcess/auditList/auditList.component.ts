@@ -27,7 +27,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     auditListGenericName: string;
     gridConfig: TipGridConfig<AuditListResultDTO>;
     auditListGridHelper: GridHelper;
-    auditListGridData: AuditListResultDTO[];
     fromState: string;
     passedQuery: QueryBuilderQueryType;
     internalUser: boolean;
@@ -60,7 +59,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.pivotGridConfig = {};
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.qyeryButton = false;
-        this.auditListGridData = [];
+        this.domain.auditListGridData = [];
         this.firstLoad = true;
         this.loadPivotGrid = true;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_LIST_PIVOT_CONTAINER;
@@ -123,9 +122,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.loadAuditList(this.passedQuery);
             this.passedQuery = null;
         } else if (this.domain.getAuditList().length > 0) {
-            this.auditListGridData = this.domain.getAuditList();
+            this.domain.auditListGridData = this.domain.getAuditList();
             this.mapSource = new DataSource({
-                "store":    this.auditListGridData,
+                "store":    this.domain.auditListGridData,
                 "paginate": false
             });
             setTimeout(() => {
@@ -174,7 +173,11 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 "allowExportSelectedData": false
             };
         }
-
+        this.gridConfig.selection = {
+            mode: 'multiple',
+            allowSelectAll: true,
+            showCheckBoxesMode: 'always'
+        };
         this.gridConfig.columnAutoWidth = true;
         this.gridConfig.wordWrapEnabled = true;
         this.gridConfig.paging = {
@@ -191,6 +194,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         };
         this.gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            this.domain.allSelectedListRows = e.selectedRowsData;
             GridHelper.scrollToSelectedListRowStandard(this.auditListGridComponent.getGridInstance());
         };
         this.gridConfig.onRowClick = (e) => {
@@ -201,6 +205,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 this.domain.setSelectedListRow(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
                 this.domain.setAuditIdentificationParams(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
                 this.setHeaderInfo(e.data);
+                e.component.selectRowsByIndexes( [e.rowIndex] );
                 if (gridDoubleClick(e)) {
                     this.navigateBasedOnStatus(e.data);
                 }
@@ -295,23 +300,23 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     this.loadPivotGrid = false;
                     this.domain.clearAndInitiate(false);
                     this.domain.setQuery(params);
-                    this.auditListGridData = data.auditResponseDTO;
+                    this.domain.auditListGridData = data.auditResponseDTO;
                     this.mapSource = new DataSource({
-                        "store":    this.auditListGridData,
+                        "store":    this.domain.auditListGridData,
                         "paginate": false
                     });
-                    if (this.auditListGridData) {
-                        this.domain.setAuditList(this.auditListGridData);
-                        if (this.auditListGridData.length > 0) {
+                    if (this.domain.auditListGridData) {
+                        this.domain.setAuditList(this.domain.auditListGridData);
+                        if (this.domain.auditListGridData.length > 0) {
                             this.domain.setSelectedListRow(null);
                             this.domain.currentAuditRecordIndex = 0;
-                            this.domain.setSelectedListRow(this.auditListGridData[0]);
+                            this.domain.setSelectedListRow(this.domain.auditListGridData[0]);
                         } else {
                             this.clearHeaderInfo();
                         }
-                        if (this.auditListGridData.length == 1 && params.previewQuery != true) {
+                        if (this.domain.auditListGridData.length == 1 && params.previewQuery != true) {
                             this.domain.currentAuditRecordIndex = 0;
-                            let record = this.auditListGridData[0];
+                            let record = this.domain.auditListGridData[0];
                             this.domain.setSelectedListRow(record);
                             this.navigateBasedOnStatus(record);
                         }
@@ -322,7 +327,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                             this.setPivotGridConfig();
                         }
                     }, 100);
-                    $log.info('RESULTS: ', this.auditListGridData);
+                    $log.info('RESULTS: ', this.domain.auditListGridData);
                 }
             });
         }
@@ -336,7 +341,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     reloadGridData() {
-        this.auditListGridData = this.domain.getCurrentGridResults();
+        this.domain.auditListGridData = this.domain.getCurrentGridResults();
         this.changeSelectedRow();
     }
 
@@ -353,12 +358,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     buildAdditionalGridColumns() {
         let dataGrid = this.auditListGridComponent.getGridInstance();
         let columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.auditListGridData, columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.auditListGridData, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 
     updatePivotDataSource() {
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.auditListGridData, this.buildAdditionalGridColumns());
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.auditListGridData, this.buildAdditionalGridColumns());
     }
 }
