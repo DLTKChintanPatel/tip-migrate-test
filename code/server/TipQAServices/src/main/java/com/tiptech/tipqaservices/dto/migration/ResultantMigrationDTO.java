@@ -156,6 +156,8 @@ public class ResultantMigrationDTO {
 
     private List<SecurityGroupMigrationDTO> securityGroupMigrationDTOList = new ArrayList<>();
 
+    private List<MenuItemAccessMigrationDTO> menuItemAccessMigrationDTOList = new ArrayList<>();
+
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -827,5 +829,13 @@ public class ResultantMigrationDTO {
 
     public void setSecurityGroupMigrationDTOList(List<SecurityGroupMigrationDTO> securityGroupMigrationDTOList) {
         this.securityGroupMigrationDTOList = securityGroupMigrationDTOList;
+    }
+
+    public List<MenuItemAccessMigrationDTO> getMenuItemAccessMigrationDTOList() {
+        return menuItemAccessMigrationDTOList;
+    }
+
+    public void setMenuItemAccessMigrationDTOList(List<MenuItemAccessMigrationDTO> menuItemAccessMigrationDTOList) {
+        this.menuItemAccessMigrationDTOList = menuItemAccessMigrationDTOList;
     }
 }

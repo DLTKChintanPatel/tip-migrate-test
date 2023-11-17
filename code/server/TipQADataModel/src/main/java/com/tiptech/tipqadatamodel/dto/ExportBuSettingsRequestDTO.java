@@ -57,8 +57,8 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
     private List<String>tcmParamsList;
     private List<String> tmParamsList;
     private List<String> approvalGroupList;
-
     private List<String> securityGroupList;
+    private MenuItemAccessRequestDTO menuItemAccessRequestDTO;
 
     public String getExportAcParameters() {
         return exportAcParameters;
@@ -410,5 +410,13 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
 
     public void setSecurityGroupList(List<String> securityGroupList) {
         this.securityGroupList = securityGroupList;
+    }
+
+    public MenuItemAccessRequestDTO getMenuItemAccessRequestDTO() {
+        return menuItemAccessRequestDTO;
+    }
+
+    public void setMenuItemAccessRequestDTO(MenuItemAccessRequestDTO menuItemAccessRequestDTO) {
+        this.menuItemAccessRequestDTO = menuItemAccessRequestDTO;
     }
 }

@@ -5,16 +5,20 @@ import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
+import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
+import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChApprovals;
@@ -32,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
@@ -43,17 +48,20 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
+import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
@@ -91,12 +99,16 @@ import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.MdPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
@@ -106,26 +118,35 @@ import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
+import com.tiptech.tipqadatamodel.domain.RskPwadmin;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
 import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
@@ -185,6 +206,7 @@ import com.tiptech.tipqaservices.dto.migration.GtTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.IpTypeMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.MenuItemAccessMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
 import com.tiptech.tipqaservices.dto.migration.NcTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -197,6 +219,7 @@ import com.tiptech.tipqaservices.dto.migration.SkillLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SrCategoryMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.migration.AcBusinessUnitMigrationService;
+import com.tiptech.tipqaservices.service.migration.AcMenuItemAccessMigrationService;
 import com.tiptech.tipqaservices.service.migration.AcParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.AcSecurityGroupMigrationService;
 import com.tiptech.tipqaservices.service.migration.AmTypeMigrationService;
@@ -392,6 +415,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private AcSecurityGroupMigrationService acSecurityGroupMigrationService;
+
+    @Autowired
+    private AcMenuItemAccessMigrationService acMenuItemAccessMigrationService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -993,6 +1019,9 @@ public class ImportExportBuSettingsService {
                     break;
                 case "SEC_GRP":
                     exportData = getSecurityGroups(req, tracker);
+                    break;
+                case "MENU_ITEM_ACCESS":
+                    exportData = getMenuItemAccess(req, tracker);
                     break;
                 default:
                     logger.info("No module found");
@@ -2014,5 +2043,128 @@ public class ImportExportBuSettingsService {
         }
 
         return getByteArrayOfReadableSetups(securityGroupMigrationDTOList.size(), fileLocation, fileName, tracker);
+    }
+
+    public Pair<String, byte[]> getMenuItemAccess(RefactorBuSettingsRequestDTO req, ExportTracker tracker) throws Exception {
+        List<String> businessUnitList = getBusinessUnitListForReadableSetups(req);
+        String moduleType = req.getExportReqDTO().getMenuItemAccessRequestDTO().getModuleType();
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        acMenuItemAccessMigrationService.exportBatch(migrationDTO, tracker, businessUnitList);
+
+        List<MenuItemAccessMigrationDTO> menuItemAccessMigrationDTOList = migrationDTO.getMenuItemAccessMigrationDTOList();
+        String fileLocation = null;
+        String fileName = null;
+
+        for (MenuItemAccessMigrationDTO menuItemAccessMigrationDTO : menuItemAccessMigrationDTOList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            List<AcMenuItemDTO> menuItemAccessList = menuItemAccessMigrationDTO.getMenuItemsAccessList();
+            populateSheetWithDataList(workbook, "Menu Item Access", getRelationDataArray(menuItemAccessList, AcMenuItemDTO.class), new ArrayList<>());
+            populateSheetWithPwadminData(workbook, moduleType, menuItemAccessMigrationDTO);
+
+
+            fileName = getReadableSetupFileName("Security Group ", menuItemAccessList.get(0).getSecurityGroup(),
+                    menuItemAccessMigrationDTO.getSecurityGroupDescription() + ", ",
+                    "Module " + menuItemAccessList.get(0).getModuleType() + ", ",
+                    "BU " + menuItemAccessList.get(0).getBusinessUnit());
+            fileLocation = getFileLocationForReadableSetups(tracker, fileName);
+            writeReadableSetupsToFile(workbook, fileLocation);
+            workbook.close();
+        }
+
+        if (menuItemAccessMigrationDTOList.size() > 1) {
+            fileName = getReadableSetupZipFileName("Menu Item Access", req.getType());
+        }
+
+        return getByteArrayOfReadableSetups(menuItemAccessMigrationDTOList.size(), fileLocation, fileName, tracker);
+    }
+
+    private void populateSheetWithPwadminData(Workbook workbook, String moduleType, MenuItemAccessMigrationDTO menuItemAccessMigrationDTO) throws Exception {
+
+        switch (moduleType) {
+            case "AC":
+                List<String> ignoreProperties = Arrays.asList("acPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getAcPwadminList(), AcPwadmin.class), ignoreProperties);
+                break;
+            case "NC":
+                ignoreProperties = Arrays.asList("ncPwadminPk", "ncPwadminExt");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getNcPwadminList(), NcPwadmin.class), ignoreProperties);
+                break;
+            case "RI":
+                ignoreProperties = Arrays.asList("riPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getRiPwadminList(), RiPwadmin.class), ignoreProperties);
+                break;
+            case "CA":
+                ignoreProperties = Arrays.asList("caPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getCaPwadminList(), CaPwadmin.class), ignoreProperties);
+                break;
+            case "CH":
+                ignoreProperties = Arrays.asList("chPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getChPwadminList(), ChPwadmin.class), ignoreProperties);
+                break;
+            case "AM":
+                ignoreProperties = Arrays.asList("amPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getAmPwadminList(), AmPwadmin.class), ignoreProperties);
+                break;
+            case "DM":
+                ignoreProperties = Arrays.asList("dmPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getDmPwadminList(), DmPwadmin.class), ignoreProperties);
+                break;
+            case "SR":
+                ignoreProperties = Arrays.asList("srPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getSrPwadminList(), SrPwadmin.class), ignoreProperties);
+                break;
+            case "TM":
+                ignoreProperties = Arrays.asList("tmPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getTmPwadminList(), TmPwadmin.class), ignoreProperties);
+                break;
+            case "IP":
+                ignoreProperties = Arrays.asList("ipPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getIpPwadminList(), IpPwadmin.class), ignoreProperties);
+                break;
+            case "SN":
+                ignoreProperties = Arrays.asList("snPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getSnPwadminList(), SnPwadmin.class), ignoreProperties);
+                break;
+            case "SPC":
+                ignoreProperties = Arrays.asList("spcPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getSpcPwadminList(), SpcPwadmin.class), ignoreProperties);
+                break;
+            case "GT":
+                ignoreProperties = Arrays.asList("gtPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getGtPwadminList(), GtPwadmin.class), ignoreProperties);
+                break;
+            case "SFE":
+                ignoreProperties = Arrays.asList("sfePwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getSfePwadminList(), SfePwadmin.class), ignoreProperties);
+                break;
+            case "TCM":
+                ignoreProperties = Arrays.asList("tcmPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getTcmPwadminList(), TcmPwadmin.class), ignoreProperties);
+                break;
+            case "MD":
+                ignoreProperties = Arrays.asList("mdPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getMdPwadminList(), MdPwadmin.class), ignoreProperties);
+                break;
+            case "APQ":
+                ignoreProperties = Arrays.asList("apqPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getApqPwadminList(), ApqPwadmin.class), ignoreProperties);
+                break;
+            case "FME":
+                ignoreProperties = Arrays.asList("fmePwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getFmePwadminList(), FmePwadmin.class), ignoreProperties);
+                break;
+            case "RSK":
+                ignoreProperties = Arrays.asList("rskPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getRskPwadminList(), RskPwadmin.class), ignoreProperties);
+                break;
+            case "CM":
+                ignoreProperties = Arrays.asList("cmPwadminPk");
+                populateSheetWithDataList(workbook, "Module Setup", getRelationDataArray(menuItemAccessMigrationDTO.getCmPwadminList(), CmPwadmin.class), ignoreProperties);
+                break;
+            default:
+                break;
+        }
     }
 }

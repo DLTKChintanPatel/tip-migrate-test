@@ -86,6 +86,7 @@ public class ExportTracker {
     private Set<String> cmTypeSet = new HashSet<>();
     private Set<String> acBusinessUnitSet = new HashSet<>();
     private Set<String> securityGroupSet = new HashSet<>();
+    private Set<String> menuItemAccessKeySet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService;
 
@@ -730,5 +731,13 @@ public class ExportTracker {
 
     public void setSecurityGroupSet(Set<String> securityGroupSet) {
         this.securityGroupSet = securityGroupSet;
+    }
+
+    public Set<String> getMenuItemAccessKeySet() {
+        return menuItemAccessKeySet;
+    }
+
+    public void setMenuItemAccessKeySet(Set<String> menuItemAccessKeySet) {
+        this.menuItemAccessKeySet = menuItemAccessKeySet;
     }
 }

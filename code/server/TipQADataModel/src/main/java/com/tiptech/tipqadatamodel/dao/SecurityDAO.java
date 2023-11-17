@@ -396,13 +396,20 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public List<AcMenuItemDTO> getMenuItemAccessList(String securityGroup, String businessUnit,
+                                                     String moduleType, Long acGtsn) {
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
+        return getMenuItemAccessList(securityGroup, buList, moduleType, acGtsn);
+    }
+
+    public List<AcMenuItemDTO> getMenuItemAccessList(String securityGroup, List<String> businessUnitList,
             String moduleType, Long acGtsn) {
-        StringBuilder sb = getMenuItemAccessListSqlQuery(moduleType);
+        StringBuilder sb = getMenuItemAccessListSqlQuery(moduleType, true);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SECURITYGROUP", securityGroup);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT", businessUnitList);
         query.setParameter("MODULE_TYPE", moduleType);
 
         if ("GT".equals(moduleType)) {
@@ -1728,12 +1735,17 @@ public class SecurityDAO extends BaseDAO {
         return querySingle(RskPwadmin.class, conditions);
     }
 
-    public StringBuilder getMenuItemAccessListSqlQuery(String moduleType) {
+    public StringBuilder getMenuItemAccessListSqlQuery(String moduleType, boolean multiBu) {
             StringBuilder sb = new StringBuilder(2000);
             sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP, MA.BUSINESS_UNIT, MA.AC_GTSN, MNU.MODULE_SEQ \n");
             sb.append("FROM (SELECT * FROM AC_MENU_WEB WHERE MODULE_TYPE = :MODULE_TYPE) MNU \n");
             sb.append("LEFT JOIN (SELECT * FROM AC_MODULE_ACCESS \n");
-            sb.append("WHERE SECURITY_GROUP = :SECURITYGROUP AND MODULE_TYPE = :MODULE_TYPE AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+            sb.append("WHERE SECURITY_GROUP = :SECURITYGROUP AND MODULE_TYPE = :MODULE_TYPE AND \n");
+            if (multiBu) {
+                sb.append("BUSINESS_UNIT IN ( :BUSINESS_UNIT ) \n");
+            } else {
+                sb.append("BUSINESS_UNIT = :BUSINESS_UNIT \n");
+            }
 
             if ("GT".equals(moduleType)) {
                 sb.append(" AND AC_GTSN = :AC_GTSN ");
@@ -1823,5 +1835,37 @@ public class SecurityDAO extends BaseDAO {
         query.addEntity(AcItemMasterUiConfig.class);
         List<AcItemMasterUiConfig> itemMasterUiConfigs = query.list();
         return itemMasterUiConfigs;
+    }
+
+    public <T> List<T> getPwadminModuleData(String securityGroup, List<String> businessUnitList, Class<T> classType) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+
+        List<T> response = queryList(classType, conditions);
+        return response;
+    }
+
+    public List<GtPwadmin> getGtPwadminList(String securityGroup, String gtype, String stockRoom, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1064);
+        sql.append(" SELECT aga.AC_GTSN, gp.* \n");
+        sql.append(" FROM GT_PWADMIN gp \n");
+        sql.append(" LEFT JOIN AC_GT_ACCESS aga \n");
+        sql.append(" ON aga.AC_GTSN = gp.AC_GTSN \n");
+        sql.append(" AND aga.BUSINESS_UNIT = gp.BUSINESS_UNIT \n");
+        sql.append(" WHERE aga.SECURITY_GROUP = :securityGroup \n");
+        sql.append(" AND aga.GTYPE = :gtype \n");
+        sql.append(" AND aga.STOCK_ROOM = :stockRoom \n");
+        sql.append(" AND gp.BUSINESS_UNIT in (:businessUnitList) \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("securityGroup", securityGroup);
+        query.setParameter("gtype", gtype);
+        query.setParameter("stockRoom", stockRoom);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.addEntity(GtPwadmin.class);
+        List<GtPwadmin> gtPwadminList = query.list();
+        return gtPwadminList;
     }
 }

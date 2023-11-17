@@ -117,6 +117,11 @@ public class AcMenuItemDTO {
         this.moduleSeq = moduleSeq;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+//        return securityGroup + '-' + businessUnit + '-' + '-' + moduleType + '-' + Long.valueOf(acGtsn).toString();
+        return securityGroup + '-' + businessUnit + '-' + '-' + moduleType;
+    }
+
     @Override
     public String toString() {
         return "AcMenuItemDTO{" +
