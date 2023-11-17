@@ -16,7 +16,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 
 @Component({
     selector: 'sfe-order-status',
-    templateUrl: '/sfeOrderStatus.html'
+    templateUrl: './sfeOrderStatus.html'
 })
 export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

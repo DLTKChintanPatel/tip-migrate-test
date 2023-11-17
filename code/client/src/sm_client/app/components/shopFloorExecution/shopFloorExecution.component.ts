@@ -7106,10 +7106,30 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (!this.transactMaterialModalTransactionQuantity || this.transactMaterialModalTransactionQuantity == 0) {
                 this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_TRANSACTION_QUANTITY'), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.applyTraceability(this.currentSelectedTransactionModalRecord);
-                this.transactMaterialModalClickTransactMain();
+                this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+                    return row.allocStatus === this.lowerLevelTransactionType;
+                });
+                if (this.currentLowerLevelTransactionType.transactionType === "P" 
+                    && ((this.totalQtyRequired - this.totalQuantityIssued) < this.transactMaterialModalTransactionQuantity)) {
+                        this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
+                            MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                            if (response == MESSAGE_DIALOG_BOX.YES) {
+                                this.continueTransactMaterialModalClickTransact();
+                            } else {
+                                this.focusId = "transactMaterialModalTransactionQuantity";
+                                this.doFocus();
+                            }
+                         });
+                } else {
+                    this.continueTransactMaterialModalClickTransact();
+                }
             }
         }
+    }
+
+    continueTransactMaterialModalClickTransact(): void {
+        this.applyTraceability(this.currentSelectedTransactionModalRecord);
+        this.transactMaterialModalClickTransactMain();
     }
 
     checkAllocationPrompt() {
