@@ -5041,6 +5041,12 @@ a.title, a > span.title {
   opacity: 1;
 }
 
+.iconButtonDisabled {
+  cursor: not-allowed !important;
+  pointer-events: none; 
+  opacity: .5;
+}
+
 .dx-datagrid-group-panel .dx-group-panel-message {
   padding: 0 0 0 0 !important;
   white-space: normal !important;

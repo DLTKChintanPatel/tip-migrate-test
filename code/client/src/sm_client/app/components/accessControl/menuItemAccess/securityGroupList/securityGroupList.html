@@ -62,9 +62,10 @@
 <ng-template #downloadModuleTypeSettingsTemplate let-options="options">
     <div style="display: flex; align-items: center;">
         <div style="flex-grow: 1;">{{options.value}}</div>
-        <div  [disabled]="disableDownloadModuleTypeSettings()">
-            <span title="Export" (click)="openDownloadModuleTypeSettingsModal(options.data.securityGroup, options.data.businessUnit)" 
-                style="pointer-events: auto; cursor: pointer; margin-right: 5%;">
+        <div >
+            <span title="Export" (click)="!disableDownloadModuleTypeSettings() && openDownloadModuleTypeSettingsModal(options.data.securityGroup, options.data.businessUnit)" 
+                style="pointer-events: auto; cursor: pointer; margin-right: 5%;"
+                [ngClass]="{'iconButtonDisabled': disableDownloadModuleTypeSettings()}">
                 <i class="glyphicon glyphicon-download-alt noMargin"></i>
             </span>
         </div>

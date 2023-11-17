@@ -229,8 +229,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     }
 
     disableDownloadModuleTypeSettings() {
-        // return isNullOrEmpty(this.domain.currentSelectedModule);
-        return true;
+        return isNullOrEmpty(this.domain.currentSelectedModule);
     }
 
     openDownloadModuleTypeSettingsModal(securityGroup: string, businessUnit: string): void {
