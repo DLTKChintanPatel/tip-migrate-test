@@ -18,6 +18,7 @@
                 [gridConfig]="securityGroupListGridConfig"
                 [results]="domain.securityGroupGridData"
                 [stateGenericName]="securityGroupListGenericName"
+                [templates]="[{templateName: 'downloadModuleTypeSettingsTemplate', template: downloadModuleTypeSettingsTemplate}]"
                 [lang]="vari[0]">
             </tip-grid>
         </div>
@@ -57,3 +58,17 @@
         </div>
     </div>
 </div>
+
+<ng-template #downloadModuleTypeSettingsTemplate let-options="options">
+    <div style="display: flex; align-items: center;">
+        <div style="flex-grow: 1;">{{options.value}}</div>
+        <div  [disabled]="disableDownloadModuleTypeSettings()">
+            <span title="Export" (click)="openDownloadModuleTypeSettingsModal(options.data.securityGroup, options.data.businessUnit)" 
+                style="pointer-events: auto; cursor: pointer; margin-right: 5%;">
+                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+            </span>
+        </div>
+    </div>
+</ng-template>
+
+<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>

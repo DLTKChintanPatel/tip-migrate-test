@@ -6,6 +6,7 @@ import { ExportBuSettingsRequestDTO } from "../../common/dataservice/dto/exportB
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { ReadableBuSettingsRequestDTO } from "../../common/dataservice/dto/readableBuSettingsRequestDTO.model";
 import { isNullOrEmptyString } from "../../utils/objectUtils";
+import { MenuItemAccessRequestDTO } from "../../common/dataservice/dto/menuItemAccessRequestDTO.model";
 
 type KeyValueType = {
     displayValue: string,
@@ -27,6 +28,7 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
     selectedExportOption: string;
 
     tipSharedService: TipSharedService;
+    menuItemAccessRequestDTO: MenuItemAccessRequestDTO;
 
     constructor(tipSharedService: TipSharedService) {
         this.tipSharedService = tipSharedService;
@@ -76,6 +78,11 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
         showModal("#downloadModuleTypeSettingsModal");
     }
 
+    showDownloadModuleSettingsModalForMenuItemAccess(module: string, businessUnit?: string, menuItemParams?: MenuItemAccessRequestDTO) {
+        this.menuItemAccessRequestDTO = menuItemParams;
+        this.showDownloadModuleTypeSettingsModal(module, businessUnit, null);
+    }
+ 
     hidedownloadModuleTypeSettingsModal() {
         this.resetModal();
         hideModal("#downloadModuleTypeSettingsModal");
@@ -230,6 +237,12 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
                     securityGroupList: [this.type]
                 };
                 break;
+            case "MENU_ITEM_ACCESS": 
+                dto = {
+                    menuItemAccessRequestDTO: this.menuItemAccessRequestDTO,
+                };
+                break;
+                
             default:
                 dto = {};
         }

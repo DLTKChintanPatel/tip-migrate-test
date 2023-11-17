@@ -1,4 +1,5 @@
 import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
+import { MenuItemAccessRequestDTO } from './menuItemAccessRequestDTO.model';
 export interface ExportBuSettingsRequestDTO extends BaseRequestDTO {
     exportAcParameters?: string;
     exportAcBusinessUnits?: string;
@@ -44,4 +45,5 @@ export interface ExportBuSettingsRequestDTO extends BaseRequestDTO {
     exportDataSegments?: string;
     approvalGroupList?: string[];
     securityGroupList?: string[];
+    menuItemAccessRequestDTO?: MenuItemAccessRequestDTO;
 }
