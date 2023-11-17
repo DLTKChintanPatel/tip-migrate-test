@@ -226,6 +226,7 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
             "lockBuyerFld":              "F",
             "ownerValidate":             "O",
             "forceChangeDisposition":    "F",
+            "validateAssignedToDueDateWp": "F",
         };
     }
 }

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ViewChildren, QueryList, AfterViewChecked } from '@angular/core';
 import { DmReleasedDocumentService } from './dmReleasedDocument.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -33,11 +33,15 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     releasedRow: DocumentFamilyTreeView = {};
     dmTreeGridList: DocumentFamilyTreeView[];
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    dmNodeView: DocumentFamilyNodeView;
+    dmNodeViewList: DocumentFamilyNodeView[] = [];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
     angularDataService: AngularDataService;
+    isDmNodeViewDataUpdated: boolean = true;
+    currentNodeViewRecIndex: number = 0;
+    parentDmDocRevList: string[] = [];
+    nodeViewPage: string = "";
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
@@ -75,6 +79,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+        this.parentDmDocRevList = [""];
         
     }
 
@@ -138,17 +143,23 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
 
     viewChanged(): void {
         let params: DocumentFamilyViewRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.releasedRow.dmsn
+            "businessUnit":         this.userData.businessUnit,
+            "dmsn":                 this.releasedRow.dmsn,
+            "fromRelDocScreen":   true
         };
         this.dmReleasedDocumentService.getDMFamilyViewerList(params)
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.dmNodeView = data.documentFamilyNodeView;
+                    this.dmNodeViewList = data.documentFamilyNodeViewList;
                     this.treeListOptions = this.getTreeListGridConfig();
-                    this.tipNodeViewComponent.updateChart(this.dmNodeView as TipChartNode);
+                    this.isDmNodeViewDataUpdated = false;
+                    this.parentDmDocRevList = data.parentDmDocRevList;
+                    if(this.dmNodeViewList.length > 0) {
+                        this.currentNodeViewRecIndex = 0;
+                        this.updateNodeViewData(this.currentNodeViewRecIndex);
+                    }
                 }
             });
     }
@@ -190,6 +201,29 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             });
         });
         
+    }
+
+    updateNodeViewData(index: number): void {
+        this.nodeViewPage = this.vari[0].REVISION_OF.replace('%1%', this.currentNodeViewRecIndex + 1).replace('%2%', this.dmNodeViewList.length);
+        this.tipNodeViewComponent.updateChart(this.dmNodeViewList[this.currentNodeViewRecIndex] as TipChartNode);
+    }
+
+    allowPrev(): boolean {
+        return this.dmNodeViewList && this.dmNodeViewList.length > 0 && this.currentNodeViewRecIndex > 0;
+    }
+
+    allowNext(): boolean {
+        return this.dmNodeViewList && this.dmNodeViewList.length > 0 && this.currentNodeViewRecIndex < (this.dmNodeViewList.length -1);
+    }
+
+    prevRecord(): void {
+        this.currentNodeViewRecIndex--;
+        this.updateNodeViewData(this.currentNodeViewRecIndex);
+    }
+
+    nextRecord(): void {
+        this.currentNodeViewRecIndex++;
+        this.updateNodeViewData(this.currentNodeViewRecIndex);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

@@ -544,7 +544,12 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
                 "editOwnerWoReverseValue": false,
                 "forceActionDueDate":      "F",
                 'tabOptForContainmentAction': 'D'
-            }
+            } ,
+            "validateAssignedToDueDateWca": "F",
+            "validateAssignedToDueDateWcaValue": false,
+            "validateAssignedToDueDateWfl": "F",
+            "validateAssignedToDueDateWflValue": false
+
         };
     }
 

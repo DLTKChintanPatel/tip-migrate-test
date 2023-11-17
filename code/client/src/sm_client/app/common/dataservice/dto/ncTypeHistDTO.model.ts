@@ -389,4 +389,6 @@ export interface NcTypeHistDTO {
     useEmailForTaskCompleted?: string;
     notiTempltReassigned?: string;
     autoCloseBelowExtendedCost?: number;
+    validateAssignedToDueDateWd?: string;
+    validateAssignedToDueDateWcl?: string;
 }

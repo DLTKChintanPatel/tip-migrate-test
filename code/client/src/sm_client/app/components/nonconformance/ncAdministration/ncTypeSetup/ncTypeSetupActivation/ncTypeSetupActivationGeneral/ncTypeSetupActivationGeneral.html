@@ -312,6 +312,25 @@
                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                 </select>
             </div>
+            <div class = "equal-margin">
+            <div class="row">
+                    <div class="col-sm-6">
+                        <label class="wrap-lablel">{{vari[0].VALIDATE_ASSIGNED_TO_AND_DUE_DATE}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>WD - {{vari[0].WD}}</label>
+                        <input id='validateAssignedToDueDateWd' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="domain.setEditedNcType('validateAssignedToDueDateWd', domain.ncType.validateAssignedToDueDateWd);" [(ngModel)]="domain.ncType.validateAssignedToDueDateWd" 
+                        (focus)="helpModalListener(vari[0].WD, 'Validate_Assigned_To_And_Due_Date', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:50')" />
+                    </div>
+                    <div class="col-sm-3">
+                        <label>WCL - {{vari[0].WCL}}</label>
+                        <input id='validateAssignedToDueDateWcl' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="domain.setEditedNcType('validateAssignedToDueDateWcl', domain.ncType.validateAssignedToDueDateWcl);" [(ngModel)]="domain.ncType.validateAssignedToDueDateWcl" 
+                        (focus)="helpModalListener(vari[0].WCL, 'Validate_Assigned_To_And_Due_Date', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:51')" />
+                    </div>
+                </div>
+            </div>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].SELECT_ONLY_ONE}}">{{vari[0].SELECT_ONLY_ONE}}</legend>        
                 <div>

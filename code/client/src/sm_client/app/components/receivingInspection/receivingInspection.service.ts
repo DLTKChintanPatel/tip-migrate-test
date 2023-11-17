@@ -34,6 +34,7 @@ import { UpdateSiRecordTotalQtyRequestDTO } from "../../common/dataservice/dto/u
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -215,8 +216,9 @@ export class ReceivingInspectionService {
         return this.angularDataService.getAgentsInfo(params).pipe(map(response => response.body));
     }
 
-
-
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
+    }
 
 
 
