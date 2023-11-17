@@ -111,6 +111,7 @@ export class IpInspectCommonController extends BaseComponentController {
     stepChanged: boolean;
     previousOpCode: string;
     previousPartNumber: string;
+    showLimitedRecord: boolean;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -1324,7 +1325,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
         this.ipInspectGridConfig = this.getIpGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
         this.ncGridConfig = this.getNcGridConfig( this.getNCGridColumns( this.vari[0] ) );
-        this.loadNcIpHistoryData(true, self);
+        this.loadNcIpHistoryData(this.showLimitedRecord, self);
     }
     loadNcIpHistoryData(showLimitedRecord, self) {
         let promises = [];
@@ -1486,7 +1487,8 @@ export class IpInspectCommonController extends BaseComponentController {
             {
                 "alignment": 'left',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption":   lang.NC_NUMBER,
+                "cellTemplate": "navigateToLinkedDocTemplate"
             },
             {
                 "alignment": 'left',

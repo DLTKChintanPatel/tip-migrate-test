@@ -106,7 +106,9 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
+        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) 
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection') 
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('ncidentification')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
