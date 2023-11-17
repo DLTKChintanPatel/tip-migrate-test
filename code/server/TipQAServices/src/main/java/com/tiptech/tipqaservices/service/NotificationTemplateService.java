@@ -447,10 +447,9 @@ public class NotificationTemplateService {
         }
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("NC", gApprGroups, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("NC", toId, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
             } else {
                 response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null);
             }
@@ -2238,10 +2237,9 @@ public class NotificationTemplateService {
 
         if (!isNullorEmpty(toId) && !userLogin.equals(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("NC", gApprGroups, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("NC", toId, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
             } else {
                 response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
                         ncTaskPlanAssignTo, false, false, false, null);
@@ -2278,10 +2276,9 @@ public class NotificationTemplateService {
         }
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(caRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("CA", gApprGroups, escalation, caRecord.getBusinessUnit(), caRecord.getCaWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("CA", toId, escalation, caRecord.getBusinessUnit(), caRecord.getCaWhoResp(), "G");
             } else {
                 response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, caTaskPlan, false, false);
             }
@@ -2369,10 +2366,9 @@ public class NotificationTemplateService {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
             List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("CH", gApprGroups, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("CH", toId, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), "G");
             } else {
                 response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false, isProcessing);
             }
@@ -2603,10 +2599,9 @@ public class NotificationTemplateService {
                     acIds = businessUnitDAO.getAcIds(toId);
                 }
                 List<String> buList = businessUnitService.getBusinessUnitList(dmRecord.getBusinessUnit());
-                GApprGroups gApprGroups = new GApprGroups();
-                if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+                if(isInActiveApprovalGroups(toId, buList)) {
                     response = false;
-                    showErrorLogForInactiveApprovalGroups("DM", gApprGroups, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), "G");
+                    showErrorLogForInactiveApprovalGroups("DM", toId, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), "G");
                 } else {
                     response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "", false);
                 }
@@ -2943,10 +2938,9 @@ public class NotificationTemplateService {
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("AM", gApprGroups, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), "G");
+                showErrorLogForInactiveApprovalGroups("AM", toId, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), "G");
             } else {
                 response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
             }
@@ -3225,10 +3219,9 @@ public class NotificationTemplateService {
         }
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(pmRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("GT", gApprGroups, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), "G");
+                showErrorLogForInactiveApprovalGroups("GT", toId, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), "G");
             } else {
                 response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
                         ccLoginIdList);
@@ -3839,10 +3832,9 @@ public class NotificationTemplateService {
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(apqRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 isEmailSent = false;
-                showErrorLogForInactiveApprovalGroups("APQ", gApprGroups, true, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("APQ", toId, true, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), "G");
             } else {
                 isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments, toId, null, true, isTaskAssignee, taskPlanRecord, false).getLeft();
             }
@@ -4316,10 +4308,9 @@ public class NotificationTemplateService {
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(fmeRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 isEmailSent = false;
-                showErrorLogForInactiveApprovalGroups("FME", gApprGroups, true, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("FME", toId, true, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), "G");
             } else {
                 isEmailSent = writeEmailRecordForFme(session, fmeRecord, templateDescription, comments,
                         toId, null, true,
@@ -4362,10 +4353,9 @@ public class NotificationTemplateService {
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(rskRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 isEmailSent = false;
-                showErrorLogForInactiveApprovalGroups("RSK", gApprGroups, true, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("RSK", toId, true, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), "G");
             } else {
                 isEmailSent = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
                         toId, null, true,
@@ -5868,10 +5858,9 @@ public class NotificationTemplateService {
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
             List<String> buList = businessUnitService.getBusinessUnitList(cmRecord.getBusinessUnit());
-            GApprGroups gApprGroups = new GApprGroups();
-            if(isInActiveApprovalGroups(toId, gApprGroups, buList)) {
+            if(isInActiveApprovalGroups(toId, buList)) {
                 isEmailSent = false;
-                showErrorLogForInactiveApprovalGroups("CM", gApprGroups, true, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), "G");
+                showErrorLogForInactiveApprovalGroups("CM", toId, true, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), "G");
             } else {
                 isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
                         toId, null, true,
@@ -6077,10 +6066,11 @@ public class NotificationTemplateService {
         );
     }
 
-    private boolean isInActiveApprovalGroups(String toId, GApprGroups gApprGroups, List<String> buList){
+    private boolean isInActiveApprovalGroups(String toId, List<String> buList){
         if(TipUtils.isApprovalGroup(toId)) {
-            gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(buList, toId);
-            return gApprGroups != null && "I".equals(gApprGroups.getRStatus());
+            GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(buList, toId); // this method searches approval groups of Rstatus A
+            // if the approval group we are searching for is inactive, the query will return null
+            return gApprGroups == null;
         }
         return false;
     }
@@ -6123,8 +6113,8 @@ public class NotificationTemplateService {
         }
     }
 
-    private void showErrorLogForInactiveApprovalGroups(String moduleName, GApprGroups gApprGroups, boolean escalation, String businessUnit, String recipient, String rtype) {
-        String messageText = getErrorMessageForInactiveApprovalGroup(gApprGroups);
+    private void showErrorLogForInactiveApprovalGroups(String moduleName, String approvalGroup, boolean escalation, String businessUnit, String recipient, String rtype) {
+        String messageText = getErrorMessageForInactiveApprovalGroup(approvalGroup);
         generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit, recipient, rtype, null, "", "", "", "");
     }
 
@@ -6142,8 +6132,8 @@ public class NotificationTemplateService {
         return "CC... Email Recipient " + loginId + firstName + lastName + "is an inactive Login ID and not included in the Email.";
     }
 
-    private String getErrorMessageForInactiveApprovalGroup(GApprGroups gApprGroups) {
-        return "Primary Email Recipient "+ gApprGroups.getApprovalGroup()+ " is an inactive Approval Group. Email not sent.";
+    private String getErrorMessageForInactiveApprovalGroup(String approvalGroup) {
+        return "Primary Email Recipient "+ approvalGroup + " is an inactive Approval Group. Email not sent.";
     }
 
     private void processInactivePersonnelForShowingLog(String moduleName, Set<String> personnel, Boolean isForPrimaryLogins, Boolean escalation, String businessUnit, String recipient,
