@@ -244,7 +244,7 @@
                 <div class="row">{{vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vari[0].NONCONFORMANCE).replace('%2%', documentReversalNcStatus)}}</div>
                 <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
-                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color" *ngIf="this.domain?.ncTypeObject?.forceReverseComment === 'T'">*</span></div>
                     <div class="row">
                         <div [ngClass]="{'tip-red-border': this.domain?.ncTypeObject?.forceReverseComment === 'T'}">
                             <dx-html-editor id='nonconformanceHTMLEditor1' 
