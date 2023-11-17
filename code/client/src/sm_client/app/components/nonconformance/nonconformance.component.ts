@@ -1183,7 +1183,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     documentReversalClickCancel() {
         if(this.isEditingRecord()) {
-            this.cancelChanges();
+            this.documentReversalCommentModel = "";
+            this.domain.isNcUpdating = false;
         }
     }
 
