@@ -1181,6 +1181,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if(test) this.doReverseNc(comments); 
     }
 
+    documentReversalClickCancel() {
+        if(this.isEditingRecord()) {
+            this.cancelChanges();
+        }
+    }
+
     ncDocumentReversalOkClickOk() {
         hideModal('#ncDocumentReversalOk');
     }
