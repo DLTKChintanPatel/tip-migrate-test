@@ -187,7 +187,7 @@
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports-chart-customizers</artifactId>
-            <version>6.20.5</version>
+            <version>6.20.6</version>
         </dependency>
         <dependency>
             <groupId>com.unifont</groupId>
