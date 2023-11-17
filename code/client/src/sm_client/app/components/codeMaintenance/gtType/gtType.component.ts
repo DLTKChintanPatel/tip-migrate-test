@@ -187,10 +187,6 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                 isValid = false;
             }
         }
-        if(this.domain.gtType && this.domain.gtType.autoSequenceToolnumbers === 'T' && isNullOrEmpty(this.domain.gtType.toolNumPrefix)) {
-            this.showWarningMessage("ASSET_NUMBER_PREFIX_REQUIRED");                
-            isValid = false;
-        }
 
         return isValid;
     }
