@@ -2049,7 +2049,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
         }
         let ncRec = this.domain.getNcData();
-        if (this.domain.previousState) {
+        if (this.domain.fromPartSerialModal) {
+            let stateToGo = 'app.nonconformance.ncidentification';
+            if(this.domain.getNcData().ncRecord.modLinkFrom == null) {
+                stateToGo = null;
+            }
+            let params = {"ncsn": this.domain.partSerialModalParentNc, "fromPartSerialModal": true, "stateToReturn": stateToGo};
+            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', params);
+            this.domain.fromPartSerialModal = false;
+            this.domain.partSerialModalParentNc = 0;
+            this.domain.stateToReturn = null;
+        } else if (this.domain.previousState) {
             let params = {
                 "ncsn": null,
                 "risn": null,
@@ -2095,6 +2105,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
             }
+        }
+
+        if(this.domain.fromPartSerialModal) {
+
         }
     }
 
