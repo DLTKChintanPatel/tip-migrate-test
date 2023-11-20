@@ -25,7 +25,7 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -48,8 +48,6 @@ import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
-import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
@@ -2204,6 +2202,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     factoryFindFormGridClickOK(rowData: FactoryFindFormEvent) {
         this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
         this.locationCodeOrFactoryCodeChanged();
+        this.valueChanged();
     }
 
     openProgramFindForm() {
@@ -2247,34 +2246,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     locationFindFormGridClickOK(rowData: LocationFindFormEvent) {
         this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
         this.locationCodeOrFactoryCodeChanged();
-    }
-
-    locationCodeOrFactoryCodeChanged(){
-        let self = this;
-        if(self.domain.riSetup?.useLocationFactoryRel=='T'){
-            if(!isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.factoryCode) && !isNullOrEmptyString(self.domain.modifiedRiIdentRec.riRecord.location)){
-                let params: LocationCodeListRequestDTO = {
-                    locateCode:     self.domain.modifiedRiIdentRec.riRecord.location,
-                    appliesToRi:    'T',
-                    businessUnit:   self.userData.businessUnit,
-                    queryLbu:       false,
-                }
-                self.receivingInspectionIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
-                    if (data.message) {
-                        let warningMessage = self.getVariMessage(data.message);
-                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
-                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.modifiedRiIdentRec.riRecord.factoryCode);
-                        if(!isMatchFound){
-                            self.domain.modifiedRiIdentRec.riRecord.factoryCode = "";
-                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
-                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                    }
-                });
-            }
-        }
         this.valueChanged();
     }
 
@@ -2612,6 +2583,16 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.initializeRiIdentificationFields().then(() => {
             this.valueChanged();
         });
+    }
+
+    locationCodeOrFactoryCodeChanged() {
+        this.hasRelLocationCodeWithFactoryCode(this.domain.modifiedRiIdentRec.riRecord.factoryCode, this.domain.modifiedRiIdentRec.riRecord.location).then((hasRelation) => {
+            if (!hasRelation) {
+                this.domain.modifiedRiIdentRec.riRecord.factoryCode = "";
+                let warningMessage = this.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        })
     }
 }
 

@@ -32,7 +32,7 @@
             </div>
             <div>
                 <button id='tcDetailButton3' class="btn btn-primary btn-sm btn-inline" type="button" name="uid" (click)="openUidForm(true)" 
-                    [disabled]="!snUpperLevel.ulSerialNumber || configurationComplete || isFromUIConfig || snUpperLevel.rstatus == 'D' || isScreenViewOnly">{{vari[0].UID}}</button>
+                    [disabled]="!canOpenUidModal()">{{vari[0].UID}}</button>
             </div>
             <div class="col-md-8 pull-right">
                 <div class="col-sm-4">

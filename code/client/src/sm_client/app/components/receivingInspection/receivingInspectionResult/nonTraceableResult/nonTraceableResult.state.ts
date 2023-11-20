@@ -9,6 +9,7 @@ export const NonTraceableResultState: Ng2StateDeclaration = { // declares that '
     params: {
         "ncsn": null,
         "ncNumber": null,
-        "ncStatus": null
+        "ncStatus": null,
+        "isHistoryModalOpen": false
     }
 };

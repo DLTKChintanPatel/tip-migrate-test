@@ -491,7 +491,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     openFactoryFindForm(): void {
-        let useLocationToFactoryRel = this.domain.dmType.useLocationFactoryRel=='T'
+        let useLocationToFactoryRel = this.domain.dmData.dmType.useLocationFactoryRel=='T'
         this.factoryFindForm.loadComponent().then(element =>
             element.showFindForm('DM', false, useLocationToFactoryRel ? this.domain.dmData.dmRecord.location : null)
         );
