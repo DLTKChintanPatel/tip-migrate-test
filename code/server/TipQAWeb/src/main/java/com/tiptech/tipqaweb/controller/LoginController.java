@@ -35,6 +35,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
 import com.tiptech.tipqaweb.security.TipUser;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -44,10 +45,14 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.context.SecurityContextHolderStrategy;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.saml.SAMLCredential;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -119,6 +124,11 @@ public class LoginController {
 
     @Autowired
     private UserSettingsService userSettingsService;
+
+    private SecurityContextRepository securityContextRepository =
+            new HttpSessionSecurityContextRepository();
+
+    final SecurityContextHolderStrategy securityContextHolderStrategy = SecurityContextHolder.getContextHolderStrategy();
 
 
     public LoginController() {
@@ -218,7 +228,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sfs/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
+    public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request, HttpServletResponse resp) {
         UserLoginResponseDTO response = null;
 //        srAgentService.startCron(userLoginRequestDTO.getLoginId()); 
         try {
@@ -243,7 +253,11 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
                 setSessionTimeout(response, request);
             } else { 
                 SecurityContextHolder.getContext().setAuthentication(null);
@@ -263,7 +277,7 @@ public class LoginController {
    }
     @LoggableAccess
     @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
+    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request, HttpServletResponse resp) throws Exception, Throwable {
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
@@ -289,12 +303,15 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
 
                 HttpSession currentSession = request.getSession();
                 if(currentSession != null){
                     currentSession.setAttribute("passphrase", passphrase);
-                    currentSession.setAttribute(SPRING_SECURITY_CONTEXT_KEY, SecurityContextHolder.getContext());
 //                    currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
 //                    currentSession.setAttribute("userLogin", response.getLoginId());
                     response.setPassPhrase(passphrase);
@@ -447,7 +464,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sfs/callback", method = RequestMethod.POST)
-    public String sfsCallback(String username, String businessUnit, HttpServletRequest request){
+    public String sfsCallback(String username, String businessUnit, HttpServletRequest request, HttpServletResponse resp){
          try {
 //         Must be called from request filtered by Spring Security, otherwise SecurityContextHolder is not updated
 //             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
@@ -476,7 +493,11 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
             } else { 
                 return response.getMessage();
 //                throw new UsernameNotFoundException(message);
@@ -491,7 +512,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sqm/callback", method = RequestMethod.POST)
-    public String sqmCallback(@RequestParam(name = "username", required = false) String username, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "moduleId", required = false) String moduleId, HttpServletRequest request){
+    public String sqmCallback(@RequestParam(name = "username", required = false) String username, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "moduleId", required = false) String moduleId, HttpServletRequest request, HttpServletResponse resp){
          try {
 
             UserLoginRequestDTO login = new UserLoginRequestDTO();
@@ -516,7 +537,11 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+//                SecurityContextHolder.getContext().setAuthentication(auth);
+                SecurityContext context = securityContextHolderStrategy.createEmptyContext();
+                context.setAuthentication(auth);
+                securityContextHolderStrategy.setContext(context);
+                securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
             } else { 
                 return response.getMessage();
             }
