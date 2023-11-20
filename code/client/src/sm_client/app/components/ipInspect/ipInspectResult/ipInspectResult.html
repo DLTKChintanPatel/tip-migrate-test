@@ -150,7 +150,7 @@
                     <button id='ipInspectResultButton22' type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!canEditIP() || !allowPrintLabel || inspectionViewOnly"><div class="fixed-length">{{vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton23' type="button" class="btn btn-primary " (click)="openIpNcHistory(self)" attr.title="{{vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vari[0].IP_NC_HISTORY}}</div></button>
+                    <button id='ipInspectResultButton23' type="button" class="btn btn-primary " (click)="openIpNcHist(self)" attr.title="{{vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
                     <button id='ipInspectResultButton24' type="button" class="btn btn-primary " (click)="showIpAuditTrails()" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length">{{vari[0].AUDIT_TRAIL}}</div></button>
