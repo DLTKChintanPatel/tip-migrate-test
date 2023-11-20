@@ -260,11 +260,11 @@ public class LoginController {
                 securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
                 setSessionTimeout(response, request);
             } else { 
-                SecurityContextHolder.getContext().setAuthentication(null);
+//                SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
             System.out.println(userLoginRequestDTO.toString());
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
         } catch (Throwable f) {
@@ -319,11 +319,11 @@ public class LoginController {
 
             setSessionTimeout(response, request);
             } else { 
-                SecurityContextHolder.getContext().setAuthentication(null);
+//                SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
             System.out.println(userLoginRequestDTO.toString());
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
         } catch (Exception e) {
@@ -504,7 +504,7 @@ public class LoginController {
             }
         } catch (Exception e) {
             System.out.println("username : "+username+", businessUnit :"+businessUnit);
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return "Failed";
         }
@@ -547,7 +547,7 @@ public class LoginController {
             }
         } catch (Exception e) {
             System.out.println("username : "+username+", businessUnit :"+businessUnit);
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return "Failed";
         }

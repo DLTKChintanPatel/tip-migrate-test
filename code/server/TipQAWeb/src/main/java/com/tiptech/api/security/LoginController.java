@@ -88,11 +88,11 @@ public class LoginController {
                 securityContextRepository.saveContext(SecurityContextHolder.getContext(), request, resp);
                 setSessionTimeout(response, request);
             } else { 
-                SecurityContextHolder.getContext().setAuthentication(null);
+//                SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
             System.out.println(userLoginRequestDTO.toString());
-            SecurityContextHolder.getContext().setAuthentication(null);
+//            SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
         }
