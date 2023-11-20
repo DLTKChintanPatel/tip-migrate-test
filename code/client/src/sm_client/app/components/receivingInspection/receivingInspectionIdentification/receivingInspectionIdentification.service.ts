@@ -11,7 +11,6 @@ import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataserv
 import { FindFormModelNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormModelNumberRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { FindFormPartCriticalityRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityRequestDTO.model";
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -45,10 +44,6 @@ export class ReceivingInspectionIdentificationService {
     
     findPartCriticality(params: FindFormPartCriticalityRequestDTO, hidePanel?: boolean) {
         return this.angularDataService.findPartCriticality(params, hidePanel);
-    }
-
-    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
-        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang: Map<string, string>) {

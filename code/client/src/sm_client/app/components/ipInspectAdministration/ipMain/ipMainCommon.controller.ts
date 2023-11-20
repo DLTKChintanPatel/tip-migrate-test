@@ -28,9 +28,6 @@ export class IpMainCommonController extends BaseComponentController {
     
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.readOnly = this.userData.menuAccessMap.IPfrmIpRecord121.accessType !== 'E';
-        if (this.domain.ipTypes.length == 0) {
-            this.getIPTypeList();
-        }
         super.activate();
     }
 

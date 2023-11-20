@@ -29,6 +29,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 	commentsForType: string;
     certificationReportForType: string;
 	gridHelper: GridHelper;
+    firstload: boolean;
 	@ViewChild("gtTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("gtTypeHistoryAttachment") gtTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -46,11 +47,13 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         this.gtTypeHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
 
         this.gtTypeHistoryList = [];
+        this.firstload = true;
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.angularDataService.returnLanguage();
 			this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.firstload = false;
 			this.loadGtTypeHistory();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
@@ -117,8 +120,9 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 		};
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if (this.gtTypeHistoryList.length > 0) {
+            if (this.gtTypeHistoryList.length > 0 && this.firstload) {
                 this.loadHistoryData(this.gtTypeHistoryList[0]);
+                this.firstload = false;
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes([0]);

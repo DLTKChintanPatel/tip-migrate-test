@@ -5291,4 +5291,9 @@ input:checked + .slider-enabled:before {
 
 .note-editor.note-frame.fullscreen {
   background-color: white;
-  }
+}
+
+.tip-red-border {
+  border: 1px solid $tipweb-red-clr;
+  border-radius: 3px;
+}

@@ -1,6 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { AmProcessReportDTO } from 'src/sm_client/app/common/dataservice/dto/amProcessReportDTO.model';
+import { AmReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReportRequestDTO.model';
 import { BaseReportDTO } from 'src/sm_client/app/common/dataservice/dto/baseReportDTO.model';
 import { CaReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caReportRequestDTO.model';
 import { GtProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessReportRequestDTO.model';
@@ -11,7 +11,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
-type EmailClassParamsType = { emailClass: "AmProcessReportDTO", emailParams: AmProcessReportDTO }
+type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO }
   | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO }
   | { emailClass: "GtProcessReportRequestDTO", emailParams: GtProcessReportRequestDTO }
   | { emailClass: "IpReportRequestDTO", emailParams: IpReportRequestDTO }
@@ -108,7 +108,7 @@ export class TipEmailReportComponent implements OnInit {
 
     };
     params.emailClass = emailClass;
-    if (emailClass == "AmProcessReportDTO") {
+    if (emailClass == "AmReportRequestDTO") {
       params.amProcessReport = emailParams;
     }
     if (emailClass == "CaReportRequestDTO") {
