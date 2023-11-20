@@ -3218,10 +3218,10 @@ public class NotificationTemplateService {
             toId = record.getStatusCodeLogin();
         }
         if (!isNullorEmpty(toId)) {
-            List<String> buList = businessUnitService.getBusinessUnitList(pmRecord.getBusinessUnit());
+            List<String> buList = businessUnitService.getBusinessUnitList(record.getBusinessUnit());
             if(isInActiveApprovalGroups(toId, buList)) {
                 response = false;
-                showErrorLogForInactiveApprovalGroups("GT", toId, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), "G");
+                showErrorLogForInactiveApprovalGroups("GT", toId, escalation, record.getBusinessUnit(), record.getWhoModified(), "G");
             } else {
                 response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
                         ccLoginIdList);
@@ -3383,13 +3383,13 @@ public class NotificationTemplateService {
                 populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, emailOptions, customerNumber);
 
                 //removing inactive logins from primary logins
-                processInactiveLoginsForShowingLog("GT", primaryLogins, true, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+                processInactiveLoginsForShowingLog("GT", primaryLogins, true, escalation, record.getBusinessUnit(), record.getWhoModified(), rtype, notificationTemplate, emailByLogin);
                 if (primaryLogins.isEmpty()) {
                     return true;
                 }
 
                 //removing inactive logins from cc logins
-                processInactiveLoginsForShowingLog("GT", ccLogins, false, escalation, pmRecord.getBusinessUnit(), pmRecord.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+                processInactiveLoginsForShowingLog("GT", ccLogins, false, escalation, record.getBusinessUnit(), record.getWhoModified(), rtype, notificationTemplate, emailByLogin);
 
 
                 String sep = System.lineSeparator();
