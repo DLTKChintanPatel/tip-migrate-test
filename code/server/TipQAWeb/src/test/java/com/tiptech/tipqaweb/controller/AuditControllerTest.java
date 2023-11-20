@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
@@ -1016,7 +1017,7 @@ public class AuditControllerTest {
     public void testDownloadReport() {
         try {
             //Arrange
-            AmProcessReportDTO req = null;
+            AmReportRequestDTO req = null;
             AuditController instance = new AuditController();
             ResponseEntity expResult = null;
             //Act
@@ -2015,7 +2016,7 @@ public class AuditControllerTest {
     public void testDownloadReport_EmptyRequest() {
         try {
             //Arrange
-            AmProcessReportDTO req = new AmProcessReportDTO();
+            AmReportRequestDTO req = new AmReportRequestDTO();
             AuditController instance = new AuditController();
 
             //Act

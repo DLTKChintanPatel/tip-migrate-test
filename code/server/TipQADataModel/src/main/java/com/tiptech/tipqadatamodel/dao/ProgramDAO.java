@@ -107,7 +107,7 @@ public class ProgramDAO extends BaseDAO {
         }
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
-            if(req.getProgramCode().contains("_") || req.getProgramCode().contains("%")){
+            if((req.getProgramCode().contains("_") || req.getProgramCode().contains("%")) && !req.isIgnoreLikeOp()){
                 predicates.add(builder.like(root.get("programCode"), req.getProgramCode()));
             }
             else{
