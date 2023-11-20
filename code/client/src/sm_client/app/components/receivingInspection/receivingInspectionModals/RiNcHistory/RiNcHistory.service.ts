@@ -129,7 +129,8 @@ export class RiNcHistoryService {
 				"id":	'RiNcHistoryGrid16',
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption": lang['NC_NUMBER']
+                "caption": lang['NC_NUMBER'],
+                "cellTemplate": "navigateToLinkedDocTemplate"
             },
             {
 				"id":	'RiNcHistoryGrid17',

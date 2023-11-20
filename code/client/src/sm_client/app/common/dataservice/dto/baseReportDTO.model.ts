@@ -1,4 +1,4 @@
-import { AmProcessReportDTO } from "./amProcessReportDTO.model";
+import { AmReportRequestDTO } from "./amReportRequestDTO.model";
 import { CaReportRequestDTO } from "./caReportRequestDTO.model";
 import { GtProcessReportRequestDTO } from "./gtProcessReportRequestDTO.model";
 import { IpReportRequestDTO } from "./ipReportRequestDTO.model";
@@ -16,7 +16,7 @@ export interface BaseReportDTO {
    messageType?: string;
    emailFrom?: string;
 
-   amProcessReport?: AmProcessReportDTO;
+   amProcessReport?: AmReportRequestDTO;
    caReportRequestDTO?: CaReportRequestDTO;
    gtProcessReportRequestDTO?: GtProcessReportRequestDTO;
    ipReportRequestDTO?: IpReportRequestDTO;

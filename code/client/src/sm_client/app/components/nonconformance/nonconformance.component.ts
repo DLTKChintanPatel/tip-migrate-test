@@ -1181,6 +1181,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if(test) this.doReverseNc(comments); 
     }
 
+    documentReversalClickCancel() {
+        if(this.isEditingRecord()) {
+            this.documentReversalCommentModel = "";
+            this.domain.isNcUpdating = false;
+        }
+    }
+
     ncDocumentReversalOkClickOk() {
         hideModal('#ncDocumentReversalOk');
     }
@@ -2075,7 +2082,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
-            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+            let isHistoryModalOpen = this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen;
+            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus, "isHistoryModalOpen": isHistoryModalOpen };
             let stateToGo = this.domain.stateToReturn;
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
