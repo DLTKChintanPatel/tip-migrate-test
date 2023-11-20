@@ -41,7 +41,7 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { map } from 'rxjs/operators';
-import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
+import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -143,6 +143,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.linkedNcCreationPrompt.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
+        this.riNcHistoryModal.componentSetter(element);
+    }
     
     constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, 
         public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
@@ -251,6 +254,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         }
 
         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+
+        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+            this.openRiNcHistoryModal();
+        }
     }
 
     ngOnDestroy(): void {

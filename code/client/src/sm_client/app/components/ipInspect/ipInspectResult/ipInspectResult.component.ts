@@ -400,6 +400,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.initGrids();
             this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
+            
+            if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+                && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+                && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+                this.openIpNcHist();
+            }  
         });        
     }
 

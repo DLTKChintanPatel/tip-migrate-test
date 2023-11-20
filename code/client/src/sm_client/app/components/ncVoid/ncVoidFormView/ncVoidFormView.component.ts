@@ -127,7 +127,6 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentsComponent]).then(() => {
             hideModal(this.voidCommentModal.nativeElement);
             this.record.voidComment = "";
-            this.doVoid();
         })
     }
 

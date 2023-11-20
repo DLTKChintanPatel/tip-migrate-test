@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -47,9 +46,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -1960,33 +1957,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
     }
 
-    locationCodeOrFactoryCodeChanged(){
-        let self = this;
-        if(self.myType?.useLocationFactoryRel=='T'){
-            if(!isNullOrEmptyString(self.domain.inspectDetails.ipRec.factoryCode) && !isNullOrEmptyString(self.domain.inspectDetails.ipRec.location)){
-                let params: LocationCodeListRequestDTO = {
-                    locateCode:     self.domain.inspectDetails.ipRec.location,
-                    appliesToIp:    'T',
-                    businessUnit:   self.userData.businessUnit,
-                    queryLbu:       false,
-                }
-                self.ipInspectIdentService.getLocationFactoryRelList(params).subscribe(data => {
-                    if (data.message) {
-                        let warningMessage = self.getVariMessage(data.message);
-                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
-                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.inspectDetails.ipRec.factoryCode);
-                        if(!isMatchFound){
-                            self.domain.inspectDetails.ipRec.factoryCode = "";
-                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
-                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                    }
-                });
+    locationCodeOrFactoryCodeChanged(): void {
+        this.isValidFactoryAgainstLocation(this.domain.inspectDetails.ipRec.factoryCode, this.domain.inspectDetails.ipRec.location).then(valid => {
+            if (!valid) {
+                this.domain.inspectDetails.ipRec.factoryCode = "";
             }
-        }
-        this.valChanged();
+        });
     }
 
     openWarehouseFindForm () {
