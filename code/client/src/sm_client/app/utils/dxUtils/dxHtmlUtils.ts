@@ -1,6 +1,7 @@
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { Properties } from "devextreme/ui/html_editor";
 import $log from 'hlog';
+import lodash from 'lodash';
 
 
 export function getDefaultHtmlEditorConfig() {
@@ -89,13 +90,11 @@ Basically, it overrides the font attribute of pasted html.
 export function removeFontOnPasteFromHtml(quillInstane: any){
     quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
         delta.ops = delta.ops.map(op => {
-            if (op.attributes !== undefined && op.attributes !== null) {
-                op.attributes.font = 'Unifont';
+            let updated_op = lodash.cloneDeep(op);
+            if (updated_op.attributes !== undefined && updated_op.attributes !== null) {
+                updated_op.attributes.font = 'Unifont';
             }
-            return {
-                attributes: op.attributes,
-                insert: op.insert
-            }
+            return updated_op;
         })
         return delta;
     })
