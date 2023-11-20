@@ -2149,6 +2149,18 @@ public class NotificationTemplateService {
         } else {
             text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
         }
+        String EvalComment = "",  RelComment = "";
+        if(dmRecord.getEvalMtsn() != null) {
+            MemoRequestDTO req = new MemoRequestDTO("DM", "A", dmRecord.getEvalMtsn());
+            EvalComment = memoService.getMemoText(req, dmRecord.getBusinessUnit()).getText();
+        }
+        if(dmRecord.getRelMtsn() != null) {
+            MemoRequestDTO req = new MemoRequestDTO("DM", "A", dmRecord.getRelMtsn());
+            RelComment = memoService.getMemoText(req, dmRecord.getBusinessUnit()).getText();
+        }
+        text = text.replace(generateKeyForFields(forSubject, "EVAL_COMMENTS"), "Evaluation comment: " + EvalComment);
+        text = text.replace(generateKeyForFields(forSubject, "REL_COMMENTS"), "Release comment: " + RelComment);
+
 
         return text;
     }
