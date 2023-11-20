@@ -291,6 +291,16 @@ public class AuditDAO extends BaseDAO{
         List<AmRecord> amRecordList =  queryList(AmRecord.class, conditions);
         return amRecordList; 
     }
+
+    public List<AmRecord> getAmRecordList(List<Long> amsnList, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"amsn", amsnList));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
+
+        List<AmRecord> amRecordList =  queryList(AmRecord.class, conditions);
+        return amRecordList;
+    }
     
 
 
