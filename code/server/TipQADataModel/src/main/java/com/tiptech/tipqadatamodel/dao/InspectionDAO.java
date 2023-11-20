@@ -1903,7 +1903,7 @@ public class InspectionDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 1024 );
 
-        sb.append( " SELECT * FROM " );
+        sb.append( " SELECT c.* FROM " );
         sb.append( tableName + " c " );
         switch ( criteriaType ) {
             case "C":
