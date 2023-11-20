@@ -87,4 +87,5 @@ export interface CmTypeHist extends DomainBase {
     lockBuyerFld?: string;
     ownerValidate?: string;
     forceChangeDisposition?: string;
+    validateAssignedToDueDateWp?: string;
 }

@@ -87,4 +87,6 @@ export interface DmTypeHist extends DomainBase {
     defaultDocPath?: string;
     useLocationFactoryRel?: string;
     dmTypeExtHist?: DmTypeExtHist;
+    validateAssignedToDueDateWe?: string;
+    validateAssignedToDueDateWr?: string;
 }

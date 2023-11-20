@@ -34,10 +34,6 @@ export class IpInspectIdentService {
         );
     }
 
-    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
-        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
-    }
-
 
     defaultUiFieldsCrit (isInitiating: boolean,domain: IpInspectDomain , isSerialized  ) {
         let criticalView = [

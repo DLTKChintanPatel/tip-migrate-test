@@ -58,6 +58,8 @@ import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dt
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { NcTypeSetupHistoryModule } from "../../../nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupHistory/ncTypeSetupHistory.module";
 import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 
 @Component({
     selector: 'test-inspect-create',
@@ -219,6 +221,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
     }
+    @ViewChild("htmlEditor") resultsHtmlEditor: DxHtmlEditorComponent;
+    @ViewChild("htmlEditor") remarksHtmlEditor: DxHtmlEditorComponent;
     operationFindFormParams: any = {};
     lookUpParams: any = {};
     inspectionQuantity: number;
@@ -265,6 +269,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.loadSnSetup();
         this.addNewDefCode = false;
         this.copyNewDefCode = false;
+        this.setEditorConfig();
     }
 
     ngOnDestroy(): void {
@@ -306,6 +311,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dateCodeEntry = {};
         this.currentDateCodeEntry = {};
         this.assignedSerialNumbers = [];
+    }
+
+    setEditorConfig() : void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(this.remarksHtmlEditor, editorConfig);
+        setHtmlConfigToComponent(this.resultsHtmlEditor, editorConfig);
     }
 
     loadSnSetup(): void {

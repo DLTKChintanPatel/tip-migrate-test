@@ -226,4 +226,6 @@ export interface CaType extends DomainBase, BaseInterface {
     useLocationFactoryRel?: string;
     useLocationWorkCenterRel?: string;
     caTypeExt?: CaTypeExt;
+    validateAssignedToDueDateWca? : string;
+    validateAssignedToDueDateWfl?: string;
 }
