@@ -123,6 +123,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     ncDataSaved: NonconformanceDTO;
     savedOvrWriteTaskPlan: boolean;
     parentNcData: Nonconform;
+    fromPartSerialModal: boolean = false;
+    partSerialModalParentNc: number;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
