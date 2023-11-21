@@ -2791,6 +2791,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   LOCATION_TO_WORK_CENTER_LIST_GRID_GENERIC_NAME = "locationToWorkCenterListGridGenericName",
   LOCATION_TO_WORK_CENTER_RELATION_GRID_CONTAINER = "locationToWorkCenterRelationGridContainer",
   LOCATION_TO_WORK_CENTER_RELATION_GRID_GENERIC_NAME = "locationToWorkCenterRelationGridGenericName",
+
+  // DM Where USed
+  DM_WHERE_USED_GRID_CONTAINER = "dmWhereUsedGridContainer",
+  DM_WHERE_USED_GRID_GENERIC_NAME = "dmWhereUsedGridGenericName",
     
 }
 

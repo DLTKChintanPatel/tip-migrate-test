@@ -1,6 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
+import lodash from 'lodash';
+import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
+import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { TipAttachmentBarService } from './tip-attachment-bar.service';
 
 export type TipAttachmentModuleType = "RI" | "G" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME" | string;
 export interface TipAttachmentCoreSetting {
@@ -124,7 +128,7 @@ export class TipAttachmentBarComponent implements OnChanges {
     refreshCount = 0;
     angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService) {
+    constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService) {
       this.angularDataService = angularDataService;
     }
 
@@ -157,6 +161,28 @@ export class TipAttachmentBarComponent implements OnChanges {
       if(attachmentBars.length > 0) {
         await attachmentBars[0].angularDataService.deleteEditedFilesFromDirectory();
       }
+    }
+
+    static updateDmWhereUsedList(attachmentBars: TipAttachmentBarComponent[], newAttachmentGrp: number, 
+      planNumber?: string, planRevision?: string, operationCode?: string): void {
+      if (!lodash.size(attachmentBars)) {
+        return;
+      }
+      let dmWhereUsedList: DmWhereUsedDTO[] = attachmentBars.map(att => {
+        return {
+          attachmentGrp:  newAttachmentGrp,
+          prevAttachGrp:  att.settings.attachmentGrp,
+          moduleType:     att.settings.moduleType,
+          businessUnit:   att.settings.businessUnit,
+          planNumber:     planNumber,
+          planRevision:   planRevision,
+          operationCode:  operationCode,
+        };
+      });
+      let req: DmWhereUsedRequestDTO = {
+        dmWhereUsedList: dmWhereUsedList
+      }
+      attachmentBars[0].attachmentService.updateDmWhereUsedList(req).subscribe();
     }
 }
 

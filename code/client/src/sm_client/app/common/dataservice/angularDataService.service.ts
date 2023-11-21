@@ -2907,6 +2907,8 @@ import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCen
 import { FindFormWorkCenterRequestDTO } from './dto/findFormWorkCenterRequestDTO.model';
 import { FindFormFactoryCodeRequestDTO } from './dto/findFormFactoryCodeRequestDTO.model';
 import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
+import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
+import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13417,5 +13419,13 @@ saveOrUpdateAccessControlModule(params) {
 
     deleteLocationWorkCenterRel(params: LocationWorkCenterRelDeleteRequestDTO) {
         return this.doPut<BaseDTO>('ncGeneral/deleteLocationWorkCenterRel', params);
+    }
+
+    getDmWhereUsedList(params: DmDocumentManagementRequestDTO) {
+        return this.doPut<DmWhereUsedResponseDTO>('dm/getDmWhereUsedList', params);
+    }
+
+    updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
+        return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
     }
 }

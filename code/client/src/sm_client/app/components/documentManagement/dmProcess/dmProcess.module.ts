@@ -21,6 +21,7 @@ import { DmReleasedDocumentModule } from "./dmReleasedDocument/dmReleasedDocumen
 import { DmTaskPlanModule } from "./dmTaskPlan/dmTaskPlan.module";
 import { DmApprovalsModule } from "./dmApprovals/dmApprovals.module";
 import { DmReleaseModule } from "./dmRelease/dmRelease.module";
+import { DmWhereUsedModule } from "./dmWhereUsed/dmWhereUsed.module";
 import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module";
 
 @NgModule({
@@ -44,6 +45,7 @@ import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module"
     DmReleaseModule,
     DmListModule,
     DmApprovalsModule,
+    DmWhereUsedModule,
     DmActionHistoryModule,
     UIRouterModule.forChild({
       states: [

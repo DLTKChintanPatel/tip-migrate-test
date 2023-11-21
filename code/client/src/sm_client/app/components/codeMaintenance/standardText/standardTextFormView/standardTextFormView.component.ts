@@ -199,6 +199,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                     this.convertDataForUI(this.record);
+                    TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBar], this.record.attachmentGrp);
                     this.setMemoAndAttachment();
                     this.domain.clearFlags();
                 }
