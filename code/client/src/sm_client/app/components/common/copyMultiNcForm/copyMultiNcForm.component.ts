@@ -2061,6 +2061,16 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         }
         this.wh = (h ? h : 800);
         this.cmnfInitialize();
+        let selectedNcRec = this.domain.getSelectedListRow();
+        if(selectedNcRec && selectedNcRec.ncType) {
+            let isRecTypeInList = this.typeCodeList.find(code => code.typeCode == selectedNcRec.ncType);
+            if(!isRecTypeInList) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.cancelSession();
+                return;
+            }
+
+        }
         this.copyEntry.nativeElement.click();
         this.getSelectedNcRecordData();
     }
