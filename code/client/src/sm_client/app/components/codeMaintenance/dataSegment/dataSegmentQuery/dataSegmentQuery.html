@@ -5,7 +5,7 @@
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin">
                 <label>{{vari[0].SEGMENT_TYPE }}</label>
-                <select class="form-control"
+                <select id='dataSegmentQueryDropdown1' class="form-control"
                 [(ngModel)]="segmentTypeId"
                 (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')">
                     <option *ngFor="let option of filterSegmentTypeList(); trackBy: trackById" [value]="option.id">{{option.name}}</option>
@@ -13,7 +13,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEGMENT_NAME}}">{{vari[0].SEGMENT_NAME}}</label>
-                <input type="text" class="form-control" [(ngModel)]="segmentName" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
+                <input id='dataSegmentQuery1' type="text" class="form-control" [(ngModel)]="segmentName" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
             </div>
             <!---->
             <fieldset class="scheduler-border">
@@ -175,19 +175,19 @@
                 <div class="row">
                     <!-- ! (click)="selectDataCaptureLevel()" -->
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="O" (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
+                        <input id='dataSegmentQuery2' type="radio" [(ngModel)]="dataCaptureLevel" value="O" (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
                         <label>{{vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="P" (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
+                        <input id='dataSegmentQuery3' type="radio" [(ngModel)]="dataCaptureLevel" value="P" (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
                         <label>{{vari[0].PIECE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="" (focus)="helpModalListener(vari[0].IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
+                        <input id='dataSegmentQuery4' type="radio" [(ngModel)]="dataCaptureLevel" value="" (focus)="helpModalListener(vari[0].IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
                         <label>{{vari[0].IGNORE}}</label>
                     </div>
                 </div>
@@ -197,20 +197,20 @@
             <div class="pull-right">
                 <!-- * showChildBUCheckBox() not found -->
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box class="dx-check-box-font-fix"
+                    <dx-check-box id='dataSegmentQueryCheckbox1' class="dx-check-box-font-fix"
                         [value]="false"
                         text="{{vari[0].INCLUDE_CHILD_BU}}"
                         [(ngModel)]="domain.usingChildren"
                     ></dx-check-box>
                 </span>
-                <dx-check-box
+                <dx-check-box id='dataSegmentQueryCheckbox2'
                     [value]="true"
                     [(ngModel)]="domain.active"
                     (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:12')"
                 ></dx-check-box>
                 <label>{{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='dataSegmentQueryButton1' class="btn btn-md btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='dataSegmentQueryButton2' class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
@@ -224,7 +224,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='dataSegmentQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>

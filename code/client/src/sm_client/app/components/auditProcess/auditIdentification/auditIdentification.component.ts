@@ -64,6 +64,8 @@ import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from 'src/sm_client/app/com
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
+import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 
 type SetParamsType = {
     supplier?: string,
@@ -1171,6 +1173,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "location",
                 "ngClickEvent":            this.openLocationFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -1190,6 +1193,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "factoryCode",
                 "ngClickEvent":            this.openAmFactoryFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -1439,7 +1443,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.amTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.amTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -2780,15 +2784,16 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     //factory find form
     openAmFactoryFindForm() {
+        let useLocationToFactoryRel = this.domain.getAmType().useLocationFactoryRel=='T'
         this.factoryFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm("AM", false, useLocationToFactoryRel ? this.auditIdentificationData.amRecord.location : null)
         });
     }
 
     factoryFindFormGridClickOK(rows: FactoryFindFormEvent) {
         if (lodash.size(rows) > 0) {
             this.auditIdentificationData.amRecord.factoryCode = rows[0].factoryCode;
-            this.dataUpdated();
+            this.locationCodeOrFactoryCodeChanged();
         }
     }
 
@@ -2805,8 +2810,37 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     locationFindFormGridClickOK(rows: LocationFindFormEvent) {
         if (lodash.size(rows) > 0) {
             this.auditIdentificationData.amRecord.location = rows[0].locateCode;
-            this.dataUpdated();
+            this.locationCodeOrFactoryCodeChanged();
         }
+    }
+
+    locationCodeOrFactoryCodeChanged(){
+        let self = this;
+        if(self.domain.getAmType()?.useLocationFactoryRel=='T'){
+            if(!isNullOrEmptyString(self.auditIdentificationData.amRecord.factoryCode) && !isNullOrEmptyString(self.auditIdentificationData.amRecord.location)){
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     self.auditIdentificationData.amRecord.location,
+                    appliesToAm:    'T',
+                    businessUnit:   self.userData.businessUnit,
+                    queryLbu:       false,
+                }
+                self.auditIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = self.getVariMessage(data.message);
+                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                        let isMatchFound = relations.some(relation => relation.factoryCode == self.auditIdentificationData.amRecord.factoryCode);
+                        if(!isMatchFound){
+                            self.auditIdentificationData.amRecord.factoryCode = "";
+                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            }
+        }
+        this.dataUpdated();
     }
 
     drilldownApprovedBy() {

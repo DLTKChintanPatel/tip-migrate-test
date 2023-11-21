@@ -22,18 +22,18 @@
         <div class="row margin-btn-rows">
             <div class="col-md-6 col-sm-6">
                 <div class="pull-right">
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button id='charManagementButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='charManagementButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='charManagementButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='charManagementButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
     
-                    <button class="btn" title="New" [disabled]="!canCreateRecord()" (click)="create()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" [disabled]="!canDeleteRecord()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I'" (click)="deleteOrReactivateRecord(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='charManagementButton5' class="btn" title="New" [disabled]="!canCreateRecord()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="create()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='charManagementButton6' class="btn" title="Delete" [disabled]="!canDeleteRecord()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="deleteOrReactivateRecord(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     
-                    <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isViewOnly()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isViewOnly()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                    <button class="btn btn-primary" title="Reactivate" [disabled]="!domain.userHasEditAccess" *ngIf="domain.currentSelectedRecord?.rStatus == 'I' || domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus == 'I'" (click)="deleteOrReactivateRecord(false)"> {{ vari[0].REACTIVATE }} </button>   
-                    <button class="btn" title="Report" [disabled]="!canExport()" (click)="exportBubbleDraw()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>    
+                    <button id='charManagementButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isViewOnly()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='charManagementButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isViewOnly()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='charManagementButton9' class="btn btn-primary" title="Reactivate" [disabled]="!domain.userHasEditAccess" *ngIf="domain.currentSelectedRecord?.rStatus == 'I' || domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus == 'I'" (click)="deleteOrReactivateRecord(false)"> {{ vari[0].REACTIVATE }} </button>   
+                    <button id='charManagementButton10' class="btn" title="Report" [disabled]="!canExport()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="exportBubbleDraw()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>    
                 </div>
             </div>
         </div>

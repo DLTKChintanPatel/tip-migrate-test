@@ -46,7 +46,6 @@ import { map } from 'rxjs/operators';
 export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
     isInspectionComplete: boolean;
-    findFormLoaded: any= {};
     resultAcceptedWarnings: string[];
     failedCriteriaListGridContainer: string;
     failedCriteriaGenericName: string;
@@ -121,7 +120,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
     ngOnInit(): void {
         this.isInspectionComplete = true;
-        this.findFormLoaded = {};
         this.resultAcceptedWarnings = [];
         this.failedCriteriaListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_LIST_GRID_CONTAINER;
         this.failedCriteriaGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_GENERIC_NAME;
@@ -468,14 +466,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     drilldownApprovedBy() {
-        this.findFormLoaded.tipinfodrilldownform = true;
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.approvedBy, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
     drilldownInspectedBy() {
-        this.findFormLoaded.tipinfodrilldownform = true;
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
@@ -588,6 +584,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     //Validate required tools usage
     validateRequiredTools() {
+        let critCodeMap: Map<string, boolean> = new Map();
         let isValid = true;
         if (this.riCritRequiredToolsList == null) {
             this.riCritRequiredToolsList = [];
@@ -595,14 +592,37 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.reqToolSatisfied(this.riToolUsageList, this.riCritRequiredToolsList, this.riCriteriaRecordList);
         let unSatisfiedRequiredTools = this.riCritRequiredToolsList.filter(item => item.req_satisfied == false);
         if (unSatisfiedRequiredTools.length > 0) {
-            let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
+            unSatisfiedRequiredTools.forEach(item => {
+                if(!critCodeMap.has(item.critCode)) {
+                    critCodeMap.set(item.critCode, true);
+                }
+            })
+        }
+
+        //check for criterias which require tools but do not specify which ones.
+        if (this.riCriteriaRecordList.length > 0) {
+            this.riCriteriaRecordList.forEach(item => {
+                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
+                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
+                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                    });
+                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
+                        if(!critCodeMap.has(item.critCode)) {
+                            critCodeMap.set(item.critCode, true);
+                        }
+                    }
+                }
+            });
+        }
+
+        if (critCodeMap.size > 0) {
             if (this.domain.riSetup.toolNumbersEntered == 'P') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -611,37 +631,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     });
             }
             isValid = false;
-        }
-        //check for criterias which require tools but do not specify which ones.
-        if (this.riCriteriaRecordList.length > 0) {
-            let critCodes: string[] = [];
-            this.riCriteriaRecordList.forEach(item => {
-                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
-                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
-                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
-                    });
-                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
-                        critCodes.push(item.critCode);
-                    }
-                }
-            });
-            if (critCodes.length > 0) {
-                if (this.domain.riSetup.toolNumbersEntered == 'P') {
-                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                    warningMessage = warningMessage.replace("%1%", critCodes.join(","));
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
-                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                    warningMessage = warningMessage.replace("%1%", critCodes.join(","));
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.inspectionComplete(true);
-                            }
-                        });
-                }
-                isValid = false;
-            }
         }
 
         return isValid;
@@ -1083,11 +1072,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
+        params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
             params.inspectorMemoText = this.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
         }
         if (fai) {
+            this.riFirstArticle.faiOrgCode = this.riFirstArticle.vnumber;
             params.riFirstArticle = this.riFirstArticle;
             params.faiScopeMemoChanged = false;
             if (this.actualScopeMemoText != this.scopeMemoText) {
@@ -1153,11 +1144,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     openRiNcHistoryModal() {
-        this.findFormLoaded.rinchistorymodal = true;
-        // setTimeout(() => {
-        //     openRiNcHistoryModal();
-        // }, 0);
-        //this.riNcHistory.openRiNcHistoryModal();
         this.riNcHistoryModal.loadComponent().then(element=>{
                 element.openRiNcHistoryModal();
         });
@@ -1710,7 +1696,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "moduleSn":                    this.domain.riSetup.risetupSn,
             "screenNameforCustomData":     "receivingInspectionIdentification"
         };
-        this.findFormLoaded.tiplinkednccreationprompt = true;
 
         this.linkedNcCreationPrompt.loadComponent().then(element => {
             element.openLinkedNcCreationPrompt(params);
@@ -1812,7 +1797,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     // Standard Remarks
     openStandardRemarks() {
-        this.findFormLoaded.tipmemotextfindform = true;
         // setTimeout(() => {
         //     angular.element('#memoTextQuery').modal('show');
         //     openMemoTextFindForm(this, "appliesToRiResult");
@@ -1821,7 +1805,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         //this.memoTextFindForm.showFindForm();
         this.memoTextFindForm.loadComponent().then(element=>{
             element.showFindForm(false);
-        })
+        });
 
     }
 

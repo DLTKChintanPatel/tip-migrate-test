@@ -7,13 +7,14 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
-import { showModal } from '../../../../../utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
 import BaseComponentController from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {SpcPastResultsComponent} from '../spcPastResults.component';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
+import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 
 let standaloneController:any = null;
 
@@ -1187,7 +1188,37 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.selectedSubgroupData = lodash.cloneDeep(e.target.tag);
         showModal("#xbarSubgroupInfo");
     }
-    
+
+    navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
+        hideModal("#xbarSubgroupInfo");
+        hideModal("#rangeSubgroupInfo");
+        hideModal("#pointInfo");
+        switch(spcSubgroupDTO.modLinkFrom) {
+            case "IP":
+                this.uiRouter.stateService.go(
+                    'app.ipinspect.ipinspectident', 
+                    { 
+                        "ipsn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
+                );
+                break;
+            case "RI":
+                this.uiRouter.stateService.go(
+                    'app.receivinginspection.receivinginspectionidentification', 
+                    { 
+                        "risn": spcSubgroupDTO.modLinkSn, 
+                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn,
+                    }
+                );
+                break;
+            default:
+                console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
+                return;
+        }
+    }    
 }
 
 

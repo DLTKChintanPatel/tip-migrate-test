@@ -6,36 +6,36 @@
             {{vari[0].INPROCESS_INSPECTION_MAINTENANCE}}
         </div>
         <div class="pull-right">
-            <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevIP()" (click)="firstIP()">
+            <button id='ipMainButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevIP()" (click)="firstIP()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevIP()" (click)="prevIP()">
+            <button id='ipMainButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevIP()" (click)="prevIP()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextIP()" (click)="nextIP()">
+            <button id='ipMainButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextIP()" (click)="nextIP()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP()" (click)="lastIP()">
+            <button id='ipMainButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP()" (click)="lastIP()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].NEW}}"  [hidden]="domain.inactiveList" [disabled]="!canEditIP()" (click)="createIPInspect()">
+            <button id='ipMainButton5' class="btn" attr.title="{{vari[0].NEW}}"  [hidden]="domain.inactiveList" [disabled]="!canEditIP()" (click)="createIPInspect()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.inactiveList" [disabled]="!canDeleteIP()" (click)="deleteIP()">
+            <button id='ipMainButton6' class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.inactiveList" [disabled]="!canDeleteIP()" (click)="deleteIP()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.inactiveList" [disabled]="noSaveCancel()" (click)="saveIPChanges()">
+            <button id='ipMainButton7' class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.inactiveList" [disabled]="noSaveCancel()" (click)="saveIPChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="domain.inactiveList" [disabled]="noSaveCancel()" (mousedown)="cancelIPChanges()">
+            <button id='ipMainButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="domain.inactiveList" [disabled]="noSaveCancel()" (mousedown)="cancelIPChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn" attr.title="{{vari[0].REVERSE}}" [hidden]="domain.inactiveList" [disabled]="!canEditIP() || !domain.inspectDetails || !domain.inspectDetails.ipPwadmin || !domain.inspectDetails.ipRec || domain.inspectDetails.ipRec.inspStatus == 'W' || domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T'"
+            <button id='ipMainButton9' class="btn" attr.title="{{vari[0].REVERSE}}" [hidden]="domain.inactiveList" [disabled]="!canEditIP() || !domain.inspectDetails || !domain.inspectDetails.ipPwadmin || !domain.inspectDetails.ipRec || domain.inspectDetails.ipRec.inspStatus == 'W' || domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T'"
                 (click)="reverseIP()">
                 {{ vari[0].REVERSE }}
             </button>
-            <button class="btn btn-primary" [disabled]="domain.readOnly ||
-                domain.inspectDetails.ipRec.ipsn == null" [hidden]="!domain.inactiveList"
+            <button id='ipMainButton10' class="btn btn-primary" [disabled]="domain.readOnly ||
+                domain.inspectDetails.ipRec?.ipsn == null" [hidden]="!domain.inactiveList"
                     (click)="deleteOrReactivateIP()">{{vari[0].REACTIVATE}}
             </button>
         </div>
@@ -76,7 +76,7 @@
                 {{getIpInspectMessage()}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='ipMainButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

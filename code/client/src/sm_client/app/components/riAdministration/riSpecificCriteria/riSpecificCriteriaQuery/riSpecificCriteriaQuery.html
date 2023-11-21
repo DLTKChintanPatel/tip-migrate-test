@@ -10,7 +10,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].PART_NUMBER }}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" class="form-control input" capitalize="true" [ngClass]="{'required-field': drawRedBorder}"
+                        <input id='riSpecificCriteriaQuery1' type="text" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" class="form-control input" capitalize="true" [ngClass]="{'required-field': drawRedBorder}"
                         name="partNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:0')" />
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -22,13 +22,13 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].PART_REVISION }}</label>
-                    <input type="text" maxlength = "20" [(ngModel)]="domain.queryData.partRevision" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    <input id='riSpecificCriteriaQuery2' type="text" maxlength = "20" [(ngModel)]="domain.queryData.partRevision" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                     name="partRevision" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:1')" />
                 </div>
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].SUPPLIER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control input" list="supplierMRUList" [(ngModel)]="domain.queryData.supplierNumber" ng-change="updateSiteCode()" capitalize="true" name="supplierNumber"
+                        <input id='riSpecificCriteriaQuery3' type="text" class="form-control input" list="supplierMRUList" [(ngModel)]="domain.queryData.supplierNumber" ng-change="updateSiteCode()" capitalize="true" name="supplierNumber"
                         autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:2')" >
                         <datalist id="supplierMRUList">
                             <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -40,7 +40,7 @@
                 </div>
                 <div class="equal-margin">
                     <label style="width:170px;">{{vari[0].SITE_CODE}}</label>
-                    <select class="form-control" [(ngModel)]="domain.queryData.siteCode" [disabled]="!userData.activateSupplierBySiteCode" 
+                    <select id='riSpecificCriteriaQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.siteCode" [disabled]="!userData.activateSupplierBySiteCode" 
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:3')">
                         <option *ngFor="let siteCode of siteCodeList" value="{{siteCode}}">{{siteCode}}</option>
                     </select>
@@ -48,7 +48,7 @@
                 <div class=" equal-margin ">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].MANUFACTURER }}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" [(ngModel)]="domain.queryData.manufacturer" class="form-control input" [ngClass]="{'required-field': drawRedBorder}"
+                        <input id='riSpecificCriteriaQuery4' type="text" [(ngModel)]="domain.queryData.manufacturer" class="form-control input" [ngClass]="{'required-field': drawRedBorder}"
                         name="manufacturer" autocomplete="off" (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:4')" />
                         <span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -57,17 +57,17 @@
                 </div>
                 <div class=" equal-margin ">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].PO_NUMBER }}</label>
-                    <input type="text" [(ngModel)]="domain.queryData.poNumber" class="form-control" capitalize="true" [ngClass]="{'required-field': drawRedBorder}"
+                    <input id='riSpecificCriteriaQuery5' type="text" [(ngModel)]="domain.queryData.poNumber" class="form-control" capitalize="true" [ngClass]="{'required-field': drawRedBorder}"
                     name="poNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:5')" />
                 </div>
                 <div class=" equal-margin ">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].PO_LINE_NUMBER }}</label>
-                    <input type="number" validate-number [(ngModel)]="domain.queryData.poLine" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="poLine"
+                    <input id='riSpecificCriteriaQuery6' type="number" validate-number [(ngModel)]="domain.queryData.poLine" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="poLine"
                     (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:6')" />
                 </div>
                 <div class=" equal-margin ">
                     <label class="wrap-lablel" style="width:170px;" >{{vari[0].DEVICE_ID }}</label>
-                    <input type="text" [(ngModel)]="domain.queryData.machineDataDeviceId" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="machineDataDeviceId"
+                    <input id='riSpecificCriteriaQuery7' type="text" [(ngModel)]="domain.queryData.machineDataDeviceId" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="machineDataDeviceId"
                     (focus)="helpModalListener(vari[0].DEVICE_ID, 'DEVICE_ID', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:7')" />
                 </div>
             </div>
@@ -75,7 +75,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].CUSTOMER }}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" list="customerNumberMRUList" [(ngModel)]="domain.queryData.customer" class="form-control input" capitalize="true" [ngClass]="{'required-field': drawRedBorder}"
+                        <input id='riSpecificCriteriaQuery8' type="text" list="customerNumberMRUList" [(ngModel)]="domain.queryData.customer" class="form-control input" capitalize="true" [ngClass]="{'required-field': drawRedBorder}"
                         name="customer" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:8')"/>
                         <datalist id="customerNumberMRUList">
                             <option *ngFor="let mruData of domain.customerNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -87,23 +87,23 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.critCode" maxlength="15" name="critCode" autocomplete="off"
+                    <input id='riSpecificCriteriaQuery9' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.critCode" maxlength="15" name="critCode" autocomplete="off"
                     (focus)="helpModalListener(vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:9')" >
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED_FROM }}</label>
-                    <input type="date" max="9999-12-31" [(ngModel)]="domain.queryData.dateRevisedFrom" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    <input id='riSpecificCriteriaQuery10' type="date" max="9999-12-31" [(ngModel)]="domain.queryData.dateRevisedFrom" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                     (focus)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:10')" />
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED_TO }}</label>
-                    <input type="date" max="9999-12-31" [(ngModel)]="domain.queryData.dateRevisedTo" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    <input id='riSpecificCriteriaQuery11' type="date" max="9999-12-31" [(ngModel)]="domain.queryData.dateRevisedTo" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                     (focus)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:11')" />
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISED_BY }}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" [(ngModel)]="domain.queryData.revisedBy" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="revisedBy" autocomplete="off"
+                        <input id='riSpecificCriteriaQuery12' type="text" [(ngModel)]="domain.queryData.revisedBy" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="revisedBy" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:12')"/>
                         <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -113,7 +113,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].SKILL_LEVEL}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" maxlength="10" name="skillLevel" autocomplete="off"
+                        <input id='riSpecificCriteriaQuery13' type="text" class="form-control" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" maxlength="10" name="skillLevel" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:13')" >
                         <span (click)="openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -122,7 +122,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="fixed-length" style="width:170px;">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-                    <select class="form-control" [(ngModel)]="domain.queryData.accountability" [disabled]="domain.isViewOnly()"
+                    <select id='riSpecificCriteriaQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.accountability" [disabled]="domain.isViewOnly()"
                     (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:14')" >
                         <option *ngFor="let accountability of accountabilityArray" value="{{accountability}}">{{accountability}}</option>
                     </select>

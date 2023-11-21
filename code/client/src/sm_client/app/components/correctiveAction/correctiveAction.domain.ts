@@ -24,6 +24,7 @@ import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContact
 import { CalineD } from "../../common/dataservice/domain/calineD.model";
 import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED";
 
@@ -113,10 +114,10 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     caReturnState: string;
     relatedCaTypeAllowsEdit: any;
 	sName?: string;
-	pwadminLoaded: any;
+	pwadminLoaded: Promise<any>;
 	isCAFromAM: boolean;
     showDetailed: boolean;
-    qfQuery: any;
+    qfQuery: QueryBuilderQueryType;
     query: CaProcessQueryParams;
     startMs: number;
     updateCaType: () => void;
@@ -126,6 +127,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     defaultContacts: SupplierContactDTO[] = [];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 	canLoadFollowUpCommentData: boolean;
+    gridSettings: any;
    
     
     constructor () {
@@ -344,6 +346,14 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         } else {
             return "";
         }
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 
 }

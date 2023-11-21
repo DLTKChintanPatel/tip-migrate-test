@@ -1187,11 +1187,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                                 isValid = false;
                                 break validate;
                             }
-                            if (!(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0]))) {
+                            if (!(this.isNumberValid(Number(criteriaValue[0])) && isFinite(criteriaValue[0]))) {
                                 isValid = false;
                                 break validate;
                             }
-                            if (!(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1]))) {
+                            if (!(this.isNumberValid(Number(criteriaValue[1])) && isFinite(criteriaValue[1]))) {
                                 isValid = false;
                                 break validate;
                             }
@@ -1217,7 +1217,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                                 isValid = false;
                                 break validate;
                             }
-                            if (!(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0]))) {
+                            if (!(this.isNumberValid(Number(criteriaValue[0])) && isFinite(criteriaValue[0]))) {
                                 isValid = false;
                                 break validate;
                             }
@@ -1439,5 +1439,15 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     criteriaEnterEvent() {
         this.applyQuery();
+    }
+
+    isNumberValid(number: number) {
+        if(number == 0)
+            return true;
+        if(!number)
+            return false;
+        if(number && typeof number === 'number') 
+            return true;
+        return false;
     }
 }

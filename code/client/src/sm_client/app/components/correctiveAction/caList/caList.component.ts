@@ -13,7 +13,7 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { CAListResultDTO } from '../../../common/dataservice/dto/cAListResultDTO.model';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
@@ -33,6 +33,7 @@ import { CaListService } from './caList.service';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -170,11 +171,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     ngAfterViewInit(): void {
         this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, this.caListConfigGenericName, this.caListGrid.getGridInstance());
         if (this.vari) {
-            this.caListGridConfig = this.getListGridConfig(this.vari);
+            this.domain.pwadminLoaded.then(()=>{
+                this.caListGridConfig = this.getListGridConfig(this.vari);
+            });
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.angularDataService.returnLanguage();
-                this.caListGridConfig = this.getListGridConfig(this.vari);
+                this.domain.pwadminLoaded.then(()=>{
+                    this.caListGridConfig = this.getListGridConfig(this.vari);
+                });
             });
         }
 
@@ -348,6 +353,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 }
             }
             e.component.endUpdate();
+            storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -404,7 +410,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 self.formatRows(e);
             }
         };
-        gridConfig.stateStoring = this.caListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.caListGridHelper.initGridStateStoring(this.domain.getGridSetting());
+
         gridConfig.toolbar = this.caListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
@@ -416,7 +423,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.conditionFormatComponent.openConditionFormat();
     }
 
-    loadCAList(params?: any, qsource?: any) {
+    queryCa($event: QueryParamsType): void {
+        this.loadCAList($event.params, $event.querySource);
+    }
+
+    clearCaQuery(): void {
+        this.domain.qfQuery = null;
+    }
+
+    loadCAList(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }

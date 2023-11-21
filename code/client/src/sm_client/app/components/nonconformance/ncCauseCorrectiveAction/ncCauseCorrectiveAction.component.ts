@@ -16,14 +16,14 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
-import { ExtendedNonconformanceDTO, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconformanceDTO, ExtendedStringCodes, GCaCodeExtended, GCauseCodesExtended, NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcCauseCorrectiveActionService } from "./ncCauseCorrectiveAction.service";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { NclineCListDTO } from "src/sm_client/app/common/dataservice/dto/nclineCListDTO.model";
 import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
@@ -82,6 +82,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     loginIdGridData: GApprGroupsToLoginRel[];
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     zoomElement: TipQaUiElement;
+    splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -341,7 +342,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             },
             {
                 "id":             "ndate",
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -481,21 +482,41 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (this.ncDomainData.ncCauseCodes) {
             this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes.filter(row => row.ncTraceCauseScr === "T") ;
             this.ncLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+            this.ncLineItem.causeCodeList.unshift({"causeCode": ""});
+        
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'causeCodeList', 'caCode', ['causeCode']);
+            let selectedCauseCode: GCauseCodesExtended = this.ncLineItem.causeCodeList.find(x => x.causeCode == this.ncLineItem.caCode);
+            if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
+                selectedCauseCode.causeLongDesc = this.ncDomainData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.caCode)?.causeLongDesc;
+            }
         }
+
         this.ncLineItem.correctCodeList = [];
         if (this.ncDomainData.ncCaCodes) {
-            this.ncLineItem.correctCodeList =  this.ncDomainData.ncCaCodes;
+            this.ncLineItem.correctCodeList =  lodash.cloneDeep(this.ncDomainData.ncCaCodes);
             this.ncLineItem.correctCodeList.sort((a, b) => (a.correctCode > b.correctCode) ? 1 : -1);
+            this.ncLineItem.correctCodeList.unshift({"correctCode": ""});
+        }
+
+        this.addDeletedItemToListIfSelected(this.ncLineItem, 'correctCodeList', 'corrCode', ['correctCode']);
+        let selectedCaCode: GCaCodeExtended = this.ncLineItem.correctCodeList.find(x => x.correctCode == this.ncLineItem.corrCode);
+        if (selectedCaCode && isNullOrUndefined(selectedCaCode.correctLongDesc)) {
+            selectedCaCode.correctLongDesc = this.ncDomainData.allNcCaCodes?.find(x => x.correctCode == this.ncLineItem.corrCode)?.correctLongDesc;
         }
 
         this.ncLineItem.subtierSupplierList = [];
         if (this.ncDomainData.subtierSuppliers) {
-            this.ncLineItem.subtierSupplierList.push("");
+            let obj : ExtendedStringCodes = {};
+            obj.id = obj.name = "";
+            this.ncLineItem.subtierSupplierList.push(obj);
             for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                this.ncLineItem.subtierSupplierList.push(this.ncDomainData.subtierSuppliers[i]);
+                obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
+                this.ncLineItem.subtierSupplierList.push(obj);
             }
-            this.ncLineItem.subtierSupplierList.sort();
+            this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
+
+        this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
     }
 
     saveData(cleanup: boolean = false): Promise<void> {
@@ -1001,14 +1022,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         hideModal('#loginIdModal');
     }
 
-    processToNextStatus(): void {
+    processToNextStatus(userAcceptedAllWarnings?: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
             "locateCode":                 this.ncRecord.ncLocation,
             "loginId":                    this.userData.loginId,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp
+            "ncWhoResp":                  this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings":    userAcceptedAllWarnings
         };
         this.ncCaCoService.processToNextNcStatus(params)
             .subscribe(data => {
@@ -1021,6 +1043,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                     this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message && data.messageType == "WARNING") {
+                    this.splittedWarningMsgs = data.message.split("%split%");
+                    this.showNextSplittedWarningMessage();
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.tipSharedService.messageDialogBoxService.show(this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1516,5 +1541,27 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             return false;
         }
         return true;
+    }
+
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.processToNextStatus(true);
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
     }
 }

@@ -14,21 +14,25 @@ export class PreventionControlListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'preventionControlListGrid1',
             "alignment": 'center',
             "dataField": 'preventionControl',
             "caption":   lang["PREVENTION_CONTROL"]
         },
         {
+				"id":	'preventionControlListGrid2',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
         },
         {
+				"id":	'preventionControlListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang["REVISED_BY"]
         },
         {
+				"id":	'preventionControlListGrid4',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

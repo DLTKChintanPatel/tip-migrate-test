@@ -219,9 +219,10 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
 
     triggerReport() {
         fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
+        this.domain.downloadReportScope = this;
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
             this.updateMRUs();
-            this.downloadReport();
+            this.openDownLoadWarningModal();
         }
     }
 
@@ -300,6 +301,7 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
             "groupBy":             this.record.groupBy,
             "showBlank":           this.record.showBlank,
             "businessUnit":        this.userData.businessUnit,
+            "exportType":           this.domain.reportType,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
             "dateCreatedFrom":      dateToFrmtDate(this.record.dateCreatedFrom),
             "dateCreatedTo":        dateToFrmtDate(this.record.dateCreatedTo),
@@ -318,7 +320,7 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
         this.record.groupBy = "partNumber";
         this.record.minPareto = 0;
         this.record.showBlank = false;
-
+        this.domain.reportType = 'PDF';
         this.caStatusList = [
             { "value": 'NEW', "text": this.vari[0].NEW_CA_MULTI_SELECT },
             { "value": 'WCA', "text": this.vari[0].WCA_MULTI_SELECT },

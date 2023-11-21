@@ -77,4 +77,8 @@ export class PurchasingDetailCommonController extends BaseComponentController {
         }
         $log.info("canSave: " + this.purchasingDetailService.canSave);
     }
+
+    navigateToListTab() {
+        this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.gridview',{},{ "reload": 'app.suppliermanagement.purchasingdetail.gridview' });
+    }
 }

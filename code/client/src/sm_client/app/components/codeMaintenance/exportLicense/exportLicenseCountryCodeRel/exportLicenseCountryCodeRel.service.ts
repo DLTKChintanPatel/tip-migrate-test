@@ -31,6 +31,7 @@ export class ExportLicenseCountryCodeRelService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'exportLicenseCountryCodeRelGrid1',
                 "alignment":       'center',
                 "dataField":       'countryCode',
                 "allowEditing":    true,
@@ -45,6 +46,7 @@ export class ExportLicenseCountryCodeRelService {
                 "editCellTemplate": "countryCodeEditTemplate"
             },
             {
+				"id":	'exportLicenseCountryCodeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'countryName',
                 "allowEditing": false,
@@ -52,6 +54,7 @@ export class ExportLicenseCountryCodeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'exportLicenseCountryCodeRelGrid3',
                 "alignment":    'center',
                 "dataField":    'revision',
                 "allowEditing": false,
@@ -59,6 +62,7 @@ export class ExportLicenseCountryCodeRelService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'exportLicenseCountryCodeRelGrid4',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "allowEditing": false,
@@ -68,6 +72,7 @@ export class ExportLicenseCountryCodeRelService {
                 // calculateCellValue: data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
+				"id":	'exportLicenseCountryCodeRelGrid5',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,

@@ -15,6 +15,7 @@ import { StateTransitionInfo } from '../../baseComponent.controller';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'specific-calibration',
@@ -102,6 +103,9 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
+        if (isNullOrEmptyZeroAsNotNull(memoText)) {
+            return null;
+        }
         let htmlText = memoText;
         $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );

@@ -50,7 +50,8 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     rptHeaderList: string[];
     gridSettings: any;
     autoAssignDocOwnerChanged: boolean;
-    
+    isUIConfigLabelEditable: boolean;
+
     constructor() {
         super();
         this.clear();
@@ -173,7 +174,9 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
                 "notiTempltReassigned": 'Default DM Notification Template',
                 "requireCompleteCm":    'F',
                 "programValidate":      "O"
-            }
+            },
+            "validateAssignedToDueDateWe": "F",
+            "validateAssignedToDueDateWr": "F"
 
         };
     }

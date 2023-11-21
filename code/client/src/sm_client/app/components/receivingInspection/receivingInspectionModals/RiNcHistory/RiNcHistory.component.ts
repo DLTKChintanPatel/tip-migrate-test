@@ -1,6 +1,7 @@
 // LINT_TAG DB5B0CF564A43CE8FE8F8A8BA5EA091383359118B70918101CA382481ADFB937
 'use strict';
 import $log from 'hlog';
+import Query from "devextreme/data/query"
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,6 +11,7 @@ import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
 
 @Component({
     selector: 'ri-nc-history-modal',
@@ -131,6 +133,32 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
        ($(this.riNcHistoryModal.nativeElement) as any).modal('show');
         if (this.domain.riSetup.dispRiNcBthHst != 'N') {
             this.loadRiNcHistory(true);
+        }
+    }
+
+    navigateToLinkedDocument(rowIndex) {
+        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+        let ncsn = getSnFromNumber(row.ncnumber);
+        if (ncsn) {
+            ($(this.riNcHistoryModal.nativeElement) as any).modal('hide');
+            setTimeout(() => {
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+            }, 0);
+        }
+    }
+
+    getFilteredCaLinkedDocumentData() {
+        let dataGrid = this.ncHistoryListGrid.getGridInstance();
+        if (dataGrid) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
+            let query = Query(this.riNcHistoryListGridData);
+            if (filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
         }
     }
 }

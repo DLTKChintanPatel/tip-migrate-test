@@ -3,25 +3,25 @@
     <div class="row">
         <fieldset class="scheduler-border"> 
             <div class="col-md-4 col-sm-6">
-                <select [(ngModel)]="domain.processChoice" class="form-control" (change)="changeProcessChoice()">
+                <select id='gtProcessListDropdown1' [(ngModel)]="domain.processChoice" class="form-control" (change)="changeProcessChoice()">
                     <option *ngFor="let temp of domain.processChoices" [value]="temp.id">{{temp.name}}</option>
                 </select>
             </div>
             <div class="col-md-4 col-sm-6">
                 <span  *ngIf="domain.processChoice == 'C'">
-                    <select [(ngModel)]="domain.calStatus" class="form-control">
+                    <select id='gtProcessListDropdown2' [(ngModel)]="domain.calStatus" class="form-control">
                         <option *ngFor="let temp of domain.calStatusChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
                 <span *ngIf="domain.processChoice == 'P'">
-                    <select [(ngModel)]="domain.pmStatus" class="form-control">
+                    <select id='gtProcessListDropdown3' [(ngModel)]="domain.pmStatus" class="form-control">
                         <option *ngFor="let temp of domain.pmStatusChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
             </div>
             <div class="col-md-4 col-sm-6">
                 <span *ngIf="domain.processChoice == 'P'">
-                    <select [(ngModel)]="domain.pmTypes" class="form-control" multiple>
+                    <select id='gtProcessListDropdown4' [(ngModel)]="domain.pmTypes" class="form-control" multiple>
                         <option *ngFor="let temp of domain.pmTypeChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
@@ -62,7 +62,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()">
+                <button id='gtProcessListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">
                         {{ vari[0].OK }}
                     </div>

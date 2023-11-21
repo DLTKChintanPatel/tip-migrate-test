@@ -93,7 +93,7 @@ export class DmProcessCommonController extends BaseComponentController {
         this.vari = this.angularDataService.returnLanguage();
 	if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    }
+        }    } 
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
@@ -830,7 +830,7 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    handleValidationErrors(message: string): void {
+    handleValidationErrors(message: string, validationFailed?: boolean): void  {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
@@ -848,6 +848,9 @@ export class DmProcessCommonController extends BaseComponentController {
             let validData = true;
             let str = "";
             let errorMsg = "";
+            if(validationFailed){
+                errorMsg = this.vari[0].DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
+            }
             for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
@@ -857,9 +860,13 @@ export class DmProcessCommonController extends BaseComponentController {
                     } else {
                         label = this.getDisplayLabel(errors[i].fieldName);
                     }
-
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                    if(validationFailed){
+                        errorMsg += this.vari[0][label] + '\n';
+                    }else{
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                    }
+                    
                     this.focusId = errors[i].fieldName;
                     // if (this.focusId == "") {
                     //     this.focusId = errors[i].fieldName;
@@ -1031,9 +1038,6 @@ export class DmProcessCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.domain.screenViewOnly = true;
                     this.screenIsViewOnly = true;
@@ -1106,6 +1110,30 @@ export class DmProcessCommonController extends BaseComponentController {
             siteCode =  this.domain.dmData.suppliers[0].siteCode;
         }
         return getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
+    }
+
+    recordLockCheck(): any {
+        return this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && this.domain.lockedByOther ) {
+                    this.domain.setScreenViewOnly(true);
+                    if (data.lockedBy != this.userData.loginId) {
+                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                    }
+                }
+            }
+        });
+    }
+
+    showMessageBox(msg: string, modalMode: string): Promise<string> {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
     }
 }
 

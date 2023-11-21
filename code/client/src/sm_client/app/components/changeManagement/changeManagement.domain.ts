@@ -76,6 +76,8 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     cmPwadmin: CmPwadmin;
     CHANAGE_MANAGEMENT_ENUMS: any;
     cmTaskPlanGridData: CmTaskPlan[];
+    doNotCheckRecordLockStatus: boolean;
+    
     constructor () {
         super();
         this.userData = {};

@@ -16,31 +16,37 @@ export class RiskAssessmentLevelListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'riskAssessmentLevelListGrid1',
                 "alignment": 'center',
                 "dataField": 'riskAssessmentLevel',
                 "caption":   lang["RISK_ASSESSMENT_LEVEL"]
             },
             {
+				"id":	'riskAssessmentLevelListGrid2',
                 "alignment": 'center',
                 "dataField": 'riskAssessmentDescription',
                 "caption":   lang["DESCRIPTION"]
             },
             {
+				"id":	'riskAssessmentLevelListGrid3',
                 "alignment": 'center',
                 "dataField": 'displayOrder',
                 "caption":   lang["DISPLAY_ORDER"]
             },
             {
+				"id":	'riskAssessmentLevelListGrid4',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
             },
             {
+				"id":	'riskAssessmentLevelListGrid5',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang["REVISED_BY"]
             },
             {
+				"id":	'riskAssessmentLevelListGrid6',
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',

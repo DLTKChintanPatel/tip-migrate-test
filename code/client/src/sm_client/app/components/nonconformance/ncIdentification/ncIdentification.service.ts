@@ -43,6 +43,11 @@ import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineLi
 import { NonconformanceLinkedCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceLinkedCreateRequestDTO.model";
 import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
 import { Observable } from 'rxjs';
+import { FracasIdentifierListResponseDTO } from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListResponseDTO.model";
+import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model";
+import { LocationWorkCenterRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -111,7 +116,7 @@ export class NcIdentificationService {
         return this.angularDataService.getSupplierList(params).pipe(map(result => result.body));
     }
 
-    validateSupplier(params: SupplierNameRequestDTO) {
+    validateSupplier(params: SupplierNameRequestDTO): Observable<SupplierNameResponseDTO> {
         return this.angularDataService.getSupplierName(params).pipe(map(result => result.body));
     }
 
@@ -179,7 +184,7 @@ export class NcIdentificationService {
         return this.angularDataService.getGTMasterRecord(request).pipe(map(result => result.body));
     }
 
-    getFracasIdentifierList(request: BaseRequestDTO) {
+    getFracasIdentifierList(request: BaseRequestDTO): Observable<FracasIdentifierListResponseDTO> {
         return this.angularDataService.getFracasIdentifierList(request).pipe(map(result => result.body));
     }
 
@@ -213,6 +218,14 @@ export class NcIdentificationService {
 
     nonconformanceCreateFromLinked(request: NonconformanceLinkedCreateRequestDTO): Observable<NonconformanceDTO> {
         return this.angularDataService.nonconformanceCreateFromLinked(request).pipe(map(result => result.body));
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO): Observable<LocationFactoryRelListResponseDTO> {
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
+    }
+
+    getLocationWorkCenterRelList(params: LocationCodeListRequestDTO): Observable<LocationWorkCenterRelListResponseDTO> {
+        return this.angularDataService.getLocationWorkCenterRelList(params).pipe(map(response => response.body));
     }
 
     getAssociatedReceiversGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -265,13 +278,15 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
-                "dataType":  'date',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_RECEIVED"],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "dataType":  'date',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_INSPECTED"],
             },
             {
@@ -283,7 +298,8 @@ export class NcIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  'date',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_COMPLETED"],
             },
             {
@@ -410,7 +426,8 @@ export class NcIdentificationService {
                 "alignment":    'center',
                 "dataField":    'adddate',
                 "caption":      lang["ADDDATE"],
-                "dataType":     'date',
+                "dataType":     "datetime",
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "width":        '100',
                 "allowEditing": false
             },
@@ -418,7 +435,8 @@ export class NcIdentificationService {
                 "alignment":    'center',
                 "dataField":    'jobdate',
                 "caption":      lang["JOBDATE"],
-                "dataType":     'date',
+                "dataType":     "datetime",
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "width":        '100',
                 "allowEditing": false
             },
@@ -426,7 +444,8 @@ export class NcIdentificationService {
                 "alignment":    'center',
                 "dataField":    'schCompleteDate',
                 "caption":      lang["SCH_COMPLETE_DATE"],
-                "dataType":     'date',
+                "dataType":     "datetime",
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "width":        '100',
                 "allowEditing": false
             },

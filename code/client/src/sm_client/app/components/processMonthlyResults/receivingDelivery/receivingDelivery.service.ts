@@ -17,6 +17,7 @@ export class ReceivingDeliveryService {
     getEarlyLateGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'receivingDeliveryGrid1',
                 allowEditing:   false,
                 cssClass:       'readonly',
                 alignment:      'center',
@@ -38,6 +39,7 @@ export class ReceivingDeliveryService {
     getReceivingDeliveryGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'receivingDeliveryGrid2',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -51,6 +53,7 @@ export class ReceivingDeliveryService {
                 caption: lang['SITE_CODE']
             },
             {
+				"id":	'receivingDeliveryGrid3',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -58,6 +61,7 @@ export class ReceivingDeliveryService {
                 caption: lang['RECEIVER_NUMBER']
             },
             {
+				"id":	'receivingDeliveryGrid4',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',

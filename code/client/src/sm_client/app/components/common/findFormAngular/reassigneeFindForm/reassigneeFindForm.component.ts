@@ -347,9 +347,8 @@ export class ReassigneeFindFormComponent implements OnInit {
         } else if (this.fromModuleScreen.startsWith("QB-") || this.fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
             if (this.parentScope.approvalGroupFindFormGridClickCancel) {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
-            } else if(this.fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP"){
-                this.PersonApprovalFindFormComponent.hideFindForm();
             } 
+            this.PersonApprovalFindFormComponent.hideFindForm();
         } else {
             this.assigneeModelClickCancel();
         }
@@ -887,13 +886,18 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
     }
 
-    insertContactToDefaultContactList(assigneeRowData) {
+    insertContactToDefaultContactList(assigneeRowData: AssigneeRecordDataDTO): void {
         let contact = {
             "id": this.newWhoResp,
             "name": this.newWhoResp,
             "firstName": assigneeRowData.firstName,
             "lastName": assigneeRowData.lastName
         }
+
+        if(!this.defaultContacts){
+            this.defaultContacts = [];
+        }
+
         this.defaultContacts.push(contact);
     }
 
@@ -1097,6 +1101,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 break;
         }
         this.styleCommentSection();
+        this.assigneeModelClickCancel();
     }
 
     styleCommentSection(): void {

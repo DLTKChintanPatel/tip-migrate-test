@@ -43,17 +43,20 @@ export class DeviceApprovalService {
     getDeviceApprHistGridColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'deviceApprovalGrid1',
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType" : 'date',
                 "caption":   lang['DATE_MODIFIED']
             },
             {
+				"id":	'deviceApprovalGrid2',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang['REVISED_BY']
             },
             {
+				"id":	'deviceApprovalGrid3',
                 "alignment": 'center',
                 "dataField": 'isConfigComplete',
                 "caption":   lang['CONFIGURATION_COMPLETE'],

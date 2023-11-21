@@ -36,23 +36,27 @@ export class NcActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'afterResp',
-                "caption":   lang["AFTER_RESP"]
+                "caption":   lang["AFTER_RESP"],
+                "cellTemplate": "afterRespDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterDept',
-                "caption":   lang["AFTER_DEPT"]
+                "caption":   lang["AFTER_DEPT"],
+                "cellTemplate": "afterDeptDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
                 "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_OF_ACTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevActionDate',
                 "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_OF_PREVIOUS_ACTION"]
             },
             {

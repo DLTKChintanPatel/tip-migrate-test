@@ -82,6 +82,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	nextOrder: number;
 	ApprPassword: string;
 	thisContext: any;
+    splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, 
@@ -102,6 +103,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.isStatusViewOnly = true;
+        });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
@@ -166,6 +171,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 					} else if (data.isLocked && this.domain.lockedByOther) {
 						this.setIsStatusViewOnly(false);
 						if (data.lockedBy != this.userData.loginId) {
+                            this.isStatusViewOnly = true;
 							let warningMessage = generateRecordLockInfoMessage(this.vari, data);
 							this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						}
@@ -596,11 +602,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     loginIdModalClickOk(): void {
+        hideModal('#loginIdModal');
 		if (!isNullOrEmpty(this.approveStatus)) {
 			this.forceLoginIdModalClickOk();
 		} else {
 			this.ncRecord.ncWhoResp = this.assignToTemp;
-			hideModal('#loginIdModal');
 			if (this.doProcessToNextStatus) {
 				this.processToNextStatus();
 			} else {
@@ -612,12 +618,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.approveStatus = "";
     }
 
-    processToNextStatus(): void {
+    processToNextStatus(userAcceptedAllWarnings?: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "ncWhoResp":    this.ncRecord.ncWhoResp
+            "ncsn":                    this.ncRecord.ncsn,
+            "businessUnit":            this.userData.businessUnit,
+            "loginId":                 this.userData.loginId,
+            "ncWhoResp":               this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
         this.ncApprovalsService.processToNextNcStatus(params)
             .subscribe(data =>{
@@ -630,6 +637,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.warningMessage = data.message;
 						this.showNcApprovalsWarning();
+                    } else if (data.message && data.messageType == "WARNING") {
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
                     } else {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
 						this.showNcApprovalsWarning();
@@ -1017,13 +1027,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
                                     window.localStorage.setItem('approvalStatus', 'REJ');
                                     window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
+                                    window.localStorage.setItem('asmntOrder', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
                                     window.localStorage.setItem('revision', this.selectedRowData.revision);
                                     window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
                                     window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
                                     window.localStorage.setItem('userChanged', "true");
                                     window.localStorage.setItem('moduleName', 'NC');
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
+                                    window.localStorage.setItem('ncsn', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
@@ -1317,4 +1327,26 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				}
 			});
 	}
+
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.processToNextStatus(true);
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
 }

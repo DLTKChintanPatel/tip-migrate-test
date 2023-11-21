@@ -88,6 +88,11 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             "display": 'ACTIVE',
             "val":     true
         };
+        this.addCol.scheduledAssetsOnly = {
+            "display": this.showChildBUCheckBox(),
+            "label": 'INCLUDE_CHILD_BU',
+            "val":     false
+        };
         // query builder component initialization
         this.queryArg = {
             "queryType":    'SM',
@@ -290,6 +295,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }
         if ( query ) {
             query.rStatus = this.addCol.active.val ? 'A' : 'I';
+            query.queryLbu = this.addCol.scheduledAssetsOnly.val;
             this.domain.setQuery(query);
             var self = this;
             this.supplierMasterService.getSupplierListData(query)

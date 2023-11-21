@@ -363,6 +363,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                 }
             } else {
                 this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
+                this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
                 this.saveCustomElementsData(this.domain.getCmRecord())
@@ -516,7 +517,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.cmTypeDomain.isScreenReadOnly;
                     }
                 });
         }

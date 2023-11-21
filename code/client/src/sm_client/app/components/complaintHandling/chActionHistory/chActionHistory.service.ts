@@ -26,30 +26,37 @@ export class ChActionHistoryService {
     getActionHistoryGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'chActionHistoryGrid1',
                 "alignment": 'center',
                 "dataField": 'beforeStat',
                 "dataType":  'string',
                 "caption":   lang['STATUS_BEFORE']
             },
             {
+				"id":	'chActionHistoryGrid2',
                 "alignment": 'center',
                 "dataField": 'afterStat',
                 "dataType":  'string',
                 "caption":   lang['STATUS_AFTER']
             },
             {
+				"id":	'chActionHistoryGrid3',
                 "alignment": 'center',
                 "dataField": 'afterResp',
                 "dataType":  'string',
-                "caption":   lang['AFTER_RESP']
+                "caption":   lang['AFTER_RESP'],
+                "cellTemplate": "afterRespDrillDown"
             },
             {
+				"id":	'chActionHistoryGrid4',
                 "alignment": 'center',
                 "dataField": 'afterDept',
                 "dataType":  'string',
-                "caption":   lang['AFTER_DEPT']
+                "caption":   lang['AFTER_DEPT'],
+                "cellTemplate": "afterDeptDrillDown"
             },
             {
+				"id":	'chActionHistoryGrid5',
                 "alignment":          'center',
                 "dataField":          'actionDate',
                 "dataType":           'string',

@@ -13,7 +13,7 @@
             </optgroup>
         </ng-container>
         <ng-template #optionTemplate>
-            <option *ngFor="let temp of dropDownSelectionOptions" [value]="temp.id">
+            <option *ngFor="let temp of dropDownSelectionOptions" [value]="temp.id" [hidden]="temp.isItemDeleted">
                 {{temp.name}}
             </option>
         </ng-template>

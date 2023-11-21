@@ -47,6 +47,8 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
+
+        //super.recordLockCheck();
 		
 	}
 

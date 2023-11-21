@@ -37,6 +37,8 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { WarehouseFindFormComponent } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 
 @Component({
     selector: 'gt-master-identification',
@@ -123,6 +125,11 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
+    }
+
+    warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
+    @ViewChild(WarehouseFindFormComponent) set warehouseFindFormInit(element: WarehouseFindFormComponent) {
+        this.warehouseFindForm.componentSetter(element);
     }
 
     constructor(private gtMasterIdentificationService: GtMasterIdentificationService, 
@@ -790,10 +797,11 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
         this.setElementState("fedSupplyClass", "F", gtType.fedSupplyClassValidate, "F");
         this.setElementState("manufacturer", "F", gtType.manufacturerValidate, "F");
-        this.setElementState("toolClass", "F", gtType.toolClassValidate, "F");
+        this.setElementState("toolClass", "F", gtType.toolClassValidate, gtType.requireToolClass);
         this.setElementState("poNumber", "F", gtType.poValidate, "F");
         this.setElementState("lineNumber", "F", gtType.poValidate, "F");
         this.setElementState("partNumber", "F", gtType.pnValidate, "F");
+        this.setElementState("warehouse", gtType.lockWarehouse, gtType.warehouseValidate, "F");
 
         this.setElementState("owningDepartment", isContractFieldsReadonly, "O", "F");
         this.setElementState("contractAuthDoc", isContractFieldsReadonly, "O", "F");
@@ -825,7 +833,10 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.gtTypeDomain.gtType.fedSupplyClassValidate = this.lookUpUIElementById.get("fedSupplyClass").validationType;
             this.gtTypeDomain.gtType.manufacturerValidate = this.lookUpUIElementById.get("manufacturer").validationType;
             this.gtTypeDomain.gtType.toolClassValidate = this.lookUpUIElementById.get("toolClass").validationType;
+            this.gtTypeDomain.gtType.requireToolClass = this.lookUpUIElementById.get("toolClass").forceRequired ? "T" : "F";
             this.gtTypeDomain.gtType.poValidate = this.lookUpUIElementById.get("poNumber").validationType;
+            this.gtTypeDomain.gtType.warehouseValidate = this.lookUpUIElementById.get("warehouse").validationType;
+            this.gtTypeDomain.gtType.lockWarehouse = this.lookUpUIElementById.get("warehouse").isLocked ? "T" : "F";
 
             this.gtTypeDomain.setRecordEdited();
         }
@@ -1732,6 +1743,25 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "STORAGE_TYPE"
             },
+            {
+                "id":                      "warehouse",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "WAREHOUSE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSource":              this.domain.gtMaster,
+                "bindValue":               "warehouse",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openWarehouseFindForm.bind(this),
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "maxlength":               8,
+                "helpdoc_key":             "WAREHOUSE"
+            },
         ];
 
         this.poDetailView = [
@@ -2106,7 +2136,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.gtTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.gtTypeDomain.screenIsViewOnly;
                     }
                 });
         }
@@ -2126,23 +2156,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.domain.gtMaster = {};
             this.domain.gtMaster.siteCodeList = [];
             this.domain.gtMaster.businessUnit = this.userData.businessUnit;
-            if (this.domain.gtMaster && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T") {
-                this.isToolNumDisabled = true;
-                if (this.gtType.toolNumPrefix) {
-                    this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
-                } else {
-                    this.domain.gtMaster.toolNum = '';
-                }
-                this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
-            } else if (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "F") {
-                this.isToolNumDisabled = false;
-                if (this.gtType.toolNumPrefix) {
-                    this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
-                } else {
-                    this.domain.gtMaster.toolNum = '';
-                }
-                this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
-            }
+            this.domain.gtMaster.toolNum = this.getDefaultToolNum();
+            this.isToolNumDisabled = !this.isToolNumEditable();
             this.domain.headerToolNum = this.domain.gtMaster?.toolNum;
             this.domain.gtMaster.gtype = this.userData.gtData.gtype;
             this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
@@ -2398,6 +2413,19 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     skillLevelFindFormGridClickOK(rows: SkillLevelFindFormEvent) {
         if (lodash.size(rows)) {
             this.domain.gtMaster.skillLevel = rows[0].skillLevel;
+            this.dataModified();
+        }
+    }
+
+    openWarehouseFindForm() {
+        this.warehouseFindForm.loadComponent().then(component => {
+            component.showFindForm()
+        });
+    }
+
+    warehouseFindFormGridClickOK(rows: GWarehouse[]) {
+        if (lodash.size(rows)) {
+            this.domain.gtMaster.warehouse = rows[0].warehouse;
             this.dataModified();
         }
     }

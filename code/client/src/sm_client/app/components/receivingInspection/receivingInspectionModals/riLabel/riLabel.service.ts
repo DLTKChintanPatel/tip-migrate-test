@@ -25,11 +25,13 @@ export class RiLabelService {
     getSeiralListColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'riLabelGrid1',
                 "alignment": 'center',
                 "dataField": 'serialNumber',
                 "caption":   lang['SERIAL_NUMBER']
             },
             {
+				"id":	'riLabelGrid2',
                 "alignment": 'center',
                 "dataField": 'dispCode',
                 "caption":   lang['DISPOSITION_CODE']

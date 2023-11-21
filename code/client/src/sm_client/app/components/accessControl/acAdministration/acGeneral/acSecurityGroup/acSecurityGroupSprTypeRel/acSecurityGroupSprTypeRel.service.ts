@@ -17,6 +17,7 @@ export class AcSecurityGroupSprTypeRelService {
     getListGridColumns ( lang : Map<string, string>, userData) {
         let columns: Array<TipGridColumn>  =  [
             {
+				"id":	'acSecurityGroupSprTypeRelGrid1',
                 "alignment":    'center',
                 "dataField":    'sprType',
                 "caption":      lang["SPR_TYPE"],
@@ -24,6 +25,7 @@ export class AcSecurityGroupSprTypeRelService {
                 "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
             },
             {
+				"id":	'acSecurityGroupSprTypeRelGrid2',
                 "alignment":    'center',
                 "dataField":    'sprTypeDesc' ? 'sprTypeDesc' : '',
                 "caption":      lang["DESCRIPTION"],
@@ -31,6 +33,7 @@ export class AcSecurityGroupSprTypeRelService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'acSecurityGroupSprTypeRelGrid3',
                 "alignment":    'center',
                 "dataField":    'allowCreate',
                 "caption":      lang["ALLOW_ABILITY_TO_CREATE"],

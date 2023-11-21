@@ -8,7 +8,7 @@
                     <label>{{vari[0].LOGIN_ID}}</label>
                 </div>
                 <div class="col-md-4">
-                    <input type="text" class="form-control" readonly
+                    <input id='loginId1' type="text" class="form-control" readonly
                     [ngModel]="domain.isCreatingNew ? domain.currentSelectedLoginIdDetail.loginid : domain.currentSelectedLoginIdRecord.loginid" name="none"
                     autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:0')">
                 </div>
@@ -28,15 +28,15 @@
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  (click)="lastRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [hidden]="domain.showingInactiveRecords" (click)="createNewLoginId()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew || domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [hidden]="domain.showingInactiveRecords" (click)="deleteData()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew  || isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [hidden]="domain.showingInactiveRecords" (click)="saveData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [hidden]="domain.showingInactiveRecords" (click)="cancelData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(domain.isEditMode || domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-md btn-primary" (click)="reactivateLoginId()" [disabled]="isDisableDeleteReactive()" [hidden]="!domain.showingInactiveRecords || userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{vari[0].REACTIVATE}}</button>
+                <button id='loginIdButton1' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='loginIdButton2' class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='loginIdButton3' class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='loginIdButton4' class="btn" title="End"  (click)="lastRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='loginIdButton5' class="btn" title="New" [hidden]="domain.showingInactiveRecords" (click)="createNewLoginId()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew || domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='loginIdButton6' class="btn" title="Delete" [hidden]="domain.showingInactiveRecords" (click)="deleteData()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew  || isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='loginIdButton7' class="btn" title="Save" [hidden]="domain.showingInactiveRecords" (click)="saveData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='loginIdButton8' class="btn" title="Cancel" [hidden]="domain.showingInactiveRecords" (click)="cancelData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(domain.isEditMode || domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='loginIdButton9' class="btn btn-md btn-primary" (click)="reactivateLoginId()" [disabled]="isDisableDeleteReactive()" [hidden]="!domain.showingInactiveRecords || userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{vari[0].REACTIVATE}}</button>
             </div>
         </div>
     </div>
@@ -174,10 +174,10 @@
                         </div>
                     </div>
                     <div style="margin-top:10px" align="center">
-                        <button class="btn btn-primary" type="button" (click)="changePassword()" attr.title="{{vari[0].SUBMIT}}">
+                        <button id='loginIdButton10' class="btn btn-primary" type="button" (click)="changePassword()" attr.title="{{vari[0].SUBMIT}}">
                             <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                         </button>
-                        <button class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                        <button id='loginIdButton11' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
                             <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                         </button>
                     </div>
@@ -196,7 +196,7 @@
                 <br />
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='loginIdButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
                     <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
@@ -213,7 +213,7 @@
                 <br /> {{error}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='loginIdButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
@@ -229,7 +229,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='loginIdButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -451,6 +451,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.showWarningMessage(message);
                 } else {
                     this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                    this.domain.doNotCheckRecordLockStatus = true;
                     this.domain.dispatchEvent( "CM_RECORD_CHANGED" );
                     this.navigateToTabBasedOnStatus();
                 }
@@ -471,6 +472,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             this.domain.setIsCmUpdating(false);
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+                this.domain.setIsCmCreating(false);
+                this.domain.setIsCmUpdating(false);
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
                 this.uiRouter.stateService.go('app.changemanagement.cmlist');
@@ -616,7 +619,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.reassignFindFormSettings = {
                         fromModule: "CM",
                         parentType: cmType,
-                        showCCLoginFld: false
+                        showCCLoginFld: true
                     }
 
                     this.reassignFindForm.loadComponent()
@@ -672,6 +675,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                             this.domain.setSelectedListRow(data.cmData.cmRecord);
                             this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
                             this.domain.setHeaderInfo(data.cmData.cmRecord);
+                            this.domain.doNotCheckRecordLockStatus = true;
                             this.domain.dispatchEvent("CM_RECORD_CHANGED");
                         }
                         this.cancelReassignModal();
@@ -858,6 +862,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                this.domain.doNotCheckRecordLockStatus = true;
                 this.domain.dispatchEvent('CM_RECORD_CHANGED');
             }
         });

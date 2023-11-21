@@ -229,7 +229,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	initAttachmentBars(): void {
 		this.commentsAttachSettings = {
 			"isViewOnly": true,
-			"moduleType": "NC",
+			"moduleType": "CA",
 			"canInsertAttachment": false,
 			"maxAttachmentSize": 0,
 			"allowProprietary": false,
@@ -241,7 +241,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 		this.updateCommentsAttachSettings = {
 			"isViewOnly": false,
-			"moduleType": "NC",
+			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
 			"allowProprietary": false,
@@ -508,6 +508,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			} else {
 				this.caData.caResults = data.caRecord;
 				this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
 				this.domain.setSelectedListRow(this.caData.caResults);
 				if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsFollowup336) || this.userData.menuAccessMap.CAtsFollowup336 == 'N') {
 					this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });

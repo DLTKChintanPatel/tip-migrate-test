@@ -61,6 +61,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     htmlEditor: any;
     messageDialogBoxService: MessageDialogBoxService;
     specificInstructionRecord: any = {};
+    firstLoad: boolean = true;
     originalSpecificInstruction: any;
     dateModified: any;
     isSpecificInstructionCommentUpdated: boolean;
@@ -153,46 +154,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.renderer = renderer;
         this.visibleAttachmentSettings = {};
         this.specificInstructionAttachmentSettings = {};
-        this.summernoteOptions = 
-            {
-                'fontNames': [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ],
-                'toolbar':   [
-                    [ 'headline', [ 'style' ] ],
-                    [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
-                    [ 'fontface', [ 'fontname' ] ],
-                    [ 'textsize', [ 'fontsize' ] ],
-                    [ 'color', [ 'color' ] ],
-                    [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
-                    [ 'height', [ 'height' ] ],
-                    //[ 'table', [ 'table' ] ],
-                    [ 'insert', [ 'link', 'picture', 'video', 'hr' ] ],
-                    [ 'view', [ 'fullscreen' ] ]
-                ],
-                'callbacks': {
-                    "onChange": function(contents, $editable) {
-                        if (self.domain.isDataModified == false) {
-                            self.updateSpecificInstructionText();
-                        }
-                        if (contents.includes('font-family')) {
-                            let allSpans = $editable[0].querySelectorAll('span');
-                            allSpans.forEach(span => {
-                                let font = span.style.fontFamily;
-                                font = font ? font.replace("\"", "").replace("'", "") : null;
-                                if (font && !self.summerNoteFonts.includes(font)) {
-                                    span.style.fontFamily = "Open Sans";
-                                }
-                            });
-                        }
-                    },
-                },
-                'popover': {
-                    "image": [],
-                    "link":  [],
-                    "air":   []
-                },
-                'disableDragAndDrop': true,
-                'height': 450
-            };
 
         this.getSnSetUp ();
        
@@ -205,6 +166,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana"];
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
+        this.summernoteOptions = this.getSummerNoteConfig();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
 
         if (this.displaySpecInstHeader == null) {
@@ -319,7 +281,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             this.initializeVariables();
         }
-        // $('#summernote').summernote(this.summernoteOptions );
     }
 
     ngAfterViewChecked(): void {
@@ -347,14 +308,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 [ 'view', [ 'fullscreen' ] ]
             ],
             'callbacks': {
-                // "onKeyup": function(e) {
-                //     console.log('Key is released:', e.keyCode);
-                // },
                 "onChange": function(contents, $editable) {
-                    if (self.domain.isDataModified == false) {
+                    if (self.domain.isDataModified == false && !self.firstLoad) {
                         self.updateSpecificInstructionText();
-                        //$('#summernote').summernote('insertText', '');
                     }
+                    self.firstLoad = false;
                     if (contents.includes('font-family')) {
                         let allSpans = $editable[0].querySelectorAll('span');
                         allSpans.forEach(span => {
@@ -444,7 +402,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.currentSelectedSpecificInstructionRecord = lodash.cloneDeep(this.originalSpecificInstruction);
                 this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-                this.loadSpecificInstrucion();
+                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord)).then(() => this.domain.dataModified());
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
                 this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
                 this.specificInstructionRecord.workOrder = this.domain.snSetupObj.substWorkOrder;
@@ -876,6 +834,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "invalidFileMessage":     this.getVariMessage("ONLY_FILES_WITH_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_WMF_TIFF_ALLOWED"),
             "insertFileOnly":         true
         };
         this.specificInstructionAttachmentSettings = {
@@ -936,28 +895,29 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.updateRecordChangedField();
     }
 
-    loadSpecificInstrucion () {
+    loadSpecificInstrucion(instruction?: any): Promise<void> {
         this.specificInstructionRecord.specificInstruction = "";
-        if ( this.specificInstructionRecord ) {
-            let self = this;
+        instruction = instruction ? instruction : this.specificInstructionRecord; 
+        if (instruction) {
             let specificInstrucionRequestDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
-                "mtsn":         this.specificInstructionRecord.specInstMtsn,
-                "businessUnit": this.specificInstructionRecord.businessUnit
+                "mtsn":         instruction.specInstMtsn,
+                "businessUnit": instruction.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
-                this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
-                    .subscribe( data => {
-                        self.isSpecificInstructionCommentUpdated = false;
+                return firstValueFrom(this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto ))
+                    .then( data => {
+                        this.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
-                        self.specificInstructionRecord.specificInstruction = lodash.cloneDeep(data.memoHtml);
-                        self.loadElements();
-                        self.domain.cancelDataModified(self);
+                        this.firstLoad = true;
+                        this.specificInstructionRecord.specificInstruction = lodash.cloneDeep(data.memoHtml);
+                        this.domain.cancelDataModified(this);
+                        return this.loadElements(instruction);
                     } );
             } else {
-                self.specificInstructionRecord.specificInstruction = '';
-                self.domain.cancelDataModified(self);
+                this.specificInstructionRecord.specificInstruction = '';
+                this.domain.cancelDataModified(this);
             }
             
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
@@ -1051,6 +1011,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
+                        this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
                     }
                 } );
@@ -1267,19 +1228,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return operationTimeLapseDataList;
     }
 
-    loadElements () {
+    loadElements(instruction?: any): Promise<void> {
+        instruction = instruction ? instruction : this.specificInstructionRecord;
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
         this.customDataCaptureView = [];
         let params = {
-            "moduleFk":   this.specificInstructionRecord.snSpecInstructionsPk,
-            "moduleRev":  this.specificInstructionRecord.specInstRev,
+            "moduleFk":   instruction.snSpecInstructionsPk,
+            "moduleRev":  instruction.specInstRev,
             "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            this.specificInstructionDetailsService.getAllCustomElements(params).subscribe(data => {
+            return firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params)).then(data => {
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
@@ -1389,7 +1351,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             } else {
                 customElements = this.customDataCaptureView.filter(element => element.elementId == fillElementId);
             }
+
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
+            // When the component loads for the first time, the elementRef property doesn't contain the reference to the summerNote element.
+            // In these types of cases we would use the jQuery and directly access the 'note-editable' class of the summerNote Element.
+            if(!parentSummernoteEditorElement) {
+                parentSummernoteEditorElement = $('.note-editable')[0];
+            }
             addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, fillElementId, true, this.angularDataService, this.renderer, this, "specificInstructions");
             //  html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
             //  if (isNaN(fillElementId)) {
@@ -1616,6 +1584,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         if (newElementToAdd.elementType === 'timeLapseEvent') {
             this.prepareTimeLapseEvent(newElementToAdd, true);
+            // For other data segments, this flag is turned on from creatHtml function
+            this.isSpecificInstructionCommentUpdated = true;    
         } else {
             this.prepareElementToDisplay(newElementToAdd);
             self.createHtml(newElementToAdd);
@@ -1699,7 +1669,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
             let parentSummernoteEditorElement = getSummernoteEditorHtmlElement(this.elementRef);
             addSingleCustomElementToEditor(parentSummernoteEditorElement, customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions");
-            
+            this.isSpecificInstructionCommentUpdated = true;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal("#specificInstructionDetailsWarningModal");
@@ -2265,8 +2235,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "dataField":    'assetValue',
                 "allowEditing": !this.domain.screenIsViewOnly,
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
-                "cellTemplate": function(){
-                        if (!this.screenIsViewOnly) {
+                "cellTemplate": () => {
+                        if (!this.domain.screenIsViewOnly) {
                             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                                 return 'assetNumberViewTemplate';
                             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
@@ -2274,8 +2244,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             }
                         }
                     },
-                    "editCellTemplate": function() {
-                        if (!this.screenIsViewOnly) {
+                    "editCellTemplate": () => {
+                        if (!this.domain.screenIsViewOnly) {
                             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                               return 'assetNumberEditTemplate';    
                             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
@@ -2456,9 +2426,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     setFocusAtCursorPosition() {
-        $('#summernote').summernote('editor.saveRange');
-        $('#summernote').summernote('editor.restoreRange');
-        $('#summernote').summernote('editor.focus');
+        // $('#summernote').summernote('editor.saveRange');
+        // $('#summernote').summernote('editor.restoreRange');
+        // $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {

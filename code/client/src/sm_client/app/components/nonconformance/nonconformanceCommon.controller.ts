@@ -77,14 +77,14 @@ export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     causeCodeList?: GCauseCodes[];
-    ncPreDispCodes?: GDispCodes[];
-    dispositions?: GDispCodes[];
-    ncCauseCodes?: GCauseCodes[];
-    correctCodeList?:  GCaCode[];
-    ncDefectCodes?:  GDefectCodes[];
-    ncDefectLocations?:  string[];
-    ncProcessCodes?:  GProcessCodes[];
-    subtierSupplierList?: string[];
+    ncPreDispCodes?: GDispCodesExtended[];
+    dispositions?: GDispCodesExtended[];
+    ncCauseCodes?: GCauseCodesExtended[];
+    correctCodeList?:  GCaCodeExtended[];
+    ncDefectCodes?:  GDefectCodesExtended[];
+    ncDefectLocations?:  ExtendedStringCodes[];
+    ncProcessCodes?:  GProcessCodesExtended[];
+    subtierSupplierList?: ExtendedStringCodes[];
     serials?: string[];
     complainCode?: string;
     causeCodeDescription?: string;
@@ -100,6 +100,32 @@ export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     responsibleUser?: string;
 };
 
+export type GDispCodesExtended = GDispCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GCauseCodesExtended = GCauseCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GProcessCodesExtended = GProcessCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GDefectCodesExtended = GDefectCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GCaCodeExtended = GCaCode & {
+    isItemDeleted?: boolean;
+}
+
+export type ExtendedStringCodes = {
+    name?: string;
+    id?: string;
+    isItemDeleted?: boolean;
+}
+
 export interface NcTaskPlanExtended extends NcTaskPlanDTO {
     inspectCompleteBool?: boolean;
     taskCompleteBool?: boolean;
@@ -113,7 +139,7 @@ export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
     supplierList?: string[];
     docPriorityList?: string[];
-    fracasIdentifierList?: string[];
+    fracasIdentifierList?: ExtendedStringCodes[];
     partCriticalityList?: {id?:string; name?:string}[];
     modLinkTransactSn?: number;
     lotCode?: string;
@@ -130,7 +156,7 @@ export interface ExtendedNonconform extends Nonconform {
     siteCodeList?: string[];
     supplierList?: string[];
     docPriorityList?: string[];
-    fracasIdentifierList?: string[];
+    fracasIdentifierList?: ExtendedStringCodes[];
     partCriticalityList?: {id?:string; name?:string}[];
     modLinkTransactSn?: number;
     lotCode?: string;
@@ -202,6 +228,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    
    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -230,15 +257,15 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.isDoneButtonClicked = false;
     }
 
-    getPwAdmin(): void {
+    getPwAdmin(): Promise<boolean> {
         if (this.objectIsEmpty(this.domain.getPwAdmin())) {
             let params: pwAdminRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.nonconformanceService.getNcPwAdmin(params)
-                .subscribe(data => {
+            return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
+                .then(data => {
                     $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -246,6 +273,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         this.domain.setPwAdmin(data.ncPwAdmin);
                         this.getCAPwAdmin();
                     }
+                    return true;
                 });
         }
     }
@@ -485,7 +513,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "moduleCode":   "NC"
             };
 
-            this.nonconformanceService.unlockNc(params, cleanup);
+            this.nonconformanceService.unlockNc(params, cleanup).subscribe();
             this.domain.lockedNcsn = 0;
         }
     }
@@ -530,9 +558,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         });
     }
     
-    onNotificationArrived(data, setScreenViewOnlyMethod: Function) {
+    onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            setScreenViewOnlyMethod(true);
+            this.setScreenReadOnly();
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -542,11 +570,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
-                    setScreenViewOnlyMethod(true);
+                    this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -721,6 +746,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                 lodash.merge(selectedListRowItem, row);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
+              //1965958/ 230426-000638 - handle case where user open NC using link in email. 
+              if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.transfer")) {
+                this.domain.setSelectedListRow(row);
+            }
         }
     }
 
@@ -731,6 +760,8 @@ export class NonconformanceCommonController extends BaseComponentController {
         row.ncNumber = ncRecord.ncnumber;
         row.ncPartNumber = ncRecord.ncPn;
         row.isNcViewOnly = false;
+        row.appliesToMassProcess = lodash.get(this, "domain.ncData.ncTypeObject.appliesToMassProcess");
+        row.appliesToMassReverse = lodash.get(this, "domain.ncData.ncTypeObject.appliesToMassReverse");
         return row;
     }
 
@@ -1925,7 +1956,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     reassignNc(event: ReassignFindFormReassignEvent): void {
         this.reassignFindForm.unloadComponent();
-        if (!isNullOrEmpty(this.ncRecord.ncsn)) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        if (!isNullOrEmpty( this.ncRecord.ncsn)) {
             let validationParams = {
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    event.newWhoResp,
@@ -2004,5 +2036,13 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
         return true;
+    }
+
+    setScreenReadOnly() {
+        this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
+
+    showMessageBox(msg: string, modalMode: string): Promise<string> {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
     }
 }

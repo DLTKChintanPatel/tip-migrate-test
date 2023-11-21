@@ -5,7 +5,7 @@ import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
@@ -150,6 +150,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     externalScope: CharManagementFormView;
     expanded: boolean;
     isRequired: boolean;
+    dataLoading: boolean;
     @Output() onContentReady = new EventEmitter();
     constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
@@ -287,10 +288,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     getAttachmentSettings() {
         this.visibleAttachmentSettings = {
-            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || 
+                                    (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
             moduleType:             "RI",
-            canInsertAttachment:    false,
+            canInsertAttachment:    true,
             maxAttachmentSize:      0,
             allowProprietary:       false,
             canShowProprietary:     false,
@@ -302,28 +304,33 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             insertFileOnly:         true,
         };
         this.instructionAttachSettings = {
-            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
-            moduleType:             "RI",
-            canInsertAttachment:    false,
-            maxAttachmentSize:      0,
-            allowProprietary:       false,
-            canShowProprietary:     false,
-            businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
-            attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrp', 0),
-            viewingDoc:             false
-        };
-        this.dmTemplateAttachSettings = {
-            isViewOnly:             this.readOnly || (!this.domain.newRecord && (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || 
-                                    this.domain.record.businessUnit != this.userData.businessUnit || this.domain.record.rstatus != 'A')),
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || 
+                                    (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
             moduleType:             "RI",
             canInsertAttachment:    true,
             maxAttachmentSize:      0,
             allowProprietary:       false,
             canShowProprietary:     false,
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
+            attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrp', 0),
+            viewingDoc:             false,
+            excludeDocRev:          true,
+        };
+        this.dmTemplateAttachSettings = {
+            isViewOnly:             this.readOnly || (!this.domain.newRecord && (isObjectNullOrEmpty(this.domain.currentSelectedRecord) || 
+                                    this.domain.record.businessUnit != this.userData.businessUnit || 
+                                    (!isNullOrUndefined(this.domain.record.rstatus) && this.domain.record.rstatus != 'A'))),
+            moduleType:             "RI",
+            canInsertAttachment:    false,
+            maxAttachmentSize:      0,
+            allowProprietary:       false,
+            canShowProprietary:     false,
+            businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:             false
+            viewingDoc:             false,
+            useDmTemplate:          true,
+            excludeDocRev:          true            
         };
         this.auditTextAttachSettings = {
             isViewOnly:             true,
@@ -408,6 +415,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     loadDataOnScreen (fromExternal?: boolean) {
         if ( this.domain.record ) {
+            let self = this;
+            this.dataLoading = true;
             this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
             this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
             this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
@@ -434,6 +443,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.readOnly = false;
                 }
             }
+            setTimeout(() => {
+                self.dataLoading = false;
+                this.calculateToleranceFieldValues();
+            }, 300);
         }
     }
 
@@ -463,8 +476,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.domain.record.dateExpires = null;
             this.domain.record.quantity = null;
             this.domain.record.quantityType = "";
-            this.domain.record.frequency = null;
-            this.domain.record.frequencyType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.frequency = null;
+                this.domain.record.frequencyType = "";
+            }
         } else if ( this.domain.record.periodType == "Q" ) {
             this.dateExpiresDisable = true;
             this.quantityDisable = false;
@@ -472,8 +487,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
             this.domain.record.dateExpires = null;
-            this.domain.record.quantity = null;
-            this.domain.record.quantityType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.quantity = null;
+                this.domain.record.quantityType = "";
+            }
             this.domain.record.frequency = null;
             this.domain.record.frequencyType = "";
         } else if ( this.domain.record.periodType == "E" ) {
@@ -482,9 +499,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.quantityTypeDisable = false;
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
-            this.domain.record.dateExpires = null;
-            this.domain.record.quantity = null;
-            this.domain.record.quantityType = "";
+            if ( !this.dataLoading ) {
+                this.domain.record.dateExpires = null;
+                this.domain.record.quantity = null;
+                this.domain.record.quantityType = "";
+            }
             this.domain.record.frequency = null;
             this.domain.record.frequencyType = "";
         }
@@ -509,14 +528,21 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     changeMeasurementReq () {
         if (this.domain.record.measurementReq == "T" || this.domain.record.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
+            if ( !this.dataLoading ) {
+                this.domain.record.minimumDecimalPrecision = null;
+                this.domain.record.gdtPrimary = null;
+                this.domain.record.units2 = null;
+            }
         } else {
             this.toleranceControlDisable = true;
-            this.domain.record.gdtPrimary = null;
-            this.domain.record.units2 = null;
-            this.domain.record.allowAttributeSpecs = 'F';
-            this.domain.record.minimumDecimalPrecision = null;
-            this.domain.record.machineCapable = 'F';
-            this.resetMachineData(this.domain.record);
+            if ( !this.dataLoading ) {
+                this.domain.record.gdtPrimary = null;
+                this.domain.record.units2 = null;
+                this.domain.record.allowAttributeSpecs = 'F';
+                this.domain.record.minimumDecimalPrecision = null;
+                this.domain.record.machineCapable = 'F';
+                this.resetMachineData(this.domain.record);
+            }
         }
     }
 
@@ -698,10 +724,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( this.domain.record.measurementType == "A" ) {
-            this.domain.record.preloadQtyType = "1";
-        } else if ( this.domain.record.measurementType == "V" ) {
-            this.domain.record.preloadQtyType = "M";
+        if (!this.dataLoading) {
+            if ( this.domain.record.measurementType == "A" ) {
+                this.domain.record.preloadQtyType = "1";
+            } else if ( this.domain.record.measurementType == "V" ) {
+                this.domain.record.preloadQtyType = "M";
+            }
         }
     }
 
@@ -740,11 +768,13 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 .subscribe(data => {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.domain.memoText = data.memoHtml;
+                        this.dataLoading = true;
                         this.domain.record.instText = this.domain.memoText;
                     } else {
                         this.domain.memoText = "";
                         this.domain.record.instText = "";
                     }
+                    this.dataLoading = false;
                 });
         } else {
             this.domain.memoText = "";
@@ -947,30 +977,34 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     calculateToleranceFieldValues() {
-        if (this.domain.record) {
+        if (!this.dataLoading && this.domain.record) {
             switch ( this.domain.record.toleranceType ) {
                 case "B":
-                    if (this.domain.record.target != null) {
-                        this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
-                        this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.bilateralTolerance);
-                        this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.bilateralTolerance);
-                        this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
-                        this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
-                        this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
-                        this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
+                    this.domain.record.target = this.domain.record.target ?? 0;
+                    this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
+                    if (isNaN(this.domain.record.bilateralTolerance)) {
+                        break;
                     }
+                    this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.bilateralTolerance);
+                    this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.bilateralTolerance);
+                    this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
+                    this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
+                    this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
+                    this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
                     break;
                 case "U":
-                    if (this.domain.record.target != null) {
-                        this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
-                        this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.negativeTolerance);
-                        this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.positiveTolerance);
-                        this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
-                        this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
-                        this.domain.record.negativeTolerance = this.convertToDecimalPlaces(this.domain.record.negativeTolerance);
-                        this.domain.record.positiveTolerance = this.convertToDecimalPlaces(this.domain.record.positiveTolerance);
-                        this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
+                    this.domain.record.target = this.domain.record.target ?? 0;
+                    this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
+                    if (isNaN(this.domain.record.bilateralTolerance)) {
+                        break;
                     }
+                    this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.negativeTolerance);
+                    this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.positiveTolerance);
+                    this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
+                    this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
+                    this.domain.record.negativeTolerance = this.convertToDecimalPlaces(this.domain.record.negativeTolerance);
+                    this.domain.record.positiveTolerance = this.convertToDecimalPlaces(this.domain.record.positiveTolerance);
+                    this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
                     break;
                 default:
                     break;
@@ -1571,9 +1605,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     dataChanged() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
-        if (this.externalScope) {
-            this.externalScope.critRecordEdited = true;
+        if ( !this.dataLoading ) {
+            this.codeMaintenanceFormViewComponent.valueChanged();
+            if (this.externalScope) {
+                this.externalScope.critRecordEdited = true;
+            }
         }
     }
 }

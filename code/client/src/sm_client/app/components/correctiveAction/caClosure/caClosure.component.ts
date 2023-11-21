@@ -21,7 +21,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { isNullOrEmpty } from "../../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
 import { listNullOrEmpty } from "../../../utils/listUtils";
 import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { dateToFrmtDate } from "../../../utils/dateUtils";
@@ -82,6 +82,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
+		if(isNullOrUndefined(this.caRecord)){
+			this.caRecord = {};
+		}
 		this.caTypeDomain = caTypeDomain;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -688,7 +691,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 .forEach(element => {
                     if (element) {
 						element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -822,6 +825,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveClosureAttachments(attachmentGrp) {
 		this.caLineItem.attachmentGrp = attachmentGrp;
 		this.caLineItem.isAttachmentRevised = 'T';
+		this.closureAttachSettings.attachmentGrp = attachmentGrp;
 		this.dataModified();
 	}
 
@@ -1372,6 +1376,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveEffectivenessAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ): void {
         this.caRecord.effectAttachmentGrp = attachmentGrp;
         this.caRecord.isEffectAttachmentRevised = 'T';
+		this.effectivenessAttachSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
 

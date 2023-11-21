@@ -21,6 +21,8 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { SfeTestInspectNcCreateService } from './sfeTestInspectNcCreate.service';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { StateParams } from '@uirouter/core';
 
 @Component({
     selector: 'sfe-test-inspect-nc-create',
@@ -48,6 +50,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 	ncTypeListGridData: NcTypeExtDTO[];
 	validData: boolean;
 	warningYesNoMessage: any;
+    stateParams: StateParams;
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
     @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;
     @ViewChild('sourceNcListGrid') sourceNcListDataGrid: GridComponent;
@@ -61,6 +64,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 	ngOnInit(): void {
 		super.onInit();
 		this.entryStateParams = this.uiRouter.globals.params.data;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.siRecordData = this.uiRouter.globals.params.data?.nonconformanceListDto;
         this.userData = this.angularDataService.getUser().getUserData();
         this.serialNums = (this.uiRouter.globals.params.data?.nonconformanceListDto?.defects.length>0 && this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials) ? this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials : {};
@@ -71,7 +75,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.activate();
         this.hasSelected = false;
-        this.sourceNcgridCanEdit = true;
+        this.sourceNcgridCanEdit = false;
         this.sourceNCGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_NC_GENERIC_NAME;
         this.isSerialized = this.siRecordData?.isSerialized; //view is not shown if isSerialized is false.
 
@@ -80,6 +84,11 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 this.vari = this.angularDataService.returnLanguage();
             });
         }
+
+        if(this.stateParams.ncNumber != null && this.stateParams.ncsn != null) {
+            this.getNcRecord(this.stateParams.ncNumber, this.stateParams.ncsn);
+        }
+
 	}
 	ngOnDestroy(): void {
 		super.onDestroy();;
@@ -340,33 +349,52 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     "isCreateFromOtherMod": true });
             }, 0);
             return;
+        } else if(this.entryStateParams.fromState === "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
+            this.ncRecordParams.nonconformance.ncStatus = "NEW";
+            this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true;
+            setTimeout(() => {
+                this.uiRouter.stateService.go("app.shopfloorexecution.sfenonconformance.sfencidentification", {
+                    "ncType":               this.domain.getNcType(),
+                    "stateToReturn":        "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate",
+                    "fromModule":           "SN",
+                    "ncDataInfo":           { "ncRecordParams": this.ncRecordParams},
+                    "isCreateFromOtherMod": true });
+            }, 0);
+            return;
         }
         this.sfeTestInspectNcCreateService.createNcFromSi(this.ncRecordParams)
             .subscribe(data => {
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
-                    let reqParams: NonconformanceGetRequestDTO = {
-                        "ncnumber":       data.nonconformance.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           data.nonconformance.ncsn,
-                        "siteCode":       this.ncRecord.siteCode,
-                        "supplierNumber": this.ncRecord.ncSupplier,
-                        "securityGroups": this.userData.securityGroups
-                    };
-                    this.sfeTestInspectNcCreateService.getNcRecord(reqParams)
-                        .subscribe(ncData => {
-                            if (ncData.message) {
-								this.showWarningMessageOk(ncData.message);
-                            } else {
-                                this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
-                                this.angularDataService.setNcData(ncData);
-                                this.ncRecord = ncData.ncRecord;
-                                this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS"); 
-                                this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
-                            }
-                        });
+                    this.getNcRecord(data.nonconformance.ncnumber, data.nonconformance.ncsn).then(()=> {
+                        this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
+                        this.domain.dispatchEvent("UPDATE_OP_STATUS"); 
+                        this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
+                    })
+                }
+            });
+    }
+
+    getNcRecord(ncnumber: string, ncsn: number) {
+        let reqParams: NonconformanceGetRequestDTO = {
+            "ncnumber":       ncnumber,
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           ncsn,
+            "siteCode":       this.ncRecord.siteCode,
+            "supplierNumber": this.ncRecord.ncSupplier,
+            "securityGroups": this.userData.securityGroups
+        };
+        return firstValueFrom(this.sfeTestInspectNcCreateService.getNcRecord(reqParams))
+            .then(ncData => {
+                if (ncData.message) {
+                    this.showWarningMessageOk(ncData.message);
+                    return Promise.reject();
+                } else {
+                    this.angularDataService.setNcData(ncData);
+                    this.ncRecord = ncData.ncRecord;
+                    return Promise.resolve();
                 }
             });
     }

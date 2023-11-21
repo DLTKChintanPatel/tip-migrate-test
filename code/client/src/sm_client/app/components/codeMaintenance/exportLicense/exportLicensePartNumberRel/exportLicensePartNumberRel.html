@@ -4,15 +4,15 @@
         <div class="row ">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <button class="btn" [disabled]="disabledCreateRelation()"
+                    <button id='exportLicensePartNumberRelButton1' class="btn" [disabled]="disabledCreateRelation()"
                         (click)="addNewPartNum(false)">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" [disabled]="disabledDeleteRelation()"
+                    <button id='exportLicensePartNumberRelButton2' class="btn" [disabled]="disabledDeleteRelation()"
                         (click)="deletePartNumberRelation(false)">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
+                    <button id='exportLicensePartNumberRelButton3' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
                 (click)="openPartNumberFindForm(null, false, false, true)">{{vari[0].INSERT_MULTIPLE}}</button> 
                 </div>
             </div>
@@ -38,11 +38,11 @@
         <div class="row ">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <button class="btn" [disabled]="disabledCreateRelation()"
+                    <button id='exportLicensePartNumberRelButton4' class="btn" [disabled]="disabledCreateRelation()"
                         (click)="addNewPartNum(true)">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" [disabled]="disabledDeleteRelationLower()"
+                    <button id='exportLicensePartNumberRelButton5' class="btn" [disabled]="disabledDeleteRelationLower()"
                         (click)="deletePartNumberRelation(true)">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
@@ -127,7 +127,7 @@
                         <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" maxlength = "20" [ngModel]="BOMPartRevRowSelectedData.ulPartRev" readonly name="none" autocomplete="off">
+                        <input id='exportLicensePartNumberRel1' type="text" class="form-control" maxlength = "20" [ngModel]="BOMPartRevRowSelectedData.ulPartRev" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -152,8 +152,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="cancelPartRevSelectOrLowerLevelAdd()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="getAllLowerLevelPartList()">{{vari[0].OK}}</button>
+                <button id='exportLicensePartNumberRelButton6' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="cancelPartRevSelectOrLowerLevelAdd()">{{vari[0].CANCEL}}</button>
+                <button id='exportLicensePartNumberRelButton7' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="getAllLowerLevelPartList()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -68,6 +68,8 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     providedIn: 'root',
   })
 export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspectionDomainEventTypes, any> implements DomainInterface{
+    stateToReturn: string;
+    sessionSn: number;
     isScreenReadOnly: boolean;
     riSetup: RiSetup;
     riPwAdmin:any;
@@ -75,6 +77,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     lockedSn:number;
     uiLayout: any;
     saveRiSubTiersFromInitiation: boolean;
+    requireRiInspection: string;
     queryCheckBoxData:any;
     validationMap:any;
     recordIsEdited:boolean;
@@ -169,6 +172,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     performNextStepParams: any[];
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
+    integrationPromptShown: boolean;
 
     constructor() {
         super();

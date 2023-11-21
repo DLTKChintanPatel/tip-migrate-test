@@ -4,10 +4,10 @@
         <div class="modal-dialog" role="document" style="margin-top: 80px !important;">
             <div class="modal-content ">
                 <div class="modal-header">
-                    <span> About TIPQA&reg;</span>
+                    <span> About TIPQA</span>
                     <div class="pull-right">
-                        <button type="button" *ngIf="scope.userData.licenseInfo.sm && (scope.userData.moduleId != scope.enums.MODULE_NAME.SFE)" class="btn btn-default" (click)="scope.getSqmUserGuide()">SQM User Guide</button>
-                        <button type="button" *ngIf="scope.userData.licenseInfo.sfe && (scope.userData.moduleId == scope.enums.MODULE_NAME.SFE)" class="btn btn-default" (click)="scope.getSfeUserGuide()">SFE User Guide</button>
+                        <button id='aboutButton1' type="button" *ngIf="scope.userData.licenseInfo.sm && (scope.userData.moduleId != scope.enums.MODULE_NAME.SFE)" class="btn btn-default" (click)="scope.getSqmUserGuide()">SQM User Guide</button>
+                        <button id='aboutButton2' type="button" *ngIf="scope.userData.licenseInfo.sfe && (scope.userData.moduleId == scope.enums.MODULE_NAME.SFE)" class="btn btn-default" (click)="scope.getSfeUserGuide()">SFE User Guide</button>
                     </div>
                 </div>
                 <div class="modal-body">
@@ -30,7 +30,7 @@
                         <div class="col-sm-12 "  style="margin-top: 20px">
                             <p>Copyright&copy; 2023 TIP Technologies, Inc. All rights reserved.
                                 Unpublished -- rights reserved under the copyrights laws of the United States.
-                                TIPQA&reg;, a trademark of TIP Technologies, Inc.
+                                TIPQA, a trademark of TIP Technologies, Inc.
                             </p>
                             <p>
                                 <b>Notice to Government Users:</b> This is a restricted computer software as defined in 48 C.F.R. 52.227-19.

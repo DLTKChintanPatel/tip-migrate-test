@@ -26,6 +26,7 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
     selector: 'view-transactions-list',
@@ -46,6 +47,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     currentDate: Date;
     viewOverrideAttachSettings: TipAttachmentSettings;
     gridListConfig: TipGridConfig<ViewTransactionDTO>; 
+    viewTransactionMapSource: TipGridDataSource<ViewTransactionDTO>;
     @ViewChild(GridComponent) viewTransactionsListGrid: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
@@ -90,6 +92,15 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
     ngAfterViewInit(): void {
         this.viewTransactionsListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.viewTransactionsListGrid.getGridInstance());
+        this.viewTransactionMapSource = new TipGridDataSource(
+            this.domain.getViewTransactionsListGridData.bind(this.domain),
+            this.domain.getViewTransactionsListGridDataResult.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setViewTransactionsListGridDataResult.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        );
         this.gridListConfig = this.getListGridConfigs();
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig();
         this.initViewOverrideAttachmentBar();
@@ -146,8 +157,11 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
     updateGridRow() {
         let dataGrid = this.viewTransactionsListGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(()=>{
+            setTimeout(()=> {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+            }, 100);
+        });
     }
 
     getListGridConfigs () {
@@ -155,28 +169,22 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.columns = this.viewTransactionsListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.scrolling = {
-            "mode": "standard",
-            "showScrollbar":   "always",
-            "useNative":       false,
-            "scrollByContent": true,
-            "scrollByThumb":   true
-        };
         gridConfig.height = 500;
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            e.component.beginUpdate();
             superContentReady(e);
-            let keys = e.component.getSelectedRowKeys();
-            if (this.domain.viewTransactionsListGridData.length > 0) {
-                if (keys.length == 0 && lodash.isEqual(this.domain.currentSelectedRecord, {})) {
-                    e.component.selectRowsByIndexes([0]);
-                    this.domain.currentRecordIndex = 0;
-                }
-                this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                this.domain.viewTransactionsListGridDataResult = (e.component.getDataSource().store() as any)._array.slice();
-                this.domain.currentRecordIndex = this.domain.viewTransactionsListGridDataResult.indexOf(this.domain.currentSelectedRecord);
-            }
+            this.viewTransactionMapSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.updateGridRow.bind(this)
+            });
+            this.viewTransactionMapSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.updateGridRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.viewTransactionMapSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.onRowClick = ( e ) => {
@@ -186,8 +194,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             }
         };
 
-        gridConfig.stateStoring = this.viewTransactionsListGridHelper.initGridStateStoring();
-
+        gridConfig.stateStoring = this.viewTransactionsListGridHelper.initGridStateStoring(this.domain.getGridSetting);
         gridConfig.toolbar = this.viewTransactionsListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
         gridConfig.onRowPrepared = (e) => {
@@ -225,6 +232,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
                 this.domain.viewTransactionsListGridData = data.transactionList;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {} as ViewTransactionDTO;
+                this.domain.viewTransactionsListGridDataResult = lodash.cloneDeep(data.transactionList);
+                this.viewTransactionMapSource.refreshMapSource();
             }
         } );
     }

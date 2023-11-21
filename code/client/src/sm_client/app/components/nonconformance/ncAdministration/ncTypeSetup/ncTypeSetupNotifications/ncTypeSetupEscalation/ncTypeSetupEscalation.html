@@ -16,7 +16,7 @@
                                             <label>{{vari[0].NEW_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation1' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                              [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.escNotifyNew" (ngModelChange)="dataModified()"
                                              (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:0')"/>
                                         </div>
@@ -28,7 +28,7 @@
                                             <label>{{vari[0].WD_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation2' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateDis == 'F'" [(ngModel)]="domain.ncType.escNotifyWd" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WD_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:1')"/>
                                         </div>
@@ -42,7 +42,7 @@
                                             <label>{{vari[0].SPR_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation3' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateSpr == 'F'"  [(ngModel)]="domain.ncType.escNotifySpr" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].SPR_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:2')" />
                                         </div>
@@ -54,7 +54,7 @@
                                             <label>{{vari[0].WA_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation4' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateApp == 'F'" [(ngModel)]="domain.ncType.escNotifyWa" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:3')" />
                                         </div>
@@ -68,7 +68,7 @@
                                             <label>{{vari[0].WCA_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation5' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateNca == 'F'"  [(ngModel)]="domain.ncType.escNotifyWca" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WCA_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:4')" />
                                         </div>
@@ -80,7 +80,7 @@
                                             <label>{{vari[0].WCL_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation6' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateCls == 'F'"  [(ngModel)]="domain.ncType.escNotifyWcl" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:5')"/>
                                         </div>
@@ -94,7 +94,7 @@
                                             <label>{{vari[0].WPD_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation7' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activatePre == 'F'"  [(ngModel)]="domain.ncType.escNotifyWpd" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WPD_ONLY, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:6')" />
                                         </div>
@@ -126,7 +126,7 @@
                                             <label>{{vari[0].NEW_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation8' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.escOverdueNew" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:8')" />
                                         </div>
@@ -138,7 +138,7 @@
                                             <label>{{vari[0].WD_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation9' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateDis == 'F'"  [(ngModel)]="domain.ncType.escOverdueWd" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WD_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:9')" />
                                         </div>
@@ -152,7 +152,7 @@
                                             <label>{{vari[0].SPR_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation10' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateSpr == 'F'"  [(ngModel)]="domain.ncType.escOverdueSpr" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].SPR_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:10')" />
                                         </div>
@@ -164,7 +164,7 @@
                                             <label>{{vari[0].WA_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation11' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateApp == 'F'"  [(ngModel)]="domain.ncType.escOverdueWa" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WA_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:11')" />
                                         </div>
@@ -178,7 +178,7 @@
                                             <label>{{vari[0].WCA_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation12' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateNca == 'F'"  [(ngModel)]="domain.ncType.escOverdueWca" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WCA_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:12')" />
                                         </div>
@@ -190,7 +190,7 @@
                                             <label>{{vari[0].WCL_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation13' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activateCls == 'F'"  [(ngModel)]="domain.ncType.escOverdueWcl" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:13')" />
                                         </div>
@@ -204,7 +204,7 @@
                                             <label>{{vari[0].WPD_ONLY}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
+                                            <input id='ncTypeSetupEscalation14' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;"
                                             [disabled]="screenIsViewOnly || domain.ncType.activatePre == 'F'" [(ngModel)]="domain.ncType.escOverdueWpd" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].WPD_ONLY, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:14')" />
                                         </div>
@@ -241,7 +241,7 @@
                             <div class="row">
                                 <div class="col-md-12 col-xs-12 col-sm-12">
                                     <div>
-                                        <input type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.reqTaskActionDueDate"
+                                        <input id='ncTypeSetupEscalation15' type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.ncType.reqTaskActionDueDate"
                                         (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_for', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:16')" />
                                         <label>{{vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
                                     </div>
@@ -250,13 +250,13 @@
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-6 col-sm-12">
                                                 <label>{{vari[0].PRIOR_TO_WAITING_CLOSURE}}</label>
-                                                <input type="radio" [disabled]="screenIsViewOnly" value="P" [(ngModel)]="domain.ncType.statusForTaskEmail"
+                                                <input id='ncTypeSetupEscalation16' type="radio" [disabled]="screenIsViewOnly" value="P" [(ngModel)]="domain.ncType.statusForTaskEmail"
                                                 (ngModelChange)="dataModified(); domain.ncType.sendTaskEmailPrior = 'F'; domain.ncType.sendTaskEmailApproved = 'F' "
                                                 (focus)="helpModalListener(vari[0].PRIOR_TO_WAITING_CLOSURE, 'NC_Status_Email_Notf', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:17')" />
                                             </div>
                                             <div class="col-md-6 col-sm-12">
                                                 <label>{{vari[0].WAITING_CLOSURE}}</label>
-                                                <input type="radio" [disabled]="screenIsViewOnly" value="W"  [(ngModel)]="domain.ncType.statusForTaskEmail"
+                                                <input id='ncTypeSetupEscalation17' type="radio" [disabled]="screenIsViewOnly" value="W"  [(ngModel)]="domain.ncType.statusForTaskEmail"
                                                 (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].WAITING_CLOSURE, 'NC_Status_Email_Notf', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:18')" />
                                             </div>
                                         </div>
@@ -271,7 +271,7 @@
                                             <div class="col-md-12 col-xs-12 col-sm-12">
                                                 <div class="row margin-btn-rows">
                                                     <div class="col-md-6 col-sm-6">
-                                                        <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.sendTaskEmailAssigned"
+                                                        <input id='ncTypeSetupEscalation18' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"  [(ngModel)]="domain.ncType.sendTaskEmailAssigned"
                                                         (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Assignee_Email_Notification_GB', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:19')" />
                                                         <label>{{vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                     </div>
@@ -300,7 +300,7 @@
                                                 </div>
                                                 <div class="row margin-btn-rows">
                                                     <div class="col-md-6 col-sm-6">
-                                                        <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F"
+                                                        <input id='ncTypeSetupEscalation19' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F"
                                                         [disabled]="screenIsViewOnly || !domain.ncType || !(domain.ncType.ncTypePk > 0) || (domain.ncType.statusForTaskEmail == 'P')"
                                                         [(ngModel)]="domain.ncType.sendTaskEmailApproved" (ngModelChange)="dataModified()"
                                                         (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_NC_APPROVED, 'Assignee_Email_Notification_GB', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:21')" />
@@ -331,7 +331,7 @@
                                                 </div>
                                                 <div class="row margin-btn-rows">
                                                     <div class="col-md-6 col-sm-6">
-                                                        <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F"
+                                                        <input id='ncTypeSetupEscalation20' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F"
                                                         [disabled]="screenIsViewOnly || !domain.ncType || !(domain.ncType.ncTypePk > 0) || (domain.ncType.statusForTaskEmail == 'P')" 
                                                         [(ngModel)]="domain.ncType.sendTaskEmailPrior" (ngModelChange)="dataModified()"
                                                         (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Assignee_Email_Notification_GB', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:23')"/>
@@ -375,7 +375,7 @@
                                 <label>{{vari[0].WARN_USER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;" [disabled]="screenIsViewOnly"
+                                <input id='ncTypeSetupEscalation21' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="domain.ncType.taskEscNotify" (ngModelChange)="dataModified()"
                                 (focus)="helpModalListener(vari[0].WARN_USER, 'Warn_User', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:25')"/>
                             </div>
@@ -387,7 +387,7 @@
                                 <label>{{vari[0].ESCALATION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;" [disabled]="screenIsViewOnly"
+                                <input id='ncTypeSetupEscalation22' type="text" validate-number class="form-control" max="999" min="-99" onkeypress="if(this.value.length == 3) return false;" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="domain.ncType.taskEscOverdue" (ngModelChange)="dataModified()"
                                 (focus)="helpModalListener(vari[0].ESCALATION, 'Escalation', '107c6e420d575597cb5e22e5830986d94e8f8445dfb00be45bb42c3f489a9309:26')" />
                             </div>

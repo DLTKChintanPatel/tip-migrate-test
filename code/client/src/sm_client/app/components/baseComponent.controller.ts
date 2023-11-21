@@ -1149,13 +1149,11 @@ class BaseComponentController {
         showPromptIfLockedInOtherSession,
         handleLockInOtherSession,
         onClickOkInPrompt,
-        handleLockInSameSession,
         messageDialogBoxService
     } = {
         "showPromptIfLockedInOtherSession": true,
         handleLockInOtherSession: null,
         onClickOkInPrompt: null,
-        handleLockInSameSession: null,
         messageDialogBoxService: null,
     }, hideLoadPanel?: boolean) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
@@ -1177,8 +1175,6 @@ class BaseComponentController {
                         if (handleLockInOtherSession) {
                             handleLockInOtherSession();
                         }
-                    } else if (handleLockInSameSession) {
-                        handleLockInSameSession();
                     }
                 }
             });
@@ -1679,8 +1675,7 @@ class BaseComponentController {
     }
 
     setMegaColor(color) {
-        let root = document.querySelector(':root');
-        //root.style.setProperty('--mega-color', color);
+        $(':root').css('--mega-color', color);
     }
 
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {
@@ -1911,6 +1906,34 @@ class BaseComponentController {
         return canEdit;
     }
 
+    validateUnAuthorizedAccessByAccessType(accessType: string, errorMsg?: string) {  
+        if (accessType == "N") {
+            this.navigateToUnAuthorizedState(errorMsg);
+            return false;
+        }
+        return true;
+    }
+    
+   /**
+    * The method add selected item to dropdown list if selected item is deleted.
+    * E.g: If we create a NCR with a process code (say A) from Discrepancy tab. And then delete this process code(A). Then go back to NC to see the process code.
+    * @param  objName  parent object of dropdown list. E.g: ncLineItem
+    * @param  listName  dropdown list name. E.g.: ncProcessCodes (ncLineItem.ncProcessCodes)
+    * @param  itemName  selected item that is deleted. E.g: processCode (ncLineItem.processCode)
+    * @param  listProp  property of dropdown new added item. E.g: {"processCode": ncLineItem.processCode}
+    */
+    addDeletedItemToListIfSelected(objName: any, listName: string, itemName: string, listProp: string[]): void {
+        if (objName[itemName]) {
+            let hasDisCode = objName[listName].some(element => element[listProp[0]] === objName[itemName]);
+            if (!hasDisCode) {
+                let newItem = {isItemDeleted: true};
+                for (let i = 0; i < listProp.length; i++) {
+                    newItem[listProp[i]] = objName[itemName];
+                }
+                objName[listName].push(newItem);
+            }
+        }
+    }
 }
 
 export default BaseComponentController;

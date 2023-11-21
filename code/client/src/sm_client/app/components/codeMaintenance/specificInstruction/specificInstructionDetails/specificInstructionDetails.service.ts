@@ -30,57 +30,68 @@ export class SpecificInstructionDetailsService {
         let self = this;
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'specificInstructionDetailsGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang["OPERATION_CODE"]
             },
             {
+				"id":	'specificInstructionDetailsGrid2',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"]
             },
             {
+				"id":	'specificInstructionDetailsGrid3',
                 "alignment": 'center',
                 "dataField": 'partRevision',
                 "caption":   lang["PART_REVISION"]
             },
             {
+				"id":	'specificInstructionDetailsGrid4',
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang["WORK_ORDER"]
             },
             {
+				"id":	'specificInstructionDetailsGrid5',
                 "alignment": 'center',
                 "dataField": 'specInstOrder',
                 "caption":   lang["DISPLAY_ORDER"]
             },
             {
+				"id":	'specificInstructionDetailsGrid6',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
                 "caption":   lang["STEP_ORDER"]
             },
             {
+				"id":	'specificInstructionDetailsGrid7',
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
                 "caption":   lang["SUB_STEP_ORDER"]
             },
             {
+				"id":	'specificInstructionDetailsGrid8',
                 "alignment": 'center',
                 "dataField": 'specInstRev',
                 "caption":   lang["REVISION"]
             },
             {
+				"id":	'specificInstructionDetailsGrid9',
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
                 "caption":   lang["DATE_REVISED"]
             },
             {
+				"id":	'specificInstructionDetailsGrid10',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang["REVISED_BY"]
             },
             {
+				"id":	'specificInstructionDetailsGrid11',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
@@ -92,6 +103,7 @@ export class SpecificInstructionDetailsService {
     getTimeLapseEventListColumns(lang: Map<string, string>, screenIsViewOnly: boolean) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'specificInstructionDetailsGrid12',
                 "alignment":    'center',
                 "dataField":    'label',
                 "cssClass":     'readonly',
@@ -99,6 +111,7 @@ export class SpecificInstructionDetailsService {
                 "caption":      lang["SEGMENT_NAME"],
             },
             {
+				"id":	'specificInstructionDetailsGrid13',
                 "alignment":          'center',
                 "dataField":          'elementType',
                 "allowEditing":       false,

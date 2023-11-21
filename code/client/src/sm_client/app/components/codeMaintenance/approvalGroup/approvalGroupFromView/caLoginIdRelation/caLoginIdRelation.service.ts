@@ -43,6 +43,7 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {
+                "id":        'caloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -50,18 +51,21 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'cafirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'calastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'causeAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_CA_EMAIL_RECIPIENT,
@@ -77,6 +81,7 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'causeAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_CA_ESCALATION,
@@ -92,6 +97,7 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'caappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -107,6 +113,7 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'cawhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -118,6 +125,7 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'cadateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -130,6 +138,7 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'cabusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

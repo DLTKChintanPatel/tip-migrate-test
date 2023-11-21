@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { ExtendedNonconform, ExtendedNonconformanceDTO, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -17,7 +17,7 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { sortByLetter } from "src/sm_client/app/utils/tipUtils";
+import {getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -49,7 +49,7 @@ import { CaVoidFormView } from "../../caVoid/caVoidFormView/caVoidFormView.compo
 import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import { NclineC } from "src/sm_client/app/common/dataservice/domain/nclineC.model";
 import { StandardDispositionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardDispositionListRequestDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterRequestDTO.model";
 import { NcLetterAndLineRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterAndLineRequestDTO.model";
 import { NcLineDTO } from "src/sm_client/app/common/dataservice/dto/ncLineDTO.model";
@@ -332,6 +332,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     thisContext: any;
     readOnlyForSupplierRestrictedUser: boolean;
     dispositionManagerIndex: number;
+    splittedWarningMsgs: string[];
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -386,6 +387,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             }
             this.defectCode = lodash.cloneDeep(this.defectCodes[0]);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -981,7 +986,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             },
             {
                 "id":             "ndate",
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -1318,24 +1323,46 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!super.objectIsEmpty(this.ncLineItem)) {
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
-                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                let causeCodeData = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes  = lodash.cloneDeep(causeCodeData);
                 this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+                this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
+            }
+
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncCauseCodes', 'causeCode', ['causeCode']);
+            let selectedCauseCode: GCauseCodesExtended = this.ncLineItem.ncCauseCodes.find(x => x.causeCode == this.ncLineItem.causeCode);
+            if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
+                selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
             }
 
             this.ncLineItem.dispositions = [];
             if (this.ncData.ncPreDispCodes) {
-                this.ncLineItem.dispositions = this.ncData.ncPreDispCodes;
+                this.ncLineItem.dispositions = lodash.cloneDeep(this.ncData.ncPreDispCodes);
                 this.ncLineItem.dispositions.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
+                this.ncLineItem.dispositions.unshift({"disCode": ""});
+            }
+
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'dispositions', 'disposition', ['disCode']);
+            let selectedDispCode: GDispCodesExtended = this.ncLineItem.dispositions.find(x => x.disCode == this.ncLineItem.disposition);
+            if (selectedDispCode && isNullOrUndefined(selectedDispCode.disLongDesc)) {
+                selectedDispCode.disLongDesc = this.ncData.allNcDispCodes?.find(x => x.disCode == this.ncLineItem.disposition)?.disLongDesc;
             }
 
             this.ncLineItem.subtierSupplierList = [];
             if (this.ncDomainData && this.ncDomainData.subtierSuppliers) {
-                this.ncLineItem.subtierSupplierList.push("");
+                let subtierSupplierData : ExtendedStringCodes[] = [];
+                let obj : ExtendedStringCodes = {};
+                obj.id = obj.name = "";
+                subtierSupplierData.push(obj);
                 for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                    this.ncLineItem.subtierSupplierList.push(this.ncDomainData.subtierSuppliers[i]);
+                    obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
+                    subtierSupplierData.push(obj);
                 }
-                this.ncLineItem.subtierSupplierList.sort();
+                this.ncLineItem.subtierSupplierList = lodash.cloneDeep(subtierSupplierData);
+                this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
             }
+
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
         }
     }
 
@@ -1800,7 +1827,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.domain.saveDispositionCalled = true;
         let ncLineList = lodash.cloneDeep(this.ncData.nclinesD);
         for (var i = 0; i < ncLineList.length; i++) {
-            ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+            ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
 
             if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
                 ncLineList[i].isLetterUpdating = "T";
@@ -1836,6 +1863,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
                 if (autoDisplayPopup) {
                     this.openPopup67();
+                }
+
+                if(data.viewLetterList) {
+                    this.domain.ncData.viewLetterList = data.viewLetterList;
                 }
 
                 this.setCustomElementsReadOnlyLogic(!data.ncLineDList || data.ncLineDList.length == 0);
@@ -1920,7 +1951,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             return Promise.all([ promise, promise1, promise2 ]).then(() => {
                 let ncLineList = lodash.cloneDeep(this.ncData.nclinesD);
                 for (var i = 0; i < ncLineList.length; i++) {
-                    ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+                    ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                 }
                 let params = {
                     "ncLineDList":       ncLineList,
@@ -1936,7 +1967,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.dispositionNeedsToBeSaved = false;
                     this.domain.savedOvrWriteTaskPlan = overWriteTaskPlan;
                     let tempLineD = currentLineD;
-                    tempLineD.ndate = dateToFrmtDate(tempLineD.ndate);
+                    tempLineD.ndate = dateToFrmtDateDetailed(tempLineD.ndate);
                     let currentLineDList = [];
                     currentLineDList.push(tempLineD);
                     let paramsForChildNc = {
@@ -2311,6 +2342,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     processChildNc(): void {
         hideModal("#allocateDeallocate");
+        this.domain.previousStateToReturn = this.domain.stateToReturn;
+       
         setTimeout(() => {
             this.domain.dispositionNeedsToBeSaved = true;
             if (this.ncType.childDocType != null && this.ncType.childDocType != "") {
@@ -2364,6 +2397,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 this.domain.isNcCreateInit = true;
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                                this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord =  lodash.clone(this.ncRecord);
+                                this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkFrom = "NC";
+                                this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkSn = this.ncRecord.ncsn;
                                 this.domain.parentNcData = lodash.cloneDeep(this.ncRecord);
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
@@ -2516,6 +2552,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcCreateInit = true;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                    this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord =  lodash.clone(this.ncRecord);
+                    this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkFrom = "NC";
+                    this.tipSharedService.angularDataService.nonconformSavedData.parentNcRecord.modLinkSn = this.ncRecord.ncsn;
                     this.domain.parentNcData = lodash.cloneDeep(this.ncRecord);
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
@@ -2767,6 +2806,16 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                     this.warningMessage = data.message;
                     this.displayErrorMessage(this.warningMessage);
+                } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
+                    this.warningMessage = this.vari[0].SUBASSY_COMPONENT_PART_NUMBER_INVALID;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            $("#dispPn").trigger("focus");
+                        }
+                    });
+                } else if (data.message && data.messageType == "WARNING") {
+                    this.splittedWarningMsgs = data.message.split("%split%");
+                    this.showNextSplittedWarningMessage();
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.displayErrorMessage(data.message);
@@ -3938,14 +3987,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'I') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
                 if (e.column.dataField === 'actionCompleteBool') {
                     if (e.data.taskCode === 'B' || e.data.taskCode === 'A') {
                         e.cellElement.classList.add('ge-blue-background');
                     } else {
-                        e.cellElement.classList.remove('ge-blue-background');
+                        e.cellElement.innerHTML = '';
                     }
                 }
             }
@@ -3962,18 +4011,20 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             var currentRow = clickedCell.component.getSelectedRowKeys()[0];
 
+            const column = clickedCell.column;
+            const dataField = column.dataField;
+            const data = clickedCell.data;
+
             if (currentRow && (clickedCell.data.ncLine !== currentRow.ncLine)) {
-                if (this.domain.isNcUpdating) {
+                if (this.domain.isNcUpdating && (dataField === 'actionCompleteBool' || dataField === 'inspectionCompleteBool')) {
                     this.focusId = null;
-                    this.displayErrorMessage(this.vari["PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"]);
+                    this.displayErrorMessage(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"));
+                    clickedCell.data.inspectionCompleteBool = clickedCell.data.inspectionCompleteOriginal == "T";
+                    clickedCell.data.actionCompleteBool = clickedCell.data.actionCompleteOriginal == "T";
                     return;
                 }
                 clickedCell.component.selectRows([clickedCell.key], false);
             }
-
-            const column = clickedCell.column;
-            const dataField = column.dataField;
-            const data = clickedCell.data;
             if (dataField !== 'actionCompleteBool' && dataField !== 'inspectionCompleteBool') {
                 return;
             }
@@ -5256,6 +5307,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 let warningMessage = this.vari[0][data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (data.serialMaster && data.serialMaster.length > 0) {
+                    this.domain.ncData.serialMaster = data.serialMaster;
+                }
                 this.getAllocatedBasedOnLetter(true);
                 this.moveData = [];
             }
@@ -6102,10 +6156,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!this.ncRecord || (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F')) {
             return true;
         }
-        let states = [ "NEW", "SPR", "WPD" ];
-        if (states.includes(this.ncRecord.ncStatus)) {
-            return true;
-        }
 
         return false;
     }
@@ -6204,4 +6254,32 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             });
     }
 
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.acceptedWarning = true;
+            this.processToNextStatus();
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            }
+        });
+	}
+    
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
+
+    clickSplittedWarningNo(): void {
+        if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
+            $("#dispPn").trigger("focus");
+        }
+    }
 }

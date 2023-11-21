@@ -161,7 +161,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             "businessUnit":      this.userData.businessUnit,
             "statusCodeType":    STATUS_CODE_TYPE.SUPPLIER,
             "appliesToSupplier": 'T',
-            "rStatus":           'A'
+            "RStatus":           'A'
         };
         const data = await firstValueFrom(this.supplierMasterService.getSupplierStatusList(params));
         $log.info('Received: ', data);

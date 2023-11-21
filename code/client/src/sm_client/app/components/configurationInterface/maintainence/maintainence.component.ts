@@ -18,6 +18,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: 'maintainence',
@@ -33,6 +34,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     gridLabel: Map<string,string>;
     totalCountList: Map<string, number>;
     allSelected: boolean;
+    preventAutoSelectAll = false;
     editedGridRows: Map<string,number>;
     agentStatFilter: {fieldName: string, filterType: string}[];
     showPendingRecords: boolean;
@@ -48,6 +50,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     agentMaintenanceGrid: Map<string,any>;
     gridAgentMaintenanceContainer: Map<string,string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any> >;
+    gridAgentMaintenanceHelper: Map<string, GridHelper>;
     boundType: string;
     editedNow: boolean;
 
@@ -309,6 +312,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.domain.recordEdited = true;
             };
         }
+
+        gridConfig.stateStoring = this.gridAgentMaintenanceHelper[agent].initGridStateStoring();
+        gridConfig.toolbar = this.gridAgentMaintenanceHelper[agent].getToolBarConfig(gridConfig.columns);
+
         return gridConfig;
     }
 
@@ -329,6 +336,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.childOnlyList = [];
         this.gridAgentMaintenanceContainer = new Map();
         this.gridAgentMaintenanceConfig = new Map();
+        this.gridAgentMaintenanceHelper = new Map();
         this.paginatedGridDataSource = new Map();
         this.arrayOfGridColumns = new Map();
         this.boundType = this.getBoundType();
@@ -882,7 +890,14 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     }
 
     getAgentMaintenanceGridConfigs() {
+        let gridComponentList = this.gridComponents.toArray();
         for (let i = 0; i < this.agentGrids.length; i++) {
+            this.gridAgentMaintenanceHelper[this.agentGrids[i].grid] = new GridHelper(
+                this.angularDataService,
+                this.gridAgentMaintenanceContainer[this.agentGrids[i].grid],
+                this.basicGridContainerName + this.agentGrids[i].grid,
+                gridComponentList[i].getGridInstance()
+            );
             this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.arrayOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
         }
     }
@@ -1087,6 +1102,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.preventAutoSelectAll = true;
                 this.refreshGrids();
                 this.domain.recordEdited = false;
                 this.editedGridRows.clear();
@@ -1332,6 +1348,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         return this.getPaginatedAgentMaintenanceGridData(params);
                     } else {
                         if ("select" in loadOptions) {
+                            if (this.preventAutoSelectAll) {
+                                this.preventAutoSelectAll = false;
+                                return;
+                            }
                             let dataGrid = gridComponentList[i].getGridInstance();
 
                             if (this.allSelected) {

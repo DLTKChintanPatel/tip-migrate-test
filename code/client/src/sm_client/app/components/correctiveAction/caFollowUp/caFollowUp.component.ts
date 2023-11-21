@@ -748,7 +748,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.caTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -957,6 +957,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.caData.caResults = data.caRecord;
                 this.caData.caClosure = data.calineCls;
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
                 this.domain.setSelectedListRow(this.caData.caResults);
                 this.domain.setHeaderInfo( this.caData.caResults);
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsClosure336) || this.userData.menuAccessMap.CAtsClosure336 == 'N') {
@@ -1547,11 +1548,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.caRecord.isEffectAttachmentRevised = 'F';
     }
 
-	shouldDisableStandardTextButton(): boolean {
-        return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus)
-            || !(this.caRecord.caStatus == "WFL" || (this.caType?.editFlwCommOnFlwTab == "T" && this.canEditWithoutReverse));
-    }
-
     isCaStatusInWflPrevStatus(caStatus): boolean {
         let searchedStatus = this.caFlwUpPrevStatus.find(status => status == caStatus);
         return searchedStatus ? true : false;
@@ -1679,7 +1675,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         if (this.caData.caTypes.typeFlwPopup != null && this.caData.caTypes.typeFlwPopup > 0) {
             if (this.caData.caTypes.typeFlwPopup == 81) {
                 let params = {
-                    "isStatusViewOnly": this.isStatusViewOnly,
+                    "isStatusViewOnly": this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== "WFL",
                     "caRecord": this.caRecord,
                     "caLineItem": this.caLineItem
                 };
@@ -1750,6 +1746,35 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 break;
         }
         return true;
+    }
+
+	shouldDisableStandardTextButton(): boolean {
+        return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus)
+            || !(this.caRecord.caStatus == "WFL" || (this.caType?.editFlwCommOnFlwTab == "T" && this.canEditWithoutReverse));
+    }
+
+    shouldHideStandardTextButton() {
+        return this.isStatusViewOnly;
+    }
+
+    shouldDisableTaskPlanningButton() {
+        return this.caLineItem.detailTaskPlanReq == 'F' || this.isStatusViewOnly;
+    }
+
+    shouldHideTaskPlanningButton() {
+        return this.caData?.caTypes?.disableTaskPlan === 'T';
+    }
+
+    shouldDisablePopUpDetailsButton() {
+        return this.caData?.caTypes?.typeCaPopup == null || (this.caData?.caTypes?.typeCaPopup != null && this.caData?.caTypes?.typeCaPopup == 0)
+    }
+
+    shouldHidePopUpDetailsButton() {
+        return this.isStatusViewOnly;
+    }
+
+    shouldHideAddDataSegmentButton() {
+        return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
     }
 
 }

@@ -350,7 +350,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                         "supplierName": data.vName,
                         "whoModified":  this.loginIdService.getUser().getUserData().loginId,
                         "dateModified": result.currentDate,
-                        "siteCode":     this.activateBySiteCode ? data.siteCode : null,
+                        "siteCode":     data.siteCode,
                         "new":          true,
                         "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
                         "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit

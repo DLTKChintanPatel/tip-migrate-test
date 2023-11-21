@@ -75,6 +75,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     assignToTemp: string;
     closureTextElement: TipQaUiElement;
     letterListGridContainer: string;
+    validData: boolean;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
@@ -105,6 +106,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -285,6 +287,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(  ): void {
+        this.updateCustomElementValidations();
         this.chTypeDomain.recordEdited = true;
     }
 
@@ -331,6 +334,19 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 super.lockCh(this.chRecord.chsn);
             }
         }
+    }
+
+    
+    /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
+    uiConfigSetup(): void {
+        this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent(): void {
+        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
+        uiLayoutUtils.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateChType.bind(this) );
     }
 
     drilldownRevisedBy() {
@@ -496,10 +512,51 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
+    }
+
+    isElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+
+        if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
+    validateCustomFields(): boolean {
+        this.validData = true;
+        this.focusId = "";
+
+        this.generalView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.standardView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        if (!this.validData) {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 
     zoomMemoEvent(e: Event, element: TipQaUiElement) {
@@ -573,6 +630,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         //         }
         //     }
         // }
+
+        if(!this.validateCustomFields()){
+            return false;
+        }
+
         this.processToNextChStatus();
     }
 
@@ -1053,7 +1115,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.chLineItem.chLetter);
                 } else {
-                    this.setScreenViewOnly();
+                    this.uiConfigSetup()
                 }
                 // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
                 // $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);

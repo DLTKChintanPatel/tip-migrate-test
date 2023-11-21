@@ -171,13 +171,13 @@
                     <div class="col-sm-12">
                         <div class="radio">
                             <label>
-                                <input type="radio" [checked]="domain.settings?.poRateMethod != 'Scale'" disabled name="dateRangeRadio"
+                                <input id='poDelivery1' type="radio" [checked]="domain.settings?.poRateMethod != 'Scale'" disabled name="dateRangeRadio"
                                 (focus)="helpModalListener(vari[0].WINDOW, 'Date_Range_Window_or_Scale', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:16')" >
                                 {{vari[0].WINDOW}}</label>
                         </div>
                         <div class="radio">
                             <label>
-                                <input type="radio" [checked]="domain.settings?.poRateMethod == 'Scale'" disabled name="dateRangeRadio"
+                                <input id='poDelivery2' type="radio" [checked]="domain.settings?.poRateMethod == 'Scale'" disabled name="dateRangeRadio"
                                 (focus)="helpModalListener(vari[0].SCALE, 'Date_Range_Window_or_Scale', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:17')" >
                                 {{vari[0].SCALE}}</label>
                         </div>

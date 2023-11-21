@@ -2,18 +2,18 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-8">
-            <input type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE"
+            <input id='itemMasterRelatedSegments1' type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE"
                    [disabled]="isScreenReadOnly || isRelSegmentActiveDisabled()"
                    (ngModelChange)="activeUpdated()"><label [attr.title]="vari[0].ACTIVE">{{vari[0].ACTIVE}}</label>
         </div>
         <div class="col-sm-4">
-            <button class="btn btn-primary pull-right" [attr.title]="vari[0].REACTIVATE"
+            <button id='itemMasterRelatedSegmentsButton1' class="btn btn-primary pull-right" [attr.title]="vari[0].REACTIVATE"
                     [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="!active"
                     (click)="reactivateClick()">{{vari[0].REACTIVATE}}</button>
-            <button class="btn pull-right" [attr.title]="vari[0].DELETE"
+            <button id='itemMasterRelatedSegmentsButton2' class="btn pull-right" [attr.title]="vari[0].DELETE"
                     [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="active" (click)="deleteClick()"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn pull-right" [attr.title]="vari[0].NEW" [disabled]="isScreenReadOnly || !active"
+            <button id='itemMasterRelatedSegmentsButton3' class="btn pull-right" [attr.title]="vari[0].NEW" [disabled]="isScreenReadOnly || !active"
                     (click)="addClick()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         </div>
     </div>

@@ -487,7 +487,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "chsn":         chsn,
             };
 
-            this.complainthandlingservice.unlockCh(params, cleanup);
+            this.complainthandlingservice.unlockCh(params, cleanup).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
     }
@@ -619,9 +619,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     setScreenViewOnlyMethod(true);
                     this.updateLockStatus(0, true);
@@ -933,6 +930,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
 
         if (this.domain.isFromChUIConfig) {
+            elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.domain.updateChType();

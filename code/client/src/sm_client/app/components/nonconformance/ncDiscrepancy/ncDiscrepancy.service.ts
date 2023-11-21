@@ -33,6 +33,8 @@ import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineLi
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
 import { UpdateTraceableQtyRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateTraceableQtyRequestDTO.model";
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
+import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn: "root"
@@ -93,7 +95,7 @@ export class NcDiscrepancyService {
         return this.angularDataService.validateSerialAllotment(request).pipe(map(result => result.body));
     }
 
-    processToNextNcStatus(request: NcProcessToNextStatusRequestDTO) {
+    processToNextNcStatus(request: NcProcessToNextStatusRequestDTO): Observable<NcProcessToNextStatusResponseDTO> {
         return this.angularDataService.processToNextNcStatus(request).pipe(map(result => result.body));
     }
 
@@ -360,7 +362,8 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_MODIFIED"]
             },
             {

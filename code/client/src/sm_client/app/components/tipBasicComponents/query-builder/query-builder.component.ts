@@ -850,9 +850,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     checkForSupplierNameColumnIds(conditions: (QueryDetailsType | QueryConditionType)[]): any {
         let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
         for(let conditionIndex = 0; conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
-            if(supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString())) && conditions[conditionIndex]["criteriaValue"]) {
+            if(conditions[conditionIndex]["conditions"]){
+                return this.checkForSupplierNameColumnIds(conditions[conditionIndex]["conditions"]);
+            }
+            else if(conditions[conditionIndex]["columnValue"] && supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString())) && conditions[conditionIndex]["criteriaValue"]) {
                 for(let valueIndex = 0; valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
-                    conditions[conditionIndex]["criteriaValue"][valueIndex] = conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase()
+                    conditions[conditionIndex]["criteriaValue"][valueIndex] = conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase();
                 }
             }
         }
@@ -1750,10 +1753,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.setFindValue(res);
     }
 
-    approvalGroupFindFormGridClickCancel() {
-        this.reassigneeFindFormComponent.assigneeModelClickCancel();
-    }
-
     binLocationFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
         this.findElementMulti = element.multi;
@@ -2019,12 +2018,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["processCode"] = true;
         setTimeout( () => {
-            this.processFindFormComponent.showFindForm(this.findElementMulti);
+            this.processFindFormComponent.showFindForm(null, this.findElementMulti);
         });
     }
 
+   
     processCodeFindFormGridClickOK(rows: ProcessFindFormEvent) {
-        let res = rows.map(item => item.commRefNum).join();
+        let res = rows.map(item => item.processCode).join();
         this.setFindValue(res);
     }
 

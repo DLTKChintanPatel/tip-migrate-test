@@ -174,7 +174,7 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
             "escOverdueWa":                null,
             "escNotifyWcl":                null,
             "escOverdueWcl":               null,
-            "reqTaskActionDueDate":        'T',
+            "reqTaskActionDueDate":        'F',
             "sendTaskEmailAssigned":       'T',
             "sendTaskEmailPrior":          'T',
             "commentsMtsn":                0,

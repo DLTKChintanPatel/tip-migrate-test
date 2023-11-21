@@ -17,7 +17,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.useEmailForFme" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
+                    <input id='fmeNotification1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.useEmailForFme" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
                     <label [attr.title]="vari[0].SEND_EMAILS_WITH_FME_REASSIGNMENTS">
                         {{vari[0].SEND_EMAILS_WITH_FME_REASSIGNMENTS}}
                     </label>

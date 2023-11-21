@@ -366,9 +366,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RSK", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
@@ -938,6 +935,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             if (rskData.isRskViewOnly) {
                 this.makeScreenViewOnly();
             }
+            this.domain.dispatchEvent("RSK_RECORD_CHANGED");
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
         }
@@ -1218,6 +1216,10 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     drilldownAssignedTo(): void {
         this.viewInfoDrilldown(this.domain.headerInfo.rskWhoResp, this.vari[0].ASSIGNED_TO, INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    viewDeptDrillDown(drilldownValue: string, caption: string){
+        this.viewInfoDrilldown(drilldownValue, caption, INFO_DRILLDOWN_TYPE.DEPARTMENT);
     }
 
     viewInfoDrilldown(drilldownValue: string, caption: string, drilldownType?: INFO_DRILLDOWN_TYPE): void {

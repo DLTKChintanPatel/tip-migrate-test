@@ -79,8 +79,8 @@ export class RskTypeCommonController extends BaseComponentController {
     setRecord(record: RskTypeHist, afterRecordSaved?: boolean): void {
         this.domain.currentSelectedRecord = lodash.cloneDeep(record);
         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
-        this.domain.dispatchEvent('RSK_TYPE_RECORD_CHANGED', afterRecordSaved);
         this.setAccess();
+        this.domain.dispatchEvent('RSK_TYPE_RECORD_CHANGED', afterRecordSaved);
     }
 
     dataModified(): void {

@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {NcReportsParetoService} from './ncReportsPareto.service';
@@ -10,7 +10,6 @@ import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -302,7 +301,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
             "ncDeptResp":          this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
             "ncRecNum":            this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
             "ncPo":                this.record.ncPo != undefined ? this.record.ncPo : "",
-            //ncLn: this.record.ncLn != undefined ? this.record.ncLn : null,
+            "ncLn":                this.record.ncLn != undefined ? this.record.ncLn : null,
             "ncSupplier":          this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
             "ncFactoryCode":       this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
             "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",

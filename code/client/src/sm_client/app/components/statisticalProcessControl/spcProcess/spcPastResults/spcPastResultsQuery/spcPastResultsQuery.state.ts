@@ -7,5 +7,8 @@ import { SpcPastResultsQueryComponent } from "./spcPastResultsQuery.component";
 export const spcPastResultsQueryState: Ng2StateDeclaration = { 
   name: "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
   url: "/spcpastresultsquery",
-  component: SpcPastResultsQueryComponent
+  component: SpcPastResultsQueryComponent,
+  params: {
+      "sessionSn": null,
+  }   
 };

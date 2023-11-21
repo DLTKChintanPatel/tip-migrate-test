@@ -3,18 +3,18 @@
     <div class="col-md-6">
         <div class="margin-btn-rows">{{ vari[0].DATA_MANAGER }}</div>
         <div class="margin-btn-rows">
-            <button class="btn btn-primary btn-md pull-left" type="button" (click)="goBackToDashboard()">
+            <button id='dataManagerButton1' class="btn btn-primary btn-md pull-left" type="button" (click)="goBackToDashboard()">
                 {{ vari[0].BACK }}
             </button>
         </div>
     </div>
     <div class="col-md-6">
-        <button class="btn btn-primary btn-md pull-right" type="button" (click)="addDataset()">
+        <button id='dataManagerButton2' class="btn btn-primary btn-md pull-right" type="button" (click)="addDataset()">
             {{ vari[0].NEW_DATASET }}
         </button>
         <!-- <div style="padding-top:8px;">
             <div class="pull-right" style="margin-right:5px;"> {{ vari[0].INACTIVE_STATUS }}</div>
-            <input type="checkbox"  style="margin-right:5px;" [(ngModel)]="isRstatus" (ngModelChange)="rstatusToggle()" class="sqm-checkbox pull-right">
+            <input id='dataManager1' type="checkbox"  style="margin-right:5px;" [(ngModel)]="isRstatus" (ngModelChange)="rstatusToggle()" class="sqm-checkbox pull-right">
         </div> -->
     </div>
 </div>
@@ -42,13 +42,13 @@
                                 <legend class="scheduler-border" attr.title="{{vari[0].DATASET_TYPE}}">{{vari[0].DATASET_TYPE}}</legend>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <input type="radio" [(ngModel)]="addDataSet.isDefined" value="T" (ngModelChange)="onDatasetTypeChange()" [disabled]="screenIsViewOnly || !isFreeFormDataSetAllowed"/>
+                                        <input id='dataManager2' type="radio" [(ngModel)]="addDataSet.isDefined" value="T" (ngModelChange)="onDatasetTypeChange()" [disabled]="screenIsViewOnly || !isFreeFormDataSetAllowed"/>
                                         <label>{{vari[0].DEFINED_DATASET}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <input type="radio" [(ngModel)]="addDataSet.isDefined" value="F" (ngModelChange)="onDatasetTypeChange()" [disabled]="screenIsViewOnly || !isFreeFormDataSetAllowed"/>
+                                        <input id='dataManager3' type="radio" [(ngModel)]="addDataSet.isDefined" value="F" (ngModelChange)="onDatasetTypeChange()" [disabled]="screenIsViewOnly || !isFreeFormDataSetAllowed"/>
                                         <label>{{vari[0].FREEFORM_DATASET}}</label>
                                     </div>
                                 </div>
@@ -60,7 +60,7 @@
                                     <label>{{vari[0].HIGH_ALERT}}</label>
                                 </div>
                                 <div class="col-md-9">
-                                    <input type="text" class="form-control"
+                                    <input id='dataManager4' type="text" class="form-control"
                                         [(ngModel)]="addDataSet.highAlertNotiTemplate" style="background-color: white;" readonly/>
                                     <span (click)="openNotificationTemplateFindForm(true)"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -72,7 +72,7 @@
                                     <label>{{vari[0].LOW_ALERT}}</label>
                                 </div>
                                 <div class="col-md-9">
-                                    <input type="text" class="form-control"
+                                    <input id='dataManager5' type="text" class="form-control"
                                         [(ngModel)]="addDataSet.lowAlertNotiTemplate" style="background-color: white;" readonly/>
                                     <span (click)="openNotificationTemplateFindForm(false)"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -85,24 +85,24 @@
                 <form class="datasetDetails">
                     <div class="form-group col-md-3"  [hidden]="isFreeFormDataset">
                         <label for="datasetName" class="label-block"> {{ vari[0].DATASET_NAME }} </label>
-                        <input type="text" name="dataSetName" class="form-control" [(ngModel)]="addDataSet.dataSetName" name="none" autocomplete="off">
+                        <input id='dataManager6' type="text" name="dataSetName" class="form-control" [(ngModel)]="addDataSet.dataSetName" name="none" autocomplete="off" class="required-field">
                     </div>
                     <div class="form-group col-md-3" [hidden]="isFreeFormDataset">
                         <label for="dataSource" class="label-block"> {{ vari[0].DATA_SOURCE }} </label>
-                        <select class="form-control" name="dataSource" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" >
+                        <select id='dataManagerDropdown1' class="form-control" name="dataSource" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" class="required-field" >
                             <option *ngFor="let option of dataSourcesData" value="{{option.qType}}">{{option.displayName}}</option>
                         </select>
                     </div>
                     <div class="form-group col-md-3">
                         <label for="updateFrequency" class="label-block"> {{ vari[0].UPDATE_FREQUENCY }} </label>
-                        <select class="form-control" name="updateFrequency" [(ngModel)]="addDataSet.updateFrequency" >
+                        <select id='dataManagerDropdown2' class="form-control" name="updateFrequency" [(ngModel)]="addDataSet.updateFrequency" class="required-field" >
                             <option *ngFor="let option of frequencyOptions" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
                     <div class="form-group custom-frequency-area col-md-3" *ngIf="addDataSet.updateFrequency === 'custom'">
                         <label for="customFrequency" class="label-custom-frequency"> {{ vari[0].EVERY }} </label>
-                        <input type="text" class="form-control number-field inline-form-control" [(ngModel)]="addDataSet.customFrequencyNumber" value="2" name="none" autocomplete="off"/>
-                        <select class="form-control inline-form-control frequency-selection-select-box" name="frequencyIntervals" [(ngModel)]="addDataSet.customFrequencyType">
+                        <input id='dataManager7' type="text" class="form-control number-field inline-form-control" [(ngModel)]="addDataSet.customFrequencyNumber" value="2" name="none" autocomplete="off"/>
+                        <select id='dataManagerDropdown3' class="form-control inline-form-control frequency-selection-select-box" name="frequencyIntervals" [(ngModel)]="addDataSet.customFrequencyType">
                             <option *ngFor="let option of frequencyIntervals" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
@@ -110,7 +110,7 @@
                 <br/>
                 <div class="row" [hidden]="isFreeFormDataset">
                     <div class="col-md-2 col-sm-2 col-xs-2 pull-right">
-                        <button class="btn" type="button" name="button" (click)="testDefinedQuery()">{{lang.TEST_QUERY}}</button>
+                        <button id='dataManagerButton3' class="btn" type="button" name="button" (click)="testDefinedQuery()">{{lang.TEST_QUERY}}</button>
                     </div>
                 </div>
                 <div class="panel panel-default column-builder" [hidden]="isFreeFormDataset">
@@ -122,7 +122,7 @@
                         <div class="row" *ngIf="addDataSet.dataSource">
                             <div class="margin-left-twentypx">
                                 <b>{{lang.NEW_QUERY}}</b>
-                                <button style="margin-left: 5px;" class="btn btn-default" (click)="addCondition()">
+                                <button id='dataManagerButton4' style="margin-left: 5px;" class="btn btn-default" (click)="addCondition()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                             </div>
@@ -133,13 +133,13 @@
                                     *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-1" *ngIf="element.id % 3 == 0">
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="deleteCondition(element.id)" attr.title="{{lang.DELETE}}"><i class="fa fa-minus"></i></button>
+                                    <button id='dataManagerButton5' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="deleteCondition(element.id)" attr.title="{{lang.DELETE}}"><i class="fa fa-minus"></i></button>
                                 </div>
                         
                             </div>
                             <div style="clear: both;"></div>
                             <div class="query-builder-buttons-bottom pull-right" [hidden]="isQueryViewLengthZero">
-                                <button class="btn" type="button" name="button" (click)="clearFilters()">{{lang.CLEAR_FILTERS}}</button>
+                                <button id='dataManagerButton6' class="btn" type="button" name="button" (click)="clearFilters()">{{lang.CLEAR_FILTERS}}</button>
                             </div>
                         </div>
                     </div>
@@ -151,15 +151,15 @@
                                 <div class="col-md-4 col-sm-4 col-xs-4">
                                     <div [hidden]="plusButtonClicked">
                                         <b>{{lang.NEW_QUERY}}</b>
-                                        <button style="margin-left: 5px;" class="btn btn-default" (click)="addFreeformQuery()">
+                                        <button id='dataManagerButton7' style="margin-left: 5px;" class="btn btn-default" (click)="addFreeformQuery()">
                                             <span class="glyphicon glyphicon-plus"></span>
                                         </button>
                                     </div></div>
                                 <div class="col-md-4 col-sm-4 col-xs-4"></div>
                                 <div class="col-md-4 col-sm-4 col-xs-4">
-                                    <button type="button" class="btn" [disabled]="!plusButtonClicked"
+                                    <button id='dataManagerButton8' type="button" class="btn" [disabled]="!plusButtonClicked"
                                      (click)="refreshData(vm)">{{ vari[0].REFRESH_DATA }}</button>
-                                    <button type="button" class="btn" [disabled]="!plusButtonClicked"
+                                    <button id='dataManagerButton9' type="button" class="btn" [disabled]="!plusButtonClicked"
                                      (click)="testQuery()">{{ vari[0].TEST_QUERY }}</button>
                                 </div>
                             </div>
@@ -172,7 +172,7 @@
                                             <label> {{ vari[0].DESCRIPTION}} </label>
                                         </div>
                                         <div class="col-md-10 col-sm-10 col-xs-10">
-                                            <span><input size="50px" type="text" [disabled]="screenIsViewOnly" [(ngModel)]="addDataSet.description"> </span>
+                                            <span><input id='dataManager8' size="50px" type="text" [disabled]="screenIsViewOnly" [(ngModel)]="addDataSet.description" class="required-field"> </span>
                                         </div>
                                     </div>
                                     <div class="col-md-5 col-sm-5 col-xs-5">
@@ -180,8 +180,8 @@
                                             <label for="cronBusinessUnit" class="label-block"> {{ vari[0].BUSINESS_UNIT_FOR_CRON_EXECUTE}} </label>
                                         </div>
                                         <div class="col-md-4 col-sm-4 col-xs-4">
-                                            <select class="form-control" class="form-control inline-form-control frequency-selection-select-box"
-                                            [(ngModel)]="addDataSet.cronBusinessUnit"
+                                            <select id='dataManagerDropdown4' class="form-control" class="form-control inline-form-control frequency-selection-select-box"
+                                            [(ngModel)]="addDataSet.cronBusinessUnit" class="required-field"
                                            >
 
                                             <option *ngFor="let option of avaliableBusinessUnitList" value="{{option.value}}">{{option.value}}</option>
@@ -199,15 +199,15 @@
                                             <div class="col-md-12 col-sm-12">
                                                 <div class="col-md-4 col-sm-4 col-xs-4">
                                                     <label class="label-block"> {{ vari[0].SELECT}} </label>
-                                                    <span><input size="20px" type="text" [(ngModel)]="addDataSet.selectClause"> </span>
+                                                    <span><input id='dataManager9' size="20px" type="text" [(ngModel)]="addDataSet.selectClause" class="required-field"> </span>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 col-xs-4">
                                                     <div class="col-md-2 col-sm-2 col-xs-2">
                                                         <label for="fromClause" class="label-block"> {{ vari[0].FROM}} </label>
                                                     </div>
                                                     <div class="col-md-10 col-sm-10 col-xs-10">
-                                                        <select class="form-control" class="form-control inline-form-control frequency-selection-select-box"
-                                                        [(ngModel)]="addDataSet.fromClause"
+                                                        <select id='dataManagerDropdown5' class="form-control" class="form-control inline-form-control frequency-selection-select-box"
+                                                        [(ngModel)]="addDataSet.fromClause" class="required-field"
                                                         >
                                                         <option *ngFor="let option of dataSourceForFreeForm" value="{{option.value}}">{{option.value}}</option>
 
@@ -272,16 +272,16 @@
                                             <label> {{vari[0].VALUES }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmHigh"> </span>
+                                            <span><input id='dataManager10' size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertHigh"> </span>
+                                            <span><input id='dataManager11' size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertLow"> </span>
+                                            <span><input id='dataManager12' size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmLow"> </span>
+                                            <span><input id='dataManager13' size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmLow"> </span>
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
@@ -289,11 +289,11 @@
                                             <label> {{vari[0].TRENDS }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendHigh"> </span>
+                                            <span><input id='dataManager14' size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendLow"> </span>
+                                            <span><input id='dataManager15' size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                     </div>
@@ -309,7 +309,7 @@
                                             <label> {{vari[0].POINTS_TO_PLOT }} </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <span><input size="8px" type="text" [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.pointsToPlot"> </span>
+                                            <span><input id='dataManager16' size="8px" type="text" [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.pointsToPlot"> </span>
                                         </div>
                                     </div>
                                 </div>
@@ -319,7 +319,7 @@
                                             <label> {{vari[0].POINTS_TO_STORE }} </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <span><input size="8px" type="text" [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.pointsToSave"> </span>
+                                            <span><input id='dataManager17' size="8px" type="text" [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.pointsToSave"> </span>
                                         </div>
                                     </div>
                                 </div>
@@ -337,24 +337,24 @@
                         <div class="row" *ngIf="addDataSet.dataSource">
                             <div class="col-md-5">
                                 <label for="columnsToSelect" class="label-block"> {{ vari[0].COLUMNS_AVAILABLE}} </label>
-                                <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsToSelect">
+                                <select id='dataManagerDropdown6' class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsToSelect">
                                     <option *ngFor="let option of addDataSet.remainingColumns" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
                             </div>
                             <div class="col-md-2">
                                 <div class="list-buttons">
-                                    <button class="btn btn-md" type="button" (click)="addToSelectedColumns()">
+                                    <button id='dataManagerButton10' class="btn btn-md" type="button" (click)="addToSelectedColumns()">
                                         <i class="fa fa-arrow-right"></i>
                                     </button>
-                                    <button class="btn btn-md" type="button" (click)="removeSelectedColumns()">
+                                    <button id='dataManagerButton11' class="btn btn-md" type="button" (click)="removeSelectedColumns()">
                                         <i class="fa fa-arrow-left"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="col-md-5">
                                 <label for="columnsSelected" class="label-block"> {{ vari[0].DRILLDOWN_COLUMNS}} </label>
-                                <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsSelected">
+                                <select id='dataManagerDropdown7' class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsSelected">
                                     <option *ngFor="let option of addDataSet.selectedColumns" [disabled]="option.isDisabled" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
@@ -362,14 +362,14 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="aggregateFunction" class="label-block"> {{ vari[0].AGGREGATE_FUNCTION}} </label>
-                                        <select class="form-control required-field" [disabled]="aggregateFunctionDisabled" (ngModelChange)="onChangeOfAggregateFunction()" [(ngModel)]="addDataSet.aggregateFunction">
+                                        <select id='dataManagerDropdown8' class="form-control required-field" [disabled]="aggregateFunctionDisabled" (ngModelChange)="onChangeOfAggregateFunction()" [(ngModel)]="addDataSet.aggregateFunction">
                                             <option *ngFor="let option of aggregateFunctions" value="{{option.value}}">{{option.displayLabel}}</option>
 
                                         </select>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="aggregate" class="label-block"> {{ vari[0].AGGREGATE_COLUMN}} </label>
-                                        <select class="form-control" [ngClass]="{'required-field': addDataSet.aggregateFunction && addDataSet.aggregateFunction != 'count'}" [disabled]="!aggregateColumnEnabled" [(ngModel)]="addDataSet.aggregateColumn">
+                                        <select id='dataManagerDropdown9' class="form-control" [ngClass]="{'required-field': addDataSet.aggregateFunction && addDataSet.aggregateFunction != 'count'}" [disabled]="!aggregateColumnEnabled" [(ngModel)]="addDataSet.aggregateColumn">
                                             <option *ngFor="let option of addDataSet.aggregateColumns" value="{{option.id}}">{{option.name}}</option>
 
                                         </select>
@@ -384,18 +384,18 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="col-md-4 col-sm-4 col-xs-4">
                         <label> {{vari[0].REVISED_BY }} </label>
-                        <span><input type="text" [disabled]="true" n [(ngModel)]="addDataSet.whoModified"> </span>
+                        <span><input id='dataManager18' type="text" [disabled]="true" n [(ngModel)]="addDataSet.whoModified"> </span>
                     </div>
                     <div class="col-md-5 col-sm-5 col-xs-5">
                         <label> {{vari[0].DATE_REVISED }} </label>
-                        <span><input size="25px" type="text" [disabled]="true" n [(ngModel)]="addDataSet.dateModified"> </span>
+                        <span><input id='dataManager19' size="25px" type="text" [disabled]="true" n [(ngModel)]="addDataSet.dateModified"> </span>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-3"></div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn" data-dismiss="modal">{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" (click)="saveUpdateDataSet()" [ngClass]="{ 'disable-cursor': isAddDataSetModalSubmitBtnDisabled() }"  [disabled]="isAddDataSetModalSubmitBtnDisabled()">{{ vari[0].SAVE }}</button>
+                <button id='dataManagerButton12' type="button" class="btn" data-dismiss="modal">{{ vari[0].CANCEL }}</button>
+                <button id='dataManagerButton13' type="button" class="btn btn-primary" (click)="saveUpdateDataSet()" [ngClass]="{ 'disable-cursor': isAddDataSetModalSubmitBtnDisabled() }"  [disabled]="isAddDataSetModalSubmitBtnDisabled()">{{ vari[0].SAVE }}</button>
             </div>
         </div>
     </div>
@@ -413,8 +413,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="deactivateDataSet()">{{ vari[0].DELETE}}</button>
+                    <button id='dataManagerButton14' type="button" class="btn" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='dataManagerButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="deactivateDataSet()">{{ vari[0].DELETE}}</button>
                 </div>
             </div>
         </div>

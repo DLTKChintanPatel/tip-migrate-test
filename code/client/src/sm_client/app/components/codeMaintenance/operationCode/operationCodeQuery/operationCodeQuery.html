@@ -8,7 +8,7 @@
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].OPERATION_CODE}}">
                     {{vari[0].OPERATION_CODE}}
                 </label>
-                <input type="text" class="form-control uppercase" [(ngModel)]="operationCode" maxlength="15" capitalize="true" name="none" autocomplete="off"
+                <input id='operationCodeQuery1' type="text" class="form-control uppercase" [(ngModel)]="operationCode" maxlength="15" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:0')" >
                 <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
@@ -16,18 +16,18 @@
                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">
                     {{vari[0].DESCRIPTION}}
                 </label>
-                <input type="text" class="form-control" [(ngModel)]="operationDesc" maxlength="60"  name="none"
+                <input id='operationCodeQuery2' type="text" class="form-control" [(ngModel)]="operationDesc" maxlength="60"  name="none"
                 autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:1')">
             </div>
             <div class=" equal-margin has-feedback">
                 <label>{{vari[0].ROUTE_CODE }}</label>
-                <input type="text" [(ngModel)]="routeCode" maxlength="32" class="form-control"  [ngClass]="{'required-field': drawRedBorder}" capitalize="true" name="none"
+                <input id='operationCodeQuery3' type="text" [(ngModel)]="routeCode" maxlength="50" class="form-control"  [ngClass]="{'required-field': drawRedBorder}" capitalize="true" name="none"
                 autocomplete="off" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:2')" />
                 <span (click)="openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label>{{vari[0].OPERATION_METHOD }}</label>
-                <select [(ngModel)]="launchExternalType" class="form-control" [disabled]="isReadOnly" name="launchExternalType"
+                <select id='operationCodeQueryDropdown1' [(ngModel)]="launchExternalType" class="form-control" [disabled]="isReadOnly" name="launchExternalType"
                 (change)="operationMethodSet()" (focus)="helpModalListener(vari[0].OPERATION_METHOD, 'Operation_Method', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:3')" >
                 <option *ngFor="let item of operationMethodList | keyvalue" [value]="item.key">{{item.key}}</option>
                 </select>
@@ -68,7 +68,7 @@
                                 <label>{{vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
                             </div>
                             <div>
-                                <select class="form-control" [(ngModel)]="reqSfeWitness" (focus)="helpModalListener(vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:10')" name="reqSfeWitness">
+                                <select id='operationCodeQueryDropdown2' class="form-control" [(ngModel)]="reqSfeWitness" (focus)="helpModalListener(vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:10')" name="reqSfeWitness">
                                     <option *ngFor="let select of reqSfeWitnessList" [value]="select.value">{{select.name}}</option>
                                 </select>
                             </div>
@@ -77,7 +77,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label>{{vari[0].APPROVAL_GROUP }}</label>
-                            <input type="text" maxlength="8" [(ngModel)]="approvalGroup" capitalize="true" class="form-control" (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:11')" name="approvalGroup"/>
+                            <input id='operationCodeQuery4' type="text" maxlength="8" [(ngModel)]="approvalGroup" capitalize="true" class="form-control" (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:11')" name="approvalGroup"/>
                             <span (click)="openApprovalGroupFindForm('approvalGroup')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -92,7 +92,7 @@
                                 <label>{{vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
                             </div>
                             <div>
-                                <select class="form-control" [(ngModel)]="alwProcOpenActionItem" >
+                                <select id='operationCodeQueryDropdown3' class="form-control" [(ngModel)]="alwProcOpenActionItem" >
                                     <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                                 </select>
                             </div>
@@ -101,7 +101,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label>{{vari[0].APPROVAL_GROUP }}</label>
-                            <input type="text" maxlength="8" [(ngModel)]="inspectApprovalGrp" capitalize="true" class="form-control" name="none"/>
+                            <input id='operationCodeQuery5' type="text" maxlength="8" [(ngModel)]="inspectApprovalGrp" capitalize="true" class="form-control" name="none"/>
                             <span (click)="openApprovalGroupFindForm('inspectApprovalGrp')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -156,17 +156,17 @@
             </div>
             <div class="equal-margin">
                 <label>{{vari[0].SEGMENT_TYPE }}</label>
-                <select [(ngModel)]="segmentType" class="form-control"  (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:20')">
+                <select id='operationCodeQueryDropdown4' [(ngModel)]="segmentType" class="form-control"  (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:20')">
                     <option *ngFor="let option of segmentTypeList; trackBy: trackTabBy" [value]="option.name">{{option.name}}</option>
                 </select>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEGMENT_NAME}}">{{vari[0].SEGMENT_NAME}}</label>
-                <input type="text" maxlength="40" class="form-control" [(ngModel)]="segmentName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:21')">
+                <input id='operationCodeQuery6' type="text" maxlength="40" class="form-control" [(ngModel)]="segmentName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:21')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
-                <input type="text" validate-number class="form-control" [(ngModel)]="planNumber" (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'Plan_Number', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')" name="none">
+                <input id='operationCodeQuery7' type="text" validate-number class="form-control" [(ngModel)]="planNumber" (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'Plan_Number', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')" name="none">
            </div>    
             <div>
                 <fieldset class="scheduler-border">
@@ -190,12 +190,12 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="usingChildren"></dx-check-box>
+                    <dx-check-box id='operationCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="usingChildren"></dx-check-box>
                 </span>
-                <dx-check-box [(ngModel)]="activeRecords"></dx-check-box>
+                <dx-check-box id='operationCodeQueryCheckbox2' [(ngModel)]="activeRecords"></dx-check-box>
                 <label (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:25')" >{{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='operationCodeQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='operationCodeQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
@@ -218,7 +218,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCodeQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

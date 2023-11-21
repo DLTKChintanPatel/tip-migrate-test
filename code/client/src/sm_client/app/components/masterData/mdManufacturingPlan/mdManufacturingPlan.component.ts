@@ -265,7 +265,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
             "mrpRouteRev":          "NEW",
-            "routeNumber":          1
+            "routeNumber":          1,
+            "approvalMtsn":         0,
+            "attachGrpAppr":        0,
+            "shopFloorHeaderMtsn":  0
 
         };
     }
@@ -308,7 +311,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
                     this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                self.deleteOrReactivateManufacturingPlan('I');
+                                self.deleteOrReactivateManufacturingPlanButtonClicked('I');
                             }
                         });
                 } else {
@@ -319,6 +322,19 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
                 }
             });
         });
+    }
+
+    deleteOrReactivateManufacturingPlanButtonClicked(rStatus) {
+        if (rStatus === 'A') {
+            this.messageDialogBoxService.show(this.getVariMessage("REACTIVATE_CONFIRM_MANUFACTURING_PLAN"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => { 
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateManufacturingPlan(rStatus);
+                }
+            });
+        } else {
+            this.deleteOrReactivateManufacturingPlan(rStatus);
+        }
     }
 
     deleteOrReactivateManufacturingPlan(rStatus) {
@@ -483,7 +499,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         });
     }
 
-    selectWorkOrderFind(selectedRows) {
+    selectWorkOrderFind(selectedRows: WorkOrderFindFormEvent) {
         
         hideModal("#workorderfindform");
         let workOrders = [];
@@ -515,11 +531,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             "disableRouteNumber":  true,
             "routeNumber":         this.domain.currentSelectedRecord.routeNumber,
         };
-       // openWorkOrderFindForm(this, null, null, null, true, findForm, true);
-
-        this.workOrderFindFormComponent.showFindForm(true, true);
-        
-        //showModal("#WorkOrderFind");
+       this.workOrderFindFormComponent.showFindForm(true, true, null, null, null, null, findForm);
     }
 
     recordChanged() {

@@ -130,12 +130,14 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             superOnContentReady(e);
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info('onContentReady', e);
-            this.gridListDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
-            });
-            this.gridListDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
-            });
+            if (this.gridListDataSource) {
+                this.gridListDataSource.initializeSelectionOnContentReady(e.component, {
+                    forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
+                });
+                this.gridListDataSource.applyFilterAndSortingChanges(e.component, {
+                    changeRecordSelection: this.updateGridRow.bind(this)
+                });
+            }
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);

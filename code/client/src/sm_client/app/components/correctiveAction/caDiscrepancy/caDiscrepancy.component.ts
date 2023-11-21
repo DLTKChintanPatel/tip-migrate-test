@@ -1040,7 +1040,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				.forEach(element => {
 					if (element) {
 						element.localizationService = this.caTypeDomain.localizationService;
-						element.labelEditEnabled = this.userData.isWebAdmin;
+						element.labelEditEnabled = this.userData.isWebAdmin && !this.caTypeDomain.isScreenReadOnly;
 					}
 				});
 		}
@@ -1624,6 +1624,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
                 this.domain.setSelectedListRow(this.caData.caResults);
                 this.domain.setHeaderInfo( data.caRecord );
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {

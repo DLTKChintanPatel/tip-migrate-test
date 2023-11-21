@@ -16,7 +16,7 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" [title]="vari[0].CERTIFICATION_REPORT_MEMO">{{vari[0].CERTIFICATION_REPORT_MEMO}}</legend>
-                    <dx-html-editor #certificationReportTextContainer
+                    <dx-html-editor id='gtTypeHistoryHTMLEditor1' #certificationReportTextContainer
                         [(value)]="certificationReportForType"
                         [readOnly]="true"
                         [disabled]="false"
@@ -29,7 +29,7 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
-                    <dx-html-editor #commentsTextContainer
+                    <dx-html-editor id='gtTypeHistoryHTMLEditor2' #commentsTextContainer
                         [(value)]="commentsForType"
                         [readOnly]="true"
                         [disabled]="false"

@@ -44,6 +44,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('massUpdate', { static: false }) massUpdate: ElementRef;
     planningStatus: string;
+    massUpdateDisabled: boolean;
 
     constructor(gridViewService: GridViewService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
@@ -67,6 +68,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.massUpdateRecords = [];
         this.routeCodeList = this.purchasingDetailService.routeCodeList;
         this.purchasingDetailService.multipleSelection = false;
+        this.massUpdateDisabled = true;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
         });
@@ -113,7 +115,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.purchasingDetailService.poLineList,
+            "store":    this.purchasingDetailService.poLineList.slice(),
             "paginate": false
         });
     }
@@ -133,6 +135,8 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.selection.mode = this.selectMode;
+        gridConfig.selection.showCheckBoxesMode = "none";
+        gridConfig.selection.allowSelectAll = false;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info('onContentReady');
@@ -141,7 +145,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             if (self.purchasingDetailService.poLineList && self.purchasingDetailService.poLineList.length > 0) {
                 if (self.purchasingDetailService.firstLoad) {
                     self.purchasingDetailService.firstLoad = false;
-                    self.purchasingDetailService.sortedFilteredGpoLineList = self.mapSource.store()._array;
+                    self.purchasingDetailService.sortedFilteredGpoLineList = self.mapSource.store() ? (self.mapSource.store() as any)._array : [];
                     let keys = e.component.getSelectedRowKeys();
                     if ( keys.length == 0 && (!self.purchasingDetailService.origPoLine || lodash.isEqual(self.purchasingDetailService.origPoLine, {}))) {
                         self.purchasingDetailService.opLineIndex = 0;
@@ -162,7 +166,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                     self.sortOptions = newSortOptions;
                     self.mapSource.filter(self.filter ? self.filter : null);
                     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.purchasingDetailService.sortedFilteredGpoLineList = self.mapSource.store()._array.slice();
+                    self.purchasingDetailService.sortedFilteredGpoLineList = self.mapSource.store() ? (self.mapSource.store() as any)._array : [];
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
                             $log.info('My filtered datasource', items);
@@ -203,9 +207,11 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         };
         gridConfig['onSelectionChanged'] = (e) => {
             if (e.selectedRowsData.length > 0) {
+                this.massUpdateDisabled = e.selectedRowsData.length > 1 ? false : true;
                 self.purchasingDetailService.origPoLine = e.selectedRowsData[0];
                 self.purchasingDetailService.opLineIndex = self.purchasingDetailService.sortedFilteredGpoLineList.findIndex((row) => row.riPoLineItemPk == e.selectedRowsData[0].riPoLineItemPk);
             } else {
+                this.massUpdateDisabled = true;
                 self.clearGridSelection();
             }
         };
@@ -229,12 +235,15 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         if (this.purchasingDetailService.multipleSelection) {
             this.selectMode = 'multiple';
             multipleSelectCheckBox = "always";
+            this.dataGrid.getGridInstance().option('selection.allowSelectAll', 'true');
         } else {
             this.selectMode = 'single';
             multipleSelectCheckBox = "none";
+            this.dataGrid.getGridInstance().option('selection.allowSelectAll', 'false');
         }
         this.dataGrid.getGridInstance().option('selection.mode', this.selectMode);
         this.dataGrid.getGridInstance().option('selection.showCheckBoxesMode', multipleSelectCheckBox); 
+        this.dataGrid.getGridInstance().refresh();
     }
 
     updateHeaderSection(rowData) {
@@ -327,11 +336,12 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         let dataGrid = this.dataGrid.getGridInstance();
         this.purchasingDetailService.origPoLine = this.purchasingDetailService.sortedFilteredGpoLineList[this.purchasingDetailService.opLineIndex];
         if (this.purchasingDetailService.origPoLine) {
-            dataGrid.selectRows(this.purchasingDetailService.origPoLine, false);
             this.updateHeaderSection(this.purchasingDetailService.origPoLine);
             setTimeout(() => {
+                dataGrid.selectRows([this.purchasingDetailService.origPoLine],false);
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.purchasingDetailService.opLineIndex, this.purchasingDetailService.origPoLine);
             }, 800);
+            
         }
     }
 

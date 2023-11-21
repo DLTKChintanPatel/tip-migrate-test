@@ -10,12 +10,12 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin form-group">
                         <label class="wrap-lablel" [attr.title]="vari[0].TASK_CODE">{{vari[0].TASK_CODE}}</label>
-                        <input type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.taskCode"
+                        <input id='mdTaskCodeQuery1' type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.taskCode"
                             capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TASK_CODE, 'Task_Code', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:1')" >
                     </div>
                     <div class="equal-margin form-group">
                         <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.taskDesc" name="none" autocomplete="off"
+                        <input id='mdTaskCodeQuery2' type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.taskDesc" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:2')" >
                     </div>
                 </div>
@@ -35,7 +35,7 @@
                         <label [attr.title]="vari[0].APPLIES_TO_CHANGE_MANAGEMENT">{{vari[0].APPLIES_TO_CM}}</label>
                     </div>
                 </div>
-                <div class="col-md-2 col-sm-3">
+                <div class="col-md-2 col-sm-3" *ngIf="domain.fromModule != 'DM'">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <dx-check-box id="appliesToApqViewer" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToAPQ"
                             (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
@@ -66,7 +66,7 @@
                         </fieldset>
                     </div>
                 </div>
-                <div class="col-md-6 col-sm-6">
+                <div class="col-md-6 col-sm-6" *ngIf="domain.fromModule != 'DM'">
                     <div class="equal-margin pl128">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" [attr.title]="vari[0].ORDER_BY">{{vari[0].APQ_TASK_COMPLETION}}</legend>

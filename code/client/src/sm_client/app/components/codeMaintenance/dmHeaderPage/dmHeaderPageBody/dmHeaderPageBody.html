@@ -12,7 +12,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label >{{vari[0].SHOW_DOCUMENT_TITLE}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody1' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showTitle"
@@ -24,7 +24,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DOCUMENT_TYPE}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody2' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showType"
@@ -36,7 +36,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DOCUMENT_REVISION}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody3' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showRevision"
@@ -48,7 +48,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DOCUMENT_CATEGORY}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody4' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showCategory"
@@ -60,7 +60,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DOCUMENT_DEPARTMENT}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody5' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showDepartment"
@@ -72,7 +72,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_CHECK_OUTIN_DETAILS}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody6' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showChkoutinDetails"
@@ -88,7 +88,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DOCUMENT_AUTHOR}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody7' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showAuthor"
@@ -100,7 +100,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DOCUMENT_OWNER}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody8' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showOwner"
@@ -112,7 +112,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DOCUMENT_PROJECT}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody9' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showProject"
@@ -124,7 +124,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DATE_RELEASED}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody10' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showDateReleased"
@@ -136,7 +136,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].SHOW_DM_REVISION}}</label>
-                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                        <input id='dmHeaderPageBody11' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"  
                                             (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.showDmRevision"
@@ -156,7 +156,7 @@
                         <div class="col-lg-6 col-md-10 col-sm-12">
                             <div>
                                 <label>{{vari[0].SHOW_DOCUMENT_APPROVALS}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                <input id='dmHeaderPageBody12' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                     tipTrueFalseValue trueValue="T" falseValue="F"
                                     (ngModelChange)="domain.dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.showApprovals"
@@ -169,7 +169,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [disabled]="domain.isScreenReadOnly" (ngModelChange)="domain.dataModified()"
+                                        <input id='dmHeaderPageBody13' type="radio" [disabled]="domain.isScreenReadOnly" (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.reportApprovalType" value="T" id="T"
                                             (focus)="helpModalListener(vari[0].LATEST_REVISION_APPROVALS, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:12')"/>
                                         {{vari[0].LATEST_REVISION_APPROVALS}}
@@ -179,7 +179,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [disabled]="domain.isScreenReadOnly" (ngModelChange)="domain.dataModified()"
+                                        <input id='dmHeaderPageBody14' type="radio" [disabled]="domain.isScreenReadOnly" (ngModelChange)="domain.dataModified()"
                                             [(ngModel)]="domain.currentSelectedRecord.reportApprovalType" value="F" id="F"
                                             (focus)="helpModalListener(vari[0].COMPLETE_REVISION_APPROVAL_LIST, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:13')" />
                                         {{vari[0].COMPLETE_REVISION_APPROVAL_LIST}}
@@ -197,14 +197,14 @@
                         <div class="row">
                             <div class="col-sm-2 text-right">
                                 <label >{{vari[0].SHOW_FOOTER}}</label>
-                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                <input id='dmHeaderPageBody15' type="checkbox" [disabled]="domain.isScreenReadOnly"
                                     tipTrueFalseValue trueValue="T" falseValue="F"
                                     (ngModelChange)="domain.dataModified()"
                                     [(ngModel)]="domain.currentSelectedRecord.addPageFooter"
                                     (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:14')"/>
                             </div>
                             <div class="col-sm-9">
-                                <dx-html-editor #footerHtmlEditor
+                                <dx-html-editor id='dmHeaderPageBodyHTMLEditor1' #footerHtmlEditor
                                     [(value)]="domain.currentSelectedRecord.pageFooterText"
                                     [readOnly]="domain.isScreenReadOnly"
                                 ></dx-html-editor>

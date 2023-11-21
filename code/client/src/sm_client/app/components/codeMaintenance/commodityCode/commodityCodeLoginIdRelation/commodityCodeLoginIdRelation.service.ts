@@ -42,6 +42,7 @@ export class CommodityCodeLoginIdRelationService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'commodityCodeLoginIdRelationGrid1',
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'loginId',
@@ -50,6 +51,7 @@ export class CommodityCodeLoginIdRelationService {
                 "editCellTemplate": "loginIdEditTemplate"
             },
             {
+				"id":	'commodityCodeLoginIdRelationGrid2',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'firstName',
@@ -57,6 +59,7 @@ export class CommodityCodeLoginIdRelationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'commodityCodeLoginIdRelationGrid3',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'lastName',
@@ -64,6 +67,7 @@ export class CommodityCodeLoginIdRelationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'commodityCodeLoginIdRelationGrid4',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'phoneNumber',
@@ -71,6 +75,7 @@ export class CommodityCodeLoginIdRelationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'commodityCodeLoginIdRelationGrid5',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'departmentNumber',
@@ -78,6 +83,7 @@ export class CommodityCodeLoginIdRelationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'commodityCodeLoginIdRelationGrid6',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'title',
@@ -85,6 +91,7 @@ export class CommodityCodeLoginIdRelationService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'commodityCodeLoginIdRelationGrid7',
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',

@@ -6,31 +6,31 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button type="button" class="btn btn-md btn-primary" (click)="printLabel()" [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum) || domain.viewOnly || !domain.enablePrintLable">
+                <button id='gtMasterButton1' type="button" class="btn btn-md btn-primary" (click)="printLabel()" [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum) || domain.viewOnly || !domain.enablePrintLable">
                     {{vari[0].PRINT_LABELS}}</button>
-                <button class="btn btn-md  btn-primary" attr.title="{{vari[0].COPY_WIZARD}}" [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum) || domain.viewOnly"
+                <button id='gtMasterButton2' class="btn btn-md  btn-primary" attr.title="{{vari[0].COPY_WIZARD}}" [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum) || domain.viewOnly"
                     [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="triggerCopy()">{{ vari[0].COPY_WIZARD }}</button>
-                <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedToolNum == 0 && !domain.lockedByOther" 
+                <button id='gtMasterButton3' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedToolNum == 0 && !domain.lockedByOther" 
                     [disabled]="!checkEnableLock() || isNullOrEmpty(domain.currentSelectedRecord)"><i class="fa fa-lock fa-lg"></i></button>
-                <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedToolNum != 0 || domain.lockedByOther" 
+                <button id='gtMasterButton4' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedToolNum != 0 || domain.lockedByOther" 
                     [disabled]="!checkEnableLock() || isNullOrEmpty(domain.currentSelectedRecord)"><i class="fa fa-unlock fa-lg"></i></button>
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || creationDisabled" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'"
+                <button id='gtMasterButton5' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='gtMasterButton6' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='gtMasterButton7' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='gtMasterButton8' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='gtMasterButton9' class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || creationDisabled" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
+                <button id='gtMasterButton10' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
                     [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)"
+                <button id='gtMasterButton11' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)"
                     [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)"
+                <button id='gtMasterButton12' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)"
                     [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}"  [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum)" 
+                <button id='gtMasterButton13' class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}"  [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum)" 
                     (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
-                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
+                <button id='gtMasterButton14' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
                     [hidden]="domain.currentSelectedRecord?.rstatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }} </button>
-                <button class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button id='gtMasterButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -55,43 +55,43 @@
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsFormView232')">
                 <a id="tab_11" attr.title="{{vari[0].IDENTIFICATION }}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasteridentification"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="userData.gtData?.gtTypeObj?.maintScreen == 0">
+            <li role="presentation" uiSrefActive="active" *ngIf="userData.gtData?.gtTypeObj?.maintScreen == 0 && tabShouldDisplay('GTtsPropertyRecord232') ">
                 <a id="tab_10" attr.title="{{vari[0].PROPERTY_RECORD }}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterpropertyrecord"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].PROPERTY_RECORD }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsTestStation232')">
                 <a id="tab_9" attr.title="{{vari[0].TEST_STATION }}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterteststation"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].TEST_STATION }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsCalibration232')">
                 <a id="tab_8" attr.title="{{vari[0].CALIBRATION_INSTPECTION}}" class="inner_tab wrap-lablel"
                     uiSref="app.gtmaster.gtmastercalibration" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CALIBRATION_INSTPECTION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsStandardToolNumber232')">
                 <a id="tab_7" attr.title="{{vari[0].STANDARD_TOOL_NUMBER_RELATION }}" class="inner_tab wrap-lablel"
                     uiSref="app.gtmaster.gtmasterstandardtoolnumberrelation" aria-controls="tab_disposition" role="tab">
                     {{vari[0].STANDARD_TOOL_NUMBER_RELATION }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsPreventiveMaintenance232')">
                 <a id="tab_6" attr.title="{{vari[0].PREVENTIVE_MAINTENANCE }}" class="inner_tab wrap-lablel"
                     uiSref="app.gtmaster.gtmasterpreventivemaintenance" aria-controls="tab_disposition" role="tab">
                     {{vari[0].PREVENTIVE_MAINTENANCE }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsToolStatus232')">
                 <a id="tab_5" attr.title="{{vari[0].ASSET_STATUS}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmastertoolstatus"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ASSET_STATUS}}
@@ -138,8 +138,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="showWarningBeforDeleting()">{{vari[0].YES}}</button>
+                <button id='gtMasterButton16' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='gtMasterButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="showWarningBeforDeleting()">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -151,7 +151,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='gtMasterButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -162,11 +162,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button id='gtMasterButton19' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].GT_MASTER}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
+                    <button id='gtMasterButton20' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='gtMasterButton21' type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -178,7 +178,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="currentRecord"
+                                        <input id='gtMaster1' type="radio" [(ngModel)]="processReport.reportOption" value="currentRecord"
                                             (focus)="helpModalListener(vari[0].CURRENT_RECORD, 'Report_Option', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:0')" />
                                             {{vari[0].CURRENT_RECORD}}
                                     </label>
@@ -187,7 +187,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="allRecordsInCurrentQuery"
+                                        <input id='gtMaster2' type="radio" [(ngModel)]="processReport.reportOption" value="allRecordsInCurrentQuery"
                                             (focus)="helpModalListener(vari[0].ALL_RECORD_IN_CURRENT_QUERY, 'Report_Option', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:1')"/>
                                             {{vari[0].ALL_RECORD_IN_CURRENT_QUERY}}
                                     </label>
@@ -201,7 +201,7 @@
                                 <div class="pull-right">
                                     <label>
                                         {{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport"
+                                        <input id='gtMaster3' type="checkbox" [(ngModel)]="processReport.showSqlQueryOnReport"
                                             (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:2')"
                                             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                     </label>
@@ -223,14 +223,14 @@
                 <div>{{vari[0].CURRENT_ASSET_NUMBER}} : {{domain.currentSelectedRecord?.toolNum}}</div>
                 <div>
                     {{vari[0].NEW_ASSET_NUMBER}} : 
-                    <input style="text-transform: uppercase" id="newAssetNumberInput" type="text" [(ngModel)]=domain.copyWizardNewRecordAssetNumber>
+                    <input style="text-transform: uppercase" id="newAssetNumberInput" type="text" [disabled]="!isCopyWizardToolNumEditable" [(ngModel)]=domain.copyWizardNewRecordAssetNumber>
                 </div>
                 
             </div>
             <div class="modal-footer">
-                <button type="button" (click)="discardAllCopy()" class="btn-sm btn-primary">{{vari[0].CANCEL}}</button>
-                <button type="button" (click)="storeNewCopy()" class="btn-sm btn-primary" >{{vari[0].OK}}</button>
-                <button type="button" [disabled]="domain.copyWizardNewRecordList.length === 0" (click)="saveAllNewCopy()" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].END_SESSION}}</button>
+                <button id='gtMasterButton22' type="button" (click)="discardAllCopy()" class="btn-sm btn-primary">{{vari[0].CANCEL}}</button>
+                <button id='gtMasterButton23' type="button" (click)="storeNewCopy()" class="btn-sm btn-primary" >{{vari[0].OK}}</button>
+                <button id='gtMasterButton24' type="button" [disabled]="domain.copyWizardNewRecordList.length === 0" (click)="saveAllNewCopy()" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].END_SESSION}}</button>
             </div>
         </div>
     </div>

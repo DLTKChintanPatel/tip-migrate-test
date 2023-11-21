@@ -22,7 +22,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveRiSubTierAssociationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiSubTierAssociationRequestDTO.model';
 import { RiSubTierAssociation } from 'src/sm_client/app/common/dataservice/domain/riSubTierAssociation.model';
-import { RiAuditTrail } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -41,7 +41,7 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { map } from 'rxjs/operators';
-import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
+import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -143,6 +143,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.linkedNcCreationPrompt.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
+        this.riNcHistoryModal.componentSetter(element);
+    }
     
     constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, 
         public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
@@ -189,8 +192,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
-
-        this.findFormLoaded = {};
         
         this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
@@ -253,6 +254,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         }
 
         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+
+        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+            this.openRiNcHistoryModal();
+        }
     }
 
     ngOnDestroy(): void {
@@ -927,12 +934,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            this.findFormLoaded.riaudittrailmodal = true;
             this.riAuditTrail.loadComponent().then(element => {
                 element.openRiAuditTrailModal(params);
             })
@@ -958,7 +964,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         this.domain.riAssociatedSubTierSuppliersGridData[i].supplierName = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierName;
                     }
                 }
-                this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true
                 this.riAssociatedSubTierSuppliersListing.loadComponent().then(element => {
                     element.openRIAssociatedSubTierSuppliersListingModal();
                 })
@@ -1045,16 +1050,14 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     printLabel() {
-        this.findFormLoaded.rilabelmodal = true;
         this.riLabel.loadComponent().then(element => {
             element.openRiLabelModal();
         })
     }
 
     openLocationCodeFindForm() {
-        let findFormParams = {"moduleType": "RI"};
         this.locationFindForm.loadComponent().then(element => {
-            element.showFindForm(findFormParams, false);
+            element.showFindForm();
         })
     }
 
@@ -1216,6 +1219,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.nonTraceableResultService.getTccTop(this);
         this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this);
         this.tccBottomView = this.nonTraceableResultService.getTccBottom(this);
@@ -1233,7 +1237,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     startCreateConfig() {
-        this.tccData = {};
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
         this.tccData.partRevision = this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
@@ -1501,7 +1504,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "machine":      'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
-        this.findFormLoaded.tipspcpastresultsdetails = true;
 
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);

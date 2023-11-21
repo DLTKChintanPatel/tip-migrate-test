@@ -977,7 +977,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
             "fromNamePlate": scan.fromNamePlate ? true : this.isFromNamePlate(x, y)
         };
 
-        this.detect();
+        if (!this.checkOverlapWithExistingBubbles(this.detectionParams)) {
+            this.detect();
+        } else {
+            this.cropAndDetect();
+        }
     }
 
     detect() {
@@ -1163,9 +1167,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             return;
         }
         if (!pageChanged) {
-            if (this.bubbleElements && this.bubbleElements.length > 0) {
-                this.removeAllBubbles();
-            }
             this.autoScanOngoing = true;
             this.showHideAutoScanPrompt(false);
             if (this.currentPage != 1) {
@@ -1203,6 +1204,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "namePlateX":    seg.namePlateX,
                     "namePlateY":    seg.namePlateY
                 };
+
                 let merged = false;
                 for (let j in this.autoScans) {
                     let existingSeg = this.autoScans[j];
@@ -1218,6 +1220,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
             }
         }
+
         this.cropAndDetect();
     }
 
@@ -3327,16 +3330,17 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.dataModified();
         }
         this.criteriaModalOpened = false;
-        this.loadSpecificCriterias()
+        this.loadSpecificCriterias(this.charManagementRecord.inspectionType)
         .then(() => {
             hideModal("#openCriteriaModal");
         });
     }
 
-    loadSpecificCriterias() {
-        let promise1 = this.riSpecificCriteria.loadComponent();
-        let promise2 = this.specificCriteria.loadComponent();
-        return Promise.all([promise1, promise2]);
+    loadSpecificCriterias(inspectionType: string) {
+        return new Promise((resolve, reject) => {
+            let promise = inspectionType == 'IP' ? this.specificCriteria.loadComponent() : this.riSpecificCriteria.loadComponent();
+            resolve(promise);
+        });
     }
 
     criteriaClickCancel() {
@@ -3381,7 +3385,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     showCriteriaModal() {
-        this.loadSpecificCriterias().then(() => {
+        this.loadSpecificCriterias(this.charManagementRecord.inspectionType).then(() => {
             this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
             this.criteriaModalOpened = true;
             this.currentCriteriaModalScope = this.charManagementRecord.inspectionType == "IP" ? this.ipCriteriaModalScope : this.riCriteriaModalScope;
@@ -3467,12 +3471,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
         criteriaScope.initializeCustomDataVariables();
         criteriaScope.emptyDescriptionFields();
         criteriaScope.loadDataOnScreen(true);
+        criteriaScope.getAttachmentSettings();
     }
 
     prepareRiDomain(criteriaScope) {
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
+        criteriaScope.domain.riSetup = this.domain.riSetup;
+        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
         criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
@@ -3480,6 +3487,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (!criteriaScope.domain) {
             criteriaScope.domain = {};
         }
+        criteriaScope.domain.ipSetup = this.domain.ipSetup;
+        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
         criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
@@ -4404,5 +4413,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.partNumberHeaderInfo.partNumberList.splice(index, 1);
             this.headerPartNumberRelationGridUpdated();
         }
+    }
+
+    checkOverlapWithExistingBubbles(newSeg) : boolean {
+        let overLap : boolean = false;
+        lodash.forEach(this.bubbleElements, (bubble) => {
+            if (bubble.pageNo === this.currentPage && this.checkIfOverlap(bubble.location, newSeg)) {
+                overLap = true;
+            }
+        });
+        return overLap;
     }
 }

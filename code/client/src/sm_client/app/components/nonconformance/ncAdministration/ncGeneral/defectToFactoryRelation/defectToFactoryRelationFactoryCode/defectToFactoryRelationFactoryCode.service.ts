@@ -41,6 +41,7 @@ export class DefectToFactoryRelationFactoryCodeService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'defectToFactoryRelationFactoryCodeGrid1',
                 "alignment":    'center',
                 "dataField":    'factoryCode',
                 "caption":      lang["FACTORY_CODE"],
@@ -55,6 +56,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                 ]
             },
             {
+				"id":	'defectToFactoryRelationFactoryCodeGrid2',
                 "alignment":    'center',
                 "dataField":    'factoryDesc' ? 'factoryDesc' : null,
                 "caption":      lang["DESCRIPTION"],
@@ -62,6 +64,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'defectToFactoryRelationFactoryCodeGrid3',
                 "alignment":    'center',
                 "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang["REVISED_BY"],
@@ -69,6 +72,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'defectToFactoryRelationFactoryCodeGrid4',
                 "alignment":    'center',
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang["DATE_REVISED"],
@@ -76,6 +80,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'defectToFactoryRelationFactoryCodeGrid5',
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
@@ -83,6 +88,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                 "cssClass":     'readonly'
             },
             {
+				"id":	'defectToFactoryRelationFactoryCodeGrid6',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],

@@ -14,16 +14,19 @@ export class CauseCodeListService {
     getListGridColumns(lang: any) {
       let columns : Array<TipGridColumn> = [
         {
+				"id":	'causeCodeListGrid1',
             "alignment": 'center',
             "dataField": 'causeCode',
             "caption":   lang.CAUSE_CODE
         },
         {
+				"id":	'causeCodeListGrid2',
             "alignment": 'center',
             "dataField": 'causeLongDesc',
             "caption":   lang.DESCRIPTION
         },
         {
+				"id":	'causeCodeListGrid3',
             "alignment":          'center',
             "dataField":          'chargeV',
             "caption":            lang.CHARGE_SUPPLIER_WITH_FAILURE,

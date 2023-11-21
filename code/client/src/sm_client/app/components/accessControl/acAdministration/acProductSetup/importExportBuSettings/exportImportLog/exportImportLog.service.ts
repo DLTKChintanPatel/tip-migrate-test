@@ -20,6 +20,7 @@ export class ExportImportLogService {
     getLogGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
+                "id":             'iebulogDate',
                 "alignment":      'left',
                 "dataField":      'logDate',
                 "caption":        lang['LOG_DATE'],
@@ -30,6 +31,7 @@ export class ExportImportLogService {
                 "allowFiltering": false,
             },
             {
+                "id":             'iebulogTrace',
                 "alignment":      'left',
                 "dataField":      'logTrace',
                 "caption":        lang['LOG_TRACE'],

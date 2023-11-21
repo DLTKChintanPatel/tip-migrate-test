@@ -26,7 +26,7 @@ import { RITraceability } from '../../receivingInspectionModals/RITraceability/R
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
-import { RiAuditTrail } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
 import { UpperLowerPartRevRequestDTO } from 'src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model';
@@ -146,13 +146,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.uidForm.componentSetter(element);
     }
 
-
-    riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
         this.riNcHistoryModal.componentSetter(element);
     }
 
-   
     @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(e);
     }
@@ -307,6 +304,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
         this.RiResultControllerFunctionalities();
         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+
+        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+            this.openRiNcHistoryModal();
+        }
     }
 
     clearTraceableResultQuantities() {
@@ -477,6 +480,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
             if (e.dataField == 'custom1' || e.dataField == 'custom2' || e.dataField == 'custom3') {
                 e.editorOptions.maxLength = 50;
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    e.row.data[e.dataField] = args.value;
+                    this.valueChanged();
+                };
             }
         };
         gridConfig.stateStoring = this.RITraceableResultGridHelper.initGridStateStoring();
@@ -676,7 +684,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":               "inspBy",
             "isDrilldown":             true,
-            "drilldownClickEvent":      this.drilldownInspectedBy,
+            "drilldownClickEvent":     this.drilldownInspectedBy.bind(this),
             "ngChangeEvent":            this.valueChanged.bind(this),
         }, {
             "id":                "dateInsp",
@@ -894,6 +902,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 }
             });
             if (flag) {
+                trace.serialNum = serialNum;
                 this.traceGridData.push(lodash.cloneDeep(trace));
             }
         });
@@ -975,7 +984,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     openRITraceabilityModal() {
-        this.findFormLoaded.ritraceabilitymodal = true;
         this.riTraceabilityModal.loadComponent().then(element => {
             element.openRITraceabilityModal(false, this.domain);
         });
@@ -1004,10 +1012,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params = {
+            let params: RiAuditTrailModalParams = {
                 "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "isTraceControlled": this.isTraceControlled(),
+                "riSetup": this.domain.riSetup
             };
             this.riAuditTrailModal.loadComponent().then(element => {
                 element.openRiAuditTrailModal(params);
@@ -1132,11 +1142,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     createTc() {
+        this.tccData = {};
         this.tccTopView = this.traceableResultService.getTccTop(this);
         this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
         this.tccBottomView = this.traceableResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         let selectedRows = this.traceableResultDataGrid.getGridInstance().getSelectedRowsData();
         this.initCreateConfig(selectedRows);
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
@@ -1156,7 +1167,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     startCreateConfig() {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
@@ -1579,7 +1589,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
         }
-        this.findFormLoaded.tipuidform = true;
         this.uidForm.loadComponent().then(element=>{
             element.openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
         })
@@ -1613,7 +1622,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     printLabel() {
-        this.findFormLoaded.rilabelmodal = true;
         let serialList = this.domain.originalRiTraceableResultList.map(entry => {
             return {
                 "serialNumber": entry.beginningSn,
@@ -1684,7 +1692,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "machine":      'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
-        this.findFormLoaded.tipspcpastresultsdetails = true;
 
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);

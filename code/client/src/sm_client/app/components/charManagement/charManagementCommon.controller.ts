@@ -9,7 +9,7 @@ import BaseComponentController from '../baseComponent.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
 import { CustomerFindFormEvent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { ManufacturerFindFormEvent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
@@ -44,6 +44,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     onInit(): void {
+        super.onInit();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_LIST_CONTAINER;
 
@@ -242,7 +243,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {"savePartNumberRelList": null, "partNumberRelList": null,"partNumberListUpdateCallback": null},compareDrawings?: Function) {
         let self = this;
-        if (this.validateHeader(record)) {
+        if (this.validateHeader(record, partNumberRelList)) {
             if (savePartNumberRelList && partNumberRelList && partNumberRelList.length > 0) {
                 this.updatePartRevBeforeSave(record.inspectionType, partNumberRelList);
             }
@@ -256,6 +257,7 @@ export class CharManagementCommonController extends BaseComponentController {
                 "businessUnit":                       this.userData.businessUnit,
                 "bubbles":                            this.domain.updatedBubbleList,
                 "completedDrawingDeleteOrReactivate": this.completedDrawingDeleteOrReactivate,
+                "deleting":                         !this.domain.isReactivating,
                 savePartNumberRelList,
                 partNumberRelList
             };
@@ -379,16 +381,25 @@ export class CharManagementCommonController extends BaseComponentController {
 
     updateListGrid(charManagementRecord, partNumberRelList) : void {
         if (this.domain.isReactivating) {
-            lodash.forEach(partNumberRelList, rec => {
+            if (partNumberRelList && lodash.size(partNumberRelList) != 0) { 
+                lodash.forEach(partNumberRelList, rec => {
+                    lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
+                        (a) => (a.gCharManagementPk == rec.gCharManagementPk
+                    && a.partNumber === rec.partNumber
+                    && a.partRevision === rec.partRevision));
+                    lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
+                        a => (a.gCharManagementPk == rec.gCharManagementPk
+                    && a.partNumber === rec.partNumber
+                    && a.partRevision === rec.partRevision));
+                });
+            } else {
                 lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
-                    (a) => (a.gCharManagementPk == rec.gCharManagementPk
-                && a.partNumber === rec.partNumber
-                && a.partRevision === rec.partRevision));
+                    (a) => (a.gCharManagementPk == charManagementRecord.gCharManagementPk
+                ));
                 lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
-                    a => (a.gCharManagementPk == rec.gCharManagementPk
-                && a.partNumber === rec.partNumber
-                && a.partRevision === rec.partRevision));
-            });
+                    a => (a.gCharManagementPk == charManagementRecord.gCharManagementPk
+                ));
+            }
         } else {
             lodash.remove(lodash.get(this, "domain.originalGridData", []),
                 a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
@@ -435,9 +446,9 @@ export class CharManagementCommonController extends BaseComponentController {
         this.domain.isReactivating = false;
     }
 
-    validateHeader(record) : boolean {
+    validateHeader(record, partNumberRelList) : boolean {
         let fields = [ "drawingNo", "drawingRev" ];
-        let displayKey = [ "DRAWING_NO", "DRAWING_REV" ];
+        let displayKey = [ "DRAWING_NO_NUMBER", "DRAWING_REV" ];
         for (let i = 0; i < fields.length; i++) {
             if (isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
@@ -446,6 +457,13 @@ export class CharManagementCommonController extends BaseComponentController {
                 return false;
             }
         }
+        if (isObjectNullOrEmpty(partNumberRelList) && !this.domain.isDeletingOrReactivating) {
+            let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
+            message = message.replace("%1%", this.getVariMessage("ASSOCIATED_PART_NUMBERS"));
+            this.showWarningMessage(message);
+            return false;
+        }
+
         return true;
     }
 
@@ -687,7 +705,7 @@ export class CharManagementCommonController extends BaseComponentController {
             "businessUnit":          this.userData.businessUnit
         };
         params.gCharManagementPkList.push(this.domain.currentSelectedRecord.gCharManagementPk);
-        return this.charManagementService.getCharManagementActivePartNumRelList(params).subscribe(data => {
+        return firstValueFrom(this.charManagementService.getCharManagementActivePartNumRelList(params)).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -701,7 +719,7 @@ export class CharManagementCommonController extends BaseComponentController {
             "businessUnit":          this.userData.businessUnit
         };
         params.gCharManagementPkList.push(this.domain.currentSelectedRecord.gCharManagementPk);
-        return this.charManagementService.getCharManagementAllBubbles(params).subscribe(data => {
+        return firstValueFrom(this.charManagementService.getCharManagementAllBubbles(params)).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

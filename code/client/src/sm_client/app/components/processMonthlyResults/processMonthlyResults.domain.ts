@@ -65,6 +65,9 @@ export class ProcessMonthlyResultsDomain implements DomainInterface {
     viewOnly: boolean;
     menuAccessKey: string;
 
+    fromDateData: Date;
+    toDateData: Date;
+
     constructor () {
         this.menuAccessKey = 'SRfrmCalcRating3';
         this.tabInfoList = this.getCustomTabInfoList();

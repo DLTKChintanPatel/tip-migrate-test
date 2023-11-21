@@ -18,4 +18,8 @@ export interface NcProcessToNextStatusRequestDTO extends NcBaseDTO {
     apprGroup?: string;
     fromInterface?: boolean;
     autoClose?: boolean;
+    massProcessing?: boolean;
+    whoRespChangedFromMassReassModal?: boolean;
+    actionHistText?: string;
+    onlyValidating?: boolean;
 }

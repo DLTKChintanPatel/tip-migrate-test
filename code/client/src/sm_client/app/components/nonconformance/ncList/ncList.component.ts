@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
+import { MassReassCommForNcCaComponent, MassReassCommForNcCaEvent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcForm/copyMultiNcForm.component';
@@ -37,6 +37,10 @@ import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicCompo
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     templateUrl: './ncList.html',
@@ -88,6 +92,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
     locationFormFrom: string;
     currentDate: Date;
     currentScope: NcListComponent;
+    massProcessEnable: boolean;
+    massReverseEnable: boolean;
+    pwAdminLoaded: Promise<boolean>;
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
     }
@@ -165,7 +172,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ngOnInit(): void {
         super.onInit();
         this.currentScope = this;
-
+        this.pwAdminLoaded = objectIsEmpty(this.domain.getPwAdmin()) ? this.getPwAdmin() : Promise.resolve(true);
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
@@ -196,12 +203,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
-            this.setGridOptions();
+            this.pwAdminLoaded.then(() => {
+                this.setGridOptions();
+            });
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
-                this.setGridOptions();
+                this.pwAdminLoaded.then(() => {
+                    this.setGridOptions();
+                });
             });
         }
 
@@ -272,6 +283,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.ncTypeKeyList.set(code.typeCode, code);
                         if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(this.domain.allSelectedListRows)) {
                             this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
                         }
                     });
                 }
@@ -374,7 +386,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": true
+            "enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
+            "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
         };
         gridConfig.paging = {
             "enabled":  false,
@@ -453,6 +466,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 e.component.columnOption("partExtendedCost", "visible", false);
             }
             e.component.endUpdate();
+            storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`ncList onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -465,6 +479,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
             this.setPhysAcctButtons(this.domain.allSelectedListRows);
+            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
             this.listGridSelect(e.currentSelectedRowKeys[0], false);
         };
         gridConfig.onRowClick = (e) => {
@@ -499,7 +514,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.formatRows(e);
             }
         };
-        gridConfig.stateStoring = this.ncListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.ncListGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
@@ -753,6 +768,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
         showModal('#physicalAccountabilityConfirmation');
     }
 
+    updateSelectedRowPhysAcctStatus() {
+        this.domain.allSelectedListRows.forEach(element => {
+            element.checkedStatus = (this.physAcctStatus == 'U') ? 'O' : this.physAcctStatus;
+        })
+    }
+
     massUpdatePhysAcct(): void {
         let status = this.physAcctStatus;
         let rows = this.ncListGrid.getGridInstance().getSelectedRowsData();
@@ -775,7 +796,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
+                    } else if (data.data) {
+                        this.updateSelectedRowPhysAcctStatus();
+                        this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                    } else {
                         this.emptyHeaderInfo();
                         //clear past selected
                         this.domain.selectedListRow = null;
@@ -895,7 +919,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-    openMassCommentReass(): void {
+    openMassCommentReass(additionalAction?: string): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let allSelectRows = this.ncListGrid.getGridInstance().getSelectedRowsData();
             let selectRows = this.arrayUnique(allSelectRows);
@@ -924,9 +948,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     recListForLockingRecord.push(rec2);
                 }
                 this.paramsForRecLock.recordLokingList = recListForLockingRecord;
-                this.ncListService.massLockRecords(this.paramsForRecLock);
+                this.ncListService.massLockRecords(this.paramsForRecLock).subscribe();
                 this.massReassCommForNcCa.loadComponent().then(element => {
-                    element.openMassReassCommForNcCa("NC", selectedRowData);
+                    element.openMassReassCommForNcCa("NC", selectedRowData, additionalAction);
                 });
             }
         }, 0);
@@ -934,6 +958,32 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     arrayUnique(arr: any[]): any[] {
         return arr.filter((item, index) => arr.indexOf(item) >= index);
+    }
+
+    massReassCommOkCliked(updatedNcList: MassReassCommForNcCaEvent): void {
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.ncListService.massLockRecords(this.paramsForRecLock).subscribe();
+        updatedNcList.forEach(ncData => {
+            let ncRecord: Nonconform = ncData.ncRecord;
+            let ncList: NcSQMListDTO[] = this.domain.getNcList();
+            let row: NcSQMListDTO = ncList.find(item => item.ncsn == ncRecord.ncsn && item.businessUnit == ncRecord.businessUnit);
+            if (row) {
+                lodash.merge(row, ncRecord);
+            }
+        });
+        if (lodash.size(this.ncListGridData)) {
+            let selectedRows: NcSQMListDTO[] = this.ncListGridData.filter(row => {
+                return this.domain.allSelectedListRows.find(item => item.ncsn == row.ncsn && item.businessUnit == row.businessUnit);
+            });
+            if (lodash.size(selectedRows)) {
+                let updatedNcData: NonconformanceDTO = updatedNcList.find(item => item.ncsn == selectedRows[0].ncsn && item.businessUnit == selectedRows[0].businessUnit);
+                if (updatedNcData) {
+                    this.domain.setNcData(updatedNcData);
+                }
+                super.setHeaderInfo(selectedRows[0]);
+                this.ncListGrid.getGridInstance().selectRows(selectedRows, false);
+            }
+        }
     }
 
     cancelMassReassComm() {
@@ -1111,5 +1161,26 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
         this.ncListGrid.getGridInstance().refresh();
+    }
+    
+    setMassProcessAndReverseButtons(rows: NcSQMListDTO[]): void {
+        let isNew: boolean = lodash.size(rows) && rows.every(row => row.ncStatus == "NEW");
+        let isWcl: boolean =  lodash.size(rows) && rows.every(row => row.ncStatus == "WCL");
+        let screenPermNew: boolean = lodash.get(this, "userData.menuAccessMap.NCtsCreatePreNew349.accessType") == 'E';
+        let screenPermWcl: boolean = lodash.get(this, "userData.menuAccessMap.NCtsClosure349.accessType") == 'E';
+        this.massProcessEnable = this.domain.pwAdmin.allowMassProcess == "T" && ((isNew && screenPermNew) || (isWcl && screenPermWcl)) && !this.isShopFloorNcViewOnly();
+        this.massReverseEnable = this.domain.pwAdmin.allowMassReverse == "T" && isWcl && !this.isShopFloorNcViewOnly();
+        rows.forEach(row => {
+            if (row.ncHold == "T" || (!isNullOrEmpty(row.lockedBy) && row.lockedBy != this.userData.loginId)) {
+                this.massProcessEnable = false;
+                this.massReverseEnable = false;
+            }
+            if (row.appliesToMassProcess != "T") {
+                this.massProcessEnable = false;
+            }
+            if (row.appliesToMassReverse != "T") {
+                this.massReverseEnable = false;
+            }
+        });
     }
 }

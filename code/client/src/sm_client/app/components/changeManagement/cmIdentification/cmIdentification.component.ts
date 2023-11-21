@@ -553,6 +553,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 }
             } else {
                 this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
+                this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
                 this.saveCustomElementsData(this.domain.getCmRecord())
@@ -1811,7 +1812,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.cmTypeDomain.isScreenReadOnly;
                     }
                 });
         }

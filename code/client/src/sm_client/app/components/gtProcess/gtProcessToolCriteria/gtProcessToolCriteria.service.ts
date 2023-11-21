@@ -9,6 +9,9 @@ import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
+
 
 
 @Injectable({
@@ -34,10 +37,15 @@ export class GtProcessToolCriteriaService {
         );
     }
 
+    getAdhocAttachment(params: AttachmentRequestDTO) {
+        return this.angularDataService.getAdhocAttachment(params).pipe(map(response => response.body));
+    }
+
     getGtToolCriteriaColumns(lang: Map<string, string>, self: GtProcessToolCriteria) {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'gtProcessToolCriteriaGrid1',
                 "alignment":    "center",
                 "dataField":    'gtsn',
                 "caption":      lang["SEQUENCE_NUMBER"],
@@ -45,6 +53,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid2',
                 "alignment":    "center",
                 "dataField":    'critCode',
                 "caption":      lang["CRITERIA_CODE"],
@@ -52,6 +61,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid3',
                 "alignment":    "center",
                 "dataField":    'critDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -73,6 +83,7 @@ export class GtProcessToolCriteriaService {
                 "allowEditing": true,
             },
             {
+				"id":	'gtProcessToolCriteriaGrid4',
                 "alignment":    "center",
                 "dataField":    'minimumNumberToolsRequired',
                 "caption":      lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
@@ -80,6 +91,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid5',
                 "alignment":    "center",
                 "dataField":    'minimumDecimalPrecision',
                 "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
@@ -87,6 +99,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid6',
                 "alignment":    "center",
                 "dataField":    'specMin',
                 "caption":      lang["MIN"],
@@ -102,6 +115,7 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
+				"id":	'gtProcessToolCriteriaGrid7',
                 "alignment":    "center",
                 "dataField":    'target',
                 "caption":      lang["TARGET"],
@@ -117,6 +131,7 @@ export class GtProcessToolCriteriaService {
                 },
             },
             {
+				"id":	'gtProcessToolCriteriaGrid8',
                 "alignment":    "center",
                 "dataField":    'specMax',
                 "caption":      lang["MAX"],
@@ -132,6 +147,7 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
+				"id":	'gtProcessToolCriteriaGrid9',
                 "alignment":    "center",
                 "dataField":    'units2',
                 "caption":      lang["UOM"],
@@ -154,6 +170,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid10',
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang["VARIABLE_ACTUAL"],
@@ -199,6 +216,7 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
+				"id":	'gtProcessToolCriteriaGrid11',
                 "alignment":    "center",
                 "dataField":    'attribute',
                 "caption":      lang["ATTRIBUTE"],
@@ -227,6 +245,7 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
+				"id":	'gtProcessToolCriteriaGrid12',
                 "alignment": "center",
                 "dataField": 'actionCode',
                 "caption":   lang["ACTION"],
@@ -424,36 +443,42 @@ export class GtProcessToolCriteriaService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'gtProcessToolCriteriaGrid13',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["GTSN"],
                 "dataField":    'gtsn'
             },
             {
+				"id":	'gtProcessToolCriteriaGrid14',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["ASSET_NUMBER"],
                 "dataField":    'toolNum'
             },
             {
+				"id":	'gtProcessToolCriteriaGrid15',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["CRITERIA_CODE"],
                 "dataField":    'critCode'
             },
             {
+				"id":	'gtProcessToolCriteriaGrid16',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["CRITERIA_TYPE"],
                 "dataField":    'critType'
             },
             {
+				"id":	'gtProcessToolCriteriaGrid17',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["RECORDED_BY"],
                 "dataField":    'loginid'
             },
             {
+				"id":	'gtProcessToolCriteriaGrid18',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["DATE_RECORDED"],
@@ -461,6 +486,7 @@ export class GtProcessToolCriteriaService {
                 "dataType":     'datetime'
             },
             {
+				"id":	'gtProcessToolCriteriaGrid19',
                 "alignment":    "center",
                 "allowEditing": false,
                 "caption":      lang["BUSINESS_UNIT"],
@@ -474,6 +500,7 @@ export class GtProcessToolCriteriaService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'gtProcessToolCriteriaGrid20',
                 "alignment":    "center",
                 "dataField":    'critCode',
                 "caption":      lang["CRITERIA_CODE"],
@@ -481,12 +508,14 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid21',
                 "alignment":    "center",
                 "dataField":    'piece',
                 "caption":      lang["PIECE"],
                 "allowEditing": true,
             },
             {
+				"id":	'gtProcessToolCriteriaGrid22',
                 "alignment":    "center",
                 "dataField":    'critType',
                 "caption":      lang["CRITERIA_TYPE"],
@@ -494,6 +523,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid23',
                 "alignment":    "center",
                 "dataField":    'specMin',
                 "caption":      lang["MIN"],
@@ -509,6 +539,7 @@ export class GtProcessToolCriteriaService {
                 }
             },
             {
+				"id":	'gtProcessToolCriteriaGrid24',
                 "alignment":    "center",
                 "dataField":    'critDesc',
                 "caption":      lang["DESCRIPTION"],
@@ -516,6 +547,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid25',
                 "alignment":    "center",
                 "dataField":    'minimumNumberToolsRequired',
                 "caption":      lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
@@ -523,6 +555,7 @@ export class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
+				"id":	'gtProcessToolCriteriaGrid26',
                 "alignment":    "center",
                 "dataField":    'minimumDecimalPrecision',
                 "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
@@ -543,5 +576,11 @@ export class GtProcessToolCriteriaService {
         return this.angularDataService.gtProcessDeleteCritRow(params).pipe(
         map(response => response.body)
         );
+    }
+
+    saveGSkillOverride(params: SaveGSkillLevelOverrideRequestDTO) {
+        return this.angularDataService.saveGSkillOverride(params).pipe(
+            map(response => response.body)
+        )
     }
 }

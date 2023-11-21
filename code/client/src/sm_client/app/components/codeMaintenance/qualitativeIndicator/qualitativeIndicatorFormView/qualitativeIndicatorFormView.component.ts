@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import {CodeUpdateRequestDTO} from "../../../../common/dataservice/dto/codeUpdateRequestDTO.model";
 import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreateRequestDTO.model";
@@ -52,8 +52,8 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
     }
 
     validationCheck() {
-        if (!this.record.qicCode && this.record.qicCode != "") {
-            let warningMessage = this.vari[0].ENTER_BIN_LOCATION;
+        if (isNullOrUndefined(this.record.qicCode) || isNullOrEmptyString(this.record.qicCode)) {
+            let warningMessage = this.getVariMessage("PLEASE_ENTER_A_QUALITATIVE_INDICATOR");
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }

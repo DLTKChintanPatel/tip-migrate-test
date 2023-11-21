@@ -10,7 +10,7 @@
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].DESCRIPTION}}>{{vari[0].DESCRIPTION }}</label>
-                <input type="text" [(ngModel)]="record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input id='amCommonCriteriaFormView1' type="text" [(ngModel)]="record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                 ngClass="{'required-field': element.drawRedBorder}" autocomplete="off"  name="none" maxlength="30"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:1')" />
             </div>
@@ -18,14 +18,14 @@
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].SKILL_LEVEL}}>{{ vari[0].SKILL_LEVEL }}</label>
                 <div class="row no-gutters">
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="height:5px">
-                        <select   (ngModelChange)="skillLevelChanged($event)"  [ngModel]="record.skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select id='amCommonCriteriaFormViewDropdown1'   (ngModelChange)="skillLevelChanged($event)"  [ngModel]="record.skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:2')" >
                         <option *ngFor="let skillLevel of skillLevelElementArrayList" [value]="skillLevel" >{{skillLevel}}</option>
                     </select>
                         <option value=""></option>
                     </div>
                     <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7" style="height:5px">
-                        <input type="text" class="form-control" [(ngModel)]="skillLevelDesc" [disabled]="true" name="none" autocomplete="off"
+                        <input id='amCommonCriteriaFormView2' type="text" class="form-control" [(ngModel)]="skillLevelDesc" [disabled]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:3')" />
                     </div>
                 </div>
@@ -34,7 +34,7 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].DISPLAY_ORDER}}>{{vari[0].DISPLAY_ORDER }}</label>
-                <input type="text" validate-number [(ngModel)]="record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input id='amCommonCriteriaFormView3' type="text" validate-number [(ngModel)]="record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                 onKeyPress="if(this.value.length==10) return false;" ngClass="{'required-field': drawRedBorder}"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:4')" />
             </div>
@@ -42,13 +42,13 @@
         <div class="row margin-btn-rows">
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].BUSINESS_UNIT}}>{{vari[0].BUSINESS_UNIT }}</label>
-                <input type="text" [(ngModel)]="record.businessUnit" class="form-control" readonly  name="none" autocomplete="off" tabindex="32000"
+                <input id='amCommonCriteriaFormView4' type="text" [(ngModel)]="record.businessUnit" class="form-control" readonly  name="none" autocomplete="off" tabindex="32000"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:5')" />
             </div>
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input type="checkbox" 
+                        <input id='amCommonCriteriaFormView5' type="checkbox" 
                             [(ngModel)]="record.passFailRequired" 
                             tipTrueFalseValue
                             trueValue="T"
@@ -79,21 +79,21 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].DATE_REVISED}}>{{vari[0].DATE_REVISED }}</label>
-                <input type="text" [(ngModel)]="critDate" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32001" readonly
+                <input id='amCommonCriteriaFormView6' type="text" [(ngModel)]="critDate" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32001" readonly
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:8')" />                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].REVISED_BY}}>{{vari[0].REVISED_BY }}</label>
-                <input type="text" [(ngModel)]="record.whoModified" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32002" readonly name="none"
+                <input id='amCommonCriteriaFormView7' type="text" [(ngModel)]="record.whoModified" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32002" readonly name="none"
                 autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:9')" />                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].REVISION}}>{{vari[0].REVISION }}</label>
-                <input type="text" [(ngModel)]="record.critRev" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32003" readonly name="none"
+                <input id='amCommonCriteriaFormView8' type="text" [(ngModel)]="record.critRev" class="form-control" ngClass="{'required-field': drawRedBorder}" tabindex="32003" readonly name="none"
                 autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:10')" />                
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-primary" style="margin-top:19px" (click)="openAmCommonCriteriaHistory()" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].VIEW_HISTORY }}</button>
+                <button id='amCommonCriteriaFormViewButton1' class="btn btn-primary" style="margin-top:19px" (click)="openAmCommonCriteriaHistory()" ng-hide="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].VIEW_HISTORY }}</button>
             </div>
         </div>
         
@@ -104,19 +104,19 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MINIMUM}}>{{vari[0].MINIMUM }}</label>
-                            <input type="text" validate-number [(ngModel)]="record.minScore" [disabled]="readOnly"
+                            <input id='amCommonCriteriaFormView9' type="text" validate-number [(ngModel)]="record.minScore" [disabled]="readOnly"
                                    class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:11')" />
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MAXIMUM}}>{{vari[0].MAXIMUM }}</label>
-                            <input type="text" validate-number [(ngModel)]="record.maxScore" [disabled]="readOnly"
+                            <input id='amCommonCriteriaFormView10' type="text" validate-number [(ngModel)]="record.maxScore" [disabled]="readOnly"
                                    class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:12')" />
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].WEIGHT}}>{{vari[0].WEIGHT }}</label>
-                            <input type="text" validate-number [(ngModel)]="record.weight" [disabled]="readOnly"
+                            <input id='amCommonCriteriaFormView11' type="text" validate-number [(ngModel)]="record.weight" [disabled]="readOnly"
                                    class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:13')" />
                         </div>
@@ -128,14 +128,13 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
-                    <span  class="required">*</span>
                     <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <button id='amCommonCriteriaFormViewButton2' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
                             <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor #commentsHtmlEditor
+                    <dx-html-editor id='amCommonCriteriaFormViewHTMLEditor1' #commentsHtmlEditor
                     [(value)]="domain.memoText"
                     [readOnly]="readOnly"
                     (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
@@ -179,7 +178,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #auditCommentsHtmlEditor
+                        <dx-html-editor id='amCommonCriteriaFormViewHTMLEditor2' #auditCommentsHtmlEditor
                         [(value)]="auditMemoText"
                         [readOnly]="true"
                         (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
@@ -194,7 +193,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}}><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='amCommonCriteriaFormViewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}}><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

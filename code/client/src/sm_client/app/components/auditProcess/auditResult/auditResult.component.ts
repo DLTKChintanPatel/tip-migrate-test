@@ -173,6 +173,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     } = {};
     clickNo: Function;
     clickYes: Function;
+    pfCodeToStatus: Map<string, string>;
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -805,7 +806,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.amTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.amTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -867,6 +868,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "operationStatus":     modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
                 "caRequired":          rowData.caRequired,
                 "caNumber":            rowData.caNumber,
+                "blankCritDesc":       rowData.blankCritDesc,
+                "critCodeOrder":       rowData.critCodeOrder,
                 "resultMtsn":          rowData.resultMtsn,
                 "resultMemoText":      this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
                 "resultAttachmentGrp": this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : rowData.resultAttachmentGrp,
@@ -1316,6 +1319,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
                     this.setAuditToCaListGrid();
+                    this.mapPfCodeToStatus();
                     if (params && params.isAuditViewOnly) {
                         this.setScreenViewOnly();
                     } else if (this.userData.restrictSupplier) {
@@ -1468,19 +1472,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         showModal('#warningMessAm');
                     }
                 } else {
-                    if (this.validateCritStatus()) {
+                    if (this.validateStatusAndScore()) {
                         this.continueComplete();
                     }
                 }
             } else {
-                if (this.validateCritStatus()) {
+                if (this.validateStatusAndScore()) {
                     this.continueComplete();
                 }
             }
         });
     }
 
-    validateCritStatus() {
+    validateStatusAndScore(): boolean {
+        return this.validateCritStatus() && this.validateScores();
+    }
+
+    validateCritStatus(): boolean {
         let isValid = true;
         if (this.auditCriteriaAndDetails.amType.statusRequired == 'T') {
             let offendingRecords = [];
@@ -1491,6 +1499,20 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 isValid = false;
             }
         }
+        return isValid;
+    }
+
+    validateScores(): boolean {
+        let isValid = true;
+        if(this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
+            let offendingRecords = this.auditCriteriaGridData.filter(row => !row.amResult.score || row.amResult.score == 0).map(row => row.amResult.critCode);
+            if (offendingRecords.length > 0) {
+                this.warningMessage = this.getVariMessage('PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
+                showModal('#warningMessAm');
+                isValid = false;
+            }
+        }
+
         return isValid;
     }
 
@@ -1709,6 +1731,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "project":        project,
             "siteCode":       siteCode,
             "location":       location,
+            "programCode":    amRecord.programCode,
+            "customerNumber": amRecord.customerNumber,
+            "fracasIdentifier": amRecord.fracasIdentifier,
             "factoryCode":    factoryCode,
             "scheduledDate":  dateToFrmtDate(scheduledDate),
             "nextEscDate":    dateToFrmtDate(nextEscDate),
@@ -1860,6 +1885,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     }
                     this.auditCriteriaAndDetails = data;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
+                    this.mapPfCodeToStatus();
                     this.storeCriteriaIndexeddb(this.auditCriteriaAndDetails);
                     this.getAuditRemarksIndexeddb(this.auditCriteriaAndDetails.auditRecord.businessUnit, this.auditCriteriaAndDetails.auditRecord.inspMtsn);
                 });
@@ -2937,7 +2963,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "blankInstructions":   "",
                 "critSn":              0,
                 "critCode":            this.selRowData.amResult.critCode,
-                "critCodeOrder":       this.selRowData.amResult.critCodeOrder,
+                "critCodeOrder":       this.auditCriteriaGridData ? this.auditCriteriaGridData.length + 1 : this.selRowData.amResult.critCodeOrder,
                 "critGroupOrder":      this.selRowData.amResult.critGroupOrder,
                 "critRev":             null,
                 "critType":            "X",
@@ -3085,5 +3111,16 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.auditCriteriaAndDetails.amType.freqNumber);
         }
         return scheduledDate;
+    }
+    
+    mapPfCodeToStatus() {
+        this.pfCodeToStatus = new Map<string, string>();
+        this.auditCriteriaAndDetails.passFailCodesListDTO.forEach(item => {
+            this.pfCodeToStatus.set(item.pfCode, item.pfCodeStaus);
+        });
+    }
+
+    getPfStatusFromCode(code: string): string {
+        return this.pfCodeToStatus.get(code);
     }
 }

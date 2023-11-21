@@ -36,11 +36,9 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     allOpenStatusSelected: boolean;
     toggleBtn: string;
     dataObject: QueryType = {};
-    fracasIdentifierList: string[];
     selectedWOStatusList: string[];
     workOrderQueryResult: WorkOrderQueryResult[];
     woFindField: string;
-    gWarehouseList: string[];
     workOrderStatusList: WoStatusType[];
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -211,13 +209,13 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
                         for (let i = 0; i < data.gFracasIdentifierList.length; i++) {
                             gFracasIdentifierList.push(data.gFracasIdentifierList[i].fracasIdentifier);
                         }
-                        this.fracasIdentifierList = gFracasIdentifierList;
+                        this.domain.fracasIdentifierList = gFracasIdentifierList;
                     }
                     if (data.gWarehouseList) {
                         for (let i = 0; i < data.gWarehouseList.length; i++) {
                             gWarehouseList.push(data.gWarehouseList[i].warehouse);
                         }
-                        this.gWarehouseList = gWarehouseList;
+                        this.domain.gWarehouseList = gWarehouseList;
                     }
                     this.domain.queryData = this.dataObject;
                 }

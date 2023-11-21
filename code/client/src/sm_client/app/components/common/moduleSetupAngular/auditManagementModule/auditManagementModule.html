@@ -22,14 +22,14 @@
                     <div *ngIf='auditManagement'>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.modSpecificMotd'
+                                <dx-check-box id='auditManagementModuleCheckbox1' (value)='true' [(ngModel)]='auditManagement.modSpecificMotd'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwCreateSchedAudit'
+                                <dx-check-box id='auditManagementModuleCheckbox2' (value)='true' [(ngModel)]='auditManagement.alwCreateSchedAudit'
                                     [disabled]="viewOnlyUser"></dx-check-box>
 
                                 {{vari[0].ALLOW_USER_TO_CREATE_AND_SCHEDULE_AUDITS}}
@@ -42,84 +42,84 @@
                     <div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwCompleteAudit'
+                                <dx-check-box id='auditManagementModuleCheckbox3' (value)='true' [(ngModel)]='auditManagement.alwCompleteAudit'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_AUDIT_TO_BE_COMPLETED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.editCompletedAudit'
+                                <dx-check-box id='auditManagementModuleCheckbox4' (value)='true' [(ngModel)]='auditManagement.editCompletedAudit'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_EDIT_OF_COMPLETED_AUDITS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwRvrsRvsOther'
+                                <dx-check-box id='auditManagementModuleCheckbox5' (value)='true' [(ngModel)]='auditManagement.alwRvrsRvsOther'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwRvrsRvsCls'
+                                <dx-check-box id='auditManagementModuleCheckbox6' (value)='true' [(ngModel)]='auditManagement.alwRvrsRvsCls'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_CLOSED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwDelStatWa'
+                                <dx-check-box id='auditManagementModuleCheckbox7' (value)='true' [(ngModel)]='auditManagement.alwDelStatWa'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_DELETE_ONLY_FOR_STATUS_OF_NEW}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwDelStatAll'
+                                <dx-check-box id='auditManagementModuleCheckbox8' (value)='true' [(ngModel)]='auditManagement.alwDelStatAll'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_DELETE_ONLY_FOR_ANY_STATUS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwAssignedToEditOnly'
+                                <dx-check-box id='auditManagementModuleCheckbox9' (value)='true' [(ngModel)]='auditManagement.alwAssignedToEditOnly'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_EDIT_ONLY_IF_THE_AUDIT_IS_ASSIGNED_TO_THE_CURRENT_USER}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.insertCriteria'
+                                <dx-check-box id='auditManagementModuleCheckbox10' (value)='true' [(ngModel)]='auditManagement.insertCriteria'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_AUDITS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwProcessRptPrint'
+                                <dx-check-box id='auditManagementModuleCheckbox11' (value)='true' [(ngModel)]='auditManagement.alwProcessRptPrint'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_REPORT_TO_BE_DOWNLOADED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.alwProcessGridExport'
+                                <dx-check-box id='auditManagementModuleCheckbox12' (value)='true' [(ngModel)]='auditManagement.alwProcessGridExport'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_DATA_GRID_TO_BE_DOWNLOADED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.allowAuditApprove'
+                                <dx-check-box id='auditManagementModuleCheckbox13' (value)='true' [(ngModel)]='auditManagement.allowAuditApprove'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_USER_TO_APPROVE_AN_AUDIT}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.allowAuditUnapprove'
+                                <dx-check-box id='auditManagementModuleCheckbox14' (value)='true' [(ngModel)]='auditManagement.allowAuditUnapprove'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_USER_TO_UNAPPROVE_AN_AUDIT}}
                             </label>
@@ -131,14 +131,14 @@
                     <div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.allowViewSupplierStatus'
+                                <dx-check-box id='auditManagementModuleCheckbox15' (value)='true' [(ngModel)]='auditManagement.allowViewSupplierStatus'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_USER_TO_VIEW_THE_SUPPLIER_STATUS_FROM_THE_AUDIT_RESULT_SCREEN}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <dx-check-box (value)='true' [(ngModel)]='auditManagement.allowEditSupplierStatus'
+                                <dx-check-box id='auditManagementModuleCheckbox16' (value)='true' [(ngModel)]='auditManagement.allowEditSupplierStatus'
                                     [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_USER_TO_EDIT_THE_SUPPLIER_STATUS_FROM_THE_AUDIT_RESULT_SCREEN}}
                             </label>
@@ -152,7 +152,7 @@
                             vari[0].OK }}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                        <button id='auditManagementModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
                             attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL
                             }}</button>
                     </div>

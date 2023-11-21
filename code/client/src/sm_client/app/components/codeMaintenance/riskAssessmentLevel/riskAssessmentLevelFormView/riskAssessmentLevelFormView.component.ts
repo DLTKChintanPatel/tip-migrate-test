@@ -185,6 +185,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     dataModified() {
         this.dataChanged = true;
         this.domain.saveDataDisable = false;
+        this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
     }
 

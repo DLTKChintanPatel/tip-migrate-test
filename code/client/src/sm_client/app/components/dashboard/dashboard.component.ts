@@ -516,7 +516,7 @@ export class DashboardComponent
         columns.forEach((column) => {
             let fieldName = column.dataField;
             if (fieldName == "loginid" || fieldName == "name" 
-                || fieldName == "approvalGroup" || fieldName =="businessUnit") {
+                || fieldName == "approvalGroup" || fieldName =="businessUnit" || fieldName == "groupName") {
                 newColumnList.push(column);
             } else {
                 if (isNullOrUndefined(this.mappingValue.get(fieldName))) {
@@ -758,7 +758,7 @@ export class DashboardComponent
             },
             commonSeriesSettings: {
                 argumentField: "label",
-                type: "bar",
+                type: "line",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
                 label: {
@@ -778,9 +778,13 @@ export class DashboardComponent
             export: {
                 enabled: false,
             },
+            valueAxis: {
+                showZero: true,
+            },
             onPointClick: function (e) {
                 e.target.select();
             },
+            
         };
         return barChartOptions;
     }
@@ -1739,7 +1743,8 @@ export class DashboardComponent
     }
 
     showDataForCurrentSupervisor() {
-        this.reqLoginId = this.currentSelectedActionCountGridRow.loginid;
+        this.reqLoginId = (this.currentSelectedActionCountGridRow && this.currentSelectedActionCountGridRow.loginid != null)? 
+                            this.currentSelectedActionCountGridRow.loginid : this.userData.loginId;
         this.viewSupervised = true;
         this.refreshGridsForUser();
     }
@@ -1809,6 +1814,12 @@ export class DashboardComponent
             this.approvalGroupAssginedGridContainter
         );
         let columns = this.dashboardService.getActionCountGridColumnsAppr(self);
+        if(this.userData.moduleId != this.enums.MODULE_NAME.SFE){
+            const indexToRemove = columns.findIndex(item => item.dataField === 'sfeWitnessCount');
+            if (indexToRemove !== -1) {
+                columns.splice(indexToRemove, 1);
+            }
+        }
         gridConfig.columns = this.getValidColumns(columns);
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;

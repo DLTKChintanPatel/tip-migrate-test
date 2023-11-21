@@ -35,6 +35,8 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     uiRouter: UIRouter;
     workOrderMRUValues: string[];
     toolQueryFieldName: string;
+    assetNumber: string;
+    assetNumberChanged: boolean;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -49,6 +51,8 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.assetRepairQueryService = assetRepairQueryService;
         this.domain = assetRepairDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.assetNumber = "";
+        this.assetNumberChanged = false;
     }
 
     ngOnInit(): void {
@@ -107,8 +111,18 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.domain.queryData[this.toolQueryFieldName] = rows.selectedRows[0].toolNum;
     }
 
+    assetNumberChange() {
+        if(this.assetNumber !== this.domain.queryData.toolNum) {
+            this.assetNumber = this.domain.queryData.toolNum;
+            this.assetNumberChanged = true;
+        } else {
+            this.assetNumberChanged = false;
+        }
+    }
+
     validateAssetNumber() {
-        if (this.domain.queryData.toolNum) {
+        this.assetNumberChange();
+        if (this.domain.queryData.toolNum && this.assetNumberChanged) {
             let params : GtMasterRequestDTO = {
                 "toolNum":      this.domain.queryData.toolNum,
                 "businessUnit": this.userData.businessUnit,

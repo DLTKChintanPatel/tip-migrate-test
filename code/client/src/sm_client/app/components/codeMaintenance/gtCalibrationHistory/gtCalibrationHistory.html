@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [disabled] = "screenIsViewOnly" title="Download" (click)="triggerReport()">
+                <button id='gtCalibrationHistoryButton1' class="btn" [disabled] = "screenIsViewOnly" title="Download" (click)="triggerReport()">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
             </div>
@@ -44,7 +44,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.toolNum" capitalize = "true"
+                    <input id='gtCalibrationHistory1' type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.toolNum" capitalize = "true"
                         (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:2')" >
                     <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -52,7 +52,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].CATEGORY_CODE}}">{{vari[0].CATEGORY_CODE}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off" capitalize = "true"
+                    <input id='gtCalibrationHistory2' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off" capitalize = "true"
                         (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:3')" >
                     <span (click)="openAssetCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -62,7 +62,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.location" name="none" autocomplete="off" capitalize = "true"
+                    <input id='gtCalibrationHistory3' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.location" name="none" autocomplete="off" capitalize = "true"
                         (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:4')" >
                     <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -70,7 +70,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].ASSET_STATUS}}">{{vari[0].ASSET_STATUS}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtStatusCode" name="none" autocomplete="off" capitalize = "true"
+                    <input id='gtCalibrationHistory4' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtStatusCode" name="none" autocomplete="off" capitalize = "true"
                         (focus)="helpModalListener(vari[0].ASSET_STATUS, 'ASSET_STATUS', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:5')" >
                     <span (click)="openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -80,7 +80,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off" capitalize = "true"
+                    <input id='gtCalibrationHistory5' type="text" [disabled] = "screenIsViewOnly" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off" capitalize = "true"
                         (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:6')" >
                     <datalist id="workCenterMRUList">
                         <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
@@ -91,7 +91,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off" capitalize = "true"
+                    <input id='gtCalibrationHistory6' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off" capitalize = "true"
                         (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:7')">
                     <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -101,7 +101,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
-                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off" capitalize = "true"
+                    <input id='gtCalibrationHistory7' type="text" [disabled] = "screenIsViewOnly" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off" capitalize = "true"
                         (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:8')">
                     <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -109,7 +109,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
-                    <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoom" name="none" autocomplete="off" capitalize = "true" maxlength = "2"
+                    <input id='gtCalibrationHistory8' type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoom" name="none" autocomplete="off" capitalize = "true" maxlength = "2"
                         (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:9')">
                     <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -124,42 +124,42 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="AN"
+                                <input id='gtCalibrationHistory9' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="AN"
                                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:10')" />
                                 <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DLC"
+                                <input id='gtCalibrationHistory10' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DLC"
                                     (focus)="helpModalListener(vari[0].DATE_LAST_CALIBRATED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:11')" />
                                 <label>{{vari[0].DATE_LAST_CALIBRATED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DC"
+                                <input id='gtCalibrationHistory11' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DC"
                                     (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:12')"/>
                                 <label>{{vari[0].DATE_COMPLETED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="WC"
+                                <input id='gtCalibrationHistory12' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="WC"
                                     (focus)="helpModalListener(vari[0].WORK_CENTER, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:13')"/>
                                 <label>{{vari[0].WORK_CENTER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DS"
+                                <input id='gtCalibrationHistory13' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DS"
                                     (focus)="helpModalListener(vari[0].DATE_STARTED, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:14')" />
                                 <label>{{vari[0].DATE_STARTED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DNC"
+                                <input id='gtCalibrationHistory14' type="radio" [disabled] = "screenIsViewOnly" [(ngModel)]="record.groupBy" value="DNC"
                                     (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION, 'Group_By', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:15')" />
                                 <label>{{vari[0].DATE_NEXT_CALIBRATION}}</label>
                             </div>
@@ -169,7 +169,7 @@
             </div>
             <div class = "row">
                 <div class="col-md-12">
-                    <input type="checkbox" [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
+                    <input id='gtCalibrationHistory15' type="checkbox" [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
                         (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:16')" />
                     <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>
@@ -190,7 +190,7 @@
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                            <select id='gtCalibrationHistoryDropdown1' [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
                                 <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
                         </div>
                     </div>

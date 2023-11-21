@@ -73,7 +73,9 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
     providedIn: "root"
 })
 export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
-
+    stateToReturn: string;
+    sessionSn: number;
+    ipsn: number;
     defaultIptype:BasicDropdownElement[];
     externalDomain: ShopFloorExecutionDomain;
     memoMap: Map<string, string>;
@@ -191,6 +193,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipTraceGrid: GridComponent
     editClosedComment: string;
     stepQty: number;
+    ipStatus: Map<string, string> = new Map();
 
     constructor () {
         super();

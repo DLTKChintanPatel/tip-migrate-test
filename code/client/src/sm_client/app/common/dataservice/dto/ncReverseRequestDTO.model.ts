@@ -7,4 +7,11 @@ export interface NcReverseRequestDTO extends NcBaseDTO {
     stepOrderSub?: number;
     clearNcWorkflow?: boolean;
     forceReassignTo?: string;
+    enableApprovalByLocateCode: boolean,
+    locateCode?: string,
+    groupId?:         string,
+    isInternalUser?:  boolean,
+    isCreateApprovalGroup?:   boolean,
+    ncWhoResp?:   string,
+    massReversing?: boolean,
 }

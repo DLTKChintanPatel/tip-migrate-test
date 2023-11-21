@@ -29,7 +29,7 @@ import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExec
 import lodash from 'lodash';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
-    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
+    | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY";
 
 export type CreateTcModalRecord = {
     updateOption?: string;
@@ -95,6 +95,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     sfeOperation: ShopFloorOperationInfo;
     sfeClockState: SfeClock;
     stateToReturn: string;
+    previousStateToReturn: string = null;
     parentncsn: number;
     ncRecordSaved: Nonconform;
     isNcHoldOrRelUpdating: boolean;
@@ -162,6 +163,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     ignoreUrl: boolean;
     saveDispositionCalled: boolean;
     isDoneButtonClicked: boolean;
+    gridSettings: any;
 
 
     constructor () {
@@ -427,6 +429,14 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     clearProcessReportTypeLists(): void {
         this.ncProcessTypeList = null;
         this.ncTypeToNcProcessReportList = null;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }
 

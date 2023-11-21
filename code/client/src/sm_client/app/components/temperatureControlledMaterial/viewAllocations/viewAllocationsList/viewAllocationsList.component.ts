@@ -497,6 +497,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                     this.clearSelectionForViewAllocationGrid();
                 }
             });
+        } else {
+            let warningMessage = this.getVariMessage("PLEASE_ENTER_AT_LEAST_ONE_HEADER_CRITERIA_TO_CONTINUE_WITH_THIS_MASS_UPDATE");
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
 

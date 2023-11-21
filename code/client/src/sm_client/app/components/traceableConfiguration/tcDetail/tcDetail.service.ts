@@ -22,6 +22,7 @@ import { IpInspectResultComponent } from '../../ipInspect/ipInspectResult/ipInsp
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { TcDetail } from './tcDetail.component';
+import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 @Injectable({
     providedIn: 'root' 
 })
@@ -218,6 +219,7 @@ export class TcDetailService {
         };
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcDetailGrid1',
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',
                 "allowEditing": false,
@@ -225,6 +227,7 @@ export class TcDetailService {
                 "caption":      lang['UPPER_LEVEL_SERIAL_NUMBER'],
             },
             {
+				"id":	'tcDetailGrid2',
                 "alignment":    'center',
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
@@ -232,6 +235,7 @@ export class TcDetailService {
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
             },
             {
+				"id":	'tcDetailGrid3',
                 "alignment":    'center',
                 "dataField":    'llPartNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
@@ -543,7 +547,7 @@ export class TcDetailService {
                 "alignment":          'center',
                 "dataField":          'traceByInventoryItemNumber',
                 "dataType":           'boolean',
-                "allowEditing":       userCanEdit,
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang['TRACE_BY_INVENTORY_ITEM_NUMBER'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByInventoryItemNumber == 'T' ||  data?.traceByInventoryItemNumber == true ) ? true : false;
@@ -1154,36 +1158,42 @@ export class TcDetailService {
         $log.info( "getUpperLevelGridColumns: " );
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcDetailGrid4',
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',
                 "allowEditing": false,
                 "caption":      lang['UPPER_LEVEL_SERIAL_NUMBER']
             },
             {
+				"id":	'tcDetailGrid5',
                 "alignment":    'center',
                 "dataField":    'lotCode',
                 "allowEditing": false,
                 "caption":      lang['LOT_CODE']
             },
             {
+				"id":	'tcDetailGrid6',
                 "alignment":    'center',
                 "dataField":    'ulOperation',
                 "allowEditing": false,
                 "caption":      lang['OPERATION_CODE']
             },
             {
+				"id":	'tcDetailGrid7',
                 "alignment":    'center',
                 "dataField":    'isConfigComplete',
                 "allowEditing": false,
                 "caption":      lang['CONFIGURATION_COMPLETE']
             },
             {
+				"id":	'tcDetailGrid8',
                 "alignment":    'center',
                 "dataField":    'deviceApproved',
                 "allowEditing": false,
                 "caption":      lang['DEVICE_APPROVED']
             },
             {
+				"id":	'tcDetailGrid9',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "allowEditing": false,
@@ -1191,30 +1201,35 @@ export class TcDetailService {
                 "caption":      lang['DATE_REVISED']
             },
             {
+				"id":	'tcDetailGrid10',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,
                 "caption":      lang['REVISED_BY']
             },
             {
+				"id":	'tcDetailGrid11',
                 "alignment":    'center',
                 "dataField":    'ulPartNumber',
                 "allowEditing": false,
                 "caption":      lang['UPPER_LEVEL_PART_NUMBER']
             },
             {
+				"id":	'tcDetailGrid12',
                 "alignment":    'center',
                 "dataField":    'partDescription',
                 "allowEditing": false,
                 "caption":      lang['DESCRIPTION']
             },
             {
+				"id":	'tcDetailGrid13',
                 "alignment":    'center',
                 "dataField":    'partCriticality',
                 "allowEditing": false,
                 "caption":      lang['PART_CRITICALITY_CODE']
             },
             {
+				"id":	'tcDetailGrid14',
                 "alignment":          'center',
                 "dataField":          'ulPartRev',
                 "allowEditing":       false,
@@ -1222,120 +1237,140 @@ export class TcDetailService {
                 "calculateCellValue": (data) => data?.ulPartRev ? data?.ulPartRev : substPartRev
             },
             {
+				"id":	'tcDetailGrid15',
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": false,
                 "caption":      lang['UPPER_LEVEL_WORK_ORDER']
             },
             {
+				"id":	'tcDetailGrid16',
                 "alignment":    'center',
                 "dataField":    'ulReceiverNumber',
                 "allowEditing": false,
                 "caption":      lang['UPPER_LEVEL_RECEIVER_NUMBER']
             },
             {
+				"id":	'tcDetailGrid17',
                 "alignment":    'center',
                 "dataField":    'externallyManaged',
                 "allowEditing": false,
                 "caption":      lang['EXTERNALLY_MANAGED']
             },
             {
+				"id":	'tcDetailGrid18',
                 "alignment":    'center',
                 "dataField":    'customerSerialNumber',
                 "allowEditing": false,
                 "caption":      lang['CUSTOMER_SERIAL_NUMBER']
             },
             {
+				"id":	'tcDetailGrid19',
                 "alignment":    'center',
                 "dataField":    'ulRev',
                 "allowEditing": false,
                 "caption":      lang['CONFIGURATION_REVISION']
             },
             {
+				"id":	'tcDetailGrid20',
                 "alignment":    'center',
                 "dataField":    'ulQuantity',
                 "allowEditing": false,
                 "caption":      lang['QUANTITY']
             },
             {
+				"id":	'tcDetailGrid21',
                 "alignment":    'center',
                 "dataField":    'ulDateCode',
                 "allowEditing": false,
                 "caption":      lang['DATE_CODE']
             },
             {
+				"id":	'tcDetailGrid22',
                 "alignment":    'center',
                 "dataField":    'ulHeatCode',
                 "allowEditing": false,
                 "caption":      lang['HEAT_CODE']
             },
             {
+				"id":	'tcDetailGrid23',
                 "alignment":    'center',
                 "dataField":    'ulTraceCode',
                 "allowEditing": false,
                 "caption":      lang['TRACE_CODE']
             },
             {
+				"id":	'tcDetailGrid24',
                 "alignment":    'center',
                 "dataField":    'configEffDate',
                 "allowEditing": false,
                 "caption":      lang['DATE_CONFIGURATION_EFFECTIVE']
             },
             {
+				"id":	'tcDetailGrid25',
                 "alignment":    'center',
                 "dataField":    'configEffDate',
                 "allowEditing": false,
                 "caption":      lang['DATE_CONFIGURATION_EFFECTIVE']
             },
             {
+				"id":	'tcDetailGrid26',
                 "alignment":    'center',
                 "dataField":    'storedUid',
                 "allowEditing": false,
                 "caption":      lang['STORED_UID']
             },
             {
+				"id":	'tcDetailGrid27',
                 "alignment":    'center',
                 "dataField":    'concatenatedUid',
                 "allowEditing": false,
                 "caption":      lang['CONCATENATED_UID']
             },
             {
+				"id":	'tcDetailGrid28',
                 "alignment":    'center',
                 "dataField":    'drawingRev',
                 "allowEditing": false,
                 "caption":      lang['DRAWING_REVISION']
             },
             {
+				"id":	'tcDetailGrid29',
                 "alignment":    'center',
                 "dataField":    'drawingNumber',
                 "allowEditing": false,
                 "caption":      lang['DRAWING_NUMBER']
             },
             {
+				"id":	'tcDetailGrid30',
                 "alignment":    'center',
                 "dataField":    'systemVersion',
                 "allowEditing": false,
                 "caption":      lang['SYSTEM_VERSION']
             },
             {
+				"id":	'tcDetailGrid31',
                 "alignment":    'center',
                 "dataField":    'systemRevision',
                 "allowEditing": false,
                 "caption":      lang['SYSTEM_REVISION']
             },
             {
+				"id":	'tcDetailGrid32',
                 "alignment":    'center',
                 "dataField":    'lineReplaceableUnit',
                 "allowEditing": false,
                 "caption":      lang['LINE_REPLACEABLE_UNIT']
             },
             {
+				"id":	'tcDetailGrid33',
                 "alignment":    'center',
                 "dataField":    'customerReportable',
                 "allowEditing": false,
                 "caption":      lang['CUSTOMER_REPORTABLE']
             },
             {
+				"id":	'tcDetailGrid34',
                 "alignment":    'center',
                 "dataField":    'ulPartPlanner',
                 "allowEditing": false,
@@ -1357,240 +1392,280 @@ export class TcDetailService {
         $log.info( "getLowerLevelAuditGridColumns: " );
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'tcDetailGrid35',
                 "alignment":    'center',
                 "dataField":    'llSerialNumber',
                 "allowEditing": false,
                 "caption":      lang['LOWER_LEVEL_SERIAL_NUMBER']
             },
             {
+				"id":	'tcDetailGrid36',
                 "alignment":    'center',
                 "dataField":    'llPartNumber',
                 "allowEditing": false,
                 "caption":      lang['LOWER_LEVEL_PART_NUMBER']
             },
             {
+				"id":	'tcDetailGrid37',
                 "alignment":    'center',
                 "dataField":    'partDesc',
                 "allowEditing": false,
                 "caption":      lang['DESCRIPTION']
             },
             {
+				"id":	'tcDetailGrid38',
                 "alignment":    'center',
                 "dataField":    'partCriticality',
                 "allowEditing": false,
                 "caption":      lang['PART_CRITICALITY_CODE']
             },
             {
+				"id":	'tcDetailGrid39',
                 "alignment":    'center',
                 "dataField":    'llDesignRevision',
                 "allowEditing": false,
                 "caption":      lang['LOWER_LEVEL_DESIGN_REVISION']
             },
             {
+				"id":	'tcDetailGrid40',
                 "alignment":    'center',
                 "dataField":    'llPartRevision',
                 "allowEditing": false,
                 "caption":      lang['LOWER_LEVEL_BUILD_REVISION']
             },
             {
+				"id":	'tcDetailGrid41',
                 "alignment":    'center',
                 "dataField":    'allowRevDifference',
                 "allowEditing": false,
                 "caption":      lang['ALLOW_REVISION_DIFFERENCE']
             },
             {
+				"id":	'tcDetailGrid42',
                 "alignment":    'center',
                 "dataField":    'drawingRev',
                 "allowEditing": false,
                 "caption":      lang['LOWER_LEVEL_DRAWING_REVISION']
             },
             {
+				"id":	'tcDetailGrid43',
                 "alignment":    'center',
                 "dataField":    'drawingNumber',
                 "allowEditing": false,
                 "caption":      lang['LOWER_LEVEL_DRAWING_NUMBER']
             },
             {
+				"id":	'tcDetailGrid44',
                 "alignment":    'center',
                 "dataField":    'llRefDesignator',
                 "allowEditing": false,
                 "caption":      lang['REFERENCE_DESIGNATOR']
             },
             {
+				"id":	'tcDetailGrid45',
                 "alignment":    'center',
                 "dataField":    'llOrder',
                 "allowEditing": false,
                 "caption":      lang['DISPLAY_ORDER']
             },
             {
+				"id":	'tcDetailGrid46',
                 "alignment":    'center',
                 "dataField":    'llQuantity',
                 "allowEditing": false,
                 "caption":      lang['QUANTITY']
             },
             {
+				"id":	'tcDetailGrid47',
                 "alignment":    'center',
                 "dataField":    'llQtyType',
                 "allowEditing": false,
                 "caption":      lang['QUANTITY_TYPE']
             },
             {
+				"id":	'tcDetailGrid48',
                 "alignment":    'center',
                 "dataField":    'totalQuantity',
                 "allowEditing": false,
                 "caption":      lang['TOTAL_QUANTITY']
             },
             {
+				"id":	'tcDetailGrid49',
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "allowEditing": false,
                 "caption":      lang['ISSUED_QUANTITY']
             },
             {
+				"id":	'tcDetailGrid50',
                 "alignment":    'center',
                 "dataField":    'lotCode',
                 "allowEditing": false,
                 "caption":      lang['LOT_CODE']
             },
             {
+				"id":	'tcDetailGrid51',
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": false,
                 "caption":      lang['DATE_CODE']
             },
             {
+				"id":	'tcDetailGrid52',
                 "alignment":    'center',
                 "dataField":    'receiverNumber',
                 "allowEditing": false,
                 "caption":      lang['RECEIVER_NUMBER']
             },
             {
+				"id":	'tcDetailGrid53',
                 "alignment":    'center',
                 "dataField":    'heatCode',
                 "allowEditing": false,
                 "caption":      lang['HEAT_CODE']
             },
             {
+				"id":	'tcDetailGrid54',
                 "alignment":    'center',
                 "dataField":    'traceCode',
                 "allowEditing": false,
                 "caption":      lang['TRACE_CODE']
             },
             {
+				"id":	'tcDetailGrid55',
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": false,
                 "caption":      lang['WORK_ORDER']
             },
             {
+				"id":	'tcDetailGrid56',
                 "alignment":    'center',
                 "dataField":    'traceBySerialNumber',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_SERIAL_NUMBER']
             },
             {
+				"id":	'tcDetailGrid57',
                 "alignment":    'center',
                 "dataField":    'traceByLotCode',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_LOT_CODE']
             },
             {
+				"id":	'tcDetailGrid58',
                 "alignment":    'center',
                 "dataField":    'traceByDateCode',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_DATE_CODE']
             },
             {
+				"id":	'tcDetailGrid59',
                 "alignment":    'center',
                 "dataField":    'traceByReceiverNumber',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_RECEIVER_NUMBER']
             },
             {
+				"id":	'tcDetailGrid60',
                 "alignment":    'center',
                 "dataField":    'traceByHeatCode',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_HEAT_CODE']
             },
             {
+				"id":	'tcDetailGrid61',
                 "alignment":    'center',
                 "dataField":    'traceByTraceCode',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_TRACE_CODE']
             },
             {
+				"id":	'tcDetailGrid62',
                 "alignment":    'center',
                 "dataField":    'traceByWorkOrder',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_WORK_ORDER']
             },
             {
+				"id":	'tcDetailGrid63',
                 "alignment":    'center',
                 "dataField":    'traceByUid',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_UID']
             },
             {
+				"id":	'tcDetailGrid64',
                 "alignment":    'center',
                 "dataField":    'traceByShelfLife',
                 "allowEditing": false,
                 "caption":      lang['TRACE_BY_SHELF_LIFE']
             },
             {
+				"id":	'tcDetailGrid65',
                 "alignment":    'center',
                 "dataField":    'softwareRequired',
                 "allowEditing": false,
                 "caption":      lang['SOFTWARE_REQUIRED']
             },
             {
+				"id":	'tcDetailGrid66',
                 "alignment":    'center',
                 "dataField":    'softwareType',
                 "allowEditing": false,
                 "caption":      lang['SOFTWARE_TYPE']
             },
             {
+				"id":	'tcDetailGrid67',
                 "alignment":    'center',
                 "dataField":    'softwareCscName',
                 "allowEditing": false,
                 "caption":      lang['SOFTWARE_NAME']
             },
             {
+				"id":	'tcDetailGrid68',
                 "alignment":    'center',
                 "dataField":    'softwareVersion',
                 "allowEditing": false,
                 "caption":      lang['SOFTWARE_VERSION']
             },
             {
+				"id":	'tcDetailGrid69',
                 "alignment":    'center',
                 "dataField":    'itemType',
                 "allowEditing": false,
                 "caption":      lang['ITEM_TYPE']
             },
             {
+				"id":	'tcDetailGrid70',
                 "alignment":    'center',
                 "dataField":    'llComponentFindNumber',
                 "allowEditing": false,
                 "caption":      lang['COMPONENT_FIND_NUMBER']
             },
             {
+				"id":	'tcDetailGrid71',
                 "alignment":    'center',
                 "dataField":    'llComponentLnNumber',
                 "allowEditing": false,
                 "caption":      lang['COMPONENT_LINE_NUMBER']
             },
             {
+				"id":	'tcDetailGrid72',
                 "alignment":    'center',
                 "dataField":    'llComponentType',
                 "allowEditing": false,
                 "caption":      lang['COMPONENT_TYPE']
             },
             {
+				"id":	'tcDetailGrid73',
                 "alignment":    'center',
                 "dataField":    'llComponentRelease',
                 "allowEditing": false,
                 "caption":      lang['COMPONENT_RELEASED']
             },
             {
+				"id":	'tcDetailGrid74',
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'llComponentReleaseDate',
@@ -1598,18 +1673,21 @@ export class TcDetailService {
                 "caption":      lang['COMPONENT_RELEASE_DATE']
             },
             {
+				"id":	'tcDetailGrid75',
                 "alignment":    'center',
                 "dataField":    'llComponentBomConfigId',
                 "allowEditing": false,
                 "caption":      lang['BOM_CONFIGURATION_ID']
             },
             {
+				"id":	'tcDetailGrid76',
                 "alignment":    'center',
                 "dataField":    'llMakeBuy',
                 "allowEditing": false,
                 "caption":      lang['MAKE_OR_BUY']
             },
             {
+				"id":	'tcDetailGrid77',
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'llEffectStartDate',
@@ -1617,6 +1695,7 @@ export class TcDetailService {
                 "caption":      lang['COMPONENT_EFFECTIVE_START_DATE']
             },
             {
+				"id":	'tcDetailGrid78',
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'llEffectEndDate',
@@ -1624,24 +1703,28 @@ export class TcDetailService {
                 "caption":      lang['COMPONENT_EFFECTIVE_END_DATE']
             },
             {
+				"id":	'tcDetailGrid79',
                 "alignment":    'center',
                 "dataField":    'storedUid',
                 "allowEditing": false,
                 "caption":      lang['STORED_UID']
             },
             {
+				"id":	'tcDetailGrid80',
                 "alignment":    'center',
                 "dataField":    'concatenatedUid',
                 "allowEditing": false,
                 "caption":      lang['CONCATENATED_UID']
             },
             {
+				"id":	'tcDetailGrid81',
                 "alignment":    'center',
                 "dataField":    'lifeCycleDuration',
                 "allowEditing": false,
                 "caption":      lang['LIFE_CYCLE_DURATION']
             },
             {
+				"id":	'tcDetailGrid82',
                 "alignment":    'center',
                 "dataField":    'timeControlledItem',
                 "allowEditing": false,
@@ -1649,36 +1732,42 @@ export class TcDetailService {
 
             },
             {
+				"id":	'tcDetailGrid83',
                 "alignment":    'center',
                 "dataField":    'lineReplaceableUnit',
                 "allowEditing": false,
                 "caption":      lang['LINE_REPLACEABLE_UNIT']
             },
             {
+				"id":	'tcDetailGrid84',
                 "alignment":    'center',
                 "dataField":    'customerReportable',
                 "allowEditing": false,
                 "caption":      lang['CUSTOMER_REPORTABLE']
             },
             {
+				"id":	'tcDetailGrid85',
                 "alignment":    'center',
                 "dataField":    'llCustCode',
                 "allowEditing": false,
                 "caption":      lang['CUSTOMER_CODE']
             },
             {
+				"id":	'tcDetailGrid86',
                 "alignment":    'center',
                 "dataField":    'rawUid',
                 "allowEditing": false,
                 "caption":      lang['RAW_UID']
             },
             {
+				"id":	'tcDetailGrid87',
                 "alignment":    'center',
                 "dataField":    'uidConfirmed',
                 "allowEditing": false,
                 "caption":      lang['UID_CONFIRMED']
             },
             {
+				"id":	'tcDetailGrid88',
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'dateConfirmed',
@@ -1686,30 +1775,35 @@ export class TcDetailService {
                 "caption":      lang['DATE_UID_CONFIRMED']
             },
             {
+				"id":	'tcDetailGrid89',
                 "alignment":    'center',
                 "dataField":    'whoConfirmed',
                 "allowEditing": false,
                 "caption":      lang['UID_CONFIRMED_BY']
             },
             {
+				"id":	'tcDetailGrid90',
                 "alignment":    'center',
                 "dataField":    'buildComment',
                 "allowEditing": false,
                 "caption":      lang['BUILD_COMMENT']
             },
             {
+				"id":	'tcDetailGrid91',
                 "alignment":    'center',
                 "dataField":    'componentRev',
                 "allowEditing": false,
                 "caption":      lang['COMPONENT_REVISION']
             },
             {
+				"id":	'tcDetailGrid92',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,
                 "caption":      lang['REVISED_BY']
             },
             {
+				"id":	'tcDetailGrid93',
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'dateModified',
@@ -1717,12 +1811,14 @@ export class TcDetailService {
                 "caption":      lang['DATE_REVISED']
             },
             {
+				"id":	'tcDetailGrid94',
                 "alignment":    'center',
                 "dataField":    'qaConfirmed',
                 "allowEditing": false,
                 "caption":      lang['CONFIRMED']
             },
             {
+				"id":	'tcDetailGrid95',
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'dateQaConfirmed',
@@ -1730,30 +1826,35 @@ export class TcDetailService {
                 "caption":      lang['DATE_CONFIRMED']
             },
             {
+				"id":	'tcDetailGrid96',
                 "alignment":    'center',
                 "dataField":    'whoQaConfirmed',
                 "allowEditing": false,
                 "caption":      lang['CONFIRMED_BY']
             },
             {
+				"id":	'tcDetailGrid97',
                 "alignment":    'center',
                 "dataField":    'supplier',
                 "allowEditing": false,
                 "caption":      lang['SUPPLIER']
             },
             {
+				"id":	'tcDetailGrid98',
                 "alignment":    'center',
                 "dataField":    'externallyManaged',
                 "allowEditing": false,
                 "caption":      lang['EXTERNALLY_MANAGED']
             },
             {
+				"id":	'tcDetailGrid99',
                 "alignment":    'center',
                 "dataField":    'faiNumber',
                 "allowEditing": false,
                 "caption":      lang['FAI_NUMBER']
             },
             {
+				"id":	'tcDetailGrid100',
                 "alignment":    'center',
                 "dataField":    'llPartPlanner',
                 "allowEditing": false,
@@ -2874,17 +2975,20 @@ export class TcDetailService {
     getBomPartRevListColumns ( lang: Map<string, string>, substPartRev, substWorkOrder) {
         let columns: Array<TipGridColumn> =  [
             {
+				"id":	'tcDetailGrid101',
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
                 "caption":   lang['PART_NUMBER']
             },
             {
+				"id":	'tcDetailGrid102',
                 "alignment":          "center",
                 "dataField":          'ulPartRev',
                 "caption":            lang['PART_REVISION'],
                 "calculateCellValue": (data) => data?.ulPartRev ? data?.ulPartRev : substPartRev
             },
             {
+				"id":	'tcDetailGrid103',
                 "alignment":          "center",
                 "dataField":          'workOrder',
                 "caption":            lang['WORK_ORDER'],
@@ -2937,6 +3041,10 @@ export class TcDetailService {
     getWorkOrderForPNSN(params: SfeFindWorkOrderListRequestDTO) {
    
        return this.angularDataService.findWorkOrderList(params);
+    }
+
+    getWorkOrderDetails(params: WorkOrderQueryRequestDTO) {
+        return this.angularDataService.getWOQueryResult(params).pipe(map(response => response.body));
     }
 
     /** Convert date object into mm/dd/yyyy format */

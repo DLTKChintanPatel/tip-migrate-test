@@ -185,6 +185,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.previousStateName = this.tipSharedService.stateInfoService.getPreviousState();
@@ -281,9 +282,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData(this.chEvaluation.chLetter);
-            this.validateChEvaluationData().then( () => {   //Uncommented in current commit
-                this.saveData();
-            }, () => { } );
+            this.saveData();
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
@@ -803,7 +802,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -928,6 +927,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( ): void {
         if (this.chTypeDomain && !this.chTypeDomain.isScreenReadOnly) {
+            this.updateCustomElementValidations();
             this.chTypeObject.complaintValidate = this.lookUpUIElementById.get("complaintCode").validationType;
             this.chTypeObject.forceCostWorkType = this.lookUpUIElementById.get("costWorkType").forceRequired ? "T" : "F";
             this.chTypeObject.reqDefectCode = this.lookUpUIElementById.get("defectCode").forceRequired ? "T" : "F";
@@ -1164,6 +1164,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     return;
                 }
             }
+            if(!this.validateRequiredFields()){
+                reject( "chEvaluation validation failed" );
+                return;
+            }
 
             this.validateChEvaluationRequired( index + 1, resolve, reject );
         } else {
@@ -1288,6 +1292,51 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
             this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
+    }
+
+    isElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+
+        if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
+    validateRequiredFields(): boolean {
+        this.validData = true;
+        this.focusId = "";
+
+        this.generalView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.standardView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        this.commentView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        if (!this.validData) {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 
     processToNextChStatus (): void {

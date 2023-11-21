@@ -79,6 +79,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     insertPaText: boolean;
     inserCaText: boolean;
     insertCauseText: boolean;
+    validData: boolean;
 
     sortableOptionsGeneralView : TipUiSortableOptions;
     sortableOptionsAdminDrawerView: TipUiSortableOptions;
@@ -111,6 +112,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.updateChType = this.updateChType.bind(this);
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.siState = this.domain.getSiStateData();
@@ -173,7 +175,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData( this.chLineItem.chLetter );
-            this.saveData();
+            this.saveDataAfterValidation();
         })
 
         //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
@@ -351,6 +353,49 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         }
     }
 
+    saveDataAfterValidation(): void {
+        if (this.validateRequiredFields()){
+            this.saveData();
+        }
+    }
+
+    isElementValid(element: TipQaUiElement): void {
+        $log.info("isElementValid --> " + element);
+
+        if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (this.focusId == "") {
+                if (element.elementType == 'number') {
+                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                }
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.focusId = element.id as string;
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
+    validateRequiredFields(): boolean {
+        this.validData = true;
+        this.focusId = "";
+
+        this.generalView.forEach( (element) => {
+            this.isElementValid(element);
+        });
+
+        if (!this.validData) {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
+    }
+
     drilldownRevisedBy() {
         if (this.domain.isFromChUIConfig) {
             return;
@@ -505,7 +550,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.chTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.chTypeDomain.isScreenReadOnly;
                     }
                 });
         }
@@ -869,11 +914,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     process (): void {
         this.processClick = true;
         this.saveCustomElementsData( this.chLineItem.chLetter );
-        this.saveData().then( () => {
-            if ( this.validateChLinesCaCo() ) {
-                this.processToNextChStatus();
-            }
-        } );
+        if(this.validateRequiredFields()){
+            this.saveData().then( () => {
+                if ( this.validateChLinesCaCo() ) {
+                    this.processToNextChStatus();
+                }
+            } );
+        } 
     }
 
     doFocus (): void {
@@ -1204,6 +1251,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(  ): void {
         // self.chType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+        this.updateCustomElementValidations();
         this.chTypeDomain.recordEdited = true;
     }
 

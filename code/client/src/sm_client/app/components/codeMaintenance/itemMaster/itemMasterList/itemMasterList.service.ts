@@ -33,41 +33,49 @@ export class ItemMasterListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'itemMasterListGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption": lang['PART_NUMBER']
             },
             {
+				"id":	'itemMasterListGrid2',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "caption": lang['DESCRIPTION']
             },
             {
+				"id":	'itemMasterListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption": lang['BUSINESS_UNIT']
             },
             {
+				"id":	'itemMasterListGrid4',
                 "alignment": 'center',
                 "dataField": 'partIsOnHold',
                 "caption": lang['ON_HOLD']
             },
             {
+				"id":	'itemMasterListGrid5',
                 "alignment": 'center',
                 "dataField": 'mslLevel',
                 "caption": lang['MOISTURE_SENSITIVITY_LEVEL']
             },
             {
+				"id":	'itemMasterListGrid6',
                 "alignment": 'center',
                 "dataField": 'partRevision',
                 "caption": lang['PART_REVISION']
             },
             {
+				"id":	'itemMasterListGrid7',
                 "alignment": 'center',
                 "dataField": 'partCriticalityCode',
                 "caption": lang['PART_CRITICALITY_CODE']
             },
             {
+				"id":	'itemMasterListGrid8',
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
                 "caption": lang['APPLIES_TO_FRACAS'],
@@ -269,6 +277,15 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByUid == 'T' || data.traceByUid == true);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'traceByInventoryItemNumber',
+                "caption": lang['TRACE_BY_INVENTORY_ITEM_NUMBER'],
+                "dataType": 'boolean',
+                "calculateCellValue": function (data) {
+                    return (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true);
                 },
             },
             {

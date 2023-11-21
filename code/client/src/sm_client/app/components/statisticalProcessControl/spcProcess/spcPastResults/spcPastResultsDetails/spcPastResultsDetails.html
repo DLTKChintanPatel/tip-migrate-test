@@ -188,7 +188,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsButton1' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -219,6 +219,15 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
+                        <label>{{vari[0].INSPECTION_SN}}</label>: 
+                        <span *ngIf="selectedPointData.modLinkSn">
+                            {{selectedPointData.modLinkSn}}
+                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedPointData)"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
                         <label (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:8')" >{{vari[0].REVISION}}</label>: {{selectedPointData.sessionDate ? selectedPointData.sessionDate : ''}}
                     </div>
                 </div>
@@ -243,7 +252,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsButton2' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -270,6 +279,15 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].INSPECTION_SN}}</label>: 
+                        <span *ngIf="selectedSubgroupData.modLinkSn">
+                            {{selectedSubgroupData.modLinkSn}}
+                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
+                        </span>
                     </div>
                 </div>
                 <div class="row">
@@ -304,7 +322,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsButton3' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -331,6 +349,15 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].INSPECTION_SN}}</label>: 
+                        <span *ngIf="selectedSubgroupData.modLinkSn">
+                            {{selectedSubgroupData.modLinkSn}}
+                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
+                        </span>
                     </div>
                 </div>
                 <div class="row">

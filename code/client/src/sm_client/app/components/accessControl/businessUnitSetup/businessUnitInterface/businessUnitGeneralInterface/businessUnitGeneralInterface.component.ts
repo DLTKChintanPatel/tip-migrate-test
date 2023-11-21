@@ -139,7 +139,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.getModuleSetupData();
     }
 
-    listAllowedMRPTypes(editMRP) {
+    listAllowedMRPTypes(editMRP?: string) {
         var allowedMrpTypes = [];
         const mapForMrps = {
             "ORACLE":      "iOracle",
@@ -147,11 +147,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "INFOR":       "iInfor",
             "MANUGISTICS": "iManu",
             "SAP":         "iSAP",
-            "D365":        "iD365",
+            // "D365":        "iD365",
             "TIPQA":       "iGeneric"
         };
         var selectedMrps = this.interfaceProfiles.map(currentMrpTypes => currentMrpTypes.mrpType);
-        var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA") || (!this.isNullOrEmpty(editMRP) && editMRP != "TIPQA"));
+        var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA") || (!isNullOrEmpty(editMRP) && editMRP != "TIPQA"));
         var canCreateAnyGeneric = (selectedMrps.length == 0 || !selectedMrps.includes("TIPQA") || (!isNullOrEmpty(editMRP) && editMRP == "TIPQA"));
 
         if (canCreateAnyMRP) {
@@ -169,7 +169,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.allowProfileAdd = this.interfaceProfiles.length > 1 ? false : true;
 
         this.mrpTypes = allowedMrpTypes;
-        this.mrpTypes.push("D365");
     }
 
     getModuleSetupData() {

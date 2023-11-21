@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
+import Query from "devextreme/data/query"
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/
 import { buildfailedOpCode, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -56,6 +56,7 @@ import { map } from 'rxjs/operators';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { getSnFromNumber } from '../../utils/stringUtils';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -75,7 +76,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     disableIncludeInspectionCriteria: boolean;
     disableIncludeDetailedManagementResult: boolean;
     disableMeasurements: boolean;
-    showLimitedRecord: boolean;
     isInitiating: boolean;
     ipTraceGenericName: string;
     gridContainer: string;
@@ -153,6 +153,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     @ViewChild('keyDataGrid') keyDataGridComponent: GridComponent;
     @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
+    @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
 
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
         this.domain.processFindForm.componentSetter(element);
@@ -273,6 +274,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 { "id": 'R', "name": this.vari[0].INSP_REWORK },
                 { "id": 'E', "name": this.vari[0].INSP_ENGINEERING }
             ];
+            this.domain.ipStatus.set("W", this.vari[0].WAITING);
+            this.domain.ipStatus.set("S", this.vari[0].STARTED);
+            this.domain.ipStatus.set("C", this.vari[0].COMPLETED);
         });
 
         if (!this.vari) {
@@ -284,6 +288,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 { "id": 'R', "name": this.vari[0].INSP_REWORK },
                 { "id": 'E', "name": this.vari[0].INSP_ENGINEERING }
             ];
+            this.domain.ipStatus.set("W", this.vari[0].WAITING);
+            this.domain.ipStatus.set("S", this.vari[0].STARTED);
+            this.domain.ipStatus.set("C", this.vari[0].COMPLETED);
         }
 
         $log.info( "IPInspect Constructor for[", name, "]" );
@@ -372,6 +379,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         // } else if (this.parentScope && !objectIsEmpty(this.userData.userParameters)) {
         //     this.parentScope.createIPInspect();
         // }
+    }
+
+    getIpStatus(){
+        let inspStatus = this.domain.inspectDetails?.ipRec?.inspStatus;
+        if(isNullOrUndefined(inspStatus)){
+            inspStatus = this.domain.ipSelectRow?.inspStatus;
+        }
+        return this.domain.ipStatus.get(inspStatus) ?? "";
     }
 
     getIpPwAdmin () {
@@ -2627,5 +2642,48 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         } else {
             return true;
         } 
+    }
+
+    canClickDone(): boolean {
+        return Boolean(this.domain.stateToReturn);
+    }
+
+    onDoneClick() {
+        if (this.domain.stateToReturn) {
+            this.tipSharedService.uiRouter.stateService.go(
+                this.domain.stateToReturn, 
+                {"sessionSn": this.domain.sessionSn},
+            );
+            this.domain.stateToReturn = null;
+            this.domain.ipsn = null;
+            this.domain.ipSelectRow = null;
+            this.domain.sessionSn = null;
+        }
+    }
+
+    navigateToLinkedDocument(rowIndex) {
+        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+        let ncsn = getSnFromNumber(row.ncnumber);
+        if (ncsn) {
+            hideModal(this.historyModal.nativeElement);
+            setTimeout(() => {
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+            }, 0);
+        }
+    }
+
+    getFilteredCaLinkedDocumentData() {
+        let dataGrid = this.ncHistoryListGrid.getGridInstance();
+        if (dataGrid) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
+            let query = Query(this.ncGridData);
+            if (filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
+        }
     }
 }

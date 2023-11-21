@@ -43,6 +43,7 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {
+                "id":        'apqloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID,
@@ -50,18 +51,21 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
                 "cellTemplate": "loginIdViewTemplate",
             },
             {
+                "id":           'apqfirstName',
                 "alignment":    'center',
                 "dataField":    'firstName',
                 "caption":      lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
+                "id":           'apqlastName',
                 "alignment":    'center',
                 "dataField":    'lastName',
                 "caption":      lang.LAST_NAME,
                 "allowEditing": false
             },
             {
+                "id":                 'apquseAsPrimary',
                 "alignment":          'center',
                 "dataField":          'useAsPrimary',
                 "caption":            lang.PRIMARY_APQ_EMAIL_RECIPIENT,
@@ -77,6 +81,7 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'apquseAsEscalation',
                 "alignment":          'center',
                 "dataField":          'useAsEscalation',
                 "caption":            lang.USE_FOR_APQ_ESCALATION,
@@ -92,6 +97,7 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'apqappliesToApprovals',
                 "alignment":          'center',
                 "dataField":          'appliesToApprovals',
                 "caption":            lang.APPLIES_TO_APPROVALS,
@@ -107,6 +113,7 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'apqwhoModified',
                 "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
@@ -118,6 +125,7 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
+                "id":                 'apqdateModified',
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
@@ -130,6 +138,7 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
+                "id":           'apqbusinessUnit',
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,

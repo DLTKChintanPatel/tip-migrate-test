@@ -12,6 +12,7 @@ import { DMDocumentQueryRequestDTO } from '../../common/dataservice/dto/dmDocume
 import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { BusinessUnitDTO } from '../../common/dataservice/dto/businessUnitDTO.model';
+import { GDepartments } from '../../common/dataservice/domain/gDepartments.model';
 
 export type DocumentViewerDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY';
 
@@ -35,9 +36,11 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     viewOnly: boolean;
     dmPwadmin: DmPwadmin;
     dmTypes: any[];
+    departmentNumbers: GDepartments[];
     parentDmNumber: number = 0;
     supplierRestrictionObj: SupplierRestrictionObj;
     businessUnitList: BusinessUnitDTO[];
+    departmentNumbersBu: any[];
 
     constructor () {
         super();
@@ -59,6 +62,8 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
 
     clear(unAuthorized: boolean = false) {
         this.dmTypes = [];
+        this.departmentNumbers = [];
+        this.departmentNumbersBu = [];
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;

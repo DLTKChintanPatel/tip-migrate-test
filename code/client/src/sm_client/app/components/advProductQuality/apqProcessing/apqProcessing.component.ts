@@ -14,7 +14,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -116,7 +116,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
         this.subscribeToEventQueueService(this.apqTypeDomain, 'APQ_TYPE_RECORD_CHANGED', (recordSaved) => {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
-            if (recordSaved) {
+            if (recordSaved.payload) {
                 this.saveConfiguration();
             } else {
                 this.initializeUILayout();
@@ -189,6 +189,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     isApqStatusNewOrWp() {
         return (this.domain.getApqRecord() && [ 'NEW', 'WP' ].includes(this.domain.getApqRecord().apqStatus));
+    }
+
+    isTaskPlanningDisable() {
+        let isInvalidStatus = this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'NEW';
+        if(isNullOrUndefined(isInvalidStatus)) {
+            return true;
+        }
+        return isInvalidStatus;
     }
 
     isApqStatusWp() {
@@ -972,7 +980,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.apqTypeDomain.isScreenReadOnly;
                     }
                 });
         }

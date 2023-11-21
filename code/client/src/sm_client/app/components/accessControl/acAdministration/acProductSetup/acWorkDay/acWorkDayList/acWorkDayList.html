@@ -5,7 +5,7 @@
         <input type="date" id="start" max="9999-01-01" [(ngModel)]="dateStart">
         <label for="end">{{vari[0].DATE_TO}}</label>
         <input type="date" id="end" max="9999-01-01" [(ngModel)]="dateEnd">
-        <button class="btn btn-primary btn-md" type="button" name="query" (click)="runQuery()">{{vari[0].QUERY}}</button>
+        <button id='acWorkDayListButton1' class="btn btn-primary btn-md" type="button" name="query" (click)="runQuery()">{{vari[0].QUERY}}</button>
     </div>
 </div>  
 <tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">

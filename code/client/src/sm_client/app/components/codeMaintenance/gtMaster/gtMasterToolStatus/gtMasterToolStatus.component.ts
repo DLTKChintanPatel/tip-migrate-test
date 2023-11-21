@@ -984,7 +984,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.gtTypeDomain.localizationService;
-                        element.labelEditEnabled = this.userData.isWebAdmin;
+                        element.labelEditEnabled = this.userData.isWebAdmin && !this.gtTypeDomain.screenIsViewOnly;
                     }
                 });
         }
@@ -1074,7 +1074,10 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
-                        if ((this.domain.recordEdited && this.domain.gtMaster.toolNum) ||
+                        if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
+                            (transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
+                            (transitionInfo.goingToState != "app.gtmaster.gtmastercalibration") &&
+                            (transitionInfo.goingToState != "app.gtmaster.gtmasteridentification")) ||
                             (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;

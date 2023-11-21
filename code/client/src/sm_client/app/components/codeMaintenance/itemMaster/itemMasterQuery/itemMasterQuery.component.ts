@@ -477,15 +477,15 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     convertCheckBoxToValues(queryParam) : void {
         queryParam.partIsOnHold = (this.domain.queryData.partIsOnHold == true || this.domain.queryData.partIsOnHold == false) ? ((this.domain.queryData.partIsOnHold == true) ? "T" : "F") : undefined;
         queryParam.allowSnSpecialChars = (this.domain.queryData.allowSnSpecialChars == true || this.domain.queryData.allowSnSpecialChars == false) ? ((this.domain.queryData.allowSnSpecialChars == true) ? "T" : "F") : undefined;
-        queryParam.traceBySerialNumber = (this.domain.queryData.traceBySerialNumber == true || this.domain.queryData.traceBySerialNumber == false) ? ((this.domain.queryData.traceBySerialNumber == true) ? "T" : "F") : undefined;
-        queryParam.traceByLotCode = (this.domain.queryData.traceByLotCode == true || this.domain.queryData.traceByLotCode == false) ? ((this.domain.queryData.traceByLotCode == true) ? "T" : "F") : undefined;
-        queryParam.traceByDateCode = (this.domain.queryData.traceByDateCode == true || this.domain.queryData.traceByDateCode == false) ? ((this.domain.queryData.traceByDateCode == true) ? "T" : "F") : undefined;
-        queryParam.traceByReceiverNumber = (this.domain.queryData.traceByReceiverNumber == true || this.domain.queryData.traceByReceiverNumber == false) ? ((this.domain.queryData.traceByReceiverNumber == true) ? "T" : "F") : undefined;
-        queryParam.traceByHeatCode = (this.domain.queryData.traceByHeatCode == true || this.domain.queryData.traceByHeatCode == false) ? ((this.domain.queryData.traceByHeatCode == true) ? "T" : "F") : undefined;
-        queryParam.traceByTraceCode = (this.domain.queryData.traceByTraceCode == true || this.domain.queryData.traceByTraceCode == false) ? ((this.domain.queryData.traceByTraceCode == true) ? "T" : "F") : undefined;
-        queryParam.traceByWorkOrder = (this.domain.queryData.traceByWorkOrder == true || this.domain.queryData.traceByWorkOrder == false) ? ((this.domain.queryData.traceByWorkOrder == true) ? "T" : "F") : undefined;
-        queryParam.traceByUid = (this.domain.queryData.traceByUid == true || this.domain.queryData.traceByUid == false) ? ((this.domain.queryData.traceByUid == true) ? "T" : "F") : undefined;
-        queryParam.traceByInventoryItemNumber = (this.domain.queryData.traceByInventoryItemNumber == true || this.domain.queryData.traceByInventoryItemNumber == false) ? ((this.domain.queryData.traceByInventoryItemNumber == true) ? "T" : "F") : undefined;
+        queryParam.traceBySerialNumber = (this.domain.queryData.traceBySerialNumber == true || this.domain.queryData.traceBySerialNumber == false) ? ((this.domain.queryData.traceBySerialNumber == true) ? "T" : "F") : queryParam.traceBySerialNumber;
+        queryParam.traceByLotCode = (this.domain.queryData.traceByLotCode == true || this.domain.queryData.traceByLotCode == false) ? ((this.domain.queryData.traceByLotCode == true) ? "T" : "F") : queryParam.traceByLotCode;
+        queryParam.traceByDateCode = (this.domain.queryData.traceByDateCode == true || this.domain.queryData.traceByDateCode == false) ? ((this.domain.queryData.traceByDateCode == true) ? "T" : "F") : queryParam.traceByDateCode;
+        queryParam.traceByReceiverNumber = (this.domain.queryData.traceByReceiverNumber == true || this.domain.queryData.traceByReceiverNumber == false) ? ((this.domain.queryData.traceByReceiverNumber == true) ? "T" : "F") : queryParam.traceByReceiverNumber;
+        queryParam.traceByHeatCode = (this.domain.queryData.traceByHeatCode == true || this.domain.queryData.traceByHeatCode == false) ? ((this.domain.queryData.traceByHeatCode == true) ? "T" : "F") : queryParam.traceByHeatCode;
+        queryParam.traceByTraceCode = (this.domain.queryData.traceByTraceCode == true || this.domain.queryData.traceByTraceCode == false) ? ((this.domain.queryData.traceByTraceCode == true) ? "T" : "F") : queryParam.traceByTraceCode;
+        queryParam.traceByWorkOrder = (this.domain.queryData.traceByWorkOrder == true || this.domain.queryData.traceByWorkOrder == false) ? ((this.domain.queryData.traceByWorkOrder == true) ? "T" : "F") : queryParam.traceByWorkOrder;
+        queryParam.traceByUid = (this.domain.queryData.traceByUid == true || this.domain.queryData.traceByUid == false) ? ((this.domain.queryData.traceByUid == true) ? "T" : "F") : queryParam.traceByUid;
+        queryParam.traceByInventoryItemNumber = (this.domain.queryData.traceByInventoryItemNumber == true || this.domain.queryData.traceByInventoryItemNumber == false) ? ((this.domain.queryData.traceByInventoryItemNumber == true) ? "T" : "F") : queryParam.traceByInventoryItemNumber;
         queryParam.itemMake = (this.domain.queryData.itemMake == true || this.domain.queryData.itemMake == false) ? ((this.domain.queryData.itemMake == true) ? "T" : "F") : undefined;
         queryParam.itemBuy = (this.domain.queryData.itemBuy == true || this.domain.queryData.itemBuy == false) ? ((this.domain.queryData.itemBuy == true) ? "T" : "F") : undefined;
         queryParam.itemCfeGfe = (this.domain.queryData.itemCfeGfe == true || this.domain.queryData.itemCfeGfe == false) ? ((this.domain.queryData.itemCfeGfe == true) ? "T" : "F") : undefined;
@@ -515,7 +515,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         queryParam.itemTypeManf = (this.domain.queryData.itemTypeManf == true || this.domain.queryData.itemTypeManf == false) ? ((this.domain.queryData.itemTypeManf == true) ? "M" : "") : undefined;
         queryParam.itemTypePhantom = (this.domain.queryData.itemTypePhantom == true || this.domain.queryData.itemTypePhantom == false) ? ((this.domain.queryData.itemTypePhantom == true) ? "P" : "") : undefined;
         queryParam.itemTypeRepair = (this.domain.queryData.itemTypeRepair == true || this.domain.queryData.itemTypeRepair == false) ? ((this.domain.queryData.itemTypeRepair == true) ? "R" : "") : undefined;
-        queryParam.traceByShelfLife = (this.domain.queryData.traceByShelfLife == true || this.domain.queryData.traceByShelfLife == false) ? ((this.domain.queryData.traceByShelfLife == true) ? "T" : "F") : undefined;
+        queryParam.traceByShelfLife = (this.domain.queryData.traceByShelfLife == true || this.domain.queryData.traceByShelfLife == false) ? ((this.domain.queryData.traceByShelfLife == true) ? "T" : "F") : queryParam.traceByShelfLife;
         queryParam.timeControlledItem = (this.domain.queryData.timeControlledItem == true || this.domain.queryData.timeControlledItem == false) ? ((this.domain.queryData.timeControlledItem == true) ? "T" : "F") : undefined;
         queryParam.softwareRequired = (this.domain.queryData.softwareRequired == true || this.domain.queryData.softwareRequired == false) ? ((this.domain.queryData.softwareRequired == true) ? "T" : "F") : undefined;
         queryParam.hazmatControlled = (this.domain.queryData.hazmatControlled == true || this.domain.queryData.hazmatControlled == false) ? ((this.domain.queryData.hazmatControlled == true) ? "T" : "F") : undefined;
@@ -1136,7 +1136,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "dataSource": this.domain.queryData,
                 "bindValue": "routeCodeSn",
                 "ngClickEvent": this.openRouteFindForm.bind(this),
-                "maxlength": 32,
+                "maxlength": 50,
                 //"helpName":                "Route_Code",
                 "ngEnterEvent": this.handleEnterKey.bind(this),
                 "isLockIconVisible": false,

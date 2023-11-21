@@ -12,4 +12,5 @@ export interface DmDocumentNextStatusResponseDTO extends BaseDTO {
     childDocs?: DmChildDocsResponseDTO[];
     loginIdList?: GApprGroupsToLoginRel[];
     childDocsFailures?: DmChildDocsResponseDTO[];
+    dmSnListToAcknowledge?: number[];
 }

@@ -14,24 +14,28 @@ export class SupplierTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'supplierTypeListGrid1',
                 "allowEditing":     false,
                 "alignment":        'center',
                 "dataField":        'vendorType',
                 "caption":          lang['SUPPLIER_TYPE']
             },
             {
+				"id":	'supplierTypeListGrid2',
                 "allowEditing":     false,
                 "alignment":        'center',
                 "dataField":        'vendorTypeDesc',
                 "caption":          lang['DESCRIPTION']
             },
             {
+				"id":	'supplierTypeListGrid3',
                 "allowEditing":     false,
                 "alignment":        'center',
                 "dataField":        'businessUnit',
                 "caption":          lang['BUSINESS_UNIT']
             },
             {
+				"id":	'supplierTypeListGrid4',
                 "allowEditing":     false,
                 "alignment":        'center',
                 "dataField":        'dateRevised',
@@ -39,6 +43,7 @@ export class SupplierTypeListService {
                 "caption":          lang['DATE_REVISED']
             },
             {
+				"id":	'supplierTypeListGrid5',
                 "allowEditing":     false,
                 "alignment":        'center',
                 "dataField":        'revisedBy',

@@ -4,8 +4,8 @@
         <i class="glyphicon glyphicon-envelope"></i> {{vari[0].LETTER_DISTRIBUTION}}
     </div>
     <div class="col-sm-3">
-        <button class="btn" title="Send" maxlength="20" (click)="send()" [disabled]="domain.viewOnly || record.useSupplier == 'F' || !isScreenActive() || domain.newRecord"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-        <button class="btn" title="Download" (click)="downloadFile()" [disabled]="!isScreenActive() || domain.newRecord || record.rStatus == 'I'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='letterDistributionFormViewButton1' class="btn" title="Send" maxlength="20" (click)="send()" [disabled]="domain.viewOnly || record.useSupplier == 'F' || !isScreenActive() || domain.newRecord"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+        <button id='letterDistributionFormViewButton2' class="btn" title="Download" (click)="downloadFile()" [disabled]="!isScreenActive() || domain.newRecord || record.rStatus == 'I'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </h4>
 <div>

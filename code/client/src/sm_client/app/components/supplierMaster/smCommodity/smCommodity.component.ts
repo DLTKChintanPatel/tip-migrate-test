@@ -202,7 +202,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             "statusCodeType":     STATUS_CODE_TYPE.SUPPLIER,
             "businessUnit":       this.userData.businessUnit,
             "appliesToCommodity": 'T',
-            "rStatus":            'A'
+            "RStatus":            'A'
         };
         const data = await firstValueFrom(this.smCommodityService.getSupplierStatusList(baseSupplierRequestDTO));
          $log.info('Received: ', data);

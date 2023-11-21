@@ -13,7 +13,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/t
 import { UIRouter } from '@uirouter/core';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
+import { getJsonObjFromUrl, isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
 import { TipSfeClockComponent } from './components/common/tipSfeClockAngular/tipSfeClock.component';
 import { AssetTypeStockRoomSelectComponent } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.component';
 import { LazyLoadedChildHelper } from './sharedTools/LazyLoadedChildHelper';
@@ -450,7 +450,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.languageLocaleCode = "en_US";
                 }
                 this.angularDataService.setLanguage(result);
-                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
+                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode).pipe(map(response => response.body)).subscribe(result => {});
                 this.vari = this.angularDataService.returnLanguage();
                 hideModal("#selectLang");
                 super.updateLanguageListener();
@@ -1324,7 +1324,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
         let url = new URL(originalUrl);
         if (!isNullOrEmptyString(url.searchParams.toString())) {
-            this.uiRouter.stateService.go("app.transfer", JSON.parse(url.searchParams.toString()));
+            this.uiRouter.stateService.go("app.transfer", getJsonObjFromUrl(url.searchParams.toString()));
         } else {
             this.uiRouter.stateService.go("app.transfer")
         }
@@ -2388,6 +2388,20 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.factorytooperationrelation.factorytooperationrelationquery",
                                         "parentName": "app.factorytooperationrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmFactoryToOperation953 ? this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmLocationToFactoryCode953'),
+                                        "name":       lang.LOCATION_TO_FACTORY_CODE,
+                                        "url":        "app.locationtofactoryrelation.locationtofactoryrelationquery",
+                                        "parentName": "app.locationtofactoryrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToFactoryCode953 ? this.userData.menuAccessMap.MDfrmLocationToFactoryCode953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmLocationToWorkCenter953'),
+                                        "name":       lang.LOCATION_TO_WORK_CENTER,
+                                        "url":        "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
+                                        "parentName": "app.locationtoworkCenterrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToWorkCenter953 ? this.userData.menuAccessMap.MDfrmLocationToWorkCenter953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProcessToDefect953'),
@@ -4535,7 +4549,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcProLog199 ? this.userData.menuAccessMap.NCfrmNcProLog199.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.nctaskplantemplate.nctaskplantemplatequery",
                                         "parentName": "app.nctaskplantemplate",

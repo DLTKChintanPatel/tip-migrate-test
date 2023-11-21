@@ -2,6 +2,6 @@
 export interface IPInspectDetailRequestDTO {
     ipRecordPk?: number;
     lockRecord?: boolean;
-    businessunit?: string;
+    businessUnit?: string;
     ipsn?: number;
 }

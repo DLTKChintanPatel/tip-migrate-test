@@ -9,7 +9,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 
 @Component({
     selector: "spec-inst-with-data-segments",
-    templateUrl: "/specInstWithDataSegments.html"
+    templateUrl: "./specInstWithDataSegments.html"
 })
 export class SpecInstWithDataSegmentsComponent extends BaseComponentController implements OnInit, AfterViewInit {
 

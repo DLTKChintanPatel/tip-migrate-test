@@ -157,7 +157,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             !this.isScreenReadOnly() &&
             (
                 (this.domain.currentTab == "rskProcessing" && this.canProcessRskRecordOnProcessingTab()) ||
-                (this.domain.currentTab == "rskApproval" && this.getRskRecordToRead().rskStatus == "WA") ||
+                (this.domain.currentTab == "rskApprovals" && this.getRskRecordToRead().rskStatus == "WA") ||
                 (this.domain.currentTab == "rskClosure" && this.canProcessRskRecordOnClosureTab())
             );
     }
@@ -424,14 +424,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
             this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
         }
-
-        if (this.reportTypeList != null && this.reportTypeList.length > 0
-            && (!this.processReport.reportType
-                 || (this.processReport.reportType
-                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
-            )) {
-            this.processReport.reportType = this.reportTypeList[0];
-        }
         this.rskProcessReportTypeChanged();
     }
 
@@ -646,7 +638,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.reassignFindFormSettings = {
                         fromModule:     "RSK",
                         parentType:     rskType,
-                        showCCLoginFld: this.domain.rskPwadmin.alwReassignEmailCc == 'T',
+                        showCCLoginFld: true,
                     }
                     this.reassignFindForm.loadComponent().then(element => {
                         element.openReassignModal(false, supplierRestObj);

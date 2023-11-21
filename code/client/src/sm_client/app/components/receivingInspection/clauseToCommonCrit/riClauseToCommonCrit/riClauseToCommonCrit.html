@@ -3,23 +3,23 @@
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!canEditRecord() || relationDataEdited || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='riClauseToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!canEditRecord() || relationDataEdited || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!canEditRecord() || relationDataEdited) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)"
+                    <button id='riClauseToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!canEditRecord() || relationDataEdited) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)"
                         (click)="addClauseCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!canEditRecord() || relationDataEdited  || domain.clauseCritList.length == 0) || (currentSelectedRecord.businessUnit != userData.businessUnit)"
+                    <button id='riClauseToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!canEditRecord() || relationDataEdited  || domain.clauseCritList.length == 0) || (currentSelectedRecord.businessUnit != userData.businessUnit)"
                         (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canEditRecord() || !relationDataEdited"
+                    <button id='riClauseToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canEditRecord() || !relationDataEdited"
                         (click)="saveClauseToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canEditRecord() || !relationDataEdited"
+                    <button id='riClauseToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canEditRecord() || !relationDataEdited"
                         (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>

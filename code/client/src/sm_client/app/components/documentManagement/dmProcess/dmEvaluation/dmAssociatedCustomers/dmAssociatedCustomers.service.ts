@@ -33,6 +33,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
         // Populate with appropriate column configurations
         let columns: Array<TipGridColumn> = [
             {
+				"id":	'dmAssociatedCustomersGrid1',
                 "alignment": 'center',
                 "dataField": 'customerNumber',
                 "dataType":  'string',
@@ -41,6 +42,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "editCellTemplate": "customerEditTemplate"
             },
             {
+				"id":	'dmAssociatedCustomersGrid2',
                 "alignment":    'center',
                 "dataField":    'customerName',
                 "dataType":     'string',
@@ -49,12 +51,14 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid3',
                 "alignment": 'center',
                 "dataField": 'siteId',
                 "dataType":  'string',
                 "caption":   lang["SITE_ID"],
             },
             {
+				"id":	'dmAssociatedCustomersGrid4',
                 "alignment":    'center',
                 "dataField":    'institution',
                 "dataType":     'string',
@@ -63,6 +67,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid5',
                 "alignment":    'center',
                 "dataField":    'state',
                 "dataType":     'string',
@@ -71,6 +76,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid6',
                 "alignment":    'center',
                 "dataField":    'address1',
                 "dataType":     'string',
@@ -79,6 +85,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid7',
                 "alignment":    'center',
                 "dataField":    'address2',
                 "dataType":     'string',
@@ -87,6 +94,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid8',
                 "alignment":    'center',
                 "dataField":    'address3',
                 "dataType":     'string',
@@ -95,6 +103,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid9',
                 "alignment":    'center',
                 "dataField":    'address4',
                 "dataType":     'string',
@@ -103,6 +112,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid10',
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "dataType":     'date',
@@ -111,6 +121,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly',
             },
             {
+				"id":	'dmAssociatedCustomersGrid11',
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "dataType":     'string',
@@ -119,6 +130,7 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "cssClass":     'readonly'
             },
             {
+				"id":	'dmAssociatedCustomersGrid12',
                 "alignment":          'center',
                 "dataField":          'notification',
                 "caption":            lang["NOTIFICATION"],

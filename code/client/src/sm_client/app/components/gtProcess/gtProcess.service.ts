@@ -29,6 +29,7 @@ export class GtProcessService {
     // Add grid columns here
     let columns : Array<TipGridColumn> = [
         {
+				"id":	'gtProcessGrid1',
             "alignment":    "center",
             "dataField":    'critCode',
             "caption":      lang["CRITERIA_CODE"],
@@ -36,12 +37,14 @@ export class GtProcessService {
             "cssClass":     'readonly',
         },
         {
+				"id":	'gtProcessGrid2',
             "alignment":    "center",
             "dataField":    'piece',
             "caption":      lang["PIECE"],
             "allowEditing": true,
         },
         {
+				"id":	'gtProcessGrid3',
             "alignment":    "center",
             "dataField":    'critType',
             "caption":      lang["CRITERIA_TYPE"],
@@ -49,6 +52,7 @@ export class GtProcessService {
             "cssClass":     'readonly',
         },
         {
+				"id":	'gtProcessGrid4',
             "alignment":    "center",
             "dataField":    'specMin',
             "caption":      lang["MIN"],
@@ -63,6 +67,7 @@ export class GtProcessService {
             }
         },
         {
+				"id":	'gtProcessGrid5',
             "alignment":    "center",
             "dataField":    'critDesc',
             "caption":      lang["DESCRIPTION"],
@@ -70,6 +75,7 @@ export class GtProcessService {
             "cssClass":     'readonly',
         },
         {
+				"id":	'gtProcessGrid6',
             "alignment":    "center",
             "dataField":    'measurementType',
             "caption":      lang["AV_TYPE"],
@@ -77,6 +83,7 @@ export class GtProcessService {
             "cssClass":     'readonly',
         },
         {
+				"id":	'gtProcessGrid7',
             "alignment":    "center",
             "dataField":    'minimumNumberToolsRequired',
             "caption":      lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
@@ -84,6 +91,7 @@ export class GtProcessService {
             "cssClass":     'readonly',
         },
         {
+				"id":	'gtProcessGrid8',
             "alignment":    "center",
             "dataField":    'minimumDecimalPrecision',
             "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
@@ -97,42 +105,50 @@ export class GtProcessService {
     getProcedureListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
+				"id":	'gtProcessGrid9',
                 "alignment": "center",
                 "dataField": 'pmType',
                 "caption":   lang["PM_TYPE"]
             },
             {
+				"id":	'gtProcessGrid10',
                 "alignment": 'center',
                 "dataField": 'commRefNum',
                 "caption":   lang["PROCEDURE_CODE"]
             },
             {
+				"id":	'gtProcessGrid11',
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
                 "dataType":  'date',
                 "caption":   lang["DATE_NEXT_PM_DUE"]
             },
             {
+				"id":	'gtProcessGrid12',
                 "alignment": 'center',
                 "dataField": 'intervalType',
                 "caption":   lang["INTERVAL_TYPE"]
             },
             {
+				"id":	'gtProcessGrid13',
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
                 "caption":   lang["CURRENT_INTERVAL"]
             },
             {
+				"id":	'gtProcessGrid14',
                 "alignment": 'center',
                 "dataField": 'pmLastIntervalCompleted',
                 "caption":   lang["LAST_INTERVAL_COMPLETED"]
             },
             {
+				"id":	'gtProcessGrid15',
                 "alignment": 'center',
                 "dataField": 'pmIntervalFrequency',
                 "caption":   lang["INTERVAL_FREQUENCY"]
             },
             {
+				"id":	'gtProcessGrid16',
                 "alignment": 'center',
                 "dataField": 'pmIntervalsDue',
                 "caption":   lang["INTERVAL_DUE"]

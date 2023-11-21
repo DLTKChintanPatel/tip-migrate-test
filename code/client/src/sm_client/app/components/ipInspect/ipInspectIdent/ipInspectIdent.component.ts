@@ -2,8 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { StateParams } from "@uirouter/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -187,6 +187,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             element.handleAdminUIPaneOpenClose('ipInspectIdentParentId', false);
         }
     }
+    stateParams: StateParams;
+
     constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
        super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
         this.name = "ipInspectIdent";
@@ -196,6 +198,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.domain.ipsn = this.stateParams.ipsn != null ? this.stateParams.ipsn : null;
+        this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
+        this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
+        
         this.domain.inspectDetails.ipRec = {};
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
 
@@ -290,7 +297,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     getData () {
-        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
+        const canPoupulateData = (
+            (this.domain.ipsn != null || (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk))
+            && !this.domain.getIsStateFromIpUIConfig()
+        );
+        if (canPoupulateData) {
             var self = this;
             // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
             //     this.loadUiLayout(self);
@@ -298,7 +309,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
             this.getInspectionData().then(data => {
                 $log.info("getData: ", data);
-
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
                         this.loadUiLayOutAandSetEnumTypes();
@@ -706,8 +716,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "drawRedBorder":           false,
                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "location",
-                "ngClickEvent":        this.openLocationCodeFindForm.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "ngClickEvent":            this.openLocationCodeFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -725,8 +736,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "drawRedBorder":           false,
                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "factoryCode",
-                "ngClickEvent":        this.openFactoryCodeFindForm.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "ngClickEvent":            this.openFactoryCodeFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -1555,8 +1567,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
         }
 
-        let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout: Map<string, TipQaUiElement[]> = new Map<string, TipQaUiElement[]>();
+        uiLayout.set("criticalView", criticalView);
+        uiLayout.set("adminDrawerView", adminDrawerView);
+        let uiLayoutString = uiLayoutUtils.generateUiLayoutString(uiLayout);
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
         let params = {
@@ -1924,22 +1938,31 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     locationFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
             this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
-            this.valChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
     }
 
     openFactoryCodeFindForm () {
+        let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
         this.factoryFindForm.loadComponent()
             .then(element => {
-                element.showFindForm("IP", false);
+                element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
             });
     }
 
     factoryFindFormGridClickOK (selectedRows) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
             this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
-            this.valChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
+    }
+
+    locationCodeOrFactoryCodeChanged(): void {
+        this.isValidFactoryAgainstLocation(this.domain.inspectDetails.ipRec.factoryCode, this.domain.inspectDetails.ipRec.location).then(valid => {
+            if (!valid) {
+                this.domain.inspectDetails.ipRec.factoryCode = "";
+            }
+        });
     }
 
     openWarehouseFindForm () {

@@ -56,7 +56,7 @@
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        <dx-html-editor #taskDescriptionComponent
+                        <dx-html-editor id='apqTaskPlanHTMLEditor1' #taskDescriptionComponent
                             [(value)]="zoomDataSource.taskDescText"
                             [readOnly]="isScreenViewOnly"
                         ></dx-html-editor>
@@ -77,7 +77,7 @@
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         
-                        <dx-html-editor #taskResultComponent
+                        <dx-html-editor id='apqTaskPlanHTMLEditor2' #taskResultComponent
                             [(value)]="zoomResultDataSource.taskResultsText"
                             [readOnly]="isScreenViewOnly"
                         ></dx-html-editor>
@@ -93,35 +93,39 @@
         </div>
         <div class="fixed-footer-button page-content-full-width apq-task-plan-footer text-right">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="saveAndNavBack()">{{vari[0].SAVE_CLOSE}}</button>
+                <button id='apqTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                    (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button"
+                <button id='apqTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button"
                     (mousedown)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                <button id='apqTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button"
+                    (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='apqTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
                     (click)="openApqTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                <button id='apqTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
                     (click)="openTaskPlanTemplateGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                <button id='apqTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
                     (click)="clickDelete()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                <button id='apqTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
                     (click)="clickResequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
+                <button id='apqTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
                    [disabled]="completeDisabled()">{{vari[0].COMPLETE_REOPEN}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="clickApproveDisapprove()"
+                <button id='apqTaskPlanButton8' class="btn btn-primary btn-md" type="button" name="button" (click)="clickApproveDisapprove()"
                    [disabled]="approveDisapproveDisabled()">{{vari[0].APPROVE_DISAPPROVE}}</button>
             </div>
         </div>
@@ -212,7 +216,7 @@
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
-                                <dx-html-editor
+                                <dx-html-editor id='apqTaskPlanHTMLEditor3'
                                     #apqTaskCodeTextComponent
                                     [(value)]="apqTaskCodeText"
                                     [disabled]="true"
@@ -227,8 +231,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                <button id='apqTaskPlanButton9' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='apqTaskPlanButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal"
                     (click)="insertTaskByApqTaskCode()">{{vari[0].INSERT}}</button>
             </div>
         </div>
@@ -278,8 +282,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                <button id='apqTaskPlanButton11' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='apqTaskPlanButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal"
                     (click)="insertTaskUsingTemplate()">{{vari[0].INSERT}}</button>
             </div>
         </div>
@@ -299,7 +303,7 @@
                         <label class="pull-right">{{vari[0].TASK_CODE}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskCode" readonly autocomplete="off"/>
+                        <input id='apqTaskPlan1' type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskCode" readonly autocomplete="off"/>
                     </div>
                 </div>
                 <div class="col-sm-6">
@@ -307,7 +311,7 @@
                         <label class="pull-right">{{vari[0].TASK_DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskDesc" readonly autocomplete="off"/>
+                        <input id='apqTaskPlan2' type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskDesc" readonly autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -319,7 +323,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <select class="form-control" [(ngModel)]="riskAssessmentLevel" (ngModelChange)="setRiskModalModified()" [disabled]="calculateRiskNumber() === 0">
+                        <select id='apqTaskPlanDropdown1' class="form-control" [(ngModel)]="riskAssessmentLevel" (ngModelChange)="setRiskModalModified()" [disabled]="calculateRiskNumber() === 0">
                             <option *ngFor="let x of domain.riskAssessmentLevelList" [value]="x">{{x}}</option>
                         </select>
                     </div>
@@ -350,12 +354,12 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <select class="form-control" [(ngModel)]="occurrence" (ngModelChange)="setRiskModalModified()"> 
+                        <select id='apqTaskPlanDropdown2' class="form-control" [(ngModel)]="occurrence" (ngModelChange)="setRiskModalModified()"> 
                             <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <select class="form-control" [(ngModel)]="effectiveness" (ngModelChange)="setRiskModalModified()"> 
+                        <select id='apqTaskPlanDropdown3' class="form-control" [(ngModel)]="effectiveness" (ngModelChange)="setRiskModalModified()"> 
                             <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
                         </select>
                     </div>
@@ -370,12 +374,12 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <select class="form-control" [(ngModel)]="organization" (ngModelChange)="setRiskModalModified()">
+                        <select id='apqTaskPlanDropdown4' class="form-control" [(ngModel)]="organization" (ngModelChange)="setRiskModalModified()">
                             <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <input type="number" [value]="calculateRiskNumber()" readonly/>
+                        <input id='apqTaskPlan3' type="number" [value]="calculateRiskNumber()" readonly/>
                     </div>
                 </div>
                 <div class="row">
@@ -387,8 +391,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" (click)="riskAssessmentModalClickOk()">{{vari[0].OK}}</button>
+                <button id='apqTaskPlanButton13' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='apqTaskPlanButton14' type="button" class="btn btn-sm btn-primary" (click)="riskAssessmentModalClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

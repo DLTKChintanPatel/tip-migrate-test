@@ -11,7 +11,7 @@
                 <label>{{lang.DISPOSITION_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.disCode"  name="none" autocomplete="off"/>
+                <input id='dispositionCodeFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.disCode"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -19,7 +19,7 @@
                 <label>{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.disLongDesc"  name="none" autocomplete="off"/>
+                <input id='dispositionCodeFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.disLongDesc"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row">
@@ -27,7 +27,7 @@
                 <label>{{lang.MRP_DISPOSITION_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <select [(ngModel)]="findFormData.mrpDisCode" class="form-control">
+                <select id='dispositionCodeFindFormDropdown1' [(ngModel)]="findFormData.mrpDisCode" class="form-control">
                     <option value=""></option>
                     <option value="A">{{lang.ACCEPT}}</option>
                     <option value="D">{{lang.DESTROYED_IN_TEST}}</option>

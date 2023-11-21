@@ -52,7 +52,7 @@ export class SurveyApprovalQuery extends BaseComponentController implements OnIn
         let params : CodeRequestDTO = {
             "code":         this.domain.queryData.appClass,
             "codeDesc":     this.domain.queryData.appDescription,
-            "rstatus":      this.domain.queryData.active == true ? "A" : "I",
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.queryData.usingChildren
         };

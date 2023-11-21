@@ -4,13 +4,13 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                    <dx-check-box id='processCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                    <dx-check-box id='processCodeQueryCheckbox2' [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='processCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='processCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -18,7 +18,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].PROCESS_CODE}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
+                <input id='processCodeQuery1' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:1')" >
             </div>
         </div>
@@ -27,7 +27,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.processDesc" name="none" autocomplete="off"
+                <input id='processCodeQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.processDesc" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:2')" >
             </div>
         </div>
@@ -36,7 +36,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].SPECIFICATION}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.processSpec" name="none" autocomplete="off"
+                <input id='processCodeQuery3' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.processSpec" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SPECIFICATION, 'Specification', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:3')" >
             </div>
         </div>
@@ -45,7 +45,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].SPECIFICATION_REVISION}}</label>
-                <input type="text" maxlength="4" class="form-control" [(ngModel)]="domain.queryData.processSRev" name="none" autocomplete="off"
+                <input id='processCodeQuery4' type="text" maxlength="4" class="form-control" [(ngModel)]="domain.queryData.processSRev" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SPECIFICATION_REVISION, 'Specification_Revision', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:4')" >
             </div>
         </div>
@@ -54,7 +54,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].PROCESS_CATEGORY_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="domain.queryData.processCategory" name="none" autocomplete="off"
+                <input id='processCodeQuery5' type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="domain.queryData.processCategory" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:5')" >
             </div>
         </div>
@@ -63,7 +63,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].INTERNAL_SPECIFICATION}}</label>
-                <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.processIntS" name="none" autocomplete="off"
+                <input id='processCodeQuery6' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.processIntS" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].INTERNAL_SPECIFICATION, 'Internal_Specification', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:6')" >
             </div>
         </div>
@@ -72,7 +72,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
-                <input type="text" maxlength="4" class="form-control uppercase" [(ngModel)]="domain.queryData.processIntSRev" name="none" autocomplete="off"
+                <input id='processCodeQuery7' type="text" maxlength="4" class="form-control uppercase" [(ngModel)]="domain.queryData.processIntSRev" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].INTERNAL_SPECIFICATION_REVISION, 'Internal_Specification_Revision', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:7')" >
             </div>
         </div>
@@ -81,7 +81,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
-                <select class="form-control" [(ngModel)]="domain.queryData.customerApproval"
+                <select id='processCodeQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.customerApproval"
                 (focus)="helpModalListener(vari[0].CUSTOMER_APPROVAL_REQUIRED, 'CUSTOMER_APPROVAL_REQUIRED', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:8')">
                     <option value=""></option>
                     <option value="Yes">{{vari[0].YES}}</option>
@@ -95,7 +95,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].SPECIAL_PROCESSES}}</label>
-                <!-- <input type="text" maxlength="30" class="form-control uppercase" [(ngModel)]="domain.queryData.specialProcess" name="none" autocomplete="off"
+                <!-- <input id='processCodeQuery8' type="text" maxlength="30" class="form-control uppercase" [(ngModel)]="domain.queryData.specialProcess" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SPECIAL_PROCESSES, 'SPECIAL_PROCESSES', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:9')"> -->
                 <dx-check-box id="dxCheckBoxSpecialProcess" [(value)]="domain.queryData.specialProcess" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
             </div>

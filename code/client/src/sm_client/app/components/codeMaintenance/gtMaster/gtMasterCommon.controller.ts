@@ -1229,8 +1229,31 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     updateDateFreqChanged() {
-        if (this.domain.gtMaster.frequency !== this.domain.currentSelectedRecord.frequency) {
+        if (this.domain.gtMaster?.frequency !== this.domain.currentSelectedRecord?.frequency) {
             this.domain.gtMaster.freqChangeDate = this.getCurrentDate();
         }
+    }
+
+    tabShouldDisplay(tabAccessKey) {
+        let shouldShow = lodash.get(this.userData.gtData.gtAccessMap[tabAccessKey], "accessType", null);
+        return (shouldShow == 'E' || shouldShow == 'V') ? true : false;
+
+    }
+
+    getDefaultToolNum(): string {
+        let toolNum = '';
+        if (this.domain.gtType.autoSequenceToolnumbers == "T") {
+            if (this.domain.gtType.toolNumPrefix) {
+                toolNum = this.domain.gtType.toolNumPrefix + '-';
+            } 
+            
+            toolNum += 'NEW';
+        }
+
+        return toolNum;
+    }
+
+    isToolNumEditable(): boolean {
+        return this.domain.gtType.autoSequenceToolnumbers != "T" || this.domain.gtType.forceAutoSequenceUse != "T";
     }
 }

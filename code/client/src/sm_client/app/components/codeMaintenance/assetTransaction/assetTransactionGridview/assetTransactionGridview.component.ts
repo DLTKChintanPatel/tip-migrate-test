@@ -351,7 +351,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   lang["LOCATION"]
+                "caption":   lang["LOCATION_CODE"]
             },
             {
                 "alignment": 'center',

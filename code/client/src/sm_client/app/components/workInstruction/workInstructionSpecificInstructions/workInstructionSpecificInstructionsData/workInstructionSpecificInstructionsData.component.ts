@@ -132,7 +132,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
             "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             "viewingDoc":          false,
-            "attachmentGrpList":   null
+            "attachmentGrpList":   null,
+            "allowedFileTypes": [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.specificAttachSettings = {
@@ -159,7 +160,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "insertFileOnly":      true
+            "insertFileOnly":      true,
+            "allowedFileTypes": [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.specificInstructionAuditTrailAttachmentSettings = {
@@ -324,6 +326,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                 }
             },
+            'height': 450,
             'popover': {
                 "image": [],
                 "link":  [],

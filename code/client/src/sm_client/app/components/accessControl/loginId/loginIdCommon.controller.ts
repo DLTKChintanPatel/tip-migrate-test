@@ -146,7 +146,7 @@ export class LoginIdCommonController extends BaseComponentController {
             };
 
             this.loginIdService.getAdhocAttachment(params).subscribe(result => {
-                if (result.attachment) {
+                if (result?.attachment) {
                     this.domain.digitalSignatureImageSrc = result.attachment;
                 } else {
                     this.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
@@ -172,7 +172,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     userCanEditPage(menuItem: string) {
-        return (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != "V" && !this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E' && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit != 0);
+        return (!this.domain.showingInactiveRecords && this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != "V" && !this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E' && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit != 0);
     }
 
     firstRecord() {
@@ -253,6 +253,10 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
+        if(this.tipSharedService.stateInfoService.getCurrentState() == "app.accesscontrol.loginid.loginiddetails")
+        {
+            this.triggerDisablePersonnelId();
+        }
     }
 
     createNewBusinessUnit() {
@@ -763,7 +767,7 @@ export class LoginIdCommonController extends BaseComponentController {
     triggerDisablePersonnelId() {
         if (this.domain.isCreatingNew) {
             this.domain.disablePersonnelId = this.domain.personnelIdLocked || this.userData.businessUnitObj.activateTmPm != 'T';
-        } else if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
+        } else if (!this.domain.showingInactiveRecords && this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
             this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? this.userData.businessUnitObj.activateTmPm != 'T' : true;
         } else {
             this.domain.disablePersonnelId = true;
@@ -870,8 +874,10 @@ export class LoginIdCommonController extends BaseComponentController {
                 window.localStorage.setItem('loginIdToChangePassword', this.modifyPassword.loginIdToChangePassword);
                 hideModal("#modifyPassword");
                 window.open("../saml/login", '_blank');
-                showModal("#newuserDetectMessage");
+                //User should be the same and we now allow user to stayed logged in with multiple sessions
+                //showModal("#newuserDetectMessage");
             } else {
+                this.modifyPassword.loginId = "";
                 this.angularDataService.changeOtherPassword(this.modifyPassword).subscribe(result => {
                     let message = result.message;
                     console.log(message);

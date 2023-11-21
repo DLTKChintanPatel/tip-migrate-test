@@ -23,27 +23,31 @@
         </div>
         <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="saveAndNavBack()">{{vari[0].SAVE}}</button>
+                <button id='fmeTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                    (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button"
+                <button id='fmeTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button"
                     (mousedown)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="!canCreateCa()"
+                <button id='fmeTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button"
+                    (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='fmeTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!canCreateCa()"
                     (mousedown)="openFmeTaskPlanRecordsForCaModal()">{{vari[0].CREATE_CA}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
+                <button id='fmeTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
                     (click)="insertTask()">{{vari[0].INSERT_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
+                <button id='fmeTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
                     (click)="clickDelete()">{{vari[0].DELETE_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
+                <button id='fmeTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
                    [disabled]="isScreenViewOnly || isTaskPlanRestrictToClose">{{vari[0].COMPLETE_REOPEN}}</button>
             </div>
         </div>
@@ -73,8 +77,8 @@
                 <label attr.title="{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}">{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}</label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-md" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary btn-md" data-dismiss="modal"
+                <button id='fmeTaskPlanButton7' type="button" class="btn btn-primary btn-md" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='fmeTaskPlanButton8' type="button" class="btn btn-primary btn-md" data-dismiss="modal"
                     [disabled]="!enableFmeTaskPlanRecordsForCaOk" (click)="selectTaskPlanRecordsForCa()">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -129,7 +133,7 @@
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="taskPlanDrilldownAssignedTo(options.value)"></i>
         <i *ngIf="!isScreenReadOnly() && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openPersonApprovalGroupModal(options.rowIndex)">
         </i>

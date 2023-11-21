@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -32,7 +32,7 @@ import { SimpleCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
 import { getSnFromNumber, stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { CorrectiveActionVerifyRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionVerifyRequestDTO.model";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
 import { CaLinkedDocumentInsertRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentInsertRequestDTO.model";
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
@@ -65,7 +65,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcCaCoLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCaCoLetterRequestDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { NcTraceableHistObj } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistObj.model";
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
 import { UpdateTraceableQtyRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateTraceableQtyRequestDTO.model";
@@ -284,6 +284,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     readOnlyForSupplierRestrictedUser: boolean;
     thisContext: NcDiscrepancyComponent;
     isCreateApprovalGroup: boolean;
+    splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -334,6 +335,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("testinspectnccreate")) {
             this.domain.stateToReturn = "app.testinspect.testinspectcreate";
         }
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
+        });
 
         this.currentNumber = this.stateParams.currentNumber;
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -676,7 +681,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSource":              this.ncLineItem,
                 "bindValue":               "responsibleUser",
                 "ngClickEvent":            this.openResponsibleUserFindForm.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngChangeEvent":           this.responsibleUserChanged.bind(this),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
@@ -790,10 +795,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   this.ncType.activateDispositionManager === 'F',
-                "isLookupIconVisible":     this.ncType.activateDispositionManager === 'F',
-                "isNullIconVisible":       this.ncType.activateDispositionManager === 'F',
-                "isValidationIconVisible": this.ncType.activateDispositionManager === 'F',
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
@@ -870,7 +875,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             },
             {
                 "id":             "ndate",
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -894,7 +899,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "ngBlurEvent":             this.validatePartNum.bind(this),
                 "bindValue":               "dispPn",
                 "ngClickEvent":            this.insertPartNumber.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngChangeEvent":           this.partNumberChanged.bind(this),
                 "ngEnterEvent":            this.handleNcLineItemPartNumberBarcode.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1237,29 +1242,58 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             this.ncLineItem.ncProcessCodes = [];
             if (this.ncData.processCodes) {
-                this.ncLineItem.ncProcessCodes = this.ncData.processCodes;
+                this.ncLineItem.ncProcessCodes = lodash.cloneDeep(this.ncData.processCodes);
                 this.ncLineItem.ncProcessCodes.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
+                this.ncLineItem.ncProcessCodes.unshift({"processCode": ""});
+            }
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncProcessCodes', 'processCode', ['processCode']);
+            let selectedProcessCode: GProcessCodesExtended = this.ncLineItem.ncProcessCodes.find(x => x.processCode == this.ncLineItem.processCode);
+            if (selectedProcessCode && isNullOrUndefined(selectedProcessCode.processDesc)) {
+                selectedProcessCode.processDesc = this.ncData.allNcProcessCodes?.find(x => x.processCode == this.ncLineItem.processCode)?.processDesc;
             }
 
             this.ncLineItem.ncCauseCodes = [];
             if (this.ncData.ncCauseCodes) {
-                this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                let causeCodeData = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes = lodash.cloneDeep(causeCodeData);
                 this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
+                this.ncLineItem.ncCauseCodes.unshift({"causeCode": ""});
+            }
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncCauseCodes', 'causeCode', ['causeCode']);
+            let selectedCauseCode: GCauseCodesExtended = this.ncLineItem.ncCauseCodes.find(x => x.causeCode == this.ncLineItem.causeCode);
+            if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
+                selectedCauseCode.causeLongDesc = this.ncData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.causeCode)?.causeLongDesc;
             }
 
             this.ncLineItem.ncPreDispCodes = [];
             if (this.ncData.ncPreDispCodes) {
-                this.ncLineItem.ncPreDispCodes = this.ncData.ncPreDispCodes;
+                this.ncLineItem.ncPreDispCodes = lodash.cloneDeep(this.ncData.ncPreDispCodes);
                 this.ncLineItem.ncPreDispCodes.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
+                this.ncLineItem.ncPreDispCodes.unshift({"disCode": ""});
+            }
+
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncPreDispCodes', 'disposition', ['disCode']);
+            let selectedPreDispCode: GDispCodesExtended = this.ncLineItem.ncPreDispCodes.find(x => x.disCode == this.ncLineItem.disposition);
+            if (selectedPreDispCode && isNullOrUndefined(selectedPreDispCode.disLongDesc)) {
+                selectedPreDispCode.disLongDesc = this.ncData.allNcDispCodes?.find(x => x.disCode == this.ncLineItem.disposition)?.disLongDesc;
             }
 
             this.ncLineItem.ncDefectLocations = [];
             if (this.ncData.ncDefectLocation) {
+                let defectLocationData : ExtendedStringCodes[] = [];
+                let obj : ExtendedStringCodes = {};
                 for (let i = 0; i < this.ncData.ncDefectLocation.length; i++) {
-                    this.ncLineItem.ncDefectLocations.push(this.ncData.ncDefectLocation[i].defectLocation);
+                    obj.name = obj.id = this.ncData.ncDefectLocation[i].defectLocation;
+                    defectLocationData.push(lodash.cloneDeep(obj));
                 }
-                this.ncLineItem.ncDefectLocations.sort();
+                this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
+                this.ncLineItem.ncDefectLocations.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                obj.name = obj.id = "";
+                this.ncLineItem.ncDefectLocations.unshift(obj);
             }
+            
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['name', 'id']);
+
         }
     }
 
@@ -1817,13 +1851,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.checkViewUpdate();
                         return Promise.reject("nclines validation failed");
                     } else {
-                        this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                        return "";
+                        return this.validateNclinesRequired(index + 1, onProcess);
                     }
                 });
             } else {
-                this.validateNclinesRequired(index + 1, onProcess).then(res => res);
-                return Promise.resolve("");
+                return this.validateNclinesRequired(index + 1, onProcess);
             }
         } else {
             this.currentLetterScope.currentNumber = this.origIdx;
@@ -1969,7 +2001,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 return Promise.all([promise1, promise2, promise3]).then(() => {
                     let ncLineList = lodash.cloneDeep(this.ncData.nclines);
                     for (let i = 0; i < ncLineList.length; i++) {
-                        ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
+                        ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                         if (ncLineList[i].ncDesc) {
                             ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                         }
@@ -2315,34 +2347,26 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .subscribe(data =>{
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.acceptedWarning = true;
-                                this.processToNextStatus(isAutoClose);
-                            }
-                        });
-                    } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                    if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }else if(data.message && data.message == "RESPONSIBLE_USER_REQUIRED"){
+                    } else if (data.message && data.message == "RESPONSIBLE_USER_REQUIRED") {
                         this.warningMessage = this.vari[0].RESPONSIBLE_USER_REQUIRED;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                                 $("#responsibleUser").trigger("focus");
                             }
                         });
-                    }else if(data.message && data.message == "RESPONSIBLE_USER_INVALID"){
-                        this.warningMessage = this.vari[0].RESPONSIBLE_USER_INVALID;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.acceptedWarning = true;
-                                this.processToNextStatus(isAutoClose);
-                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                                $("#responsibleUser").trigger("focus");
+                    } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
+                        this.warningMessage = this.vari[0].SUBASSY_COMPONENT_PART_NUMBER_INVALID;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                $("#dispPn").trigger("focus");
                             }
-                        })
-                    }else {
+                        });
+                    } else if (data.messageType == "WARNING") {
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
+                    }  else {
                         let warningMessage = this.vari[0][data.message];
                         if (!warningMessage) {
                             warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -3764,6 +3788,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else {
             this.ncLineItem.dispPn = selectedRow[0].partNumber;
         }
+        this.dataModified();
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
@@ -3780,6 +3805,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
                 "ncWhoResp":                  newWhoResp,
+                "userAcceptedAllWarnings":    this.acceptedWarning
 
             };
             this.createApproval(params).then(data => {
@@ -4131,7 +4157,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getCurrentDate(): string {
-        return dateToFrmtDate(new Date());
+        return dateToFrmtDateDetailed(new Date());
     }
 
     getPopup75SerialNumGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -5040,11 +5066,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.ncRecord && this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
             return true;
         }
-        let states = [ "NEW", "SPR", "WPD" ];
-        if (this.ncRecord && states.includes(this.ncRecord.ncStatus)) {
-            return true;
-        }
-
         return false;
     }
 
@@ -5089,9 +5110,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     prepateDefectCodes(): void {
         if (this.ncData && this.ncData.ncDefectCodes) {
-            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+            this.ncLineItem.ncDefectCodes = lodash.cloneDeep(this.ncData.ncDefectCodes);
             this.ncLineItem.ncDefectCodes.forEach(code => code.disabled = false);
             this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+            this.ncLineItem.ncDefectCodes.unshift({"defectCode": ""});
+        }
+
+        this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectCodes', 'defectCode', ['defectCode']);
+        let selectedDefectCode: GDefectCodesExtended = this.ncLineItem.ncDefectCodes.find(x => x.defectCode == this.ncLineItem.defectCode);
+        if (selectedDefectCode && isNullOrUndefined(selectedDefectCode.defLongDesc)) {
+            selectedDefectCode.defLongDesc = this.ncData.allNcDefectCodes?.find(x => x.defectCode == this.ncLineItem.defectCode)?.defLongDesc;
         }
     }
 
@@ -5551,5 +5579,47 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncLineItem.responsibleUser = rows[0].loginId;
         this.dataModified();
     }
+
+    responsibleUserChanged(): void {
+        this.dataModified();
+        this.acceptedWarning = false;
+    }
+
+    partNumberChanged(): void {
+        this.dataModified();
+        this.acceptedWarning = false;
+    }
+
+    showNextSplittedWarningMessage(): void {
+        if (this.splittedWarningMsgs?.length) {
+            this.warningMessage = this.splittedWarningMsgs[0];
+            this.showSplittedWarningYesNo();
+        } else {
+            this.acceptedWarning = true;
+            this.processToNextStatus();
+        }
+    }
+
+	showSplittedWarningYesNo(): void {
+		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.clickSplittedWarningYes();
+            } else {
+                this.clickSplittedWarningNo();
+            }
+        });
+	}
     
+    clickSplittedWarningYes(): void {
+        this.splittedWarningMsgs.splice(0, 1);
+        this.showNextSplittedWarningMessage();
+    }
+
+    clickSplittedWarningNo(): void {
+        if (this.warningMessage == "RESPONSIBLE_USER_INVALID") {
+            $("#responsibleUser").trigger("focus");
+        } else if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
+            $("#dispPn").trigger("focus");
+        }
+    }
 }

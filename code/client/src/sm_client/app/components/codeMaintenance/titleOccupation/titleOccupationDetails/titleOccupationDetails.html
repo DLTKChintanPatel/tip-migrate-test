@@ -4,7 +4,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].TITLE_OCCUPATION}}</label>
-                <input type="text" class="form-control" maxlength="40" 
+                <input id='titleOccupationDetails1' type="text" class="form-control" maxlength="40" 
                     [(ngModel)]="titleOccupationRecord.personnelTitle"
                     (ngModelChange)="domain.dataModified()"
                     [disabled]="readOnly || !domain.isCreatingNewTitleOccupation || titleOccupationRecord.businessUnit != userData.businessUnit "
@@ -16,7 +16,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" maxlength="80" 
+                <input id='titleOccupationDetails2' type="text" class="form-control" maxlength="80" 
                     [(ngModel)]="titleOccupationRecord.personnelTitleDesc"
                     (ngModelChange)="domain.dataModified()"
                     [disabled]="readOnly || titleOccupationRecord.rstatus == 'I' ||  titleOccupationRecord.businessUnit != userData.businessUnit"
@@ -29,7 +29,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;">{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control"
+                <input id='titleOccupationDetails3' type="text" class="form-control"
                     [(ngModel)]="titleOccupationRecord.businessUnit"
                     (ngModelChange)="domain.dataModified()"
                     [disabled]="true"
@@ -42,14 +42,14 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" [(ngModel)]="titleOccupationRecord.revisedBy" readonly name="none"
+                <input id='titleOccupationDetails4' type="text" class="form-control" [(ngModel)]="titleOccupationRecord.revisedBy" readonly name="none"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:3')" >
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" value="{{titleOccupationRecord.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                <input id='titleOccupationDetails5' type="text" class="form-control" value="{{titleOccupationRecord.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:4')" >
             </div>
         </div>

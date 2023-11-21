@@ -6,7 +6,7 @@ import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
-import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -26,6 +26,8 @@ import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
 import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -106,7 +108,9 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
+        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) 
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection') 
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('ncidentification')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -441,6 +445,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( data.customElementsData );
+                        this.assignCustomDataToElement(data.customElementsData,null,null);
                     } else {
                         //no custom data has been collected, try to flow data to matching segments from item master record
                         if (!isNullOrEmpty(this.domain.currentSelectedRI.partNumber)) {
@@ -773,7 +778,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 "lockSN":       risn,
                 "moduleCode":   "RI"
             };
-           this.receivingInspectionService.unLockRecord( params, cleanup );
+           this.receivingInspectionService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -868,9 +873,6 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RI", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":         this.tipSharedService.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
@@ -1353,7 +1355,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             params.riRecord.srcDateInserted = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
         }
         params.validationNotRequired = true;
-        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate));
         return firstValueFrom(this.receivingInspectionService.updateRiIdentificationRecord(params)).then(data => {
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
@@ -1523,7 +1525,9 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
         promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+            // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
+            // Removed in response to TASK 1951501
+            if (this.domain.isIdentificationTabEdited) {
                 let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 this.domain.suffixFocusId = '';
                 this.saveFunction = this.saveChanges;
@@ -1640,20 +1644,18 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
-            // angular.element('#riinspwarningmodal').modal('show');
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
-                    this.warningClickOk();
-                    this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
-                }
-                this.unlockRecord(this.domain.currentSelectedRI.risn);
-            });
-                
+                // angular.element('#riinspwarningmodal').modal('show');
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                    if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
+                        this.warningClickOk();
+                        //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
+                    }
+                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                });
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
                     //ngular.element('#riconfirmmodal').modal('show');
-
                     this.showNextWarningMessage();
                 }
             }
@@ -1678,6 +1680,24 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
             }
             createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
             this.confirmMessage = createWarningMessage;
+            this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    var self = this;
+                    let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
+                        return element[0] == self.domain.focusId;
+                    });
+            
+                    if (index > -1) {
+                        this.domain.savedDataConfirmMsgs.splice(index, 1);
+                        if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
+                            this.domain.modifiedRiIdentRec.userAcceptedWarnings.push(this.domain.focusId);
+                        }
+                    }
+                    this.showNextWarningMessage();
+                } else {
+                    this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                }
+            });
         } else {
         //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
@@ -1714,6 +1734,40 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 
     warningClickOk() {
         this.doFocus();
+    }
+
+    hasRelLocationCodeWithFactoryCode(factoryCode: string, location: string){
+        return new Promise((resolve, reject) => {
+            let self = this;
+            if(self.domain.riSetup?.useLocationFactoryRel=='T'){
+                if(!isNullOrEmptyString(factoryCode) && !isNullOrEmptyString(location)){
+                    let params: LocationCodeListRequestDTO = {
+                        locateCode:     location,
+                        appliesToRi:    'T',
+                        businessUnit:   self.userData.businessUnit,
+                        queryLbu:       false,
+                    }
+                    return firstValueFrom(self.receivingInspectionService.getLocationFactoryRelList(params)).then(data => {
+                        if (data.message) {
+                            let warningMessage = self.getVariMessage(data.message);
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            reject(false);
+                        } else {
+                            let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                            let isMatchFound = relations.some(relation => relation.factoryCode == factoryCode);
+                            if(!isMatchFound){
+                                resolve(false);
+                            } else {
+                                resolve(true);
+                            }
+                        }
+                    });
+                }
+            } else {
+                resolve(true);
+            }
+            
+        });
     }
 }
 

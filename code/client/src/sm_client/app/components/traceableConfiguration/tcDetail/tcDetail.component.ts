@@ -34,7 +34,7 @@ import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngul
 
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
-import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
@@ -55,6 +55,8 @@ import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
+import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
+import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 
 @Component({
 	selector: 'tc-detail',
@@ -581,9 +583,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.setEditorConfigForUpperComm1();
         this.setEditorConfigForLowerComm1();
         this.setEditorConfigForModifyUpperCom();
-        this.setEditorConfigForNewUpperCom();
-       
-       
+        this.setEditorConfigForNewUpperCom();    
 
         if ( this.domain.isShopFloorTc ) {
             this.domain.externalDomain = this.shopfloorexecutiondomain;
@@ -601,9 +601,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         } else {
             this.domain.externalDomain = null;
         }
-
-
- }
+    }
 
     populateDataSource(){
         this.tcLowerLevelListGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
@@ -1254,7 +1252,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 changeRecordSelection: this.changeSelectedRow.bind(this),
             });
  
-
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
+                e.component.selectRowsByIndexes( [0] );
+            }
+             
              e.component.endUpdate();
         };
 
@@ -3630,6 +3632,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        this.domain.partList = [];
+        this.domain.partList.push({
+            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+            "ulsn":     this.domain.tcSelectedRow.ulsn,
+            "ulRev":    this.domain.tcSelectedRow.ulRev,
+            "partDesc": this.domain.tcSelectedRow.partDescription
+        });
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.isScreenViewOnly && !this.configurationComplete && this.domain.tcSelectedRow.rstatus != 'D';
@@ -3637,9 +3646,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
         this.getTcLowerLevelList().then(() => {
             setTimeout(() => {
-                let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
-                dataGrid.selectRowsByIndexes([ 0 ]);
-                let lowerLevelData = dataGrid.getSelectedRowsData()[0];
+                let lowerLevelData = this.domain.tcLowerLevelList.length != 0? this.domain.tcLowerLevelList[0] : null;
                 this.loadLowerLevelCommentAttachments(lowerLevelData);
             }, 100);
             this.initializeUILayout();
@@ -5016,7 +5023,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "lockSN":       ulsn,
                 "moduleCode":   "SN"
             };
-            this.tipSharedService.angularDataService.unLockRecord( params, cleanup );
+            this.tipSharedService.angularDataService.unLockRecord( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -5115,9 +5122,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.handleRecordLockForSameUserOnNotificationArrived(data, "SN", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly();
                     this.updateLockStatus(0, true);
@@ -5192,8 +5196,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.findFormLoaded.uid = true;
             setTimeout(() => {
                 //openUidForm(this, [ row ], true, null, null, null, this.isScreenViewOnly);
-                this.uidForm.loadComponent().then(element=>{
-                    element.openUidForm(this, [ row ], true, null, null, null, this.isScreenViewOnly);
+                this.getWorkOrderDetails(row.workOrder, this.userData.businessUnit).then(wo => {
+                    this.uidForm.loadComponent().then(element=>{
+                        element.openUidForm(this, [ row ], true, null, null, null, this.isScreenViewOnly, wo?.customerId);
+                    })
                 })
             }, 0);
         } else {
@@ -5216,6 +5222,21 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 }, 0);
             }
         }
+    }
+
+    getWorkOrderDetails(workOrder: string, businessUnit: string): Promise<WorkOrderQueryResult> {
+        let params: WorkOrderQueryRequestDTO = {
+            "businessUnit": businessUnit,
+            "workOrder": workOrder
+        };
+
+        return firstValueFrom(this.tcDetailService.getWorkOrderDetails(params)).then(data => {
+            if(data.message || !data.workOrderQueryResult || data.workOrderQueryResult.length == 0) {
+                return null;
+            } else {
+                return data.workOrderQueryResult[0];
+            }            
+        });
     }
 
     uidFormGridClickOK () {
@@ -5441,6 +5462,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if(this.domain.allAttachmentBarComponents == null){
                 this.domain.allAttachmentBarComponents = [];
             }
+            
+            this.enableDisableFields(); 
         });
     }
 
@@ -5787,6 +5810,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID": key,
                 "isVisible":      true,
                 "isReadOnly":     true,
+                "ngChangeEvent":  this.dataModified.bind(this),
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":     this.snUpperLevel,
@@ -6472,8 +6496,38 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         options.setValue(e.value);
     }
 
+    setElementState(element: TipQaUiElementId, readOnlyValue: string) {
+        this.lookUpUIElementById.get(element).isReadOnly = readOnlyValue === "T" ? true : false;
+    }
+
+    enableDisableFields() {
+        this.setElementState("ulPartRev", this.isElementReadonly("ulPartRev") ? "T" : "F");
+    }
+
     canModifyKeyData() {
         return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && !this.isScreenViewOnly;
+    }
+    
+    isUpperLevelElementsReadonly() {
+        return this.isFromUIConfig || this.snUpperLevel.rstatus !== 'A' || this.isScreenViewOnly || this.configurationComplete;
+    }
+
+    isPartRevisionReadOnly(): boolean {
+        return this.isUpperLevelElementsReadonly() || this.snSetupObj.lockPartRev === 'T';
+    }
+
+    canOpenUidModal(): boolean {
+        return !(!this.snUpperLevel.ulSerialNumber || this.isUpperLevelElementsReadonly());
+    }
+
+    isElementReadonly(element: string): boolean {
+        let isReadonly = true;
+
+        if(element === "ulPartRev") {
+            isReadonly = this.isPartRevisionReadOnly();
+        }
+
+        return isReadonly;
     }
 }
 

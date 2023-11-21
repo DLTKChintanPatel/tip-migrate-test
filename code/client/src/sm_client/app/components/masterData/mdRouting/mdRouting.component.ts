@@ -7,7 +7,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdRoutingService } from './mdRouting.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdRoutingDomain } from './mdRouting.domain';
-import { UIRouter } from '@uirouter/core';
+import { StateParams, UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
@@ -80,9 +80,10 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         //var self = this;
-       
-        this.validateUnAuthorizedAccess("MDfrmRouting953", "NOT_AUTHORIZED_ROUTING");
-        this.getAccessTypeForCurrentModule();
+        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.getAccessTypeForCurrentModule(stateParams);
+        this.validateUnAuthorizedAccessByAccessType(this.domain.accessType, "NOT_AUTHORIZED_ROUTING");
+        
         if ( this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         }
@@ -107,10 +108,14 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
     }
 
 
-    getAccessTypeForCurrentModule() {
+    getAccessTypeForCurrentModule(stateParams: StateParams) {
         this.domain.screenIsViewOnly = false;
        // let stateParams = this.tipSharedService.uiRouter.globals.params;
-         this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
+        //this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
+        
+        if (stateParams && stateParams.accessType) {
+            this.domain.accessType = stateParams.accessType;
+        }
     }
 
     getRouteCodeData(routeData, onClick?) {

@@ -11,7 +11,7 @@
                 <label>{{lang.TASK_CODE}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.dmTaskCode"  name="none" autocomplete="off"/>
+                <input id='dmTaskCodeFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.dmTaskCode"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -19,10 +19,10 @@
                 <label>{{lang.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.taskDesc"  name="none" autocomplete="off"/>
+                <input id='dmTaskCodeFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.taskDesc"  name="none" autocomplete="off"/>
             </div>
         </div>
-        <div class="row margin-btn-rows">
+        <div class="row margin-btn-rows" *ngIf="!fromDmModule">
             <div class="col-sm-3">
                 <dx-check-box id="header" (onValueChanged)="checkBoxToggled($event)" text="{{ lang.HEADER }}"
                 class="dx-check-box-font-fix" [(ngModel)]="findFormData.header"></dx-check-box>

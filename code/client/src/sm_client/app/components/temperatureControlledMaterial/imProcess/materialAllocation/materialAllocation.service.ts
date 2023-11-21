@@ -14,6 +14,7 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "../../../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -75,6 +76,10 @@ export class MaterialAllocationService {
 
     addMRUEntry(mapName: string, entry: string) {
         return this.angularDataService.addMRUEntry(mapName, entry);
+    }
+
+    checkWorkOrderAllocationStatus(params : TcmInventoryWorkOrderDataDTO) {
+        return this.angularDataService.checkWorkOrderAllocationStatus(params);
     }
 
     getUpperGridColumns(lang: Map<string, string>) {

@@ -6,8 +6,8 @@
                 <div class="col-sm-9 col-xs-6"></div>
                 <div class="col-sm-3 col-xs-6">
                     <div class="row">
-                        <button class="btn btn-primary" type="button" (click)="queryClear()" [attr.title]="vari[0].CLEAR">{{vari[0].CLEAR}}</button>
-                        <button class="btn btn-primary" type="button" (click)="queryOk()" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
+                        <button id='sampleMethodToSampleSizeQueryButton1' class="btn btn-primary" type="button" (click)="queryClear()" [attr.title]="vari[0].CLEAR">{{vari[0].CLEAR}}</button>
+                        <button id='sampleMethodToSampleSizeQueryButton2' class="btn btn-primary" type="button" (click)="queryOk()" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -17,11 +17,11 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].SAMPLE_METHOD}}</label>
-                        <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.query.planCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:0')" >
+                        <input id='sampleMethodToSampleSizeQuery1' type="text" class="form-control  has-feedback" [(ngModel)]="domain.query.planCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:0')" >
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.query.planName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:1')" >
+                        <input id='sampleMethodToSampleSizeQuery2' type="text" class="form-control  has-feedback" [(ngModel)]="domain.query.planName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:1')" >
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <div id="appliesToRiDiv">

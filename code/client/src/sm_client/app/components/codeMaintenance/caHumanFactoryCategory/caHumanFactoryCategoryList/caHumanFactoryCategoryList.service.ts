@@ -15,26 +15,31 @@ export class CaHumanFactoryCategoryListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
+				"id":	'caHumanFactoryCategoryListGrid1',
             "alignment": 'center',
             "dataField": 'humanFactorCategory',
             "caption":   lang["HUMAN_FACTORY_CATEGORY"]
         },
         {
+				"id":	'caHumanFactoryCategoryListGrid2',
             "alignment": 'center',
             "dataField": 'humanFactorCategoryDesc',
             "caption":   lang["DESCRIPTION"]
         },
         {
+				"id":	'caHumanFactoryCategoryListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
         },
         {
+				"id":	'caHumanFactoryCategoryListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
             "caption":   lang["REVISED_BY"]
         },
         {
+				"id":	'caHumanFactoryCategoryListGrid5',
             "alignment": 'center',
             "dataType":  'date',
             "dataField": 'dateRevised',

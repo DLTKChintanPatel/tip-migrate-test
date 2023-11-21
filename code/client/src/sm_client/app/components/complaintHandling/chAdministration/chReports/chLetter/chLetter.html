@@ -6,8 +6,8 @@
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
-        <button class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button id='chLetterButton1' class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button id='chLetterButton2' class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12">
@@ -20,12 +20,12 @@
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12">
             <label class="wrap-lablel" attr.title={{vari[0].CH_LETTER_TYPE}}>{{vari[0].CH_LETTER_TYPE}}</label>
-            <select [(ngModel)]="letterType" class="form-control"  (focus)="helpModalListener(vari[0].CH_LETTER_TYPE, 'CH_Letter_Type')">
+            <select id='chLetterDropdown1' [(ngModel)]="letterType" class="form-control"  (focus)="helpModalListener(vari[0].CH_LETTER_TYPE, 'CH_Letter_Type')">
                 <option *ngFor="let temp of letterTypes" [ngValue]="temp">{{temp.chLetterType}}</option>
             </select>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12">
-            <input type="checkbox" [(ngModel)]="includeGraphic" (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header')">
+            <input id='chLetter1' type="checkbox" [(ngModel)]="includeGraphic" (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header')">
             <label class="wrap-lablel" attr.title={{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
         </div>
     </div>
@@ -38,13 +38,13 @@
                         <label class="wrap-lablel" attr.title={{vari[0].REQUESTED_BY_NAME}}>{{vari[0].REQUESTED_BY_NAME}}</label><span>&nbsp;&nbsp;</span>
                     </div>
                     <div class="col-md-12">
-                        <input type="text" class="form-control" [(ngModel)]="requestedBy" autocomplete="off" name="none" maxlength="8" [disabled]="!showName" (focus)="helpModalListener(vari[0].REQUESTED_BY_GB, 'Requested_By_Name')">
+                        <input id='chLetter2' type="text" class="form-control" [(ngModel)]="requestedBy" autocomplete="off" name="none" maxlength="8" [disabled]="!showName" (focus)="helpModalListener(vari[0].REQUESTED_BY_GB, 'Requested_By_Name')">
                             <span (click)="findLogin()" *ngIf="showName" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="checkbox" [(ngModel)]="showName" (ngModelChange)="clickShowName()"  (focus)="helpModalListener(vari[0].SHOW_NAME, 'Show_Name')">
+                        <input id='chLetter3' type="checkbox" [(ngModel)]="showName" (ngModelChange)="clickShowName()"  (focus)="helpModalListener(vari[0].SHOW_NAME, 'Show_Name')">
                         <label class="wrap-lablel" attr.title={{vari[0].SHOW_NAME}}>{{vari[0].SHOW_NAME}}</label>
                     </div>
                 </div>

@@ -2,16 +2,16 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row pull-right">
         <div id="navBar" class="col-sm-12">
-            <button class="btn" title="New" (click)="addNewRecipient()"
+            <button id='riWarningRecipientButton1' class="btn" title="New" (click)="addNewRecipient()"
                 [disabled]="btnState.disableNew || isScreenReadOnly"><i class=" glyphicon glyphicon-plus
                 noMargin"></i></button>
-            <button class="btn" title="Delete" (click)="deleteRecipient()"
+            <button id='riWarningRecipientButton2' class="btn" title="Delete" (click)="deleteRecipient()"
                 [disabled]="btnState.disableDel || isScreenReadOnly"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" (click)="saveRecipientChanges()"
+            <button id='riWarningRecipientButton3' class="btn" title="Save" (click)="saveRecipientChanges()"
                 [disabled]="btnState.disableOk || isScreenReadOnly"><i class=" glyphicon glyphicon-ok
                 noMargin"></i></button>
-            <button class="btn" title="Cancel" (mousedown)="cancelRecipientChanges()"
+            <button id='riWarningRecipientButton4' class="btn" title="Cancel" (mousedown)="cancelRecipientChanges()"
                 [disabled]="btnState.disableCancel || isScreenReadOnly"><i class=" glyphicon glyphicon-remove
                 noMargin"></i></button>
         </div>
