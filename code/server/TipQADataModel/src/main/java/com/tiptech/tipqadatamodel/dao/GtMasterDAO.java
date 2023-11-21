@@ -1115,10 +1115,10 @@ public class GtMasterDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
 
-        if (!isNullorEmpty(req.getMappedToolNum())) {
-            conditions.add(new QueryCondition(ConditionType.NE, "toolNum", req.getMappedToolNum()));
+        if (!isNullorEmpty(req.getCurrentToolNum())) {
+            conditions.add(new QueryCondition(ConditionType.NE, "toolNum", req.getCurrentToolNum()));
         }
-        else if (!isNullorEmpty(req.getToolNum())) {
+        if (!isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
             } else {
