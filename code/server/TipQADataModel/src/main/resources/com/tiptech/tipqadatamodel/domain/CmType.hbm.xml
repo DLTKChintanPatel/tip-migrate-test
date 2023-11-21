@@ -512,9 +512,6 @@
         <property name="validateAssignedToDueDateWp" type="string">
             <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WP"  default="'F'" not-null="true"/>
         </property>
-        <property name="validateAssignedToDueDateWp" type="string">
-            <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WP"  default="'F'" not-null="true"/>
-        </property>
         <property name="flowOverSupplier" type="string">
             <column length="1" name="FLOW_OVER_SUPPLIER" default="'F'" not-null="true"/>
         </property>
