@@ -32,7 +32,7 @@ import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.mod
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
 import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../utils/objectUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
 import {StateInfoService} from "../../../common/stateInfoService/stateInfoService.service";
@@ -833,6 +833,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                     this.memoTextChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.itemHoldHtmlEditorComponent, editorConfig);
     }

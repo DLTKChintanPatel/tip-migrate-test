@@ -72,7 +72,7 @@ import { ChLetterListResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
 import { StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
@@ -4064,6 +4064,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.standardDispContainer, editorConfig);
     }
 

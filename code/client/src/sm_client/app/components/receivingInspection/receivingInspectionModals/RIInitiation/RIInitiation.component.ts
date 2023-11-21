@@ -563,7 +563,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "ngClickEvent":            this.openFactoryFindForm.bind(this)
+                "ngClickEvent":            this.openFactoryFindForm.bind(this),
+                "ngBlurEvent":              this.locationCodeOrFactoryCodeChanged.bind(this),
             },
             {
                 "id":                      "locationInitiation",
@@ -581,7 +582,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "ngClickEvent":            this.openLocationFindForm.bind(this)
+                "ngClickEvent":            this.openLocationFindForm.bind(this),
+                "ngBlurEvent":              this.locationCodeOrFactoryCodeChanged.bind(this),
             },
             {
                 "id":                      "supplierInitiation",
@@ -737,13 +739,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     // find forms
 
     openFactoryFindForm() {
+        let useLocatioToFactoryRel: boolean = this.domain.riSetup.useLocationFactoryRel == 'T';
         this.factoryFindFormComponent.loadComponent().then(element=>{
-            element.showFindForm();
-        })
+            element.showFindForm("RI", false, useLocatioToFactoryRel ? this.inspectionParams.location : null);
+        });
     }
     factoryFindFormGridClickOK(rowData) {
         this.inspectionParams.factoryCode = rowData[0].factoryCode;
-       
+        this.locationCodeOrFactoryCodeChanged();
     }
 
     openLocationFindForm() {
@@ -753,6 +756,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     locationFindFormGridClickOK(rowData) {
         this.inspectionParams.location = rowData[0].locateCode;
+        this.locationCodeOrFactoryCodeChanged();
     }
 
     openManufacturerFindForm() {
@@ -916,6 +920,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.initializeUILayout();
         this.okOrCancelClickedInInitiationModal = false;
         this.setOriginalTransactListIfEscapeButtonClicked('riinitiationmodal');
+    }
+
+    locationCodeOrFactoryCodeChanged() {
+        this.hasRelLocationCodeWithFactoryCode(this.inspectionParams.factoryCode, this.inspectionParams.location).then((hasRelation) => {
+            if (!hasRelation) {
+                this.inspectionParams.factoryCode = "";
+                let warningMessage = this.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }) 
     }
 }
 

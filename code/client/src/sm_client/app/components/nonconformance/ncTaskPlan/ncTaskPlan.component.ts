@@ -28,7 +28,7 @@ import { NcTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataserv
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -173,6 +173,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         config({
 			forceIsoDateParsing: false,
 		})
+
 	}
 
 	ngOnDestroy(): void {
@@ -211,6 +212,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         // this.ncPwAdmin.allowRemoveTaskComplete = 'T';
         // this.ncPwAdmin.allowTaskEditOutOfSeq = 'F'
         //TEST DATA
+        this.ncType.validateAssignedToDueDateWd = 'T';
+        this.ncType.validateAssignedToDueDateWcl = 'T';
         this.ncRecord = this.ncDomainData.ncRecord;
         if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
@@ -756,35 +759,44 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     closeAndNavBack() {
+        let validationMsg = "";
 		if (this.isRowUpdated) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else {
-			if (this.ncRecord.ncStatus == 'CLS') {
-                let params = {
-                    "currentNumber": this.currentNumber
-                };
-                super.navigateToPage('ncclosure', params);
-            } else {
-                if (this.fromState == "app.nonconformance.ncclosure") {
+            
+            validationMsg = this.validateDueDateAssignToForTaskCode();
+            if(isNullOrEmpty(validationMsg)){
+                if (this.ncRecord.ncStatus == 'CLS') {
                     let params = {
-                        "currentNumber":     this.currentNumber,
-                        "validationMessage": this.validationMessage ? this.validationMessage : null
+                        "currentNumber": this.currentNumber
                     };
                     super.navigateToPage('ncclosure', params);
                 } else {
-                    let params = {
-                        "currentNumber": this.currentNumber,
-                    };
-                    this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
+                    if (this.fromState == "app.nonconformance.ncclosure") {
+                        let params = {
+                            "currentNumber":     this.currentNumber,
+                            "validationMessage": this.validationMessage ? this.validationMessage : null
+                        };
+                        super.navigateToPage('ncclosure', params);
+                    } else {
+                        let params = {
+                            "currentNumber": this.currentNumber,
+                        };
+                        this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
+                    }
                 }
             }
 		}
 	}
 
     cancelAndNavBack(): void {
+        let validationMsg = "";
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.isRowUpdated = false;
-            this.tipSharedService.uiRouter.stateService.go(this.fromState);
+            validationMsg = this.validateDueDateAssignToForTaskCode();
+            if(isNullOrEmpty(validationMsg)){
+                this.tipSharedService.uiRouter.stateService.go(this.fromState);
+            } 
         });
     }
 
@@ -848,12 +860,34 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false, 
-            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false): Promise<void> {
+            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false, fromInsertTask: boolean = false): Promise<void> {
         let self = this;
         this.validFail = false;
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow, this.ncTaskPlanGridData[i])) {
                 continue;
+            }
+            if(!fromInsertTask)
+            {
+                if(((this.ncRecord.ncStatus == 'WD' && this.ncType.validateAssignedToDueDateWd == 'T') || (this.ncRecord.ncStatus == 'WCL' && this.ncType.validateAssignedToDueDateWcl == 'T')) && (isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))){
+                    if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))
+                    {
+                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+this.ncTaskPlanGridData[i].taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.validFail = true;
+                        return Promise.resolve();
+                    }else if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && !isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue)){
+
+                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE+","+this.ncTaskPlanGridData[i].taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.validFail = true;
+                        return Promise.resolve();
+                    }else if(isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue) && !isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo))
+                    {
+                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE+","+this.ncTaskPlanGridData[i].taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.validFail = true;
+                        return Promise.resolve();
+                    }
+                    
+                }
             }
 
             if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
@@ -932,6 +966,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 */
             this.ncTaskPlanGridData[i].dateExtended = this.ncTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
             this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;
+
+            
         }
         let ncLettersList;
         let lineNumbers;
@@ -1265,7 +1301,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             };
             this.ncTaskPlanGridData.push(taskObject);
         }
-        this.saveTaskPlans(false);
+        this.saveTaskPlans(false, false, false, false, false, true);
     }
 
     updateAttachmentAndMemoText(selectedRows: NcTaskPlanTemplateLower[], lastSequence: number): void {
@@ -1483,6 +1519,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
+                    let validationMsg = this.validateDueDateAssignToForTaskCode();
+                    if(!isNullOrEmpty(validationMsg)){
+                           return false;  
+                    }
                     if (this.isRowUpdated) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
@@ -1590,6 +1630,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.updateTaskPlanText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
     }
@@ -1604,6 +1645,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.updateResultText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.resultsComments, editorConfig);
         setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
@@ -1611,16 +1653,27 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     setEditorConfigForTaskCodeSelect() {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
     }
 
     setEditorConfigForTemplateSelect() {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
     }
 
     openPersonApprovalGroupModal(rowIndex: number) {
-        if ((this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T') || this.ncRecord.ncStatus !== 'WCL') {
+        if (this.ncPwAdmin.allowEditAssignedTo && 
+            ((this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T') || this.ncPwAdmin.allowEditKeyTaskData != 'T')) {
             let datagrid = this.ncTaskPlanGrid.getGridInstance();
             let key = datagrid.getKeyByRowIndex(rowIndex);
             this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
@@ -1699,5 +1752,29 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {
         return taskA.taskCode === taskB.taskCode && taskA.taskSequence === taskB.taskSequence;
+    }
+
+    validateDueDateAssignToForTaskCode(){
+        let validationMsg = "";
+        for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+            if(((this.ncRecord.ncStatus == 'WD' && this.ncType.validateAssignedToDueDateWd == 'T') || (this.ncRecord.ncStatus == 'WCL' && this.ncType.validateAssignedToDueDateWcl == 'T')) && (isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))){
+                if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))
+                {
+                    validationMsg = this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE; 
+                }else if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && !isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue)){
+
+                    validationMsg = this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE;
+                }else if(isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue) && !isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo))
+                {
+                    validationMsg = this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE;     
+                }
+                if(validationMsg.length > 0)
+                {
+                    this.tipSharedService.messageDialogBoxService.show(validationMsg+","+this.ncTaskPlanGridData[i].taskCode, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                
+            }
+        }
+        return validationMsg;
     }
 }

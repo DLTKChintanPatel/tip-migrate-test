@@ -17,7 +17,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -34,7 +34,7 @@ import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngul
 
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
-import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
@@ -583,9 +583,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.setEditorConfigForUpperComm1();
         this.setEditorConfigForLowerComm1();
         this.setEditorConfigForModifyUpperCom();
-        this.setEditorConfigForNewUpperCom();
-       
-       
+        this.setEditorConfigForNewUpperCom();    
 
         if ( this.domain.isShopFloorTc ) {
             this.domain.externalDomain = this.shopfloorexecutiondomain;
@@ -603,9 +601,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         } else {
             this.domain.externalDomain = null;
         }
-
-
- }
+    }
 
     populateDataSource(){
         this.tcLowerLevelListGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
@@ -4889,6 +4885,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     self.updateUpperLevelCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isUpperCommentReadOnly();
        
@@ -4919,6 +4916,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     self.updateLowerLevelCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isLowerCommentReadOnly();
         editorConfig.bindingOptions = {
@@ -4945,6 +4943,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
         setHtmlConfigToComponent(this.upperLevelCommentsContainer1, editorConfig);
@@ -4956,6 +4957,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
         setHtmlConfigToComponent(this.lowerLevelCommentsContainer1, editorConfig);
@@ -4968,6 +4972,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly || (this.domain.snPwadmin && this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
         // editorConfig.bindingOptions = {
@@ -4985,6 +4992,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = false;
         // editorConfig.bindingOptions = {
@@ -5466,6 +5476,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if(this.domain.allAttachmentBarComponents == null){
                 this.domain.allAttachmentBarComponents = [];
             }
+            
+            this.enableDisableFields(); 
         });
     }
 
@@ -5812,6 +5824,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID": key,
                 "isVisible":      true,
                 "isReadOnly":     true,
+                "ngChangeEvent":  this.dataModified.bind(this),
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":     this.snUpperLevel,
@@ -6497,8 +6510,38 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         options.setValue(e.value);
     }
 
+    setElementState(element: TipQaUiElementId, readOnlyValue: string) {
+        this.lookUpUIElementById.get(element).isReadOnly = readOnlyValue === "T" ? true : false;
+    }
+
+    enableDisableFields() {
+        this.setElementState("ulPartRev", this.isElementReadonly("ulPartRev") ? "T" : "F");
+    }
+
     canModifyKeyData() {
         return this.domain.snPwadmin.allowModifyKeyDataConfig == 'T' && !this.isFromUIConfig && this.snUpperLevel.rstatus != 'D' && !this.isScreenViewOnly;
+    }
+    
+    isUpperLevelElementsReadonly() {
+        return this.isFromUIConfig || this.snUpperLevel.rstatus !== 'A' || this.isScreenViewOnly || this.configurationComplete;
+    }
+
+    isPartRevisionReadOnly(): boolean {
+        return this.isUpperLevelElementsReadonly() || this.snSetupObj.lockPartRev === 'T';
+    }
+
+    canOpenUidModal(): boolean {
+        return !(!this.snUpperLevel.ulSerialNumber || this.isUpperLevelElementsReadonly());
+    }
+
+    isElementReadonly(element: string): boolean {
+        let isReadonly = true;
+
+        if(element === "ulPartRev") {
+            isReadonly = this.isPartRevisionReadOnly();
+        }
+
+        return isReadonly;
     }
 }
 

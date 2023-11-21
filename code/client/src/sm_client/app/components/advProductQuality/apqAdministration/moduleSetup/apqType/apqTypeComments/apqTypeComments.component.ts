@@ -10,7 +10,7 @@ import { ApqTypeDomain } from '../apqType.domain';
 import { UIRouter } from '@uirouter/angular';
 import ApqTypeCommonController from '../apqTypeCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
@@ -123,6 +123,7 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
                     this.dataModified();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         setHtmlConfigToComponent(this.apqTypeCommentsEditorComponent, editorConfig);

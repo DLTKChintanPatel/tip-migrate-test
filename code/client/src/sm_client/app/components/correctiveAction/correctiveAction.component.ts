@@ -36,7 +36,7 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/tip-email-report.component";
 
@@ -1397,6 +1397,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     this.domain.setIsCaUpdating(true)
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }

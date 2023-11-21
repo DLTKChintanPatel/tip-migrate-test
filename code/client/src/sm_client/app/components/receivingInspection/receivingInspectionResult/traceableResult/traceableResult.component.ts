@@ -36,7 +36,7 @@ import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TcCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -146,13 +146,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.uidForm.componentSetter(element);
     }
 
-
-    riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
         this.riNcHistoryModal.componentSetter(element);
     }
 
-   
     @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(e);
     }
@@ -307,6 +304,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
         this.RiResultControllerFunctionalities();
         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+
+        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+            this.openRiNcHistoryModal();
+        }
     }
 
     clearTraceableResultQuantities() {
@@ -1521,6 +1524,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                     self.valueChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.modifiedRiIdentRec.riRecord.resultText,
@@ -1535,6 +1539,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         editorConfig.height = 200;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
             "value":    this.scopeMemoText,

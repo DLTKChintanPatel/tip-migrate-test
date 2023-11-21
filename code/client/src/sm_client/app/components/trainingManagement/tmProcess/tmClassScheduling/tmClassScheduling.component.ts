@@ -10,7 +10,7 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TmTrainingClassHist } from 'src/sm_client/app/common/dataservice/domain/tmTrainingClassHist.model';
@@ -107,12 +107,22 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     setEditorConfigForRemarksHist(): void {
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.instructorCommentsHistContainer, editorConfig);
     }
 
     setEditorConfigForClassPurposeHist(): void {
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.classPurposeHistContainer, editorConfig);
     }
 

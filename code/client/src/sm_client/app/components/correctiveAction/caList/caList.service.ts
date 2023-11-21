@@ -913,6 +913,13 @@ export class CaListService {
                 "dataField": 'recoveryPct',
                 "dataType": 'string',
                 "caption": lang.RECOVERY_PERCENTAGE_POP_UP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateEffectivenessDue',
+                "dataType": 'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "caption": lang.DATE_EFFECTIVENESS_DUE
             }
         ];
     }

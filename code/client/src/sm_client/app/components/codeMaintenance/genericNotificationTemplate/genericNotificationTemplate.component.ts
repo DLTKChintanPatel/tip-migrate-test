@@ -7,7 +7,7 @@ import { GNotificationTemplate } from "src/sm_client/app/common/dataservice/doma
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
 import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
@@ -238,6 +238,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
 
         editorConfig.onFocusIn = (e) => {

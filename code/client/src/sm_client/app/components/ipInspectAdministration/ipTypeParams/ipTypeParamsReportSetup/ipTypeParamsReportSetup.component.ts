@@ -7,7 +7,7 @@ import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
@@ -115,6 +115,7 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
                     this.reportHeaderChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
 
         editorConfig.bindingOptions = {
@@ -135,6 +136,7 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
                     this.reportFooterChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
 
         editorConfig.bindingOptions = {

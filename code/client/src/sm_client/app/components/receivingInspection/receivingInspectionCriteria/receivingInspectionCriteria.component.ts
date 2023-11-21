@@ -20,7 +20,7 @@ import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride
 import {isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipAttachmentBarComponent,
@@ -424,6 +424,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.changedInstructionsMemotext();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.instructionsText,
@@ -446,6 +447,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.changedMemotext();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.resultText,

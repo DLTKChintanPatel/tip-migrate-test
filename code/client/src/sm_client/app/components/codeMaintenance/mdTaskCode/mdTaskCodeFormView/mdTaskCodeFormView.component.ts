@@ -15,7 +15,7 @@ import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular'
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../../common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -228,6 +228,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
