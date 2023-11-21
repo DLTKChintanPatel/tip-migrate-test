@@ -1672,7 +1672,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     openPersonApprovalGroupModal(rowIndex: number) {
-        if ((this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T') || this.ncRecord.ncStatus !== 'WCL') {
+        if ((this.ncRecord.ncStatus == 'WCL' && this.ncPwAdmin.allowEditKeyTaskData == 'T') || this.ncPwAdmin.allowEditKeyTaskData != 'T') {
             let datagrid = this.ncTaskPlanGrid.getGridInstance();
             let key = datagrid.getKeyByRowIndex(rowIndex);
             this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
