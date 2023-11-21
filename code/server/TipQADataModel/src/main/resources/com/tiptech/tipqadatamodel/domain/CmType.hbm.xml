@@ -512,6 +512,88 @@
         <property name="validateAssignedToDueDateWp" type="string">
             <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WP"  default="'F'" not-null="true"/>
         </property>
+        <property name="validateAssignedToDueDateWp" type="string">
+            <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WP"  default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverSupplier" type="string">
+            <column length="1" name="FLOW_OVER_SUPPLIER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPartNumber" type="string">
+            <column length="1" name="FLOW_OVER_PART_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverContract" type="string">
+            <column length="1" name="FLOW_OVER_CONTRACT" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverProject" type="string">
+            <column length="1" name="FLOW_OVER_PROJECT" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPoNumber" type="string">
+            <column length="1" name="FLOW_OVER_PO_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverProductGroup" type="string">
+            <column length="1" name="FLOW_OVER_PRODUCT_GROUP" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverProgramCode" type="string">
+            <column length="1" name="FLOW_OVER_PROGRAM_CODE" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPlanner" type="string">
+            <column length="1" name="FLOW_OVER_PLANNER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverCustomer" type="string">
+            <column length="1" name="FLOW_OVER_CUSTOMER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverProductSubGroup" type="string">
+            <column length="1" name="FLOW_OVER_PRODUCT_SUB_GROUP" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverManufacturerPartNumber" type="string">
+            <column length="1" name="FLOW_OVER_MANUFACTURER_PART_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPartCriticality" type="string">
+            <column length="1" name="FLOW_OVER_PART_CRITICALITY" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverSalesOrderNumber" type="string">
+            <column length="1" name="FLOW_OVER_SALES_ORDER_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverSalesOrderLineNumber" type="string">
+            <column length="1" name="FLOW_OVER_SALES_ORDER_LINE_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverSiteCode" type="string">
+            <column length="1" name="FLOW_OVER_SITE_CODE" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverBuyer" type="string">
+            <column length="1" name="FLOW_OVER_BUYER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPriority" type="string">
+            <column length="1" name="FLOW_OVER_PRIORITY" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverReleaseNumber" type="string">
+            <column length="1" name="FLOW_OVER_RELEASE_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPartRevision" type="string">
+            <column length="1" name="FLOW_OVER_PART_REVISION" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverCommodityCode" type="string">
+            <column length="1" name="FLOW_OVER_COMMODITY_CODE" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverRelease" type="string">
+            <column length="1" name="FLOW_OVER_RELEASE" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverSummary" type="string">
+            <column length="1" name="FLOW_OVER_SUMMARY" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverEndUsePartModelNumber" type="string">
+            <column length="1" name="FLOW_OVER_END_USE_PART_MODEL_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPartDescription" type="string">
+            <column length="1" name="FLOW_OVER_PART_DESCRIPTION" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverPoLineNumber" type="string">
+            <column length="1" name="FLOW_OVER_PO_LINE_NUMBER" default="'F'" not-null="true"/>
+        </property>
+        <property name="flowOverChangeDescription" type="string">
+            <column length="1" name="FLOW_OVER_CHANGE_DESCRIPTION" default="'F'" not-null="true"/>
+        </property>
+
     </class>
 
     <database-object>

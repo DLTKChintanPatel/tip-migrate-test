@@ -112,6 +112,33 @@ public class CmTypeHist extends DomainBase {
     private String lockBuyerFld;
     private String ownerValidate;
     private String forceChangeDisposition;
+    private String flowOverSupplier;
+    private String flowOverPartNumber;
+    private String flowOverContract;
+    private String flowOverProject;
+    private String flowOverPoNumber;
+    private String flowOverProductGroup;
+    private String flowOverProgramCode;
+    private String flowOverPlanner;
+    private String flowOverCustomer;
+    private String flowOverProductSubGroup;
+    private String flowOverManufacturerPartNumber;
+    private String flowOverPartCriticality;
+    private String flowOverSalesOrderNumber;
+    private String flowOverSalesOrderLineNumber;
+    private String flowOverSiteCode;
+    private String flowOverBuyer;
+    private String flowOverPriority;
+    private String flowOverReleaseNumber;
+    private String flowOverPartRevision;
+    private String flowOverCommodityCode;
+    private String flowOverRelease;
+    private String flowOverSummary;
+    private String flowOverEndUsePartModelNumber;
+    private String flowOverPartDescription;
+    private String flowOverPoLineNumber;
+    private String flowOverChangeDescription;
+
 
     private String validateAssignedToDueDateWp;
 
@@ -820,5 +847,213 @@ public class CmTypeHist extends DomainBase {
 
     public void setValidateAssignedToDueDateWp(String validateAssignedToDueDateWp) {
         this.validateAssignedToDueDateWp = validateAssignedToDueDateWp;
+    }
+
+    public String getFlowOverSupplier() {
+        return flowOverSupplier;
+    }
+
+    public void setFlowOverSupplier(String flowOverSupplier) {
+        this.flowOverSupplier = flowOverSupplier;
+    }
+
+    public String getFlowOverPartNumber() {
+        return flowOverPartNumber;
+    }
+
+    public void setFlowOverPartNumber(String flowOverPartNumber) {
+        this.flowOverPartNumber = flowOverPartNumber;
+    }
+
+    public String getFlowOverContract() {
+        return flowOverContract;
+    }
+
+    public void setFlowOverContract(String flowOverContract) {
+        this.flowOverContract = flowOverContract;
+    }
+
+    public String getFlowOverProject() {
+        return flowOverProject;
+    }
+
+    public void setFlowOverProject(String flowOverProject) {
+        this.flowOverProject = flowOverProject;
+    }
+
+    public String getFlowOverPoNumber() {
+        return flowOverPoNumber;
+    }
+
+    public void setFlowOverPoNumber(String flowOverPoNumber) {
+        this.flowOverPoNumber = flowOverPoNumber;
+    }
+
+    public String getFlowOverProductGroup() {
+        return flowOverProductGroup;
+    }
+
+    public void setFlowOverProductGroup(String flowOverProductGroup) {
+        this.flowOverProductGroup = flowOverProductGroup;
+    }
+
+    public String getFlowOverProgramCode() {
+        return flowOverProgramCode;
+    }
+
+    public void setFlowOverProgramCode(String flowOverProgramCode) {
+        this.flowOverProgramCode = flowOverProgramCode;
+    }
+
+    public String getFlowOverPlanner() {
+        return flowOverPlanner;
+    }
+
+    public void setFlowOverPlanner(String flowOverPlanner) {
+        this.flowOverPlanner = flowOverPlanner;
+    }
+
+    public String getFlowOverCustomer() {
+        return flowOverCustomer;
+    }
+
+    public void setFlowOverCustomer(String flowOverCustomer) {
+        this.flowOverCustomer = flowOverCustomer;
+    }
+
+    public String getFlowOverProductSubGroup() {
+        return flowOverProductSubGroup;
+    }
+
+    public void setFlowOverProductSubGroup(String flowOverProductSubGroup) {
+        this.flowOverProductSubGroup = flowOverProductSubGroup;
+    }
+
+    public String getFlowOverManufacturerPartNumber() {
+        return flowOverManufacturerPartNumber;
+    }
+
+    public void setFlowOverManufacturerPartNumber(String flowOverManufacturerPartNumber) {
+        this.flowOverManufacturerPartNumber = flowOverManufacturerPartNumber;
+    }
+
+    public String getFlowOverPartCriticality() {
+        return flowOverPartCriticality;
+    }
+
+    public void setFlowOverPartCriticality(String flowOverPartCriticality) {
+        this.flowOverPartCriticality = flowOverPartCriticality;
+    }
+
+    public String getFlowOverSalesOrderNumber() {
+        return flowOverSalesOrderNumber;
+    }
+
+    public void setFlowOverSalesOrderNumber(String flowOverSalesOrderNumber) {
+        this.flowOverSalesOrderNumber = flowOverSalesOrderNumber;
+    }
+
+    public String getFlowOverSalesOrderLineNumber() {
+        return flowOverSalesOrderLineNumber;
+    }
+
+    public void setFlowOverSalesOrderLineNumber(String flowOverSalesOrderLineNumber) {
+        this.flowOverSalesOrderLineNumber = flowOverSalesOrderLineNumber;
+    }
+
+    public String getFlowOverSiteCode() {
+        return flowOverSiteCode;
+    }
+
+    public void setFlowOverSiteCode(String flowOverSiteCode) {
+        this.flowOverSiteCode = flowOverSiteCode;
+    }
+
+    public String getFlowOverBuyer() {
+        return flowOverBuyer;
+    }
+
+    public void setFlowOverBuyer(String flowOverBuyer) {
+        this.flowOverBuyer = flowOverBuyer;
+    }
+
+    public String getFlowOverPriority() {
+        return flowOverPriority;
+    }
+
+    public void setFlowOverPriority(String flowOverPriority) {
+        this.flowOverPriority = flowOverPriority;
+    }
+
+    public String getFlowOverReleaseNumber() {
+        return flowOverReleaseNumber;
+    }
+
+    public void setFlowOverReleaseNumber(String flowOverReleaseNumber) {
+        this.flowOverReleaseNumber = flowOverReleaseNumber;
+    }
+
+    public String getFlowOverPartRevision() {
+        return flowOverPartRevision;
+    }
+
+    public void setFlowOverPartRevision(String flowOverPartRevision) {
+        this.flowOverPartRevision = flowOverPartRevision;
+    }
+
+    public String getFlowOverCommodityCode() {
+        return flowOverCommodityCode;
+    }
+
+    public void setFlowOverCommodityCode(String flowOverCommodityCode) {
+        this.flowOverCommodityCode = flowOverCommodityCode;
+    }
+
+    public String getFlowOverRelease() {
+        return flowOverRelease;
+    }
+
+    public void setFlowOverRelease(String flowOverRelease) {
+        this.flowOverRelease = flowOverRelease;
+    }
+
+    public String getFlowOverSummary() {
+        return flowOverSummary;
+    }
+
+    public void setFlowOverSummary(String flowOverSummary) {
+        this.flowOverSummary = flowOverSummary;
+    }
+
+    public String getFlowOverEndUsePartModelNumber() {
+        return flowOverEndUsePartModelNumber;
+    }
+
+    public void setFlowOverEndUsePartModelNumber(String flowOverEndUsePartModelNumber) {
+        this.flowOverEndUsePartModelNumber = flowOverEndUsePartModelNumber;
+    }
+
+    public String getFlowOverPartDescription() {
+        return flowOverPartDescription;
+    }
+
+    public void setFlowOverPartDescription(String flowOverPartDescription) {
+        this.flowOverPartDescription = flowOverPartDescription;
+    }
+
+    public String getFlowOverPoLineNumber() {
+        return flowOverPoLineNumber;
+    }
+
+    public void setFlowOverPoLineNumber(String flowOverPoLineNumber) {
+        this.flowOverPoLineNumber = flowOverPoLineNumber;
+    }
+
+    public String getFlowOverChangeDescription() {
+        return flowOverChangeDescription;
+    }
+
+    public void setFlowOverChangeDescription(String flowOverChangeDescription) {
+        this.flowOverChangeDescription = flowOverChangeDescription;
     }
 }
