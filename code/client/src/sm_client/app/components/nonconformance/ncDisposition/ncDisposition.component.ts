@@ -32,7 +32,7 @@ import { NcTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataserv
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -2114,6 +2114,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
     }
 
@@ -5320,6 +5325,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
     }
 
@@ -5334,6 +5344,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
         setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
@@ -5350,6 +5361,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.actionNeededMemoIsReadOnly;
         setHtmlConfigToComponent(this.actionNeededComments, editorConfig);
@@ -5366,6 +5378,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.actionTakenMemoIsReadOnly;
         setHtmlConfigToComponent(this.actionTakenComments, editorConfig);
@@ -5375,6 +5388,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.addLetterNcDescriptionComments, editorConfig);
     }
 
@@ -5382,6 +5400,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.actionNeededAuditComments, editorConfig);
     }
 
@@ -5389,6 +5412,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.actionTakenAuditComments, editorConfig);
     }
 
@@ -5452,6 +5480,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.closureComments, editorConfig);
     }
 

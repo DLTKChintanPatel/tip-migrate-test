@@ -17,7 +17,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -4885,6 +4885,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     self.updateUpperLevelCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isUpperCommentReadOnly();
        
@@ -4915,6 +4916,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     self.updateLowerLevelCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isLowerCommentReadOnly();
         editorConfig.bindingOptions = {
@@ -4941,6 +4943,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
         setHtmlConfigToComponent(this.upperLevelCommentsContainer1, editorConfig);
@@ -4952,6 +4957,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
         setHtmlConfigToComponent(this.lowerLevelCommentsContainer1, editorConfig);
@@ -4964,6 +4972,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly || (this.domain.snPwadmin && this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
         // editorConfig.bindingOptions = {
@@ -4981,6 +4992,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = false;
         // editorConfig.bindingOptions = {

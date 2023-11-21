@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {TipZoomMemoFormComponent, ZoomElementDataType} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DmHeaderPageBodyService } from './dmHeaderPageBody.service';
@@ -99,6 +99,7 @@ export class DmHeaderPageBody extends BaseComponentController implements OnInit,
                     this.pageFooterTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.footerHtmlEditorComponent, editorConfig);
     }

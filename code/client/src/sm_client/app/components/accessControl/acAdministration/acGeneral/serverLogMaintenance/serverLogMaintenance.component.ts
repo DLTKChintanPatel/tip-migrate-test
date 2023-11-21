@@ -13,7 +13,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 
 import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
@@ -269,6 +269,12 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.width = '100%';
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.emailHtmlEditorComponent, editorConfig);
     }
 

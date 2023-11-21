@@ -9,7 +9,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
@@ -303,6 +303,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ulHistoryMemoEditorComponent, editorConfig);
         
     }
@@ -311,6 +316,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.llHistoryMemoEditorComponent, editorConfig);
 
     }
@@ -327,6 +337,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     this.domain.memoText = this.copyBomMemoText;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.copyBomMemoEditorComponent, editorConfig);
 
@@ -336,7 +347,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-       
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.modifyKeyMemoEditorComponent, editorConfig);
 
     }
@@ -353,6 +368,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     this.updateMemoText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.ulCommentsEditorComponent, editorConfig);
 

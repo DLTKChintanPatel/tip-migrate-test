@@ -53,7 +53,7 @@ import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseReque
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { map } from 'rxjs/operators';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from '../../utils/stringUtils';
@@ -2605,6 +2605,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
@@ -2633,6 +2638,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
     }
 

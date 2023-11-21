@@ -7,7 +7,7 @@ import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 import { FmeTypeCommentsService } from './fmeTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipAttachmentSettings, TipAttachmentBarComponent } from './../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from './../../../../../../common/dataservice/dto/memoRequestDTO.model';
 
@@ -120,6 +120,8 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
                     this.dataModified();
                 }
             });
+
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);

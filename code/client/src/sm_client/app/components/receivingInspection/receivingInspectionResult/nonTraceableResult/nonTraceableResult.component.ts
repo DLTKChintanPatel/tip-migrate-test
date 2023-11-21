@@ -23,7 +23,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { SaveRiSubTierAssociationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiSubTierAssociationRequestDTO.model';
 import { RiSubTierAssociation } from 'src/sm_client/app/common/dataservice/domain/riSubTierAssociation.model';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -1030,6 +1030,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                     this.valueChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         
         setHtmlConfigToComponent(this.lotResultEditor, editorConfig);
@@ -1038,6 +1039,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     setEditorConfigForScopeFai() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 400
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.scopeMemoTextEditor, editorConfig);
     }
 

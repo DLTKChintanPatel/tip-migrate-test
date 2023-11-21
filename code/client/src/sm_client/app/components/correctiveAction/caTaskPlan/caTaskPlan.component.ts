@@ -27,7 +27,7 @@ import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
 import { AssigneeRecordDataDTO } from "../../../common/dataservice/dto/assigneeRecordDataDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -1193,6 +1193,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.updateTaskPlanText();
                 }
             });
+			removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
     }
@@ -1207,6 +1208,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.updateFollowupText();
                 }
             });
+			removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.followUpComments, editorConfig);
     }
