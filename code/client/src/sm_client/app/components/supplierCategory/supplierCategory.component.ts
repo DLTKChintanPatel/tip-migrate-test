@@ -11,7 +11,7 @@ import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -500,6 +500,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                     this.isCommentsUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsEditor, editorConfig);
     }

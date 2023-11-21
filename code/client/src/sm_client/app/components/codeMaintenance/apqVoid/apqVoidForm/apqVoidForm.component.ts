@@ -12,7 +12,7 @@ import $log from 'hlog';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -354,8 +354,8 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.onContentReady = (e) => {
-            // let instance = e.component;
-            // let quillInstane = instance.getQuillInstance();
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
             // quillInstane.on('text-change', (delta, oldDelta, source) => {
             //     if (source == 'user') {
             //         if (!this.memoLoading) {
@@ -363,6 +363,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
             //         }
             //     }
             // });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }

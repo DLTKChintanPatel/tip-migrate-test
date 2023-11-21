@@ -5,7 +5,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ExtendedGMotd } from '../motd.domain';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { map } from 'rxjs/operators';
 
@@ -134,6 +134,12 @@ export class MotdPopUp implements OnInit, AfterViewInit {
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.popMotdHtmlEditorComponent, editorConfig);
     }
 

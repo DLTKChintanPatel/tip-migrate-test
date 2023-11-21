@@ -27,7 +27,7 @@ import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataserv
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 
 @Component({
@@ -611,6 +611,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.memoTextModified();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.tmSchedulingHtmlEditorComponent, editorConfig);
     }

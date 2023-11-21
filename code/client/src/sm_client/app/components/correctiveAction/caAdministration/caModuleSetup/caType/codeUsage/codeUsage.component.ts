@@ -19,7 +19,7 @@ import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/
 import { GStandardText } from '../../../../../../common/dataservice/domain/gStandardText.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 
@@ -97,6 +97,12 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			"readOnly": 'true',
 			"disabled": 'false'
 		};
+
+		editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
 		setHtmlConfigToComponent(this.standardTextHtmlEditorComponent, editorConfig);
 	}
 

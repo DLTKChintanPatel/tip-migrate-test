@@ -34,7 +34,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 
 type CustomDataType = {
@@ -1548,12 +1548,18 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                     this.instructionsModified();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.instructionsMemoHtmlEditorComponent, editorConfig);
     }
 
 	setAuditEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.memoTextHtmlEditorComponent, editorConfig);
     }
 

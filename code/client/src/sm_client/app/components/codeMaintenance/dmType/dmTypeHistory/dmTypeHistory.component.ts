@@ -7,7 +7,7 @@ import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeHistoryService } from './dmTypeHistory.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { DmTypeHist } from 'src/sm_client/app/common/dataservice/domain/dmTypeHist.model';
@@ -177,6 +177,11 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
 		setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
 }
