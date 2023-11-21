@@ -2002,4 +2002,56 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return "T".equals(gSetup.getStoreAttachmentsToFile());
     }
+
+    @Transactional
+    public List<AttachmentResponseDTO> getDmAttachmentList(AttachmentRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmAttachmentList(session, req);
+    }
+
+    public List<AttachmentResponseDTO> getDmAttachmentList(Session session, AttachmentRequestDTO req) {
+        if(!isSupportedAttachmentModuleType(req.getModuleType())) {
+            throw new IllegalArgumentException("Attachments are not supported for this module type :"+ req.getModuleType());
+        }
+        StringBuilder sql = new StringBuilder(200);
+        String grpTableName = req.getModuleType() + "_GRP_TO_ATTACH";
+        String critTableName = req.getModuleType() + "_CRIT_ATTACH";
+
+        sql.append("SELECT att.DMSN, \n");
+        sql.append("       rel.ATTACHMENT_GRP, \n");
+        sql.append("       att.AT_SN, \n");
+        sql.append("       att.STORE_DOC, \n");
+        sql.append("       rel.R_STATUS, \n");
+        sql.append("       att.BUSINESS_UNIT \n");
+        sql.append("FROM ").append(grpTableName).append(" rel \n");
+        sql.append("INNER JOIN ").append(critTableName).append(" att ");
+        sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
+        sql.append("WHERE (rel.ATTACHMENT_GRP = :ATTACHMENT_GRP) \n");
+        sql.append("  AND (rel.BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        sql.append("  AND (att.DMSN > 0) \n");
+        if (!isNullorEmpty(req.getrStatus())) {
+            sql.append("  AND (rel.R_STATUS = :R_STATUS) \n");
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        query.setParameter("ATTACHMENT_GRP", req.getAttachmentGrp());
+        if (!isNullorEmpty(req.getrStatus())) {
+            query.setParameter("R_STATUS", req.getrStatus());
+        }
+
+        List<Object[]> resultList = query.list();
+        List<AttachmentResponseDTO> responseList = new ArrayList(resultList.size());
+        for (Object[] attachment: resultList) {
+            AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+            responseDTO.setDmsn((BigDecimal) attachment[0]);
+            responseDTO.setAttachmentGrp(((BigDecimal) attachment[1]).longValue());
+            responseDTO.setAtSn((BigDecimal) attachment[2]);
+            responseDTO.setStoreDoc((String) attachment[3]);
+            responseDTO.setrStatus((String) attachment[4]);
+            responseDTO.setBusinessUnit((String) attachment[5]);
+            responseList.add(responseDTO);
+        };
+        return responseList;
+    }
 }

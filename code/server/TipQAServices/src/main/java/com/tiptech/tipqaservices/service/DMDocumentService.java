@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
@@ -159,6 +160,9 @@ import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
@@ -3976,5 +3980,52 @@ public class DMDocumentService {
         }
 
         return dmSnListToAcknowledge;
+    }
+
+    public DmWhereUsedResponseDTO getDmWhereUsedList(DmDocumentManagementRequestDTO req) {
+        DmWhereUsedResponseDTO response = new DmWhereUsedResponseDTO();
+        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(req.getBusinessUnit(), req.getDmsn());
+        response.setDmWhereUsedList(dmWhereUsedList);
+        return response;
+    }
+
+    public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        for (DmWhereUsedDTO dto: req.getDmWhereUsedList()) {
+            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), null,
+                    dto.getAttachmentGrp(), dto.getBusinessUnit());
+            List<AttachmentResponseDTO> attachmentList = attachmentsDAO.getDmAttachmentList(attachmentRequestDTO);
+
+//            If multiple DMs are removed before saving, we cannot identify all removed attachments using current attachmentGrp.
+//            In this case, we need to use previous attachmentGrp.
+            List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
+                    dto.getModuleType(), dto.getBusinessUnit());
+            List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream()
+                    .filter(dmWhereUsed -> attachmentList.stream().noneMatch(att -> att.getAtSn() == dmWhereUsed.getAtSn()))
+                    .toList();
+            removedDmAttachList.forEach(dmWhereUsed -> {
+                dmWhereUsed.setActive("I");
+                dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+                dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+                attachmentsDAO.saveOrUpdate(dmWhereUsed);
+            });
+
+            for (AttachmentResponseDTO att: attachmentList) {
+                List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
+                        dto.getModuleType(), att.getBusinessUnit());
+                DmWhereUsed dmWhereUsed = new DmWhereUsed();
+                if (!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
+                    dmWhereUsed = dmWhereUsedList.get(0);
+                }
+                org.springframework.beans.BeanUtils.copyProperties(dto, dmWhereUsed, "dmWhereUsedPk");
+                org.springframework.beans.BeanUtils.copyProperties(att, dmWhereUsed);
+                dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+                dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+                dmWhereUsed.setLinked(att.getStoreDoc());
+                dmWhereUsed.setActive("A".equals(att.getrStatus()) ? "A" : "I");
+                attachmentsDAO.saveOrUpdate(dmWhereUsed);
+            }
+        }
+        return response;
     }
 }

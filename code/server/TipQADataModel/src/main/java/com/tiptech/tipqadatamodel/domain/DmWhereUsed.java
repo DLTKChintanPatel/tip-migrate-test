@@ -1,0 +1,130 @@
+package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.util.Date;
+
+public class DmWhereUsed extends DomainBase {
+    private long dmWhereUsedPk;
+    private long dmsn;
+    private long attachmentGrp;
+    private long atSn;
+    private String moduleType;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date dateRevised;
+    private String revisedBy;
+    private String planNumber;
+    private String planRevision;
+    private String operationCode;
+    private String linked;
+    private String active;
+    private String businessUnit;
+
+    public long getDmWhereUsedPk() {
+        return dmWhereUsedPk;
+    }
+
+    public void setDmWhereUsedPk(long dmWhereUsedPk) {
+        this.dmWhereUsedPk = dmWhereUsedPk;
+    }
+
+    public long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(long dmsn) {
+        this.dmsn = dmsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public long getAtSn() {
+        return atSn;
+    }
+
+    public void setAtSn(long atSn) {
+        this.atSn = atSn;
+    }
+
+    public String getModuleType() {
+        return moduleType;
+    }
+
+    public void setModuleType(String moduleType) {
+        this.moduleType = moduleType;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public String getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(String planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public String getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(String planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public String getLinked() {
+        return linked;
+    }
+
+    public void setLinked(String linked) {
+        this.linked = linked;
+    }
+
+    public String getActive() {
+        return active;
+    }
+
+    public void setActive(String active) {
+        this.active = active;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+}
