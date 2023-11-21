@@ -127,13 +127,13 @@ export class GtMasterStandardToolNumberRelationService {
                 "allowEditing": false,
                 "caption":      lang.MANUFACTURER_SERIAL_NUMBER
             },
-            {
-                "alignment":    'center',
-                "dataField":    'category',
-                "cssClass":     'readonly',
-                "allowEditing": false,
-                "caption":      lang.STOCK_ROOM_LOCATION
-            },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'category',
+            //     "cssClass":     'readonly',
+            //     "allowEditing": false,
+            //     "caption":      lang.STOCK_ROOM_LOCATION
+            // },
             {
                 "alignment":    'center',
                 "dataField":    'manufacturer',
@@ -141,13 +141,13 @@ export class GtMasterStandardToolNumberRelationService {
                 "allowEditing": false,
                 "caption":      lang.MANUFACTURER
             },
-            {
-                "alignment":    'center',
-                "dataField":    'manufacturerSn',
-                "cssClass":     'readonly',
-                "allowEditing": false,
-                "caption":      lang.MANUFACTURER_SERIAL_NO
-            },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'manufacturerSn',
+            //     "cssClass":     'readonly',
+            //     "allowEditing": false,
+            //     "caption":      lang.MANUFACTURER_SERIAL_NO
+            // },
             {
                 "alignment":    'center',
                 "dataField":    'partNumber',

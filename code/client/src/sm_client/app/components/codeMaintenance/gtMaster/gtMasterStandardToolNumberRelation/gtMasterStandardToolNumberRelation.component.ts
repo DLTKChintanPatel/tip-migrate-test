@@ -79,7 +79,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_STANDARD_GENERIC_NAME;
         
         this.gridDataCopyBeforeInserting = [];
-        this.gridCanEdit = this.domain.gtMaster.calStandard == "T" &&  !this.tabViewOnly;
+        this.gridCanEdit = !this.tabViewOnly;
         this.oldRecord = {};
 
         this.standardToolNumListGridData = [];
@@ -331,6 +331,12 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 data[i].isNew = true;
             }
             if (data[i].stdToolNum || data[i].toolNum) {
+                if (data[i].stdToolNum == params.toolNum) {
+                    this.warningMessage = this.vari[0].EQUAl_STANDARD_TOOL_NUM_WARN;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    continue;
+                }
+
                 let exists = false;
                 for (let j = 0; j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
@@ -474,13 +480,15 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 let gtData = {
                     "gtype":     this.userData.gtData.gtype,
                     "stockRoom": this.userData.gtData.stockRoom,
-                    "readOnly":  true
+                    "readOnly":  true,
+                    "screenName":    "gtMasterStandardToolNumberRelation",
+                    "mappedToolNum":     this.domain.currentSelectedRecord.toolNum
                 };
 
                 datagrid.byKey(key).then(data => {
                     setTimeout(() => {
                         this.assetNumberFindForm.loadComponent().then(component => {
-                            component.showFindForm();
+                            component.showFindForm(this.multiSelectProgramFindForm, gtData);
                         });
                     }, 0);
                 });
@@ -493,11 +501,13 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         let gtData = {
             "gtype":     this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true
+            "readOnly":  true,
+            "screenName":    "gtMasterStandardToolNumberRelation",
+            "mappedToolNum":     this.domain.currentSelectedRecord.toolNum
         };
         setTimeout(() => {
             this.assetNumberFindForm.loadComponent().then(component => {
-                component.showFindForm(this.multiSelectProgramFindForm);
+                component.showFindForm(this.multiSelectProgramFindForm, gtData);
             });
         }, 0);
     }
@@ -598,7 +608,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     updateStdAssetToolNum() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
-            this.gridCanEdit = this.domain.gtMaster.calStandard == "T" &&  !this.tabViewOnly;
+            this.gridCanEdit = !this.tabViewOnly;
             super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
         }
     }
