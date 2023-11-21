@@ -132,7 +132,6 @@ public class CmTypeHist extends DomainBase {
     private String flowOverReleaseNumber;
     private String flowOverPartRevision;
     private String flowOverCommodityCode;
-    private String flowOverRelease;
     private String flowOverSummary;
     private String flowOverEndUsePartModelNumber;
     private String flowOverPartDescription;
@@ -1007,14 +1006,6 @@ public class CmTypeHist extends DomainBase {
 
     public void setFlowOverCommodityCode(String flowOverCommodityCode) {
         this.flowOverCommodityCode = flowOverCommodityCode;
-    }
-
-    public String getFlowOverRelease() {
-        return flowOverRelease;
-    }
-
-    public void setFlowOverRelease(String flowOverRelease) {
-        this.flowOverRelease = flowOverRelease;
     }
 
     public String getFlowOverSummary() {

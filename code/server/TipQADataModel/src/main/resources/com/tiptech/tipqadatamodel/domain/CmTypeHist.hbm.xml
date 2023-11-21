@@ -577,9 +577,6 @@
         <property name="flowOverCommodityCode" type="string">
             <column length="1" name="FLOW_OVER_COMMODITY_CODE" default="'F'" not-null="true"/>
         </property>
-        <property name="flowOverRelease" type="string">
-            <column length="1" name="FLOW_OVER_RELEASE" default="'F'" not-null="true"/>
-        </property>
         <property name="flowOverSummary" type="string">
             <column length="1" name="FLOW_OVER_SUMMARY" default="'F'" not-null="true"/>
         </property>
