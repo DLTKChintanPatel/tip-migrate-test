@@ -136,7 +136,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     recordAssetsClick() {
         this.inspectionCriteriaListData.forEach(critRecord => {
-            let assets = this.allAssetsRecordedData.filter(asset => asset.critCode == critRecord.critCode && asset.critSn === critRecord.critSn && asset.critType === critRecord.critType);
+            let assets = this.allAssetsRecordedData.filter(asset => this.compareCriteria(critRecord, asset));
             critRecord.assetsRecorded = assets.length;
         });
         this.getRecordAssetsGridSettings();
@@ -162,11 +162,11 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetRecordedGridData = [];
         this.selectedCriteriaList.forEach(critRecord => {
             let critAssetRecorded = this.allAssetsRecordedData.filter(row => {
-                return (row.critCode === critRecord.critCode) && (row.critSn === critRecord.critSn) && (row.critType === critRecord.critType);
+                return this.compareCriteria(critRecord, row);
             });
             this.assetRecordedGridData.push(...critAssetRecorded);
             this.assetRecordedGridData.forEach(row => {
-                let critRecord = this.inspectionCriteriaListData.find(crit => crit.critCode == row.critCode && crit.critSn == row.critSn && crit.critType == row.critType);
+                let critRecord = this.inspectionCriteriaListData.find(crit => this.compareCriteria(crit, row));
                 row.critDesc = critRecord ? critRecord.critDesc : "";
             });
         });
@@ -284,7 +284,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         let duplicateFound = false;
         this.selectedCriteriaList.forEach(criteriaRow => {
             let dupExits = this.assetRecordedGridData.some(row => {
-                return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSn) && (row.critType === criteriaRow.critType);
+                return (row.toolNum === toolNum) && this.compareCriteria(row, criteriaRow);
             });
             if (dupExits) {
                 validation.validated = false;
@@ -340,13 +340,14 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 "businessUnit":   this.inspectionBusinessUnit,
                 "reasonModified": 'I',
                 "revision":       1,
+                "numResultSn":    crit.numResultSn
             };
             resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
             this.newAssetRecordedData.push(resultToolUsageDTO);
             this.assetRecordedGridData.push(resultToolUsageDTO);
             this.allAssetsRecordedData.push(resultToolUsageDTO);
             this.inspectionCriteriaListData.forEach(critRecord => {
-                if (crit.critCode == critRecord.critCode && crit.critSn === critRecord.critSn && crit.critType === critRecord.critType && crit.critRev === critRecord.critRev) {
+                if (this.compareCriteria(critRecord, crit) && crit.critRev === critRecord.critRev) {
                     critRecord.assetsRecorded++;
                 }
             });
@@ -403,7 +404,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                     this.deleteToolUsage(assetRow);
                     this.reqToolSatisfied();
                     this.inspectionCriteriaListData.forEach(critRecord => {
-                        if (assetRow.critCode == critRecord.critCode && assetRow.critSn === critRecord.critSn && assetRow.critType === critRecord.critType) {
+                        if (this.compareCriteria(critRecord, assetRow)) {
                             critRecord.assetsRecorded--;
                         }
                     });
@@ -711,5 +712,10 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         }
         showModal('#assetUsageEntry');
         this.recordAssetsClick();
+    }
+
+    compareCriteria(crit, row) : boolean {
+        return crit.critCode == row.critCode && crit.critSn == row.critSn && crit.critType == row.critType
+        &&   row.numResultSn === crit.numResultSn;
     }
 }

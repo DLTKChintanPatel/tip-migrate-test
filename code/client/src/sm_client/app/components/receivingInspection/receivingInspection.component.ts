@@ -1216,7 +1216,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }, 0);
     }
     supplierFindFormGridClickOK(data) {
-        this.previewCriteriaFields.supplier = data.supplierNumber;
+        this.previewCriteriaFields.supplier = data[0].supplierNumber;
+        this.previewCriteriaFields.siteCode = data[0].siteCode;
     }
     validateSupplierAndGetSiteCodes() {
 
@@ -1235,6 +1236,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (this.fromKeyData == true) {
             this.domain.currentSelectedKeyData.manufacturer = data[0].manufacturer;
             this.domain.currentSelectedKeyData.manufacturerDesc = data[0].manufacturerDesc;
+            
         } else {
             this.previewCriteriaFields.manufacturer = data[0].manufacturer;
         }
@@ -1249,7 +1251,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }, 0);
     }
     customerFindFormGridClickOK(data) {
-        this.previewCriteriaFields.customer = data[0].customer;
+        this.previewCriteriaFields.customerNumber = data[0].customer;
     }
 
     openWarehouseFindForm() {
@@ -1261,7 +1263,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }, 0);
     }
     warehouseFindFormGridClickOK(data) {
-        this.previewCriteriaFields.warehouse = data.warehouse;
+        this.previewCriteriaFields.warehouse = data[0].warehouse;
     }
 
     openPartFamilyFindForm() {
@@ -1277,7 +1279,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openKeyDataManufacturerFindForm(index) {
-        let data = this.domain.currentKeyDataResults[index];
+        let data = this.domain.keyDataCurrentData[index];
         this.fromKeyData = true;
         this.domain.currentSelectedKeyData = data;
         this.domain.currentSelectedKeyDataIndex = index;
@@ -1292,6 +1294,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }, 0);
     }
 
+   
     // Purchasing Details
 
     canViewPurchasingDetails() {
