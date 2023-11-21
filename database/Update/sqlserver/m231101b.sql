@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: TIP
        date: 11/01/2023
-   versions: 10.0.0.18
+   versions: 10.18
       issue: TFS-1952508
        desc: Add new columns VALIDATE_ASSIGNED_TO_DUE_DATE_WD, VALIDATE_ASSIGNED_TO_DUE_DATE_WCL
 			 in NC_TYPE amd NC_TYPE_HIST tables.
@@ -19,7 +19,7 @@ DECLARE @res int
 DECLARE @ex int
 select @filename = 'm231101b'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.18';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 

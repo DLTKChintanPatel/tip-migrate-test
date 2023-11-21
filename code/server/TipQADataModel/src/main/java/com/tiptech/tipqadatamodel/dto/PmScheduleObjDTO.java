@@ -28,6 +28,7 @@ public class PmScheduleObjDTO {
     private String location;
     private String businessUnit;
     private String locationCode;
+    private String locationCmnts;
     private String toolNumDesc;
     private String commRefNum;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -74,6 +75,7 @@ public class PmScheduleObjDTO {
         this.workCenter = (String)item[21];
         this.statCodeLoginFullName = (String)item[22];
         this.preventToolsFromReport = (String)item[23];
+        this.locationCmnts = (String)item[24];
     }
 
     public PmScheduleObjDTO(Long count, String gType, String pmType, String stockRoom, String toolNum, String category, String location, String businessUnit, String locationCode, String toolNumDesc, String commRefNum, Date pmDueDate, String maintainedIntOrExt, String gtStatusCode, String statusCodeLogin, String intervalType, Long pmFrequancy, BigDecimal pmIntervalFrequancy, String masterStatus, String pmStatus, String locationDesc, String workCenter, String statCodeLoginFullName, String preventToolsFromReport) {
@@ -174,6 +176,10 @@ public class PmScheduleObjDTO {
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
     }
+
+    public String getLocationCmnts() { return locationCmnts; }
+
+    public void setLocationCmnts(String locationCmnts) { this.locationCmnts = locationCmnts; }
 
     public String getToolNumDesc() {
         return toolNumDesc;

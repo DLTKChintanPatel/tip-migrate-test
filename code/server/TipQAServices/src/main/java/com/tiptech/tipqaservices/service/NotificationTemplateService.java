@@ -1017,12 +1017,7 @@ public class NotificationTemplateService {
                             ncRecord.getNcWhoResp()));
             // convert UTC time to local time for user
             Date dateModified = ncRecord.getDateModified();
-            if (!isNull(userInfo)) {
-                UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
-                if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
-                    dateModified = dateUtils.convertTimeZone(dateModified, "UTC", timeZoneInfo.getTimeZone());
-                }
-            }
+            dateModified = dateUtils.convertTimeZone(dateModified, "UTC", businessUnitDAO.getBuTimeZone(businessUnit));
             text = text.replace(generateKeyForFields("NONCONFORM.DATE_MODIFIED"), getDateString(dateModified));
             text = text.replace(generateKeyForFields("NONCONFORM.BUSINESS_UNIT"), ncRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("NONCONFORM.NC_SUMMARY"), sanitizeString(ncRecord.getNcSummary()));
@@ -5756,8 +5751,8 @@ public class NotificationTemplateService {
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (cmRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default Escalation Template" :
-                        (isTaskAssignee? "Default Task Plan Template" : "Default CM Notification Template");
+                templateDescription = escalation ? "Default CM Escalation Template" :
+                        (isTaskAssignee? "Default CM Task Plan Template" : "Default CM Notification Template");
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, cmRecord.getBusinessUnit());
 

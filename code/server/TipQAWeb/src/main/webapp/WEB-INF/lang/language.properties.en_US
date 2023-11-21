@@ -11747,7 +11747,6 @@ TM_SKILL_LEVEL = Skill Level
 INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE = Inventory item status is set to inactive.
 DEPARTMENT_DETAILS = Department Details
 AFTER_RESPONSIBLE = After Responsible
-
 APQ_MULTI_SELECT=APQ Advanced Product Quality
 CM_MULTI_SELECT=CM Change Management
 FME_MULTI_SELECT=FME Failure Mode & Effects
@@ -11782,3 +11781,9 @@ ASSIGNED_TO_REQUIRED_FOR_TASK_CODE = Please enter a valid Assignee as Assigned T
 DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE = Please enter valid Due Date and Assignee for the Task Code
 NEW_SUPERVISOR=New Supervisor
 REASSIGN_SUPERVISOR_WANING_MESSAGE=You are about to change the Supervisor value for all selected records including any module Escalation records to the new Supervisor value. Do you wish to continue?
+REVISION_OF=Revision %1% of %2%
+PRINT_CURRENTLY_SELECTED_AUDIT=Print currently Selected Audit
+PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY=Print list of all Audits in current query
+PRINT_ALL_AUDITS_IN_CURRENT_QUERY=Print all Audits in current query
+PRINT_SELECTED_AUDITS=Print selected Audits
+AUDIT_MANAGEMENT_REPORT=Audit Management Report
