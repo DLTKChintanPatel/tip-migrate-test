@@ -101,7 +101,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             "gtype": this.clearObject?.gtype || null,
             "stockRoom": this.clearObject?.stockRoom || null,
             "calStandard": this.clearObject?.calStandard || null,
-            "mappedToolNum": this.clearObject?.mappedToolNum || null
+            "currentToolNum": this.clearObject?.currentToolNum || null
         }
         this.toggleBtn = 1;
         this.selectedRows = [];
@@ -463,7 +463,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 this.clearObject.calStandard = undefined;
             } else if (gtData.screenName == "gtMasterStandardToolNumberRelation") {
                 this.clearObject.calStandard = true;
-                this.clearObject.mappedToolNum = gtData.mappedToolNum;
+                this.clearObject.currentToolNum = gtData.currentToolNum;
             } else {
                 this.clearObject.calStandard = gtData.calStandard ? true : false;
             }
@@ -843,7 +843,7 @@ type ClearObjectDataType = {
     stockRoom?: any;
     stockRoomList?: any[];
     calStandard?: string | boolean;
-    mappedToolNum: any;
+    currentToolNum?: string;
 }
 
 type FindFormLoadedType = {

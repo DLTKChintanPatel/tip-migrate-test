@@ -332,7 +332,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             }
             if (data[i].stdToolNum || data[i].toolNum) {
                 if (data[i].stdToolNum == params.toolNum) {
-                    this.warningMessage = this.vari[0].EQUAl_STANDARD_TOOL_NUM_WARN;
+                    this.warningMessage = this.vari[0].SAME_STANDARD_TOOL_NUM_WARN;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     continue;
                 }
@@ -482,7 +482,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     "stockRoom": this.userData.gtData.stockRoom,
                     "readOnly":  true,
                     "screenName":    "gtMasterStandardToolNumberRelation",
-                    "mappedToolNum":     this.domain.currentSelectedRecord.toolNum
+                    "currentToolNum":     this.domain.currentSelectedRecord.toolNum
                 };
 
                 datagrid.byKey(key).then(data => {
@@ -503,7 +503,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             "stockRoom": this.userData.gtData.stockRoom,
             "readOnly":  true,
             "screenName":    "gtMasterStandardToolNumberRelation",
-            "mappedToolNum":     this.domain.currentSelectedRecord.toolNum
+            "currentToolNum":     this.domain.currentSelectedRecord.toolNum
         };
         setTimeout(() => {
             this.assetNumberFindForm.loadComponent().then(component => {
