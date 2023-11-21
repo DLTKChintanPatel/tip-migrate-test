@@ -25,6 +25,16 @@ public class FindFormAssetNumberRequestDTO extends BaseRequestDTO {
 
     private String locationCode;
 
+    private String mappedToolNum;
+
+    public String getMappedToolNum() {
+        return mappedToolNum;
+    }
+
+    public void setMappedToolNum(String mappedToolNum) {
+        this.mappedToolNum = mappedToolNum;
+    }
+
     public FindFormAssetNumberRequestDTO() {
     }
 

@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1113,7 +1114,11 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMaster> response= new ArrayList<>();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        if (!isNullorEmpty(req.getToolNum())) {
+
+        if (!isNullorEmpty(req.getMappedToolNum())) {
+            conditions.add(new QueryCondition(ConditionType.NE, "toolNum", req.getMappedToolNum()));
+        }
+        else if (!isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
             } else {
