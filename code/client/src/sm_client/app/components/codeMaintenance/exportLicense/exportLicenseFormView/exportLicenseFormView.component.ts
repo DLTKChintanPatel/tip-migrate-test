@@ -10,7 +10,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -453,6 +453,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentHtmlEditorComponent, editorConfig);
     }
@@ -460,6 +461,11 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     setAuditEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.auditCommentHtmlEditorComponent, editorConfig);
     }
 

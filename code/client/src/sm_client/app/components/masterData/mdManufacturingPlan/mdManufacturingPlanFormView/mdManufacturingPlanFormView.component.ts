@@ -14,7 +14,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/co
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import lodash from "lodash";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -653,6 +653,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                         self.updatememoText('#sfHeaderText');
                     }
                 });
+                removeFontOnPasteFromHtml(quillInstane);
             }
         };
         setHtmlConfigToComponent(this.sfHeaderEditor, editorConfig);
@@ -670,6 +671,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                     self.updatememoText('#changeComments');
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.changeCommentsEditor, editorConfig);
     }
@@ -686,6 +688,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                     self.updatememoText('#planComments');
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.planCommentsEditor, editorConfig);
     }

@@ -35,7 +35,6 @@ import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attac
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 
     workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService;
-    summerNoteFonts: string[];
     customElementData: any;
     domain: WorkInstructionDomain;
     recordAssetGroupsGridContainer: string;
@@ -184,7 +183,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //this.initializeCustomVariable();
         var self = this;
 
-        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ];
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_LIST_CHANGED', () => {
             this.loadSpecificInstructionData();
@@ -294,12 +292,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getSummerNoteConfig() {
         let self = this;
         let config = {
-            'fontNames': [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ],
             'toolbar':   [
                 [ 'headline', [ 'style' ] ],
                 [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
-
-                [ 'fontface', [ 'fontname' ] ],
                 [ 'textsize', [ 'fontsize' ] ],
                 [ 'color', [ 'color' ] ],
                 [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
@@ -351,8 +346,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     replaceFont(font) {
         font = font ? font.replace("\"", "").replace("'", "") : null;
-        if (font && !this.summerNoteFonts.includes(font)) {
-            return "Open Sans";
+        if (font) {
+            return "Unifont";
         }
         return font;
     }

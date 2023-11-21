@@ -12,7 +12,7 @@ import { SaveNotificationTemplateDTO } from 'src/sm_client/app/common/dataservic
 import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
@@ -262,6 +262,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                     this.valueChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         editorConfig.onFocusIn = (e) => {
             this.currentFocusElement = ELEMENT_TYPE.EDITOR;

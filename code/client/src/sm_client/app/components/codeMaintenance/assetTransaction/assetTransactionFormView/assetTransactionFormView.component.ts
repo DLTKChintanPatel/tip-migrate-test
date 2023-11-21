@@ -14,7 +14,7 @@ import { AssetTransactionComponent } from '../assetTransaction.component';
 import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
 import { CustomerFindFormComponent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { setHtmlConfigToComponent, getDefaultHtmlEditorConfig} from '../../../../utils/dxUtils/dxHtmlUtils';
+import { setHtmlConfigToComponent, getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml} from '../../../../utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -260,6 +260,11 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     setEditorConfigForComments(component: DxHtmlEditorComponent): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(component, editorConfig);
     }
 

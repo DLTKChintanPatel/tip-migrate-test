@@ -25,7 +25,7 @@ import { Observable } from 'rxjs';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
@@ -910,6 +910,12 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             "readOnly": 'true',
             "disabled": 'false'
         };
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.checkOutTransactionMemoContainerComponent, editorConfig);
     }
 
@@ -920,6 +926,12 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             "value":    'commentsInMemoText',
             "readOnly": 'false',
             "disabled": 'false'
+        };
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.checkInTransactionMemoContainerComponent, editorConfig);
     }

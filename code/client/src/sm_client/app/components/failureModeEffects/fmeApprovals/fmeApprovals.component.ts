@@ -16,7 +16,7 @@ import { FailureModeEffectsService } from '../failureModeEffects.service';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { FmeAppr } from 'src/sm_client/app/common/dataservice/domain/fmeAppr.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { FmeTypeHist } from 'src/sm_client/app/common/dataservice/domain/fmeTypeHist.model';
 import { FmePwadmin } from 'src/sm_client/app/common/dataservice/domain/fmePwadmin.model';
 import { FmeApprovalsListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeApprovalsListSaveRequestDTO.model';
@@ -115,6 +115,11 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     setEditorConfigForComments(component: DxHtmlEditorComponent) {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(component, editorConfig);
     }
 

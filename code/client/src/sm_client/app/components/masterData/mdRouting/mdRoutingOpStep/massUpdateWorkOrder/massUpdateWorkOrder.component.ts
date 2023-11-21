@@ -7,7 +7,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { SFEInstructionDataResponseDTO } from "../../../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "../../../../../utils/htmlComponentUtils";
 import { Enums } from "../../../../common/enums-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../../common/enums-angular";
@@ -81,12 +81,22 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     setSpecificInstructionMassUpdateWorkOrderConfig(){
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.specificInstructionMassUpdateWorkOrderContainer, editorConfig);
     }
     
     setNotesMassUpdateWorkOrderConfig(){
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.notesMassUpdateWorkOrderContainer, editorConfig);
     }
 
