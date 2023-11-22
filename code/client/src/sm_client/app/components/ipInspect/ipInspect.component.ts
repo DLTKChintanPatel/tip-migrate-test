@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import Query from "devextreme/data/query"
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -57,6 +56,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from '../../utils/stringUtils';
+import { NonconformanceListDTO } from '../../common/dataservice/dto/nonconformanceListDTO.model';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -2671,29 +2671,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    navigateToLinkedDocument(rowIndex) {
-        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+    navigateToLinkedDocument(row: NonconformanceListDTO) {
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
             hideModal(this.historyModal.nativeElement);
             setTimeout(() => {
                 this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);
-        }
-    }
-
-    getFilteredCaLinkedDocumentData() {
-        let dataGrid = this.ncHistoryListGrid.getGridInstance();
-        if (dataGrid) {
-            let filterExpr = dataGrid.getCombinedFilter();
-            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
-            let query = Query(this.ncGridData);
-            if (filterExpr) {
-                query = query.filter(filterExpr);
-            }
-            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
-        } else {
-            return [];
         }
     }
 }
