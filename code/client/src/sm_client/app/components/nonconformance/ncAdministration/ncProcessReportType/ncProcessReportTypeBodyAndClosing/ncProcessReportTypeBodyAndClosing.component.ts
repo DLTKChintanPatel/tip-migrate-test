@@ -8,7 +8,7 @@ import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipZoomMemoFormComponent,
@@ -83,6 +83,7 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
                     this.closeTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.closeHtmlEditorComponent, editorConfig);
     }
@@ -98,6 +99,7 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
                     this.pageFooterTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.footerHtmlEditorComponent, editorConfig);
     }

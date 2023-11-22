@@ -16,7 +16,7 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import Query from "devextreme/data/query";
@@ -378,6 +378,11 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTypeTaskPlanCommentsEditor, editorConfig);
     }
 

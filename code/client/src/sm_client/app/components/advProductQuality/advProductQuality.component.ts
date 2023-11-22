@@ -16,7 +16,7 @@ import { AdvProductQualityCommonController } from "./advProductQualityCommon.con
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ApqSubscriptionComponent } from "./apq-subscription/apq-subscription.component";
@@ -722,6 +722,12 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
         editorConfig.readOnly = false;
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
         return editorConfig;
     }

@@ -9,7 +9,7 @@ import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CheckOutTransactionDomain } from "../checkOutTransaction.domain";
 import { CheckOutTransactionService } from "../checkOutTransaction.service";
 import { CheckOutTransactionCommonController } from "../checkOutTransactionCommon.controller";
@@ -117,6 +117,11 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         editorConfig.height = 200;
         editorConfig.bindingOptions = {
             "disabled": false
+        };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);
     }

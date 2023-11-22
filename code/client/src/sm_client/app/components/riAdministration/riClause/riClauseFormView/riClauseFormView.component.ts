@@ -16,7 +16,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 import {GenericCodeMaintenanceFormViewComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import { Enums } from "../../../common/enums-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 
@@ -102,6 +102,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.clauseHtmlEditorComponent, editorConfig);
     }

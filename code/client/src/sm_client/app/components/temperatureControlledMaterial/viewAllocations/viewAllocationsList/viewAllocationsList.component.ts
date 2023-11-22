@@ -32,7 +32,7 @@ import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicCo
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { WOMaterialInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wOMaterialInfoRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
@@ -529,6 +529,11 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     setCommentsEditorConfig(): void  {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.massCommentsEditorComponent, editorConfig);
         setHtmlConfigToComponent(this.changeCommentsContainerComponent, editorConfig);
     }

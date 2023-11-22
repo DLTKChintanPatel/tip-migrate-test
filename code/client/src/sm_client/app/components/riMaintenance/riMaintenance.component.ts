@@ -21,7 +21,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller'
 import { firstValueFrom } from '../../utils/observableUtils';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 @Component({
 	selector: 'ri-maintenance',
@@ -393,6 +393,11 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     } 
     
