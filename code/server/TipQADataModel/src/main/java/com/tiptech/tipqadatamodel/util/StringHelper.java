@@ -405,7 +405,8 @@ public final class StringHelper {
                 .replace("</p>","")
                 .replaceAll("<p .*?>","<br>")
                 .replaceAll("Open Sans","Sans Serif")
-                .replaceAll(" &quot;Segoe UI&quot;,","");
+                .replaceAll(" &quot;Segoe UI&quot;,","")
+                .replaceAll("font-family", "data-font-family"); // convert all font-family attribute to data attribute. Now jasper will apply default font.
     }
 
     public static String filterMemoTextForPdf(String memoHtml) {
