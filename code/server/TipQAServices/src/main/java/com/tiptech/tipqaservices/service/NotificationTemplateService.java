@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -32,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -205,6 +207,8 @@ public class NotificationTemplateService {
     @Autowired
     private  NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
 
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
@@ -442,7 +446,13 @@ public class NotificationTemplateService {
             toId = ncRecord.getNcWhoResp();
         }
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null);
+            List<String> buList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("NC", toId, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
+            } else {
+                response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -831,6 +841,16 @@ public class NotificationTemplateService {
             populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp, taskCodeList);
             //notificationTemplate.setSubject(populateFieldsForNC(notificationTemplate.getSubject(), ncRecord, true, comments, emailOptions, ncRecord.getNcWhoResp()));
 
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("NC", primaryLogins, true, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("NC", ccLogins, false, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), rtype, notificationTemplate, emailByLogin);
+
+
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
             if (primlog.length() > 200) {
@@ -882,6 +902,15 @@ public class NotificationTemplateService {
         logger.debug(nameByLogin);
         if (!primaryLogins.isEmpty()) {
             populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("CH", primaryLogins, true, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("CH", ccLogins, false, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), rtype, notificationTemplate, emailByLogin);
 
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -988,12 +1017,7 @@ public class NotificationTemplateService {
                             ncRecord.getNcWhoResp()));
             // convert UTC time to local time for user
             Date dateModified = ncRecord.getDateModified();
-            if (!isNull(userInfo)) {
-                UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
-                if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
-                    dateModified = dateUtils.convertTimeZone(dateModified, "UTC", timeZoneInfo.getTimeZone());
-                }
-            }
+            dateModified = dateUtils.convertTimeZone(dateModified, "UTC", businessUnitDAO.getBuTimeZone(businessUnit));
             text = text.replace(generateKeyForFields("NONCONFORM.DATE_MODIFIED"), getDateString(dateModified));
             text = text.replace(generateKeyForFields("NONCONFORM.BUSINESS_UNIT"), ncRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("NONCONFORM.NC_SUMMARY"), sanitizeString(ncRecord.getNcSummary()));
@@ -1264,6 +1288,15 @@ public class NotificationTemplateService {
             if (!primaryLogins.isEmpty()) {
                 populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
+                //removing inactive logins from primary logins
+                processInactiveLoginsForShowingLog("DM", primaryLogins, true, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
+                if (primaryLogins.isEmpty()) {
+                    return true;
+                }
+
+                //removing inactive logins from cc logins
+                processInactiveLoginsForShowingLog("DM", ccLogins, false, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), rtype, notificationTemplate, emailByLogin);
+
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
                 if (primlog.length() > 200) {
@@ -1526,6 +1559,16 @@ public class NotificationTemplateService {
         if (!primaryLogins.isEmpty()) {
             String sep = System.lineSeparator();
             populateTemplateFieldsForTm(notificationTemplate, templateFieldsDTO, emailOptions);
+
+            //removing inactive logins from primary logins
+            processInactivePersonnelForShowingLog("TM", primaryLogins, true, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactivePersonnelForShowingLog("TM", ccLogins, false, escalation, templateFieldsDTO.getBusinessUnit(), templateFieldsDTO.getPersonnelId(), rtype, notificationTemplate, emailByLogin);
+
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
             if (primlog.length() > 200) {
                 primlog = primlog.substring(0, 197) + "...";
@@ -1598,6 +1641,15 @@ public class NotificationTemplateService {
             //Format assigned to ends
 
             populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp, caTaskPlan);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("CA", primaryLogins, true, escalation, caRecord.getBusinessUnit(), caRecord.getCaWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("CA", ccLogins, false, escalation, caRecord.getBusinessUnit(), caRecord.getCaWhoResp(), rtype, notificationTemplate, emailByLogin);
 
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -2179,8 +2231,14 @@ public class NotificationTemplateService {
         }
 
         if (!isNullorEmpty(toId) && !userLogin.equals(toId)) {
-            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
-                    ncTaskPlanAssignTo, false, false, false, null);
+            List<String> buList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("NC", toId, escalation, ncRecord.getBusinessUnit(), ncRecord.getNcWhoResp(), "G");
+            } else {
+                response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
+                        ncTaskPlanAssignTo, false, false, false, null);
+            }
             if(toId != null && !TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
@@ -2212,7 +2270,13 @@ public class NotificationTemplateService {
             toId = isTaskNotification ? taskAssignee : caRecord.getCaWhoResp();
         }
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, caTaskPlan, false, false);
+            List<String> buList = businessUnitService.getBusinessUnitList(caRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("CA", toId, escalation, caRecord.getBusinessUnit(), caRecord.getCaWhoResp(), "G");
+            } else {
+                response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, caTaskPlan, false, false);
+            }
         } else {
             emailResponse.setSupervisorNotFound(
                     true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation
@@ -2296,7 +2360,13 @@ public class NotificationTemplateService {
             if(!TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
-            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false, isProcessing);
+            List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("CH", toId, escalation, chRecord.getBusinessUnit(), chRecord.getChWhoResp(), "G");
+            } else {
+                response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false, isProcessing);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -2523,7 +2593,13 @@ public class NotificationTemplateService {
                 if(!TipUtils.isApprovalGroup(toId)) {
                     acIds = businessUnitDAO.getAcIds(toId);
                 }
-                response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "", false);
+                List<String> buList = businessUnitService.getBusinessUnitList(dmRecord.getBusinessUnit());
+                if(isInActiveApprovalGroups(toId, buList)) {
+                    response = false;
+                    showErrorLogForInactiveApprovalGroups("DM", toId, escalation, dmRecord.getBusinessUnit(), dmRecord.getWhoResp(), "G");
+                } else {
+                    response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "", false);
+                }
             } else {
                 emailResponse.setSupervisorNotFound(true);
                 emailResponse.setSentSuccess(true);
@@ -2856,7 +2932,13 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
+            List<String> buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("AM", toId, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), "G");
+            } else {
+                response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -3004,6 +3086,16 @@ public class NotificationTemplateService {
                 // String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
                 populateTemplateFieldsForAM(notificationTemplate, amRecord, comments, emailOptions);
 
+                //removing inactive logins from primary logins
+                processInactiveLoginsForShowingLog("AM", primaryLogins, true, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), rtype, notificationTemplate, emailByLogin);
+                if (primaryLogins.isEmpty()) {
+                    return true;
+                }
+
+                //removing inactive logins from cc logins
+                processInactiveLoginsForShowingLog("AM", ccLogins, false, escalation, amRecord.getBusinessUnit(), amRecord.getAssignedTo(), rtype, notificationTemplate, emailByLogin);
+
+
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
                 if (primlog.length() > 200) {
@@ -3121,8 +3213,14 @@ public class NotificationTemplateService {
             toId = record.getStatusCodeLogin();
         }
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
-                    ccLoginIdList);
+            List<String> buList = businessUnitService.getBusinessUnitList(record.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                response = false;
+                showErrorLogForInactiveApprovalGroups("GT", toId, escalation, record.getBusinessUnit(), record.getWhoModified(), "G");
+            } else {
+                response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
+                        ccLoginIdList);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -3278,6 +3376,16 @@ public class NotificationTemplateService {
 
 //                String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
                 populateTemplateFieldsForGT(notificationTemplate, record, pmRecord, emailOptions, customerNumber);
+
+                //removing inactive logins from primary logins
+                processInactiveLoginsForShowingLog("GT", primaryLogins, true, escalation, record.getBusinessUnit(), record.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+                if (primaryLogins.isEmpty()) {
+                    return true;
+                }
+
+                //removing inactive logins from cc logins
+                processInactiveLoginsForShowingLog("GT", ccLogins, false, escalation, record.getBusinessUnit(), record.getWhoModified(), rtype, notificationTemplate, emailByLogin);
+
 
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -3718,9 +3826,13 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
-                    toId, null, true,
-                    isTaskAssignee, taskPlanRecord, false).getLeft();
+            List<String> buList = businessUnitService.getBusinessUnitList(apqRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                isEmailSent = false;
+                showErrorLogForInactiveApprovalGroups("APQ", toId, true, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), "G");
+            } else {
+                isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments, toId, null, true, isTaskAssignee, taskPlanRecord, false).getLeft();
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
@@ -3940,6 +4052,16 @@ public class NotificationTemplateService {
 
             populateTemplateFieldsForApq(notificationTemplate, apqRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
 
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("APQ", primaryLogins, true, escalation, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("APQ", ccLogins, false, escalation, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), rtype, notificationTemplate, emailByLogin);
+
+
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
                     "Adv. Product Quality", apqRecord.getApqWhoResp(), rtype, apqRecord.getApqnumber(),
@@ -4140,6 +4262,15 @@ public class NotificationTemplateService {
 
             populateTemplateFieldsForCm(notificationTemplate, cmRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
 
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("CM", primaryLogins, true, escalation, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("CM", ccLogins, false, escalation, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), rtype, notificationTemplate, emailByLogin);
+
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
                     "Change Management", cmRecord.getCmWhoResp(), rtype, cmRecord.getCmnumber(),
@@ -4171,9 +4302,15 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            isEmailSent = writeEmailRecordForFme(session, fmeRecord, templateDescription, comments,
-                    toId, null, true,
-                    isTaskAssignee, taskPlanRecord, false).getLeft();
+            List<String> buList = businessUnitService.getBusinessUnitList(fmeRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                isEmailSent = false;
+                showErrorLogForInactiveApprovalGroups("FME", toId, true, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), "G");
+            } else {
+                isEmailSent = writeEmailRecordForFme(session, fmeRecord, templateDescription, comments,
+                        toId, null, true,
+                        isTaskAssignee, taskPlanRecord, false).getLeft();
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
@@ -4210,9 +4347,15 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            isEmailSent = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
-                    toId, null, true,
-                    isTaskAssignee, taskPlanRecord, false).getLeft();
+            List<String> buList = businessUnitService.getBusinessUnitList(rskRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                isEmailSent = false;
+                showErrorLogForInactiveApprovalGroups("RSK", toId, true, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), "G");
+            } else {
+                isEmailSent = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
+                        toId, null, true,
+                        isTaskAssignee, taskPlanRecord, false).getLeft();
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
@@ -4841,6 +4984,15 @@ public class NotificationTemplateService {
 
             populateTemplateFieldsForFme(notificationTemplate, fmeRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
 
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("FME", primaryLogins, true, escalation, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("FME", ccLogins, false, escalation, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), rtype, notificationTemplate, emailByLogin);
+
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
                     "Failure Mode & Effects", fmeRecord.getFmeWhoResp(), rtype, fmeRecord.getFmenumber(),
@@ -4868,6 +5020,15 @@ public class NotificationTemplateService {
             //Format assigned to ends
 
             populateTemplateFieldsForRsk(notificationTemplate, rskRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
+
+            //removing inactive logins from primary logins
+            processInactiveLoginsForShowingLog("RSK", primaryLogins, true, escalation, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), rtype, notificationTemplate, emailByLogin);
+            if (primaryLogins.isEmpty()) {
+                return true;
+            }
+
+            //removing inactive logins from cc logins
+            processInactiveLoginsForShowingLog("RSK", ccLogins, false, escalation, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), rtype, notificationTemplate, emailByLogin);
 
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
@@ -5590,8 +5751,8 @@ public class NotificationTemplateService {
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (cmRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default Escalation Template" :
-                        (isTaskAssignee? "Default Task Plan Template" : "Default CM Notification Template");
+                templateDescription = escalation ? "Default CM Escalation Template" :
+                        (isTaskAssignee? "Default CM Task Plan Template" : "Default CM Notification Template");
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, cmRecord.getBusinessUnit());
 
@@ -5691,9 +5852,15 @@ public class NotificationTemplateService {
 
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
-            isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
-                    toId, null, true,
-                    isTaskAssignee, taskPlanRecord, false).getLeft();
+            List<String> buList = businessUnitService.getBusinessUnitList(cmRecord.getBusinessUnit());
+            if(isInActiveApprovalGroups(toId, buList)) {
+                isEmailSent = false;
+                showErrorLogForInactiveApprovalGroups("CM", toId, true, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), "G");
+            } else {
+                isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
+                        toId, null, true,
+                        isTaskAssignee, taskPlanRecord, false).getLeft();
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
@@ -5892,5 +6059,145 @@ public class NotificationTemplateService {
                 EnumTypes.MODULE_NAME.SFE.toString(),
                 recordType, recordNumber, false, session
         );
+    }
+
+    private boolean isInActiveApprovalGroups(String toId, List<String> buList){
+        if(TipUtils.isApprovalGroup(toId)) {
+            GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(buList, toId); // this method searches approval groups of Rstatus A
+            // if the approval group we are searching for is inactive, the query will return null
+            return gApprGroups == null;
+        }
+        return false;
+    }
+
+    private void processInactiveLoginsForShowingLog(String moduleName, Set<String> logins, Boolean isForPrimaryLogins, Boolean escalation, String businessUnit, String recipient,
+                                                    String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
+        Set<AcIds> inactiveAcIds = new HashSet<>();
+        removeInactiveLogins(logins, inactiveAcIds);
+        showErrorLogForInactiveLogins(moduleName, inactiveAcIds, isForPrimaryLogins, escalation, businessUnit, recipient, rtype, template, emailByLogin);
+    }
+
+    private void removeInactiveLogins(Set<String> logins, Set<AcIds> inactiveAcIds) {
+        Set<String> inactiveLogins = new HashSet<>();
+        for (String login : logins) {
+            AcIds acIds = businessUnitDAO.getAcIds(login);
+            if (acIds != null && isLoginIdInactive(acIds)) {
+                inactiveAcIds.add(acIds);
+                inactiveLogins.add(login);
+            }
+        }
+        logins.removeAll(inactiveLogins);
+    }
+
+    private boolean isLoginIdInactive(AcIds acIds) {
+        return "I".equals(acIds.getRStatus());
+    }
+
+    private void showErrorLogForInactiveLogins(String moduleName, Set<AcIds> inactiveAcIds, boolean isForPrimaryLogins, boolean escalation, String businessUnit,
+                                               String recipient, String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
+        for (AcIds acIds : inactiveAcIds) {
+            if(acIds != null) {
+                String messageText = isForPrimaryLogins ? getErrorMessageTextForInactivePrimaryLogins(acIds) : getErrorMessageForInactiveCcLogins(acIds);
+                String email = emailByLogin.get(acIds.getLoginid());
+                String primaryLogin = isForPrimaryLogins ? acIds.getLoginid() : "";
+                String ccLogin = !isForPrimaryLogins ? acIds.getLoginid() : "";
+                String email1 = isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
+                String cc1 = !isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
+                generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit, recipient, rtype, template, primaryLogin, ccLogin, email1, cc1);
+            }
+        }
+    }
+
+    private void showErrorLogForInactiveApprovalGroups(String moduleName, String approvalGroup, boolean escalation, String businessUnit, String recipient, String rtype) {
+        String messageText = getErrorMessageForInactiveApprovalGroup(approvalGroup);
+        generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit, recipient, rtype, null, "", "", "", "");
+    }
+
+    private String getErrorMessageTextForInactivePrimaryLogins(AcIds acIds) {
+        String loginId = acIds.getLoginid() + " ";
+        String firstName = isNullorEmpty(acIds.getFirstname()) ? "" : acIds.getFirstname() + " ";
+        String lastName = isNullorEmpty(acIds.getLastname()) ? "" : acIds.getLastname() + " ";
+        return "Primary Email Recipient " + loginId + firstName + lastName + "is an inactive Login ID. Email not sent.";
+    }
+
+    private String getErrorMessageForInactiveCcLogins(AcIds acIds) {
+        String loginId = acIds.getLoginid() + " ";
+        String firstName = isNullorEmpty(acIds.getFirstname()) ? "" : acIds.getFirstname() + " ";
+        String lastName = isNullorEmpty(acIds.getLastname()) ? "" : acIds.getLastname() + " ";
+        return "CC... Email Recipient " + loginId + firstName + lastName + "is an inactive Login ID and not included in the Email.";
+    }
+
+    private String getErrorMessageForInactiveApprovalGroup(String approvalGroup) {
+        return "Primary Email Recipient "+ approvalGroup + " is an inactive Approval Group. Email not sent.";
+    }
+
+    private void processInactivePersonnelForShowingLog(String moduleName, Set<String> personnel, Boolean isForPrimaryLogins, Boolean escalation, String businessUnit, String recipient,
+                                                       String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
+        Set<TmPersonnel> inactiveTmPersonnel = new HashSet<>();
+        removeInactivePersonnel(personnel, inactiveTmPersonnel);
+        showErrorLogForInactivePersonnel(moduleName, inactiveTmPersonnel, isForPrimaryLogins, escalation, businessUnit, recipient, rtype, template, emailByLogin);
+    }
+
+    private void removeInactivePersonnel(Set<String> personnelIds, Set<TmPersonnel> inactiveTmPersonnel) {
+        Set<String> inactivePersonnelIds = new HashSet<>();
+        for (String personnelId : personnelIds) {
+            List<TmPersonnel> tmPersonnel = trainingManagementDAO.getTmPersonnelByPersonnelId(personnelId);
+            if (tmPersonnel != null && "I".equals(tmPersonnel.get(0).getRStatus())) {
+                inactiveTmPersonnel.add(tmPersonnel.get(0));
+                inactivePersonnelIds.add(personnelId);
+            }
+        }
+        personnelIds.removeAll(inactivePersonnelIds);
+    }
+
+    private void showErrorLogForInactivePersonnel(String moduleName, Set<TmPersonnel> inactiveTmPersonnel, boolean isForPrimaryLogins, boolean escalation, String businessUnit,
+                                                  String recipient, String rtype, GNotificationTemplate template, Map<String, String> emailByLogin) {
+        for (TmPersonnel tmPersonnel: inactiveTmPersonnel) {
+            if(tmPersonnel != null) {
+                String messageText = getErrorMessageTextForInactivePersonnel(tmPersonnel, isForPrimaryLogins);
+                String email = emailByLogin.get(tmPersonnel.getPersonnelId());
+                String primaryLogin = isForPrimaryLogins ? tmPersonnel.getPersonnelId() : "";
+                String ccLogin = !isForPrimaryLogins ? tmPersonnel.getPersonnelId() : "";
+                String email1 = isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
+                String cc1 = !isForPrimaryLogins && !isNullorEmpty(email) ? email : "";
+                generateEventViewerRecordForInactiveUsers(moduleName, messageText, escalation, "E", businessUnit, recipient, rtype, template, primaryLogin, ccLogin, email1, cc1);
+            }
+        }
+    }
+
+    private String getErrorMessageTextForInactivePersonnel(TmPersonnel tmPersonnel, boolean isForPrimaryLogins) {
+        String personnelId = tmPersonnel.getPersonnelId() + " ";
+        String firstName = isNullorEmpty(tmPersonnel.getFirstname()) ? "" : tmPersonnel.getFirstname() + " ";
+        String lastName = isNullorEmpty(tmPersonnel.getLastname()) ? "" : tmPersonnel.getLastname() + " ";
+        if(isForPrimaryLogins){
+            return "Primary Email Recipient " + personnelId + firstName + lastName + "is an inactive Personnel. Email not sent.";
+        } // else
+        return "CC... Email Recipient " + personnelId + firstName + lastName + "is an inactive Personnel and not included in the Email.";
+    }
+
+    private void generateEventViewerRecordForInactiveUsers(String moduleName, String messageText, boolean escalation, String recordStatus, String businessUnit,
+                                                           String recipient, String rtype, GNotificationTemplate template, String primaryLogins, String ccLogins,
+                                                           String email1, String cc1) {
+        Date today = dateUtils.getCurrentUTCDate();
+        GEmailMsgWeb emailMsg = new GEmailMsgWeb();
+        String messageType = escalation ? "ESC" + moduleName : moduleName;
+        emailMsg.setMessageType(messageType);
+        emailMsg.setMessageText(messageText);
+        emailMsg.setrStatus(recordStatus);
+        emailMsg.setEnteredDate(today);
+        emailMsg.setBusinessUnit(businessUnit);
+        emailMsg.setRecipientCode(recipient);
+        emailMsg.setRecipientType(rtype);
+        emailMsg.setMessageMtsn(0);
+        emailMsg.setPrimaryLogins(primaryLogins);
+        emailMsg.setRecipntEmailAddr(email1);
+        emailMsg.setCcLogins(ccLogins);
+        emailMsg.setCcEmailAddr(cc1);
+        if(template != null) {
+            emailMsg.setContent(template.getContentText());
+            emailMsg.setSubject(template.getSubject());
+            emailMsg.setFromEmail(template.getFromEmail());
+        }
+        emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
     }
 }
