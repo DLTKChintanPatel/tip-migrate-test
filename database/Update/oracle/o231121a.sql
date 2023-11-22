@@ -1,7 +1,7 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
-    mods by: Riley
+    mods by: Enosis
        date: 11/21/2023
    versions: 10.18
       issue: 1929559
