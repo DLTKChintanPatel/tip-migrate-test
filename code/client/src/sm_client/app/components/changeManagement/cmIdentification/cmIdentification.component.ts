@@ -42,7 +42,7 @@ interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
 }
-type CmTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
+type CmTypeFieldConfigs = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; canFlowOverField: string; }
 
 @Component({
     templateUrl: './cmIdentification.html',
@@ -279,22 +279,23 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     /** Disable and enable field based on CM type */
     enableDisableField(): void {
         if (!objectIsEmpty(this.domain.getCmType())) {
-            let uiElementsToEnableDisableFields = this.getUiElementsToCmTypeValidationFields();
-            let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
+            let uiElementsFieldConfigs = this.getUiElementsToCmTypeFields();
+            let uiElementsKey = Object.keys(uiElementsFieldConfigs);
             uiElementsKey.forEach(elementId => {
-                let lockAndValidationField = uiElementsToEnableDisableFields[elementId];
-                let lockFieldValue = this.domain.getCmType()[lockAndValidationField.lockField];
-                let validateFieldValue = this.domain.getCmType()[lockAndValidationField.validationField] ?
-                    this.domain.getCmType()[lockAndValidationField.validationField] : "O";
-                let requiredFieldValue = this.domain.getCmType()[lockAndValidationField.requiredField];
-                let forceRequiredValue = this.domain.getCmType()[lockAndValidationField.forceRequiredField];
+                let fieldConfig = uiElementsFieldConfigs[elementId];
+                let lockFieldValue = this.domain.getCmType()[fieldConfig.lockField];
+                let validateFieldValue = this.domain.getCmType()[fieldConfig.validationField] ?
+                    this.domain.getCmType()[fieldConfig.validationField] : "O";
+                let requiredFieldValue = this.domain.getCmType()[fieldConfig.requiredField];
+                let forceRequiredValue = this.domain.getCmType()[fieldConfig.forceRequiredField];
+                let flowOverValue = this.domain.getCmType()[fieldConfig.canFlowOverField];
 
-                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue);
+                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue, flowOverValue);
             });
         }
     }
 
-    setElementState(element: TipQaUiElementId, readOnlyValue, validateValue: string, isRequired, forceRequired): void {
+    setElementState(element: TipQaUiElementId, readOnlyValue, validateValue: string, isRequired: string, forceRequired: string, flowOver: string): void {
         let uiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
@@ -304,6 +305,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+        uiElement.canFlowOver = this.isTrueValue(flowOver);
     }
 
     setElementReadOnlyBasedOnOtherFactors(uiElement): void {
@@ -344,18 +346,21 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.updateCustomElementsValidations();
             this.cmTypeDomain.recordEdited = true;
             this.cmTypeDomain.saveDataDisable = false;
-            let uiElementsToCmTypeValidationFields = this.getUiElementsToCmTypeValidationFields();
-            let uiElementsForValidation = Object.keys(uiElementsToCmTypeValidationFields);
-            uiElementsForValidation.forEach(elementId => {
-                let validationFields = uiElementsToCmTypeValidationFields[elementId];
-                if (validationFields.lockField) {
-                    this.domain.getCmType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
+            let uiElementsToCmTypeFields = this.getUiElementsToCmTypeFields();
+            let uiElements = Object.keys(uiElementsToCmTypeFields);
+            uiElements.forEach(elementId => {
+                let fields = uiElementsToCmTypeFields[elementId];
+                if (fields.lockField) {
+                    this.domain.getCmType()[fields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
-                if (validationFields.validationField) {
-                    this.domain.getCmType()[validationFields.validationField] = this.lookUpUIElementById.get(elementId).validationType;
+                if (fields.validationField) {
+                    this.domain.getCmType()[fields.validationField] = this.lookUpUIElementById.get(elementId).validationType;
                 }
-                if (validationFields.forceRequiredField) {
-                    this.domain.getCmType()[validationFields.forceRequiredField] = this.lookUpUIElementById.get(elementId).forceRequired ? "T" : "F";
+                if (fields.forceRequiredField) {
+                    this.domain.getCmType()[fields.forceRequiredField] = this.lookUpUIElementById.get(elementId).forceRequired ? "T" : "F";
+                }
+                if(fields.canFlowOverField) {
+                    this.domain.getCmType()[fields.canFlowOverField] = this.lookUpUIElementById.get(elementId).canFlowOver ? "T" : "F";
                 }
             });
             this.setIsRequiredBasedOnPoNumber(this);
@@ -986,24 +991,36 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    makeCmTypeValidationFieldsObject(lockField: string, validationField: string, requiredField: string, forceRequiredField: string): CmTypeValidationField {
-        return { lockField, validationField, requiredField, forceRequiredField };
+    makeCmTypeFieldConfigsObject(lockField: string, validationField: string, requiredField: string, forceRequiredField: string, canFlowOverField: string): CmTypeFieldConfigs {
+        return { lockField, validationField, requiredField, forceRequiredField, canFlowOverField };
     }
 
-    getUiElementsToCmTypeValidationFields(): {[key: string]: CmTypeValidationField} {
+    getUiElementsToCmTypeFields(): {[key: string]: CmTypeFieldConfigs} {
         return {
-            "cmSummary":      this.makeCmTypeValidationFieldsObject(null, null, null, "forceCmSummary"),
-            "cmPo":           this.makeCmTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null, null),
-            "cmLn":           this.makeCmTypeValidationFieldsObject("lockPoLineFld", null, null, null),
-            "cmSupplier":     this.makeCmTypeValidationFieldsObject("lockSupplierFld", "snValidate", null, null),
-            "siteCode":       this.makeCmTypeValidationFieldsObject("lockSiteCode", null, null, null),
-            "cmPn":           this.makeCmTypeValidationFieldsObject("lockPnFld", "pnValidate", null, null),
-            "cmContract":     this.makeCmTypeValidationFieldsObject("lockContractFld", "contractValidate", null, null),
-            "cmProject":      this.makeCmTypeValidationFieldsObject("lockProjectFld", "projectValidate", null, null),
-            "cmProgramcode":  this.makeCmTypeValidationFieldsObject("lockProgramFld", "programValidate", null, null),
-            "planner":        this.makeCmTypeValidationFieldsObject("lockPlannerFld", null, null, null),
-            "cmBuyer":        this.makeCmTypeValidationFieldsObject("lockBuyerFld", null, null, null),
-            "customerNumber": this.makeCmTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null)
+            "cmSummary":            this.makeCmTypeFieldConfigsObject(null, null, null, "forceCmSummary", "flowOverSummary"),
+            "cmPo":                 this.makeCmTypeFieldConfigsObject("lockPoFld", "poNumberValidate", null, null, "flowOverPoNumber"),
+            "cmLn":                 this.makeCmTypeFieldConfigsObject("lockPoLineFld", null, null, null, "flowOverPoLineNumber"),
+            "cmSupplier":           this.makeCmTypeFieldConfigsObject("lockSupplierFld", "snValidate", null, null, "flowOverSupplier"),
+            "siteCode":             this.makeCmTypeFieldConfigsObject("lockSiteCode", null, null, null, "flowOverSiteCode"),
+            "cmPn":                 this.makeCmTypeFieldConfigsObject("lockPnFld", "pnValidate", null, null, "flowOverPartNumber"),
+            "cmContract":           this.makeCmTypeFieldConfigsObject("lockContractFld", "contractValidate", null, null, "flowOverContract"),
+            "cmProject":            this.makeCmTypeFieldConfigsObject("lockProjectFld", "projectValidate", null, null, "flowOverProject"),
+            "cmProgramcode":        this.makeCmTypeFieldConfigsObject("lockProgramFld", "programValidate", null, null, "flowOverProgramCode"),
+            "planner":              this.makeCmTypeFieldConfigsObject("lockPlannerFld", null, null, null, "flowOverPlanner"),
+            "cmBuyer":              this.makeCmTypeFieldConfigsObject("lockBuyerFld", null, null, null, "flowOverBuyer"),
+            "customerNumber":       this.makeCmTypeFieldConfigsObject("lockCustomerNumber", "customerNumberValidate", null, null, "flowOverCustomer"),
+            "productGroup":         this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverProductGroup"),
+            "productSubgroup":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverProductSubGroup"),
+            "mfgPartNumber":        this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverManufacturerPartNumber"),
+            "cmPartCriticality":    this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartCriticality"),
+            "salesOrderNumber":     this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverSalesOrderNumber"),
+            "salesOrderLineNumber": this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverSalesOrderLineNumber"),
+            "cmPriority":           this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPriority"),
+            "releaseNum":           this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverReleaseNumber"),
+            "cmPnRev":              this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartRevision"),
+            "cmCommodity":          this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverCommodityCode"),
+            "cmModelNumber":        this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverEndUsePartModelNumber"),
+            "partDescription":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartDescription"),            
         };
     }
 
