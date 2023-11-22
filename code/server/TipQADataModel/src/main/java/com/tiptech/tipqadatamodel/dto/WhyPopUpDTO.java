@@ -8,8 +8,9 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
 public class WhyPopUpDTO {
-    private String popUpTitle;
-    private long revision;
+    private String letter;
+
+    private Long revision;
     private String whoModified;
     private String whyText1;
     private String whyText2;
@@ -22,11 +23,11 @@ public class WhyPopUpDTO {
     private Date dateModified;
 
 
-    public long getRevision() {
+    public Long getRevision() {
         return revision;
     }
 
-    public void setRevision(long revision) {
+    public void setRevision(Long revision) {
         this.revision = revision;
     }
 
@@ -94,11 +95,13 @@ public class WhyPopUpDTO {
         this.dateModified = dateModified;
     }
 
-    public String getPopUpTitle() {
-        return popUpTitle;
+
+
+    public String getLetter() {
+        return letter;
     }
 
-    public void setPopUpTitle(String popUpTitle) {
-        this.popUpTitle = popUpTitle;
+    public void setLetter(String letter) {
+        this.letter = letter;
     }
 }

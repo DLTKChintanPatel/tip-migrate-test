@@ -14,7 +14,7 @@ public class ProcessReportDTO {
     private ProcessRepSectDTO sectContent2;
     private ProcessRepSectDTO sectContent3;
     private ProcessRepSectDTO sectContent4;
-    private WhyPopUpDTO whyPopUpDTO;
+   // private WhyPopUpDTO whyPopUpDTO;
 
     public ProcessReportDTO() {
     }
@@ -59,11 +59,11 @@ public class ProcessReportDTO {
         this.sectContent4 = sectContent4;
     }
 
-    public WhyPopUpDTO getWhyPopUpDTO() {
-        return whyPopUpDTO;
-    }
-
-    public void setWhyPopUpDTO(WhyPopUpDTO whyPopUpDTO) {
-        this.whyPopUpDTO = whyPopUpDTO;
-    }
+//    public WhyPopUpDTO getWhyPopUpDTO() {
+//        return whyPopUpDTO;
+//    }
+//
+//    public void setWhyPopUpDTO(WhyPopUpDTO whyPopUpDTO) {
+//        this.whyPopUpDTO = whyPopUpDTO;
+//    }
 }

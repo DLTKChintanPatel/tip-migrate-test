@@ -12,6 +12,8 @@ public class ChProcessReportRequestDTO {
     private boolean printAttach;
     private boolean headerImage;
 
+    private boolean includePopUpInformation;
+
     public ChProcessReportRequestDTO() {
     }
 
@@ -61,5 +63,13 @@ public class ChProcessReportRequestDTO {
 
     public void setHeaderImage(boolean headerImage) {
         this.headerImage = headerImage;
+    }
+
+    public boolean isIncludePopUpInformation() {
+        return includePopUpInformation;
+    }
+
+    public void setIncludePopUpInformation(boolean includePopUpInformation) {
+        this.includePopUpInformation = includePopUpInformation;
     }
 }

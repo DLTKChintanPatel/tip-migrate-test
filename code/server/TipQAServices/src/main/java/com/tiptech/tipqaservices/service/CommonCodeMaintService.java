@@ -8658,18 +8658,18 @@ public class CommonCodeMaintService {
 //        return response;
 //
 //    }
-    public WhyPopUpDTO fill5WhyPopupData (Common5WhyPopupResponseDTO data, String title) {
+    public WhyPopUpDTO fill5WhyPopupData (Common5WhyPopupResponseDTO data) {
+
         WhyPopUpDTO whyPopUpDTO = new WhyPopUpDTO();
         whyPopUpDTO.setRevision(data.getRevision());
         whyPopUpDTO.setDateModified(data.getDateModified());
-        whyPopUpDTO.setWhyText1(data.getFiveWhyText1());
-        whyPopUpDTO.setWhyText2(data.getFiveWhyText2());
-        whyPopUpDTO.setWhyText3(data.getFiveWhyText3());
-        whyPopUpDTO.setWhyText4(data.getFiveWhyText4());
-        whyPopUpDTO.setWhyText5(data.getFiveWhyText5());
-        whyPopUpDTO.setRootCauseText(data.getRootCauseText());
+        whyPopUpDTO.setWhyText1(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getFiveWhyText1())));
+        whyPopUpDTO.setWhyText2(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getFiveWhyText2())));
+        whyPopUpDTO.setWhyText3(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getFiveWhyText3())));
+        whyPopUpDTO.setWhyText4(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getFiveWhyText4())));
+        whyPopUpDTO.setWhyText5(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getFiveWhyText5())));
+        whyPopUpDTO.setRootCauseText(StringHelper.replaceUnsupportedHtmlTagsInJasper((data.getRootCauseText())));
         whyPopUpDTO.setWhoModified(data.getWhoModified());
-        whyPopUpDTO.setPopUpTitle(title);
         return whyPopUpDTO;
     }
 
