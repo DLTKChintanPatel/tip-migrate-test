@@ -9,7 +9,7 @@ import { isObjectNullOrEmpty, objectIsEmpty, isNullOrUndefined } from 'src/sm_cl
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -250,6 +250,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.auditMemoTextContainer, editorConfig);
     }
 
@@ -267,6 +272,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.instTextEdited();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.htmlEditorContainer, editorConfig);
     }

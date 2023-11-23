@@ -8,7 +8,7 @@ import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
 import { ChLetterTypeIntroductionService } from "./chLetterTypeIntroduction.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
@@ -81,6 +81,7 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.htmlEditor, editorConfig);
     }

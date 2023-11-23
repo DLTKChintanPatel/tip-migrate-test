@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import Query from "devextreme/data/query"
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -53,10 +52,11 @@ import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseReque
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { map } from 'rxjs/operators';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from '../../utils/stringUtils';
+import { NonconformanceListDTO } from '../../common/dataservice/dto/nonconformanceListDTO.model';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -1529,6 +1529,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 });
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
+                        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                         this.uiRouter.stateService.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
                     } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
@@ -2605,6 +2606,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
@@ -2633,6 +2639,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
     }
 
@@ -2661,29 +2672,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    navigateToLinkedDocument(rowIndex) {
-        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+    navigateToLinkedDocument(row: NonconformanceListDTO) {
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
             hideModal(this.historyModal.nativeElement);
             setTimeout(() => {
                 this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);
-        }
-    }
-
-    getFilteredCaLinkedDocumentData() {
-        let dataGrid = this.ncHistoryListGrid.getGridInstance();
-        if (dataGrid) {
-            let filterExpr = dataGrid.getCombinedFilter();
-            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
-            let query = Query(this.ncGridData);
-            if (filterExpr) {
-                query = query.filter(filterExpr);
-            }
-            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
-        } else {
-            return [];
         }
     }
 }

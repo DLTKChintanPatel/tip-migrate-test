@@ -17,7 +17,7 @@ import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataserv
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
@@ -201,6 +201,12 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     setEditorConfigForComments(component: DxHtmlEditorComponent) {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(component, editorConfig);
     }
 

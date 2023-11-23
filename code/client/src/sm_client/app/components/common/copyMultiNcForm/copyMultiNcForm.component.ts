@@ -15,7 +15,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { CreateMultiNcDTO } from 'src/sm_client/app/common/dataservice/dto/createMultiNcDTO.model';
@@ -2047,6 +2047,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     this.setChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = false;
         setHtmlConfigToComponent(this.descriptionEditor, editorConfig);
@@ -2061,6 +2062,16 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         }
         this.wh = (h ? h : 800);
         this.cmnfInitialize();
+        let selectedNcRec = this.domain.getSelectedListRow();
+        if(selectedNcRec && selectedNcRec.ncType) {
+            let isRecTypeInList = this.typeCodeList.find(code => code.typeCode == selectedNcRec.ncType);
+            if(!isRecTypeInList) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.cancelSession();
+                return;
+            }
+
+        }
         this.copyEntry.nativeElement.click();
         this.getSelectedNcRecordData();
     }

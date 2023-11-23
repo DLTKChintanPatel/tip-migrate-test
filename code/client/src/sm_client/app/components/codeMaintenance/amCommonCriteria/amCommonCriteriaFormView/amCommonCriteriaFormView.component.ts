@@ -16,7 +16,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate} from 'src/sm_client/app/utils/dateUtils';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -502,6 +502,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
@@ -515,6 +516,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {}
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.auditCommentsHtmlEditorComponent, editorConfig);
     }

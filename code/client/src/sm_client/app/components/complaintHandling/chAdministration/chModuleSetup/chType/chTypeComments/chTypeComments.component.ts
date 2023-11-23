@@ -8,7 +8,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipAttachmentSettings, TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ChTypeDomain } from "../chType.domain";
 import { ChTypeService } from "../chType.service";
@@ -120,6 +120,7 @@ export class ChTypeCommentsComponent extends ChTypeCommonController implements O
                     this.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);

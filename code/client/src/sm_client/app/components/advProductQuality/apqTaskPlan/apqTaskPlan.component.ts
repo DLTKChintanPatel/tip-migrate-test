@@ -17,7 +17,7 @@ import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/uti
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
 import { GTaskCode } from "src/sm_client/app/common/dataservice/domain/gTaskCode.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -743,6 +743,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateTaskDescriptionText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         
@@ -773,6 +774,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateTaskResultsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         
@@ -933,6 +935,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.apqTaskCodeTextComponent, editorConfig);
     }
 
