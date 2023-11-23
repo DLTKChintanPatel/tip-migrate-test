@@ -1105,6 +1105,7 @@ public class InterfaceToTipQaDataService {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                 stgBomlower.setrStatus("E");
+                stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
                 interfaceAgentNotificationService.handleAgentNotifications(stgBomlower, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
         
@@ -1421,6 +1422,7 @@ public class InterfaceToTipQaDataService {
         //TWJ-4417 Keeping record in staging table as active until date expired is met so we can remove it.
         boolean expireDateNotMet = lowerBomResponse && stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) > 0 ;
         stgBomlower.setrStatus(lowerBomResponse ? expireDateNotMet ? "A" : "C" : "E");
+        stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         try {
             stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
             if(isNullorEmpty(errorMessage) && expireDateNotMet) {

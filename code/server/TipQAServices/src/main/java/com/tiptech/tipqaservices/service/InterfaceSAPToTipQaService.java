@@ -1774,6 +1774,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         ArrayNode bomLowerList = (ArrayNode) bomLowerNode.get("results");
         for (JsonNode bomLower : bomLowerList) {
             StgBomLower stgBomLower = populateBomLowerFromJSON(bomLower, logDTO.getAgentInfo(), upperBomId);
+            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         }
     }
@@ -2358,6 +2359,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             }
                             StgBomLower stgBomLower = populateWOBomLowerFromJSON(hostWoBOM, logDTO.getAgentInfo(), snSetup);
                             stgBomLower.setBomUpperId(previouslyProcessedBomUpper.getBomUpperId());
+                            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                             if (stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs())) {
                                 totalProcessedBomLower++;
                             }

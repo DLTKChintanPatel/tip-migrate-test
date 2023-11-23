@@ -75,8 +75,6 @@ import org.springframework.stereotype.Repository;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import javax.servlet.ServletContext;
-
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -417,6 +415,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (!shouldSkipLower) {
                             // commented out as the process should not contine if any error occurs
 //                            try {
+                            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                                 response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
 //                            } catch (Exception e) {
 //                                response = false;
@@ -1558,6 +1557,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
         if (!shouldSkipLower) {
+            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
             if (response) {
                 utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_LOWER.getValue(), 1);
