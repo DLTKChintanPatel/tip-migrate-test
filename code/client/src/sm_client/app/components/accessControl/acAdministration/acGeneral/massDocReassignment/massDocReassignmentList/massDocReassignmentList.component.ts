@@ -75,15 +75,15 @@ export class MassDocReassignmentList extends BaseComponentController implements 
 
     promptUpdateCall() {
         let selectedRowDataList = this.domain.originalGridData;
-        if ((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor)) {
-            this.warningMessageYesNo = this.vari[0].REASSIGN_WANING_MESSAGE;
+        if ((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor || this.domain.newSupervisor)) {
+            this.warningMessageYesNo = this.domain.newSupervisor ? this.vari[0].REASSIGN_SUPERVISOR_WANING_MESSAGE : this.vari[0].REASSIGN_WANING_MESSAGE;
             this.listWarningMessageClickYes = this.performMassRecReassignment;
             showModal("#massDocReassignmentListWarningYesNoModal");
         } else {
             if (!selectedRowDataList || selectedRowDataList.length == 0) {
                 this.warningMessage = this.vari[0].PLEASE_SELECT_ONE_OR_MORE_RECORDS_TO_PERFORM_AN_UPDATE;
                 showModal("#massDocReassignmentListWarningModal");
-            } else if (!this.domain.newAssignedTo && !this.domain.newAuthor) {
+            } else if (!this.domain.newAssignedTo && !this.domain.newAuthor && !this.domain.newSupervisor) {
                 this.warningMessage = this.vari[0].CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP;
                 showModal("#massDocReassignmentListWarningModal");
             }
@@ -103,6 +103,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
             docList:       selectedRowDataList,
             newAssignedTo: this.domain.newAssignedTo,
             newAuthor:     this.domain.newAuthor,
+            newSupervisor: this.domain.newSupervisor,
             businessUnit:  this.userData.businessUnit
         };
         let self = this;

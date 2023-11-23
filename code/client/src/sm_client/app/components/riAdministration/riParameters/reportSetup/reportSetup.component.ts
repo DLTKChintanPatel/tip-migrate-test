@@ -8,7 +8,7 @@ import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RiParametersService } from '../riParameters.service';
 
@@ -140,6 +140,7 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
                     this.updateRIParamsPageHeaderText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
     }
@@ -155,6 +156,7 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
                     this.updateRIParamsPageFooterText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.footerHtmlEditorComponent, editorConfig);
     }

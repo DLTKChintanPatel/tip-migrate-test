@@ -22,7 +22,7 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../../../comm
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { isNullOrEmpty } from '../../../../../utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GtMasterRequestDTO } from '../../../../../common/dataservice/dto/gtMasterRequestDTO.model';
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
 
@@ -503,6 +503,11 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
 }

@@ -31,7 +31,7 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { CmTypeRptTypeRel } from "../../common/dataservice/domain/cmTypeRptTypeRel.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
 import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
@@ -832,6 +832,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
