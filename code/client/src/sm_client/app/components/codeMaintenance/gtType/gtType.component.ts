@@ -15,6 +15,7 @@ import { LocalizationService } from "src/sm_client/app/common/localizationServic
 import { StateTransitionInfo } from "../../baseComponent.controller";
 import { GtToolFamilyRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model";
 import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'gt-type',
@@ -127,14 +128,10 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     // save data
     saveData(): void {
         this.formateDateToFrmtDate();
-        if (!this.domain.gtType.gtTypePk) {
-            if (!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2) {
-                this.showWarningMessage("PLEASE_ENTER_VALID_GT_TYPE").then(() => {
-                    this.doFocus("#gtTypeCode");
-                });
-                return;
-            }
-        }
+        if(!this.isGtTypeValidForSave()) {
+            return;
+        }        
+
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             let params: GtTypeRequestDTO = this.domain.gtType;
             params.gtTypePk = this.domain.gtType.gtTypePk ? this.domain.gtType.gtTypePk : 0;
@@ -150,22 +147,9 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
             }
             params.useHistory = this.useHistory;
             this.gtTypeService.saveOrUpdateGtType(params).subscribe(data => {
-                if (data.message == "DUPLICATE_GT_TYPE_USE_HISTORY") {
-                    let warningMessage = this.vari[0].DUPLICATE_GT_TYPE_USE_HISTORY;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.useHistory = true;
-                                this.saveData();
-                            } else {
-                                this.useHistory = false;
-                                this.saveData();
-                            }
-                        });
-                } else if (data.message) {
-                    let warningMessage =this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
+                if (data.message) {
+                    this.handleGtTypeSaveValidationWarnings(data.message);
+                }  else {
                     if (data.gtType) {
                         this.useHistory = null;
                         this.domain.gtType = lodash.cloneDeep(data.gtType);
@@ -190,6 +174,35 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                 }
             });
         });
+    }
+
+    isGtTypeValidForSave(): boolean {
+        let isValid = true;
+
+        if (!this.domain.gtType.gtTypePk && (!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2)) {
+            this.showWarningMessage("PLEASE_ENTER_VALID_GT_TYPE").then(() => {
+                this.doFocus("#gtTypeCode");
+            });                
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    handleGtTypeSaveValidationWarnings(messageKey: string): void {
+        if (messageKey == "DUPLICATE_GT_TYPE_USE_HISTORY") {
+            this.showYesNoWarningMessage(messageKey, (response) => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.useHistory = true;
+                    this.saveData();
+                } else {
+                    this.useHistory = false;
+                    this.saveData();
+                }
+            });
+        } else {
+            this.showWarningMessage(messageKey);
+        }
     }
 
     cancelData(): void {
