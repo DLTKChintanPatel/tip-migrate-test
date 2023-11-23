@@ -75,8 +75,6 @@ import org.springframework.stereotype.Repository;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import javax.servlet.ServletContext;
-
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -411,7 +409,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo);
                         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
-
+                        stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                        
                         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
                         if (!shouldSkipLower) {
@@ -1554,6 +1553,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
         stgBomLower.setTransType(transType);
+        stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 

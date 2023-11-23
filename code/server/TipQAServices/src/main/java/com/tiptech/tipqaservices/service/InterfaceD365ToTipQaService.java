@@ -1390,6 +1390,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)){
                         break;
                     }
+                    stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
                     totalBomLowerRecCount++;
                 }

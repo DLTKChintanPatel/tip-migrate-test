@@ -53,6 +53,10 @@ public class StgBomLower extends StgBase {
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date llHostLastModifiedDate;
 
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date hostLastImportDate;
+
     public String getLlSupplyType() {
         return llSupplyType;
     }
@@ -355,6 +359,14 @@ public class StgBomLower extends StgBase {
 
     public void setLlHostLastModifiedDate(Date llHostLastModifiedDate) {
         this.llHostLastModifiedDate = llHostLastModifiedDate;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override
