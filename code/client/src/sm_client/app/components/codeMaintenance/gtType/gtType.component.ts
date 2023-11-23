@@ -179,13 +179,11 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     isGtTypeValidForSave(): boolean {
         let isValid = true;
 
-        if (!this.domain.gtType.gtTypePk) {
-            if (!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2) {
-                this.showWarningMessage("PLEASE_ENTER_VALID_GT_TYPE").then(() => {
-                    this.doFocus("#gtTypeCode");
-                });                
-                isValid = false;
-            }
+        if (!this.domain.gtType.gtTypePk && (!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2)) {
+            this.showWarningMessage("PLEASE_ENTER_VALID_GT_TYPE").then(() => {
+                this.doFocus("#gtTypeCode");
+            });                
+            isValid = false;
         }
 
         return isValid;
