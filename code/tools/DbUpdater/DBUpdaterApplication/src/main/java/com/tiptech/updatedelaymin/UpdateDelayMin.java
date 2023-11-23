@@ -8,11 +8,9 @@ import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.*;
 import org.hibernate.query.NativeQuery;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -661,19 +659,20 @@ public class UpdateDelayMin {
         return !truncate(date).equals(date);
     }
 
-    public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
-        maxRevisionQuery.setProjection(proj);
-
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
-        return gBusinessUnit;
-    }
+     // no usage
+//    public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
+//        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
+//        Projection proj = Projections.max("businessUnitRev");
+//        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+//        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
+//        maxRevisionQuery.setProjection(proj);
+//
+//        Criteria cr = session.createCriteria(GBusinessUnit.class);
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
+//        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
+//        return gBusinessUnit;
+//    }
 
     @Transactional
     public String getBuTimeZone(GBusinessUnit gBusinessUnit, Session session, String dbType) {

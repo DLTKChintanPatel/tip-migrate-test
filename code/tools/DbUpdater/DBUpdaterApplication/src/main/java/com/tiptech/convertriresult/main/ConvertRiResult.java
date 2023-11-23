@@ -22,6 +22,9 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -194,13 +197,13 @@ public class ConvertRiResult {
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
-        Configuration config = new Configuration()
-                .addResource("hibernate.cfg.xml")
-                .addProperties(prop)
-                .configure();
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
+        prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
 
-        SessionFactory sessionFactoryHost = config.buildSessionFactory();
+        StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml").applySettings(prop) // configures settings from hibernate.cfg.xml
+                .build();
+        SessionFactory sessionFactoryHost = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
+
         return sessionFactoryHost;
     }
 
