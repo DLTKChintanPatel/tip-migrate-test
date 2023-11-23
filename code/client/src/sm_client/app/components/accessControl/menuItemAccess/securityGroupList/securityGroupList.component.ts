@@ -236,7 +236,9 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         let params: MenuItemAccessRequestDTO = {
             "securityGroup": securityGroup,
             "moduleType": this.domain.currentSelectedModule,
-            "acGtsn":     lodash.get(this.domain.gtTool, 'menuGtAccessRecord.acGtsn', -1)
+            "acGtsn":     lodash.get(this.domain.gtTool, 'menuGtAccessRecord.acGtsn', -1),
+            "gtype":      lodash.get(this.domain.gtTool, 'menuGtAccessRecord.gtype', null),
+            "stockRoom":  lodash.get(this.domain.gtTool, 'menuGtAccessRecord.stockRoom', null)
         };
         this.downloadModuleTypeSettingsComponent.showDownloadModuleSettingsModalForMenuItemAccess('MENU_ITEM_ACCESS', businessUnit, params);
     }
