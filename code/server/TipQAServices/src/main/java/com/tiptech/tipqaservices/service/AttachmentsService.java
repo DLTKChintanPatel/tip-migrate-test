@@ -245,14 +245,11 @@ public class AttachmentsService {
     }
     
     public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument) throws SQLException {
-        String newFileName = "Rev" + docRev + fileName;
         AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument);
         
         //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
 
-
-        
-        response.setFilename(newFileName);
+        response.setFilename(fileName);
         return response;
     }
 

@@ -2105,7 +2105,45 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         response.setDocList(docList);
+        return response;
+    }
 
+    public MassDocReassignQueryResponseDTO getMassDocReassignQueryResult(String supervisor, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT  ai.LOGINID AS LOGINID,\n" +
+                        "    aib.REVISION,\n" +
+                        "    aib.BUSINESS_UNIT,\n" +
+                        "    aib.SUPERVISOR AS SUPERVISOR\n" +
+                        " FROM AC_IDS ai\n" +
+                        " LEFT JOIN AC_IDS_BUM aib ON ai.LOGINID = aib.LOGINID\n" +
+                        " WHERE (aib.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                        " AND (ai.R_STATUS = 'A')\n" );
+        if(!isNullorEmpty(supervisor)){
+            sql.append( " AND aib.SUPERVISOR = :supervisor\n");
+        }
+        sql.append(" ORDER BY LOGINID, SUPERVISOR\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        if(!isNullorEmpty(supervisor)){
+            query.setParameter("supervisor", supervisor);
+        }
+
+        List<Object[]> result = query.list();
+        MassDocReassignQueryResponseDTO response = new MassDocReassignQueryResponseDTO();
+        List<MassDocReassignQueryRespObj> docList = new ArrayList<>();
+        for(Object[] element: result){
+            String loginId = (String)element[0];
+            long revision = ((Number)element[1]).longValue();
+            String businessUnit = (String)element[2];
+            String supervisorParam = element[3] != null ? (String)element[3] : "";
+            MassDocReassignQueryRespObj record = new MassDocReassignQueryRespObj(loginId, revision, businessUnit, supervisorParam);
+            docList.add(record);
+        }
+        response.setDocList(docList);
         return response;
     }
 

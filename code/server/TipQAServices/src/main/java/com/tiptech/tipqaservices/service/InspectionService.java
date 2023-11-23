@@ -6033,6 +6033,13 @@ public class InspectionService {
             ipRecord.setDateInsp(dateUtils.getCurrentUTCDate());
             ipRecord.setDateCompleted(null);
             inspectionDAO.saveIpRecord(ipRecord);
+            GWorkOrderOperationSteps gWorkOrderOperationStep = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(),
+                    ipRecord.getOperationCode(), ipRecord.getStepOrder().toString(), ipRecord.getStepOrderSub().toString(), ipRecord.getBusinessUnit(), null);
+            if ( !isNull(gWorkOrderOperationStep) && !isNullorEmpty(gWorkOrderOperationStep.getOperationStatus()) && "C".equals(gWorkOrderOperationStep.getOperationStatus()) ) {
+                gWorkOrderOperationStep.setOperationStatus("S");
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationStep, false);
+            }
+
         }
         else if(request.getIpRecordNewStatus().equals("W")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());
