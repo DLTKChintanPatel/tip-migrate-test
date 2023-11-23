@@ -293,8 +293,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                             });
                             this.domain.typeCodeList = data.ncTypeList;
                             this.typeCodeList = data.ncTypeList;
-                            resolve();
                         }
+                        resolve();
                     });
                 })
                 promises.push(promise1);
@@ -311,8 +311,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                         } else {
                             this.domain.processCodeList = data.processCodesList;
                             this.processCodeList = data.processCodesList;
-                             resolve();
                         }
+                        resolve();
                     });
                 })
                 promises.push(promise2);
@@ -323,7 +323,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 'height': h,
                 'overflow': 'auto'
             };
-            $log.info("pheight", this.pheight)
+            $log.info("pheight", this.pheight);
             return Promise.all(promises);
     }
 
@@ -991,6 +991,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     addRedBorderForValidation(): void {
         let validationOnFields: string[] = [];
+        this.redBorder = {};
         if (this.typeCode.woValidate === 'V') {
             validationOnFields.push('workOrder');
         }
