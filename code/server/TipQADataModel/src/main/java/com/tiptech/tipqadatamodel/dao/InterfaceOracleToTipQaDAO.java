@@ -409,13 +409,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo);
                         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
-
+                        stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                        
                         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
                         if (!shouldSkipLower) {
                             // commented out as the process should not contine if any error occurs
 //                            try {
-                            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                                 response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
 //                            } catch (Exception e) {
 //                                response = false;
@@ -1553,11 +1553,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
         stgBomLower.setTransType(transType);
+        stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
         if (!shouldSkipLower) {
-            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
             if (response) {
                 utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_LOWER.getValue(), 1);
