@@ -951,7 +951,7 @@ public class ShopFloorDAO extends BaseDAO {
         Root<SnSpecInstructionsExt> rootExt = criteriaExt.from(SnSpecInstructionsExt.class);
         List<Predicate> predicatesExt= new ArrayList<>();
         if (businessUnits != null && !businessUnits.isEmpty()) {
-            predicatesExt.add(builder.in(root.get("businessUnit")).value(businessUnits));
+            predicatesExt.add(builder.in(rootExt.get("businessUnit")).value(businessUnits));
         }
         criteriaExt.select(rootExt).where(builder.and(predicatesExt.toArray(new Predicate[predicatesExt.size()])));
         List<SnSpecInstructionsExt> snSpecInstructionsExtList = session.createQuery(criteriaExt).getResultList();
