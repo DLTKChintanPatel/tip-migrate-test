@@ -499,6 +499,9 @@ public class DatabaseConnection {
             prop.setProperty("hibernate.hikari.idleTimeout", Settings.hibernateHikariIdleTimeout);
         }
 
+        Configuration configure = new Configuration();
+        configure.addResource("hibernate.cfg.xml").configure();
+
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
          prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
@@ -597,13 +600,10 @@ public class DatabaseConnection {
         prop.setProperty("hibernate.connection.username", connectionSettings.getUserName());
         prop.setProperty("hibernate.connection.password", connectionSettings.getPassword());
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
-        Configuration config = new Configuration();
-//        config.addResource("hibernate.cfg.xml");
-        config.addProperties(prop);
-//        config = config.configure();
+
         prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
-//        SessionFactory sessionFactoryHost = config.buildSessionFactory();
-        final StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+
+         StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
                 .configure("hibernate.cfg.xml").applySettings(prop) // configures settings from hibernate.cfg.xml
                 .build();
         SessionFactory sessionFactory = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
