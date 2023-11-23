@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.math.BigDecimal;
+
 public class AcMenuItemDTO {
 
     private String accessType;
@@ -20,6 +24,42 @@ public class AcMenuItemDTO {
     private String businessUnit;
     private long acGtsn;
     private long moduleSeq;
+
+
+    public AcMenuItemDTO() {
+    }
+
+    public AcMenuItemDTO(Object row[]) {
+        this.accessType = ((String) row[0]);
+        BigDecimal bd;
+        if (row[1] != null) {
+            bd = ((BigDecimal) row[1]);
+            this.acModuleAccessPk = (bd.longValue());
+        } else {
+            this.acModuleAccessPk = (-1);
+        }
+
+        bd = ((BigDecimal) row[2]);
+        this.menuId = (bd.longValue());
+        this.menuItem = ((String) row[3]);
+        this.menuItemDesc = (StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore((String) row[4]));
+        this.menuType = ((String) row[5]);
+        this.moduleType = ((String) row[6]);
+        bd = ((BigDecimal) row[7]);
+        this.parentMenuId = (bd.longValue());
+        this.securityGroup = ((String) row[8]);
+        this.businessUnit = ((String) row[9]);
+        if (row[10] != null) {
+            bd = ((BigDecimal) row[10]);
+            this.acGtsn = (bd.longValue());
+        } else {
+            this.acGtsn = (0);
+        }
+
+        bd = ((BigDecimal) row[11]);
+        this.moduleSeq = (bd.longValue());
+    }
+
 
     public String getBusinessUnit() {
         return businessUnit;

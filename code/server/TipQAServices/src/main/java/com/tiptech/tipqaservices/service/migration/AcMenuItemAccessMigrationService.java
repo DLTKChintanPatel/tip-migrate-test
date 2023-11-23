@@ -52,10 +52,9 @@ public class AcMenuItemAccessMigrationService extends BaseMigrationService {
 
         try {
             String securityGroup = exportMenuItemAccessReqDTO.getSecurityGroup();
-            List<AcMenuItemDTO> acMenuItemDTOList = securityDAO.getMenuItemAccessList(securityGroup,
-                    businessUnitList,
-                    exportMenuItemAccessReqDTO.getModuleType(),
-                    exportMenuItemAccessReqDTO.getAcGtsn());
+            List<AcMenuItemDTO> acMenuItemDTOList = getMenuItemAccessList(securityGroup, businessUnitList, exportMenuItemAccessReqDTO.getModuleType(),
+                    exportMenuItemAccessReqDTO.getGtype(), exportMenuItemAccessReqDTO.getStockRoom());
+
 
             mergeCommonMenuItemForEachBu(acMenuItemDTOList, securityGroup, businessUnitList);
             Map<String, List<AcMenuItemDTO>> menuItemAccessMap = ListUtils.groupList(acMenuItemDTOList, AcMenuItemDTO::getParentRecordBusinessUnitKey);
@@ -216,5 +215,10 @@ public class AcMenuItemAccessMigrationService extends BaseMigrationService {
                 acMenuItemDTOList.add(acMenuItemDTO);
             }
         }
+    }
+
+    private List<AcMenuItemDTO> getMenuItemAccessList(String securityGroup, List<String> businessUnitList, String moduleType, String gtype, String stockRoom) {
+        return "GT".equals(moduleType) ? securityDAO.getGtMenuItemAccessList(securityGroup, businessUnitList, gtype, stockRoom) :
+                securityDAO.getMenuItemAccessList(securityGroup, businessUnitList, moduleType, null);
     }
 }
