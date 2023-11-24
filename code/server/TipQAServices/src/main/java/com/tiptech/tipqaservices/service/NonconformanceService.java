@@ -8044,13 +8044,13 @@ public class NonconformanceService {
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().add(addedWoQty);
+                BigDecimal newNcCount = nonconform.getNcQtyNc().add(aRequest.getNcQtyToAdd());
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                newCount = nonconform.getNcQtyInsp().add(addedWoQty);
-                nonconform.setNcQtyInsp(newCount);
+                newCount = nonconform.getNcQtyInsp().add(newNcCount);
+                nonconform.setNcQtyInsp(newNcCount);
                 }
-                newCount = nonconform.getNcQtyNc().add(addedWoQty);
-                nonconform.setNcQtyNc(newCount);
+                nonconform.setNcQtyNc(newNcCount);
                 nonconformanceDAO.updateNonconformance(nonconform);
             }
         }
