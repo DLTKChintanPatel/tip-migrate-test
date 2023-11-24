@@ -609,7 +609,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
-    getSetup(): void {
+    getSetup(isNewSavedQuery? :boolean): void {
         $log.info("getSetup: " + this.queryBuilderConfig.queryType);
 
         let params: QuerySetupRequestDTO = { "queryType": this.queryBuilderConfig.queryType };
@@ -644,7 +644,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.origSrc = lodash.cloneDeep(this.valueSrc);
             }
             setTimeout(() => {
-                if (this.queryBuilderConfig.disableQuickFind) {
+                if (this.queryBuilderConfig.disableQuickFind || isNewSavedQuery) {
                     this.moveToQueryBuilder();
                 } else {
                     this.moveToQuickFind();
@@ -1561,6 +1561,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 }
                 this.getUserSavedQueries(savedId);
                 this.showList = true;
+                this.refreshQueryBuilder(true);
             }
         });
     }
@@ -2242,10 +2243,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         showTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
     }
 
-    refreshQueryBuilder(): void {
+    refreshQueryBuilder(isNewSavedQuery?:boolean): void {
         // this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes = "T";
         if (this.queryBuilderConfig.queryType) {
-            this.getSetup();
+            this.getSetup(isNewSavedQuery);
         }
     }
 
