@@ -35,9 +35,96 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
+import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.ChAging;
+import com.tiptech.tipqadatamodel.domain.ChAppr;
+import com.tiptech.tipqadatamodel.domain.ChApprovals;
+import com.tiptech.tipqadatamodel.domain.ChCca;
+import com.tiptech.tipqadatamodel.domain.ChClosure;
+import com.tiptech.tipqadatamodel.domain.ChComplaint;
+import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
+import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
+import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.domain.ChEnvironment;
+import com.tiptech.tipqadatamodel.domain.ChEvaluation;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
+import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
+import com.tiptech.tipqadatamodel.domain.ChProduct;
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductStd;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
+import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
+import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
+import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
+import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeExt;
+import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
+import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
+import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
+import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChProductDTO;
+import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
+import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeCaTypeDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToComplaintDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProductGroupDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProductSubgroupDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProgramCodeDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
+import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
@@ -216,6 +303,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
     
     @Autowired
     private CustomElementDAO customElementDao;
@@ -329,10 +419,6 @@ public class ComplaintHandlingService {
 
     @Autowired
     private HttpSession httpSession;
-
-    @Autowired
-    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
-
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
