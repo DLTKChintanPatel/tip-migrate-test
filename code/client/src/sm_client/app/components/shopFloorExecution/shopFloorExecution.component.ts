@@ -12823,4 +12823,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     isRedShadeWorkOrderHeader(): boolean {
         return !isNullOrEmptyZeroAsNotNull(this.woNumber) && !this.domain.woIsActive;
     }
+
+    isRecordTracibilityTransactMaterialButtonDisabled(): boolean {
+        return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && !this.getSelectedRow().llCustCode);
+    }
+
+    isBuHostTransactionProject(): boolean {
+        return this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P';
+    }
 }

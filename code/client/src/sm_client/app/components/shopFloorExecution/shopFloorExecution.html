@@ -3220,7 +3220,7 @@
                                     (click)="applyValue()">{{vari[0].APPLY_VALUE}}
                                 </button>
                                 <button id='shopFloorExecutionButton188' type="button" class="btn btn-sm btn-primary btn-inline"
-                                    [disabled]="!lowerLevelRowsSelected || !doesUserHaveSkill()" (click)="openTransactMaterialModal()" *ngIf="userData.businessUnitObj.materialTransaction == 'T'">{{vari[0].TRANSACT_MATERIAL}}
+                                    [disabled]="isRecordTracibilityTransactMaterialButtonDisabled()" (click)="openTransactMaterialModal()" *ngIf="userData.businessUnitObj.materialTransaction == 'T'">{{vari[0].TRANSACT_MATERIAL}}
                                 </button>
                                 <button id='shopFloorExecutionButton189' class="btn btn-primary btn-sm btn-inline" type="button"
                                     (mousedown)="cancelRecordTraceability()"
