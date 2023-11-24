@@ -618,6 +618,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgPersonnelBum stgPersonnelBum = populatePersonnelBumFromJSON(personnelObject, logDTO.getAgentInfo());
+            stgPersonnelBum.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Personnel Bum ID: " + stgPersonnelBum.getPersonnelBumId());
             stgPersonnelBum.setLoginid(stgPersonnel.getLoginid());
@@ -633,6 +634,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgPersonnelBumJob stgPersonnelBumJob = populatePersonnelBumJobFromJSON(personnelObject, logDTO.getAgentInfo());
+            stgPersonnelBumJob.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Personnel Bum Job ID: " + stgPersonnelBumJob.getPersonnelBumJobId());
             response = tmPersonnelBumDAO.saveOrUpdateStgPersonnelBumJob(stgPersonnelBumJob, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
