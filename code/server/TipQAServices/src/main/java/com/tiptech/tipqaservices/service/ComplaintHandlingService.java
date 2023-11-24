@@ -2914,7 +2914,11 @@ public class ComplaintHandlingService {
         ChType chTypeObj = chTypeDAO.getChType(chRecordObj.getChType(), chRecordObj.getChTypeRev(), businessUnitList);
         ComplaintHandlingStatus originalStatus = ComplaintHandlingStatus.valueOf(chRecordObj.getChStatus().toUpperCase());
         ComplaintHandlingStatus finalStatus = getNextConfiguredStatus(chTypeObj, originalStatus);
-        if (checkPopupDataNeeded(chTypeObj, originalStatus, chRecordObj.getChsn(), req.getBusinessUnit())) {
+
+        List<ChProduct> chLineList = complaintHandlingDAO.getChProducts(chRecordObj.getChsn(), chRecordObj.getBusinessUnit());
+        int chLetterCnt = chLineList.stream()
+                .filter(chLine -> chLine.getChLetter().length() == 1).toList().size();
+        if (checkPopupDataNeeded(chTypeObj, originalStatus, chRecordObj.getChsn(), req.getBusinessUnit(), chLetterCnt)) {
             response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
             return response;
         }
@@ -4851,7 +4855,8 @@ public class ComplaintHandlingService {
         complaintHandlingDAO.deleteObjects(chTypeRptTypeRelList);
     }
 
-    public boolean checkPopupDataNeeded(ChType chTypeObj, ComplaintHandlingStatus originalStatus, long moduleSn, String businessUnit) {
+    public boolean checkPopupDataNeeded(ChType chTypeObj, ComplaintHandlingStatus originalStatus, long moduleSn, String businessUnit,
+                                        int chLetterCnt) {
         boolean popUpDataNeededToCheck = false;
         switch (originalStatus) {
             case NEW:
@@ -4865,13 +4870,13 @@ public class ComplaintHandlingService {
                 break;
         }
         if (popUpDataNeededToCheck) {
-            return checkAllDataPopulatedForPopup(moduleSn, businessUnit);
+            return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, chLetterCnt);
         } else {
             return false;
         }
     }
 
-    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit) {
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit,int chLetterCnt) {
         List<CH5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, CH5WhyPopup.class, businessUnit, "chsn");
         List<Long> allMtsns = popUpData.
         stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
@@ -4883,6 +4888,10 @@ public class ComplaintHandlingService {
                 stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
         allMtsns.addAll(popUpData.
                 stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
-        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CH");
+
+        if (allMtsns.size() < chLetterCnt * 5) {
+            return false;
+        }
+        return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CH");
     }
 }

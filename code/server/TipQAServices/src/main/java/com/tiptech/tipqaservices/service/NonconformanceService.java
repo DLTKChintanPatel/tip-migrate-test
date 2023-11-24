@@ -111,6 +111,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -212,6 +213,7 @@ import com.tiptech.tipqaservices.dto.ValidationReportDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -402,6 +404,12 @@ public class NonconformanceService {
 
     @Autowired
     private InspectionService inspectionService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     @Autowired
     private SecurityDAO securityDAO;
@@ -4597,6 +4605,14 @@ public class NonconformanceService {
                 return response;
             }
         }
+        List<Ncline> nclines = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
+
+        int ncLetterCnt = nclines.stream()
+                .filter(ncLine -> ncLine.getNcLetter().length() == 1).toList().size();
+        if (checkPopupDataNeeded(ncTypeHistObj, originalStatus, nonconformObj.getNcsn(), req.getBusinessUnit(), ncLetterCnt)) {
+            response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
+            return response;
+        }
 
         boolean doSave= true;
         switch (finalStatus) {
@@ -4666,7 +4682,6 @@ public class NonconformanceService {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
                 }
-                List<Ncline> nclines = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
                 boolean prevent = false;
                 boolean warning = false;
 
@@ -9695,5 +9710,47 @@ public class NonconformanceService {
             }
         }
         return response;
+    }
+
+    public boolean checkPopupDataNeeded(NcTypeHistDTO ncTypeObj, NonconformanceStatus originalStatus, long moduleSn, String businessUnit,
+                                        int ncLineCnt) {
+        boolean popUpDataNeededToCheck = false;
+        switch (originalStatus) {
+            case NEW:
+                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltPrePop()) ? true : false;
+                break;
+            case WCA:
+                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltCaPop()) ? true : false;
+                break;
+            case WD:
+                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltDisPop()) ? true : false;
+                break;
+            case WCL:
+                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltClsPop()) ? true : false;
+                break;
+        }
+        if (popUpDataNeededToCheck) {
+            return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, ncLineCnt);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit, int ncLineCnt) {
+        List<NC5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, NC5WhyPopup.class, businessUnit, "ncsn");
+        List<Long> allMtsns = popUpData.
+                stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy2Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy3Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
+        if (allMtsns.size() < ncLineCnt * 5) {
+            return false;
+        }
+        return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
     }
 }

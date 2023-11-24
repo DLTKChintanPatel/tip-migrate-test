@@ -2085,7 +2085,10 @@ public class CorrectiveActionService extends BaseDAO {
             return response;
         }
         String ccLoginId = "";
-        if (checkPopupDataNeeded(caTypeObj, previousStatus, correctObj.getCasn(), req.getBusinessUnit())) {
+        List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+        int caLetterCnt = calineDList.stream()
+                .filter(caLine -> caLine.getCaLetter().length() == 1).toList().size();
+        if (checkPopupDataNeeded(caTypeObj, previousStatus, correctObj.getCasn(), req.getBusinessUnit(), caLetterCnt)) {
             response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
             return response;
         }
@@ -2096,7 +2099,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setMessage("INVALID_CA_STATUS");
                     return response;
                 }
-                List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+
                 if (calineDList == null || calineDList.isEmpty()) {
                     response.setMessage("WARN_DISCREPANCY_LETTER");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -4655,7 +4658,8 @@ public class CorrectiveActionService extends BaseDAO {
         return tabColNameMap;
     }
 
-    public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit) {
+    public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit,
+                                        int caLetterCnt) {
         boolean popUpDataNeededToCheck = false;
         switch (originalStatus) {
             case "NEW":
@@ -4666,13 +4670,13 @@ public class CorrectiveActionService extends BaseDAO {
                 break;
         }
         if (popUpDataNeededToCheck) {
-            return checkAllDataPopulatedForPopup(moduleSn, businessUnit);
+            return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
         } else {
             return false;
         }
     }
 
-    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit) {
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit, int caLetterCnt) {
         List<CA5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, CA5WhyPopup.class, businessUnit, "casn");
         List<Long> allMtsns = popUpData.
                 stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
@@ -4684,6 +4688,9 @@ public class CorrectiveActionService extends BaseDAO {
                 stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
         allMtsns.addAll(popUpData.
                 stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
-        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CA");
+        if (allMtsns.size() < caLetterCnt * 5) {
+            return false;
+        }
+        return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CA");
     }
 }

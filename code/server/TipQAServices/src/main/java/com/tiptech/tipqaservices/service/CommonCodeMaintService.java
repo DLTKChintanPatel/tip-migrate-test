@@ -8719,6 +8719,7 @@ public class CommonCodeMaintService {
                         popUpresponse.setModule5WhyPopupPk(ch5WhyPopupAudit.getcH5WhyPopupPk());
                         popUpresponse.setModulesn(ch5WhyPopupAudit.getChsn());
                         popUpresponse.setModuleType(request.getModuleName());
+                        popUpresponse.setLetter(request.getLetter());
                         setMemoTextFor5WhyEditors(popUpresponse);
                         PropertyHelper.copyProperties(popUpresponse, temp);
                         responseList.add(temp);
@@ -8732,6 +8733,7 @@ public class CommonCodeMaintService {
                         popUpresponse.setModule5WhyPopupPk(ch5WhyPopup.getcH5WhyPopupPk());
                         popUpresponse.setModulesn(ch5WhyPopup.getChsn());
                         popUpresponse.setModuleType(request.getModuleName());
+                        popUpresponse.setLetter(request.getLetter());
                         setMemoTextFor5WhyEditors(popUpresponse);
                         PropertyHelper.copyProperties(popUpresponse, temp);
                         responseList.add(temp);
@@ -8747,6 +8749,7 @@ public class CommonCodeMaintService {
                         popUpresponse.setModule5WhyPopupPk(nc5WhyPopupAudit.getNc5WhyPopupPk());
                         popUpresponse.setModulesn(nc5WhyPopupAudit.getNcsn());
                         popUpresponse.setModuleType(request.getModuleName());
+                        popUpresponse.setLetter(request.getLetter());
                         setMemoTextFor5WhyEditors(popUpresponse);
                         PropertyHelper.copyProperties(popUpresponse, temp);
                         responseList.add(temp);
@@ -8760,6 +8763,7 @@ public class CommonCodeMaintService {
                         popUpresponse.setModule5WhyPopupPk(nc5WhyPopup.getNc5WhyPopupPk());
                         popUpresponse.setModulesn(nc5WhyPopup.getNcsn());
                         popUpresponse.setModuleType(request.getModuleName());
+                        popUpresponse.setLetter(request.getLetter());
                         setMemoTextFor5WhyEditors(popUpresponse);
                         PropertyHelper.copyProperties(popUpresponse, temp);
                         responseList.add(temp);
@@ -8775,6 +8779,7 @@ public class CommonCodeMaintService {
                         popUpresponse.setModule5WhyPopupPk(ca5WhyPopupAudit.getCa5WhyPopupPk());
                         popUpresponse.setModulesn(ca5WhyPopupAudit.getCasn());
                         popUpresponse.setModuleType(request.getModuleName());
+                        popUpresponse.setLetter(request.getLetter());
                         setMemoTextFor5WhyEditors(popUpresponse);
                         PropertyHelper.copyProperties(popUpresponse, temp);
                         responseList.add(temp);
@@ -8788,12 +8793,18 @@ public class CommonCodeMaintService {
                         popUpresponse.setModule5WhyPopupPk(ca5WhyPopup.getCa5WhyPopupPk());
                         popUpresponse.setModulesn(ca5WhyPopup.getCasn());
                         popUpresponse.setModuleType(request.getModuleName());
+                        popUpresponse.setLetter(request.getLetter());
                         setMemoTextFor5WhyEditors(popUpresponse);
                         PropertyHelper.copyProperties(popUpresponse, temp);
                         responseList.add(temp);
                     }
                 }
             }
+        } else {
+            Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+            temp.setLetter(request.getLetter());
+            temp.setModuleType(request.getModuleName());
+            responseList.add(temp);
         }
         response.setWhyPopUPList(responseList);
         return response;
