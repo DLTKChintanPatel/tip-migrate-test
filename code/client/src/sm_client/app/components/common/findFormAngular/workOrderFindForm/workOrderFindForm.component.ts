@@ -27,6 +27,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     @Output() onOkClickedMultiple= new EventEmitter<WorkOrderFindFormListEvent>();
     @Output() onChildOkClicked= new EventEmitter<any>();
     @Output() onCancelClicked= new EventEmitter<any>();
+    @Input() assocWoPartNumber: string;
     multiSelect: boolean = false;
     context: string = null;
     findFormData: FindFormDataType;
@@ -250,6 +251,9 @@ export class WorkOrderFindFormComponent implements OnInit {
         if ( this.findFormData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
+        if(this.assocWoPartNumber) {
+            this.findFormData.partNumber = this.assocWoPartNumber;
+        }
         let params : SfeFindWorkOrderListRequestDTO = {
             workOrder:                 this.findFormData.workOrder,
             partNumber:                this.findFormData.partNumber,
@@ -361,6 +365,9 @@ export class WorkOrderFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean, excludeWorkOrderOpSteps?: boolean, context?:string, traceMethod?:string, forcedPartNumber?:string, fromScreen?:any, findFormParams?: any) {
         this.clearFields();
+        if(this.assocWoPartNumber) {
+            this.findFormData.partNumber = this.assocWoPartNumber;
+        }
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.setup(forcedPartNumber, traceMethod);

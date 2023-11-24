@@ -789,10 +789,10 @@
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-sm-9" style="text-align:right; margin-top:10px;">
-                        <label>{{vari[0].WO_QTY_TO_ADD}}</label>
+                        <label>{{vari[0].WO_NC_QTY_TO_ADD}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='ncIdentification23' type="text" validate-number class="form-control" [(ngModel)]="woQtyToAdd" min="1" max="{{woQtyMax}}" />
+                        <input id='ncIdentification23' type="text" validate-number class="form-control" [(ngModel)]="ncQtyToAdd" min="1" max="{{woQtyMax}}" />
                     </div>
                 </div>
             </div>
@@ -897,6 +897,7 @@
 <tip-work-order-find-form
     [lang]="vari[0]"
     [associatedWorkOrders]="associatedWorkOrders"
+    [assocWoPartNumber] = "ncRecord?.ncPn"
     *ngIf="workOrderFindForm.componentLoaded"
     (onOkClicked)="selectWorkOrderFind($event)"
 ></tip-work-order-find-form>

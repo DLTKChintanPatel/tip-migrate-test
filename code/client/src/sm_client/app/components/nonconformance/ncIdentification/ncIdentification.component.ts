@@ -395,6 +395,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     oldPoNumber: string;
     oldWorkOrder: string;
     physicalAccountabilityModalOpened: boolean;
+    ncQtyToAdd: number;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -6703,29 +6704,23 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!alreadyExists) {
             this.assocWo = workOrder;
             this.woQtyToAdd = workOrder.orderQty;
-
-            if (this.ncRecord.ncSerials == "F") {
-                if (this.ncType.adjustNcQtyToWoQty == "T") {
-                    this.appendAssocWO(this.assocWo);
-                    this.updateAssociatedWO(null, null);
-                } else {
-                    this.woQtyMax = workOrder.orderQty;
-                    showModal('#assocWoQty');
-                }
-            } else {
-                if (this.ncType.autoAllocateWoSn == "F") {
-                    this.openAllocateDeallocateWorkOrderModal(this.assocWo.workOrder, true);
-                } else {
-                    this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
-                }
-            }
+            this.woQtyMax = workOrder.orderQty;
+          
+            showModal('#assocWoQty'); 
         }
     }
 
     assocWoQtyAccept(): void {
-        showModal('#assocWoQty');
-        this.appendAssocWO(this.assocWo);
-        this.updateAssociatedWO(null, null);
+        if (this.ncRecord.ncSerials == "F") {     
+            this.appendAssocWO(this.assocWo);
+            this.updateAssociatedWO(null, null);
+        } else {
+            if (this.ncType.autoAllocateWoSn == "F") {
+                this.openAllocateDeallocateWorkOrderModal(this.assocWo.workOrder, true);
+            } else {
+                this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
+            }
+        }     
     }
 
     appendAssocWO(workOrder: NcAssocWorkOrder): void {
@@ -6945,7 +6940,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "workOrderList":         this.associatedWoListGridData,
             "selectedNcLetterLines": selectedNcLetterLines,
             "traceabilityList":      serialNumbers,
-            "isSerialized":          (this.ncRecord.ncSerials == 'T')
+            "isSerialized":          (this.ncRecord.ncSerials == 'T'),
+            "ncQtyToAdd":            this.ncQtyToAdd
         };
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {

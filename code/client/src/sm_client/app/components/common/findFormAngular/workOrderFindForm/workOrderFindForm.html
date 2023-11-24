@@ -18,7 +18,7 @@
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang.PART_NUMBER}}</label>
-                    <input id='workOrderFindForm2' type="text" class="form-control" [disabled]="forcedPartNumber != '' || findFormData.disablePartNumber" [(ngModel)]="findFormData.partNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
+                    <input id='workOrderFindForm2' type="text" class="form-control" [disabled]="forcedPartNumber != '' || findFormData.disablePartNumber" [(ngModel)]="findFormData.partNumber? findFormData.partNumber : assocWoPartNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
                     <datalist id="workOrderPnList">
                         <option *ngFor="let pnData of partNumberMRUValues" value="{{pnData}}"></option>
                     </datalist>
