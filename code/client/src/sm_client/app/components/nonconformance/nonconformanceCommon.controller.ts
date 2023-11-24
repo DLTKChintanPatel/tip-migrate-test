@@ -2051,7 +2051,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     moduleSn : ncRecord.ncsn,
                     letter : letter,
                     record : ncRecord,
-                    isRequired : isRequired 
+                    isRequired : isRequired
                 };
                 this.fiveWhyPopUpTitle = "Popup Id 84 - NC 5 Why Popup";
                 element.openPopup5Why(params);

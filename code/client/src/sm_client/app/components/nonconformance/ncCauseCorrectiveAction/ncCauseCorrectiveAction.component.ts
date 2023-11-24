@@ -1223,7 +1223,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 } else {
-                    if (this.stateParams.autoDisplayPopup84) {
+                    if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
                         this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
                     }
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);

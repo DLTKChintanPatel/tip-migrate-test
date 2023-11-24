@@ -162,13 +162,13 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
 
     openPopup5Why(params?: {screenIsViewOnly: boolean, moduleSn?: number, letter?: string
-    ,letterOrd?: any,  record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean}) {
+    ,record?: any, lineItem?: any, isPreview?: boolean, isRequired?: boolean}) {
         this.screenIsViewOnly = params.screenIsViewOnly;
         this.moduleSn = params.moduleSn;
-        this.letter = params.letter;
+        this.letter = params.letter ? params.letter.charAt(0) : null;
         this.record = params.record;
         this.lineItem = params.lineItem;
-        this.letterOrd = params.letterOrd;
+        this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
         this.isRequired = params.isRequired;
         if (!this.isPreview) {

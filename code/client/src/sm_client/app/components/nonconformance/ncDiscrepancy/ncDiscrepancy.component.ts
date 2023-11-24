@@ -2515,6 +2515,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.tipSharedService.messageDialogBoxService.show("MAX_NC_LINES", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        this.addedNewLine = false;
         this.saveData().then(() => {
             this.addLine();
         }).catch(() => {
@@ -3081,7 +3082,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     if (this.stateParams.autoDisplayPopup75) {
                         this.openPopup(75);
                     }
-                    if (this.stateParams.autoDisplayPopup84) {
+                    if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
                         this.openPopup84(isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
                     }
                 }

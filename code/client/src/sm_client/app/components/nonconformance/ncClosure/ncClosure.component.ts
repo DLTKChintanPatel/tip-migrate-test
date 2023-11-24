@@ -618,7 +618,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             this.currentLetterScope.currentNumber = i;
             this.ncLineItem = this.getNCLineCls(i);
-            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+            if (this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F' && this.ncType.typeClsPopup !== 84) {
                 this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -1180,7 +1180,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 if (this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
                     this.setScreenViewOnly();
                 }
-                if (this.stateParams.autoDisplayPopup84) {
+                if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
                     this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
                 }
                 // this.updateViews();
