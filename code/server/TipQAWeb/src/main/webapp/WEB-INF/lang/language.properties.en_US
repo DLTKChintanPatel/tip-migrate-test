@@ -11787,3 +11787,5 @@ PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY=Print list of all Audits in current que
 PRINT_ALL_AUDITS_IN_CURRENT_QUERY=Print all Audits in current query
 PRINT_SELECTED_AUDITS=Print selected Audits
 AUDIT_MANAGEMENT_REPORT=Audit Management Report
+NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE=No NC Types defined with "NC Type Available When Creating Multiple NCs" set to True
+SAME_STANDARD_TOOL_NUM_WARN=Asset Number cannot be added as a relation to itself. Please enter a different Asset Number.
