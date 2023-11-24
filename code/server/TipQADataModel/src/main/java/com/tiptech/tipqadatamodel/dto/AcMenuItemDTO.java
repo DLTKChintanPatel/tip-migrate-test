@@ -45,8 +45,10 @@ public class AcMenuItemDTO {
         this.menuItemDesc = (StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore((String) row[4]));
         this.menuType = ((String) row[5]);
         this.moduleType = ((String) row[6]);
-        bd = ((BigDecimal) row[7]);
-        this.parentMenuId = (bd.longValue());
+        if (row[8] != null) {
+            bd = ((BigDecimal) row[7]);
+            this.parentMenuId = (bd.longValue());
+        }
         this.securityGroup = ((String) row[8]);
         this.businessUnit = ((String) row[9]);
         if (row[10] != null) {
