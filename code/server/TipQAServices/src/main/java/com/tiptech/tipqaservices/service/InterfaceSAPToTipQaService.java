@@ -782,6 +782,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgCustomerSites stgCustomerSites = populateCustomerSitesFromJSON( customerSitesObject, logDTO.getAgentInfo());
+            stgCustomerSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Customer Sites record: " + stgCustomerSites.getCustomerNumber());
             response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
@@ -796,6 +797,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgCustomerSiteContacts stgCustomerSitesContacts = populateCustomerSiteContactsFromJSON( customerSiteContactsObject, logDTO.getAgentInfo(), hostAddress);
+            stgCustomerSitesContacts.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Customer Sites record: " + stgCustomerSitesContacts.getCustomerNumber());
             response = stgCustomerDAO.saveCustomerSiteContacts(stgCustomerSitesContacts, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());

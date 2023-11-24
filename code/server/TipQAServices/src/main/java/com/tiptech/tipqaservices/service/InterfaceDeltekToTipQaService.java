@@ -2220,6 +2220,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgCustomerSites.setFaxNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
                     stgCustomerSites.setEmailAddress(StringHelper.getStringValueFromQueryResult(queryResult[15]));
                     stgCustomerSites.setInstitution(StringHelper.getStringValueFromQueryResult(queryResult[16]));
+                    stgCustomerSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                     response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
                     if (canUpdateCurrentDate(hostRecordDate, currentDate)) {

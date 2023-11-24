@@ -3229,6 +3229,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgCustomerSites.setFaxNumber((String) queryResult[16]);
                     stgCustomerSites.setEmailAddress((String) queryResult[17]);
                     stgCustomerSites.setInstitution((String) queryResult[18]);
+                    stgCustomerSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                     response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {
@@ -3340,6 +3341,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgCustomerSiteContacts.setLastName((String) queryResult[8]);
                     stgCustomerSiteContacts.setFirstName((String) queryResult[9]);
                     stgCustomerSiteContacts.setEmailAddress((String) queryResult[10]);
+                    stgCustomerSiteContacts.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() +
