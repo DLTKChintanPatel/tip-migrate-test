@@ -1554,7 +1554,13 @@ export class ShopFloorExecutionService {
                 "allowEditing": false,
                 "dataField": 'llComponentBomConfigId',
                 "caption":   lang["BOM_CONFIGURATION_ID"],
-            }
+            },
+            {
+                "alignment": 'center',
+                "allowEditing": false,
+                "dataField": 'llComponentType',
+                "caption":   lang["COMPONENT_TYPE"],
+            },
         ];
         return columns;
     }
