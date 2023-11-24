@@ -1326,7 +1326,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Boolean response = true;
         try {
             StgVendorSites stgVendorSites = interfaceD365ViewsToTipQaDAO.populateVendorSitesFromJSON(vendorSitesJson, logDTO.getAgentInfo());
-
+            stgVendorSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Vendor Sites record: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode());
             response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
