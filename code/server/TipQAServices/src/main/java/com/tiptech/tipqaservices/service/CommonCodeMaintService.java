@@ -8564,6 +8564,7 @@ public class CommonCodeMaintService {
         ch5WhyPopup.setChLetter(request.getLetter());
         ch5WhyPopup.setDateModified(dateUtils.getCurrentUTCDate());
         ch5WhyPopup.setRevision(request.getRevision() + 1);
+        ch5WhyPopup.setChLetterOrd(request.getLetterOrd());
         codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopup);
         PropertyHelper.copyProperties(ch5WhyPopup, ch5WhyPopupAudit);
         codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopupAudit);
@@ -8578,6 +8579,7 @@ public class CommonCodeMaintService {
         nc5WhyPopup.setNcLetter(request.getLetter());
         nc5WhyPopup.setDateModified(dateUtils.getCurrentUTCDate());
         nc5WhyPopup.setRevision(request.getRevision() + 1);
+        nc5WhyPopupAudit.setNcLetterOrd(request.getLetterOrd());
         codeMaintenanceUtilDAO.saveOrUpdate(nc5WhyPopup);
         PropertyHelper.copyProperties(nc5WhyPopup, nc5WhyPopupAudit);
         codeMaintenanceUtilDAO.saveOrUpdate(nc5WhyPopupAudit);
@@ -8592,6 +8594,7 @@ public class CommonCodeMaintService {
         ca5WhyPopup.setCaLetter(request.getLetter());
         ca5WhyPopup.setDateModified(dateUtils.getCurrentUTCDate());
         ca5WhyPopup.setRevision(request.getRevision() + 1);
+        ca5WhyPopup.setCaLetterOrd(request.getLetterOrd());
         codeMaintenanceUtilDAO.saveOrUpdate(ca5WhyPopup);
         PropertyHelper.copyProperties(ca5WhyPopup, ca5WhyPopupAudit);
         codeMaintenanceUtilDAO.saveOrUpdate(ca5WhyPopupAudit);
