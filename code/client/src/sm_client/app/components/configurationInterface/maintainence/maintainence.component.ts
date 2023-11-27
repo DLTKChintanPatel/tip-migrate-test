@@ -23,7 +23,6 @@ import { Workbook } from 'exceljs';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { saveAs } from 'file-saver';
 
-
 @Component({
     selector: 'maintainence',
     templateUrl: '/maintainence.html'
