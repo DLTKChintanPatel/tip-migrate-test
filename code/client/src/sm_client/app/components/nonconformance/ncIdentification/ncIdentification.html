@@ -780,7 +780,7 @@
 </div>
 
 <div class="modal2" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
+    style="margin-top: 40px; z-index: 1050;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -800,7 +800,7 @@
                 <button id='ncIdentificationButton50' type="button" class="btn btn-primary" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">
                     <div class="fixed-length" style="width: 55px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button id='ncIdentificationButton51' type="button" class="btn btn-default" attr.title="{{vari[0].OK}}" (click)="assocWoQtyAccept()" data-dismiss="modal">
+                <button id='ncIdentificationButton51' type="button" class="btn btn-default" attr.title="{{vari[0].OK}}" (click)="assocWoQtyAccept()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK}}</div>
                 </button>
             </div>
@@ -897,7 +897,6 @@
 <tip-work-order-find-form
     [lang]="vari[0]"
     [associatedWorkOrders]="associatedWorkOrders"
-    [assocWoPartNumber] = "ncRecord?.ncPn"
     *ngIf="workOrderFindForm.componentLoaded"
     (onOkClicked)="selectWorkOrderFind($event)"
 ></tip-work-order-find-form>

@@ -6711,7 +6711,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     assocWoQtyAccept(): void {
-        if (this.ncRecord.ncSerials == "F") {     
+        if(this.ncQtyToAdd == undefined || this.ncQtyToAdd == null) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_Nonconforming_Quantity;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        } else if (this.ncRecord.ncSerials == "F") {     
             this.appendAssocWO(this.assocWo);
             this.updateAssociatedWO(null, null);
         } else {
@@ -6721,6 +6725,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
             }
         }     
+        hideModal('#assocWoQty'); 
     }
 
     appendAssocWO(workOrder: NcAssocWorkOrder): void {
