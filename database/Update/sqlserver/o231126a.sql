@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 11/20/2023
+       date: 11/26/2023
    versions: 10.18
       issue: 2006380
        desc: Add menu item access record for "DM -> Document Management -> Wher Used" tab and Create DM_WHERE_USED table.
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
 	
 BEGIN
-	filename := 'o231120a';
+	filename := 'o231126a';
 	res := update_begin_step(filename, '10.18');
 	
 	IF res = 1 THEN

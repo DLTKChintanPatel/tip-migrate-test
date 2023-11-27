@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 11/20/2023
+       date: 11/26/2023
    versions: 10.18
       issue: 2006380
        desc: Add menu item access record for "DM -> Document Management -> Wher Used" tab and Create DM_WHERE_USED table.
@@ -13,7 +13,7 @@ DECLARE @res int;
 DECLARE @cnt int;
 DECLARE @ex int;
 
-SELECT @filename = 'm231120a';
+SELECT @filename = 'm231126a';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 IF @res = 1
 BEGIN
