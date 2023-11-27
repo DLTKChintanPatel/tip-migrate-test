@@ -110,6 +110,10 @@ export class GtTypeCommonController extends BaseComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
+    showYesNoWarningMessage(msg: string, callback: (response: string) => void): void {
+        this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(callback);
+    }
+
     formatDate(): void {
         this.domain.gtType.revisionDate = this.domain.gtType.revisionDate ? frmtDateToDate( this.domain.gtType.revisionDate ) : null;
     }
