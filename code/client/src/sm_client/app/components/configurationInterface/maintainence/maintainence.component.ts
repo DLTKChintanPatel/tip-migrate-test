@@ -307,6 +307,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             }).then(() => {
                 workbook.xlsx.writeBuffer().then((buffer) => {
                     saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
+                    this.isExporting = false;
                 });
             });
             e.cancel = true;
@@ -1345,7 +1346,6 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         });
                     }
                     if (this.isExporting) {
-                        this.isExporting = false;
                         return Promise.resolve({
                             "data":       this.agentMaintenanceGrid[this.agentParentGrids[i].grid],
                             "totalCount": this.totalCountList[this.agentParentGrids[i].grid]
