@@ -5,13 +5,13 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
 
 public class DmWhereUsedRequestDTO extends BaseRequestDTO {
-    private List<DmWhereUsedDTO> dmWhereUsedList;
+    private List<DmWhereUsedDTO> dmWhereUsedDTOList;
 
-    public List<DmWhereUsedDTO> getDmWhereUsedList() {
-        return dmWhereUsedList;
+    public List<DmWhereUsedDTO> getDmWhereUsedDTOList() {
+        return dmWhereUsedDTOList;
     }
 
-    public void setDmWhereUsedList(List<DmWhereUsedDTO> dmWhereUsedList) {
-        this.dmWhereUsedList = dmWhereUsedList;
+    public void setDmWhereUsedDTOList(List<DmWhereUsedDTO> dmWhereUsedDTOList) {
+        this.dmWhereUsedDTOList = dmWhereUsedDTOList;
     }
 }

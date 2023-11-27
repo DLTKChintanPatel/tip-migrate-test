@@ -3991,24 +3991,26 @@ public class DMDocumentService {
 
     public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req) {
         BaseDTO response = new BaseDTO();
-        for (DmWhereUsedDTO dto: req.getDmWhereUsedList()) {
+        for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
             AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), null,
                     dto.getAttachmentGrp(), dto.getBusinessUnit());
             List<AttachmentResponseDTO> attachmentList = attachmentsDAO.getDmAttachmentList(attachmentRequestDTO);
 
-//            If multiple DMs are removed before saving, we cannot identify all removed attachments using current attachmentGrp.
+//            If multiple DMs are removed before saving data, we cannot identify all removed attachments using current attachmentGrp.
 //            In this case, we need to use previous attachmentGrp.
-            List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
-                    dto.getModuleType(), dto.getBusinessUnit());
-            List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream()
-                    .filter(dmWhereUsed -> attachmentList.stream().noneMatch(att -> att.getAtSn() == dmWhereUsed.getAtSn()))
-                    .toList();
-            removedDmAttachList.forEach(dmWhereUsed -> {
-                dmWhereUsed.setActive("I");
-                dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
-                dmWhereUsed.setRevisedBy(userInfo.getLoginId());
-                attachmentsDAO.saveOrUpdate(dmWhereUsed);
-            });
+            if (dto.getPrevAttachGrp() > 0) {
+                List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
+                        dto.getModuleType(), dto.getBusinessUnit());
+                List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream()
+                        .filter(dmWhereUsed -> attachmentList.stream().noneMatch(att -> att.getAtSn() == dmWhereUsed.getAtSn()))
+                        .toList();
+                for (DmWhereUsed dmWhereUsed: removedDmAttachList) {
+                    dmWhereUsed.setActive("I");
+                    dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+                    dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+                    attachmentsDAO.saveOrUpdate(dmWhereUsed);
+                }
+            }
 
             for (AttachmentResponseDTO att: attachmentList) {
                 List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
@@ -4017,8 +4019,8 @@ public class DMDocumentService {
                 if (!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
                     dmWhereUsed = dmWhereUsedList.get(0);
                 }
-                org.springframework.beans.BeanUtils.copyProperties(dto, dmWhereUsed, "dmWhereUsedPk");
-                org.springframework.beans.BeanUtils.copyProperties(att, dmWhereUsed);
+                PropertyHelper.copyProperties(dto, dmWhereUsed, new String[]{"dmWhereUsedPk"});
+                PropertyHelper.copyProperties(att, dmWhereUsed);
                 dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
                 dmWhereUsed.setRevisedBy(userInfo.getLoginId());
                 dmWhereUsed.setLinked(att.getStoreDoc());
