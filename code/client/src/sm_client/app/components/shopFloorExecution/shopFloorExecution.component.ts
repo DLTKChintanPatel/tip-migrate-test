@@ -480,6 +480,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     lang: any;
     woNotes: string;
     skipLowerLevelValidation: boolean;
+    isTcLowerGridFirstLoad: boolean;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -4697,7 +4698,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.updateTotalIssuedQuantities();
 
         this.filterChange();
-        this.tcGridLoaded = true;
         this.sortTraceableGrid();
         let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
         
@@ -4719,6 +4719,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
             this.loadLowerLevelCommentAttachments(dataGrid.getSelectedRowsData()[0]);
+            this.tcGridLoaded = true;
         }, 100);
     }
 
@@ -4818,6 +4819,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.showTcmItemsOnly = false;
                 this.showOpenQuantityOnly = false;
                 this.showCurrentOperationSelected = false;
+
+                if(this.isTcLowerGridFirstLoad) {
+                    this.filterChange();
+                    this.isTcLowerGridFirstLoad = false;
+                }
             }
         };
 
@@ -5473,6 +5479,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             ];
             comboFilter.push(tiOnlyFilter);
             comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
+            if(this.buHasCostpointInterfaceProfile()) {
+                comboFilter.push([ [ "llComponentType", "<>", "" ], "and", [ "llComponentType", "<>", "S" ], "and", [ "llComponentType", "<>", "B" ] ]);
+            }
         }
 
         if (dataGrid && comboFilter.length > 0) {
@@ -8202,7 +8211,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             this.getTcLowerLevelListForMassDataEntry();
         }
-
+        
+        this.isTcLowerGridFirstLoad = true;
         showModal("#recordTraceabilityModal");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
     }
@@ -12830,5 +12840,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isBuHostTransactionProject(): boolean {
         return this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P';
+    }
+
+    buHasCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(ip => ip.mrpType === 'DELTEK') != null;
     }
 }
