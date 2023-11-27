@@ -1009,6 +1009,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
+                        this.updateDmWhereUsedList();
                     }
                 } );
             }
@@ -2440,7 +2441,15 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             return true;
         }
     }
- 
+
+    updateDmWhereUsedList(): void {
+        this.specificInstructionAttachment.settings.prevAttachGrp = this.specificInstructionAttachment.settings.attachmentGrp;
+        this.specificInstructionAttachment.settings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
+        this.specificInstructionAttachment.settings.planNumber = this.specificInstructionRecord.planNumber;
+        this.specificInstructionAttachment.settings.planRevision = this.specificInstructionRecord.planRevision;
+        this.specificInstructionAttachment.settings.operationCode = this.specificInstructionRecord.operationCode;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.specificInstructionAttachment]);
+    }
 
 }   
 

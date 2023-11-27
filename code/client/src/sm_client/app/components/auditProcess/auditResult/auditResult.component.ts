@@ -31,7 +31,7 @@ import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../.
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SavedCriteriaListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListResponseDTO.model';
 import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 import { StateParams } from '@uirouter/core';
@@ -954,6 +954,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#warningMessAm');
             }
+            this.updateDmWhereUsedListForAmRecord();
             this.domain.amRecord = data.auditIdentificationData.amRecord;
             this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
             this.domain.selectedListRow = this.domain.amRecord;
@@ -972,6 +973,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     showModal('#warningMessAm');
                 } else {
                     if (data.isSuccess) {
+                        this.updateDmWhereUsedListForCriteria(key.amResult.resultAttachmentGrp);
                         lodash.merge(key.amResult, data.amResult);
                         key.amResult.isTextRevised = 'F';
                         this.dataChanged = false;
@@ -1157,6 +1159,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     self2.unsavedDataIsOk = true;
                     resolveFunc();
                 } else {
+                    this.updateDmWhereUsedListForAmRecord();
                     self2.clearRecordChanged();
                     self2.saveCustomElementsData().then(() => {
                         self2.unlockAudit();
@@ -1588,6 +1591,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                     this.warningMessage = this.getVariMessage(data1.message);
                                     showModal('#warningMessAm');
                                 }
+                                this.updateDmWhereUsedListForAmRecord();
                                 this.domain.amRecord = data1.auditIdentificationData.amRecord;
                                 this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
                                 this.domain.selectedListRow = this.domain.amRecord;
@@ -3122,5 +3126,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     getPfStatusFromCode(code: string): string {
         return this.pfCodeToStatus.get(code);
+    }
+
+    updateDmWhereUsedListForAmRecord(): void {
+        let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "auditorsRemarks");
+        this.auditorsRemarksAttachSettings.prevAttachGrp = this.domain.amRecord.attachmentGrp;
+        this.domain.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+    }
+
+    updateDmWhereUsedListForCriteria(prevResultAttachmentGrp: number): void {
+        let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "resultText");
+        this.resultAttachSettings.prevAttachGrp = prevResultAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
     }
 }

@@ -490,6 +490,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
+                            this.updateDmWhereUsedList();
                             this.loadData(data.taskPlanTemplateNameData ?? []);
                             this.domain.relationDataEdited = false;
                             this.relationNewRecord = false;
@@ -768,5 +769,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         }
 
         return true;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.ncTaskCodeAttachment.settings.prevAttachGrp = this.ncTaskCodeAttachment.settings.attachmentGrp;
+        this.ncTaskCodeAttachment.settings.attachmentGrp = this.selectedRelation.attachGrpTaskPlan;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskCodeAttachment]);
     }
 }

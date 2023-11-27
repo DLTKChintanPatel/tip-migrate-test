@@ -24,7 +24,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
@@ -663,6 +663,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return Promise.resolve([]);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.chData.chClosures = data.chClosures;
                     super.chDataWasSaved ();
                     this.dataLoading = true;
@@ -1324,5 +1325,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     setClosureEditAccess() {
         return (!this.objectIsEmpty(this.userData.menuAccessMap.CHtsClosure503) && this.userData.menuAccessMap.CHtsClosure503.accessType == 'E');
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.clsAttachSettings.attachmentGrp = this.chLineItem.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

@@ -1146,6 +1146,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                                     }
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
+									this.updateDmWhereUsedList();
                                     this.domain.setIsCaCreating( false );
                                     this.domain.setIsCaUpdating( false );
                                     this.caRecord = this.caData.caResults = lodash.clone( data.caRecord );
@@ -1780,6 +1781,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     shouldHideAddDataSegmentButton() {
         return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
 }

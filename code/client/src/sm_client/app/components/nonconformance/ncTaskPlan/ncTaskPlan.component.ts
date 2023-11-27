@@ -122,6 +122,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     thisContext: any;
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
+    taskPlanGridDataCopy: NcTaskPlanExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, 
@@ -677,6 +678,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList);
                 this.skillLevels = result.skillLevels;
                 this.resetRevisionFlag();
+                this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
                 this.updateViews();
             }
         });
@@ -1029,6 +1031,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         }
                         this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans);
                         this.resetRevisionFlag();
+                        this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
+                        this.updateDmWhereUsedList();
                         this.updateViews();
                         this.fillMemoText();
                         this.isRowUpdated = false;
@@ -1775,5 +1779,18 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
         }
         return validationMsg;
+    }
+
+    updateDmWhereUsedList(): void {
+        for (let savedRow of this.ncTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.taskInsAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpTaskPlan : 0;
+                this.taskInsAttachment.settings.attachmentGrp = savedRow?.attachGrpTaskPlan;
+                this.resultsAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpResult : 0;
+                this.resultsAttachment.settings.attachmentGrp = savedRow?.attachGrpResult;
+                TipAttachmentBarComponent.updateDmWhereUsedList(this.taskPlanAttachmentBarComponents);
+            }
+        }
     }
 }

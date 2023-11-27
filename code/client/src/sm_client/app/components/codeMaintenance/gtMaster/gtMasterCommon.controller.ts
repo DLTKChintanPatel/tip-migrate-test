@@ -36,6 +36,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -187,6 +188,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 }
                             }
                         } else {
+                            this.updateDmWhereUsedList();
                             this.domain.gtMaster = data;
                             this.saveCustomElementsData().then(() => {
                                 this.unlockGtMaster(this.domain.gtMaster.toolNum);
@@ -1255,5 +1257,18 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     isToolNumEditable(): boolean {
         return this.domain.gtType.autoSequenceToolnumbers != "T" || this.domain.gtType.forceAutoSequenceUse != "T";
+    }
+
+    updateDmWhereUsedList(): void {
+        if (this.domain.commentAttachment) {
+            this.domain.commentAttachment.settings.prevAttachGrp = this.domain.commentAttachment.settings.attachmentGrp;
+            this.domain.commentAttachment.settings.attachmentGrp = this.domain.gtMaster.attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
+        }
+        if (this.domain.toolLimitationAttachment) {
+            this.domain.toolLimitationAttachment.settings.prevAttachGrp = this.domain.toolLimitationAttachment.settings.attachmentGrp;
+            this.domain.toolLimitationAttachment.settings.attachmentGrp = this.domain.gtMaster.toolLimitationAttachGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.toolLimitationAttachment]);
+        }
     }
 }

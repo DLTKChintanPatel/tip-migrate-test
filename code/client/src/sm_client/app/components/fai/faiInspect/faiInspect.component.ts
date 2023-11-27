@@ -854,6 +854,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.faiListData.push( data );
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = data;
@@ -881,6 +882,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         // copy to selectedRow
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
@@ -1240,5 +1242,11 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     openZoomMemo (e, element) {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

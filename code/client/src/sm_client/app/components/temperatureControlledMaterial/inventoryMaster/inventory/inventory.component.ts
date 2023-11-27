@@ -592,9 +592,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.clearRecordMultipleCopyChanges();
                                         $('#containerInput').focus();
                                     } else if (data.inventory) {
+                                        this.updateDmWhereUsedList();
                                         this.handleLastSavedInventory(data);
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
+                                        this.updateDmWhereUsedList(data.inventoryList.map(inv => inv.attachmentGrp));
                                         this.inventoryList = lodash.cloneDeep(data.inventoryList);
                                         for ( let inventoryItem = 0 ; inventoryItem <  this.inventoryList.length; inventoryItem++) {
                                             this.inventoryList[inventoryItem].siteCode = this.record.siteCode;
@@ -1576,6 +1578,20 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             }
         } else {
             this.shelfLifeCalcDateType = 'N/A';
+        }
+    }
+
+    updateDmWhereUsedList(attachmentGrpList?: number[]): void {
+        if (attachmentGrpList) {
+            for (let attachmentGrp of attachmentGrpList) {
+                this.inventoryMasterAttachmentComponent.settings.prevAttachGrp = 0;
+                this.inventoryMasterAttachmentComponent.settings.attachmentGrp = attachmentGrp;
+                TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMasterAttachmentComponent]);
+            }
+        } else {
+            this.inventoryMasterAttachmentComponent.settings.prevAttachGrp = this.inventoryMasterAttachmentComponent.settings.attachmentGrp;
+            this.inventoryMasterAttachmentComponent.settings.attachmentGrp = this.record.attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMasterAttachmentComponent]);
         }
     }
 }

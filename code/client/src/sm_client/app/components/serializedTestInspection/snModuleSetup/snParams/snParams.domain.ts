@@ -25,7 +25,7 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
     relationDataEdited: boolean;
     saveDataDisable: boolean;
     localizationService: LocalizationService;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     dataChanged: boolean;
     recordNotEditing: boolean;
     selectedListRow: ExtendedSnSetupDTO = {};
@@ -56,7 +56,7 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
         this.screenIsViewOnly = false;
         this.saveDataDisable = true;
         this.saveDataDisable = true;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
     }
 
     setScreenAccess() {

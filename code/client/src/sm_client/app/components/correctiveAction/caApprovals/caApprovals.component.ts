@@ -1055,6 +1055,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                     super.unlockCa( this.caRecord.casn );
                     hideModal('#approvalCommentsModel');
                     this.caData.currentDescriptionText = this.caData.descriptionText;
+                    this.updateDmWhereUsedList();
                 });
         });
     }
@@ -1215,6 +1216,12 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

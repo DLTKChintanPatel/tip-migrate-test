@@ -38,6 +38,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     smProcessCapabilityGridConfig: TipGridConfig<ProcessCapabilityDTO>;
     smProcessCapabilityGridHelper: GridHelper;
     smProcessCapabilityGridData: ProcessCapabilityDTO[];
+    smProcessCapabilityGridDataCopy: ProcessCapabilityDTO[];
     processCodesSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     processCodesSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     processCodesSelectGridConfig: TipGridConfig<GProcessCodes>;
@@ -72,6 +73,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         this.processCodesSelectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODES_SELECT_GRID_CONTAINER;
         this.processCodesSelectGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODES_SELECT_GENERIC_NAME;
         this.smProcessCapabilityGridData = [];
+        this.smProcessCapabilityGridDataCopy = [];
         this.capabilityCodes = [];
         this.targetRow = null;
         if (!this.domain.accessMap.tsProcessCapability7) {
@@ -212,6 +214,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                 });
             } else {
                 this.smProcessCapabilityGridData = data.supplierProcessCapability;
+                this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
             }
         });
     }
@@ -408,13 +411,17 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             if (data.messageType == 'INFO') {
                 if (data.success) {
+                    this.updateDmWhereUsedList();
                     this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                    this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
                 }
                 this.domain.dataEdited = false;
             }
         } else {
             if (data.success) {
+                this.updateDmWhereUsedList();
                 this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
             }
             this.domain.dataEdited = false;
         }
@@ -560,14 +567,34 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     this.smProcessCapabilityGridData.pop();
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     if (data.messageType == 'INFO' && data.success) {
+                        this.updateDmWhereUsedList();
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                        this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
                     }
                 } else {
                     if (data.success) { 
+                        this.updateDmWhereUsedList();
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                        this.smProcessCapabilityGridDataCopy = lodash.cloneDeep(this.smProcessCapabilityGridData);
                     }
                 }
             });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.smProcessCapabilityGridData ) {
+            let prevRow = this.smProcessCapabilityGridDataCopy?.find(row => row.srPCodesPk == savedRow.srPCodesPk);
+            if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
+                this.commentAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
+                    attachmentGrp: savedRow.attachmentGrp,
+                    moduleType:    this.commentAttachment.settings.moduleType,
+                    businessUnit:  this.commentAttachment.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

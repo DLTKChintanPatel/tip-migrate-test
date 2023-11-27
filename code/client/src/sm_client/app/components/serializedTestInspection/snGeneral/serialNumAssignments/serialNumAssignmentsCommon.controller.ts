@@ -74,6 +74,7 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         if (params.isUpdating) {
                             data.gSerialAssignRecord.opdatetime = frmtDateToDate(data.gSerialAssignRecord.opdatetime);
                             let rowIndex = this.domain.serialNumAssignmentsGridData.findIndex(row => row.GSerialAssignPk == this.domain.selectedListRow.GSerialAssignPk);
@@ -135,5 +136,13 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
         if (doBroadcast) {
             this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

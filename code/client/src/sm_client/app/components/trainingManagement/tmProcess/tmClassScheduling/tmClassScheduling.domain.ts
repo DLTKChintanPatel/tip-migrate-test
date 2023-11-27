@@ -55,6 +55,8 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     trainingMethodList: string[];
     roomSetupList: string[];
     followUpFrequencyList: string[];
+    classPurposeAttachment: TipAttachmentBarComponent;
+    instructorCommentsAttachment: TipAttachmentBarComponent;
     
     constructor() {
         super();

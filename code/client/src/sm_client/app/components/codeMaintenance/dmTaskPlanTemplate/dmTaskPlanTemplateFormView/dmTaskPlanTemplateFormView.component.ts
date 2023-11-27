@@ -484,6 +484,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
+                            this.updateDmWhereUsedList();
                             this.loadData(lodash.get(data, 'lowerTemplateList', []));
                             this.updatedDmTaskPlanTemplateRelationGridData = [];
                             this.relationDataEdited = false;
@@ -878,5 +879,11 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         // }
 
         return true;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.instructionAttachment.settings.prevAttachGrp = this.instructionAttachment.settings.attachmentGrp;
+        this.instructionAttachment.settings.attachmentGrp = this.selectedRelation.attachGrpTaskPlan;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
     }
 }

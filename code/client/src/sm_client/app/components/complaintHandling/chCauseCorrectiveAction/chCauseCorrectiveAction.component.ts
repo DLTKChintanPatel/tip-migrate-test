@@ -19,7 +19,7 @@ import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -614,6 +614,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     if ( message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.chDomainData.causeCorrectiveActions = data.causeCorrectiveActions;
                         super.chDataWasSaved ();
                         this.dataLoading = true;
@@ -727,9 +728,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.chLineItemOrig = lodash.cloneDeep(this.chLineItem );
         // this.formatDate();
         this.populateCodes();
-        this.causeAttachSettings.attachmentGrp = this.chLineItem.attachGrpCause;
-        this.correctiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpCorr;
-        this.preventiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpPrev;
+        this.getAllAttachments();
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.CHDrawerView );
@@ -1568,5 +1567,17 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     userCanEditCauseCorrective(): boolean {
         return this.userData.menuAccessMap.CHtsCause503 && this.userData.menuAccessMap.CHtsCause503.accessType == 'E';
+    }
+    
+	getAllAttachments() {
+        this.causeAttachSettings.attachmentGrp = this.chLineItem.attachGrpCause;
+        this.correctiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpCorr;
+        this.preventiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpPrev;
+	}
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

@@ -584,10 +584,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.loadCustomElementsData(this.caLineItem.caLetter);
         this.formatDate();
         this.populateCodes();
-        this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
-        this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
-        this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+        this.getAllAttachments();
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         if (this.caLineItem.detailTaskPlanReq == 'T') {
@@ -1987,6 +1984,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						} else {
+                            this.updateDmWhereUsedList();
 							this.domain.setIsCaCreating(false);
 							this.domain.setIsCaUpdating(false);
 							this.caData.calineCaCo = data.calineCaCoList;
@@ -2705,5 +2703,18 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
     shouldHideAddDataSegmentButton() {
         return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
+    }
+    
+	getAllAttachments() {
+        this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
+        this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
+        this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
+		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+	}
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

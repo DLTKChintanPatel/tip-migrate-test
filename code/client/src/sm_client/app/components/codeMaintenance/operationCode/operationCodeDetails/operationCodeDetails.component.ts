@@ -804,6 +804,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                            // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
+                            this.updateDmWhereUsedList();
                             this.operationRecord = data.operationRecord;
                             this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
                             this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
@@ -1059,6 +1060,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.operationRecord.limitConfigAccess = "F";
         }
         this.dataModified();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.dmTemplateAttachments.settings.prevAttachGrp = this.dmTemplateAttachments.settings.attachmentGrp;
+        this.dmTemplateAttachments.settings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;
+        this.dmTemplateAttachments.settings.operationCode = this.operationRecord.operationCode;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateAttachments]);
     }
 }
 

@@ -267,6 +267,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			if (data?.message) {
 				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
+				this.genericHistoryComponent.updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
 				this.domain.setIsCaUpdating(false);
 				this.latestActionHistoryRecord = lodash.cloneDeep(data.caAging);
 				this.selectedActionHistory.agingMtsn = data?.caAging?.agingMtsn;

@@ -494,6 +494,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.updateGridData(data.updatedInfo);
                         hideModal("#inventoryMassUpdateModal");
                         this.resetMassUpdateData();
@@ -634,5 +635,11 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     updateNewShelfLifeCalcDateType(): boolean {
         return (!this.newShelfLifeExpirationDate && this.dateOfInvManRecShiUpdated);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.inventoryMassUpdateAttachementComponent.settings.prevAttachGrp = this.inventoryMassUpdateAttachementComponent.settings.attachmentGrp;
+        this.inventoryMassUpdateAttachementComponent.settings.attachmentGrp = this.massAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMassUpdateAttachementComponent]);
     }
 }

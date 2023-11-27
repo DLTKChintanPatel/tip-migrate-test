@@ -431,6 +431,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
 
 
     tcLowerLevelList: SfeTcLowerLevel[];
+    tcLowerLevelListCopy: SfeTcLowerLevel[];
 
     constructor() {
         super();

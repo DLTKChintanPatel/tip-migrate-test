@@ -80,6 +80,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     addApprovalGrp: boolean;
     gaApprovalsGridHelper: GridHelper;
     attachGrp: number;
+    previousMemoAttachement: number;
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
@@ -760,6 +761,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     addMemoText (): void {
         showModal( '#approvalCommentsModel');
+        this.previousMemoAttachement = this.parentObject.attachGrpAppr;
     }
 
     saveComments (): void {
@@ -789,6 +791,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 "snSpecInstructionsResponse": data.snSpecInstructions
                             };
                             this.notifyParentToUpdateData(refreshData);
+                            this.updateDmWhereUsedList();
                         }, 0);
                     }
                 } );
@@ -857,5 +860,12 @@ export class GenericApprovalComponent extends BaseComponentController implements
             }
         }
     }
-    
+
+    updateDmWhereUsedList(): void {
+        this.updatecommentsAttachComponent.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updatecommentsAttachComponent.settings.attachmentGrp = this.parentObject.attachGrpAppr;
+        this.updatecommentsAttachComponent.settings.planNumber = this.planNumber.toString();
+        this.updatecommentsAttachComponent.settings.planRevision = this.planRevision.toString();
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updatecommentsAttachComponent]);
+    }
 }

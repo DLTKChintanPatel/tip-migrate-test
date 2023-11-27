@@ -503,6 +503,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     @ViewChild('viewOverrideAttachment')  viewOverrideAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('lowerLevelAttachment')   lowerLevelAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('instructionAttachment')   instructionAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('groupNoteAttachment') groupNoteAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('sfeOperationQuickGrid') sfeOperationQuickDataGrid: GridComponent;
     @ViewChild('skillLevelInfoGrid') skillLevelInfoDataGrid: GridComponent;
     @ViewChild('serialNumberGrid') serialNumbersDataGrid: GridComponent;
@@ -4637,6 +4638,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     if (data.message && data.messageType == 'ERROR') {
                         this.showWarningMessageOk(data.message);
                     } else {
+                        this.updateDmWhereUsedListFromOperationNotesTab();
                         this.domain.operationNotes = data ? data : {};
                         this.domain.setSfeOperationNotesData(data);
                         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
@@ -5355,6 +5357,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedListFromTraceabiltyModal(upperLevels[0]);
                     upperLevels.splice(0, 1);
                     this.actuallyUpdateRows(upperLevels);
                 }
@@ -10088,6 +10091,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         row.groupNoteAttachGrp = group.groupNoteAttachGrp;
                         row.groupNoteMtsn = group.groupNoteMtsn;
                         row.revision = group.revision;
+                        this.updateDmWhereUsedListFromGroupNotesModal(row);
                     });
                 }
             });
@@ -12300,6 +12304,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else if (this.selectedActionItem.actionItemNumber == 0) {
+                    this.updateDmWhereUsedListFromActionItemsTab();
                     this.setActionItemRecord(data.actionItem);
                     this.actionItemResultList.push(data.actionItem);
                     this.actionItemRecordsList.push(data.actionItem);
@@ -12307,6 +12312,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.currentActionItemIndex = this.actionItemResultList.length - 1;
                     this.addRedBorderToShopDataButton();
                 } else {
+                    this.updateDmWhereUsedListFromActionItemsTab();
                     this.updateActionItemLists(data.actionItem);
                 }
                 this.unlockActionItem(this.selectedActionItem.actionItemNumber);
@@ -12822,5 +12828,51 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isRedShadeWorkOrderHeader(): boolean {
         return !isNullOrEmptyZeroAsNotNull(this.woNumber) && !this.domain.woIsActive;
+    }
+
+    updateDmWhereUsedListFromOperationNotesTab(): void {
+        this.operationNoteAttachmentComponent.settings.prevAttachGrp = this.operationNoteAttachmentComponent.settings.attachmentGrp;
+        this.operationNoteAttachmentComponent.settings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
+        this.operationNoteAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber.toString();
+        this.operationNoteAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision.toString();
+        this.operationNoteAttachmentComponent.settings.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.operationNoteAttachmentComponent]);
+    }
+
+    updateDmWhereUsedListFromActionItemsTab(): void {
+        this.actionItemAttachmentComponent.settings.prevAttachGrp = this.actionItemAttachmentComponent.settings.attachmentGrp;
+        this.actionItemAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.actionItemAttachmentGrp;
+        this.actionItemAttachmentComponent.settings.operationCode = this.selectedActionItem.operationCode;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionItemAttachmentComponent]);
+
+        this.resolutionAttachmentComponent.settings.prevAttachGrp = this.resolutionAttachmentComponent.settings.attachmentGrp;
+        this.resolutionAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.resolutionAttachmentGrp;
+        this.resolutionAttachmentComponent.settings.operationCode = this.selectedActionItem.operationCode;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resolutionAttachmentComponent]);
+    }
+
+    updateDmWhereUsedListFromGroupNotesModal(row: OperationStepBatchDTO): void {
+        this.groupNoteAttachmentComponent.settings.prevAttachGrp = this.groupNoteAttachmentComponent.settings.attachmentGrp;
+        this.groupNoteAttachmentComponent.settings.attachmentGrp = row.groupNoteAttachGrp;
+        this.groupNoteAttachmentComponent.settings.planNumber = row.planNumber.toString();
+        this.groupNoteAttachmentComponent.settings.planRevision = row.planRevision.toString();
+        this.groupNoteAttachmentComponent.settings.operationCode = row.operationCode;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.groupNoteAttachmentComponent]);
+    }
+
+    updateDmWhereUsedListFromTraceabiltyModal(uppelevel?: TraceableConfigurationUpdateLowerLevelRequestDTO): void {
+        this.lowerLevelAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        for (let savedLowerLevel of uppelevel.lowerConfigurationList) {
+            let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
+            if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
+                this.lowerLevelAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
+                    attachmentGrp: savedLowerLevel.attachmentGrp,
+                    moduleType:    this.lowerLevelAttachmentComponent.settings.moduleType,
+                    businessUnit:  this.lowerLevelAttachmentComponent.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.lowerLevelAttachmentComponent]);
     }
 }

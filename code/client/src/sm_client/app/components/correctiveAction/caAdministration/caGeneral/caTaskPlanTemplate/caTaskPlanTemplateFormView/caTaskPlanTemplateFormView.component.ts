@@ -476,6 +476,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
+                            this.updateDmWhereUsedList();
                             this.relationDataEdited = false;
                             this.relationNewRecord = false;
                             this.templateTextUpdated = false;
@@ -752,5 +753,11 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         }
         
         return true;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.caCodeAttachment.settings.prevAttachGrp = this.caCodeAttachment.settings.attachmentGrp;
+        this.caCodeAttachment.settings.attachmentGrp = this.selectedRelation.attachGrpTaskPlan;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
     }
 }

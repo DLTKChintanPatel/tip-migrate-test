@@ -315,6 +315,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
                     this.unlockApq(this.apqRecord.apqsn);
                     this.commentsAttachSettings.attachmentGrp = this.apqRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModal');
+                    this.updateDmWhereUsedList();
                 });
             }
         });
@@ -608,5 +609,11 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
+        this.updateCommentAttachment.settings.attachmentGrp = this.apqRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
     }
 }

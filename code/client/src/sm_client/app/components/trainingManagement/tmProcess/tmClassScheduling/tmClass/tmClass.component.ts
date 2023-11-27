@@ -113,6 +113,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     loadData(): void {
         this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.prevClassPurposeAttachGrp = this.record.attachmentGrp;
+        this.prevInstructorAttachGrp = this.record.attachmentGrp2;
         this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
         this.convertDate(this.record);
     }
@@ -167,8 +169,10 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.setupAttachBars(this.instructorCommentsAttachSettings);
 
         this.domain.allAttachmentBars = [ this.classPurposeAttachment ];
+        this.domain.classPurposeAttachment = this.classPurposeAttachment;
         if(this.instructorCommentsAttachment){
             this.domain.allAttachmentBars.push(this.instructorCommentsAttachment);
+            this.domain.instructorCommentsAttachment = this.instructorCommentsAttachment;
         }
     }
 
@@ -309,6 +313,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     classPurposeAttachmentSaveEvent(attachmentGrp: number): void {
         $log.info("classPurposeAttachments: ", attachmentGrp);
         this.record.attachmentGrp = attachmentGrp;
+        this.classPurposeAttachSettings.attachmentGrp = attachmentGrp;
         this.valChanged();
     }
 
@@ -320,6 +325,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     instructorCommentsAttachmentSaveEvent(attachmentGrp: number): void {
         $log.info("instructorCommentsAttachments: ", attachmentGrp);
         this.record.attachmentGrp2 = attachmentGrp;
+        this.instructorCommentsAttachSettings.attachmentGrp = attachmentGrp;
         this.valChanged();
     }
 
@@ -539,6 +545,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.showMessageBox('CLEARING_THE_FORM_WILL_ABANDON_YOUR_CHANGES_ARE_YOU_SURE_YOU_WANT_TO_CLEAR_THE_FORM', MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.record = {};
+                this.prevClassPurposeAttachGrp = this.record.attachmentGrp;
+                this.prevInstructorAttachGrp = this.record.attachmentGrp2;
                 this.record.revision = this.domain.originalRecord.revision;
                 this.record.dateModified = this.domain.originalRecord.dateModified;
                 this.record.whoModified = this.domain.originalRecord.whoModified;
@@ -607,6 +615,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO;
                 this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO;
                 this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                this.prevClassPurposeAttachGrp = this.record.attachmentGrp;
+                this.prevInstructorAttachGrp = this.record.attachmentGrp2;
                 this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
             }
         });

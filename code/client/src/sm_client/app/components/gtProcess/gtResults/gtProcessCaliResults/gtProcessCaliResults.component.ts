@@ -885,6 +885,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             } else if (data.message && this.hasCriteriaFailMessage(data)) {
                 this.handleFailedToolValidation(data);
             } else {
+                this.updateDmWhereUsedList();
                 this.userAcceptedAllWarnings = false;
                 this.skipPassFailValidation = false;
                 this.toolValidWarningAccepted = false;
@@ -1706,6 +1707,12 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             fields: this.prepParamsForReport()
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.inspectorRemarksAttachmentBarComponent.settings.prevAttachGrp = this.inspectorRemarksAttachmentBarComponent.settings.attachmentGrp;
+        this.inspectorRemarksAttachmentBarComponent.settings.attachmentGrp = this.currentCalibRec.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorRemarksAttachmentBarComponent]);
     }
 }
 

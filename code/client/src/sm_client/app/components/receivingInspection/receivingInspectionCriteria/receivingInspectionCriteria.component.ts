@@ -1326,6 +1326,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else if (data.riCriteriaRecords) {
+                this.updateDmWhereUsedList();
                 this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex] = { ...this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex],
                     ...data.riCriteriaRecords[0]
                 };
@@ -2686,6 +2687,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         this.saveFunction = this.saveMultiRow;
                         this.handleSaveCriteriaValidation(result.message, rowData);
                     } else {
+                        this.updateDmWhereUsedList();
                         if (rowData) {
                             if (lodash.isArray(result.riCriteriaRecords)) {
                                 for (let i = 0; i < result.riCriteriaRecords.length; i++) {
@@ -3189,6 +3191,32 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.critAssetUsageEntry.loadComponent().then((element)=>{
             element.openAssetUsageEntry("RI");
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
+        this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.domain.RICriteriaListData) {
+            let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);
+            if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
+                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
+                    attachmentGrp: savedRow.resultAttachmentGrp,
+                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
+                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
+                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: 0,
+                    attachmentGrp: savedRow.overrideAttachmentGrp,
+                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
+                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsCommentsAttachment, this.instructionEditAttachment]);
     }
 }
 

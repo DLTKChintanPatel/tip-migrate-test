@@ -104,6 +104,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	taskPlanTextChanged: boolean = false;
 	followUpTextChanged: boolean = false;
 	canEditTextBox: boolean;
+    taskPlanGridDataCopy: CaTaskPlanDTO[];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -499,6 +500,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.caTaskPlanGridData = data?.caTaskPlans;
 					this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 					this.resetRevisionFlag();
+					this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
 					if (message && data?.messageType === 'INFO') {
 						this.warningMessage = this.vari[0][message];
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -640,6 +642,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								}
 
 								this.resetRevisionFlag();
+								this.updateDmWhereUsedList();
+								this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
 								let self = this;
 								setTimeout(() => {
 									self.updateViews();
@@ -1283,6 +1287,19 @@ validateDueDateAssignToForTaskCode(){
 		}
 	return validationMsg;
 }	
+
+	updateDmWhereUsedList(): void {
+		for (let savedRow of this.caTaskPlanGridData) {
+			let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
+			if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
+				this.taskInsAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpTaskPlan : 0;
+				this.taskInsAttachment.settings.attachmentGrp = savedRow?.attachGrpTaskPlan;
+				this.followUpAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpFollowup : 0;
+				this.followUpAttachment.settings.attachmentGrp = savedRow?.attachGrpFollowup;
+				TipAttachmentBarComponent.updateDmWhereUsedList(this.taskPlanAttachmentBarComponents);
+			}
+		}
+	}
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );

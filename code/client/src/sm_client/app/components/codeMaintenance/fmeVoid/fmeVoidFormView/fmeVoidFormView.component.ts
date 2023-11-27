@@ -326,6 +326,7 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( data.success ) {
+                    this.updateDmWhereUsedList();
                     self.removeCurrentRecord();
                     if (self.domain.currentRecordIndex > -1) {
                         this.navigateToPage("fmevoidlist", null, true);
@@ -378,5 +379,11 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
 
     commentsAttachmentSaveEvent(grp) {
         this.query.voidAttachmentGrp = grp;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.query.voidAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

@@ -2297,6 +2297,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             this.warningMessage = this.getVariMessage(message);
                             showModal("#warningMessChDiscrep");
                         } else {
+                            this.updateDmWhereUsedList();
                             self.chData.chProductComplaint = data.chProductComplaint;
                             self.domain.chData.chProductComplaint = data.chProductComplaint;
                             self.chProductComplaint = self.getChProductComplaint( self.currentNumber );
@@ -2844,8 +2845,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.commentAttachSettings.attachmentGrp = this.chProductComplaint.product.attachmentGrp;
-        this.problemAttachSettings.attachmentGrp = this.chProductComplaint.complaint.attachmentGrp;
+        this.getAllAttachments();
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
             this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
@@ -4172,5 +4172,16 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openTab(event: ValueChangedEvent, id: "product" | "complaint", specificTab: string, specificTabLinks: string): void {
         openTabFunction(event, id, specificTab, specificTabLinks);
+    }
+    
+	getAllAttachments() {
+        this.commentAttachSettings.attachmentGrp = this.chProductComplaint.product.attachmentGrp;
+        this.problemAttachSettings.attachmentGrp = this.chProductComplaint.complaint.attachmentGrp;
+	}
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

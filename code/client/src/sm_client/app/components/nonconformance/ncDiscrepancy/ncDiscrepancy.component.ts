@@ -2043,6 +2043,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     }
                                     resolveFunc();
                                 } else {
+                                    this.updateDmWhereUsedList();
                                     if (data.ncLineC) {
                                         this.ncData.nclinesCaCo = data.ncLineC;
                                     }
@@ -2775,9 +2776,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.enableDisableTaskPlanButton();
         this.populateCodes();
         let defectPromise = this.loadDefectCodes();
-
-        this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+        this.getAllAttachments();
         let memoPromise = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         Promise.all([ defectPromise, memoPromise ]).then(() => {
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView);
@@ -5641,5 +5640,19 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
             $("#dispPn").trigger("focus");
         }
+    }
+
+    getAllAttachments() {
+		this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+	}
+	
+	updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+		this.causeAttachment.settings.prevAttachGrp = 0;
+		this.caAttachment.settings.prevAttachGrp = 0;
+        this.getAllAttachments();
+        let dmAttachmentBarComponents = this.domain.allAttachmentBarComponents.concat([this.causeAttachment, this.caAttachment]);
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

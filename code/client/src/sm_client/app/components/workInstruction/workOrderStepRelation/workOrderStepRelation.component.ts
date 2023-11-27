@@ -912,6 +912,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
                         this.isFetchByStep = true;
                         this.loadAssignedSerialNumbersForOperationStep();
+                        this.updateDmWhereUsedList();
                     }
                 });
         }
@@ -2530,5 +2531,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         return this.domain.recordEdited == true || this.domain.active == false || this.domain.screenIsViewOnly == true 
             || this.domain.workInstructions.selectedWo.planNumber == 0 || (this.domain.workInstructions.selectedWo.planApprovalStatus 
             && this.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || this.hasChangeEventParent();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
+        this.stepOrderAttachComponent.settings.attachmentGrp = this.selectedStep?.stepOrderAttachmentGrp;
+        this.stepOrderAttachComponent.settings.planNumber = this.selectedStep?.planNumber.toString();
+        this.stepOrderAttachComponent.settings.planRevision = this.selectedStep?.planRevision.toString();
+        this.stepOrderAttachComponent.settings.operationCode = this.selectedStep?.operationCode;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
     }
 }

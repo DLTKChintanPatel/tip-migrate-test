@@ -762,6 +762,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.updateDmWhereUsedList();
                     //update itemmaster
                     if ((operationType == "HOLD" || operationType == "RELEASE") && data.gItemMaster) {
                         let gItemMaster : GetItemMasterQueryResponseObject = data.gItemMaster as unknown as GetItemMasterQueryResponseObject;
@@ -893,5 +894,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         } else {
             return true;
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.itemHoldAttachment.settings.prevAttachGrp = this.itemHoldAttachment.settings.attachmentGrp;
+        this.itemHoldAttachment.settings.attachmentGrp = this.currentHoldRecord.attachGrpReason;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.itemHoldAttachment]);
     }
 }

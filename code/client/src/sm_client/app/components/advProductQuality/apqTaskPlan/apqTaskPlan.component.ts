@@ -108,6 +108,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
     rowIndexForTaskCodeFindForm: any;
+    taskPlanGridDataCopy: ApqTaskPlanDTO[];
     zoomDataSource: any = {
         "taskDescText": ""
     };
@@ -712,6 +713,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                         this.forceLoadApqTaskRelatedMemo = true;
                         this.isModified = false;
                         this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                        this.updateDmWhereUsedList();
                         this.prepareApqTaskPlanGridData();
                         this.setCurrentSelectedTask(this.apqTaskPlanGridData);
                         return true;
@@ -1525,6 +1527,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
         });
+        this.taskPlanGridDataCopy = lodash.cloneDeep(this.apqTaskPlanGridData);
     }
 
     isAssociatedTaskPlansOfHeaderCompleted(headerRow: ApqTaskPlanDTO) {
@@ -1680,5 +1683,19 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         }
         return validationMsg;
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = this.getAllEditableAttachmentComponents();
+        for (let savedRow of this.apqTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.apqTaskPlanPk == savedRow.apqTaskPlanPk);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = prevRow ? prevRow.attachGrpTaskPlan : 0;
+                this.taskDescriptionAttachmentComponent.settings.attachmentGrp = savedRow.attachGrpTaskPlan;
+                this.taskResultAttachmentComponent.settings.prevAttachGrp = prevRow ? prevRow.attachGrpResult : 0;
+                this.taskResultAttachmentComponent.settings.attachmentGrp = savedRow.attachGrpResult;
+                TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+            }
+        }
     }
 }

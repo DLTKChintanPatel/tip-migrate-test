@@ -229,6 +229,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     commentOriginal: string;
     commentsMtsn: number;
     commentAttachSettings: TipAttachmentSettings;
+    prevAttachmentGrp: number;
 
     // historyTab
     historyGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -1006,6 +1007,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.commentOriginal = this.srCategorySpecificData?.srCategoryComment;
         this.commentAttachSettings.attachmentGrp = this.srCategorySpecificData?.supplierCategory?.attachmentGrp;
         this.commentsMtsn = this.srCategorySpecificData?.supplierCategory?.commentsMtsn;
+        this.prevAttachmentGrp = this.srCategorySpecificData?.supplierCategory?.attachmentGrp;
 
         // blendedRating
         this.receivingDeliveryWeight = this.srCategorySpecificData?.supplierCategory?.receivingDeliveryWeight;
@@ -1197,6 +1199,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.comment = "";
         this.commentAttachSettings.attachmentGrp = 0;
         this.commentsMtsn = 0;
+        this.prevAttachmentGrp = 0;
 
         // blendedRating
         this.receivingDeliveryWeight = null;
@@ -1500,6 +1503,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.domain.resetDataModifiedFlags();
                         this.uiRouter.stateService.go(this.goingToState);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.setUpdatingFlagsToFalse();
                         if (this.domain.isCategoryCreating) {
                             this.domain.categoryListGridData = this.domain.categoryListGridData ? this.domain.categoryListGridData : [];
@@ -1984,5 +1988,11 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SR', businessUnit, selectedModuleType);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.prevAttachGrp = this.prevAttachmentGrp;
+        this.commentAttachment.settings.attachmentGrp = this.commentAttachSettings.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
     }
 }

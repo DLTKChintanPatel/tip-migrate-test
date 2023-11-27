@@ -147,6 +147,7 @@
                             <tip-attachment-bar #commentsAttachment
                                 [vari]="vari"
                                 [(settings)]="emailAttachmentSettings"
+                                (saveAttachmentGrp)="saveAttachment($event)"
                             ></tip-attachment-bar>
                         </div>
                     </div>

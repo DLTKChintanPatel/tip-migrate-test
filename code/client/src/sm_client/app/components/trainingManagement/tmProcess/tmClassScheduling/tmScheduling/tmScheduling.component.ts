@@ -374,6 +374,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                                     this.domain.currentGridResults[this.domain.currentRecordIndex] = lodash.cloneDeep(data.tmClassScheduleDTO[0]);
                                 }
                             } else {
+                                this.updateDmWhereUsedList();
                                 this.tmClassSchedulingListData = lodash.cloneDeep(data.tmClassScheduleDTO[0].tmSchedulingDTO);
                                 this.originalClassSchedulingListData = lodash.cloneDeep(this.tmClassSchedulingListData);
                                 this.domain.recordEdited = false;
@@ -614,5 +615,11 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.tmSchedulingHtmlEditorComponent, editorConfig);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.tmSchedulingAttachment.settings.prevAttachGrp = this.tmSchedulingAttachment.settings.attachmentGrp;
+        this.tmSchedulingAttachment.settings.attachmentGrp = this.selectedRelationKey?.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.tmSchedulingAttachment]);
     }
 }

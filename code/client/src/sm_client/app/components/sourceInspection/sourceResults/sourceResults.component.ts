@@ -1216,6 +1216,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.setCanSave(false);
         this.setCanCancel(false);
         return firstValueFrom(this.sourceResultsService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel, sync)).then((result: any) => {
+            this.updateDmWhereUsedList(rowData);
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if (rowData) {
                 if (lodash.isArray(result.riCrit)) {
@@ -2899,6 +2900,16 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
         return img;
 
+   }
+
+   updateDmWhereUsedList(rowData: SourceInspectionCriteriaDTO): void {
+        this.instructionMemoAttachment.settings.prevAttachGrp = this.instructionMemoAttachment.settings.attachmentGrp;
+        this.instructionMemoAttachment.settings.attachmentGrp = this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp;
+        if (rowData) {
+            this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
+            this.resultsAttachment.settings.attachmentGrp = rowData.resultAttachmentGrp;
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionMemoAttachment, this.resultsAttachment]);
    }
 
    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

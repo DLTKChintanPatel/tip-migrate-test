@@ -2389,4 +2389,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     appendStandardDispo(): void {
 
     }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.commentAttachSettings.attachmentGrp = this.chEvaluation.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
 }

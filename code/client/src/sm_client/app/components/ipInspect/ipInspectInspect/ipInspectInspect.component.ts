@@ -123,6 +123,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     customDataCalcGridInstance: any;
     image:any;
     tmpSelectedCriteria: InspectionCriteriaDTO;
+    ipInspectInspectionGridDataCopy: InspectionSaveCritDTO[];
     ipOperationToCommRelGridDataSource: TipGridDataSource<InspectionCriteriaDTO>;
     ipInspectInspectionGridHelper: GridHelper;
     ipInspectInspectionGridConfig: TipGridConfig<InspectionCriteriaDTO>;
@@ -340,6 +341,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F');
         this.domain.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
+        this.ipInspectInspectionGridDataCopy = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
         // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
         this.ipFaiDetailGridData = [];
         this.ipType = this.inspectionData.ipTypeObj;
@@ -1579,6 +1581,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.inspectionCriteria) {
+                this.updateDmWhereUsedList();
                 this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] = data.inspectionCriteria;
                 this.inspectionData.specificCriteriaDTOList[this.domain.selectedRowIndex] = data.inspectionCriteria;
                 this.domain.selectedCriteria = this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex];
@@ -1928,6 +1931,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (result.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.updateDmWhereUsedList();
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
                 if ( rowData && !gridAdd ) {
                     if ( lodash.isArray( result.ipCrit ) ) {
@@ -2029,6 +2033,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         let warningMessage = this.getVariMessage(result.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
                         if (gridAdd) {
                             if ( lodash.isArray( result.ipCrit ) ) {
@@ -2158,6 +2163,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     resetSaveChecks () {
         this.domain.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
+        this.ipInspectInspectionGridDataCopy = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
         for ( var i = 0;i < this.domain.ipInspectInspectionGridData.length;i++ ) {
             var saveChecks = {
                 "isNewCriteriaRow":             false,
@@ -3602,6 +3608,32 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.critAssetUsageEntry.loadComponent().then((element)=>{
             element.openAssetUsageEntry("IP");
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
+        this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.domain.ipInspectInspectionGridData) {
+            let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
+            if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
+                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
+                    attachmentGrp: savedRow.resultAttachmentGrp,
+                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
+                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
+                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: 0,
+                    attachmentGrp: savedRow.overrideAttachmentGrp,
+                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
+                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsCommentsAttachment, this.instructionEditAttachment]);
     }
 }
 

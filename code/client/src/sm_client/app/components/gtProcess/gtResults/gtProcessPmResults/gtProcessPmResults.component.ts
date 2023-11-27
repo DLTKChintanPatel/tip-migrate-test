@@ -726,6 +726,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 } else if (data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
                     this.handleFailedToolValidation(data.message);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.userAcceptedAllWarnings = false;
                     this.skipPassFailValidation = false;
                     this.toolValidWarningAccepted = false;
@@ -1345,5 +1346,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     warningClickOk(): void {
         // TODO: placeholder function used only in html
+    }
+
+    updateDmWhereUsedList(): void {
+        this.inspectorsRemarksAttachmentBarComponent.settings.prevAttachGrp = this.inspectorsRemarksAttachmentBarComponent.settings.attachmentGrp;
+        this.inspectorsRemarksAttachmentBarComponent.settings.attachmentGrp = this.currentPrevMaintRec.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachmentBarComponent]);
     }
 }

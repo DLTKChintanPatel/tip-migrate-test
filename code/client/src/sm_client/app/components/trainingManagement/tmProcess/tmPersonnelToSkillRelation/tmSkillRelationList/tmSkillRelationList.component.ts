@@ -598,6 +598,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                             }
                             this.showWarningMessage(warningMessage);
                         } else {
+                            this.updateDmWhereUsedList();
                             this.loadListData(this.selectedRelationIndex, this.newRecIndex);
                             this.tmSkillRelationListGridData.forEach( (element) => {
                                 element.isNewOrModified = false;
@@ -1021,5 +1022,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     objectIsEmpty(obj: any) {
         let isEmpty = objectIsEmpty(obj);
         return isEmpty;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentmentComponent.settings.prevAttachGrp = this.commentsAttachmentmentComponent.settings.attachmentGrp;
+        this.commentsAttachmentmentComponent.settings.attachmentGrp = this.selectedSkillRowData?.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentmentComponent]);
     }
 }

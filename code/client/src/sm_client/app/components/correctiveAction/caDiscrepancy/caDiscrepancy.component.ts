@@ -111,6 +111,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.reassignFindForm.componentSetter(element);
     }
 	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
+	@ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
     @ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild("closureComments") closureComments: DxHtmlEditorComponent;
     @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
@@ -564,10 +565,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.forcedProcessCode();
 		this.formatDate();
 		this.populateCodes();
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+        this.getAllAttachments();
 		this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
 		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
 		// this.updateUiElementDataSource();
@@ -1762,6 +1760,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 									}
 									resolve(false);
 								} else {
+									this.updateDmWhereUsedList();
 									if (data.caLineCls) {
 										this.domain.caData.caClosure = data.caLineCls;
 									}
@@ -2710,6 +2709,19 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			});
 		}
 	}
+	getAllAttachments() {
+		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
+		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+	}
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+		this.closureAttachment.settings.prevAttachGrp = 0;
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
 
 	cleanup(eventType, event) {
 		$log.info("cleanup eventType =" + eventType);

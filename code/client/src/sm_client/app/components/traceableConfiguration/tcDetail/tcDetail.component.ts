@@ -2018,6 +2018,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 // dataGrid.clearSelection();
             }
             self.domain.tcLowerLevelList = data.lowerConfigurationList;
+            self.domain.tcLowerLevelListCopy = lodash.cloneDeep(self.domain.tcLowerLevelList);
             
             self.domain.tcLowerLevelList.forEach( function ( element ) {
              
@@ -2214,6 +2215,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                                         }
                                                     });
                                             } else {
+                                                this.updateDmWhereUsedListForUpperLevel();
                                                 this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                                             }
                                         } else {
@@ -3031,6 +3033,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.success === 'T') {
+                            this.updateDmWhereUsedListForLowerLevel();
                             this.snUpperLevel = data.snUpperLevel;
                             this.haveChangesBeenMade = false;
                             // this.hasAddData = false;
@@ -3177,6 +3180,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.tcLowerLevelList = data.lowerConfigurationList;
+                                    self.domain.tcLowerLevelListCopy = lodash.cloneDeep(self.domain.tcLowerLevelList);
                                     this.domain.tcLowerLevelListGridDataSource.refreshMapSource();
                                     self.domain.tcLowerLevelList.forEach( row => {
                                         row.id = self.nextId++;
@@ -5673,6 +5677,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                     this.domain.tcLowerLevelList = data.lowerLevelList ? data.lowerLevelList : [];
+                    this.domain.tcLowerLevelListCopy = lodash.cloneDeep(this.domain.tcLowerLevelList);
                     this.domain.tcLowerLevelListGridDataSource.refreshMapSource();
                     this.domain.tcLowerLevelList.forEach(row => {
                         row.id = this.nextId++;
@@ -6542,6 +6547,34 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
 
         return isReadonly;
+    }
+
+    updateDmWhereUsedListForUpperLevel(): void {
+        let upperLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "upperLevelComments");
+        if (upperLevelAttachment) {
+            upperLevelAttachment.settings.prevAttachGrp = upperLevelAttachment.settings.attachmentGrp;
+            upperLevelAttachment.settings.attachmentGrp = this.snUpperLevel.attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([upperLevelAttachment]);
+        }
+    }
+
+    updateDmWhereUsedListForLowerLevel(): void {
+        let lowerLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "lowerLevelComments");
+        lowerLevelAttachment.settings.dmWhereUsedDTOList = [];
+        if (lowerLevelAttachment) {
+            for (let savedLowerLevel of this.domain.tcLowerLevelList) {
+                let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
+                if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
+                    lowerLevelAttachment.settings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
+                        attachmentGrp: savedLowerLevel.attachmentGrp,
+                        moduleType:    lowerLevelAttachment.settings.moduleType,
+                        businessUnit:  lowerLevelAttachment.settings.businessUnit,
+                    });
+                }
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([lowerLevelAttachment]);
     }
 }
 

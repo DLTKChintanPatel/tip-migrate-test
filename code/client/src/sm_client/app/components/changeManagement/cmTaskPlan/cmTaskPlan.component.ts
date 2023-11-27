@@ -90,6 +90,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     rowIndexForTaskCodeFindForm: number;
     thisContext: CmTaskPlanComponent = this;
     navigatingBackToProcessing: boolean;
+    taskPlanGridDataCopy: CmTaskPlanDTO[];
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     dmTaskCodeFindForm = new LazyLoadedChildHelper<DmTaskCodeFindFormComponent>();
@@ -512,6 +513,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     } else {
                         this.isModified = false;
                         this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
+                        this.updateDmWhereUsedList();
                         this.prepareCmTaskPlanGridData();
                         if(data.message){
                             let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -948,7 +950,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             let keys: GTaskPlanTemplateLowerDetailsDTO[] = e.component.getSelectedRowKeys();
-            let found: GTaskPlanTemplateLowerDetailsDTO = this.taskPlanTemplateLower.find(element => element.taskCode === keys[0].taskCode);
+            let found: GTaskPlanTemplateLowerDetailsDTO;
+            if (lodash.size(keys)) {
+                found = this.taskPlanTemplateLower.find(element => element.taskCode === keys[0].taskCode);
+            }
             if (keys.length == 0 || !found) {
                 e.component.selectRowsByIndexes([0]);
                 let cmTaskCodeRowData: GTaskPlanTemplateLowerDetailsDTO = e.component.getSelectedRowsData()[0];
@@ -1221,6 +1226,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
         });
+        this.taskPlanGridDataCopy = lodash.cloneDeep(this.cmTaskPlanGridData);
     }
 
     getCmTypeTaskPlanTempRelList(): void {
@@ -1329,6 +1335,20 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         }
         
         return validationMsg;
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = this.getAllEditableAttachmentComponents();
+        for (let savedRow of this.cmTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.cmTaskPlanPk == savedRow.cmTaskPlanPk);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = prevRow ? prevRow.attachGrpTaskPlan : 0;
+                this.taskDescriptionAttachmentComponent.settings.attachmentGrp = savedRow.attachGrpTaskPlan;
+                this.taskResultAttachmentComponent.settings.prevAttachGrp = prevRow ? prevRow.attachGrpResult : 0;
+                this.taskResultAttachmentComponent.settings.attachmentGrp = savedRow.attachGrpResult;
+                TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+            }
+        }
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

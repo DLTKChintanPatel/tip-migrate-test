@@ -294,6 +294,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     dispositionManagerAuditGridConfig: TipGridConfig<ExtendedNcDispositionManager>;
     selectedDisposition: ExtendedNcDispositionManager;
     dispositionCode: string;
+    previousNcDescriptionAttachmentGrp: number;
     previousActionNeededAttachmentGrp: number;
     previousActionTakenAttachmentGrp: number;
     disableDisposition: boolean;
@@ -1855,6 +1856,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.displayErrorMessage(this.warningMessage);
                 }
             } else {
+                this.updateDmWhereUsedListForNonDispositionManager();
                 
                 if (data.ncLineCls) {
                     this.ncData.nclinesCls = data.ncLineCls;
@@ -3433,8 +3435,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+        this.getAllAttachments();
         let promise1 = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         promise1.then(() => {
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
@@ -4360,6 +4361,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!cleanup) {
             return firstValueFrom(this.ncDispositionService.saveExistingNonConformance(dataToSave, cleanup)).then(data1 => {
                 $log.info('saveExistingNCData: end', data1);
+                this.updateDmWhereUsedListForNcDescAttach();
                 super.ncDataWasSaved();
                 let reqParams: NonconformanceGetRequestDTO = {
                     "ncnumber":       this.ncRecord.ncnumber,
@@ -4564,6 +4566,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 $log.info('ncDescriptionMemo', [ ncDescriptionMemoRequest, result ]);
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
+        this.previousNcDescriptionAttachmentGrp = this.descriptionAttachGrp;
     }
 
     saveAndUnlock(cleanup: boolean = false): void {
@@ -4649,6 +4652,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.domain.dispositionManagerDispositionChanged = false;
             console.log(`DISPOSITION SAVE REQUEST: ${JSON.stringify(dispositionSaveRequest)}`);
             return firstValueFrom(this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup)).then(result => {
+                this.updateDmWhereUsedListForDispositionManager();
                 let response: ExtendedNcDispositionManager[] = [];
                 for (let i = 0; i < result.dispositionManagerList.length; i++) {
                     let dispositionManager: ExtendedNcDispositionManager = result.dispositionManagerList[i];
@@ -4672,6 +4676,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     saveNcDescriptionAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
+        this.ncDescriptionAttachSettings.attachmentGrp = attachmentGrp;
         this.saveNcLine(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
     }
 
@@ -6314,5 +6319,30 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
             $("#dispPn").trigger("focus");
         }
+    }
+
+    getAllAttachments() {
+        this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+	}
+	
+	updateDmWhereUsedListForNcDescAttach(): void {
+		this.ncDescriptionAttachment.settings.prevAttachGrp = this.previousNcDescriptionAttachmentGrp;
+        this.addLetterNcDescriptionAttachSettings.prevAttachGrp = 0;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncDescriptionAttachment, this.addLetterNcDescriptionAttachment]);
+    }
+	
+	updateDmWhereUsedListForDispositionManager(): void {
+		this.actionNeededAttachment.settings.prevAttachGrp = this.previousActionNeededAttachmentGrp;
+		this.actionTakenAttachment.settings.prevAttachGrp = this.previousActionTakenAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionNeededAttachment, this.actionTakenAttachment]);
+    }
+	
+	updateDmWhereUsedListForNonDispositionManager(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+		this.closureAttachment.settings.prevAttachGrp = 0;
+        this.getAllAttachments();
+        let dmAttachmentBarComponents = this.domain.allAttachmentBarComponents.concat([this.closureAttachment]);
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

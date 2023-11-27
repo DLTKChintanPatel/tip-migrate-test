@@ -856,6 +856,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             } else {
                 //angular.element('#riskiplotmodal').modal('hide');
                 this.domain.riSkipLotModal.loadComponent().then((element)=> {
+                    element.updateDmWhereUsedList();
                     element.hideModal();
                 });
                 this.hideRiInitiationModal();

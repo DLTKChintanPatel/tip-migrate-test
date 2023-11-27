@@ -721,6 +721,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     if (message) {
                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineClsList);
                         this.updatePhysicalQtyForLineLetterDetails(data.ncLineClsList);
 
@@ -1999,6 +2000,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     clickSplittedWarningYes(): void {
         this.splittedWarningMsgs.splice(0, 1);
         this.showNextSplittedWarningMessage();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
     // addDataSegment(): void {
