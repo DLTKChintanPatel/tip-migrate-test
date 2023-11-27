@@ -107,7 +107,27 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   /**
    * if true, then the document revision will not be stored, applies to "link to DM" and "Obtain DM Template"
    */
-  excludeDocRev?: boolean
+  excludeDocRev?: boolean,
+  /**
+   * The attachment group which is currently saved in the corresponding database table. Use it to update DM_WHERE_USED data.
+   */
+  prevAttachGrp?: number,
+  /**
+   * The Plan Number associated with the attachment bar, generally stored in the DM_WHERE_USED data.
+   */
+  planNumber?: string,
+  /**
+   * The Plan Revision associated with the attachment bar, generally stored in the DM_WHERE_USED data.
+   */
+  planRevision?: string,
+  /**
+   * The Operation Code associated with the attachment bar, generally stored in the DM_WHERE_USED data.
+   */
+  operationCode?: string,
+  /**
+   * dmWhereUsedDTOList to update DM_WHERE_USED data.
+   */
+  dmWhereUsedDTOList?: DmWhereUsedDTO[],
 }
 
 // This component is a wrapper to support changes in the reference of attachment settings
@@ -163,26 +183,38 @@ export class TipAttachmentBarComponent implements OnChanges {
       }
     }
 
-    static updateDmWhereUsedList(attachmentBars: TipAttachmentBarComponent[], newAttachmentGrp: number, 
-      planNumber?: string, planRevision?: string, operationCode?: string): void {
+    static updateDmWhereUsedList(attachmentBars: TipAttachmentBarComponent[]): void {
       if (!lodash.size(attachmentBars)) {
         return;
       }
-      let dmWhereUsedList: DmWhereUsedDTO[] = attachmentBars.map(att => {
-        return {
-          attachmentGrp:  newAttachmentGrp,
-          prevAttachGrp:  att.settings.attachmentGrp,
-          moduleType:     att.settings.moduleType,
-          businessUnit:   att.settings.businessUnit,
-          planNumber:     planNumber,
-          planRevision:   planRevision,
-          operationCode:  operationCode,
-        };
-      });
-      let req: DmWhereUsedRequestDTO = {
-        dmWhereUsedList: dmWhereUsedList
+      let dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
+      for (let att of attachmentBars) {
+        if (lodash.size(att.settings.dmWhereUsedDTOList)) {
+          dmWhereUsedDTOList = dmWhereUsedDTOList.concat(att.settings.dmWhereUsedDTOList);
+        } else {
+          dmWhereUsedDTOList.push({
+            attachmentGrp:  att.settings.attachmentGrp ?? 0,
+            prevAttachGrp:  att.settings.prevAttachGrp ?? 0,
+            moduleType:     att.settings.moduleType,
+            businessUnit:   att.settings.businessUnit,
+            planNumber:     att.settings.planNumber,
+            planRevision:   att.settings.planRevision,
+            operationCode:  att.settings.operationCode,
+          });
+        }
       }
-      attachmentBars[0].attachmentService.updateDmWhereUsedList(req).subscribe();
+      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(att => att.attachmentGrp != att.prevAttachGrp);
+      if (lodash.size(dmWhereUsedDTOList)) {
+        let req: DmWhereUsedRequestDTO = {
+          dmWhereUsedDTOList: dmWhereUsedDTOList
+        }
+        attachmentBars[0].attachmentService.updateDmWhereUsedList(req).subscribe(data => {
+          if (data.message) {
+            let message: string = attachmentBars[0].vari[0][data.message];
+            attachmentBars[0].attachmentService.showGenericErrorInModal(message ?? data.message, attachmentBars[0].vari);
+          }
+        });
+      }
     }
 }
 
