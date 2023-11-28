@@ -2804,7 +2804,7 @@ export class TcDetailService {
                 if ( cont ) {
                     let rows = [];
                     thisScope.domain.tcLowerLevelList.forEach( function ( element ) {
-                        if ( element.isInserted || element.isModified || validateAll ) {
+                        if ( (element.isInserted || element.isModified || validateAll) && !thisScope.canIgnoreLowerLevel(element.llComponentType) ) {
                             let row = lodash.cloneDeep(element);
                             row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
                             row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;

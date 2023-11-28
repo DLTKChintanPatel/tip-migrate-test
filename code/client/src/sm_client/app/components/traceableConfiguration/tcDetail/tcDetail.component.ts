@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import moment from 'moment';
 import { TcDetailService } from './tcDetail.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { LowerLevelResponseDTOExtended, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
@@ -23,7 +22,6 @@ import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullO
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { DmTypeHistoryModule } from '../../codeMaintenance/dmType/dmTypeHistory/dmTypeHistory.module';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -31,7 +29,6 @@ import { SerialAssignFindFormComponent } from '../../common/findFormAngular/seri
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -47,7 +44,6 @@ import { LowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -57,7 +53,6 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
-import { isComponentTypeInFilter } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -6546,8 +6541,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
-        let filteredComponentTypes = ['S', 'B'];
-        return traceBy === 'T' && !isComponentTypeInFilter(componentType, filteredComponentTypes) && !this.buHasCostpointInterfaceProfile();
+        return traceBy === 'T' && !this.canIgnoreLowerLevel(componentType);
     }
 }
 

@@ -11,6 +11,7 @@ import BaseComponentController from '../baseComponent.controller';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
+import { isComponentTypeInFilter } from '../../utils/tipUtils';
 
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
@@ -114,6 +115,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         } else {
             list = self.getTcLowerLevelListForUpperLevel(snUpperLevel.ulsn);
         }
+
+        list = list.filter(tl => !this.canIgnoreLowerLevel(tl.llComponentType));
 
         this.ulValInvokeTrace( self, list, failSilent ).then( a => {
             if (a) {
@@ -873,6 +876,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         this.processReport.dateCode = this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "";
         this.processReport.traceCode = this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "";
         this.processReport.workOrder = this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : "";
+    }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isComponentTypeInFilter(componentType, filteredComponentTypes) && this.buHasCostpointInterfaceProfile();
     }
 
     // downloadReport() {
