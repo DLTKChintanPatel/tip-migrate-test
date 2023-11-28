@@ -8018,11 +8018,11 @@ public class NonconformanceService {
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(deleteWoQty);
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                newCount = nonconform.getNcQtyInsp().subtract(deleteWoQty);
-                nonconform.setNcQtyInsp(newCount);
+                    newCount = nonconform.getNcQtyInsp().add(addedWoQty);
+                    nonconform.setNcQtyInsp(newCount);
                 }
-                newCount = nonconform.getNcQtyNc().subtract(deleteWoQty);
-                nonconform.setNcQtyNc(newCount);
+                BigDecimal newNcCount = nonconform.getNcQtyNc().subtract(aRequest.getNcQtyToAddOrRemove());
+                nonconform.setNcQtyNc(newNcCount);
                 nonconformanceDAO.updateNonconformance(nonconform);
             }
         }
@@ -8044,12 +8044,12 @@ public class NonconformanceService {
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().add(addedWoQty);
-                BigDecimal newNcCount = nonconform.getNcQtyNc().add(aRequest.getNcQtyToAdd());
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                newCount = nonconform.getNcQtyInsp().add(newNcCount);
-                nonconform.setNcQtyInsp(newNcCount);
+                    newCount = nonconform.getNcQtyInsp().add(addedWoQty);
+                    nonconform.setNcQtyInsp(newCount);
                 }
+                BigDecimal newNcCount = nonconform.getNcQtyNc().add(aRequest.getNcQtyToAddOrRemove());
                 nonconform.setNcQtyNc(newNcCount);
                 nonconformanceDAO.updateNonconformance(nonconform);
             }

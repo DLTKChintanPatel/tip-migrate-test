@@ -17,7 +17,7 @@ public class NcAssocWorkOrdersListRequestDTO {
     private List<NcAssocWorkOrder> workOrderList;
     private List<String> traceabilityList;
     private List<String> selectedNcLetterLines;
-    private BigDecimal ncQtyToAdd;
+    private BigDecimal ncQtyToAddOrRemove;
 
     public Long getNcsn() {
         return ncsn;
@@ -75,12 +75,12 @@ public class NcAssocWorkOrdersListRequestDTO {
         this.selectedNcLetterLines = selectedNcLetterLines;
     }
 
-    public BigDecimal getNcQtyToAdd() {
-        return ncQtyToAdd;
+    public BigDecimal getNcQtyToAddOrRemove() {
+        return ncQtyToAddOrRemove;
     }
 
-    public void setNcQtyToAdd(BigDecimal ncQtyToAdd) {
-        this.ncQtyToAdd = ncQtyToAdd;
+    public void setNcQtyToAddOrRemove(BigDecimal ncQtyToAddOrRemove) {
+        this.ncQtyToAddOrRemove = ncQtyToAddOrRemove;
     }
 
     public boolean validate() throws Exception {
