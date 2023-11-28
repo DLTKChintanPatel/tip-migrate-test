@@ -2078,13 +2078,29 @@ public class NonconformanceReportService {
             filteredList.add(index, tempNcParetoDTO);
         }
 
-        int partitionSize = 30;
+        int partitionSize = 20;
         List<List<NcParetoDTO>> partitionedLists = new ArrayList<>();
         for (int iterator = 0; iterator < filteredList.size(); iterator += partitionSize) {
-            partitionedLists.add(filteredList.subList(iterator, Math.min(iterator + partitionSize, filteredList.size())));
+            partitionedLists.add(new ArrayList<>(filteredList.subList(iterator, Math.min(iterator + partitionSize, filteredList.size()))));
+        }
+
+        if(partitionedLists.get(partitionedLists.size() - 1).size() < partitionSize) {
+            while(partitionedLists.get(partitionedLists.size() - 1).size() < partitionSize) {
+                partitionedLists.get(partitionedLists.size() - 1).add(new NcParetoDTO(0L, " ".repeat(20 - partitionedLists.get(partitionedLists.size() - 1).size()), "", new ArrayList<>()));
+            }
         }
 
         return partitionedLists;
+    }
+
+    // 28-11-2023 -> This function is used to add space padding to the part number whose length is less than the threshold value (15)
+    public List<NcParetoDTO> addSpacePaddingToPartNumber(List<NcParetoDTO> ncParetoDTOList) {
+        for(NcParetoDTO dto : ncParetoDTOList) {
+            if (!"".equals(dto.getHeaderValue2()) && dto.getHeaderValue2().length() < 15) {
+                dto.setHeaderValue2(" ".repeat(15 - dto.getHeaderValue2().length()) + dto.getHeaderValue2());
+            }
+        }
+        return ncParetoDTOList;
     }
 
     public JasperPrint createNcParetoCountJasperReport(String compiledReportFilePath, List<NcParetoDTO> ncParetoData, String dateRange, Map<String, String> groupMap, NcParetoRequestDTO request, Long highestCount, Long countInterval) throws JRException {
@@ -2144,7 +2160,8 @@ public class NonconformanceReportService {
             Long countInterval = (highestCount / 10);
 
             for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
-                JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);;
+                shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
+                JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
                 printList.add(jasperPrint);
             }
             reportService.exportToPdf(printList, response, "NC Pareto.pdf");
@@ -2206,10 +2223,11 @@ public class NonconformanceReportService {
             Long countInterval = (highestCount / 10);
 
             for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
+                shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
                 JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
                 printList.add(jasperPrint);
+                reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
             }
-            reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
         } else {
             JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
             reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");

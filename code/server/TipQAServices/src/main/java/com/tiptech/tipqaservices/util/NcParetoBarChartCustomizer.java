@@ -9,8 +9,6 @@ import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.renderer.category.BarRenderer;
 
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
 
 
 public class NcParetoBarChartCustomizer implements JRChartCustomizer {
@@ -24,15 +22,7 @@ public class NcParetoBarChartCustomizer implements JRChartCustomizer {
         renderer.setMaximumBarWidth(0.02);
         //The space between 2 categories is controlled by the categoryMargin attribute of the CategoryAxis //for the plot
         CategoryAxis domainAxis = categoryPlot.getDomainAxis();
-        if(categoryPlot.getCategories().size() == 2) {
-            domainAxis.setCategoryMargin(-1.5f);
-        } else if(categoryPlot.getCategories().size() == 3) {
-            domainAxis.setCategoryMargin(-2f);
-        } else if(categoryPlot.getCategories().size() == 4) {
-            domainAxis.setCategoryMargin(-2.35f);
-        } else if(categoryPlot.getCategories().size() >= 5 && categoryPlot.getCategories().size() <= 20) {
-            domainAxis.setCategoryMargin(-3.0f-((float) (categoryPlot.getCategories().size()-5)/2));
-        }
+        domainAxis.setTickMarksVisible(false);
         //set distance between bar and value
         renderer.setItemLabelAnchorOffset(0.1);
         //set distance between bar and value
