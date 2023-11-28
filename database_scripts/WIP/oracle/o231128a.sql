@@ -5,7 +5,7 @@
        date: 10/31/2023
    versions: 10.18.1
       issue: 2016681
-       desc: Add REMAINING_CONTAINER_QTY and REASON_FOR_ADJUSTMENT_MTSN in TCM Inventory and TCM Inventory Hist table.
+       desc: Add REMAINING_CONTAINER_QTY and REASON_FOR_ADJUSTMENT_MTSN in TCM Inventory, TCM Inventory Hist and TCM_TRANSACTION table.
 */
 DECLARE 
 	filename varchar(10);
@@ -14,7 +14,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o231031a';
+	filename := 'o231128a';
 	res := update_begin_step(filename, '10.18');
 	
 	IF res = 1 THEN
@@ -72,6 +72,13 @@ BEGIN
 				WHEN column_exists THEN
 					NULL;
 		END;
+
+        BEGIN
+            EXECUTE IMMEDIATE 'ALTER TABLE TCM_TRANSACTION ADD REMAINING_CONTAINER_QTY NUMBER(14, 4)';
+            EXCEPTION
+                WHEN column_exists THEN
+                NULL;
+        END;
 
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again

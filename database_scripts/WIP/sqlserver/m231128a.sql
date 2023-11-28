@@ -5,14 +5,14 @@
        date: 10/31/2023
    versions: 10.18.1
       issue: 2016681
-       desc: Add REMAINING_CONTAINER_QTY and REASON_FOR_ADJUSTMENT_MTSN in TCM Inventory and TCM Inventory Hist table.
+       desc: Add REMAINING_CONTAINER_QTY and REASON_FOR_ADJUSTMENT_MTSN in TCM Inventory, TCM Inventory Hist and TCM_TRANSACTION table.
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @ConstraintName nvarchar(200)
-select @filename = 'm231031a'
+select @filename = 'm231128a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
@@ -61,6 +61,12 @@ Begin
         if @ex < 1
         begin
             ALTER TABLE TCM_INVENTORY_HIST ADD REASON_FOR_ADJUSTMENT_MTSN NUMERIC(18, 0) DEFAULT 0 WITH VALUES;
+        end;
+
+        set @ex = dbo.columnExists('TCM_TRANSACTION', 'REMAINING_CONTAINER_QTY');
+        IF @ex < 1
+        begin
+        ALTER TABLE TCM_TRANSACTION ADD REMAINING_CONTAINER_QTY NUMERIC(14, 4);
         end;
 		
 
