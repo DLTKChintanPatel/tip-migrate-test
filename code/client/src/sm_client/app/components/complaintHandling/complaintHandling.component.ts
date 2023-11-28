@@ -209,7 +209,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             this.loginIdFindFormGridClickOK(loginIdFindFormEvent);
         })
         this.moduleName = 'CH';
-        
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
     }
 
 

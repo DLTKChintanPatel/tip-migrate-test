@@ -54,7 +54,7 @@ import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
-import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
@@ -1680,7 +1680,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     record : caRecord,
                     isRequired : isRequired 
                 };
-                this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
                 this.moduleName = "CA";
                 element.openPopup5Why(params);
                 resolve('');

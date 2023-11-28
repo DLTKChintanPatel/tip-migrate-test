@@ -157,6 +157,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.domain.pwadminLoaded = this.getPwadmin();
         this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
     }
 
     ngOnDestroy(): void {

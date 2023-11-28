@@ -320,6 +320,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
             this.dataModified();
         });
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
     }
     
     ngAfterViewInit() {

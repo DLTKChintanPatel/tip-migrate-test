@@ -2054,7 +2054,6 @@ export class NonconformanceCommonController extends BaseComponentController {
                     record : ncRecord,
                     isRequired : isRequired
                 };
-                this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
                 element.openPopup5Why(params);
                 resolve('');
              });
