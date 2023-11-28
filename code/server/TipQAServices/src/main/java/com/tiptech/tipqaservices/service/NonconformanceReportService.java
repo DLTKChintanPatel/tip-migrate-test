@@ -2096,7 +2096,7 @@ public class NonconformanceReportService {
     // 28-11-2023 -> This function is used to add space padding to the part number whose length is less than the threshold value (15)
     public List<NcParetoDTO> addSpacePaddingToPartNumber(List<NcParetoDTO> ncParetoDTOList) {
         for(NcParetoDTO dto : ncParetoDTOList) {
-            if (!"".equals(dto.getHeaderValue2()) && dto.getHeaderValue2().length() < 15) {
+            if (!"".equals(dto.getHeaderValue2()) && dto.getHeaderValue2().charAt(0) != ' ' && dto.getHeaderValue2().length() < 15) {
                 dto.setHeaderValue2(" ".repeat(15 - dto.getHeaderValue2().length()) + dto.getHeaderValue2());
             }
         }

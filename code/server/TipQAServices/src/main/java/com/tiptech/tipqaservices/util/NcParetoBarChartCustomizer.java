@@ -38,6 +38,6 @@ public class NcParetoBarChartCustomizer implements JRChartCustomizer {
         CategoryAxis axis = categoryPlot.getDomainAxis();
         axis.setTickLabelFont(font);
         axis.setMaximumCategoryLabelLines(3);
-        axis.setMaximumCategoryLabelWidthRatio(0.12f);
+        axis.setMaximumCategoryLabelWidthRatio(0.11f);
     }
 }
