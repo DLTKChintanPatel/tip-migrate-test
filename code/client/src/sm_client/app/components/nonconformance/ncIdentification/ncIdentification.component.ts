@@ -395,7 +395,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     oldPoNumber: string;
     oldWorkOrder: string;
     physicalAccountabilityModalOpened: boolean;
-    ncQtyToAdd: number;
+    ncQtyToAddOrRemove: number;
+    isAssocWoDeleting: boolean;
+    ncQtyRemoveMin: number;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -5267,7 +5269,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
         gridConfig.onRowRemoved = (e) => {
             $log.info('onRowRemoved', e);
-            this.assocWo = e.data;
+            this.assocWo = e.data; 
             this.updateAssociatedWO(null, null);
         };
 
@@ -6705,26 +6707,33 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.assocWo = workOrder;
             this.woQtyToAdd = workOrder.orderQty;
             this.woQtyMax = workOrder.orderQty;
+            this.isAssocWoDeleting = false;
+            this.ncQtyToAddOrRemove = null;
           
             showModal('#assocWoQty'); 
         }
     }
 
     assocWoQtyAccept(): void {
-        if(this.ncQtyToAdd == undefined || this.ncQtyToAdd == null) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_Nonconforming_Quantity;
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        } else if (this.ncRecord.ncSerials == "F") {     
-            this.appendAssocWO(this.assocWo);
-            this.updateAssociatedWO(null, null);
+        if(this.isAssocWoDeleting) {
+            this.deleteAssocWO();
+            this.isAssocWoDeleting = false;
         } else {
-            if (this.ncType.autoAllocateWoSn == "F") {
-                this.openAllocateDeallocateWorkOrderModal(this.assocWo.workOrder, true);
+            if(this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_Nonconforming_Quantity;
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            } else if (this.ncRecord.ncSerials == "F") {     
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(null, null);
             } else {
-                this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
-            }
-        }     
+                if (this.ncType.autoAllocateWoSn == "F") {
+                    this.openAllocateDeallocateWorkOrderModal(this.assocWo.workOrder, true);
+                } else {
+                    this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
+                }
+            }     
+        }
         hideModal('#assocWoQty'); 
     }
 
@@ -6768,6 +6777,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.navigateAssocWo(this.assocWoCount);
     }
 
+    showModalForDeleteAssocWO(): void {
+        this.isAssocWoDeleting = true;
+        this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc-1;
+        this.woQtyMax = this.ncQtyToAddOrRemove;
+        let dataGrid = this.associatedWoListGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.ncQtyRemoveMin = this.ncRecord.ncQtyNc-(this.ncRecord.ncLotQty - selectedRows[0].orderQty);
+        this.ncQtyRemoveMin = this.ncQtyRemoveMin < 0? 0 : this.ncQtyRemoveMin;
+        showModal('#assocWoQty');
+    }
+
     deleteAssocWO(): void {
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
@@ -6776,7 +6796,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let self = this;
             lodash.forEach(rowKeys, (row) => {
                 $log.info('clickDelete row', row);
-                let rIndex = dataGrid.getRowIndexByKey(row);
+                let rIndex = dataGrid.getRowIndexByKey(row);          
                 dataGrid.deleteRow(rIndex);
             });
         }
@@ -6946,7 +6966,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "selectedNcLetterLines": selectedNcLetterLines,
             "traceabilityList":      serialNumbers,
             "isSerialized":          (this.ncRecord.ncSerials == 'T'),
-            "ncQtyToAdd":            this.ncQtyToAdd
+            "ncQtyToAddOrRemove":    this.ncQtyToAddOrRemove
         };
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {
