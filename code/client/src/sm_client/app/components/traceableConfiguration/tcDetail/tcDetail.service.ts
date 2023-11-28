@@ -968,6 +968,12 @@ export class TcDetailService {
                 "allowEditing": false
             },
             {
+                "alignment":    'center',
+                "dataField":    'llComponentType',
+                "caption":      lang['COMPONENT_TYPE'],
+                "allowEditing": false
+            },
+            {
                 "type":    'buttons',
                 "buttons": [ 'edit', 'save', 'cancel' ],
                 "name":    'myButtons',
