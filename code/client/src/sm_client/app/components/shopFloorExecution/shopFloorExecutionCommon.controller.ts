@@ -776,6 +776,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.domain.opGridResults = data.workOrderOperationsList;
             this.domain.allShopToolsGridData = data.sfeToolUsage ? data.sfeToolUsage : [];
             this.domain.critReqToolListingData = data.requiredToolsList ? data.requiredToolsList : [];
+            this.domain.opGridDataSource.refreshMapSource()
             this.setSfeOperationQuickGridData(this.domain.originalOperationGridData ? this.domain.originalOperationGridData : []);
             if (reselect) {
                 let alreadySelectedOperation = this.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
