@@ -134,7 +134,7 @@ import { UpperLowerPartRevResponseDTO } from '../../common/dataservice/dto/upper
 import { UpperLowerPartRevRequestDTO } from '../../common/dataservice/dto/upperLowerPartRevRequestDTO.model';
 import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
 import { TraceableCustomData } from '../../common/dataservice/domain/traceableCustomData.model';
-import { getToFixedOrIntegerValue } from '../../utils/tipUtils';
+import { getToFixedOrIntegerValue, isComponentTypeInFilter } from '../../utils/tipUtils';
 import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { SFEWitnessTransRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransRequestDTO.model';
 import { SFEWitnessTransSaveRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model';
@@ -4832,63 +4832,63 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             $log.info('onRowPrepared', e);
             if(e.rowType == "data") {
                 if (e.column.dataField == "llSerialNumber") {
-                    if (e.data.traceBySerialNumber === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceBySerialNumber, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "lotCode") {
-                    if (e.data.traceByLotCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByLotCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "dateCode") {
-                    if (e.data.traceByDateCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByDateCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "heatCode") {
-                    if (e.data.traceByHeatCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByHeatCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "traceCode") {
-                    if (e.data.traceByTraceCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByTraceCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "receiverNumber") {
-                    if (e.data.traceByReceiverNumber === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByReceiverNumber, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "workOrder") {
-                    if (e.data.traceByWorkOrder === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByWorkOrder, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "softwareCscName" || e.column.dataField == "softwareVersion") {
-                    if (e.data.softwareRequired === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.softwareRequired, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "shelfLifeExpiration") {
-                    if (e.data.traceByShelfLife === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByShelfLife, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
@@ -4900,7 +4900,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     }
                 }
                 if (e.column.dataField == "inventoryItemNumber" || e.column.dataField == "container") {
-                    if (e.data.traceByInventoryItemNumber === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByInventoryItemNumber, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
@@ -12838,11 +12838,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && !this.getSelectedRow().llCustCode);
     }
 
-    isBuHostTransactionProject(): boolean {
-        return this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P';
-    }
-
-    buHasCostpointInterfaceProfile(): boolean {
-        return this.userData.interfaceProfileListForCurrentBU.find(ip => ip.mrpType === 'DELTEK') != null;
+    shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return traceBy === 'T' && !isComponentTypeInFilter(componentType, filteredComponentTypes) && !this.buHasCostpointInterfaceProfile();
     }
 }

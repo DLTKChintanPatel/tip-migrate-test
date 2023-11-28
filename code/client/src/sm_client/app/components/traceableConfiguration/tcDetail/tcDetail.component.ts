@@ -57,6 +57,7 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { isComponentTypeInFilter } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'tc-detail',
@@ -1503,7 +1504,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         gridConfig.onCellPrepared = (e) => {
             $log.info('onCellPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "llSerialNumber") {
-                if (e.data.traceBySerialNumber !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceBySerialNumber, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1511,7 +1512,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "lotCode") {
-                if (e.data.traceByLotCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByLotCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1519,7 +1520,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "heatCode") {
-                if (e.data.traceByHeatCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByHeatCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1527,7 +1528,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "dateCode") {
-                if (e.data.traceByDateCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByDateCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1535,7 +1536,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "traceCode") {
-                if (e.data.traceByTraceCode !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByTraceCode, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1543,7 +1544,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
 
             if (e.rowType == "data" && e.column.dataField == "inventoryItemNumber") {
-                if (e.data.traceByInventoryItemNumber !='F') {
+                if (this.shouldPaintCellBackgroundInBlue(e.data.traceByInventoryItemNumber, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
                 } else if (this.isTraceabilityReadOnly(e.data)) {
                     e.cellElement.classList.add('readonly');
@@ -1569,19 +1570,19 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            } 
 
            if (e.rowType == "data" && e.column.dataField == "workOrder") {
-            if (e.data.traceByWorkOrder !='F') {
+            if (this.shouldPaintCellBackgroundInBlue(e.data.traceByWorkOrder, e.data.llComponentType)) {
                 e.cellElement.classList.add('tip-light-blue-background');
             }
           }
 
           if (e.rowType == "data" && e.column.dataField == "receiverNumber") {
-            if (e.data.traceByReceiverNumber !='F') {
+            if (this.shouldPaintCellBackgroundInBlue(e.data.traceByReceiverNumber, e.data.llComponentType)) {
                 e.cellElement.classList.add('tip-required-traceability-blue-background');
             }
          }
 
          if (e.rowType == "data" && e.column.dataField == "storedUid") {
-            if (e.data.traceByUid !='F') {
+            if (this.shouldPaintCellBackgroundInBlue(e.data.traceByUid, e.data.llComponentType)) {
                 e.cellElement.classList.add('tip-required-traceability-blue-background');
             }
          }
@@ -6542,6 +6543,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
 
         return isReadonly;
+    }
+
+    shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return traceBy === 'T' && !isComponentTypeInFilter(componentType, filteredComponentTypes) && !this.buHasCostpointInterfaceProfile();
     }
 }
 

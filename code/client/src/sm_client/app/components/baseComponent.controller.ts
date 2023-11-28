@@ -1913,6 +1913,14 @@ class BaseComponentController {
         }
         return true;
     }
+
+    buHasCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(ip => ip.mrpType === 'DELTEK') != null;
+    }
+    
+    isBuHostTransactionProject(): boolean {
+        return this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P';
+    }
     
    /**
     * The method add selected item to dropdown list if selected item is deleted.

@@ -3817,7 +3817,7 @@
     [parentScope]="domain.reassignFindFormSettings.thisContext"></tip-reassignee-find-form>
 
     <ng-template #inventoryItemNumberViewTemplate let-options="options">
-        <div class="cell-findform-editbox" [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByInventoryItemNumber == 'T'}">
+        <div class="cell-findform-editbox" [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByInventoryItemNumber, options.data.llComponentType)}">
             {{options.value}}
             <i *ngIf="options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle" class="fa fa-ellipsis-v absolute-icon-middle-right"
                 (click)="openItemNumberFindForm(options.rowIndex)"></i>

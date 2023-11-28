@@ -175,3 +175,7 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     delete state.selectedRowKeys;
     setter(dataGrid.state());
 }
+
+export function isComponentTypeInFilter(cType: string, filters: string[]): boolean {
+    return filters.find(f => f === cType) != null;
+}
