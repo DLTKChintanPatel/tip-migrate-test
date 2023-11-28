@@ -562,6 +562,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </setInstallerVariable>
+        <setInstallerVariable>
+            <name>domainName</name>
+            <value>${env(USERDNSDOMAIN)}</value>
+        </setInstallerVariable>
         <propertiesFileGet>
             <file>${pre_installdir}\TipQAWebMisc\system.properties</file>
             <key>USER_KEYSTRING</key>
@@ -2691,10 +2695,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
         </runProgram>
         <runProgram>
-            <customErrorMessage>Windows service can not be configured. Service Username or Password might be incorrect. Windows Service for tomcat will not be installed, please install the application again</customErrorMessage>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>
-            <programArguments> config TIPWEBAppServer obj=${serviceUsername} password=${servicePassword}</programArguments>
+            <programArguments> config TIPWEBAppServer obj=${serviceUsername} password=${servicePassword.password}</programArguments>
             <runAs>administrator</runAs>
             <onErrorActionList>
                 <deleteWindowsService>
@@ -4367,6 +4370,15 @@ No will abort this installation process.</text>
                     <value2>${autoInstall}</value2>
                 </compareValues>
             </ruleList>
+            <validationActionList>
+                <runProgram>
+                    <customErrorMessage>The Service Username or Password was incorrect. Please enter again. </customErrorMessage>
+                    <program>net</program>
+                    <programArguments>use \\${domainName} /user:${serviceUsername} "${servicePassword.password}"</programArguments>
+                    <runAs>administrator</runAs>
+                    <wrapInScript>1</wrapInScript>
+                </runProgram>
+            </validationActionList>
         </parameterGroup>
         <booleanParameter>
             <name>installHelpDoc</name>

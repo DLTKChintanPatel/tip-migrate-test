@@ -10,11 +10,14 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class MassDocReassignQueryRespObj {
-    private long sequence;
+    private Long sequence;
     private String assigned;
     private String newAssigned;
     private String author;
     private String newAuthor;
+    private String loginId;
+    private String supervisor;
+    private String newSupervisor;
     private String revisedBy;
     private String module;
     private long revision;
@@ -36,14 +39,21 @@ public class MassDocReassignQueryRespObj {
         this.revision = ((Number)element[8]).longValue();
         this.businessUnit = (String)element[9];
     }
+
+    public MassDocReassignQueryRespObj(String loginId, long revision, String businessUnit, String supervisor) {
+        this.loginId = loginId;
+        this.revision = revision;
+        this.businessUnit = businessUnit;
+        this.supervisor = supervisor;
+    }
     
     
 
-    public long getSequence() {
+    public Long getSequence() {
         return sequence;
     }
 
-    public void setSequence(long sequence) {
+    public void setSequence(Long sequence) {
         this.sequence = sequence;
     }
 
@@ -77,6 +87,30 @@ public class MassDocReassignQueryRespObj {
 
     public void setNewAuthor(String newAuthor) {
         this.newAuthor = newAuthor;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    public String getNewSupervisor() {
+        return newSupervisor;
+    }
+
+    public void setNewSupervisor(String newSupervisor) {
+        this.newSupervisor = newSupervisor;
     }
 
     public String getRevisedBy() {

@@ -100,9 +100,14 @@ public class DmTypeHist  extends DomainBase {
     private Integer escOverdueRelViewNoti;
     private Integer escNotifyRelViewNoti;
     private String defaultDocPath;
+    private String useLocationFactoryRel;
 
     // one-to-one
     private DmTypeExtHist dmTypeExtHist;
+
+    private String validateAssignedToDueDateWe;
+
+    private String validateAssignedToDueDateWr;
 
     public DmTypeHist() {
     }
@@ -861,6 +866,14 @@ public class DmTypeHist  extends DomainBase {
         this.defaultDocPath = defaultDocPath;
     }
 
+    public String getUseLocationFactoryRel() {
+        return useLocationFactoryRel;
+    }
+
+    public void setUseLocationFactoryRel(String useLocationFactoryRel) {
+        this.useLocationFactoryRel = useLocationFactoryRel;
+    }
+
     public DmTypeExtHist getDmTypeExtHist() {
         return dmTypeExtHist;
     }
@@ -883,6 +896,22 @@ public class DmTypeHist  extends DomainBase {
 
     public void setEscNotifyRelViewNoti(Integer escNotifyRelViewNoti) {
         this.escNotifyRelViewNoti = escNotifyRelViewNoti;
+    }
+
+    public String getValidateAssignedToDueDateWe() {
+        return validateAssignedToDueDateWe;
+    }
+
+    public void setValidateAssignedToDueDateWe(String validateAssignedToDueDateWe) {
+        this.validateAssignedToDueDateWe = validateAssignedToDueDateWe;
+    }
+
+    public String getValidateAssignedToDueDateWr() {
+        return validateAssignedToDueDateWr;
+    }
+
+    public void setValidateAssignedToDueDateWr(String validateAssignedToDueDateWr) {
+        this.validateAssignedToDueDateWr = validateAssignedToDueDateWr;
     }
 }
 

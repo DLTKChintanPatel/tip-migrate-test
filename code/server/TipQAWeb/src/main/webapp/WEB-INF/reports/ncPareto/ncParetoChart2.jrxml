@@ -15,19 +15,26 @@
 	<parameter name="columnHeader2" class="java.lang.String"/>
 	<parameter name="columnHeader3" class="java.lang.String"/>
 	<parameter name="ncParetoGroupDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="highestCount" class="java.lang.String"/>
+	<parameter name="countInterval" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="qtySum" class="java.lang.Long"/>
-	<field name="group" class="java.lang.String"/>
+	<field name="headerValue1" class="java.lang.Long"/>
+	<field name="headerValue2" class="java.lang.String"/>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="253" splitType="Stretch">
+			<band height="550" splitType="Stretch">
 				<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<barChart>
-					<chart evaluationTime="Report">
-						<reportElement positionType="Float" x="0" y="0" width="555" height="253" uuid="6d14944f-b993-478a-b05a-657870b947a5"/>
+					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.NcParetoBarChartCustomizer">
+						<reportElement positionType="Float" x="0" y="0" width="555" height="550" uuid="6d14944f-b993-478a-b05a-657870b947a5">
+							<property name="net.sf.jasperreports.customizer.0.minValue" value="0"/>
+							<property name="net.sf.jasperreports.customizer.class.0" value="net.sf.jasperreports.customizers.axis.RangeAxisCustomizer"/>
+							<propertyExpression name="net.sf.jasperreports.customizer.0.maxValue"><![CDATA[$P{highestCount}]]></propertyExpression>
+							<propertyExpression name="net.sf.jasperreports.customizer.0.tickUnit"><![CDATA[$P{countInterval}]]></propertyExpression>
+						</reportElement>
 						<chartTitle>
 							<font size="12"/>
 							<titleExpression><![CDATA["Pareto By " + $P{columnHeader1} + " Group By "+$P{columnHeader2}]]></titleExpression>
@@ -43,9 +50,9 @@
 						<dataset resetType="Report"/>
 						<categorySeries>
 							<seriesExpression><![CDATA["SERIES 1"]]></seriesExpression>
-							<categoryExpression><![CDATA[$F{group}]]></categoryExpression>
-							<valueExpression><![CDATA[$F{qtySum}]]></valueExpression>
-							<labelExpression><![CDATA[$F{group}]]></labelExpression>
+							<categoryExpression><![CDATA[$F{headerValue2}]]></categoryExpression>
+							<valueExpression><![CDATA[$F{headerValue1}]]></valueExpression>
+							<labelExpression><![CDATA[$F{headerValue2}]]></labelExpression>
 						</categorySeries>
 					</categoryDataset>
 					<barPlot isShowLabels="true" isShowTickLabels="true">

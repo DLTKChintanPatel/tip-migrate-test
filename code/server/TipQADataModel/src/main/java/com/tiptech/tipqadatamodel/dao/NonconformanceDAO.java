@@ -75,7 +75,6 @@ import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
@@ -2331,6 +2330,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(isEnableApprovalByLocateCode) {
             groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR,
                     List.of(new QueryCondition(ConditionType.NULL, "locateCode", null),
+                            new QueryCondition(ConditionType.EQ, "locateCode", ""),
                             new QueryCondition(ConditionType.EQ, "locateCode", locateCode))));
         } else {
             groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR,
@@ -4139,9 +4139,9 @@ public class NonconformanceDAO extends BaseDAO {
         
         for ( Object item[] : qlist ) {
             NcParetoDTO dto = new NcParetoDTO();
-            dto.setHeaderValue2((String) item[0] );
+            dto.setHeaderValue2((String) item[0]);
             dto.setHeaderValue1(((Number) item[1]).longValue());
-            dto.setHeaderValue3((String) item[2] );
+            dto.setHeaderValue3((String) item[2]);
             response.add( dto );
         }
         
@@ -4364,8 +4364,8 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     
-    public List<NcParetoCountDTO> ncParetoCountList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
-        List<NcParetoCountDTO> response = new ArrayList<>();
+    public List<NcParetoDTO> ncParetoCountList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
+        List<NcParetoDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
         //Quantity Nonconforming 
@@ -4576,10 +4576,10 @@ public class NonconformanceDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
         
         for ( Object item[] : qlist ) {
-            NcParetoCountDTO dto = new NcParetoCountDTO();
-            dto.setGroup((String) item[0] );
-            dto.setQtySum(((Number) item[1]).longValue() );
-            dto.setGroupDesc((String) item[2] );
+            NcParetoDTO dto = new NcParetoDTO();
+            dto.setHeaderValue2((String) item[0] );
+            dto.setHeaderValue1(((Number) item[1]).longValue() );
+            dto.setHeaderValue3((String) item[2] );
             response.add(dto);
         }
         
@@ -6662,4 +6662,13 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public List<NonconformHist> getNcHistByPhyAccountabilityStatus(String ncNumber, String businessUnit, String status) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "checkedStatus", status));
+
+        List<NonconformHist> ncHistList = queryList(NonconformHist.class, conditions);
+        return ncHistList;
+    }
 }

@@ -182,6 +182,7 @@ public class GtMaster  extends DomainBase {
     private Date hostLastImportDate;
     private String hostMrpType;
     private String hostOrganization;
+    private String warehouse;
 
     //nonDB
     private List<GtPreventMaintenance> pmList;
@@ -1224,6 +1225,14 @@ public class GtMaster  extends DomainBase {
 
     public void setUseAssetStockLocRel(String useAssetStockLocRel) {
         this.useAssetStockLocRel = useAssetStockLocRel;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 }
 

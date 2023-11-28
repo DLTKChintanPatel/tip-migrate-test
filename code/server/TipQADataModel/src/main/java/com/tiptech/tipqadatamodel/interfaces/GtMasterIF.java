@@ -258,4 +258,6 @@ public interface GtMasterIF {
     public void setInitMachHandlExpInSfe(String initMachHandlExpInSfe);
     public String getUseAssetStockLocRel();
     public void setUseAssetStockLocRel(String useAssetStockLocRel);
+    public String getWarehouse();
+    public void setWarehouse(String warehouse);
 }

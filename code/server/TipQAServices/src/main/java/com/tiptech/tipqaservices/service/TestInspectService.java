@@ -977,18 +977,6 @@ public class TestInspectService {
         GetTraceStatusInternCustSnRelHistResponseDTO response = new GetTraceStatusInternCustSnRelHistResponseDTO();
         SnPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), SnPwadmin.class);
         List<GSerialAssignAudit> listRecords = gSerialAssignDAO.getGSerialAssignHistory(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit());
-        if("T".equals(pwadmin.getAllowSecControlData())) {
-            for(GSerialAssignAudit record : listRecords) {
-                record.setProject("");
-                record.setContract("");
-                record.setContractLine(null);
-                record.setCustomerNumber("");
-                record.setLastOperation("");
-                record.setLocateCode("");
-                record.setCustSnMtsn(0L);
-                record.setCustSnAttachmentGrp(0L);
-            }
-        }
         response.setgSerialAssignAuditList(listRecords);
         return response;
     }
