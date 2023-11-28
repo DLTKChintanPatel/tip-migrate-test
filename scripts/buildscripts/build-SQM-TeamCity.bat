@@ -72,7 +72,7 @@ rmdir /s /q .\tipqa-help\helpDoc\WHP\Content\Resources\Multimedia
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat\apache-tomcat.zip .\sqm_installer\sm_installation_root\apache-tomcat.zip* /Y
 
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.17.2"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.17.3"
 cd ..
 REM md .\product\DBscripts
 REM xcopy /s .\database_scripts\Done .\product\DBscripts
