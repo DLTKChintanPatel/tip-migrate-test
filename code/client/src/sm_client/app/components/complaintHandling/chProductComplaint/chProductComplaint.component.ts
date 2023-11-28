@@ -4204,7 +4204,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openPopup(popupVal) {
         if (popupVal === 83) {
-            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T') ? true : false, this.chProductComplaint.product.chLetter);
+            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T'), this.chProductComplaint.product.chLetter);
         }
     }
 }

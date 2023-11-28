@@ -1579,7 +1579,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     openPopup(popupVal) {
         if (popupVal == 83) {
-            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCaPop === 'T') ? true : false, this.chLineItem.chLetter);
+            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCaPop === 'T'), this.chLineItem.chLetter);
         }
     }
 }
