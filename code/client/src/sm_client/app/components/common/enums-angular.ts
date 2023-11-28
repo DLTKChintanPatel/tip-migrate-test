@@ -3036,3 +3036,9 @@ export  const INVENTORY_STATUS_TYPES = {
   'IN':  'IN',
   'INV': 'INV'
 };
+
+export enum POP_UP_5_WHY_TITLES {
+  NC_5_WHY_POPUP_TITLE='Popup Id 84 - NC 5 Why Popup',
+  CA_5_WHY_POPUP_TITLE='Popup Id 82 - CA 5 Why Popup',
+  CH_5_WHY_POPUP_TITLE='Popup Id 83 - CH 5 Why Popup'
+};

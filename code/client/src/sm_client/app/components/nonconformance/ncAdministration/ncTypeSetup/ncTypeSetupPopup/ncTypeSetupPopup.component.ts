@@ -11,7 +11,8 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-
+import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
+5
 @Component({
 	selector: 'nc-type-setup-popup',
 	templateUrl: './ncTypeSetupPopup.html'
@@ -190,7 +191,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     isPreview:  true,
                     isRequired: (isRequired === 'T') ? true : false,
                 }
-                this.fiveWhyPopUpTitle = "Popup Id 84 - NC 5 Why Popup";
+                this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
                 element.openPopup5Why(params);
              });
         }

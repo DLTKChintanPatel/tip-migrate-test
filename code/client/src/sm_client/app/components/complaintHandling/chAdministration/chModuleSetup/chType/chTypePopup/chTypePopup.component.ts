@@ -10,6 +10,7 @@ import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
 	selector: 'ch-type-popup',
@@ -38,7 +39,7 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
     ngOnInit(): void {
         super.onInit();
         this.populateChTypePopups();
-        this.fiveWhyPopUpTitle = "Popup Id 83 - CH 5 Why Popup";
+        this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
     }
 
     ngOnDestroy(): void {

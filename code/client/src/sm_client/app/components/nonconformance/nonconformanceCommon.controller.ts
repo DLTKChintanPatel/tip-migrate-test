@@ -72,6 +72,7 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../c
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
 import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -2053,7 +2054,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     record : ncRecord,
                     isRequired : isRequired
                 };
-                this.fiveWhyPopUpTitle = "Popup Id 84 - NC 5 Why Popup";
+                this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
                 element.openPopup5Why(params);
                 resolve('');
              });

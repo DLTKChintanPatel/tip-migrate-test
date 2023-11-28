@@ -53,6 +53,7 @@ import { LinkedNcCreationLetterTypeForCh, LinkedNcCreationLineLetterType, Linked
 import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
 import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
+import { POP_UP_5_WHY_TITLES } from "../common/enums-angular";
 
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
 
@@ -92,7 +93,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         stateToReturn?: string
     } = {};
     fiveWhyPopUpTitle: string;
-
 
 
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
@@ -1517,7 +1517,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 record : chRecord,
                 isRequired : isRequired 
             };
-            this.fiveWhyPopUpTitle = "Popup Id 82 - CA 5 Why Popup";
+            this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
             element.openPopup5Why(params);
          });
     }

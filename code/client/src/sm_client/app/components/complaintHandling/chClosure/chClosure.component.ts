@@ -1067,7 +1067,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.isFirstLoad = true;
                 }
                 super.setHeaderInfo( this.chRecord );
-                let screenIsViewOnly = false;
                 if ( this.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
@@ -1075,31 +1074,25 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true
                                 || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
-                            screenIsViewOnly = true;
                         }
                     } else {
                         this.setScreenViewOnly();
-                        screenIsViewOnly = true;
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
                         if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH )
                                 || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
-                            screenIsViewOnly = true;
                         }
                     } else {
                         this.setScreenViewOnly();
-                        screenIsViewOnly = true;
                     }
                 } else {
-                    this.setScreenViewOnly();
-                    screenIsViewOnly = true;
+                    this.setScreenViewOnly()
                 }
 
                 if (!this.canEditThisRecord(this.chRecord)) {
-                    this.setScreenViewOnly();
-                    screenIsViewOnly = true;
+                    this.setScreenViewOnly()
                 }
 
                 if (this.chRecord && this.chRecord.chsn > 0) {
@@ -1110,7 +1103,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else if ( data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly();
-                                screenIsViewOnly = true;
+    
                                 if (data.lockedBy != this.userData.loginId) {
                                     this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
                                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1120,7 +1113,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                             }
                         }
                         if (this.stateParams.autoDisplayPopup83) {
-                            this.openPopup83(screenIsViewOnly, this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T') ? true : false, this.chLineItem.chLetter);
+                            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T') ? true : false, this.chLineItem.chLetter);
                         }
                     });
                 }
