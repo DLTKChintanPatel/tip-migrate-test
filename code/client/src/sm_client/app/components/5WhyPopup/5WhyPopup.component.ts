@@ -24,15 +24,9 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() moduleType: any;
     angularDataService: AngularDataService;
     userData: any;
-    vari: any[];
     name: string;
-    popup5WhyData: any;
-    selectedRowKeys: number[];
-    expandRowKey: number[];
-    recordEdited: boolean;
-    saveDataDisable: boolean;
+    popup5WhyData: Common5WhyPopupResponseDTO;
     screenIsViewOnly: boolean = false;
-    currentSelectedTemplate: any = {};  
     @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
     @ViewChild('5WhyHTMLEditor2') fiveWhyHTMLEditor2: DxHtmlEditorComponent;
     @ViewChild('5WhyHTMLEditor3') fiveWhyHTMLEditor3: DxHtmlEditorComponent;
@@ -45,17 +39,15 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
     caRecord: any;
     caLineItem: any;
-    ca6mPopupCodes: any;
     record: any;
     lineItem: any;
     moduleSn: number;
     letter: string;
-    letterOrd: any;
+    letterOrd: number;
     isPreview: boolean;
     isRequired: boolean;
 
 
-    
     constructor(public popup5WhyService: Popup5WhyService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
         this.name = 'popup5Why';
@@ -63,7 +55,6 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.screenIsViewOnly = false;
         this.initialize();
     }
@@ -79,8 +70,6 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     initialize() {
         this.popup5WhyData = {};
-        this.recordEdited = false;
-        this.saveDataDisable = true;
     }
 
     clickPopup5WhyOkFunction() {
@@ -140,7 +129,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     }
 
     showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.lang[msg] ? this.lang[msg] : msg, MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData() {
