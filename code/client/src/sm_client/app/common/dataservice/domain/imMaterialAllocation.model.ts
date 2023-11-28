@@ -28,4 +28,11 @@ export interface ImMaterialAllocation {
     attachmentGrp?: number;
     issuedQuantity?: number;
     location?: string;
+    project?: string;
+    warehouse?: string;
+    stockRoomLocation?: string;
+    locationCode?: string;
+    llCustCode?: string;
+    transactionType?: string;
+
 }

@@ -839,6 +839,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.subscribeToEventQueueService(this.domain, "UPDATE_OP_NOTES",() => {
             this.getOperationNotesData();
         });
+        
+        this.subscribeToEventQueueService(this.domain, "FOCUS_ON_TRANSACT_QTY",() => {
+            setTimeout(()=>{
+                this.focusId = "transactMaterialModalTransactionQuantity";
+                
+                this.doFocus();
+            }, 100);
+        });
 
         this.initializeCustomDataMeasurementVariables();
 
@@ -7111,15 +7119,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 });
                 if (this.currentLowerLevelTransactionType.transactionType === "P" 
                     && ((this.totalQtyRequired - this.totalQuantityIssued) < this.transactMaterialModalTransactionQuantity)) {
+                        let docRef = document.getElementById('transactMaterialModalTransactionQuantity');
                         this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
                             MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.continueTransactMaterialModalClickTransact();
                             } else {
-                                this.focusId = "transactMaterialModalTransactionQuantity";
-                                this.doFocus();
+                                // this.focusId = "transactMaterialModalTransactionQuantity";
+                                // this.doFocus();
+                                // docRef.focus();
+                                // this.domain.dispatchEvent("FOCUS_ON_TRANSACT_QTY")
+                                let a = $('#transactMaterialModalTransactionQuantity');
+                                a.trigger('focus');
                             }
-                         });
+                        });
                 } else {
                     this.continueTransactMaterialModalClickTransact();
                 }
@@ -12833,5 +12846,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isRedShadeWorkOrderHeader(): boolean {
         return !isNullOrEmptyZeroAsNotNull(this.woNumber) && !this.domain.woIsActive;
+    }
+
+    makeValidFloatingPointData(): void {
+        this.transactMaterialModalTransactionQuantity = isNullOrEmpty(this.transactMaterialModalTransactionQuantity)
+        ? this.transactMaterialModalTransactionQuantity
+        : super.makeValidFloatingPointData(this.transactMaterialModalTransactionQuantity, 10, 4);
     }
 }

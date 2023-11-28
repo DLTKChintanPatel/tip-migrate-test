@@ -2598,7 +2598,7 @@
                                     <label>{{vari[0].QTY_PER_ASSEMBLY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id='shopFloorExecution57' type="text" validate-number class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
+                                    <input id='shopFloorExecution57' type="number" class="form-control no-spin" [value]="llQuantity" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2606,7 +2606,7 @@
                                     <label>{{vari[0].WORKING_QUANTITY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="workingQty" type="text" validate-number min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [(ngModel)]="workingQty" />
+                                    <input id="workingQty" type="number" validate-number min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [(ngModel)]="workingQty" />
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2614,7 +2614,7 @@
                                     <label [hidden]="hideAvailableQuantity">{{vari[0].TOTAL_QTY_AVAILABLE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id='shopFloorExecution56' type="text" validate-number class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
+                                    <input id='shopFloorExecution56' type="number" class="form-control no-spin" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -2624,7 +2624,7 @@
                                     <label>{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id='shopFloorExecution55' type="text" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
+                                    <input id='shopFloorExecution55' type="number" class="form-control no-spin" name="none" [(ngModel)]="totalQtyRequired" readonly/>
                                 </div>
                             </div>
                             <div class="row">
@@ -2632,7 +2632,7 @@
                                     <label>{{vari[0].TOTAL_QUANTITY_ISSUED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id='shopFloorExecution58' type="text" validate-number class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
+                                    <input id='shopFloorExecution58' type="number" class="form-control no-spin" [value]="totalQuantityIssued" readonly/>
                                 </div>
                             </div>
                             <div class="row">
@@ -2640,7 +2640,7 @@
                                     <label>{{vari[0].REMAINING_QUANTITY_REQUIRED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id='shopFloorExecution58' type="text" validate-number class="form-control no-spin" step="any" [ngModel]="totalQtyRequired - totalQuantityIssued" readonly/>
+                                    <input id='shopFloorExecutionButton247' type="number" class="form-control no-spin" [ngModel]="totalQtyRequired - totalQuantityIssued" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2648,7 +2648,7 @@
                                     <label>{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
+                                    <input id='transactMaterialModalTransactionQuantity' type="number" [disabled]="disableToalQtyToAllocate" class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" (keypress)="makeValidFloatingPointData()"/>
                                 </div>
                             </div>
                         </div>
