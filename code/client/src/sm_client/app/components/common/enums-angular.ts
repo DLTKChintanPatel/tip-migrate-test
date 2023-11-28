@@ -2780,6 +2780,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Mass Process and Mass Reverse Validation Report Grid
   MASS_VALIDATION_REPORT_GRID_CONTAINER = "massValidationReportGridContainer",
     
+  //Supplier Find Form
+  SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",
+  SUPPLIER_FIND_FORM_GRID_GENERIC_NAME = "supplierFindFormGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
