@@ -1331,4 +1331,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setClosureEditAccess() {
         return (!this.objectIsEmpty(this.userData.menuAccessMap.CHtsClosure503) && this.userData.menuAccessMap.CHtsClosure503.accessType == 'E');
     }
+
+    openPopup(popupVal) {
+        if (popupVal === 83) {
+            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T') ? true : false, this.chLineItem.chLetter);
+        }
+    }
 }

@@ -4201,4 +4201,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     Ch5WhyPopupSaved(allTextFieldOf5WhyPopupPopulated) {
         this.domain.allTextFieldOf5WhyPopupPopulated = allTextFieldOf5WhyPopupPopulated;
     }
+
+    openPopup(popupVal) {
+        if (popupVal === 83) {
+            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T') ? true : false, this.chProductComplaint.product.chLetter);
+        }
+    }
 }

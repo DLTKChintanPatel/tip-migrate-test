@@ -32,7 +32,11 @@
                         <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
-                        <button id='chProductComplaintButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup83(false,  this.chRecord, false, this.chProductComplaint.product.chLetter)" [disabled]="domain.isFromChUIConfig">{{vari[0].VIEW_LETTER_LIST}}</button>
+                        <button id='chProductComplaintButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="domain.isFromChUIConfig">{{vari[0].VIEW_LETTER_LIST}}</button>
+                        <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeCompPopup)"
+                        [ngClass]="{'required-button': chTypeObject?.frcCmpltCompPop == 'T'}"
+                        [hidden]="chTypeObject?.typeCompPopup === 0"
+                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>

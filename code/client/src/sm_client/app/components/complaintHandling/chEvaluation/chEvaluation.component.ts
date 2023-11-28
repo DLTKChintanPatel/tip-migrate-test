@@ -2391,4 +2391,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     appendStandardDispo(): void {
 
     }
+
+    openPopup(popupVal) {
+        if (popupVal === 83) {
+            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltEvalPop === 'T') ? true : false, this.chEvaluation.chLetter);
+        }
+    }
 }
