@@ -1970,7 +1970,7 @@ public class ImportExportBuSettingsService {
             populateSheetWithDataList(workbook, "Supplier Access", getRelationDataArray(approvalGroupMigrationDTO.getApprovalGroupSuppRelList(), ApprovalGroupSuppRelDTO.class), new ArrayList<>());
 
 
-            fileName = getReadableSetupFileName("Approval Group", apprGroups.getApprovalGroup(), apprGroups.getGroupName(), null, apprGroups.getBusinessUnit());
+            fileName = getReadableSetupFileName("Approval Group", apprGroups.getApprovalGroup(), apprGroups.getGroupName(), null, "BU "+ apprGroups.getBusinessUnit());
             fileLocation = getFileLocationForReadableSetups(tracker, fileName);
             writeReadableSetupsToFile(workbook, fileLocation);
             workbook.close();
@@ -1998,7 +1998,9 @@ public class ImportExportBuSettingsService {
 
             AcSecurityGroup securityGroup = securityGroupMigrationDTO.getAcSecurityGroup();
             String[] extIgnoreProps = {"acSecurityGroupPk"};
-            PropertyHelper.copyProperties(securityGroup.getAcSecurityGroupExt(), securityGroup, extIgnoreProps);
+            if (securityGroup.getAcSecurityGroupExt() != null) {
+                PropertyHelper.copyProperties(securityGroup.getAcSecurityGroupExt(), securityGroup, extIgnoreProps);
+            }
 
             List<String> ignoreProperties = Arrays.asList("acSecurityGroupPk", "acSecurityGroupExt");
             populateSheetWithData(workbook, "Security Group", securityGroup, ignoreProperties);
@@ -2032,7 +2034,7 @@ public class ImportExportBuSettingsService {
             populateSheetWithDataList(workbook, "CM Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToCmTypeList(), GSecToCmType.class), ignoreProperties);
 
 
-            fileName = getReadableSetupFileName("Security Group", securityGroup.getSecurityGroup(), securityGroup.getSecurityDesc(), null, securityGroup.getBusinessUnit());
+            fileName = getReadableSetupFileName("Security Group", securityGroup.getSecurityGroup(), securityGroup.getSecurityDesc(), null, "BU" + securityGroup.getBusinessUnit());
             fileLocation = getFileLocationForReadableSetups(tracker, fileName);
             writeReadableSetupsToFile(workbook, fileLocation);
             workbook.close();

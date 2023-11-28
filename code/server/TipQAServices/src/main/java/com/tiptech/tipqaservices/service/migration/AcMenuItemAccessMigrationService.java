@@ -73,9 +73,8 @@ public class AcMenuItemAccessMigrationService extends BaseMigrationService {
                 String gtPwadminKey = acMenuItemDTOs.get(0).getAcGtsn() + "-" + acMenuItemDTOs.get(0).getBusinessUnit();
                 getPwadminModuleDataForMigrationDto(migrationDTO, pwadminKey, gtPwadminKey, menuItemPwadminExportDTO);
                 resultantMigrationDTO.getMenuItemAccessMigrationDTOList().add(migrationDTO);
+                exportTracker.logExportSuccess(recordType, pwadminKey + "-" + acMenuItemDTOs.get(0).getModuleType() + "-" + acMenuItemDTOs.get(0).getAcGtsn());
             }
-
-            exportTracker.logExportSuccess(recordType, "No Record Details");
         } catch (Exception ex) {
             exportTracker.logExportFailure(recordType, "No Record Details", ex);
             throw ex;
