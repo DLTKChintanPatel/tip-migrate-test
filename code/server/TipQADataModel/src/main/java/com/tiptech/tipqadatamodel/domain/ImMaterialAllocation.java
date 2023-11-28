@@ -54,6 +54,13 @@ public class ImMaterialAllocation {
     private BigDecimal issuedQuantity;
     private String location;
     private String reasonCode;
+    
+    private String project;
+    private String warehouse;
+    private String stockRoomLocation;
+    private String LocationCode;
+    private String llCustCode;
+    private String transactionType;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -280,7 +287,55 @@ public class ImMaterialAllocation {
     public void setReasonCode(String reasonCode) {
         this.reasonCode = reasonCode;
     }
-
+    
+    public String getProject() {
+        return project;
+    }
+    
+    public void setProject(String project) {
+        this.project = project;
+    }
+    
+    public String getWarehouse() {
+        return warehouse;
+    }
+    
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+    
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+    
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+    
+    public String getLocationCode() {
+        return LocationCode;
+    }
+    
+    public void setLocationCode(String locationCode) {
+        LocationCode = locationCode;
+    }
+    
+    public String getLlCustCode() {
+        return llCustCode;
+    }
+    
+    public void setLlCustCode(String llCustCode) {
+        this.llCustCode = llCustCode;
+    }
+    
+    public String getTransactionType() {
+        return transactionType;
+    }
+    
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
+    }
+    
     @Override
     public String toString() {
         return "ImMaterialAllocation{" +

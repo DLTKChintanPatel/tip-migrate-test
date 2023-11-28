@@ -11798,3 +11798,5 @@ PLEASE_ENTER_REASON_FOR_ADJUSTMENT = Please enter a Reason for Adjustment Commen
 RECORD_SPLIT = Record Split
 SUM_OF_RECORDS_IS_GREATER_THAN_REMAINING_QTY = Sum of records is greater than the Current Remaining Quantity
 NEW_INVENTORY_ITEM_NUMBER = New Inventory Item Number
+REMAINING_QUANTITY_REQUIRED = Remaining Quantity Required
+QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE = The Quantity to Allocate is greater than the associated Inventory Master Record's Remaining Container Quantity. Do you wish to continue?

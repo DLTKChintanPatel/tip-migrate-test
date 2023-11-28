@@ -115,6 +115,32 @@
                 <comment>Suppress Host De-Allocation Record Reason Code</comment>
             </column>
         </property>
+        <property name="project" type="string">
+            <column length="50" name="PROJECT">
+                <comment>Project: Project that the product is ordered for (from host system).</comment>
+            </column>
+        </property>
+        <property name="warehouse" type="string">
+            <column length="8" name="WAREHOUSE"/>
+        </property>
+        <property name="stockRoomLocation" type="string">
+            <column name="STOCK_ROOM_LOCATION" length="25">
+                <comment> Stock Room Location of the Inventory</comment>
+            </column>
+        </property>
+        <property name="locationCode" type="string">
+            <column name="LOCATION_CODE" length="60">
+                <comment> Location Code of the Inventory</comment>
+            </column>
+        </property>
+        <property name="llCustCode" type="string">
+            <column length="20" name="LL_CUST_CODE">
+                <comment>Customer Code: The identification of the customer for the parts being produced on the work order e.g. Upper Assembly, Allied Signal, etc.</comment>
+            </column>
+        </property>
+        <property name="transactionType" type="string">
+            <column name="TRANSACTION_TYPE" length="1"/>
+        </property>
     </class>
 
   <database-object>
