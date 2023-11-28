@@ -15,7 +15,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { CreateMultiNcDTO } from 'src/sm_client/app/common/dataservice/dto/createMultiNcDTO.model';
@@ -66,6 +66,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -269,52 +270,61 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         makeModalResizableAndDraggable(this.copyMultiNcModal.nativeElement);
     }
 
-    cmnfInitialize() {
-        $log.info("cmnfInitialize");
-        this.domain = this.parentScope.domain;
+    cmnfInitialize(): Promise<void[]> {
+            $log.info("cmnfInitialize");
+            this.domain = this.parentScope.domain;
+            let promises: Promise<void>[] = [];
+            // this.typeCodeList = this.domain.typeCodeList;
+            if (this.typeCodeList.length == 0) {
+                let params: NcTypeRequestDTO = {};
+                params.businessUnit = this.userData.businessUnit;
+                params.modLinkFrom = "";
+                params.typeSrClass = "";
+                let promise1 =  new Promise<void>(resolve =>{
+                    firstValueFrom(this.angularDataService.getNcTypeList(params)
+                    .pipe(map(response => response.body))).then(data => {
+                        $log.info("getNcTypeList", data);
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            showModal(this.copyMultiNcWarningMess.nativeElement);
+                        } else {
+                            data.ncTypeList = data.ncTypeList.filter(ncType => {
+                                return ncType.appliesToMultipleNc === "T";
+                            });
+                            this.domain.typeCodeList = data.ncTypeList;
+                            this.typeCodeList = data.ncTypeList;
+                        }
+                        resolve();
+                    });
+                })
+                promises.push(promise1);
+            }
+            this.processCodeList = this.domain.processCodeList;
+            if (!this.processCodeList) {
+                let promise2 = new Promise<void>(resolve => {
+                    firstValueFrom(this.angularDataService.getSrProcessCodes()
+                    .pipe(map(response => response.body))).then(data => {
+                        $log.info("getSrProcessCodes", data);
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            showModal(this.copyMultiNcWarningMess.nativeElement);
+                        } else {
+                            this.domain.processCodeList = data.processCodesList;
+                            this.processCodeList = data.processCodesList;
+                        }
+                        resolve();
+                    });
+                })
+                promises.push(promise2);
+            }
 
-        // this.typeCodeList = this.domain.typeCodeList;
-        if (this.typeCodeList.length == 0) {
-            let params: NcTypeRequestDTO = {};
-            params.businessUnit = this.userData.businessUnit;
-            params.modLinkFrom = "";
-            params.typeSrClass = "";
-            this.angularDataService.getNcTypeList(params)
-                .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getNcTypeList", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal(this.copyMultiNcWarningMess.nativeElement);
-                    } else {
-                        data.ncTypeList = data.ncTypeList.filter(ncType => {
-                            return ncType.appliesToMultipleNc === "T";
-                        });
-                        this.domain.typeCodeList = data.ncTypeList;
-                        this.typeCodeList = data.ncTypeList;
-                    }
-                });
-        }
-        this.processCodeList = this.domain.processCodeList;
-        if (!this.processCodeList) {
-            this.angularDataService.getSrProcessCodes()
-                .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getSrProcessCodes", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal(this.copyMultiNcWarningMess.nativeElement);
-                    } else {
-                        this.domain.processCodeList = data.processCodesList;
-                        this.processCodeList = data.processCodesList;
-                    }
-                });
-        }
-
-        let h = Math.round((this.wh - 180) * .75) + 'px';
-        this.pheight = {
-            'height': h,
-            'overflow': 'auto'
-        };
-        $log.info("pheight", this.pheight);
+            let h = Math.round((this.wh - 180) * .75) + 'px';
+            this.pheight = {
+                'height': h,
+                'overflow': 'auto'
+            };
+            $log.info("pheight", this.pheight);
+            return Promise.all(promises);
     }
 
     buildIdDisplayMap() {
@@ -981,6 +991,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     addRedBorderForValidation(): void {
         let validationOnFields: string[] = [];
+        this.redBorder = {};
         if (this.typeCode.woValidate === 'V') {
             validationOnFields.push('workOrder');
         }
@@ -2047,6 +2058,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     this.setChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = false;
         setHtmlConfigToComponent(this.descriptionEditor, editorConfig);
@@ -2060,9 +2072,20 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             $log.info("h:", h);
         }
         this.wh = (h ? h : 800);
-        this.cmnfInitialize();
-        this.copyEntry.nativeElement.click();
-        this.getSelectedNcRecordData();
+        this.cmnfInitialize().then(()=> {
+            let selectedNcRec = this.domain.getSelectedListRow();
+            if(selectedNcRec && selectedNcRec.ncType) {
+                let isRecTypeInList = this.typeCodeList.find(code => code.typeCode == selectedNcRec.ncType);
+                if(!isRecTypeInList) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelSession();
+                    return;
+                }
+    
+            }
+            this.copyEntry.nativeElement.click();
+            this.getSelectedNcRecordData();
+        });
     }
 
     openTab(event, displayName, tabName) {

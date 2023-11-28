@@ -3,7 +3,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 
 @Component({
     selector: 'supplier-comm-admin-header',
@@ -47,6 +47,7 @@ export class Header extends SupplierCommAdminCommonController implements OnInit,
                     this.updateAddressText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.addressTextEditor, editorConfig);
     }

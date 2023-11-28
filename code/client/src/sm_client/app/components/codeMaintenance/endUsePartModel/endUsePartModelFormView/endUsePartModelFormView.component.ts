@@ -15,7 +15,7 @@ import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'end-use-part-model-form-view',
@@ -156,6 +156,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }

@@ -4,7 +4,7 @@ import lodash from "lodash";
 import { AgentServersResponseDTO } from "src/sm_client/app/common/dataservice/dto/agentServersResponseDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
@@ -231,6 +231,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
                     this.commentChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.htmlEditorComponent, editorConfig);
         

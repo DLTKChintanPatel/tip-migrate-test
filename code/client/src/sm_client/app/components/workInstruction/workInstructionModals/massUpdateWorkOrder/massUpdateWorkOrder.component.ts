@@ -4,7 +4,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import {
@@ -767,12 +767,22 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     setSpecInstEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.specInstEditorComponent, editorConfig);
     }
 
     setStepOrderEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.stepOrderEditorComponent, editorConfig);
     }
 }

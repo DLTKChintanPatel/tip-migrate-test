@@ -13,7 +13,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { makeModalResizableAndDraggable, showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { ReassigneeFindFormComponent, ReassignParams } from '../findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -489,6 +489,11 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             "readOnly": 'false',
             "disabled": 'false'
         };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.descTextEditorComponent, editorConfig);
     }
 
@@ -501,6 +506,11 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             "value":    'actionHistText',
             "readOnly": 'false',
             "disabled": 'false'
+        };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.actionHistTextEditorComponent, editorConfig);
     }

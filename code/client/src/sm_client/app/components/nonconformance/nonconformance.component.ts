@@ -31,7 +31,7 @@ import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { NcReverseRequestDTO } from '../../common/dataservice/dto/ncReverseRequestDTO.model';
 import { GApprGroupsToLoginRel } from '../../common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -1338,6 +1338,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
@@ -2728,6 +2729,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.readOnly = true;
         editorConfig.height = 400;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncDiscDescCommentsContainer, editorConfig);
         setHtmlConfigToComponent(this.ncDispInstContainer, editorConfig);
         setHtmlConfigToComponent(this.refToMemoTextContainer, editorConfig);

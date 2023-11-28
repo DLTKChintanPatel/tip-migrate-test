@@ -13,7 +13,7 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import lodash from "lodash";
 import { AmObjectiveCommentSaveRequestDTO } from '../../../../common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
@@ -200,6 +200,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
                     }
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }

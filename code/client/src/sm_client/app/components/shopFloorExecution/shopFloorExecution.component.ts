@@ -40,7 +40,7 @@ import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.comp
 import { UserSkillLevelAccessInfo } from '../../common/dataservice/dto/userSkillLevelAccessInfo.model';
 import angular from 'angular';
 import { SupervisorAuthenticateRequestDTO } from '../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { SkillLevelOverrideDTO } from '../../common/dataservice/dto/skillLevelOverrideDTO.model';
 import { MaterialExpirSupOverrideDTO } from '../../common/dataservice/dto/materialExpirSupOverrideDTO.model';
@@ -11173,6 +11173,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.actionItemEdited('actionItemUpdated');
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = !this.canEditActionItem();
 
@@ -11190,6 +11191,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.actionItemEdited('resolutionUpdated');
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = !this.canEditActionItem();
 
@@ -11200,6 +11202,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 83;
         editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
 
@@ -11210,6 +11215,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 83;
         editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = true;
 
@@ -11969,6 +11977,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let quillInstane = instance.getQuillInstance();
             if (quillInstane) {
                 $(quillInstane.scrollingContainer).css("overflow", "hidden");
+                removeFontOnPasteFromHtml(quillInstane);
             }
             if (e.element) {
                 $(e.element).css('border-style', 'solid');
