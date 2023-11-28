@@ -6085,8 +6085,20 @@ public class CommonCodeMaintController {
     public Common5WhyPopupResponseListDTO get5WhyPopupDataForAuditTrail(@RequestBody Get5WhyPopupRequestDTO request) {
         Common5WhyPopupResponseListDTO response = new Common5WhyPopupResponseListDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
+        String[] menuAccessMapValues = {};
         try{
+            if ("CH".equals(request.getModuleName())) {
+                String[] menuAccessMapValuesOfCh = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsClosure503"};
+                menuAccessMapValues = menuAccessMapValuesOfCh;
+            } else if ("NC".equals(request.getModuleName())) {
+                String[] menuAccessMapValuesOfNc = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
+                menuAccessMapValues = menuAccessMapValuesOfNc;
+            }else if ("CA".equals(request.getModuleName())) {
+                String[] menuAccessMapValuesOfCa = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "CAtsCauseCorrect336"};
+                menuAccessMapValues = menuAccessMapValuesOfCa;
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = commonCodeMaintService.get5WhyPopupDataForAuditTrail(request);
             }else{
@@ -6104,9 +6116,21 @@ public class CommonCodeMaintController {
     public BaseDTO save5WhyPopupData(@RequestBody Common5WhyPopupResponseDTO request) {
         BaseDTO response = new BaseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349"};
+        String[] menuAccessMapValues = {};
         try{
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if ("CH".equals(request.getModuleType())) {
+                String[] menuAccessMapValuesOfCh = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsClosure503"};
+                menuAccessMapValues = menuAccessMapValuesOfCh;
+            } else if ("NC".equals(request.getModuleType())) {
+                String[] menuAccessMapValuesOfNc = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
+                menuAccessMapValues = menuAccessMapValuesOfNc;
+            }else if ("CA".equals(request.getModuleType())) {
+                String[] menuAccessMapValuesOfCa = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "CAtsCauseCorrect336"};
+                menuAccessMapValues = menuAccessMapValuesOfCa;
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = commonCodeMaintService.save5WhyPopupData(request);
             }else{
                 throw new IllegalStateException("Unauthorized Access");

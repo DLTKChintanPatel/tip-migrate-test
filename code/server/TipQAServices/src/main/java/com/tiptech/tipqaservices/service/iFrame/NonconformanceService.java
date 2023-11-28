@@ -2,15 +2,82 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service.iFrame;
 
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.*;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.TransactionDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcSerialCls;
+import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
+import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineCls;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectDTO;
+import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
+import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.service.*;
-import com.tiptech.tipqaservices.util.*;
+import com.tiptech.tipqaservices.service.AgingService;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
+import com.tiptech.tipqaservices.service.EmailService;
+import com.tiptech.tipqaservices.service.ExportLicenseService;
+import com.tiptech.tipqaservices.service.MemoService;
+import com.tiptech.tipqaservices.service.NonconformanceClosureService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaservices.service.ValidationService;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.NCUtils;
+import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -22,13 +89,23 @@ import org.springframework.stereotype.Service;
 import org.zefer.pd4ml.PD4Constants;
 import org.zefer.pd4ml.PD4ML;
 
-import java.io.*;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -120,13 +197,6 @@ public class NonconformanceService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-
-    @Autowired
-    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
-
-    @Autowired
-    private CodeMaintenanceUtilService codeMaintenanceUtilService;
-
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
@@ -752,10 +822,6 @@ public class NonconformanceService {
         NonconformanceStatus tempStatus = originalStatus;
         NcTypeExtDTO anNcType = setupNcType(responseDTO);
         NcPwadmin ncPwadminObject = setupNcPwadmin(responseDTO);
-        if (checkPopupDataNeeded(anNcType, originalStatus, nonconformance.getNcsn(), aRequest.getBusinessUnit())) {
-            responseDTO.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
-            return responseDTO;
-        }
         
         do {
             tempStatus = tempStatus.getNext();
@@ -2179,40 +2245,4 @@ public class NonconformanceService {
             }
         }
     }
-
-    public boolean checkPopupDataNeeded(NcTypeExtDTO ncTypeObj, NonconformanceStatus originalStatus, long moduleSn, String businessUnit) {
-        boolean popUpDataNeededToCheck = false;
-        switch (originalStatus) {
-            case NEW:
-                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltNewPop()) ? true : false;
-                break;
-            case WCA:
-                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltCaPop()) ? true : false;
-                break;
-            case WD:
-                popUpDataNeededToCheck = "T".equals(ncTypeObj.getFrcCmpltDisPop()) ? true : false;
-                break;
-        }
-        if (popUpDataNeededToCheck) {
-            return checkAllDataPopulatedForPopup(moduleSn, businessUnit);
-        } else {
-            return false;
-        }
-    }
-
-    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit) {
-        List<NC5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, NC5WhyPopup.class, businessUnit, "ncsn");
-        List<Long> allMtsns = popUpData.
-                stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
-        allMtsns.addAll(popUpData.
-                stream().map(rec -> rec.getWhy2Mtsn()).collect(Collectors.toList()));
-        allMtsns.addAll(popUpData.
-                stream().map(rec -> rec.getWhy3Mtsn()).collect(Collectors.toList()));
-        allMtsns.addAll(popUpData.
-                stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
-        allMtsns.addAll(popUpData.
-                stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
-        return codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "NC");
-    }
-    
 }
