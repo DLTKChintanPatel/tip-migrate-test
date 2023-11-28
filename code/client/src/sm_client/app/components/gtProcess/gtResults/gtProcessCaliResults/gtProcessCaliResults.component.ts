@@ -100,6 +100,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     selectedRelationIndex: number;
     API_BASE_URL: string;
     labelType: string;
+    prevAttachGrp: number;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(SupplierFindFormComponent) set supplierindFormInit(component: SupplierFindFormComponent) {
         this.supplierFindFormComponent.componentSetter(component);
@@ -224,6 +225,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     showModal('#gtCalibResultsWarningModal');
                 } else {
                     this.currentCalibRec = data;
+                    this.prevAttachGrp = this.currentCalibRec.attachmentGrp;
                     this.currentCalibRec.siteCodeList = [];
                     this.currentCalibRec.passOrFailDropDownList = ['', 'P', 'F'];
                     this.orignalCalibRec = lodash.cloneDeep(data);
@@ -251,6 +253,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         } else {
             this.currentCalibRec = {};
             this.orignalCalibRec = {};
+            this.prevAttachGrp = 0;
             this.loadUILayouts();
         }
     }
@@ -341,6 +344,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     inspectorsRemarksSaveEvent(attachmentGrp: number): void {
         this.currentCalibRec.attachmentGrp = attachmentGrp;
+        this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
         this.screenDataModified();
     }
 
@@ -1710,8 +1714,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        this.inspectorRemarksAttachmentBarComponent.settings.prevAttachGrp = this.inspectorRemarksAttachmentBarComponent.settings.attachmentGrp;
-        this.inspectorRemarksAttachmentBarComponent.settings.attachmentGrp = this.currentCalibRec.attachmentGrp;
+        this.inspectorRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorRemarksAttachmentBarComponent]);
     }
 }

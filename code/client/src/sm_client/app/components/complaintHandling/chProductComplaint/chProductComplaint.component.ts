@@ -375,6 +375,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
             this.domain.setChData( this.tipSharedService.angularDataService.getChData() );
+            this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSiStateData( this.siState );
             let chRecord: ChIdentification = !lodash.isEmpty(this.tipSharedService.angularDataService.getChData()) ? this.tipSharedService.angularDataService.getChData().chRecord
                 : undefined; 
@@ -384,6 +385,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             }
         } else if ( this.previousStateName == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
             this.domain.setChData( this.stateParams.chData );
+            this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSelectedListRow( this.domain.getChData().chRecord );
             this.domain.selectedListRow.isChViewOnly = false;
         }
@@ -539,6 +541,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // No need to check where it came from, chList always loads current record
         this.dataLoading = true;
         this.chData = this.domain.getChData();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.chRecord = !lodash.isEmpty(this.chData.chRecord) ? this.chData.chRecord : {};
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
@@ -2315,6 +2318,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             if ( !self.processClick ) {
                                 self.checkFromState();
                             }
+                            this.chDataCopy = lodash.cloneDeep(this.chData);
                         }
                         return [];
                     } );
@@ -2432,6 +2436,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.setChData( chData );
+                                    this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                                     self.chRecord = chData.chRecord;
                                     this.updateWithChRecord(this.chRecord);
                                     // this.eraseRedBorders();
@@ -4180,8 +4185,29 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 	}
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.getAllAttachments();
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentsText");
+        let problemAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eventProblemDescription");
+        let dmAttachments = [commentAttachment, problemAttachment];
+        dmAttachments.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        for (let savedLine of this.chData.chProductComplaint) {
+            let prevLine = this.chDataCopy.chProductComplaint?.find(row => row.complaint.chComplaintPk == savedLine.complaint.chComplaintPk);
+            if (!prevLine || savedLine.product.attachmentGrp != prevLine.product.attachmentGrp) {
+                commentAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0,
+                attachmentGrp: savedLine.product.attachmentGrp ?? 0,
+                moduleType:    commentAttachment.settings.moduleType,
+                businessUnit:  commentAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp) {
+                problemAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0,
+                attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
+                moduleType:    problemAttachment.settings.moduleType,
+                businessUnit:  problemAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachments);
     }
 }

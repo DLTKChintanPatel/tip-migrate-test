@@ -537,7 +537,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
     @ViewChild('shopToolGrid') shopToolDataGrid: GridComponent;
     @ViewChild('sfeRequiredToolListingGrid') sfeRequiredToolListingDataGrid: GridComponent;
-    @ViewChild('tcLowerLevelGrid') tcLowerLevelDataGrid: GridComponent;
+    @ViewChild('tcLowerLevelGrid') tcLowerLevelGrid: GridComponent;
     @ViewChild('sfeSerialListingForGroupCreationGrid') sfeSerialListingForGroupCreationDataGrid: GridComponent;
     @ViewChild('sfeGroupListingGrid') sfeGroupListingDataGrid: GridComponent;
     @ViewChild('sfeGroupManagementWoGrid') sfeGroupManagementWoDataGrid: GridComponent;
@@ -1651,7 +1651,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
                 if (this.overConsumptionAuthorizationFromTransactionModal && !this.resumeIssuedQuantity) {
                     this.overConsumptionAuthorizationFromTransactionModal = false;
-                    let selectedData = this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData();
+                    let selectedData = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
                     selectedData[0].issuedQuantity = this.oldIssuedQuantity;
                 } else if (this.overConsumptionAuthorizationFromTransactionModal && this.resumeIssuedQuantity) {
                     this.resumeIssuedQuantity(false);
@@ -2185,7 +2185,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         if (inventoryList.length > 0) {
                             let pnList: string[] = inventoryList.map(item => item.partNumber);
                             let lotCodeList: string[] = inventoryList.map(item => item.lotCode);
-                            let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+                            let dataGrid = this.tcLowerLevelGrid.getGridInstance();
                             let rows = dataGrid.getSelectedRowsData();
                             for (let row of rows) {
                                 if (pnList.indexOf(row.llPartNumber) == -1) {
@@ -2219,7 +2219,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.applyValueforInvItemNumber();
                 } else {
 
-                let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+                let dataGrid = this.tcLowerLevelGrid.getGridInstance();
                 let rows = dataGrid.getSelectedRowsData();
                 for (let row of rows) {
                     row[this.traceableItemSelected] = this.valueSelected;
@@ -2232,7 +2232,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     applyInventoryItemNumber(inventoryItem: TCMInventoryListFindFormRecordDTO, fromTransact?: boolean): void {
-        for (let row of this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData()) {
+        for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
             this.handleLotCodeChange(row, fromTransact ? row.lotCode : inventoryItem.lotCode);
             row.lotCode = fromTransact ? row.lotCode : inventoryItem.lotCode;
             row.inventoryItemNumber = inventoryItem.inventoryItemNumber;
@@ -4701,7 +4701,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.filterChange();
         this.tcGridLoaded = true;
         this.sortTraceableGrid();
-        let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
         
         dataGrid.beginUpdate();
         dataGrid.refresh();
@@ -4770,7 +4770,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<SfeTcLowerLevel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
         this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tcLowerLevelGridContainer,
-            this.tcLowerLevelConfigGenericName, this.tcLowerLevelDataGrid.getGridInstance());
+            this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
         gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
@@ -5168,13 +5168,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     getSelectedRow(): SfeTcLowerLevel {
-        let rows = this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData();
+        let rows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
     refreshTcGrid(): void {
         setTimeout(() => {
-            let tcllGrid = this.tcLowerLevelDataGrid.getGridInstance();
+            let tcllGrid = this.tcLowerLevelGrid.getGridInstance();
             if (tcllGrid) {
                 tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
                 tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
@@ -5424,7 +5424,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let tiOnlyFilter = null;
         let comboFilter = [];
 
-        let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.clearFilter("dataSource");
         }
@@ -6514,7 +6514,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     selectInventoryItemNumberFind(data?: InventoryItemNumberFindFormEvent): void {
         $log.info("selectInventoryItemNumberFind data: ", data);
         if (this.itemRowIdx >= 0) {
-            let datagrid = this.tcLowerLevelDataGrid.getGridInstance();
+            let datagrid = this.tcLowerLevelGrid.getGridInstance();
             datagrid.selectRowsByIndexes([ this.itemRowIdx ]);
             let selectedRowsData = datagrid.getSelectedRowsData();
             let old = selectedRowsData[0].inventoryItemNumber;
@@ -6598,8 +6598,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
-            } else if (this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData().filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
-                if (this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData().length == 1) {
+            } else if (this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData().filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
+                if (this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData().length == 1) {
                     this.openTransactMaterialSerialLotCodePrompt();
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), MESSAGE_DIALOG_BOX.OK);
@@ -6617,7 +6617,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     validateWorkingQty(): void {
         if (this.workingQty && this.workingQty > 0) {
-            let selectedRows = this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData();
+            let selectedRows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
             let sumOfSelectedWorkOrdersQty = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
             if (this.workingQty > sumOfSelectedWorkOrdersQty) {
                 this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -6821,7 +6821,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getSelectedUlSerialNumbers(): string[] {
         let serialNumbers: string[] = [];
-        for (let row of this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData()) {
+        for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
             if  (row.ulSerialNumber != null && serialNumbers.indexOf(row.ulSerialNumber) == -1) {
                 serialNumbers.push(row.ulSerialNumber);
             }
@@ -6872,7 +6872,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getBlankLowerRecords(): SfeTcLowerLevel[] {
         let rows: SfeTcLowerLevel[] = [];
-        for (let row of this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData()) {
+        for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
             row = this.getBlankLowerRecordIfAvailable(row);
             if (rows.indexOf(row) == -1) {
                 rows.push(row);
@@ -6978,7 +6978,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.unconfirmLowerLevel(lowerRecord);
             this.traceabilityEdited = true;
             this.skipDupRowValidation = true;
-            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelDataGrid, this.skipDupRowValidation);
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation);
             if (this.currentSelectedTransactionModalRecord) {
                 this.currentSelectedTransactionModalRecord.transactionQuantity = this.currentSelectedTransactionModalRecord.transactionQuantity + this.transactMaterialPartQuantity;
             }
@@ -7034,7 +7034,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.skipDupRowValidation = true;
             if (!forIssuedQuantity) {
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
-                this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelDataGrid, this.skipDupRowValidation);
+                this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation);
                 this.updateTransaction(lowerRecord);
                 if (applyRowChanges) {
                     this.clickApplyChanges(true);
@@ -7597,7 +7597,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     selectLowerRecordIssuedQuantityById (id: number): void {
         setTimeout(() => {
-            let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+            let dataGrid = this.tcLowerLevelGrid.getGridInstance();
             let rowIndex = dataGrid.getRowIndexByKey(id);
             let cellElement = dataGrid.getCellElement(rowIndex, "issuedQuantity");
             dataGrid.focus(cellElement);
@@ -7918,11 +7918,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent ]).then(() => {
             setTimeout(() => {
-                this.tcLowerLevelDataGrid.getGridInstance().saveEditData().then(() => {
+                this.tcLowerLevelGrid.getGridInstance().saveEditData().then(() => {
                     this.recordTraceabilityIsApplyClicked = true;
                     this.skipDupRowValidation = true;
                     this.traceabilityEdited = false;
-                    this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelDataGrid, this.skipDupRowValidation);
+                    this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation);
                 });
             }, 0);
         });
@@ -8211,7 +8211,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     okRecordTraceability() {
-        if (this.tcLowerLevelDataGrid.getGridInstance().hasEditData() || this.traceabilityEdited || !this.disableRecordTraceabilityApply()) {
+        if (this.tcLowerLevelGrid.getGridInstance().hasEditData() || this.traceabilityEdited || !this.disableRecordTraceabilityApply()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess');
         } else {
@@ -11620,7 +11620,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     editReceiverNumber(lowerRecordReturned = true): void {
         this.lowerRecordReturned = lowerRecordReturned;
         setTimeout(() => {
-            let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+            let dataGrid = this.tcLowerLevelGrid.getGridInstance();
             let rowIndex = dataGrid.getRowIndexByKey(this.evaluatedLowerRecord.id);
             let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
             dataGrid.focus(cellElement);
@@ -11793,7 +11793,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     addCustomElementColumnsToLowerLevelGrid() {
-        let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
+        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
         let columns: TipGridColumn[] = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
 
         if (this.lowerLevelCustomElementIds) {

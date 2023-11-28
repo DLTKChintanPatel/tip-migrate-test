@@ -93,6 +93,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     caType: CaTypeHist;
     caLineItem: CaLineItem;
     caData: CaData;
+    caDataCopy: CaData;
     caPwadmin: CaPwadmin;
     isFromCaUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
@@ -199,6 +200,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.formatDatesUX(caData.caResults);
         // this.domain.setDomainData( data, scope );
         this.domain.setCaData(caData);
+        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
         this.domain.setHeaderInfo(caData.caResults);
     }
 

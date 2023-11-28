@@ -24,6 +24,7 @@ import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryMassUpdateRespObj.model';
 
 @Component({
     selector: 'inventory-master-list',
@@ -494,7 +495,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.updateDmWhereUsedList();
+                        this.updateDmWhereUsedList(data.updatedInfo);
                         this.updateGridData(data.updatedInfo);
                         hideModal("#inventoryMassUpdateModal");
                         this.resetMassUpdateData();
@@ -637,9 +638,21 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         return (!this.newShelfLifeExpirationDate && this.dateOfInvManRecShiUpdated);
     }
 
-    updateDmWhereUsedList(): void {
-        this.inventoryMassUpdateAttachementComponent.settings.prevAttachGrp = this.inventoryMassUpdateAttachementComponent.settings.attachmentGrp;
-        this.inventoryMassUpdateAttachementComponent.settings.attachmentGrp = this.massAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMassUpdateAttachementComponent]);
+    updateDmWhereUsedList(updatedInfo: TcmInventoryMassUpdateRespObj[]): void {
+        if (lodash.size(updatedInfo)) {
+            this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList = [];
+            for (let savedRow of updatedInfo) {
+                let prevRow = this.domain.inventoryMasterListGridData.find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);
+                if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
+                    this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
+                      attachmentGrp:  savedRow.attachmentGrp ?? 0,
+                      prevAttachGrp:  prevRow.attachmentGrp ?? 0,
+                      moduleType:     this.inventoryMassUpdateAttachementComponent.settings.moduleType,
+                      businessUnit:   this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
+                    });
+                }
+            }
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMassUpdateAttachementComponent]);
+        }
     }
 }

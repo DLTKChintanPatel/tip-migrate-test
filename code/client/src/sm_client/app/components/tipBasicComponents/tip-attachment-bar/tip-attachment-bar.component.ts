@@ -203,7 +203,7 @@ export class TipAttachmentBarComponent implements OnChanges {
           });
         }
       }
-      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(att => att.attachmentGrp != att.prevAttachGrp);
+      dmWhereUsedDTOList = dmWhereUsedDTOList.filter(att => att.attachmentGrp && att.attachmentGrp != att.prevAttachGrp);
       if (lodash.size(dmWhereUsedDTOList)) {
         let req: DmWhereUsedRequestDTO = {
           dmWhereUsedDTOList: dmWhereUsedDTOList

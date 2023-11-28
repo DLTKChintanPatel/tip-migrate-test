@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
@@ -34,6 +34,7 @@ import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/doma
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
 import { StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { map } from 'rxjs/operators';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'ch-identification',
@@ -81,6 +82,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
     @ViewChild("letterList") letterList: ElementRef;
     @ViewChild("loginIdDataGrid") loginIdDataGrid: GridComponent;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element);
@@ -238,6 +240,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // No need to check where it came from, chList always loads current record
         this.dataLoading = true;
         this.chData = this.domain.getChData();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.chRecord = this.chData.chRecord;
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
@@ -670,6 +673,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.saveCustomElementsData(this.chLineItem.chLetter);
                     this.chLineItem = this.getCHLine( this.currentNumber );
                     this.domain.setChData( this.chData );
+                    this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                     this.updateWithChRecord(this.chData.chRecord);
                     if ( !this.processClick ) {
                         this.checkFromState();
@@ -1328,8 +1332,19 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.clsAttachSettings.attachmentGrp = this.chLineItem.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
+        commentAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedLine of this.chData.chClosures) {
+            let prevLine = this.chDataCopy.chClosures?.find(row => row.chClosurePk == savedLine.chClosurePk);
+            if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+                commentAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                attachmentGrp: savedLine.attachmentGrp ?? 0,
+                moduleType:    commentAttachment.settings.moduleType,
+                businessUnit:  commentAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
     }
 }

@@ -1070,6 +1070,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 .subscribe(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
+                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                         this.domain.ncTypeObject = data.ncTypeObject;
                         this.setHeaderInfo(data.ncRecord);
                         this.clearSelectedLetterAndLine();
@@ -1255,6 +1256,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             } else {
                                 this.clearSelectedLetterAndLine();
                                 this.domain.setNcData(record);
+                                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                 let ncData = this.domain.getNcData();
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
@@ -1838,6 +1840,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.setNcData(data.nonconformanceDTO);
+                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                 this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
                 this.clearSelectedLetterAndLine();
                 this.domain.dispatchEvent('NC_RECORD_CHANGED');
@@ -1874,6 +1877,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.setNcData(data.nonconformanceDTO);
+                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                         this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
                         this.clearSelectedLetterAndLine();
                         this.domain.dispatchEvent('NC_RECORD_CHANGED');
@@ -2033,6 +2037,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             .subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.domain.selectedListRow = data;
@@ -2126,6 +2131,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             .subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.setHeaderInfo( this.domain.getNcData().ncRecord);

@@ -743,6 +743,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                         } else {
                             this.domain.setChData(data1);
                             let chData = this.domain.getChData();
+                            this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                             this.updateWithChRecord(chData.chRecord);
                             this.domain.dispatchEvent('CH_RECORD_CHANGED');
                         }

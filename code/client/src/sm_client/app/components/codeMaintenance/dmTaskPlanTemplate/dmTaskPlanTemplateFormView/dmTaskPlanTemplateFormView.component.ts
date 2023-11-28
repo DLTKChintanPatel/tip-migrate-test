@@ -883,7 +883,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     updateDmWhereUsedList(): void {
         this.instructionAttachment.settings.prevAttachGrp = this.instructionAttachment.settings.attachmentGrp;
-        this.instructionAttachment.settings.attachmentGrp = this.selectedRelation.attachGrpTaskPlan;
+        this.instructionAttachment.settings.attachmentGrp = this.selectedRelation?.attachGrpTaskPlan;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
     }
 }

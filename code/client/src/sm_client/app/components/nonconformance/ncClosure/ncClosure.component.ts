@@ -246,6 +246,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
         this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwAdmin();
@@ -735,6 +736,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             this.checkIfTaskPlanExist();
                             this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
                             this.domain.setNcData(this.ncData);
+                            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                             this.updateWithNcRecord(this.ncData.ncRecord);
                             if (!this.processClick) {
                                 this.checkFromState();
@@ -854,6 +856,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     this.domain.setNcData(ncData);
+                                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
                                     if (this.userData.restrictSupplier) {
@@ -2003,9 +2006,22 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
+        if (clsAttachment) {
+            clsAttachment.settings.dmWhereUsedDTOList = [];
+            for (let savedLine of this.ncData.nclinesCls) {
+                let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);
+                if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+                    clsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                    attachmentGrp: savedLine.attachmentGrp ?? 0,
+                    moduleType:    clsAttachment.settings.moduleType,
+                    businessUnit:  clsAttachment.settings.businessUnit,
+                    });
+                }
+            };
+            TipAttachmentBarComponent.updateDmWhereUsedList([clsAttachment]);
+        }
     }
 
     // addDataSegment(): void {

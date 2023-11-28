@@ -773,7 +773,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     updateDmWhereUsedList(): void {
         this.ncTaskCodeAttachment.settings.prevAttachGrp = this.ncTaskCodeAttachment.settings.attachmentGrp;
-        this.ncTaskCodeAttachment.settings.attachmentGrp = this.selectedRelation.attachGrpTaskPlan;
+        this.ncTaskCodeAttachment.settings.attachmentGrp = this.selectedRelation?.attachGrpTaskPlan;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskCodeAttachment]);
     }
 }

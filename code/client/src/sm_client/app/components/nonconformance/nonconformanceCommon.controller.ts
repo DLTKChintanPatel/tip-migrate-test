@@ -212,6 +212,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     ncTypeSetupDomain: NcTypeSetupDomain;
     hasDestroyedSerial: boolean;
     ncData: ExtendedNonconformanceDTO;
+    ncDataCopy: ExtendedNonconformanceDTO;
     ncPwAdmin: NcPwadmin;
     sortableOptionsNCDrawer: TipUiSortableOptions;
     receiving: boolean;

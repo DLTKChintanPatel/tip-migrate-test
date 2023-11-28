@@ -97,8 +97,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     StopNav: boolean;
     serialList: SiSerialDTO[];
     serialDisplayList: {serialNum: string}[];
-    siCritGridData: any = [];
-    originalSiCritGridData: any [];
+    siCritGridData: SourceInspectionCriteriaDTO[] = [];
+    originalSiCritGridData: SourceInspectionCriteriaDTO [];
     inpsectionImage: string;
     isRecordToolsHidden: boolean;
     currentCriteria: any;
@@ -1216,7 +1216,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.setCanSave(false);
         this.setCanCancel(false);
         return firstValueFrom(this.sourceResultsService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel, sync)).then((result: any) => {
-            this.updateDmWhereUsedList(rowData);
+            this.updateDmWhereUsedList();
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if (rowData) {
                 if (lodash.isArray(result.riCrit)) {
@@ -2902,14 +2902,22 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
    }
 
-   updateDmWhereUsedList(rowData: SourceInspectionCriteriaDTO): void {
-        this.instructionMemoAttachment.settings.prevAttachGrp = this.instructionMemoAttachment.settings.attachmentGrp;
-        this.instructionMemoAttachment.settings.attachmentGrp = this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp;
-        if (rowData) {
-            this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
-            this.resultsAttachment.settings.attachmentGrp = rowData.resultAttachmentGrp;
-        }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionMemoAttachment, this.resultsAttachment]);
+   updateDmWhereUsedList(): void {
+       this.instructionMemoAttachment.settings.prevAttachGrp = this.instructionMemoAttachment.settings.attachmentGrp;
+       this.instructionMemoAttachment.settings.attachmentGrp = this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp;
+       this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+       for (let savedRow of this.siCritGridData) {
+           let prevRow = this.originalSiCritGridData?.find(row => row.pk == savedRow.pk);
+           if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
+               this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+                   prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
+                   attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
+                   moduleType:    this.resultsAttachment.settings.moduleType,
+                   businessUnit:  this.resultsAttachment.settings.businessUnit,
+               });
+           }
+       }
+       TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachment, this.instructionMemoAttachment]);
    }
 
    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

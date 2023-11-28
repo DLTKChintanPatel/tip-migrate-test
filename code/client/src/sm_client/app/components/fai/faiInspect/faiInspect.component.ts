@@ -163,6 +163,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         this.initAttachmentBars();
         this.loadUiLayout();
+        this.prevFaiScopeAttachGrp = 0;
     }
 
     initAttachmentBars () {
@@ -813,6 +814,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     saveFaiScopeAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ) {
         $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
         this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
+        this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
         this.valChanged();
     }
@@ -1233,7 +1235,6 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             this.domain.currentRecord.faiScope = memo;
         }
         if (attachmentGrpUpdated) {
-            this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
             this.saveFaiScopeAttachments(attachmentGrp);
         }
         this.valChanged();
@@ -1245,8 +1246,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        this.faiScopeAttachSettings.prevAttachGrp = this.prevFaiScopeAttachGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

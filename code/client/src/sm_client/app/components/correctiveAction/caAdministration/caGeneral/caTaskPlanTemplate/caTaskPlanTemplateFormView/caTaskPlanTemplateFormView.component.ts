@@ -757,7 +757,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     updateDmWhereUsedList(): void {
         this.caCodeAttachment.settings.prevAttachGrp = this.caCodeAttachment.settings.attachmentGrp;
-        this.caCodeAttachment.settings.attachmentGrp = this.selectedRelation.attachGrpTaskPlan;
+        this.caCodeAttachment.settings.attachmentGrp = this.selectedRelation?.attachGrpTaskPlan;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
     }
 }

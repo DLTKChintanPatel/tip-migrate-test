@@ -131,6 +131,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     @ViewChild("actionNeededAuditAttach") actionNeededAuditAttach: TipAttachmentBarComponent;
     @ViewChild("actionTakenAuditAttachment") actionTakenAuditAttachment: TipAttachmentBarComponent;
     @ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
+    @ViewChild("ncTaskPlanTemplateAttachment") ncTaskPlanTemplateAttachment: TipAttachmentBarComponent;
 	dispositionAttachSettings: TipAttachmentSettings;
 	standardDispoAttachSettings: TipAttachmentSettings;
 	investigationAttachSettings: TipAttachmentSettings;
@@ -532,6 +533,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
                         this.ncData = this.domain.getNcData();
+                        this.ncDataCopy = lodash.cloneDeep(this.ncData);
                         this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.domain.setNcType(this.ncType);
@@ -547,6 +549,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
         this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
             this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
         });
@@ -1884,6 +1887,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     this.populateCodes();
                     this.domain.setNcData(this.ncData);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (!this.processClick) {
                         this.checkFromState();
@@ -1917,6 +1921,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     getSavedDispositionData(): void {
         this.ncRecord = lodash.cloneDeep(this.domain.ncRecordSaved);
         this.ncData = lodash.cloneDeep(this.domain.ncDataSaved);
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.ncLineItem = lodash.cloneDeep(this.domain.ncLineItemSaved);
         this.ncLineItemOrig = lodash.cloneDeep(this.domain.ncLineItemSaved);
     }
@@ -2284,6 +2289,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     this.displayErrorMessage();
                 } else {
+                    this.updateDmWhereUsedListForTaskPlans(data.ncTaskPlans);
                     for (let i = 0; i < data.ncTaskPlans.length; i++) {
                         let taskPlan: NcTaskPlanExtended =  data.ncTaskPlans[i];
                         //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
@@ -2292,6 +2298,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     this.ncData.ncRecord = data.ncRecord;
                     this.domain.setNcData(this.ncData);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.updateNcLineItem();
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (this.forceProcessChildNc) {
@@ -2368,6 +2375,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             let ncsn = this.ncData.ncRecord.ncsn;
                             let parentSerials = this.ncRecord.ncSerials;
                             this.ncData = this.domain.getNcData();
+                            this.ncDataCopy = lodash.cloneDeep(this.ncData);
                             this.ncData.serialMaster = [];
                             let newNcRecord: ExtendedNonconform = {
                                 "ncsn":                 0,
@@ -2397,6 +2405,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             }
                             this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
                                 this.domain.setNcData(this.ncData);
+                                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                 this.ncData.ncTypeObject = data.ncType;
                                 this.ncType = data.ncType;
                                 this.domain.setNcType( this.ncType);
@@ -2525,6 +2534,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
                 this.ncData = {};
+                this.ncDataCopy = lodash.cloneDeep(this.ncData);
                 this.ncData.ncsn = 0;
                 this.ncData.ncnumber = ncType.typeCode + "-NEW";
                 this.ncData.ncStatus = "NEW";
@@ -2556,6 +2566,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
                 this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
                     this.domain.setNcData(this.ncData);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.isNcCreateInit = true;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
@@ -2855,6 +2866,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                     this.displayErrorMessage(this.warningMessage);
                                 } else {
                                     this.domain.setNcData(ncData);
+                                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateNcLineItem();
                                     this.updateWithNcRecord(this.ncRecord);
@@ -4380,6 +4392,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         } else {
                             this.domain.setNcData(ncData);
                             this.ncData = ncData;
+                            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                             this.ncRecord = ncData.ncRecord;
                             this.updateWithNcRecord(this.ncRecord);
                             this.determineCanEditThisStatus();
@@ -6337,12 +6350,45 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 		this.actionTakenAttachment.settings.prevAttachGrp = this.previousActionTakenAttachmentGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.actionNeededAttachment, this.actionTakenAttachment]);
     }
-	
-	updateDmWhereUsedListForNonDispositionManager(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+
+    updateDmWhereUsedListForNonDispositionManager(): void {
 		this.closureAttachment.settings.prevAttachGrp = 0;
-        this.getAllAttachments();
-        let dmAttachmentBarComponents = this.domain.allAttachmentBarComponents.concat([this.closureAttachment]);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "dispDescription");
+        let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
+        dispositionAttachment.settings.dmWhereUsedDTOList = [];
+        investigationAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedLine of this.ncData.nclinesD) {
+            let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);
+            if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+                dispositionAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                attachmentGrp: savedLine.attachmentGrp ?? 0,
+                moduleType:    dispositionAttachment.settings.moduleType,
+                businessUnit:  dispositionAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation) {
+                investigationAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
+                attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
+                moduleType:    investigationAttachment.settings.moduleType,
+                businessUnit:  investigationAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.closureAttachment, dispositionAttachment, investigationAttachment]);
+    }
+
+    updateDmWhereUsedListForTaskPlans(ncTaskPlanGridData: NcTaskPlanDTO[]): void {
+        this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of ncTaskPlanGridData) {
+            this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan,
+                moduleType:    this.ncTaskPlanTemplateAttachment.settings.moduleType,
+                businessUnit:  this.ncTaskPlanTemplateAttachment.settings.businessUnit,
+            });
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskPlanTemplateAttachment]);
     }
 }
