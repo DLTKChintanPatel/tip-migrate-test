@@ -26,7 +26,7 @@ export class FindFormGridComponent implements AfterViewInit {
     ngAfterViewInit(): void {
       if(this.gridContainer && this.gridGenericName) {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.getGridInstance());
-        this.setGridConfigSateStoringAndToolBar();
+        this.setGridConfigSateStoring();
       }
     }
     
@@ -46,8 +46,7 @@ export class FindFormGridComponent implements AfterViewInit {
     	return this.dataGrid.getGridInstance().getSelectedRowsData();
     }
 
-    setGridConfigSateStoringAndToolBar() {
+    setGridConfigSateStoring() {
       this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
-      this.gridInfo.gridConfig.toolbar = this.gridHelper.getToolBarConfig(this.gridInfo.gridConfig.columns);
     }
 }
