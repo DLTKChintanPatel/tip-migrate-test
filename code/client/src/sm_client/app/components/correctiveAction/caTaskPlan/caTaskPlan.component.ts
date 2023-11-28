@@ -1289,16 +1289,28 @@ validateDueDateAssignToForTaskCode(){
 }	
 
 	updateDmWhereUsedList(): void {
-		for (let savedRow of this.caTaskPlanGridData) {
-			let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
-			if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
-				this.taskInsAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpTaskPlan : 0;
-				this.taskInsAttachment.settings.attachmentGrp = savedRow?.attachGrpTaskPlan;
-				this.followUpAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpFollowup : 0;
-				this.followUpAttachment.settings.attachmentGrp = savedRow?.attachGrpFollowup;
-				TipAttachmentBarComponent.updateDmWhereUsedList(this.taskPlanAttachmentBarComponents);
-			}
-		}
+        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
+        this.followUpAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.caTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                moduleType:    this.taskInsAttachment.settings.moduleType,
+                businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevRow || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
+                this.followUpAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0,
+                attachmentGrp: savedRow.attachGrpFollowup ?? 0,
+                moduleType:    this.followUpAttachment.settings.moduleType,
+                businessUnit:  this.followUpAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.followUpAttachment]);
 	}
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

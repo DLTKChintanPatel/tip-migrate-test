@@ -1782,15 +1782,27 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
+        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
+        this.resultsAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.ncTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
-            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan || savedRow.attachGrpResult != prevRow.attachGrpResult) {
-                this.taskInsAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpTaskPlan : 0;
-                this.taskInsAttachment.settings.attachmentGrp = savedRow?.attachGrpTaskPlan;
-                this.resultsAttachment.settings.prevAttachGrp = prevRow ? prevRow.attachGrpResult : 0;
-                this.resultsAttachment.settings.attachmentGrp = savedRow?.attachGrpResult;
-                TipAttachmentBarComponent.updateDmWhereUsedList(this.taskPlanAttachmentBarComponents);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                moduleType:    this.taskInsAttachment.settings.moduleType,
+                businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                });
             }
-        }
+            if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
+                attachmentGrp: savedRow.attachGrpResult ?? 0,
+                moduleType:    this.resultsAttachment.settings.moduleType,
+                businessUnit:  this.resultsAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
     }
 }

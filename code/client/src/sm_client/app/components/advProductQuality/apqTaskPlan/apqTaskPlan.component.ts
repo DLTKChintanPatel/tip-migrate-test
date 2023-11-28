@@ -1686,16 +1686,27 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = this.getAllEditableAttachmentComponents();
+        this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.apqTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.apqTaskPlanPk == savedRow.apqTaskPlanPk);
-            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan || savedRow.attachGrpResult != prevRow.attachGrpResult) {
-                this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = prevRow ? prevRow.attachGrpTaskPlan : 0;
-                this.taskDescriptionAttachmentComponent.settings.attachmentGrp = savedRow.attachGrpTaskPlan;
-                this.taskResultAttachmentComponent.settings.prevAttachGrp = prevRow ? prevRow.attachGrpResult : 0;
-                this.taskResultAttachmentComponent.settings.attachmentGrp = savedRow.attachGrpResult;
-                TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                moduleType:    this.taskDescriptionAttachmentComponent.settings.moduleType,
+                businessUnit:  this.taskDescriptionAttachmentComponent.settings.businessUnit,
+                });
             }
-        }
+            if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
+                attachmentGrp: savedRow.attachGrpResult ?? 0,
+                moduleType:    this.taskResultAttachmentComponent.settings.moduleType,
+                businessUnit:  this.taskResultAttachmentComponent.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskDescriptionAttachmentComponent, this.taskResultAttachmentComponent]);
     }
 }
