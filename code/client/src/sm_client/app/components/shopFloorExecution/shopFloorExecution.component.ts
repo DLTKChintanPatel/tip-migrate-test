@@ -4696,8 +4696,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     handleUpdatedTcLowerLevelList(): void {
         this.updateTotalIssuedQuantities();
-
-        this.filterChange();
+        
+        this.tcGridLoaded = true;
         this.sortTraceableGrid();
         let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
         
@@ -4718,8 +4718,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     dataGrid.selectRowsByIndexes([index]);
                 }
             }
-            this.loadLowerLevelCommentAttachments(dataGrid.getSelectedRowsData()[0]);
-            this.tcGridLoaded = true;
         }, 100);
     }
 
@@ -4813,16 +4811,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.currentLowerRecord = row;
 
             let filters = e.component.getCombinedFilter(true);
-            if (this.tcGridLoaded && (isNullOrUndefined(filters) || filters.length == 0)) {
+            if (this.tcGridLoaded) {
                 // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
-                //this.tiOnly = true;
-                this.showTcmItemsOnly = false;
-                this.showOpenQuantityOnly = false;
-                this.showCurrentOperationSelected = false;
-
-                if(this.isTcLowerGridFirstLoad) {
-                    this.filterChange();
+                //this.tiOnly = true;                
+                if(row && this.isTcLowerGridFirstLoad) {
                     this.isTcLowerGridFirstLoad = false;
+                    this.filterChange();
+                }
+
+                if(isNullOrUndefined(filters) || filters.length == 0) {
+                    this.showTcmItemsOnly = false;
+                    this.showOpenQuantityOnly = false;
+                    this.showCurrentOperationSelected = false;
                 }
             }
         };
