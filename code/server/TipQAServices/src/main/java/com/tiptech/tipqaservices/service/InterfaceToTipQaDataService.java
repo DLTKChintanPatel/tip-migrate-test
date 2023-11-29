@@ -1432,7 +1432,7 @@ public class InterfaceToTipQaDataService {
             rStatusToSet = lowerBomResponse ? "C" : "E";
         }
         stgBomlower.setrStatus(rStatusToSet);
-	stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+	    stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         try {
             stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
         } catch (Exception e) {
