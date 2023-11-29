@@ -211,6 +211,9 @@ public class DmPwadmin  extends DomainBase implements Pwadmin {
         this.alwSupersededDocPrint = alwSupersededDocPrint;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 
 
 
