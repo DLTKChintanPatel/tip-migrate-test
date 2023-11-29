@@ -490,7 +490,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
-                            this.updateDmWhereUsedList();
+                            this.updateDmWhereUsedList(data.taskPlanTemplateNameData);
                             this.loadData(data.taskPlanTemplateNameData ?? []);
                             this.domain.relationDataEdited = false;
                             this.relationNewRecord = false;
@@ -771,9 +771,19 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         return true;
     }
 
-    updateDmWhereUsedList(): void {
-        this.ncTaskCodeAttachment.settings.prevAttachGrp = this.ncTaskCodeAttachment.settings.attachmentGrp;
-        this.ncTaskCodeAttachment.settings.attachmentGrp = this.selectedRelation?.attachGrpTaskPlan;
+    updateDmWhereUsedList(savedData: TaskPlanTemplateLowerDTO[]): void {
+        this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of savedData) {
+            let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                moduleType:    this.ncTaskCodeAttachment.settings.moduleType,
+                businessUnit:  this.ncTaskCodeAttachment.settings.businessUnit,
+                });
+            }
+        };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskCodeAttachment]);
     }
 }

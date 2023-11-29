@@ -2215,10 +2215,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                                         }
                                                     });
                                             } else {
-                                                this.updateDmWhereUsedListForUpperLevel();
                                                 this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                                             }
                                         } else {
+                                            this.updateDmWhereUsedListForUpperLevel();
                                             this.isUpperLevelCommentsChange = true;
                                             this.continueWithoutSaving = true;
                                             // sfeTcDetailFrom.$pristine = true;

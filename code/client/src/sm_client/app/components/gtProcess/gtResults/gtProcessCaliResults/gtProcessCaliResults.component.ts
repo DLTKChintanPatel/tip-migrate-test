@@ -707,7 +707,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             this.remarkText = standardText.memoText;
             this.currentCalibRec.remarkText = this.remarkText;
         }
-        if (!lodash.isEmpty(standardText.attachmentGrpUpdated) && standardText.attachmentGrpUpdated) {
+        if (standardText.attachmentGrpUpdated && standardText.attachmentGrpUpdated) {
             this.inspectorsRemarksSettings.attachmentGrp = standardText.attachmentGrp;
             this.currentCalibRec.attachmentGrp = standardText.attachmentGrp;
         }

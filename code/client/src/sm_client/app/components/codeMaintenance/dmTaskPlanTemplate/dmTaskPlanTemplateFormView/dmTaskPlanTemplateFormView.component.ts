@@ -484,7 +484,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
-                            this.updateDmWhereUsedList();
+                            this.updateDmWhereUsedList(data.lowerTemplateList);
                             this.loadData(lodash.get(data, 'lowerTemplateList', []));
                             this.updatedDmTaskPlanTemplateRelationGridData = [];
                             this.relationDataEdited = false;
@@ -881,9 +881,19 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         return true;
     }
 
-    updateDmWhereUsedList(): void {
-        this.instructionAttachment.settings.prevAttachGrp = this.instructionAttachment.settings.attachmentGrp;
-        this.instructionAttachment.settings.attachmentGrp = this.selectedRelation?.attachGrpTaskPlan;
+    updateDmWhereUsedList(savedData: GTaskPlanTemplateLowerDetailsDTO[]): void {
+        this.instructionAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of savedData) {
+            let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.instructionAttachment.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                moduleType:    this.instructionAttachment.settings.moduleType,
+                businessUnit:  this.instructionAttachment.settings.businessUnit,
+                });
+            }
+        };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
     }
 }
