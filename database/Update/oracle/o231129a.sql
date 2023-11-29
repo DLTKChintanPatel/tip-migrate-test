@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 11/16/2023
+       date: 11/29/2023
    versions: 10.18
       issue: 1979493
        desc: Adding 'HOST_LAST_IMPORT_DATE' column into STG tables.
@@ -16,7 +16,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-  filename := 'o231116d';
+  filename := 'o231129a';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
