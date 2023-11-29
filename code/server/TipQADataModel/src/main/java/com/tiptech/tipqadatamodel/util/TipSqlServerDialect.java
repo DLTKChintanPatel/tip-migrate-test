@@ -42,7 +42,7 @@ public class TipSqlServerDialect extends SQLServerDialect {
     private static final int NVARCHAR_MAX_LENGTH = 4000; // from SQLServer2008Dialect
 
     public TipSqlServerDialect() {
-
+        super(DatabaseVersion.make(15));
     }
 
     @Override
