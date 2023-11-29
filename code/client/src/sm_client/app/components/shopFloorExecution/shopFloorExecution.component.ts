@@ -4718,6 +4718,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     dataGrid.selectRowsByIndexes([index]);
                 }
             }
+            this.loadLowerLevelCommentAttachments(dataGrid.getSelectedRowsData()[0]);
         }, 100);
     }
 
