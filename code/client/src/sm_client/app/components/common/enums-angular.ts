@@ -2786,6 +2786,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   LOCATION_TO_FACTORY_RELATION_GRID_CONTAINER = "locationToFactoryRelationGridContainer",
   LOCATION_TO_FACTORY_RELATION_GRID_GENERIC_NAME = "locationToFactoryRelationGridGenericName",
     
+  //Supplier Find Form
+  SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",
+  SUPPLIER_FIND_FORM_GRID_GENERIC_NAME = "supplierFindFormGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
