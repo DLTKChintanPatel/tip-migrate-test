@@ -134,7 +134,7 @@ import { UpperLowerPartRevResponseDTO } from '../../common/dataservice/dto/upper
 import { UpperLowerPartRevRequestDTO } from '../../common/dataservice/dto/upperLowerPartRevRequestDTO.model';
 import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
 import { TraceableCustomData } from '../../common/dataservice/domain/traceableCustomData.model';
-import { getToFixedOrIntegerValue, isComponentTypeInFilter } from '../../utils/tipUtils';
+import { getToFixedOrIntegerValue } from '../../utils/tipUtils';
 import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { SFEWitnessTransRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransRequestDTO.model';
 import { SFEWitnessTransSaveRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model';
@@ -163,6 +163,7 @@ import {
 import {LowerConfigurationDTO} from "../../common/dataservice/dto/lowerConfigurationDTO.model";
 import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
 import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
+import { isValueInList } from '../../utils/listUtils';
 
 
 @Component({
@@ -5480,7 +5481,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             ];
             comboFilter.push(tiOnlyFilter);
             comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
-            if(this.buHasCostpointInterfaceProfile()) {
+            if(this.doesBuHaveCostpointInterfaceProfile()) {
                 comboFilter.push([ [ "llComponentType", "<>", "" ], "and", [ "llComponentType", "<>", "S" ], "and", [ "llComponentType", "<>", "B" ] ]);
             }
         }
@@ -12841,6 +12842,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
         let filteredComponentTypes = ['S', 'B'];
-        return traceBy === 'T' && !isComponentTypeInFilter(componentType, filteredComponentTypes) && !this.buHasCostpointInterfaceProfile();
+        return traceBy === 'T' && !isValueInList(componentType, filteredComponentTypes) && !this.doesBuHaveCostpointInterfaceProfile();
     }
 }

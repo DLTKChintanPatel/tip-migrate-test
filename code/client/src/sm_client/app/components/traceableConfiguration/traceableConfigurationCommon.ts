@@ -8,10 +8,9 @@ import { showModal } from '../../utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import BaseComponentController from '../baseComponent.controller';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
-import { isComponentTypeInFilter } from '../../utils/tipUtils';
+import { isValueInList } from '../../utils/listUtils';
 
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
@@ -880,7 +879,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     canIgnoreLowerLevel(componentType: string): boolean {
         let filteredComponentTypes = ['S', 'B'];
-        return isComponentTypeInFilter(componentType, filteredComponentTypes) && this.buHasCostpointInterfaceProfile();
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
     }
 
     // downloadReport() {

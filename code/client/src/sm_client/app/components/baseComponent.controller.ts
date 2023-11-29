@@ -1914,8 +1914,8 @@ class BaseComponentController {
         return true;
     }
 
-    buHasCostpointInterfaceProfile(): boolean {
-        return this.userData.interfaceProfileListForCurrentBU.find(ip => ip.mrpType === 'DELTEK') != null;
+    doesBuHaveCostpointInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU.find(item => item.mrpType === 'DELTEK') != null;
     }
     
     isBuHostTransactionProject(): boolean {
