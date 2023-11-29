@@ -597,7 +597,7 @@ public class AccessService {
         parameters.put("menuItemAccessList", request.getMenuItemAccessList());
         String sqlQuery = "";
         if (request.isShowSqlQuery()) {
-            sqlQuery = replaceParametersInMenuItemAccessQuery(securityDAO.getMenuItemAccessListSqlQuery(request.getModuleType()).toString(),
+            sqlQuery = replaceParametersInMenuItemAccessQuery(securityDAO.getMenuItemAccessListSqlQuery(request.getModuleType(), false).toString(),
                     request.getSecurityGroup(), request.getBusinessUnit(), request.getModuleType(), request.getAcGtsn());
         }
         parameters.put("sqlQuery", sqlQuery);

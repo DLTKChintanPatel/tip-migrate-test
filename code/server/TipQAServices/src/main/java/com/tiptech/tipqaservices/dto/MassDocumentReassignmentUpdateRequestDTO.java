@@ -16,6 +16,7 @@ import java.util.List;
 public class MassDocumentReassignmentUpdateRequestDTO extends BaseRequestDTO{
     private String newAssignedTo;
     private String newAuthor;
+    private String newSupervisor;
     private List<MassDocReassignQueryRespObj> docList;
 
     public String getNewAssignedTo() {
@@ -32,6 +33,14 @@ public class MassDocumentReassignmentUpdateRequestDTO extends BaseRequestDTO{
 
     public void setNewAuthor(String newAuthor) {
         this.newAuthor = newAuthor;
+    }
+
+    public String getNewSupervisor() {
+        return newSupervisor;
+    }
+
+    public void setNewSupervisor(String newSupervisor) {
+        this.newSupervisor = newSupervisor;
     }
 
     public List<MassDocReassignQueryRespObj> getDocList() {

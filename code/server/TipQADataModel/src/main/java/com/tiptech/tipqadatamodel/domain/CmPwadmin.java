@@ -172,4 +172,7 @@ public class CmPwadmin extends DomainBase implements Pwadmin {
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 }

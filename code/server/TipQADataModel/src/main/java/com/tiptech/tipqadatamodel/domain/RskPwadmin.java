@@ -195,6 +195,10 @@ public class RskPwadmin extends DomainBase implements Pwadmin {
     public void setAlwReassignEmailCc(String alwReassignEmailCc) {
         this.alwReassignEmailCc = alwReassignEmailCc;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 }
 
 
