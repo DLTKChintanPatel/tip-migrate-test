@@ -118,6 +118,7 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'DM_OWNER.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Owner Details' },
                 { 'displayKey': 'DM_DOCUMENT.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Reassignment Comments' },
                 { 'displayKey': 'EVAL_COMMENTS', 'displayValue': 'Evaluation Comments' },
                 { 'displayKey': 'REL_COMMENTS', 'displayValue': 'Release Comments' },
                 { 'displayKey': 'DM_DOCUMENT.CHECKEDOUT_BY', 'displayValue': 'Checked out By' },
