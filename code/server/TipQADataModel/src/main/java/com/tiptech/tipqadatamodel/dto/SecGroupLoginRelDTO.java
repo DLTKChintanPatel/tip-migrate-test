@@ -21,6 +21,8 @@ public class SecGroupLoginRelDTO {
     private String phoneExtension;
     private String email;
     private String personnelTitle;
+    private String securityGroup;
+    private String businessUnit;
 
     public String getLoginId() {
         return loginId;
@@ -102,5 +104,23 @@ public class SecGroupLoginRelDTO {
         this.personnelTitle = personnelTitle;
     }
 
+    public String getSecurityGroup() {
+        return securityGroup;
+    }
+
+    public void setSecurityGroup(String securityGroup) {
+        this.securityGroup = securityGroup;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + '-' + businessUnit;
+    }
 
 }

@@ -14,6 +14,8 @@ public class MenuItemAccessRequestDTO extends BaseRequestDTO {
 
     //Only required for GT module setup
     private Long acGtsn;
+    private String gtype;
+    private String stockRoom;
 
     public String getSecurityGroup() {
         return securityGroup;
@@ -47,6 +49,22 @@ public class MenuItemAccessRequestDTO extends BaseRequestDTO {
 
     public void setAcGtsn(Long acGtsn) {
         this.acGtsn = acGtsn;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
     }
 
     @Override

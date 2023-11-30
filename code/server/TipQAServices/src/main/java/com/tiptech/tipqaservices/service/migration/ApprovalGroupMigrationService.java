@@ -5,15 +5,20 @@ import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
+import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.GApprGroupMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -45,8 +50,16 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> apprGrps, List<String> businessUnitList) {
+        return exportBatch(resultantMigrationDTO, exportTracker, apprGrps, businessUnitList, false);
+    }
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                               List<String> apprGrps, List<String> businessUnitList) {
+                               List<String> apprGrps, List<String> businessUnitList, boolean isFromAcApprGroupModule) {
         boolean isSuccess = true;
         Set<String> newApprGrps = apprGrps.stream()
                 .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !StringHelper.isNullorEmpty(item))
@@ -58,14 +71,20 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                 List<GApprGroups> apprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(new ArrayList<>(newApprGrps), businessUnitList);
                 List<GApprGroupsToLoginRel> apprGroupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(new ArrayList<>(newApprGrps), businessUnitList);
                 resultantMigrationDTO.getApprGroupsToLoginRelList().addAll(apprGroupsToLoginRels);
+                List<GApprGroupMigrationDTO> apprGroupMigrationDTOList = new ArrayList<>();
                 for (GApprGroups gApprGroups : apprGroupsList) {
                     resultantMigrationDTO.getApprGroupList().add(gApprGroups);
                     newApprGrps.remove(gApprGroups.getApprovalGroup());
                     exportTracker.logExportSuccess(recordType, gApprGroups.getApprovalGroup());
+                    if (isFromAcApprGroupModule) {
+                        GApprGroupMigrationDTO apprGroupMigrationDTO = getDataForApprovalGroupMigration(gApprGroups, apprGroupsToLoginRels);
+                        apprGroupMigrationDTOList.add(apprGroupMigrationDTO);
+                    }
                 }
                 for (String approvalGroup : newApprGrps) {
                     exportTracker.logNotFound(recordType, approvalGroup);
                 }
+                resultantMigrationDTO.setgApprGroupMigrationDTOList(apprGroupMigrationDTOList);
             } catch (Exception ex) {
                 exportTracker.logExportFailureInBatch(recordType, newApprGrps, ex);
                 throw ex;
@@ -155,5 +174,42 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                 importTracker.logExceptionInBatch(recordType, ex);
             }
         }
+    }
+
+    public GApprGroupMigrationDTO getDataForApprovalGroupMigration(GApprGroups apprGroups, List<GApprGroupsToLoginRel> apprGroupsToLoginRelList) {
+        GApprGroupMigrationDTO apprGroupMigrationDTO = new GApprGroupMigrationDTO();
+        apprGroupMigrationDTO.setApprovalGroup(apprGroups);
+        apprGroupMigrationDTO.setAmApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "AM"));
+        apprGroupMigrationDTO.setCaApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "CA"));
+        apprGroupMigrationDTO.setChApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "CH"));
+        apprGroupMigrationDTO.setDmApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "DM"));
+        apprGroupMigrationDTO.setNcApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "NC"));
+        apprGroupMigrationDTO.setTmApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "TM"));
+        apprGroupMigrationDTO.setApqApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "APQ"));
+        apprGroupMigrationDTO.setRskApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "RSK"));
+        apprGroupMigrationDTO.setFmeApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "FME"));
+        apprGroupMigrationDTO.setCmApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "CM"));
+        apprGroupMigrationDTO.setSfeApprGroupsToLoginRelList(filterApprGroupToLoginRelBasedOnModule(apprGroupsToLoginRelList, apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), "SFE"));
+
+        List<ApprGroupsOverviewDTO> apprGroupsOverviewList = gApprGroupsToLoginRelDAO.getApprGroupsOverview(apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit());
+        apprGroupMigrationDTO.setApprovalGroupOverviewList(apprGroupsOverviewList);
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(apprGroups.getBusinessUnit());
+        List<ApprovalGroupSuppRelDTO> approvalGroupSuppRelList = gApprovalGroupsDAO.getApprGroupSuppAccessList(apprGroups.getApprovalGroup(), apprGroups.getBusinessUnit(), businessUnitList);
+        apprGroupMigrationDTO.setApprovalGroupSuppRelList(approvalGroupSuppRelList);
+        return apprGroupMigrationDTO;
+    }
+
+    List<GApprGroupsToLoginRel> filterApprGroupToLoginRelBasedOnModule(List<GApprGroupsToLoginRel> apprGroupsToLoginRelList, String approvalGroup, String businessUnit, String moduleName) {
+        List<GApprGroupsToLoginRel> response = new ArrayList<>();
+        if (apprGroupsToLoginRelList != null && !apprGroupsToLoginRelList.isEmpty()) {
+            response = apprGroupsToLoginRelList.stream()
+                    .filter(item -> approvalGroup.equals(item.getApprovalGroup())
+                        && businessUnit.equals(item.getBusinessUnit())
+                        && moduleName.equals(item.getAppliesToModule()))
+                    .collect(Collectors.toList());
+
+        }
+        return response;
     }
 }

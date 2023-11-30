@@ -20,6 +20,9 @@ public class ApprovalGroupSuppRelDTO {
     private String whoModified;
     private String recordStatus;
 
+    public ApprovalGroupSuppRelDTO() {
+    }
+
     public ApprovalGroupSuppRelDTO(Object[] approvalGroupSupplierSingleResult) {
         int indx = 0;
         this.gApprGrpSuppRelPk = ((BigDecimal) approvalGroupSupplierSingleResult[indx++]).longValue();
