@@ -8021,8 +8021,7 @@ public class NonconformanceService {
                     newCount = nonconform.getNcQtyInsp().add(addedWoQty);
                     nonconform.setNcQtyInsp(newCount);
                 }
-                BigDecimal newNcCount = nonconform.getNcQtyNc().subtract(aRequest.getNcQtyToAddOrRemove());
-                nonconform.setNcQtyNc(newNcCount);
+                nonconform.setNcQtyNc(aRequest.getNcQtyToAddOrRemove());
                 nonconformanceDAO.updateNonconformance(nonconform);
             }
         }
