@@ -39,6 +39,7 @@ import { CmSubscriptionComponent } from "./cmSubscription/cm-subscription.compon
 import { GManufacturingPlan } from "../../common/dataservice/domain/gManufacturingPlan.model";
 import { CmTaskPlanListRequestDTO } from "../../common/dataservice/dto/cmTaskPlanListRequestDTO.model";
 import { map } from "rxjs/operators";
+import { CmTaskPlan } from "../../common/dataservice/domain/cmTaskPlan.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -66,7 +67,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     documentReversalAskComments: boolean;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     cmRecord: any;
-    cmTaskPlanGridData: import("c:/Tip18Release/tip_client/src/sm_client/app/common/dataservice/domain/cmTaskPlan.model").CmTaskPlan[];
+    cmTaskPlanGridData: CmTaskPlan[];
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
         this.dmDocumentFindForm.componentSetter(element);
     }

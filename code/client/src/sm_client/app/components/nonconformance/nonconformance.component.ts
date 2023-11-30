@@ -3278,7 +3278,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.ncTaskPlanGridData = result.taskPlanData;
+                this.ncTaskPlanGridData = result.taskPlanData ? result.taskPlanData : [];
                 this.validateDueDateAssignToForTaskCode();
             }
         });

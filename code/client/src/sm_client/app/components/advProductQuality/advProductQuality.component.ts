@@ -36,6 +36,7 @@ import { ApqDeleteRequestDTO } from "../../common/dataservice/dto/apqDeleteReque
 import { firstValueFrom } from "../../utils/observableUtils";
 import { ApqStatusPresentationModalComponent } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { ApqTaskPlan } from "../../common/dataservice/domain/apqTaskPlan.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -67,7 +68,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     reassignmentSupplier: string;
     reassignmentSiteCode: string;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    apqTaskPlanGridData: import("c:/Tip18Release/tip_client/src/sm_client/app/common/dataservice/domain/apqTaskPlan.model").ApqTaskPlan[];
+    apqTaskPlanGridData: ApqTaskPlan[];
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
