@@ -397,7 +397,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     physicalAccountabilityModalOpened: boolean;
     ncQtyToAddOrRemove: number;
     isAssocWoDeleting: boolean;
-    ncQtyRemoveMin: number;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -6779,12 +6778,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     showModalForDeleteAssocWO(): void {
         this.isAssocWoDeleting = true;
-        this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc-1;
-        this.woQtyMax = this.ncQtyToAddOrRemove;
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        this.ncQtyRemoveMin = this.ncRecord.ncQtyNc-(this.ncRecord.ncLotQty - selectedRows[0].orderQty);
-        this.ncQtyRemoveMin = this.ncQtyRemoveMin < 0? 0 : this.ncQtyRemoveMin;
+        this.ncQtyToAddOrRemove = Math.min(this.ncRecord.ncQtyNc,this.ncRecord.ncLotQty-selectedRows[0].orderQty);
+        this.woQtyMax = this.ncQtyToAddOrRemove;
+
         showModal('#assocWoQty');
     }
 
