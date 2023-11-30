@@ -6714,15 +6714,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     assocWoQtyAccept(): void {
+        if(this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null) {
+            this.warningMessage = this.vari[0].NCQT_GREATER_THAN_ZERO;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         if(this.isAssocWoDeleting) {
             this.deleteAssocWO();
             this.isAssocWoDeleting = false;
         } else {
-            if(this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_Nonconforming_Quantity;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            } else if (this.ncRecord.ncSerials == "F") {     
+            if (this.ncRecord.ncSerials == "F") {     
                 this.appendAssocWO(this.assocWo);
                 this.updateAssociatedWO(null, null);
             } else {
