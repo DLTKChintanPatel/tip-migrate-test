@@ -2796,6 +2796,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_WHERE_USED_GRID_CONTAINER = "dmWhereUsedGridContainer",
   DM_WHERE_USED_GRID_GENERIC_NAME = "dmWhereUsedGridGenericName",
     
+  //Supplier Find Form
+  SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",
+  SUPPLIER_FIND_FORM_GRID_GENERIC_NAME = "supplierFindFormGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
