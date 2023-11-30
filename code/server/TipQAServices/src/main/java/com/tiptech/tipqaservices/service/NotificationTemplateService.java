@@ -1219,7 +1219,13 @@ public class NotificationTemplateService {
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(dmRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("DM");
+                notificationTemplate.setSubject(escalation ? "DM Escalation" : "DM Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
 
             Map<String, String> emailByLogin = new HashMap<>();
@@ -1420,7 +1426,13 @@ public class NotificationTemplateService {
                 //from a parent business unit, we need to set the business unit back to the current business unit
                 notificationTemplate.setBusinessUnit(caRecord.getBusinessUnit());
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(caRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("CA");
+                notificationTemplate.setSubject(escalation ? "CA Escalation" : "CA Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
 
             Map<String, String> emailByLogin = new HashMap<>();
@@ -1519,7 +1531,13 @@ public class NotificationTemplateService {
                 if (notificationTemplateDb != null) {
                     BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
                 } else {
-                    subscriberNotificationTemplate = null;
+                    subscriberNotificationTemplate.setBusinessUnit(caRecord.getBusinessUnit());
+                    subscriberNotificationTemplate.setContent("");
+                    subscriberNotificationTemplate.setContentText("");
+                    subscriberNotificationTemplate.setFromEmail("SMTP_USERNAME");
+                    subscriberNotificationTemplate.setModuleType("CA");
+                    subscriberNotificationTemplate.setSubject(escalation ? "CA Escalation" : "CA Notification");
+                    subscriberNotificationTemplate.setDescription("Template Not Found");
                 }
 
                 subscriberNotificationTemplate.setContentText(

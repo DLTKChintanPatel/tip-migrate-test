@@ -142,6 +142,10 @@ public class AcGtAccess  extends DomainBase {
         return "AcGtAccess{" + "acGtAccessPk=" + acGtAccessPk + ", securityGroup=" + securityGroup + ", stockRoom=" + stockRoom + ", gtype=" + gtype + ", acGtsn=" + acGtsn + ", businessUnit=" + businessUnit + '}';
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + '-' + businessUnit;
+    }
+
 }
 
 

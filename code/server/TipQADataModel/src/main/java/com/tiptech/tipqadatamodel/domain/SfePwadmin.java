@@ -263,6 +263,10 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
         this.alwEditMfgPlanHeader = alwEditMfgPlanHeader;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
+
     @Override
     public String toString() {
         return "SfePwadmin{" + "sfePwadminPk=" + sfePwadminPk + ", securityGroup=" + securityGroup + ", " +

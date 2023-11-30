@@ -144,6 +144,10 @@ public class GSecToNcType  extends DomainBase {
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + '-' + businessUnit;
+    }
 }
 
 

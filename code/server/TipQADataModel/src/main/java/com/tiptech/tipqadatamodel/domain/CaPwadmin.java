@@ -367,6 +367,10 @@ public class CaPwadmin  extends DomainBase implements Pwadmin {
         this.allowDateActionEdit = allowDateActionEdit;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
+
     @Override
     public String toString() {
         return "CaPwadmin{" + "caPwadminPk=" + caPwadminPk + ", securityGroup=" + securityGroup + ", apprOverride=" + apprOverride + ", alwReassign=" + alwReassign + ", alwEditWoRev=" + alwEditWoRev + ", modSpecificMotd=" + modSpecificMotd + ", alwApprGroupAdd=" + alwApprGroupAdd + ", alwRvrsRvsOther=" + alwRvrsRvsOther + ", alwRvrsRvsCls=" + alwRvrsRvsCls + ", businessUnit=" + businessUnit + ", alwClearIfRvrs=" + alwClearIfRvrs + ", alwEditTaskPlanFlw=" + alwEditTaskPlanFlw + ", allowProcWfl=" + allowProcWfl + ", allowProcWcl=" + allowProcWcl + ", allowSubscribeOwnLogin=" + allowSubscribeOwnLogin + ", allowSubscribeAllLogin=" + allowSubscribeAllLogin + ", allowDocumentCreation=" + allowDocumentCreation + ", allowReassignEmailCc=" + allowReassignEmailCc + ", allowProcNew=" + allowProcNew + ", allowProcWca=" + allowProcWca + ", allowFracasReporting=" + allowFracasReporting + ", allowMassEmail=" + allowMassEmail + ", alwProcessRptPrint=" + alwProcessRptPrint + ", alwProcessGridExport=" + alwProcessGridExport + ", allowFullAccessDiscrep=" + allowFullAccessDiscrep + ", allowDateContainEdit=" + allowDateContainEdit + ", allowEditTaskPlanReq=" + allowEditTaskPlanReq + ", allowEarlyEditWclComments=" + allowEarlyEditWclComments + ", allowFirstPassYield=" + allowFirstPassYield + ", allowEditCaAssocDocs=" + allowEditCaAssocDocs + ", allowMassComments=" + allowMassComments + ", allowTaskPlanSequence=" + allowTaskPlanSequence + ", allowEditRiskAssessment=" + allowEditRiskAssessment + ", alwEditWoRevCls=" + alwEditWoRevCls + ", allowTaskPlanWca=" + allowTaskPlanWca + ", allowDateResponseEdit=" + allowDateResponseEdit + ", allowDateExtendedEdit=" + allowDateExtendedEdit + ", allowDateActionEdit=" + allowDateActionEdit + '}';
