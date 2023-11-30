@@ -1,5 +1,7 @@
 package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -15,6 +17,7 @@ public class NcAssocWorkOrdersListRequestDTO {
     private List<NcAssocWorkOrder> workOrderList;
     private List<String> traceabilityList;
     private List<String> selectedNcLetterLines;
+    private BigDecimal ncQtyToAddOrRemove;
 
     public Long getNcsn() {
         return ncsn;
@@ -70,6 +73,14 @@ public class NcAssocWorkOrdersListRequestDTO {
 
     public void setSelectedNcLetterLines(List<String> selectedNcLetterLines) {
         this.selectedNcLetterLines = selectedNcLetterLines;
+    }
+
+    public BigDecimal getNcQtyToAddOrRemove() {
+        return ncQtyToAddOrRemove;
+    }
+
+    public void setNcQtyToAddOrRemove(BigDecimal ncQtyToAddOrRemove) {
+        this.ncQtyToAddOrRemove = ncQtyToAddOrRemove;
     }
 
     public boolean validate() throws Exception {
