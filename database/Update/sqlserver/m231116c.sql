@@ -29,7 +29,7 @@ BEGIN
 	-- ----------------------------------------------------------------------
 	
 	
-	SET @ex = dbo.tableExists('CH_5WHY_POPUP');
+	SET @ex = dbo.tableExists('NC_5WHY_POPUP');
 	IF @ex < 1
 	BEGIN
 		CREATE TABLE NC_5WHY_POPUP (

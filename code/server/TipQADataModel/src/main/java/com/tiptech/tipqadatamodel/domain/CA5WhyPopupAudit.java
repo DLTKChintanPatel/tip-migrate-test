@@ -15,6 +15,19 @@ public class CA5WhyPopupAudit extends DomainBase {
     private long casn;
     private long caLetterOrd;
 
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date dateModified;
+    private String RStatus;
+    private long revision;
+    private String whoModified;
+    private Long rootCauseMtsn;
+    private Long why1Mtsn;
+    private Long why2Mtsn;
+    private Long why3Mtsn;
+    private Long why4Mtsn;
+    private Long why5Mtsn;
+
     public long getCa5WhyPopupPk() {
         return ca5WhyPopupPk;
     }
@@ -95,18 +108,7 @@ public class CA5WhyPopupAudit extends DomainBase {
         this.why5Mtsn = why5Mtsn;
     }
 
-    @JsonSerialize(using= UTCDateSerializer.class)
-    @JsonDeserialize(using= UTCDateDeserializer.class)
-    private Date dateModified;
-    private String RStatus;
-    private long revision;
-    private String whoModified;
-    private Long rootCauseMtsn;
-    private Long why1Mtsn;
-    private Long why2Mtsn;
-    private Long why3Mtsn;
-    private Long why4Mtsn;
-    private Long why5Mtsn;
+
 
     public String getBusinessUnit() {
         return businessUnit;

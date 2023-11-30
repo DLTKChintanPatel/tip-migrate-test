@@ -33,21 +33,7 @@ public class ProcessReportExpandDTO {
     private List<CustomReportFieldDTO> custom3;
     private List<CustomReportFieldDTO> custom4;
 
-//    //5WhyPopUp
-//    @JsonSerialize(using= UTCDateSerializer.class)
-//    @JsonDeserialize(using= UTCDateDeserializer.class)
-//    private Date dateRevised;
-//    private long revision;
-//    private String revisedBy;
-//    private String whyText1;
-//    private String whyText2;
-//    private String whyText3;
-//    private String whyText4;
-//    private String whyText5;
-//    private String rootCauseText;
-//
-//    private String popUpTitle;
-//    private boolean showPopup;
+
     public ProcessReportExpandDTO() {
     }
 
@@ -86,20 +72,7 @@ public class ProcessReportExpandDTO {
             this.custom4 = sect.getCustomData();
         }
 
-//        WhyPopUpDTO  whyPopUpDTO = dto.getWhyPopUpDTO();
-//        if(whyPopUpDTO != null) {
-//            this.revision = whyPopUpDTO.getRevision();
-//            this.revisedBy = whyPopUpDTO.getWhoModified();
-//            this.dateRevised = whyPopUpDTO.getDateModified();
-//            this.whyText1 = whyPopUpDTO.getWhyText1();
-//            this.whyText2 = whyPopUpDTO.getWhyText2();
-//            this.whyText3 = whyPopUpDTO.getWhyText3();
-//            this.whyText4 = whyPopUpDTO.getWhyText4();
-//            this.whyText5 = whyPopUpDTO.getWhyText5();
-//            this.rootCauseText = whyPopUpDTO.getRootCauseText();
-//            this.popUpTitle = "title";
-//            this.showPopup = true;
-//        }
+
     }
 
     public String getLetter() {
@@ -238,91 +211,5 @@ public class ProcessReportExpandDTO {
         this.custom4 = custom4;
     }
 
-//    public Date getDateRevised() {
-//        return dateRevised;
-//    }
-//
-//    public void setDateRevised(Date dateRevised) {
-//        this.dateRevised = dateRevised;
-//    }
-//
-//    public String getRevisedBy() {
-//        return revisedBy;
-//    }
-//
-//    public void setRevisedBy(String revisedBy) {
-//        this.revisedBy = revisedBy;
-//    }
-//
-//    public long getRevision() {
-//        return revision;
-//    }
-//
-//    public void setRevision(long revision) {
-//        this.revision = revision;
-//    }
-//
-//    public String getWhyText1() {
-//        return whyText1;
-//    }
-//
-//    public void setWhyText1(String whyText1) {
-//        this.whyText1 = whyText1;
-//    }
-//
-//    public String getWhyText2() {
-//        return whyText2;
-//    }
-//
-//    public void setWhyText2(String whyText2) {
-//        this.whyText2 = whyText2;
-//    }
-//
-//    public String getWhyText3() {
-//        return whyText3;
-//    }
-//
-//    public void setWhyText3(String whyText3) {
-//        this.whyText3 = whyText3;
-//    }
-//
-//    public String getWhyText4() {
-//        return whyText4;
-//    }
-//
-//    public void setWhyText4(String whyText4) {
-//        this.whyText4 = whyText4;
-//    }
-//
-//    public String getWhyText5() {
-//        return whyText5;
-//    }
-//
-//    public void setWhyText5(String whyText5) {
-//        this.whyText5 = whyText5;
-//    }
-//
-//    public String getRootCauseText() {
-//        return rootCauseText;
-//    }
-//
-//    public void setRootCauseText(String rootCauseText) {
-//        this.rootCauseText = rootCauseText;
-//    }
-//
-//    public String getPopUpTitle() {
-//        return popUpTitle;
-//    }
-//
-//    public void setPopUpTitle(String popUpTitle) {
-//        this.popUpTitle = popUpTitle;
-//    }
-//
-//    public boolean isShowPopup() {
-//        return showPopup;
-//    }
-//
-//    public void setShowPopup(boolean showPopup) {
-//        this.showPopup = showPopup;
-//    }
+
 }
