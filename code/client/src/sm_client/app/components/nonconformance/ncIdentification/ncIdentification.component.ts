@@ -6780,10 +6780,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.isAssocWoDeleting = true;
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        this.ncQtyToAddOrRemove = Math.min(this.ncRecord.ncQtyNc,this.ncRecord.ncLotQty-selectedRows[0].orderQty);
-        this.woQtyMax = this.ncQtyToAddOrRemove;
+        this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
+        this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
 
         showModal('#assocWoQty');
+        document.getElementById('ncIdentification23').focus();
     }
 
     deleteAssocWO(): void {
