@@ -1571,7 +1571,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             }
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.caTaskPlanGridData = data?.caTaskPlans;
+            this.caTaskPlanGridData = data?.caTaskPlans ? data.caTaskPlans : [] ;
             this.validateDueDateAssignToForTaskCode();
         }
     });

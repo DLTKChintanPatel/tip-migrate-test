@@ -561,9 +561,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     } else if (e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended') {
                        // e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
                         e.cancel = (this.ncPwAdmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus != 'WCL');
-                        console.log("Here in dateActionDue", e.cancel);
-                        console.log("Here in this.ncRecord.ncStatus", this.ncRecord.ncStatus);
-                        console.log("Here in this.ncPwAdmin.allowEditKeyTaskData",this.ncPwAdmin.allowEditKeyTaskData);
                     } else if (e.column.dataField === 'assignTo') {
                         e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
                     } else if ((this.ncRecord.ncStatus != 'WCL' || (this.ncPwAdmin.allowEditDescTaskPlanTemp == 'T'))) {
@@ -860,9 +857,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let self = this;
         this.validFail = false;
        // let map = new Map<string, any[]>(); 
-        let dateAndAssgnToList:any[] = [];
-        let dateList:any[] = [];
-        let assignToList: any[] = [];
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow, this.ncTaskPlanGridData[i])) {
                 continue;
