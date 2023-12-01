@@ -542,7 +542,7 @@ public class CorrectiveActionReportService {
 
             for (CalineD caLetter : calineList) {
                     Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(caLetter.getCaLetter(), caLetter.getCasn(), "CA", caLetter.getBusinessUnit(), false);
-                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupDataForAuditTrail(params).getWhyPopUPList();
+                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
                 if(whyPopUPList.size() > 0) {
                     Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
                     WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO);

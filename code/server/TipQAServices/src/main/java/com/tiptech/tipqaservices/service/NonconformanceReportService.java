@@ -553,7 +553,7 @@ public class NonconformanceReportService {
             for (Ncline ncLetter : nclines) {
                 if (request.isIncludePopUpInformation()) {
                     Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(ncLetter.getNcLetter(), ncLetter.getNcsn(), "NC", ncLetter.getBusinessUnit(), false);
-                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupDataForAuditTrail(params).getWhyPopUPList();
+                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
                     if(whyPopUPList.size() > 0) {
                         Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
                         WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO);

@@ -957,7 +957,7 @@ public class ComplaintHandlingReportService {
             for (ChProductComplaintDTO chProductComplaintDTO : prodCompList) {
                 ChProductDTO productDTO = chProductComplaintDTO.getProduct();
                     Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(productDTO.getChLetter(), productDTO.getChsn(), "CH", productDTO.getBusinessUnit(), false);
-                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupDataForAuditTrail(params).getWhyPopUPList();
+                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
                     if(whyPopUPList.size() > 0) {
                         Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
                         WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO);
