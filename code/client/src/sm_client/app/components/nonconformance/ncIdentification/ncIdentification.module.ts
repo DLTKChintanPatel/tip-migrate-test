@@ -35,6 +35,7 @@ import { NcIdentificationComponent } from "./ncIdentification.component";
 import { ncIdentificationState } from "./ncIdentification.state";
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -70,6 +71,7 @@ import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumbe
         OperationFindFormModule,
         TipZoomMemoFormModule,
         TipTwoPaneFormModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 ncIdentificationState

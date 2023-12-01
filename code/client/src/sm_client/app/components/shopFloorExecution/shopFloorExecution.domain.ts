@@ -428,7 +428,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-
+    showDataCapture?: boolean = false;
 
     tcLowerLevelList: SfeTcLowerLevel[];
     tcLowerLevelListCopy: SfeTcLowerLevel[];
@@ -471,7 +471,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.openNcSerialNumbers = {};
         this.failedPreReleaseMaterialSerialNumbers = {};
         this.submitData = {};
-
         this.snPwadmin = {};
         this.tcmSetup = {};
 

@@ -69,7 +69,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     confirmVoid() {
-        this.warningMessage = this.vari[0].CONFIRM_VOID_NC;
+        this.warningMessage = this.vari[0].CONFIRM_VOID_CA;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res == MESSAGE_DIALOG_BOX.YES) {
                 this.getVoidAttachmentSetting();

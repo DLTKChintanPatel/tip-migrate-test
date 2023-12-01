@@ -39,6 +39,9 @@ import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/o
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/tip-email-report.component";
+import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
+import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
+import { map } from "rxjs/operators";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -93,6 +96,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
     isCreateApprovalGroup: boolean;
+    caTaskPlanGridData: CaTaskPlanDTO[];
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -507,9 +511,15 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     process () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-			this.domain.dispatchEvent("CA_RECORD_PROCESS")
-        });
+      //  let validationMessage = "";
+        this.caRecord =  this.domain.getCaRecord();
+        if(this.caRecord && this.caRecord.casn) {
+           this.getCaTaskPlanGridDataAndValidate();
+        }else{
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                this.domain.dispatchEvent("CA_RECORD_PROCESS")
+            });
+        }
     }
 
     createCorrectiveAction (): void {
@@ -1541,6 +1551,75 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         let comments = this.documentReversalCommentModel;
         if ( newWhoResp ) {
             this.doReverseCa(comments, newWhoResp, approvalGroup);
+        }
+    }
+
+    getCaTaskPlanGridDataAndValidate(){
+    let params = {
+        "businessUnit": this.userData.businessUnit,
+        "casn": this.caRecord.casn,
+        "letter": null
+    };
+    
+    this.angularDataService.getCaTaskPlans( params ).pipe(map(result => result.body))
+    .subscribe(data => {
+        $log.info('Received: ', data);
+        let message = data?.message;
+        if (message && data?.messageType === 'ERROR') {
+            if (message.indexOf("exception") >= 0) {
+                this.warningMessage = message;
+            } else {
+                this.warningMessage = this.vari[0][message];
+            }
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.caTaskPlanGridData = data?.caTaskPlans ? data.caTaskPlans : [] ;
+            this.validateDueDateAssignToForTaskCode();
+        }
+    });
+   }
+
+   validateDueDateAssignToForTaskCode(){
+        let validationMessage = "";
+        let dateAndAssgnToList:any[] = [];
+        let dateList:any[] = [];
+        let assignToList: any[] = [];
+        for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
+            if(((this.caRecord.caStatus == 'WCA' && this.caTypeSelect.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caTypeSelect.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
+                    if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))
+                    {
+                        dateAndAssgnToList.push(this.caTaskPlanGridData[i].correctCode +" Letter: [" +this.caTaskPlanGridData[i].caLetter +"]");
+                    }else if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && !isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)){
+                        assignToList.push(this.caTaskPlanGridData[i].correctCode + " Letter: ["+ this.caTaskPlanGridData[i].caLetter +"]");
+                    }else if(isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue) && !isNullOrEmpty(this.caTaskPlanGridData[i].assignTo)){
+                        dateList.push(this.caTaskPlanGridData[i].correctCode + " Letter: ["+ this.caTaskPlanGridData[i].caLetter + "]");
+                    }	
+                }
+        }
+    
+        if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){         
+            if(dateAndAssgnToList.length > 0){
+                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ": " 
+                                      + dateAndAssgnToList.toString() + "\n";
+            }
+    
+            if(assignToList.length > 0){
+                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                                     + assignToList.toString() + "\n";
+            }
+    
+            if(dateList.length > 0 ){
+                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                                     + dateList.toString() + "\n";
+            }
+        }
+        if(validationMessage.length > 0)
+        {
+            this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }else if(isNullOrEmpty(validationMessage)){
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                this.domain.dispatchEvent("CA_RECORD_PROCESS")
+            });
         }
     }
 }
