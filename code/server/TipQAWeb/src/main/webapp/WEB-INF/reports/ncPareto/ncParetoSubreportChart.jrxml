@@ -26,7 +26,7 @@
 			<band height="550">
 				<barChart>
 					<chart evaluationTime="Report" customizerClass="com.tiptech.tipqaservices.util.NcParetoBarChartCustomizer">
-						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="550" uuid="f6208e41-550b-4207-953b-e76ee3b50f8d">
+						<reportElement positionType="FixRelativeToBottom" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="550" uuid="5c02131b-f9c2-45cc-bf89-070450da810a">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<property name="net.sf.jasperreports.customizer.0.minValue" value="0"/>
 							<property name="net.sf.jasperreports.customizer.class.0" value="net.sf.jasperreports.customizers.axis.RangeAxisCustomizer"/>
@@ -49,7 +49,7 @@
 						<categorySeries>
 							<seriesExpression><![CDATA["SERIES 1"]]></seriesExpression>
 							<categoryExpression><![CDATA[($F{headerValue2} == null ) ? "<Blank>" : $F{headerValue2}]]></categoryExpression>
-							<valueExpression><![CDATA[$F{headerValue1}]]></valueExpression>
+							<valueExpression><![CDATA[($F{headerValue1} == 0) ? null : $F{headerValue1}]]></valueExpression>
 							<labelExpression><![CDATA[($F{headerValue2} == null ) ? "<Blank>" : $F{headerValue2}]]></labelExpression>
 						</categorySeries>
 					</categoryDataset>

@@ -134,4 +134,8 @@ public class TcmPwadmin extends DomainBase implements Pwadmin {
     public void setAllowAllocatedMaterialMassUpdate(String allowAllocatedMaterialMassUpdate) {
         this.allowAllocatedMaterialMassUpdate = allowAllocatedMaterialMassUpdate;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 }

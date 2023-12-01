@@ -121,6 +121,9 @@ public class TmPwadmin  extends DomainBase implements Pwadmin {
         this.alwSkillValidationOverride = alwSkillValidationOverride;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 
 
 
