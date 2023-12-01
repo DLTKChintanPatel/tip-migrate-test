@@ -296,7 +296,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
         sb.append(" G_PROJECT.PROJECT_DESC, \n ");
-        sb.append(" SN_TRANS_CURR.NEXT_OPERATION, \n");
+        sb.append(" SN_TRANS_HIST.NEXT_OPERATION, \n");
         sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
         sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
         sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
@@ -364,6 +364,9 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND SN_TRANS_CURR.OPDATETIME = " +
                 "(Select MAX(SN.OPDATETIME) From SN_TRANS_CURR SN Where SN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
                 "AND SN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" );
+        sb.append( "LEFT JOIN SN_TRANS_HIST ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
+                "AND SN_TRANS_HIST.OPDATETIME = (Select MAX(SN_HIST.OPDATETIME) From SN_TRANS_HIST SN_HIST Where SN_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SN_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" );
 
         if("T".equals(showBatchOp)) {
             sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON " +
