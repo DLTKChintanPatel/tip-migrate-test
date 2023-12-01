@@ -1706,4 +1706,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         return this.ncTaskPlanGridData.findIndex(taskPlan => taskPlan.taskCode == taskCode && taskPlan.taskSequence == taskSequence) != -1;
     }
 
+    areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {
+        return taskA.taskCode === taskB.taskCode && taskA.taskSequence === taskB.taskSequence;
+    }
+
 }
