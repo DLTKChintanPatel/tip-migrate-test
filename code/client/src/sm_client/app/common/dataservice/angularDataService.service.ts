@@ -13393,7 +13393,7 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<BaseDTO>('save5WhyPopupData', params);
     }
 
-    get5WhyPopupDataforAudit(params: Get5WhyPopupRequestDTO) {
-        return this.doPut<Common5WhyPopupResponseListDTO>('get5WhyPopupDataForAuditTrail', params);
+    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.doPut<Common5WhyPopupResponseListDTO>('get5WhyPopupData', params);
     }
 }

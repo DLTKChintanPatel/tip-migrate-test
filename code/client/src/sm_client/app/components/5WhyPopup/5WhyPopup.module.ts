@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Popup5WhyComponent } from "./5WhyPopup.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { AuditTrailModule } from "../complaintHandling/chAdministration/chModuleSetup/chType/chAuditTrail/auditTrail.module";
+import { WhyPopUpAuditModule } from "../5WhyPopupAudit/5whyAuditTrail.module";
 
 
 
@@ -12,7 +12,7 @@ import { AuditTrailModule } from "../complaintHandling/chAdministration/chModule
         CommonModule,
         FormsModule,
         DxHtmlEditorModule,
-        AuditTrailModule,
+        WhyPopUpAuditModule,
     ],
     declarations: [ Popup5WhyComponent ],
     exports: [

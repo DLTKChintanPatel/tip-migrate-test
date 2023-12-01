@@ -16,7 +16,7 @@ export class Popup5WhyService {
     constructor(private angularDataService: AngularDataService) {}
 
     get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
-        return this.angularDataService.get5WhyPopupDataforAudit(params).pipe(
+        return this.angularDataService.get5WhyPopupData(params).pipe(
             map(response => response.body));
     }
 

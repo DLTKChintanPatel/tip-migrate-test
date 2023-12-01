@@ -12,7 +12,7 @@ import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopu
 import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
 import { isNullOrEmpty } from '../../utils/objectUtils';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { AuditTrailComponent } from '../complaintHandling/chAdministration/chModuleSetup/chType/chAuditTrail/auditTrail.component';
+import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.component';
 
 @Component({
     selector: 'tip-5why-popup',
@@ -33,8 +33,8 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @ViewChild('5WhyHTMLEditor4') fiveWhyHTMLEditor4: DxHtmlEditorComponent;
     @ViewChild('5WhyHTMLEditor5') fiveWhyHTMLEditor5: DxHtmlEditorComponent;
     @ViewChild('5WhyRootCauseHTMLEditor') fiveWhyRootCauseHTMLEditor: DxHtmlEditorComponent; 
-    auditTrailModal = new LazyLoadedChildHelper<AuditTrailComponent>();
-    @ViewChild(AuditTrailComponent) set fiveWhyPopUpInit(element: AuditTrailComponent) {
+    auditTrailModal = new LazyLoadedChildHelper<WhyPopUpAuditComponent>();
+    @ViewChild(WhyPopUpAuditComponent) set fiveWhyPopUpInit(element: WhyPopUpAuditComponent) {
         this.auditTrailModal.componentSetter(element);
     }
     caRecord: any;
