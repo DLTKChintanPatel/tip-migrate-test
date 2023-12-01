@@ -18,7 +18,7 @@ import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicCompo
 import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
@@ -99,7 +99,9 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.clearObject = {
             "stockRoomList" : this.clearObject?.stockRoomList || null,
             "gtype": this.clearObject?.gtype || null,
-            "stockRoom": this.clearObject?.stockRoom || null
+            "stockRoom": this.clearObject?.stockRoom || null,
+            "calStandard": this.clearObject?.calStandard || null,
+            "currentToolNum": this.clearObject?.currentToolNum || null
         }
         this.toggleBtn = 1;
         this.selectedRows = [];
@@ -376,7 +378,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             this.messageDialogBoxService.show('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING', new Enums().MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        params.calStandard = params.calStandard ? params.calStandard : null;
+        params.calStandard = prepareCheckboxParams(params, "calStandard");
         this.saveMRUItems();
         params.businessUnit = this.userData.businessUnit;
         this.angularDataService.findAssetNumberList(params).subscribe(data => {
@@ -459,6 +461,9 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             this.clearObject.stockRoomList = gtData.stockRoomList;
             if (gtData.screenName == "specificCalibrationDetail") {
                 this.clearObject.calStandard = undefined;
+            } else if (gtData.screenName == "gtMasterStandardToolNumberRelation") {
+                this.clearObject.calStandard = true;
+                this.clearObject.currentToolNum = gtData.currentToolNum;
             } else {
                 this.clearObject.calStandard = gtData.calStandard ? true : false;
             }
@@ -838,6 +843,7 @@ type ClearObjectDataType = {
     stockRoom?: any;
     stockRoomList?: any[];
     calStandard?: string | boolean;
+    currentToolNum?: string;
 }
 
 type FindFormLoadedType = {

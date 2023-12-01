@@ -37,6 +37,9 @@ import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
 import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
 import { CmSubscriptionComponent } from "./cmSubscription/cm-subscription.component";
 import { GManufacturingPlan } from "../../common/dataservice/domain/gManufacturingPlan.model";
+import { CmTaskPlanListRequestDTO } from "../../common/dataservice/dto/cmTaskPlanListRequestDTO.model";
+import { map } from "rxjs/operators";
+import { CmTaskPlan } from "../../common/dataservice/domain/cmTaskPlan.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -63,6 +66,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     documentReversalComment: string;
     documentReversalAskComments: boolean;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    cmRecord: any;
+    cmTaskPlanGridData: CmTaskPlan[];
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
         this.dmDocumentFindForm.componentSetter(element);
     }
@@ -129,7 +134,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
         
         this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
-            this.processToNextStatus();
+            this.process();
         });
     }
 
@@ -409,9 +414,80 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     approvalGroupFindFormGridClickOK(approvalOrLoginId: string): void {
         if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
-            this.processToNextStatus(approvalOrLoginId);
+            this.process(approvalOrLoginId);
             this.nextTaskAfterApprovalGroupFindFormClickOk = "";
         }
+    }
+
+    process(approvalOrLoginId?: string){
+        if(this.domain.cmData.cmRecord && this.domain.cmData.cmRecord.cmsn){
+            this.getCmTaskPlanGridAndValidate(approvalOrLoginId);
+        }else{
+            this.processToNextStatus(approvalOrLoginId);
+        }
+    }
+
+    getCmTaskPlanGridAndValidate(approvalOrLoginId?:string){
+            let params: CmTaskPlanListRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "cmsn":         this.domain.cmData.cmRecord.cmsn
+            };
+            this.angularDataService.getCmTaskPlanList(params).pipe(map(response => response.body)).subscribe(data => {
+                $log.info( 'Received: ', data );
+                if (data.message) {
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
+                    this.domain.cmTaskPlanGridData = this.cmTaskPlanGridData;
+                    this.validateDueDateAssignedToforTaskCode(approvalOrLoginId);
+                }
+            });
+        
+    }
+
+    validateDueDateAssignedToforTaskCode(approvalOrLoginId? : string){
+        let validationMessage = "";
+	    let dateAndAssgnToList:any[] = [];
+	    let dateList:any[] = [];
+	    let assignToList: any[] = [];
+        this.cmTaskPlanGridData.forEach(row =>{
+            if(this.domain.cmData.cmRecord.cmStatus == 'WP' && this.domain.cmData.cmType.validateAssignedToDueDateWp == 'T' && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue))){
+                if(isNullOrEmpty(row.dateActionDue) && isNullOrEmpty(row.assignTo)){
+                    dateAndAssgnToList.push(row.taskCode);
+                
+                }else if (isNullOrEmpty(row.dateActionDue) && !isNullOrEmpty(row.assignTo)){
+                    dateList.push(row.taskCode);
+                 
+                }else if(isNullOrEmpty(row.assignTo) && !isNullOrEmpty(row.dateActionDue)){
+                    assignToList.push(row.taskCode);
+                  
+                }
+            }
+        });
+
+        if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){         
+            if(dateAndAssgnToList.length > 0){
+                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                                       + dateAndAssgnToList.toString() + "\n" ;
+            }
+    
+            if(assignToList.length > 0){
+                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                                     + assignToList.toString() + "\n";
+            }
+    
+            if(dateList.length > 0 ){
+                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                                     + dateList.toString() + "\n";
+            }
+        }
+        if(validationMessage.length > 0)
+        {
+            this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }else if(isNullOrEmpty(validationMessage)){
+            this.processToNextStatus(approvalOrLoginId);
+        }
+
     }
 
     processToNextStatus(approvalOrLoginId?: string): void {
