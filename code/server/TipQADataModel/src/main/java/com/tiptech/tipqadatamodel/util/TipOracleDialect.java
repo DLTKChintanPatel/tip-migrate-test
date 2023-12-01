@@ -3,9 +3,6 @@ package com.tiptech.tipqadatamodel.util;
 
 import java.sql.Types;
 import org.hibernate.dialect.OracleDialect;
-import org.hibernate.type.StandardBasicTypes;
-import org.hibernate.type.descriptor.jdbc.BigIntJdbcType;
-import org.hibernate.type.descriptor.jdbc.DecimalJdbcType;
 import org.hibernate.type.descriptor.jdbc.JdbcType;
 import org.hibernate.type.descriptor.jdbc.spi.JdbcTypeRegistry;
 
