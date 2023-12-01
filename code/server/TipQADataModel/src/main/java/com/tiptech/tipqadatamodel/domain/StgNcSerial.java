@@ -1,7 +1,13 @@
 // LINT_TAG AB7D98BA66262BA421820E9099C8A2B2769F436E35C74B2414762D2E3EC96D8E
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
+import java.util.Date;
 
 public class StgNcSerial extends StgBase {
     private long detailSnId;
@@ -13,6 +19,9 @@ public class StgNcSerial extends StgBase {
     private String traceCode;
     private Long modLinkTransactSn;
     private BigDecimal quantity;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
 
     public long getDetailSnId() {
         return detailSnId;
@@ -84,6 +93,14 @@ public class StgNcSerial extends StgBase {
 
     public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override

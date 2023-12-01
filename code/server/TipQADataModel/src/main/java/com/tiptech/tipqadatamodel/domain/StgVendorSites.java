@@ -2,6 +2,13 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
+import java.util.Date;
+
 public class StgVendorSites extends StgBase {
     private long vendorSitesId;
     private String vNumber;
@@ -33,6 +40,9 @@ public class StgVendorSites extends StgBase {
     private String entidLdDoDaac;
     private String entidUnDuns;
     private String entidDCageCode;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
 
     public String getHostSiteId() {
         return hostSiteId;
@@ -272,6 +282,14 @@ public class StgVendorSites extends StgBase {
 
     public void setEntidDCageCode(String entidDCageCode) {
         this.entidDCageCode = entidDCageCode;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override
