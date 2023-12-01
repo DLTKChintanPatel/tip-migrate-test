@@ -11743,14 +11743,8 @@ PLEASE_ENTER_CRITERIA_SCORE_BEFORE_COMPLETING = Please enter Score for Criteria(
 REACTIVATE_CONFIRM_MANUFACTURING_PLAN=This Manufacturing Plan is currently inactive. Would you like to reactivate?
 TM_SKILL_LEVEL = Skill Level
 INVENTORY_ITEM_STATUS_IS_SET_TO_INACTIVE = Inventory item status is set to inactive.
-VALIDATE_ASSIGNED_TO_AND_DUE_DATE = Validate Assigned To and Date Due at status
-
-DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE = Please enter valid Due Date and Assignee for the Task Code
-DUE_DATE_REQUIRED_FOR_TASK_CODE = Date Due is required for this task code, please enter a valid date
-ASSIGNED_TO_REQUIRED_FOR_TASK_CODE = Assigned To is required for this Task Code, please enter a valid assignee
 DEPARTMENT_DETAILS = Department Details
 AFTER_RESPONSIBLE = After Responsible
-
 VALIDATE_ASSIGNED_TO_AND_DUE_DATE = Validate Assigned To and Date Due at status
 DUE_DATE_REQUIRED_FOR_TASK_CODE = Please enter a valid Due Date, Date Due is required for the Task Code
 ASSIGNED_TO_REQUIRED_FOR_TASK_CODE = Please enter a valid Assignee, Assigned To is required for the Task Code

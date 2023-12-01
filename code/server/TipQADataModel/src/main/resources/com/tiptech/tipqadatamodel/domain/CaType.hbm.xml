@@ -1199,12 +1199,6 @@
     <property name="validateAssignedToDueDateWfl" type="string">
        <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WFL" default="'F'" not-null="true"/>
     </property>
-    <property name="validateAssignedToDueDateWca" type="string">
-       <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WCA" default="'F'" not-null="true"/>
-    </property>
-    <property name="validateAssignedToDueDateWfl" type="string">
-       <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WFL" default="'F'" not-null="true"/>
-    </property>
     <one-to-one name="caTypeExt" cascade="all" />
   </class>
 

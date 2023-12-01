@@ -386,9 +386,6 @@ public class NcTypeHist extends DomainBase {
     private String validateAssignedToDueDateWd;
 
     private String validateAssignedToDueDateWcl;
-
-    private String validateAssignedToDueDateWd;
-    private String validateAssignedToDueDateWcl;
     // one-to-one
     private NcTypeExtHist ncTypeExtHist;
 
@@ -3313,22 +3310,6 @@ public class NcTypeHist extends DomainBase {
 
     public void setEditReportableOnDispTab(String editReportableOnDispTab) {
         this.editReportableOnDispTab = editReportableOnDispTab;
-    }
-
-    public String getValidateAssignedToDueDateWd() {
-        return validateAssignedToDueDateWd;
-    }
-
-    public void setValidateAssignedToDueDateWd(String validateAssignedToDueDateWd) {
-        this.validateAssignedToDueDateWd = validateAssignedToDueDateWd;
-    }
-
-    public String getValidateAssignedToDueDateWcl() {
-        return validateAssignedToDueDateWcl;
-    }
-
-    public void setValidateAssignedToDueDateWcl(String validateAssignedToDueDateWcl) {
-        this.validateAssignedToDueDateWcl = validateAssignedToDueDateWcl;
     }
 
     public String getValidateAssignedToDueDateWd() {
