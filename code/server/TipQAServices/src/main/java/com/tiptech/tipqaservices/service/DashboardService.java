@@ -1006,405 +1006,429 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCCounts(session, combinedApprovalGroupsModuleMap.get("NC").stream().toList(), user.getBusinessUnit(), ncTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setNcApprCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("NC") != null && combinedApprovalGroupsModuleMap.get("NC").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCCounts(session, combinedApprovalGroupsModuleMap.get("NC").stream().toList(), user.getBusinessUnit(), ncTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setNcApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCAssignedCounts(session, combinedApprovalGroupsModuleMap.get("NC").stream().toList(), user.getBusinessUnit(), ncTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setNcAssignedCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNcTaskCounts(session, combinedApprovalGroupsModuleMap.get("NC").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setNcTaskCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCAssignedCounts(session, combinedApprovalGroupsModuleMap.get("NC").stream().toList(), user.getBusinessUnit(), ncTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setNcAssignedCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("CA") != null && combinedApprovalGroupsModuleMap.get("CA").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaCounts(session, combinedApprovalGroupsModuleMap.get("CA").stream().toList(), user.getBusinessUnit(), caTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setCaApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaAssignedCounts(session, combinedApprovalGroupsModuleMap.get("CA").stream().toList(), user.getBusinessUnit(), caTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setCaAssignedCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaTaskCounts(session, combinedApprovalGroupsModuleMap.get("CA").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setCaTaskCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
+                if(combinedApprovalGroupsModuleMap.get("CH") != null && combinedApprovalGroupsModuleMap.get("CH").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupChCounts(session, combinedApprovalGroupsModuleMap.get("CH").stream().toList(), user.getBusinessUnit(), chTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setChApprCount(userMap.get(log));
+                            }
+                        }
+                    }
 
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNcTaskCounts(session, combinedApprovalGroupsModuleMap.get("NC").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setNcTaskCount(userMap.get(log));
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupChAssignedCounts(session, combinedApprovalGroupsModuleMap.get("CH").stream().toList(), user.getBusinessUnit(), chTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setChAssignedCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaCounts(session, combinedApprovalGroupsModuleMap.get("CA").stream().toList(), user.getBusinessUnit(), caTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setCaApprCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("AM") != null && combinedApprovalGroupsModuleMap.get("AM").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupAmCounts(session, combinedApprovalGroupsModuleMap.get("AM").stream().toList(), user.getBusinessUnit(), amTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setAmCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaAssignedCounts(session, combinedApprovalGroupsModuleMap.get("CA").stream().toList(), user.getBusinessUnit(), caTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setCaAssignedCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("DM") != null && combinedApprovalGroupsModuleMap.get("DM").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDmCounts(session, combinedApprovalGroupsModuleMap.get("DM").stream().toList(), user.getBusinessUnit(), dmTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setDmApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDmAssignedCounts(session, combinedApprovalGroupsModuleMap.get("DM").stream().toList(), user.getBusinessUnit(), dmTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setDmAssignedCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDMTaskCounts(session, combinedApprovalGroupsModuleMap.get("DM").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            // ...
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setDmTaskCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaTaskCounts(session, combinedApprovalGroupsModuleMap.get("CA").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setCaTaskCount(userMap.get(log));
+                if(allowedApprovalGroupsList != null && allowedApprovalGroupsList.size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRiCriteriaCounts(session, logins, user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            String riApprovalGrp = riSetupDAO.getSiConfig(session, bu).getApprovalGroup();
+                            int cnt = 0;
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                cnt += userMap.get(log);
+                            }
+                            if( allowedApprovalGroupsList.contains(riApprovalGrp) ) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, riApprovalGrp, result);
+                                dto.setRiCriteriaCount(cnt);
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRiCommCritCounts(session, logins, user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            String riApprovalGrp = riSetupDAO.getSiConfig(session, bu).getApprovalGroup();
+                            int cnt = 0;
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                cnt += userMap.get(log);
+                            }
+                            if( allowedApprovalGroupsList.contains(riApprovalGrp) ) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, riApprovalGrp, result);
+                                dto.setRiCommCritCount(cnt);
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupIpCriteriaCounts(session, logins, user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            String ipApprovalGrp = inspectionDAO.getIpSetup(session, user.getBusinessUnit()).getApprovalGroup();
+                            int cnt = 0;
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                cnt += userMap.get(log);
+                            }
+                            if( allowedApprovalGroupsList.contains(ipApprovalGrp) ) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, ipApprovalGrp, result);
+                                dto.setIpCriteriaCount(cnt);
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupIpCommCritCounts(session, logins, user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            String ipApprovalGrp = inspectionDAO.getIpSetup(session, user.getBusinessUnit()).getApprovalGroup();
+                            int cnt = 0;
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                cnt += userMap.get(log);
+                            }
+                            if( allowedApprovalGroupsList.contains(ipApprovalGrp) ) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, ipApprovalGrp, result);
+                                dto.setIpCommCritCount(cnt);
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupChCounts(session, combinedApprovalGroupsModuleMap.get("CH").stream().toList(), user.getBusinessUnit(), chTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setChApprCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("APQ") != null && combinedApprovalGroupsModuleMap.get("APQ").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqCounts(session, combinedApprovalGroupsModuleMap.get("APQ").stream().toList(), user.getBusinessUnit(), apqTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setApqApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqAssignedCounts(session, combinedApprovalGroupsModuleMap.get("APQ").stream().toList(), user.getBusinessUnit(), apqTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setApqAssignedCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqTaskCounts(session, combinedApprovalGroupsModuleMap.get("APQ").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setApqTaskCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupChAssignedCounts(session, combinedApprovalGroupsModuleMap.get("CH").stream().toList(), user.getBusinessUnit(), chTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setChAssignedCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("CM") != null && combinedApprovalGroupsModuleMap.get("CM").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmCounts(session, combinedApprovalGroupsModuleMap.get("CM").stream().toList(), user.getBusinessUnit(), cmTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setCmApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmAssignedCounts(session, combinedApprovalGroupsModuleMap.get("CM").stream().toList(), user.getBusinessUnit(), cmTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setCmAssignedCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmTaskCounts(session, combinedApprovalGroupsModuleMap.get("CM").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setCmTaskCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupAmCounts(session, combinedApprovalGroupsModuleMap.get("AM").stream().toList(), user.getBusinessUnit(), amTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setAmCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("FME") != null && combinedApprovalGroupsModuleMap.get("FME").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit(), fmeTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setFmeApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeAssignedCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit(), fmeTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setFmeAssignedCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setFmeTaskCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit(), rskTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setFmeApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setFmeTaskCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDmCounts(session, combinedApprovalGroupsModuleMap.get("DM").stream().toList(), user.getBusinessUnit(), dmTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setDmApprCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("RSK") != null && combinedApprovalGroupsModuleMap.get("RSK").size() > 0) {
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskCounts(session, combinedApprovalGroupsModuleMap.get("RSK").stream().toList(), user.getBusinessUnit(), rskTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setRskApprCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskAssignedCounts(session, combinedApprovalGroupsModuleMap.get("RSK").stream().toList(), user.getBusinessUnit(), rskTypesToView);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setRskAssignedCount(userMap.get(log));
+                            }
+                        }
+                    }
+
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskTaskCounts(session, combinedApprovalGroupsModuleMap.get("RSK").stream().toList(), user.getBusinessUnit());
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setRskTaskCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDmAssignedCounts(session, combinedApprovalGroupsModuleMap.get("DM").stream().toList(), user.getBusinessUnit(), dmTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setDmAssignedCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("SFE") != null && combinedApprovalGroupsModuleMap.get("SFE").size() > 0) {
+                    List<String> buList = businessUnitService.getBusinessUnitList(session, user.getBusinessUnit()); // MBU's Operation Code can be added to CBU's Work Order Operation Steps
+                    mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeWitnessCounts(session, combinedApprovalGroupsModuleMap.get("SFE").stream().toList(), user.getBusinessUnit(), buList);
+                    if (!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String log : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                                dto.setSfeWitnessCount(userMap.get(log));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDMTaskCounts(session, combinedApprovalGroupsModuleMap.get("DM").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        // ...
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setDmTaskCount(userMap.get(log));
+                if(combinedApprovalGroupsModuleMap.get("SFE_ACTION") != null && combinedApprovalGroupsModuleMap.get("SFE_ACTION").size() > 0) {
+                    mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, combinedApprovalGroupsModuleMap.get("SFE_ACTION").stream().toList(),true);
+                    if(!mapMap.isEmpty()) {
+                        for (String bu : mapMap.keySet()) {
+                            userMap = mapMap.get(bu);
+                            for (String assignTo : userMap.keySet()) {
+                                DashboardApprGrpCountDTO dashboardApprGrpCountDTO = getDashboardApprGrpCountDTOForActionItem(bu, assignTo, result);
+                                dashboardApprGrpCountDTO.setSfeActionItemCount(userMap.get(assignTo));
+                            }
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRiCriteriaCounts(session, logins, user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        String riApprovalGrp = riSetupDAO.getSiConfig(session, bu).getApprovalGroup();
-                        int cnt = 0;
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            cnt += userMap.get(log);
-                        }
-                        if( allowedApprovalGroupsList.contains(riApprovalGrp) ) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, riApprovalGrp, result);
-                            dto.setRiCriteriaCount(cnt);
-                        }
+                if(combinedApprovalGroupsModuleMap.get("CALL_BOARD") != null && combinedApprovalGroupsModuleMap.get("CALL_BOARD").size() > 0) {
+                    Map<String, DashboardCallBoardCountDTO> callBoardCountMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCallBoardCount(session,
+                            combinedApprovalGroupsModuleMap.get("CALL_BOARD").stream().toList(), user.getBusinessUnit());
+
+                    List<DashboardCallBoardCountDTO> callBoardCountList = new ArrayList<>();
+                    if (!callBoardCountMap.isEmpty()) {
+                        callBoardCountList = new ArrayList<>(callBoardCountMap.values());;
                     }
+                    callBoardCountList.addAll(approvalGroupsForCallBoard.stream()
+                            .filter(group -> callBoardCountMap.isEmpty() || !callBoardCountMap.containsKey(group))
+                            .map(group -> new DashboardCallBoardCountDTO(group, user.getBusinessUnit(), 0))
+                            .collect(Collectors.toList()));
+                    response.setDashboardCallBoardCountList(callBoardCountList);
                 }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRiCommCritCounts(session, logins, user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        String riApprovalGrp = riSetupDAO.getSiConfig(session, bu).getApprovalGroup();
-                        int cnt = 0;
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            cnt += userMap.get(log);
-                        }
-                        if( allowedApprovalGroupsList.contains(riApprovalGrp) ) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, riApprovalGrp, result);
-                            dto.setRiCommCritCount(cnt);
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupIpCriteriaCounts(session, logins, user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        String ipApprovalGrp = inspectionDAO.getIpSetup(session, user.getBusinessUnit()).getApprovalGroup();
-                        int cnt = 0;
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            cnt += userMap.get(log);
-                        }
-                        if( allowedApprovalGroupsList.contains(ipApprovalGrp) ) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, ipApprovalGrp, result);
-                            dto.setIpCriteriaCount(cnt);
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupIpCommCritCounts(session, logins, user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        String ipApprovalGrp = inspectionDAO.getIpSetup(session, user.getBusinessUnit()).getApprovalGroup();
-                        int cnt = 0;
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            cnt += userMap.get(log);
-                        }
-                        if( allowedApprovalGroupsList.contains(ipApprovalGrp) ) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, ipApprovalGrp, result);
-                            dto.setIpCommCritCount(cnt);
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqCounts(session, combinedApprovalGroupsModuleMap.get("APQ").stream().toList(), user.getBusinessUnit(), apqTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setApqApprCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqAssignedCounts(session, combinedApprovalGroupsModuleMap.get("APQ").stream().toList(), user.getBusinessUnit(), apqTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setApqAssignedCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqTaskCounts(session, combinedApprovalGroupsModuleMap.get("APQ").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setApqTaskCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmCounts(session, combinedApprovalGroupsModuleMap.get("CM").stream().toList(), user.getBusinessUnit(), cmTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setCmApprCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmAssignedCounts(session, combinedApprovalGroupsModuleMap.get("CM").stream().toList(), user.getBusinessUnit(), cmTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setCmAssignedCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCmTaskCounts(session, combinedApprovalGroupsModuleMap.get("CM").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setCmTaskCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit(), fmeTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setFmeApprCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeAssignedCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit(), fmeTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setFmeAssignedCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setFmeTaskCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit(), rskTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setFmeApprCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, combinedApprovalGroupsModuleMap.get("FME").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setFmeTaskCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskCounts(session, combinedApprovalGroupsModuleMap.get("RSK").stream().toList(), user.getBusinessUnit(), rskTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setRskApprCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskAssignedCounts(session, combinedApprovalGroupsModuleMap.get("RSK").stream().toList(), user.getBusinessUnit(), rskTypesToView);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setRskAssignedCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskTaskCounts(session, combinedApprovalGroupsModuleMap.get("RSK").stream().toList(), user.getBusinessUnit());
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setRskTaskCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                List<String> buList = businessUnitService.getBusinessUnitList(session, user.getBusinessUnit()); // MBU's Operation Code can be added to CBU's Work Order Operation Steps
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeWitnessCounts(session, combinedApprovalGroupsModuleMap.get("SFE").stream().toList(), user.getBusinessUnit(), buList);
-                if (!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String log : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setSfeWitnessCount(userMap.get(log));
-                        }
-                    }
-                }
-
-                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, combinedApprovalGroupsModuleMap.get("SFE_ACTION").stream().toList(),true);
-                if(!mapMap.isEmpty()) {
-                    for (String bu : mapMap.keySet()) {
-                        userMap = mapMap.get(bu);
-                        for (String assignTo : userMap.keySet()) {
-                            DashboardApprGrpCountDTO dashboardApprGrpCountDTO = getDashboardApprGrpCountDTOForActionItem(bu, assignTo, result);
-                            dashboardApprGrpCountDTO.setSfeActionItemCount(userMap.get(assignTo));
-                        }
-                    }
-                }
-
-                Map<String, DashboardCallBoardCountDTO> callBoardCountMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCallBoardCount(session,
-                        combinedApprovalGroupsModuleMap.get("CALL_BOARD").stream().toList(), user.getBusinessUnit());
-
-                List<DashboardCallBoardCountDTO> callBoardCountList = new ArrayList<>();
-                if (!callBoardCountMap.isEmpty()) {
-                    callBoardCountList = new ArrayList<>(callBoardCountMap.values());;
-                }
-                callBoardCountList.addAll(approvalGroupsForCallBoard.stream()
-                        .filter(group -> callBoardCountMap.isEmpty() || !callBoardCountMap.containsKey(group))
-                        .map(group -> new DashboardCallBoardCountDTO(group, user.getBusinessUnit(), 0))
-                        .collect(Collectors.toList()));
-                response.setDashboardCallBoardCountList(callBoardCountList);
             }
         }
 
