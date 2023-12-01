@@ -7,13 +7,13 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
 @Injectable({
     providedIn: 'root',
 })
-export class AuditTrailService {
+export class WhyPopUpAuditService {
     constructor(public angularDataService: AngularDataService) {
 
     }
 
     get5WhyPopupDataforAudit(params: Get5WhyPopupRequestDTO) {
-        return this.angularDataService.get5WhyPopupDataforAudit(params).pipe(map(response => response.body));
+        return this.angularDataService.get5WhyPopupData(params).pipe(map(response => response.body));
     }
 
     getAuditTrailGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
