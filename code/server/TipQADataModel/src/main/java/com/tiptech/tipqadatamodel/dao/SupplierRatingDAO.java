@@ -311,6 +311,8 @@ public class SupplierRatingDAO {
             sql.append("  ) ");
         }
 
+        sql.append(" ORDER BY V.V_NUMBER \n");
+
         logger.log(Level.DEBUG, sql.toString());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

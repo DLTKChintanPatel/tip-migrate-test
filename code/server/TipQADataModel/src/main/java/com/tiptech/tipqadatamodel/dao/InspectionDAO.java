@@ -3171,8 +3171,10 @@ public class InspectionDAO extends BaseDAO {
             }
         }
 
-        logger.debug("queryIpList: " + sql.toString());
+        sql.append(" ORDER BY IP_RECORD.IP_RECORD_PK \n");
 
+        logger.debug("queryIpList: " + sql.toString());
+        
         NativeQuery query = session.createNativeQuery(sql.toString());
         if(limit > 0L) {
             query.setMaxResults(limit);

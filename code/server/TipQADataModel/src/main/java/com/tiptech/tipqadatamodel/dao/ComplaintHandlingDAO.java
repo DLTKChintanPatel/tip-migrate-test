@@ -1268,6 +1268,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         logger.debug(sql.toString());
 
+        sql.append(" ORDER BY CH_IDENTIFICATION.CH_IDENTIFICATION_PK \n");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         if(limit > 0L) {
             query.setMaxResults(limit);

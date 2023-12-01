@@ -1684,6 +1684,8 @@ public class ReceivingDAO extends BaseDAO {
             }
         }
 
+        sql.append(" ORDER BY RI_RECORD.RI_RECORD_PK \n");
+
         logger.debug("queryRiList: " + sql.toString());
 
         Session session = sessionFactory.getCurrentSession();

@@ -175,8 +175,10 @@ public class GtProcessDAO extends BaseDAO {
             sql.append("\n");
         }
 
+        sql.append(" ORDER BY GT_MASTER.GT_MASTER_PK \n");
+
         logger.debug("queryGtProcessList: " + sql.toString());
-        
+
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("busUnit", buList.get(0));

@@ -102,6 +102,8 @@ public class TmPersonnelDAO extends BaseDAO {
         }
         
         sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnit) ");
+        sql.append(" ORDER BY TM_PERSONNEL.PISN \n");
+
         String qStr = sql.toString();
         logger.debug(qStr);
         
