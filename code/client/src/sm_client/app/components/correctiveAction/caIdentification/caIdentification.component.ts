@@ -1177,7 +1177,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
 					this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
 					this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
-					let coRecordParams: CaCreateOrUpdateRequestDTO = lodash.clone(this.caRecord);
+					let coRecordParams: CaCreateOrUpdateRequestDTO = {};
 					coRecordParams.correct = lodash.clone(this.caRecord);
 
 					var siteCodeList = lodash.clone(this.caRecord.siteCodeList);
@@ -1607,6 +1607,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             });
         };
 
+		let self = this;
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
@@ -1640,7 +1641,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                             this.caLinkedDocumentModified = true;
 							this.caLinkedDocToBeSaved = true;
                             this.caLinkedDocumentModifiedRow = e.row.data;
-                            this.dataModified();
+                            self.dataModified();
                         };
                     }
                 }
@@ -3428,31 +3429,31 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	correctiveActionFindFormclickOK(rows: CorrectiveActionFindFormEvent): void {
 		if (rows) {
-            this.updateModLinkNumForFindForm(rows[0].canumber);
+            this.updateModLinkNumForFindForm(rows[0].canumber, rows[0].casn);
         }
 	}
 
 	nonconformanceFindFormGridClickOK(row: NonconformanceFindFormEvent): void {
         if (row) {
-            this.updateModLinkNumForFindForm(row[0].ncnumber);
+            this.updateModLinkNumForFindForm(row[0].ncnumber, row[0].ncsn);
         }
     }
 
 	complaintFindFormGridClickOK(row): void {
         if (row) {
-            this.updateModLinkNumForFindForm(row[0].chnumber);
+            this.updateModLinkNumForFindForm(row[0].chnumber, row[0].chsn);
         }
     }
 
 	auditFindFormGridClickOK(rows): void {
 		if (rows && rows.length > 0) {
-			this.updateModLinkNumForFindForm(rows[0].amsn.toString());
+			this.updateModLinkNumForFindForm(rows[0].amsn.toString(), rows[0].amsn.toString());
 		}
 	}
 
 	changeManagementFindFormGridClickOK(row): void {
 		if (row) {
-			this.updateModLinkNumForFindForm(row[0].cmnumber);
+			this.updateModLinkNumForFindForm(row[0].cmnumber, row[0].cmsn);
 		}
 	}
 
@@ -3472,7 +3473,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		return ((isNullOrUndefined(value1) && isNullOrUndefined(value2)) || ((!isNullOrUndefined(value1) && !isNullOrUndefined(value2)) && lodash.isEqual(dateToFrmtDateDetailed(value1), dateToFrmtDateDetailed(value2))));
 	}
 
-	updateModLinkNumForFindForm(modLinkNum): void {
+	updateModLinkNumForFindForm(modLinkNum, modLinkSn): void {
 		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
 		dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
 			if (!this.caLinkedDocumentModifiedRow) {
@@ -3485,7 +3486,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			}
 			data.modLinkNum = modLinkNum;
 			if (data.modLinkFrom == "AM" || data.modLinkFrom == "FME" || data.modLinkFrom == "RSK" || data.modLinkFrom == "CM") {
-				data.modLinkSn = modLinkNum;
+				data.modLinkSn = modLinkSn;
 			}
 		});
 		this.dataModified();
