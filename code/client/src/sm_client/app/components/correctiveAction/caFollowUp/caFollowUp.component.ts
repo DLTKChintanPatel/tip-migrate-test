@@ -1791,7 +1791,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     updateDmWhereUsedList(): void {
         let followupAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "followupText");
-        followupAttachment.settings.prevAttachGrp = this.prevFollowUpAttachGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
+        if (followupAttachment) {
+            followupAttachment.settings.prevAttachGrp = this.prevFollowUpAttachGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
+        }
     }
 }

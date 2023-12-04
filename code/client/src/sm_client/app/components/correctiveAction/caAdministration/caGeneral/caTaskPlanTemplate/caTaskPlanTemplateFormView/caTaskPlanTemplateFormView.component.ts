@@ -762,10 +762,10 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.caCodeAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                moduleType:    this.caCodeAttachment.settings.moduleType,
-                businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.caCodeAttachment.settings.moduleType,
+                    businessUnit:  this.caCodeAttachment.settings.businessUnit,
                 });
             }
         };

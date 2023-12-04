@@ -887,11 +887,11 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.instructionAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                moduleType:    this.instructionAttachment.settings.moduleType,
-                businessUnit:  this.instructionAttachment.settings.businessUnit,
-                });
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.instructionAttachment.settings.moduleType,
+                    businessUnit:  this.instructionAttachment.settings.businessUnit,
+                    });
             }
         };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);

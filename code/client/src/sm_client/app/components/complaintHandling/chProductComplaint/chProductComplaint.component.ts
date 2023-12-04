@@ -4185,29 +4185,35 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 	}
 
     updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentsText");
+        if (commentAttachment) {
+            dmAttachmentBarComponents.push(commentAttachment);
+        }
         let problemAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eventProblemDescription");
-        let dmAttachments = [commentAttachment, problemAttachment];
-        dmAttachments.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        if (problemAttachment) {
+            dmAttachmentBarComponents.push(problemAttachment);
+        }
+        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.chData.chProductComplaint) {
             let prevLine = this.chDataCopy.chProductComplaint?.find(row => row.complaint.chComplaintPk == savedLine.complaint.chComplaintPk);
-            if (!prevLine || savedLine.product.attachmentGrp != prevLine.product.attachmentGrp) {
+            if (commentAttachment && (!prevLine || savedLine.product.attachmentGrp != prevLine.product.attachmentGrp)) {
                 commentAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0,
-                attachmentGrp: savedLine.product.attachmentGrp ?? 0,
-                moduleType:    commentAttachment.settings.moduleType,
-                businessUnit:  commentAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0,
+                    attachmentGrp: savedLine.product.attachmentGrp ?? 0,
+                    moduleType:    commentAttachment.settings.moduleType,
+                    businessUnit:  commentAttachment.settings.businessUnit,
                 });
             }
-            if (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp) {
+            if (problemAttachment && (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp)) {
                 problemAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0,
-                attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
-                moduleType:    problemAttachment.settings.moduleType,
-                businessUnit:  problemAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0,
+                    attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
+                    moduleType:    problemAttachment.settings.moduleType,
+                    businessUnit:  problemAttachment.settings.businessUnit,
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachments);
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

@@ -777,10 +777,10 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                moduleType:    this.ncTaskCodeAttachment.settings.moduleType,
-                businessUnit:  this.ncTaskCodeAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.ncTaskCodeAttachment.settings.moduleType,
+                    businessUnit:  this.ncTaskCodeAttachment.settings.businessUnit,
                 });
             }
         };

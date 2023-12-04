@@ -1586,10 +1586,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList = [];
             for (let attachmentGrp of attachmentGrpList) {
                 this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                  attachmentGrp:  attachmentGrp ?? 0,
-                  prevAttachGrp:  0,
-                  moduleType:     this.inventoryMasterAttachmentComponent.settings.moduleType,
-                  businessUnit:   this.inventoryMasterAttachmentComponent.settings.businessUnit,
+                    attachmentGrp: attachmentGrp ?? 0,
+                    prevAttachGrp: 0,
+                    moduleType:    this.inventoryMasterAttachmentComponent.settings.moduleType,
+                    businessUnit:  this.inventoryMasterAttachmentComponent.settings.businessUnit,
                 });
             }
             TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMasterAttachmentComponent]);

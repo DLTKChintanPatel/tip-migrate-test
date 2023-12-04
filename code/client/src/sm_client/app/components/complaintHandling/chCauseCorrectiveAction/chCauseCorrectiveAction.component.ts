@@ -1580,38 +1580,47 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 	}
 
     updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         let causeAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "causeDescription");
+        if (causeAttachment) {
+            dmAttachmentBarComponents.push(causeAttachment);
+        }
         let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
+        if (correctiveAttachment) {
+            dmAttachmentBarComponents.push(correctiveAttachment);
+        }
         let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
-        let dmAttachments = [causeAttachment, correctiveAttachment, preventiveAttachment];
-        dmAttachments.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        if (preventiveAttachment) {
+            dmAttachmentBarComponents.push(preventiveAttachment);
+        }
+        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.chData.causeCorrectiveActions) {
             let prevLine = this.chDataCopy.causeCorrectiveActions?.find(row => row.chCcaPk == savedLine.chCcaPk);
-            if (!prevLine || savedLine.attachGrpCause != prevLine.attachGrpCause) {
+            if (causeAttachment && (!prevLine || savedLine.attachGrpCause != prevLine.attachGrpCause)) {
                 causeAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
-                attachmentGrp: savedLine.attachGrpCause ?? 0,
-                moduleType:    causeAttachment.settings.moduleType,
-                businessUnit:  causeAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
+                    attachmentGrp: savedLine.attachGrpCause ?? 0,
+                    moduleType:    causeAttachment.settings.moduleType,
+                    businessUnit:  causeAttachment.settings.businessUnit,
                 });
             }
-            if (!prevLine || savedLine.attachGrpCorr != prevLine.attachGrpCorr) {
+            if (correctiveAttachment && (!prevLine || savedLine.attachGrpCorr != prevLine.attachGrpCorr)) {
                 correctiveAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.attachGrpCorr : 0,
-                attachmentGrp: savedLine.attachGrpCorr ?? 0,
-                moduleType:    correctiveAttachment.settings.moduleType,
-                businessUnit:  correctiveAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCorr : 0,
+                    attachmentGrp: savedLine.attachGrpCorr ?? 0,
+                    moduleType:    correctiveAttachment.settings.moduleType,
+                    businessUnit:  correctiveAttachment.settings.businessUnit,
                 });
             }
-            if (!prevLine || savedLine.attachGrpPrev != prevLine.attachGrpPrev) {
+            if (preventiveAttachment && (!prevLine || savedLine.attachGrpPrev != prevLine.attachGrpPrev)) {
                 preventiveAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.attachGrpPrev : 0,
-                attachmentGrp: savedLine.attachGrpPrev ?? 0,
-                moduleType:    preventiveAttachment.settings.moduleType,
-                businessUnit:  preventiveAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpPrev : 0,
+                    attachmentGrp: savedLine.attachGrpPrev ?? 0,
+                    moduleType:    preventiveAttachment.settings.moduleType,
+                    businessUnit:  preventiveAttachment.settings.businessUnit,
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachments);
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

@@ -1333,18 +1333,20 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     updateDmWhereUsedList(): void {
         let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
-        commentAttachment.settings.dmWhereUsedDTOList = [];
-        for (let savedLine of this.chData.chClosures) {
-            let prevLine = this.chDataCopy.chClosures?.find(row => row.chClosurePk == savedLine.chClosurePk);
-            if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
-                commentAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                attachmentGrp: savedLine.attachmentGrp ?? 0,
-                moduleType:    commentAttachment.settings.moduleType,
-                businessUnit:  commentAttachment.settings.businessUnit,
-                });
-            }
-        };
-        TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
+        if (commentAttachment) {
+            commentAttachment.settings.dmWhereUsedDTOList = [];
+            for (let savedLine of this.chData.chClosures) {
+                let prevLine = this.chDataCopy.chClosures?.find(row => row.chClosurePk == savedLine.chClosurePk);
+                if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+                    commentAttachment.settings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                        attachmentGrp: savedLine.attachmentGrp ?? 0,
+                        moduleType:    commentAttachment.settings.moduleType,
+                        businessUnit:  commentAttachment.settings.businessUnit,
+                    });
+                }
+            };
+            TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
+        }
     }
 }

@@ -864,8 +864,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
     updateDmWhereUsedList(): void {
         this.updatecommentsAttachComponent.settings.prevAttachGrp = this.previousMemoAttachement;
         this.updatecommentsAttachComponent.settings.attachmentGrp = this.parentObject.attachGrpAppr;
-        this.updatecommentsAttachComponent.settings.planNumber = this.planNumber.toString();
-        this.updatecommentsAttachComponent.settings.planRevision = this.planRevision.toString();
+        this.updatecommentsAttachComponent.settings.planNumber = this.planNumber?.toString();
+        this.updatecommentsAttachComponent.settings.planRevision = this.planRevision?.toString();
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updatecommentsAttachComponent]);
     }
 }

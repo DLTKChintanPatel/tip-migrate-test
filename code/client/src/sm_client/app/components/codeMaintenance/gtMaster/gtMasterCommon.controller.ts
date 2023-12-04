@@ -1260,15 +1260,17 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         if (this.domain.commentAttachment) {
             this.domain.commentAttachment.settings.prevAttachGrp = this.domain.commentAttachment.settings.attachmentGrp;
             this.domain.commentAttachment.settings.attachmentGrp = this.domain.gtMaster.attachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
+            dmAttachmentBarComponents.push(this.domain.commentAttachment);
         }
         if (this.domain.toolLimitationAttachment) {
             this.domain.toolLimitationAttachment.settings.prevAttachGrp = this.domain.toolLimitationAttachment.settings.attachmentGrp;
             this.domain.toolLimitationAttachment.settings.attachmentGrp = this.domain.gtMaster.toolLimitationAttachGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.toolLimitationAttachment]);
+            dmAttachmentBarComponents.push(this.domain.toolLimitationAttachment);
         }
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

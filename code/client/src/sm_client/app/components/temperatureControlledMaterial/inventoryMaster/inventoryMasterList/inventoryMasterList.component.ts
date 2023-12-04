@@ -645,10 +645,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 let prevRow = this.domain.inventoryMasterListGridData.find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
                     this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
-                      attachmentGrp:  savedRow.attachmentGrp ?? 0,
-                      prevAttachGrp:  prevRow.attachmentGrp ?? 0,
-                      moduleType:     this.inventoryMassUpdateAttachementComponent.settings.moduleType,
-                      businessUnit:   this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
+                        attachmentGrp: savedRow.attachmentGrp ?? 0,
+                        prevAttachGrp: prevRow.attachmentGrp ?? 0,
+                        moduleType:    this.inventoryMassUpdateAttachementComponent.settings.moduleType,
+                        businessUnit:  this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
                     });
                 }
             }

@@ -3130,14 +3130,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     updateDmWhereUsedListForAmRecord(): void {
         let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "auditorsRemarks");
-        this.auditorsRemarksAttachSettings.prevAttachGrp = this.domain.amRecord.attachmentGrp;
-        this.domain.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+        if (dmAttachmentBarComponent) {
+            this.auditorsRemarksAttachSettings.prevAttachGrp = this.domain.amRecord.attachmentGrp;
+            this.domain.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+        }
     }
 
     updateDmWhereUsedListForCriteria(prevResultAttachmentGrp: number): void {
         let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "resultText");
-        this.resultAttachSettings.prevAttachGrp = prevResultAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+        if (dmAttachmentBarComponent) {
+            this.resultAttachSettings.prevAttachGrp = prevResultAttachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+        }
     }
 }

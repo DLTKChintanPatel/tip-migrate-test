@@ -12854,8 +12854,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     updateDmWhereUsedListFromOperationNotesTab(): void {
         this.operationNoteAttachmentComponent.settings.prevAttachGrp = this.operationNoteAttachmentComponent.settings.attachmentGrp;
         this.operationNoteAttachmentComponent.settings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
-        this.operationNoteAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber.toString();
-        this.operationNoteAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision.toString();
+        this.operationNoteAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
+        this.operationNoteAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
         this.operationNoteAttachmentComponent.settings.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.operationNoteAttachmentComponent]);
     }
@@ -12875,8 +12875,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     updateDmWhereUsedListFromGroupNotesModal(row: OperationStepBatchDTO): void {
         this.groupNoteAttachmentComponent.settings.prevAttachGrp = this.groupNoteAttachmentComponent.settings.attachmentGrp;
         this.groupNoteAttachmentComponent.settings.attachmentGrp = row.groupNoteAttachGrp;
-        this.groupNoteAttachmentComponent.settings.planNumber = row.planNumber.toString();
-        this.groupNoteAttachmentComponent.settings.planRevision = row.planRevision.toString();
+        this.groupNoteAttachmentComponent.settings.planNumber = row.planNumber?.toString();
+        this.groupNoteAttachmentComponent.settings.planRevision = row.planRevision?.toString();
         this.groupNoteAttachmentComponent.settings.operationCode = row.operationCode;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.groupNoteAttachmentComponent]);
     }

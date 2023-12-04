@@ -2013,10 +2013,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
                     clsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                    attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    moduleType:    clsAttachment.settings.moduleType,
-                    businessUnit:  clsAttachment.settings.businessUnit,
+                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                        attachmentGrp: savedLine.attachmentGrp ?? 0,
+                        moduleType:    clsAttachment.settings.moduleType,
+                        businessUnit:  clsAttachment.settings.businessUnit,
                     });
                 }
             };

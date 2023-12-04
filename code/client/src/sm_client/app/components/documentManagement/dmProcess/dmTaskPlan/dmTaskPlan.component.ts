@@ -1181,18 +1181,18 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                moduleType:    this.taskInsAttachment.settings.moduleType,
-                businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.taskInsAttachment.settings.moduleType,
+                    businessUnit:  this.taskInsAttachment.settings.businessUnit,
                 });
             }
             if (!prevRow || savedRow.attachGrpTaskResult != prevRow.attachGrpTaskResult) {
                 this.resultsAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevRow ? prevRow.attachGrpTaskResult : 0,
-                attachmentGrp: savedRow.attachGrpTaskResult ?? 0,
-                moduleType:    this.resultsAttachment.settings.moduleType,
-                businessUnit:  this.resultsAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskResult : 0,
+                    attachmentGrp: savedRow.attachGrpTaskResult ?? 0,
+                    moduleType:    this.resultsAttachment.settings.moduleType,
+                    businessUnit:  this.resultsAttachment.settings.businessUnit,
                 });
             }
         };

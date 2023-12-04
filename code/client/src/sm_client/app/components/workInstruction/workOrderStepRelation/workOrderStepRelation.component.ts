@@ -2536,8 +2536,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     updateDmWhereUsedList(): void {
         this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
         this.stepOrderAttachComponent.settings.attachmentGrp = this.selectedStep?.stepOrderAttachmentGrp;
-        this.stepOrderAttachComponent.settings.planNumber = this.selectedStep?.planNumber.toString();
-        this.stepOrderAttachComponent.settings.planRevision = this.selectedStep?.planRevision.toString();
+        this.stepOrderAttachComponent.settings.planNumber = this.selectedStep?.planNumber?.toString();
+        this.stepOrderAttachComponent.settings.planRevision = this.selectedStep?.planRevision?.toString();
         this.stepOrderAttachComponent.settings.operationCode = this.selectedStep?.operationCode;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
     }

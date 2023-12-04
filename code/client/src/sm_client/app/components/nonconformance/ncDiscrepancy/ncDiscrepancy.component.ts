@@ -5658,32 +5658,39 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	}
 
     updateDmWhereUsedListForNcDiscrepancy(): void {
+        let dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
 		this.causeAttachment.settings.prevAttachGrp = 0;
 		this.caAttachment.settings.prevAttachGrp = 0;
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
+        if (discrepancyAttachment) {
+            dmAttachmentBarComponents.push(discrepancyAttachment);
+        }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
+        if (investigationAttachment) {
+            dmAttachmentBarComponents.push(investigationAttachment);
+        }
         discrepancyAttachment.settings.dmWhereUsedDTOList = [];
         investigationAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedLine of this.ncData.nclines) {
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
-            if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+            if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                attachmentGrp: savedLine.attachmentGrp ?? 0,
-                moduleType:    discrepancyAttachment.settings.moduleType,
-                businessUnit:  discrepancyAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                    attachmentGrp: savedLine.attachmentGrp ?? 0,
+                    moduleType:    discrepancyAttachment.settings.moduleType,
+                    businessUnit:  discrepancyAttachment.settings.businessUnit,
                 });
             }
-            if (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation) {
+            if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
-                attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                moduleType:    investigationAttachment.settings.moduleType,
-                businessUnit:  investigationAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
+                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
+                    moduleType:    investigationAttachment.settings.moduleType,
+                    businessUnit:  investigationAttachment.settings.businessUnit,
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.causeAttachment, this.caAttachment, discrepancyAttachment, investigationAttachment]);
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 
     updateDmWhereUsedListForTaskPlans(ncTaskPlanGridData: NcTaskPlanDTO[]): void {

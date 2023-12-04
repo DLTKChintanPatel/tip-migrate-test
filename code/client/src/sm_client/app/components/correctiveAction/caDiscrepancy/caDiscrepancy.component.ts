@@ -2721,49 +2721,61 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
     updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.closureAttachment];
 		this.closureAttachment.settings.prevAttachGrp = 0;
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
+        if (discrepancyAttachment) {
+            dmAttachmentBarComponents.push(discrepancyAttachment);
+        }
         let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eraText");
+        if (eraAttachment) {
+            dmAttachmentBarComponents.push(eraAttachment);
+        }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
+        if (containmentAttachment) {
+            dmAttachmentBarComponents.push(containmentAttachment);
+        }
         let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentText");
-        let dmAttachments = [this.closureAttachment, discrepancyAttachment, eraAttachment, riskAssessmentAttachment, containmentAttachment];
-        dmAttachments.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        if (riskAssessmentAttachment) {
+            dmAttachmentBarComponents.push(riskAssessmentAttachment);
+        }
+        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineD) {
             let prevLine = this.caDataCopy.calineD?.find(row => row.calineDPk == savedLine.calineDPk);
-            if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+            if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                attachmentGrp: savedLine.attachmentGrp ?? 0,
-                moduleType:    discrepancyAttachment.settings.moduleType,
-                businessUnit:  discrepancyAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+					attachmentGrp: savedLine.attachmentGrp ?? 0,
+					moduleType:    discrepancyAttachment.settings.moduleType,
+					businessUnit:  discrepancyAttachment.settings.businessUnit,
                 });
             }
-            if (!prevLine || savedLine.eraAttachmentGrp != prevLine.eraAttachmentGrp) {
+            if (eraAttachment && (!prevLine || savedLine.eraAttachmentGrp != prevLine.eraAttachmentGrp)) {
                 eraAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0,
-                attachmentGrp: savedLine.eraAttachmentGrp ?? 0,
-                moduleType:    eraAttachment.settings.moduleType,
-                businessUnit:  eraAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0,
+					attachmentGrp: savedLine.eraAttachmentGrp ?? 0,
+					moduleType:    eraAttachment.settings.moduleType,
+					businessUnit:  eraAttachment.settings.businessUnit,
                 });
             }
-            if (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp) {
+            if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
                 containmentAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
-                attachmentGrp: savedLine.containAttachmentGrp ?? 0,
-                moduleType:    containmentAttachment.settings.moduleType,
-                businessUnit:  containmentAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
+					attachmentGrp: savedLine.containAttachmentGrp ?? 0,
+					moduleType:    containmentAttachment.settings.moduleType,
+					businessUnit:  containmentAttachment.settings.businessUnit,
                 });
             }
-            if (!prevLine || savedLine.riskAttachmentGrp != prevLine.riskAttachmentGrp) {
+            if (riskAssessmentAttachment && (!prevLine || savedLine.riskAttachmentGrp != prevLine.riskAttachmentGrp)) {
                 riskAssessmentAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0,
-                attachmentGrp: savedLine.riskAttachmentGrp ?? 0,
-                moduleType:    riskAssessmentAttachment.settings.moduleType,
-                businessUnit:  riskAssessmentAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0,
+					attachmentGrp: savedLine.riskAttachmentGrp ?? 0,
+					moduleType:    riskAssessmentAttachment.settings.moduleType,
+					businessUnit:  riskAssessmentAttachment.settings.businessUnit,
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachments);
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 
 	cleanup(eventType, event) {

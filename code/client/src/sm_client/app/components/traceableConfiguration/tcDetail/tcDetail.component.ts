@@ -6560,8 +6560,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     updateDmWhereUsedListForLowerLevel(): void {
         let lowerLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "lowerLevelComments");
-        lowerLevelAttachment.settings.dmWhereUsedDTOList = [];
         if (lowerLevelAttachment) {
+            lowerLevelAttachment.settings.dmWhereUsedDTOList = [];
             for (let savedLowerLevel of this.domain.tcLowerLevelList) {
                 let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
                 if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
@@ -6573,8 +6573,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     });
                 }
             }
+            TipAttachmentBarComponent.updateDmWhereUsedList([lowerLevelAttachment]);
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([lowerLevelAttachment]);
     }
 }
 

@@ -1244,18 +1244,18 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                moduleType:    this.taskInsAttachment.settings.moduleType,
-                businessUnit:  this.taskInsAttachment.settings.businessUnit,
+					prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+					moduleType:    this.taskInsAttachment.settings.moduleType,
+					businessUnit:  this.taskInsAttachment.settings.businessUnit,
                 });
             }
             if (!prevRow || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
                 this.followUpAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0,
-                attachmentGrp: savedRow.attachGrpFollowup ?? 0,
-                moduleType:    this.followUpAttachment.settings.moduleType,
-                businessUnit:  this.followUpAttachment.settings.businessUnit,
+					prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0,
+					attachmentGrp: savedRow.attachGrpFollowup ?? 0,
+					moduleType:    this.followUpAttachment.settings.moduleType,
+					businessUnit:  this.followUpAttachment.settings.businessUnit,
                 });
             }
         };
