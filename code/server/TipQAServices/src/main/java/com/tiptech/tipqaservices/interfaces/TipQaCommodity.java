@@ -7,8 +7,8 @@
 package com.tiptech.tipqaservices.interfaces;
 
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import javax.jws.WebMethod;
-import javax.jws.WebService;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebService;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.Produces;
 

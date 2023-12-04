@@ -20,7 +20,7 @@ import com.tiptech.tipqaservices.interfaces.TipQaCommodity;
 //import static java.util.Objects.isNull;
 //import jakarta.annotation.PostConstruct;
 //import jakarta.annotation.PreDestroy;
-import javax.jws.WebService;
+import jakarta.jws.WebService;
 import jakarta.servlet.ServletContext;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.Produces;
