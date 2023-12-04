@@ -310,6 +310,10 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
         this.alwUnapproveInsp = alwUnapproveInsp;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
+
 }
 
 

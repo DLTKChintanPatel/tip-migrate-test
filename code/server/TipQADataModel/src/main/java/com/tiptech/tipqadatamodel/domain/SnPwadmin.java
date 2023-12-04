@@ -328,6 +328,10 @@ public class SnPwadmin extends DomainBase implements Pwadmin {
         this.allowAutoCustSnAssign = allowAutoCustSnAssign;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
+
     @Override
     public String toString() {
         return "SnPwadmin{" + "snPwadminPk=" + snPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", businessUnit=" + businessUnit + ", upperConfigDel=" + upperConfigDel + ", lowerConfigDel=" + lowerConfigDel + ", promptUserForBom=" + promptUserForBom + ", allowChangeTraceMethod=" + allowChangeTraceMethod + ", allowSnUnassign=" + allowSnUnassign + ", allowConfigUpdate=" + allowConfigUpdate + ", allowEditConfigEffDate=" + allowEditConfigEffDate + ", allowEditRevDiffInConfig=" + allowEditRevDiffInConfig + ", allowEditDesignRev=" + allowEditDesignRev + ", allowConfigComplete=" + allowConfigComplete + ", allowDeviceApprConfig=" + allowDeviceApprConfig + ", allowModifyKeyDataConfig=" + allowModifyKeyDataConfig + ", allowModifyKeyDataBom=" + allowModifyKeyDataBom + ", allowCopyBom=" + allowCopyBom + ", allowChangeNontraceFields=" + allowChangeNontraceFields + ", allowCreateNewConfig=" + allowCreateNewConfig + ", allowRefreshPartRevision=" + allowRefreshPartRevision + ", forcePwOnDeviceAppr=" + forcePwOnDeviceAppr + ", allowLowerQaConfirm=" + allowLowerQaConfirm + ", allowLowerConfigInsert=" + allowLowerConfigInsert + ", allowDevhistPriorConfig=" + allowDevhistPriorConfig + ", allowSecControlData=" + allowSecControlData + ", allowLimitOpcodeConfigs=" + allowLimitOpcodeConfigs + ", allowManualSnAssign=" + allowManualSnAssign + ", allowConfigCreate=" + allowConfigCreate + ", allowAutoCustSnAssign=" + allowAutoCustSnAssign + '}';

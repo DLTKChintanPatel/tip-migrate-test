@@ -188,6 +188,10 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
     public void setAllowPerformTaskApproval(String allowPerformTaskApproval) {
         this.allowPerformTaskApproval = allowPerformTaskApproval;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 }
 
 

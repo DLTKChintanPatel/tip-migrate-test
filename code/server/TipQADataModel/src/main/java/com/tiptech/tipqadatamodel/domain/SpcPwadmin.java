@@ -76,6 +76,9 @@ public class SpcPwadmin  extends DomainBase implements Pwadmin {
         this.alwRecalcControlLimits = alwRecalcControlLimits;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 
 
 
