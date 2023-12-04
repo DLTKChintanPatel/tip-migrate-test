@@ -3549,11 +3549,51 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         });
     }
 
-    isSaveable () {
+    async isSaveable () {
+        let allowEmptyField = await this.checkEmptyFields();
+        if (!allowEmptyField) {
+            return false;
+        }
         if (!this.isFailedLowerLevelValidation) {
             return true;
         }
         return this.tcDetailService.validateChanges(false, this);
+    }
+
+    checkEmptyFields() {
+        let deferred = ($).Deferred();
+        let lang = this.vari[0];
+        let emptyFieldList: string[] = [];
+        let currentRow = this.domain.currentLowerRecord;
+
+        if (isNullOrEmptyString(currentRow.llQtyType)) {
+            emptyFieldList.push(lang['QUANTITY_TYPE']);
+        }
+        if (isNullOrEmptyString(currentRow.llComponentFindNumber)) {
+            emptyFieldList.push(lang['COMPONENT_FIND_NUMBER']);
+        }
+        if (isNullOrEmptyString(currentRow.llComponentType)) {
+            emptyFieldList.push(lang['COMPONENT_TYPE']);
+        }
+        if (currentRow.llComponentLnNumber == null) {
+            emptyFieldList.push(lang['COMPONENT_LINE_NUMBER']);
+        }
+
+        let warningMessage = lang['FOLLOWING_FIELDS_ARE_EMPTY'].replace( "%1%", emptyFieldList.join(', ') );
+        if (emptyFieldList.length > 0) {
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        deferred.resolve(true);
+                    } else if(this.enums.MESSAGE_DIALOG_BOX.NO){
+                        deferred.resolve(false);
+                    }
+                });
+        } else {
+            deferred.resolve(true);
+        }
+        
+        return deferred.promise();
     }
 
     validateStepOrderSub () {
