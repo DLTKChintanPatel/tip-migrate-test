@@ -3255,17 +3255,19 @@ public class ShopFloorDAO extends BaseDAO {
         logger.error("TWJ-8760: Starting  getBatchRecordsBySnsn Quantity Count ");
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        CriteriaQuery<BigDecimal> criteria = builder.createQuery(BigDecimal.class);
         Root<SfeBatchRecords> root = criteria.from(SfeBatchRecords.class);
 
         final List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(root.get("snsn"), snsn));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
 
-        criteria.select(builder.sumAsLong(root.get("quantity")))
+        criteria.select(builder.sum(root.get("quantity")))
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        Long result = session.createQuery(criteria).getSingleResult();
+        BigDecimal sumResult = session.createQuery(criteria).getSingleResult();
+
+        Long result = sumResult == null ? null : sumResult.longValue();
         if(result == null) {
             result = 0L;
         }
