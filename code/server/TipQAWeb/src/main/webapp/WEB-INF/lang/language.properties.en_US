@@ -4478,6 +4478,7 @@ FNO_URL=URL
 FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS=Following are the messages for checked out assets
 FOLLOWING_FIELDS_ARE_INVALID=Following field(s) are invalid\:
 FOLLOWING_FIELDS_ARE_NOT_FOUND=Following field(s) are not found\: %1%. Do you wish to continue?
+FOLLOWING_FIELDS_ARE_EMPTY=The following fields are empty (%1%) and can cause information to not properly flow to the Work Order or Host System. Do you wish to continue?
 FOLLOWING_PERSONNEL_IDS_NOT_UPDATED=The following Personnel ID records were not updated, due to set up and/or failing to meet Testing requirements\: %1%
 FOLLOWING_RECEIVER_AUTOMATED=The following Receiver(s) has been automated\:
 FOLLOWING_RECEIVER_AUTOMATE_WITH_MATCHING_SI=The following Receiver(s) automated with matching Source Inspection\:
