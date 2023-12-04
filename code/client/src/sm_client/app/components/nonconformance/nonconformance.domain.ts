@@ -166,6 +166,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     saveDispositionCalled: boolean;
     isDoneButtonClicked: boolean;
     gridSettings: any;
+    parentStateToReturn: string;
+    modLinkNc: string;
 
 
     constructor () {

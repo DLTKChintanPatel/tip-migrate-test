@@ -419,9 +419,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.stateParams.parentncsn != null) {
             this.domain.parentncsn = this.stateParams.parentncsn;
         }
-        if(this.stateParams.fromPartSerialModal) {
+        if (this.stateParams.fromPartSerialModal) {
             this.showPartSerialCombModal = this.stateParams.fromPartSerialModal;
-            this.domain.fromPartSerialModal = true;
         } else {
             this.showPartSerialCombModal = false;
         }
@@ -7891,11 +7890,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openNc(row?: any) {
        let data = row.data;
-       if(data.ncsn) {
+       if (data.ncsn) {
             this.domain.fromPartSerialModal = true;
             this.domain.partSerialModalParentNc = this.ncRecord.ncsn;
+            this.domain.parentStateToReturn = this.domain.stateToReturn;
+            this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
             hideModal('#NcSerialList');
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName });
+            if (!this.domain.isShopFloorNc) {
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName });
+            } else {
+                this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": data.ncsn,"fromPartSerialModal": false, "stateToReturn": this.stateName });
+            }
        }
 
     }
