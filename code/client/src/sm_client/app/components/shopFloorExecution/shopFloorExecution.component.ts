@@ -163,6 +163,7 @@ import {
 import {LowerConfigurationDTO} from "../../common/dataservice/dto/lowerConfigurationDTO.model";
 import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
 import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
+import { isValueInList } from '../../utils/listUtils';
 
 
 @Component({
@@ -480,6 +481,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     lang: any;
     woNotes: string;
     skipLowerLevelValidation: boolean;
+    isTcLowerGridFirstLoad: boolean;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -4703,8 +4705,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     handleUpdatedTcLowerLevelList(): void {
         this.updateTotalIssuedQuantities();
-
-        this.filterChange();
+        
         this.tcGridLoaded = true;
         this.sortTraceableGrid();
         let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
@@ -4820,12 +4821,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.currentLowerRecord = row;
 
             let filters = e.component.getCombinedFilter(true);
-            if (this.tcGridLoaded && (isNullOrUndefined(filters) || filters.length == 0)) {
+            if (this.tcGridLoaded) {
                 // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
-                //this.tiOnly = true;
-                this.showTcmItemsOnly = false;
-                this.showOpenQuantityOnly = false;
-                this.showCurrentOperationSelected = false;
+                //this.tiOnly = true;                
+                if(row && this.isTcLowerGridFirstLoad) {
+                    this.isTcLowerGridFirstLoad = false;
+                    this.filterChange();
+                }
+
+                if(isNullOrUndefined(filters) || filters.length == 0) {
+                    this.showTcmItemsOnly = false;
+                    this.showOpenQuantityOnly = false;
+                    this.showCurrentOperationSelected = false;
+                }
             }
         };
 
@@ -4834,63 +4842,63 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             $log.info('onRowPrepared', e);
             if(e.rowType == "data") {
                 if (e.column.dataField == "llSerialNumber") {
-                    if (e.data.traceBySerialNumber === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceBySerialNumber, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "lotCode") {
-                    if (e.data.traceByLotCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByLotCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "dateCode") {
-                    if (e.data.traceByDateCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByDateCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "heatCode") {
-                    if (e.data.traceByHeatCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByHeatCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "traceCode") {
-                    if (e.data.traceByTraceCode === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByTraceCode, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "receiverNumber") {
-                    if (e.data.traceByReceiverNumber === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByReceiverNumber, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "workOrder") {
-                    if (e.data.traceByWorkOrder === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByWorkOrder, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "softwareCscName" || e.column.dataField == "softwareVersion") {
-                    if (e.data.softwareRequired === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.softwareRequired, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
                     }
                 }
                 if (e.column.dataField == "shelfLifeExpiration") {
-                    if (e.data.traceByShelfLife === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByShelfLife, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
@@ -4902,7 +4910,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     }
                 }
                 if (e.column.dataField == "inventoryItemNumber" || e.column.dataField == "container") {
-                    if (e.data.traceByInventoryItemNumber === 'T') {
+                    if (this.shouldPaintCellBackgroundInBlue(e.data.traceByInventoryItemNumber, e.data.llComponentType)) {
                         e.cellElement.classList.add('tip-required-traceability-blue-background');
                     } else if (this.isTraceabilityReadOnly(e.data)) {
                         e.cellElement.classList.add('readonly');
@@ -5481,6 +5489,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             ];
             comboFilter.push(tiOnlyFilter);
             comboFilter.push([ [ "llSupplyType", "<>", "Bulk"  ] ]);
+            if(this.doesBuHaveCostpointInterfaceProfile()) {
+                comboFilter.push([ [ "llComponentType", "<>", "" ], "and", [ "llComponentType", "<>", "S" ], "and", [ "llComponentType", "<>", "B" ] ]);
+            }
         }
 
         if (dataGrid && comboFilter.length > 0) {
@@ -8235,7 +8246,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             this.getTcLowerLevelListForMassDataEntry();
         }
-
+        
+        this.isTcLowerGridFirstLoad = true;
         showModal("#recordTraceabilityModal");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
     }
@@ -12855,6 +12867,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isRedShadeWorkOrderHeader(): boolean {
         return !isNullOrEmptyZeroAsNotNull(this.woNumber) && !this.domain.woIsActive;
+    }
+
+    isRecordTracibilityTransactMaterialButtonDisabled(): boolean {
+        return !this.lowerLevelRowsSelected || !this.doesUserHaveSkill() || (this.isBuHostTransactionProject() && !this.getSelectedRow().llCustCode);
+    }
+
+    shouldPaintCellBackgroundInBlue(traceBy: string, componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return traceBy === 'T' && !isValueInList(componentType, filteredComponentTypes) && !this.doesBuHaveCostpointInterfaceProfile();
     }
 
     makeValidFloatingPointData(): void {

@@ -54,6 +54,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     internalUserOrAdmin: boolean;
     queryPromise: Promise<any>;
     isExecutingQuery: boolean;
+    showDataCapture: boolean = false;
 
 
     @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;
@@ -93,6 +94,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.stepsToDisable = [];
         this.domain.stepsToColorGroups = [];
         let self = this;
+        this.showDataCapture = false;
 
         this.stateParams = this.stateParams = this.tipSharedService.uiRouter.globals.params;
         let queryParams: any = lodash.get(this.stateParams, "data.params", null);
@@ -577,6 +579,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
             this.domain.current.showRouteOperations = false;
+            this.showDataCapture = params.showGroupOp == "T" ? true : false;
             if (params.queryType == "SFE_WO") {
                 this.domain.setQueryType("SFE_WO");
                 this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
@@ -1163,6 +1166,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             //Reset the columns because user may has changed value of "Show Route Operations" check box
             if (dataGrid) {
                 let columns: TipGridColumn[] =  queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
+                if(this.domain.showDataCapture) {
+                    columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
+                }
                 dataGrid.option("columns", columns as any);
             }
             //Start incrementing elapsed time every minute
@@ -1178,6 +1184,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
             if (customDataFields) {
                 let columns = queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
+                if(this.domain.showDataCapture) {
+                    columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
+                }
                 //Add routing info columns
                 // let routeOperationColumns = self.sfeListService.getRoutingOperationFields(self.vari[0]);
                 // if (self.domain.allowAlternateGrpInTheList && routeOperationColumns.length > 0) {

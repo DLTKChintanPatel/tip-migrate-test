@@ -1,22 +1,35 @@
-import { Component, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { GridComponent, TipGridDxTemplates } from '../../../../tipBasicComponents/grid/grid.component';
 import { FindFormGridInfo } from '../findForm.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
 @Component({
 	selector: 'find-form-grid',
 	templateUrl: './findFormGrid.html'
 })
-export class FindFormGridComponent {
+export class FindFormGridComponent implements AfterViewInit {
     @Input() lang: any;
     @Input() multiSelect: boolean = false;
     @Input() gridInfo: FindFormGridInfo<any>;
     @Input() templates?: TipGridDxTemplates[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @Input() gridContainer?: string;
+    @Input() gridGenericName?: string;
+    angularDataService: AngularDataService;
+    gridHelper: GridHelper
     
-    constructor() {
-      
+    constructor(angularDataService: AngularDataService) {
+      this.angularDataService = angularDataService;
     }
 
+    ngAfterViewInit(): void {
+      if(this.gridContainer && this.gridGenericName) {
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.getGridInstance());
+        this.setGridConfigSateStoring();
+      }
+    }
+    
     ngOnChanges(changes: SimpleChanges) {
       if (changes.multiSelect && this.dataGrid && !changes.multiSelect.isFirstChange()) {
         this.dataGrid.getGridInstance().option( 'selection.mode', changes.multiSelect.currentValue ? 'multiple' : 'single');
@@ -31,5 +44,9 @@ export class FindFormGridComponent {
 
     getSelectedRows() {
     	return this.dataGrid.getGridInstance().getSelectedRowsData();
+    }
+
+    setGridConfigSateStoring() {
+      this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
     }
 }

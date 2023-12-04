@@ -2789,6 +2789,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //TCM -> Transaction IN -> Split Record
   TCM_SPLIT_RECORD_LIST_GRID_CONTAINER = 'tcmSplitRecordListGridContainer',
     
+  //Supplier Find Form
+  SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",
+  SUPPLIER_FIND_FORM_GRID_GENERIC_NAME = "supplierFindFormGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
