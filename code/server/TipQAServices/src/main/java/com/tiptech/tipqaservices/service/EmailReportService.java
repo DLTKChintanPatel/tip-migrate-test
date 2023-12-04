@@ -42,7 +42,7 @@ public class EmailReportService {
         BaseDTO response = new BaseDTO();
         ReportResponseDTO reportResponse = new ReportResponseDTO();
         switch(request.getEmailClass()){
-            case "AmProcessReportDTO":
+            case "AmReportRequestDTO":
                 reportResponse = auditProcessReportService.generateAuditProcessReport(request.getAmProcessReport());
                 request.setMessageType("AM");
                 break;

@@ -609,9 +609,11 @@ public class SupplierPerformanceReportService {
             reportDtoList.get(i).setSupplier(vendorList.get(i).getSupplier());
             reportDtoList.get(i).setSiteCode(vendorList.get(i).getSiteCode());
             StringBuilder contact = new StringBuilder();
-            contact.append(contactInfo.getFirstname()).append(" ");
-            contact.append(contactInfo.getLastname()).append(" ");
-            contact.append(contactInfo.getEmail());
+            if (contactInfo != null) {
+                contact.append(contactInfo.getFirstname()).append(" ");
+                contact.append(contactInfo.getLastname()).append(" ");
+                contact.append(contactInfo.getEmail());
+            }
             reportDtoList.get(i).setPrimaryInternalContact(contact.toString());
         }
 

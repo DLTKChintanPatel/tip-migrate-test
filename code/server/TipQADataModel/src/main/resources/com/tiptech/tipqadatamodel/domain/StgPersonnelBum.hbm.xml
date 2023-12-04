@@ -175,6 +175,11 @@
         <property name="sfeTrace" type="string">
             <column length="1" name="SFE_TRACE" not-null="true" default="'F'"/>
         </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true">
+                <comment>The field defines the date when it was imported.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

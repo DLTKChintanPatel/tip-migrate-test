@@ -74,6 +74,9 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
      private String limitHoldOperations;
 
      private NcPwadminExt ncPwadminExt;
+
+     // ext fields
+     private String allowModifyNcWorkflow;
      
     public NcPwadmin() {
         super();
@@ -577,5 +580,20 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
 
     public void setNcPwadminExt(NcPwadminExt ncPwadminExt) {
         this.ncPwadminExt = ncPwadminExt;
+        if (ncPwadminExt != null) {
+            this.allowModifyNcWorkflow = ncPwadminExt.getAllowModifyNcWorkflow();
+        }
+    }
+
+    public String getAllowModifyNcWorkflow() {
+        return allowModifyNcWorkflow;
+    }
+
+    public void setAllowModifyNcWorkflow(String allowModifyNcWorkflow) {
+        this.allowModifyNcWorkflow = allowModifyNcWorkflow;
+    }
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
     }
 }

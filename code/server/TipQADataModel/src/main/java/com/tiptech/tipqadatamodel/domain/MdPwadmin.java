@@ -23,4 +23,8 @@ public class MdPwadmin extends DomainBase {
     private String allowApprovalOverride;
     private String alwEditWorkOrder;
     private long mdPwadminPk;
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 }

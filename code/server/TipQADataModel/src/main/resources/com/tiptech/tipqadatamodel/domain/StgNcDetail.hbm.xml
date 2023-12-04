@@ -135,6 +135,11 @@
         <property name="clsCommentsTextClob" type="clob">
             <column name="CLS_COMMENT"/>
         </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true">
+                <comment>The field defines the date when it was imported.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

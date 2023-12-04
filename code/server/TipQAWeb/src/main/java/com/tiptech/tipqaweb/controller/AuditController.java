@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
@@ -1570,7 +1570,7 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/am/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute AmProcessReportDTO req) {
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute AmReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"AMfrmAMAudit384"};

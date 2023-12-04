@@ -23,12 +23,13 @@
 	<field name="count" class="java.lang.Long"/>
 	<field name="statCodeLoginFullName" class="java.lang.String"/>
 	<field name="locationCode" class="java.lang.String"/>
+	<field name="locationCmnts" class="java.lang.String"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="33" splitType="Immediate">
+		<band height="28" splitType="Immediate">
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="130" height="14" uuid="143de3f6-86ea-473c-bcaa-1555b23a4408"/>
 				<textElement textAlignment="Left">
@@ -121,11 +122,21 @@
 				<textFieldExpression><![CDATA[$F{statCodeLoginFullName}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="0" y="14" width="130" height="14" uuid="da6d3f8f-979f-4a9a-b202-5d02cfbec21d"/>
+				<reportElement positionType="FixRelativeToBottom" x="20" y="14" width="110" height="14" uuid="da6d3f8f-979f-4a9a-b202-5d02cfbec21d"/>
 				<textElement textAlignment="Center">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{locationCode}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{locationCmnts} != null]]></printWhenExpression>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="20" y="-1" width="110" height="14" isRemoveLineWhenBlank="true" uuid="8ab20e49-bdf4-484e-a992-92c442794d51"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{locationCmnts}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
