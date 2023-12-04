@@ -55,11 +55,10 @@ public class ImMaterialAllocation {
     private String location;
     private String reasonCode;
     
-    private String project;
+    private String invAbbr;
     private String warehouse;
-    private String stockRoomLocation;
-    private String LocationCode;
-    private String llCustCode;
+    private String locationCode;
+    private String customerCode;
     private String transactionType;
 
     public String getSuppressMatAllocToHost() {
@@ -288,12 +287,12 @@ public class ImMaterialAllocation {
         this.reasonCode = reasonCode;
     }
     
-    public String getProject() {
-        return project;
+    public String getInvAbbr() {
+        return invAbbr;
     }
     
-    public void setProject(String project) {
-        this.project = project;
+    public void setInvAbbr(String invAbbr) {
+        this.invAbbr = invAbbr;
     }
     
     public String getWarehouse() {
@@ -304,28 +303,20 @@ public class ImMaterialAllocation {
         this.warehouse = warehouse;
     }
     
-    public String getStockRoomLocation() {
-        return stockRoomLocation;
-    }
-    
-    public void setStockRoomLocation(String stockRoomLocation) {
-        this.stockRoomLocation = stockRoomLocation;
-    }
-    
     public String getLocationCode() {
-        return LocationCode;
+        return locationCode;
     }
     
     public void setLocationCode(String locationCode) {
-        LocationCode = locationCode;
+        this.locationCode = locationCode;
     }
     
-    public String getLlCustCode() {
-        return llCustCode;
+    public String getCustomerCode() {
+        return customerCode;
     }
     
-    public void setLlCustCode(String llCustCode) {
-        this.llCustCode = llCustCode;
+    public void setCustomerCode(String customerCode) {
+        this.customerCode = customerCode;
     }
     
     public String getTransactionType() {

@@ -107,7 +107,7 @@
         </property>
         <property name="location" type="string">
             <column name="LOCATION" length="15">
-                <comment>Transact Materials location code</comment>
+                <comment>Transact Materials location code (Corresponds to Locator ID).</comment>
             </column>
         </property>
         <property name="reasonCode" type="string">
@@ -115,26 +115,21 @@
                 <comment>Suppress Host De-Allocation Record Reason Code</comment>
             </column>
         </property>
-        <property name="project" type="string">
-            <column length="50" name="PROJECT">
-                <comment>Project: Project that the product is ordered for (from host system).</comment>
+        <property name="invAbbr" type="string">
+            <column name="INV_ABREV" length="20">
+                <comment>Default Build-To Inventory Abbreviations value.</comment>
             </column>
         </property>
         <property name="warehouse" type="string">
             <column length="8" name="WAREHOUSE"/>
-        </property>
-        <property name="stockRoomLocation" type="string">
-            <column name="STOCK_ROOM_LOCATION" length="25">
-                <comment> Stock Room Location of the Inventory</comment>
-            </column>
         </property>
         <property name="locationCode" type="string">
             <column name="LOCATION_CODE" length="60">
                 <comment> Location Code of the Inventory</comment>
             </column>
         </property>
-        <property name="llCustCode" type="string">
-            <column length="20" name="LL_CUST_CODE">
+        <property name="customerCode" type="string">
+            <column length="20" name="CUSTOMER_CODE">
                 <comment>Customer Code: The identification of the customer for the parts being produced on the work order e.g. Upper Assembly, Allied Signal, etc.</comment>
             </column>
         </property>

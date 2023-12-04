@@ -26,10 +26,10 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-        set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'PROJECT');
+        set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'INV_ABREV');
         if @ex < 1
         begin
-            ALTER TABLE IM_MATERIAL_ALLOCATION ADD PROJECT NVARCHAR(50);
+            ALTER TABLE IM_MATERIAL_ALLOCATION ADD INV_ABREV NVARCHAR(20);
         end;
 
         set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'WAREHOUSE');
@@ -38,22 +38,16 @@ Begin
         ALTER TABLE IM_MATERIAL_ALLOCATION ADD WAREHOUSE NVARCHAR(8);
         end;
 
-        set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'STOCK_ROOM_LOCATION');
-        if @ex < 1
-        begin
-        ALTER TABLE IM_MATERIAL_ALLOCATION ADD STOCK_ROOM_LOCATION NVARCHAR(25);
-        end;
-
         set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'LOCATION_CODE');
         if @ex < 1
         begin
         ALTER TABLE IM_MATERIAL_ALLOCATION ADD LOCATION_CODE NVARCHAR(60);
         end;
 
-        set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'LL_CUST_CODE');
+        set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'CUSTOMER_CODE');
         if @ex < 1
         begin
-        ALTER TABLE IM_MATERIAL_ALLOCATION ADD LL_CUST_CODE NVARCHAR(20);
+        ALTER TABLE IM_MATERIAL_ALLOCATION ADD CUSTOMER_CODE NVARCHAR(20);
         end;
 
         set @ex = dbo.columnExists('IM_MATERIAL_ALLOCATION', 'TRANSACTION_TYPE');
@@ -61,8 +55,6 @@ Begin
         begin
         ALTER TABLE IM_MATERIAL_ALLOCATION ADD TRANSACTION_TYPE NVARCHAR(1);
         end;
-
-
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
