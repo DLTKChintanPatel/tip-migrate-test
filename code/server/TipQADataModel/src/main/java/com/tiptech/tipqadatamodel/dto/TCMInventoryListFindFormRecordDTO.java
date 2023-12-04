@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
@@ -35,6 +37,7 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     private Date shelfLifeWipExpirationDate;
     private Long remainingRoomMinutes;
     private String status;
+    private BigDecimal remainingContainerQty;
 
     public TCMInventoryListFindFormRecordDTO() {
     }
@@ -159,5 +162,13 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+    
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+    
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
     }
 }

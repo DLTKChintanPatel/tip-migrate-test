@@ -1578,7 +1578,8 @@ public class TcmInventoryDAO extends BaseDAO{
             if(!isNullOrEmpty(item[12])) {
                 row.setRemainingRoomMinutes(((Number) item[12]).longValue());
             }
-            row.setStatus((String) item[13]);
+            row.setRemainingContainerQty(((BigDecimal) item[13]));
+            row.setStatus((String) item[14]);
             response.add(row);
         }
         return response;
@@ -1722,7 +1723,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" TCM_INVENTORY.PART_NUMBER, ");
         sql.append(" TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append(" TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
-        sql.append(" TCM_INVENTORY.REMAINING_ROOM_MINUTES \n");
+        sql.append(" TCM_INVENTORY.REMAINING_ROOM_MINUTES,  ");
+        sql.append(" TCM_INVENTORY.REMAINING_CONTAINER_QTY  \n");
     }
 
     @Transactional
