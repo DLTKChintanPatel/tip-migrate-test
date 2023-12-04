@@ -6514,6 +6514,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         sql.append("WHERE NONCONFORM.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        sql.append("AND (NONCONFORM.NC_STATUS != 'VD') \n");
         sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
 
 
