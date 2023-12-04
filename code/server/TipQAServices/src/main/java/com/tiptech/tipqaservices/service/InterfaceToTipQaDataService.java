@@ -1108,6 +1108,7 @@ public class InterfaceToTipQaDataService {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                 stgBomlower.setrStatus("E");
+                stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
                 interfaceAgentNotificationService.handleAgentNotifications(stgBomlower, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
         
@@ -1434,6 +1435,7 @@ public class InterfaceToTipQaDataService {
             rStatusToSet = lowerBomResponse ? "C" : "E";
         }
         stgBomlower.setrStatus(rStatusToSet);
+	    stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         try {
             stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
         } catch (Exception e) {

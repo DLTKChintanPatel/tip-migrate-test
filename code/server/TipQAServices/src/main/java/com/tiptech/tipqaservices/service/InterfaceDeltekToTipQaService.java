@@ -402,7 +402,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setTraceByWorkOrder("F");
                         stgBomLower.setAttachmentGrp(0);
                         stgBomLower.setItemType("F");
-
+                        stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                         totalBomLowerRecCount++;
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -1082,7 +1082,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setEcpNumber((lowerQueryResult[30] != null) ? String.valueOf(lowerQueryResult[30]) : null);
             stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
             stgBomLower.setLlHostLastModifiedDate((lowerQueryResult[43] != null) ? (Date) lowerQueryResult[43] : null);
-
             if("A".equalsIgnoreCase(stgBomLower.getLlQtyType()) &&
                     stgBomLower.getLlQuantity() != null && workOrderInSystem.getOrderQty() != null &&
                     (BigDecimal.ZERO.compareTo(workOrderInSystem.getOrderQty()) != 0)) {
@@ -1113,6 +1112,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgBomLower.generateDefaultValues(agentInfo);
                     stgBomLower.setBomUpperId(bomUpperId);
                     populateBomLowerIdFromView(workOrder, stgBomLower, lowerQueryResult);
+                    stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                     if(response) {
                         totalProcessedBomLower++;
@@ -2220,6 +2220,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgCustomerSites.setFaxNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
                     stgCustomerSites.setEmailAddress(StringHelper.getStringValueFromQueryResult(queryResult[15]));
                     stgCustomerSites.setInstitution(StringHelper.getStringValueFromQueryResult(queryResult[16]));
+                    stgCustomerSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                     response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
                     if (canUpdateCurrentDate(hostRecordDate, currentDate)) {

@@ -618,6 +618,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgPersonnelBum stgPersonnelBum = populatePersonnelBumFromJSON(personnelObject, logDTO.getAgentInfo());
+            stgPersonnelBum.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Personnel Bum ID: " + stgPersonnelBum.getPersonnelBumId());
             stgPersonnelBum.setLoginid(stgPersonnel.getLoginid());
@@ -633,6 +634,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgPersonnelBumJob stgPersonnelBumJob = populatePersonnelBumJobFromJSON(personnelObject, logDTO.getAgentInfo());
+            stgPersonnelBumJob.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Personnel Bum Job ID: " + stgPersonnelBumJob.getPersonnelBumJobId());
             response = tmPersonnelBumDAO.saveOrUpdateStgPersonnelBumJob(stgPersonnelBumJob, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
@@ -780,6 +782,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgCustomerSites stgCustomerSites = populateCustomerSitesFromJSON( customerSitesObject, logDTO.getAgentInfo());
+            stgCustomerSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Customer Sites record: " + stgCustomerSites.getCustomerNumber());
             response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
@@ -794,6 +797,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgCustomerSiteContacts stgCustomerSitesContacts = populateCustomerSiteContactsFromJSON( customerSiteContactsObject, logDTO.getAgentInfo(), hostAddress);
+            stgCustomerSitesContacts.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Customer Sites record: " + stgCustomerSitesContacts.getCustomerNumber());
             response = stgCustomerDAO.saveCustomerSiteContacts(stgCustomerSitesContacts, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
@@ -989,6 +993,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = true;
         try {
             StgVendorSites stgVendorSites = populateVendorSitesFromJSON(vendorSitesObject, logDTO.getAgentInfo());
+            stgVendorSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Vendor Sites record: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode());
             response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
@@ -1774,6 +1779,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         ArrayNode bomLowerList = (ArrayNode) bomLowerNode.get("results");
         for (JsonNode bomLower : bomLowerList) {
             StgBomLower stgBomLower = populateBomLowerFromJSON(bomLower, logDTO.getAgentInfo(), upperBomId);
+            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         }
     }
@@ -2358,6 +2364,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             }
                             StgBomLower stgBomLower = populateWOBomLowerFromJSON(hostWoBOM, logDTO.getAgentInfo(), snSetup);
                             stgBomLower.setBomUpperId(previouslyProcessedBomUpper.getBomUpperId());
+                            stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                             if (stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs())) {
                                 totalProcessedBomLower++;
                             }

@@ -1043,11 +1043,12 @@ public class InterfaceDAO extends BaseDAO {
                                    boolean childTableExist, Date purgeDate) {
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", agentInfo.getBusinessUnit());
-        if(isParentTableQuery) {
-            if(!Objects.isNull(purgeDate)) {
-                query.setParameter("lastImportDate", purgeDate);
-            }
 
+        if(!Objects.isNull(purgeDate)) {
+            query.setParameter("lastImportDate", purgeDate);
+        }
+        
+        if(isParentTableQuery) {
             if(childTableExist)  {
                 List<String> activeOrErrorRStausList = new ArrayList<>();
                 activeOrErrorRStausList.add("A");

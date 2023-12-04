@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
@@ -74,6 +76,10 @@ public class StgNcDetail extends StgBase {
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "CLS_COMMENT", columnDefinition = "CLOB", nullable = true)
     private Clob clsCommentsTextClob;
+
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
 
 
     public String getCorrCode() {
@@ -317,6 +323,14 @@ public class StgNcDetail extends StgBase {
     public void setClsCommentsTextClob(Clob clsCommentsTextClob) throws SQLException {
         this.clsCommentsTextClob = clsCommentsTextClob;
         this.clsCommentsText = clobToString(clsCommentsTextClob);
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override
