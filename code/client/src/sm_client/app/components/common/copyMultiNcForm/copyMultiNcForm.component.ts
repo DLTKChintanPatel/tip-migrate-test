@@ -15,7 +15,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { CreateMultiNcDTO } from 'src/sm_client/app/common/dataservice/dto/createMultiNcDTO.model';
@@ -66,6 +66,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -269,52 +270,61 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         makeModalResizableAndDraggable(this.copyMultiNcModal.nativeElement);
     }
 
-    cmnfInitialize() {
-        $log.info("cmnfInitialize");
-        this.domain = this.parentScope.domain;
+    cmnfInitialize(): Promise<void[]> {
+            $log.info("cmnfInitialize");
+            this.domain = this.parentScope.domain;
+            let promises: Promise<void>[] = [];
+            // this.typeCodeList = this.domain.typeCodeList;
+            if (this.typeCodeList.length == 0) {
+                let params: NcTypeRequestDTO = {};
+                params.businessUnit = this.userData.businessUnit;
+                params.modLinkFrom = "";
+                params.typeSrClass = "";
+                let promise1 =  new Promise<void>(resolve =>{
+                    firstValueFrom(this.angularDataService.getNcTypeList(params)
+                    .pipe(map(response => response.body))).then(data => {
+                        $log.info("getNcTypeList", data);
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            showModal(this.copyMultiNcWarningMess.nativeElement);
+                        } else {
+                            data.ncTypeList = data.ncTypeList.filter(ncType => {
+                                return ncType.appliesToMultipleNc === "T";
+                            });
+                            this.domain.typeCodeList = data.ncTypeList;
+                            this.typeCodeList = data.ncTypeList;
+                        }
+                        resolve();
+                    });
+                })
+                promises.push(promise1);
+            }
+            this.processCodeList = this.domain.processCodeList;
+            if (!this.processCodeList) {
+                let promise2 = new Promise<void>(resolve => {
+                    firstValueFrom(this.angularDataService.getSrProcessCodes()
+                    .pipe(map(response => response.body))).then(data => {
+                        $log.info("getSrProcessCodes", data);
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            showModal(this.copyMultiNcWarningMess.nativeElement);
+                        } else {
+                            this.domain.processCodeList = data.processCodesList;
+                            this.processCodeList = data.processCodesList;
+                        }
+                        resolve();
+                    });
+                })
+                promises.push(promise2);
+            }
 
-        this.typeCodeList = this.domain.typeCodeList;
-        if (!this.typeCodeList) {
-            let params: NcTypeRequestDTO = {};
-            params.businessUnit = this.userData.businessUnit;
-            params.modLinkFrom = "";
-            params.typeSrClass = "";
-            this.angularDataService.getNcTypeList(params)
-                .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getNcTypeList", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal(this.copyMultiNcWarningMess.nativeElement);
-                    } else {
-                        data.ncTypeList = data.ncTypeList.filter(ncType => {
-                            return ncType.appliesToMultipleNc === "T";
-                        });
-                        this.domain.typeCodeList = data.ncTypeList;
-                        this.typeCodeList = data.ncTypeList;
-                    }
-                });
-        }
-        this.processCodeList = this.domain.processCodeList;
-        if (!this.processCodeList) {
-            this.angularDataService.getSrProcessCodes()
-                .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getSrProcessCodes", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal(this.copyMultiNcWarningMess.nativeElement);
-                    } else {
-                        this.domain.processCodeList = data.processCodesList;
-                        this.processCodeList = data.processCodesList;
-                    }
-                });
-        }
-
-        let h = Math.round((this.wh - 180) * .75) + 'px';
-        this.pheight = {
-            'height': h,
-            'overflow': 'auto'
-        };
-        $log.info("pheight", this.pheight);
+            let h = Math.round((this.wh - 180) * .75) + 'px';
+            this.pheight = {
+                'height': h,
+                'overflow': 'auto'
+            };
+            $log.info("pheight", this.pheight);
+            return Promise.all(promises);
     }
 
     buildIdDisplayMap() {
@@ -404,6 +414,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
+        this.addRedBorderForValidation();
         //list
         // disposition
         if (this.typeCode.useDisToTypRel != this.useDisToTypRel ||
@@ -915,34 +926,38 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.siteCode = row.siteCode;
     }
 
+    getSelectedNcRecordData(): void {
+        $log.info("copyNC from main nc list");
+        //get from main
+        this.newNc.isCopy = true;
+        let mainrow = this.domain.getSelectedListRow();
+        if (mainrow && mainrow != null) {
+            let params = {
+                "ncsn": mainrow.ncsn,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "isNcViewOnly": true
+            };
+            this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
+                $log.info("getNonConformance", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    showModal(this.copyMultiNcWarningMess.nativeElement);
+                } else {
+                    let row = data;
+                    this.newNcLines = row.ncline;
+                    this.loadNewNcFromDb(row.ncRecord);
+                    this.setDefaultNcData();
+                    this.lookupTypeCode(this.newNc.ncType);
+                    this.ncTypeChanged();
+                }
+            });
+        }
+    }
+
     copyNC() {
         if (this.newNcList.length == 0) {
-            $log.info("copyNC from main nc list");
-            //get from main
-            this.newNc.isCopy = true;
-            let mainrow = this.domain.getSelectedListRow();
-            if (mainrow && mainrow != null) {
-                let params = {
-                    "ncsn": mainrow.ncsn,
-                    "loginId": this.userData.loginId,
-                    "businessUnit": this.userData.businessUnit,
-                    "isNcViewOnly": true
-                };
-                this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getNonConformance", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal(this.copyMultiNcWarningMess.nativeElement);
-                    } else {
-                        let row = data;
-                        this.newNcLines = row.ncline;
-                        this.loadNewNcFromDb(row.ncRecord);
-                        this.setDefaultNcData();
-                        this.lookupTypeCode(this.newNc.ncType);
-                        this.ncTypeChanged();
-                    }
-                });
-            }
+            this.getSelectedNcRecordData();
         } else {
             $log.info("copyNC from new nc list");
 
@@ -972,6 +987,80 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             let newLine = lodash.cloneDeep(oldLines[i]);
             this.newNcLines.push(newLine);
         }
+    }
+
+    addRedBorderForValidation(): void {
+        let validationOnFields: string[] = [];
+        this.redBorder = {};
+        if (this.typeCode.woValidate === 'V') {
+            validationOnFields.push('workOrder');
+        }
+
+        if (this.typeCode.pnValidate === 'V') {
+            validationOnFields.push('ncPn');
+        }
+
+        if (this.typeCode.contractValidate === 'V') {
+            validationOnFields.push('ncContract');
+        }
+
+        if (this.typeCode.projectValidate === 'V') {
+            validationOnFields.push('ncProject');
+        }
+
+        if (this.typeCode.customerNumberValidate === 'V') {
+            validationOnFields.push('customerNumber');
+        }
+
+        if (this.typeCode.rNmbrValidate === 'V') {
+            validationOnFields.push('ncRecNum');
+        }
+
+        if (this.typeCode.poNumberValidate === 'V') {
+            validationOnFields.push('ncPo');
+        }
+
+        if (this.typeCode.locationValidate === 'V') {
+            validationOnFields.push('ncLocation');
+        }
+
+        if (this.typeCode.binLocationValidate === 'V') {
+            validationOnFields.push('binLocationCode');
+        }
+
+        if (this.typeCode.wcValidate === 'V') {
+            validationOnFields.push('workCenter');
+        }
+
+        if (this.typeCode.factryCdValidate === 'V') {
+            validationOnFields.push('ncFactoryCode');
+        }
+
+        if (this.typeCode.operValidate === 'V') {
+            validationOnFields.push('operationCode');
+        }
+
+        if (this.typeCode.mfgValidate === 'V') {
+            validationOnFields.push('manufacturer');
+        }
+
+        if (this.typeCode.snValidate === 'V') {
+            validationOnFields.push('ncSupplier');
+        }
+
+        if (this.typeCode.programValidate === 'V') {
+            validationOnFields.push('ncProgramcode');
+        }
+
+        if (this.typeCode.processValidate === 'V') {
+            validationOnFields.push('processCode');
+        }
+
+        validationOnFields.forEach(key => {
+            this.redBorder[key] = true;
+        });
+
+
     }
 
     localValidate() {
@@ -1969,6 +2058,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     this.setChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = false;
         setHtmlConfigToComponent(this.descriptionEditor, editorConfig);
@@ -1982,8 +2072,20 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             $log.info("h:", h);
         }
         this.wh = (h ? h : 800);
-        this.cmnfInitialize();
-        this.copyEntry.nativeElement.click();
+        this.cmnfInitialize().then(()=> {
+            let selectedNcRec = this.domain.getSelectedListRow();
+            if(selectedNcRec && selectedNcRec.ncType) {
+                let isRecTypeInList = this.typeCodeList.find(code => code.typeCode == selectedNcRec.ncType);
+                if(!isRecTypeInList) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelSession();
+                    return;
+                }
+    
+            }
+            this.copyEntry.nativeElement.click();
+            this.getSelectedNcRecordData();
+        });
     }
 
     openTab(event, displayName, tabName) {

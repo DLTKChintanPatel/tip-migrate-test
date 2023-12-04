@@ -164,11 +164,12 @@
                     </div>
                     <div class="col-sm-12" id="resultRemarksContainer">
                         <div>
-                            <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" [(ngModel)]="dataObject.resultRemarks"
-                                [ngClass]="{'required-field': validations.resultRemarks.required}" 
-                                [disabled]="recordIsViewOnly || disallowDefectFreeComments || inspectionViewOnly" attr.title="{{validations.resultRemarks.tooltip}}"></textarea>
-                        </div>
-                        <div>
+                            <dx-html-editor id='resultsMemo' #resultsHtmlEditor
+                                [(value)]="dataObject.resultRemarks"
+                                [disabled]="recordIsViewOnly || disallowDefectFreeComments || inspectionViewOnly"
+                                [ngClass]="{'required-field': validations.resultRemarks.required}"
+                                attr.title="{{validations.resultRemarks.tooltip}}">
+                            </dx-html-editor>
                             <tip-attachment-bar #resultAttachmentComponent
                                 [vari]="vari"
                                 [(settings)]="resultAttachSettings"
@@ -515,19 +516,17 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="col-sm-12">
-                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly [(ngModel)]="standardRemarkModalValue"></textarea>
+                            <dx-html-editor id='standardRemarkModal1' #remarksHtmlEditor
+                                [(value)]="standardRemarkModalValue"
+                                [readOnly]="true">
+                            </dx-html-editor>
+                            <tip-attachment-bar #standardRemarkAttachmentComponent
+                                [vari]="vari"
+                                [(settings)]="standardRemarkAttachSettings">
+                            </tip-attachment-bar>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tip-attachment-bar #standardRemarkAttachmentComponent
-                            [vari]="vari"
-                            [(settings)]="standardRemarkAttachSettings">
-                        </tip-attachment-bar>
-                    </div>
-                </div>
-
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clearStandardRemarkModalValue()">{{vari[0].CANCEL}}</button>

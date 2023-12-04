@@ -28,7 +28,7 @@ import { GtTransactionOutCvsDTO } from 'src/sm_client/app/common/dataservice/dto
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
@@ -386,6 +386,12 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         editorConfig.height = 200;
         editorConfig.bindingOptions = {
             "disabled": false
+        };
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);
     }

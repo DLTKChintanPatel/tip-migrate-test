@@ -14,7 +14,9 @@ export const ncIdentificationState: Ng2StateDeclaration = {
     "ncDataInfo":           null,
     "fromModule":           null,
     "parentncsn":           null,
+    "goToApprovals":        false
     "goToApprovals":        false,
-    "fromPartSerialModal": false
+    "fromPartSerialModal": false,
+    "isHistoryModalOpen":   false
   }
 };

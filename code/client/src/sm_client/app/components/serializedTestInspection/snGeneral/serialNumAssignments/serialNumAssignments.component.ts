@@ -14,7 +14,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { ModifyKeyDataSnAssignmentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/modifyKeyDataSnAssignmentsRequestDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsCommon.controller";
 
@@ -326,6 +326,11 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
 
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.modifyKeyDataComment, editorConfig);
     }
 }

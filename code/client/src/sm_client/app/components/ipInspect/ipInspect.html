@@ -295,7 +295,16 @@
                 </div>
                 <div class="row" *ngIf="displayNCList">
                     <div class="col-sm-12">
-                        <tip-grid [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid>
+                        <tip-grid 
+                            #ncHistoryListGrid
+                            [gridContainer]="ncGridContainer" 
+                            [gridConfig]="ncGridConfig" 
+                            [results]="ncGridData" 
+                            gridcanedit="false"
+                            [templates]="[
+                                {templateName: 'navigateToLinkedDocTemplate', template: navigateToLinkedDocTemplate}
+                            ]"
+                        ></tip-grid>
                     </div>
                 </div>
             </div>
@@ -305,6 +314,16 @@
         </div>
     </div>
 </div>
+
+<ng-template #navigateToLinkedDocTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" 
+            class="fa fa-external-link pull-right cell-external-link" 
+            (click)="navigateToLinkedDocument(options.data)">
+        </i>
+    </div>
+</ng-template>
 
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 

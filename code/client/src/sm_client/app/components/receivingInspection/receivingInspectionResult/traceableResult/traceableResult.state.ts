@@ -8,6 +8,7 @@ export const TraceableResultState: Ng2StateDeclaration = { // declares that 'con
     params: {
         "ncsn": null,
         "ncNumber": null,
-        "ncStatus": null
+        "ncStatus": null,
+        "isHistoryModalOpen": false
     }
 };

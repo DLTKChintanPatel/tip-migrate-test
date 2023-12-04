@@ -735,7 +735,7 @@
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button id='ncIdentificationButton47' class="btn" title="New" [disabled]="!lookUpUIElementById?.get('workOrder').isAssociatedAddDeleteEnable" (click)="addAssocWO()"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='ncIdentificationButton48' class="btn" title="Delete" [disabled]="!lookUpUIElementById?.get('workOrder').isAssociatedAddDeleteEnable" (click)="deleteAssocWO()"><i
+                        <button id='ncIdentificationButton48' class="btn" title="Delete" [disabled]="!lookUpUIElementById?.get('workOrder').isAssociatedAddDeleteEnable" (click)="showModalForDeleteAssocWO()"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
@@ -780,7 +780,7 @@
 </div>
 
 <div class="modal2" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
+    style="margin-top: 40px; z-index: 1050;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -789,10 +789,11 @@
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-sm-9" style="text-align:right; margin-top:10px;">
-                        <label>{{vari[0].WO_QTY_TO_ADD}}</label>
+                        <label *ngIf="!isAssocWoDeleting">{{vari[0].WO_NC_QTY_TO_ADD}}</label>
+                        <label *ngIf="isAssocWoDeleting">{{vari[0].WO_NC_QTY_TO_REMOVE}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='ncIdentification23' type="text" validate-number class="form-control" [(ngModel)]="woQtyToAdd" min="1" max="{{woQtyMax}}" />
+                        <input id='ncIdentification23' type="number" validate-number class="form-control" [(ngModel)]="ncQtyToAddOrRemove" min="1" max="{{woQtyMax}}" />
                     </div>
                 </div>
             </div>
@@ -800,7 +801,7 @@
                 <button id='ncIdentificationButton50' type="button" class="btn btn-primary" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">
                     <div class="fixed-length" style="width: 55px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button id='ncIdentificationButton51' type="button" class="btn btn-default" attr.title="{{vari[0].OK}}" (click)="assocWoQtyAccept()" data-dismiss="modal">
+                <button id='ncIdentificationButton51' type="button" class="btn btn-default" attr.title="{{vari[0].OK}}" (click)="assocWoQtyAccept()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK}}</div>
                 </button>
             </div>
