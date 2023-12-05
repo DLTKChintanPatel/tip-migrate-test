@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.AllArgsConstructor;
+
+import java.util.Date;
 
 @AllArgsConstructor
 public class StgCustomerSiteContacts extends StgBase {
@@ -19,6 +25,9 @@ public class StgCustomerSiteContacts extends StgBase {
     private String phoneNumber;
     private String faxNumber;
     private String emailAddress;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
 
     public StgCustomerSiteContacts() {
     }
@@ -93,6 +102,14 @@ public class StgCustomerSiteContacts extends StgBase {
 
     public void setEmailAddress(String emailAddress) {
         this.emailAddress = emailAddress;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override
