@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -717,8 +716,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "drawRedBorder":           false,
                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "location",
-                "ngClickEvent":        this.openLocationCodeFindForm.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "ngClickEvent":            this.openLocationCodeFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -736,8 +736,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "drawRedBorder":           false,
                "dataSource":          this.domain.inspectDetails.ipRec,
                 "bindValue":               "factoryCode",
-                "ngClickEvent":        this.openFactoryCodeFindForm.bind(this),
-                "ngChangeEvent":       this.valChanged.bind(this),
+                "ngClickEvent":            this.openFactoryCodeFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -1937,22 +1938,31 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     locationFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
             this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
-            this.valChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
     }
 
     openFactoryCodeFindForm () {
+        let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
         this.factoryFindForm.loadComponent()
             .then(element => {
-                element.showFindForm("IP", false);
+                element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
             });
     }
 
     factoryFindFormGridClickOK (selectedRows) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
             this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
-            this.valChanged();
+            this.locationCodeOrFactoryCodeChanged();
         }
+    }
+
+    locationCodeOrFactoryCodeChanged(): void {
+        this.isValidFactoryAgainstLocation(this.domain.inspectDetails.ipRec.factoryCode, this.domain.inspectDetails.ipRec.location).then(valid => {
+            if (!valid) {
+                this.domain.inspectDetails.ipRec.factoryCode = "";
+            }
+        });
     }
 
     openWarehouseFindForm () {

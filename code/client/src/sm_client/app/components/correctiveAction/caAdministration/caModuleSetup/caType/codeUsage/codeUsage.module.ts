@@ -9,7 +9,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipZoomMemoFormModule } from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [
@@ -20,6 +20,7 @@ import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
     TipAttachmentBarModule,
     DxHtmlEditorModule,
     TipZoomMemoFormModule,
+    TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
         caTypeCodeUsageState

@@ -18,7 +18,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -501,6 +501,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.itemRemarksTextUpdated();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.itemRemarksMemoContainerComponent, editorConfig);
     }
@@ -516,6 +517,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.summaryRemarksTextUpdated();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.summaryRemarksMemoContainerComponent, editorConfig);
     }
@@ -948,6 +950,17 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.selectedRecord = currentSelectedRecord;
     }
 
+    disableAddSupplierRecoveryButton() {
+        return this.isRecordReadOnly || this.gridDataEdited == true;
+    }
+
+    disableRemoveSupplierRecoveryButton() {
+        return this.disableDeleteButton || this.isRecordReadOnly || this.gridDataEdited == true;
+    }
+
+    disableOkButton() {
+        return this.isRecordReadOnly;
+    }
 }
 
 

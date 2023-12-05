@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
+import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 
 @Component({
   selector: 'tip-work-center-find-form',
@@ -28,6 +29,8 @@ export class WorkCenterFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
     workCenterMRUValues?: string[];
+    locateCode: string;
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -83,10 +86,11 @@ export class WorkCenterFindFormComponent implements OnInit {
         }
 
         this.gridInfo.gridData = [];
-        let params = {
+        let params: FindFormWorkCenterRequestDTO = {
             "workCenter":   this.findFormData.workCenter,
             "description":  this.findFormData.description,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "locateCode":   this.locateCode,
         };
 
         this.angularDataService.findWorkCenterListFindForm(params).subscribe(data =>{
@@ -115,10 +119,11 @@ export class WorkCenterFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, locateCode?: string) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.locateCode = locateCode;
     }
     
     isNullOrEmpty(field) {

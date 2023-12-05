@@ -6,7 +6,7 @@ import { NotificationService } from '../../common/notification/notification.serv
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { NonconformanceCommonController } from './nonconformanceCommon.controller';
+import { NcTaskPlanExtended, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash from 'lodash';
@@ -31,7 +31,7 @@ import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { NcReverseRequestDTO } from '../../common/dataservice/dto/ncReverseRequestDTO.model';
 import { GApprGroupsToLoginRel } from '../../common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -62,6 +62,8 @@ import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-w
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
+import { map } from 'rxjs/operators';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -189,6 +191,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     workFlowStepFind: string;
     purchasingDetailsData: PurchasingDetailReceipt[];
     ncData: NonconformanceDTO;
+    ncTaskPlanGridData: any;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -1040,9 +1043,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     process(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.dispatchEvent("NC_RECORD_PROCESS");
-        });
+        console.log("From Process ===>", this.domain.ncData);
+        this.ncRecord = this.domain.ncData.ncRecord;
+        if(this.ncRecord && this.ncRecord.ncsn){
+            this.getNcTaskPlanGridDataAndValidate();
+        }else{
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                this.domain.dispatchEvent("NC_RECORD_PROCESS");
+            });
+        }
     }
 
     childNcCreationDone() {
@@ -1165,17 +1174,31 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     documentReversalClickOk(): void {
         let comments = this.documentReversalCommentModel;
+        let test = false;
         if (this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T') {
             if (this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '') {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+                showModal('#ncDocumentReversalOk');
                 return;
             } else {
+                test = true;
                 hideModal('#ncDocumentReversalMess');
             }
         } else {
+            test = true;
             hideModal('#ncDocumentReversalMess');
         }
-        this.doReverseNc(comments);
+        if(test) this.doReverseNc(comments); 
+    }
+
+    documentReversalClickCancel() {
+        if(this.isEditingRecord()) {
+            this.documentReversalCommentModel = "";
+            this.domain.isNcUpdating = false;
+        }
+    }
+
+    ncDocumentReversalOkClickOk() {
+        hideModal('#ncDocumentReversalOk');
     }
     
     doReverseNc(comments: string, forceReassignLogin?: string, approvalGroup?: string, newWhoResp?: string): void {
@@ -1324,6 +1347,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.isNcUpdating = true;
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
@@ -2068,7 +2092,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
-            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+            let isHistoryModalOpen = this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen;
+            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus, "isHistoryModalOpen": isHistoryModalOpen };
             let stateToGo = this.domain.stateToReturn;
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
@@ -2713,6 +2738,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.readOnly = true;
         editorConfig.height = 400;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncDiscDescCommentsContainer, editorConfig);
         setHtmlConfigToComponent(this.ncDispInstContainer, editorConfig);
         setHtmlConfigToComponent(this.refToMemoTextContainer, editorConfig);
@@ -3229,5 +3259,77 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    
+    getNcTaskPlanGridDataAndValidate(){
+        let lineNumbers:any = null;
+        let ncLetterList:any = null;
+        let params: NonconformanceTaskLoadRequestDTO = {
+            "businessUnit":       this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "loginId":            this.userData.loginId,
+            "ncsn":               this.ncRecord.ncsn,
+            "lineNumber":         lineNumbers,
+            "fromSQM":            "SQM",
+            "ncLetterList":       ncLetterList //Don't send anything if tasks are consolidated into one letter
+        };
+        
+        this.angularDataService.nonconformanceTaskLoad(params).pipe(map(result => result.body)).subscribe(result => {
+            $log.info('ncTaskPlanGridData received', result);
+            let message = result.message;
+            if (message) {
+                this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.ncTaskPlanGridData = result.taskPlanData ? result.taskPlanData : [];
+                this.validateDueDateAssignToForTaskCode();
+            }
+        });
+       }
+
+       validateDueDateAssignToForTaskCode(){
+        let validationMessage = "";
+        let dateAndAssgnToList:any[] = [];
+        let dateList:any[] = [];
+        let assignToList: any[] = [];
+        for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+            if(((this.ncRecord.ncStatus == 'WD' && this.domain.ncData.ncTypeObject.validateAssignedToDueDateWd == 'T') || (this.ncRecord.ncStatus == 'WCL' && this.domain.ncData.ncTypeObject.validateAssignedToDueDateWcl == 'T')) && (isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))){
+                if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))
+                {
+                    dateAndAssgnToList.push(this.ncTaskPlanGridData[i].taskCode +" Letter: [" +this.ncTaskPlanGridData[i].ncLetter +"]");
+                }else if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && !isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue)){
+
+                    assignToList.push(this.ncTaskPlanGridData[i].taskCode +" Letter: [" +this.ncTaskPlanGridData[i].ncLetter +"]");
+                }else if(isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue) && !isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo))
+                {
+                    dateList.push(this.ncTaskPlanGridData[i].taskCode+" Letter: [" +this.ncTaskPlanGridData[i].ncLetter +"]");
+                }
+            }
+        }
+
+        if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){
+             
+            if(dateAndAssgnToList.length > 0){
+                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                                      + dateAndAssgnToList.toString() + "\n" ;
+            }
+
+            if(assignToList.length > 0){
+                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                                     + assignToList.toString() + "\n";
+            }
+
+            if(dateList.length > 0 ){
+                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                                    + dateList.toString() + "\n" ;
+            }
+            
+        }
+
+        if(validationMessage.length > 0)
+        {
+            this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }else if(isNullOrEmpty(validationMessage)){
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                this.domain.dispatchEvent("NC_RECORD_PROCESS");
+            });
+        }
+    }
 }

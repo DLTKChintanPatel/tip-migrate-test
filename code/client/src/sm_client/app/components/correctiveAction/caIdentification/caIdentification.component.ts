@@ -19,7 +19,7 @@ import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
@@ -73,6 +73,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
+import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
+import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -157,7 +161,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	findFormRowIndex: number;
 	newMaster: ExtendedCaLinkedDocuments;
 	linkNcLetter: any;
-	partNumberList: any;
 	currentDateExtended?: string;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -756,6 +759,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.loadCustomElementsData();
 		setTimeout(() => {
 			this.assignViewDataSources();
+			let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
+            uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		}, 500);
 	}
@@ -1684,6 +1689,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caProjectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -1706,6 +1712,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "maxlength":               255,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caSummary",
                 "ngChangeEvent":		   this.dataModified.bind(this),
                 "zoomMemoEvent":       	   this.openZoomMemoFormIdent.bind(this),
@@ -1726,6 +1733,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":          	   this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caPo",
                 "ngBlurEvent":        	   this.lookUpPO.bind(this),
                 "ngChangeEvent":           this.updateReleaseNum.bind(this),
@@ -1747,6 +1755,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caLn",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -1765,6 +1774,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "releaseNum",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -1785,6 +1795,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "mfgPartNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "ngClickEvent":            this.openMfgPartFindForm.bind(this),
@@ -1805,6 +1816,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caDateCreat",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1823,6 +1835,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caSupPn",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "ngClickEvent":        	   this.openSupPartFindForm.bind(this),
@@ -1842,6 +1855,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              true,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caSupplier",
                 "dropdownselection":       "supplierList",
                 "ngChangeEvent":           this.onSupplierChange.bind(this),
@@ -1864,6 +1878,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              true,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "siteCode",
                 "dropdownselection":       "siteCodeList",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -1882,10 +1897,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              true,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caLocation",
                 "dropdownselection":       "locationCodeList",
                 "ngClickEvent":        	   this.openLocationFindForm.bind(this),
                 "ngChangeEvent":      	   this.dataModified.bind(this),
+				"ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
@@ -1901,6 +1918,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "workSupervisor",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "ngClickEvent":        	   this.openLoginIdFindForm.bind(this),
@@ -1922,9 +1940,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "workCenter",
                 "ngChangeEvent":           this.changeWorkCenter.bind(this),
                 "ngClickEvent":        	   this.openWorkCenterFindForm.bind(this),
+				"ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
@@ -1941,6 +1961,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":     false,
                 "isReadOnly":        true,
                 "dataSource":        this.caRecord,
+				"dataSourceName":    "caRecord",
                 "bindValue":         "workCenterDesc",
                 "ngChangeEvent":	   this.dataModified.bind(this),
                 "helpdoc_key":       "WORK_CENTER"
@@ -1953,6 +1974,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "workOrder",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "ngClickEvent":       	   this.openWorkOrderFindForm.bind(this),
@@ -1977,6 +1999,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caLotQty",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1995,6 +2018,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caQtyInsp",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2013,6 +2037,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caQtyNc",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2032,6 +2057,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isRequired":              false,
             "drawRedBorder":           false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "caPn",
             "ngClickEvent":            this.openPartNumberFindForm.bind(this),
             "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2055,6 +2081,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isRequired":              false,
             "drawRedBorder":           false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "partDescription",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -2072,6 +2099,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isRequired":              false,
             "drawRedBorder":           false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "caPnRev",
             "maxlength":               20,
             "isLockIconVisible":       false,
@@ -2090,6 +2118,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isRequired":              false,
             "drawRedBorder":           false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "caCommodity",
             "maxlength":               81,
             "isLockIconVisible":       false,
@@ -2108,6 +2137,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isRequired":              false,
             "drawRedBorder":           false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "caModelNumber",
             "maxlength":               50,
             "isLockIconVisible":       false,
@@ -2126,6 +2156,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isRequired":              false,
             "drawRedBorder":           false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "dropdownselection":       "partCriticalityList",
             "bindValue":               "caPartCriticality",
             "isLockIconVisible":       false,
@@ -2144,6 +2175,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isRequired":              false,
             "drawRedBorder":           false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "mslLevel",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -2160,6 +2192,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "productGroup",
             "ngChangeEvent":      	   this.dataModified.bind(this),
             "ngClickEvent":        	   this.openProductGroupFindForm.bind(this),
@@ -2179,6 +2212,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "productSubgroup",
             "ngChangeEvent":      	   this.dataModified.bind(this),
             "ngClickEvent":        	   this.openProductSubGroupFindForm.bind(this),
@@ -2198,6 +2232,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "caEndItemSn",
             "ngChangeEvent":      	   this.dataModified.bind(this),
             "maxlength":               40,
@@ -2216,6 +2251,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "partStdCost",
             "ngChangeEvent":      	   this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -2233,6 +2269,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSource":              this.caRecord,
+			"dataSourceName":          "caRecord",
             "bindValue":               "workOrderCost",
             "ngChangeEvent":      	   this.dataModified.bind(this),
             "isLockIconVisible":       false,
@@ -2252,6 +2289,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caDateReq",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2269,6 +2307,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caContract",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "ngClickEvent":        	   this.openContractFindForm.bind(this),
@@ -2289,6 +2328,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caDrawNum",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "maxlength":               30,
@@ -2308,6 +2348,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "planner",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isDrilldown":             true,
@@ -2329,6 +2370,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caBuyer",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isDrilldown":             true,
@@ -2350,6 +2392,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "dateResponseReceived",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2368,6 +2411,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caInspector",
                 "isDrilldown":             true,
                 "drilldownClickEvent": 	   this.drilldownCaInspector.bind(this),
@@ -2389,6 +2433,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caDrawRev",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "maxlength":               10,
@@ -2408,6 +2453,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caExtension",
                 "ngBlurEvent":         	   this.extensionDateModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2426,6 +2472,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "dateIdentified",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2444,6 +2491,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "modLinkFrom",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -2461,6 +2509,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "modLinkSn",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -2478,6 +2527,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEvent":     this.drilldownWhoModified.bind(this),
@@ -2497,6 +2547,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -2514,8 +2565,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caFactoryCode",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
+				"ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
                 "dropdownselection":       "factoryList",
                 "ngClickEvent":        		(this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? null : this.openFactoryFindForm.bind(this),
                 "maxlength":               10,
@@ -2535,6 +2588,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caProgramcode",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "ngClickEvent":        	   this.openProgramFindForm.bind(this),
@@ -2555,6 +2609,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caProject",
                 "ngClickEvent":            this.openProjectFindForm.bind(this),
                 "ngBlurEvent":             this.lookUpProject.bind(this),
@@ -2576,6 +2631,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "customerCanumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "maxlength":               30,
@@ -2594,6 +2650,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "customerNumber",
                 "ngClickEvent":        	   this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2613,6 +2670,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "customerDueDate",
                 "max":                     "9999-12-31",
                 "min":                     "1900-01-01",
@@ -2633,6 +2691,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "dateSubmitToCust",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -2650,6 +2709,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "fracasIdentifier",
                 "dropdownselection":       "fracasIdentifierList",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2669,6 +2729,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "lotNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "maxlength":               50,
@@ -2689,6 +2750,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "salesOrderNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "maxlength":               20,
@@ -2708,6 +2770,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "salesOrderLineNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "maxlength":               10,
@@ -2726,6 +2789,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "caPriority",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "maxlength":               30,
@@ -2743,6 +2807,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldReadOnly("editOwnerWoReverse"),
                 "dataSource":              this.caRecord,
+				"dataSourceName":          "caRecord",
                 "bindValue":               "owner",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "ngClickEvent":        	   this.openOwnerFindForm.bind(this),
@@ -2996,6 +3061,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.caRecord && selectedRow[0]) {
 			this.caRecord.caLocation = selectedRow[0].locateCode;
 			this.dataModified();
+			this.locationFactoryWorkCenterChanged();
 			// this.focusId = "caLocation";
 			// this.doFocus();
 		}
@@ -3020,7 +3086,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openWorkCenterFindForm(): void {
 		this.workCenterFindForm.loadComponent().then(element => {
-			element.showFindForm(false);
+			element.showFindForm(false, this.caType.useLocationWorkCenterRel ? this.caRecord.caLocation : null);
 		});
 	}
 
@@ -3175,7 +3241,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openFactoryFindForm(): void {
 		this.factoryFindForm.loadComponent().then(element => {
-			element.showFindForm("CA", false);
+			element.showFindForm("CA", false, this.caType.useLocationFactoryRel ? this.caRecord.caLocation : null);
 		});
 	}
 
@@ -3269,7 +3335,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	validatePartNumber(partNumber, options) {
         this.addingAssociatedPN = true;
         partNumber = partNumber?.value.toUpperCase();
-        options.setValue(partNumber);
 
         let dataGrid = this.associatedPartListGrid.getGridInstance();
         let idx = dataGrid.getRowIndexByKey(options.key);
@@ -3288,41 +3353,33 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			return;
         }
 
-        this.getPartNumberList().then(() => {
-            itemMaster = this.partNumberList.find(item => {
-                if (item.partNumber === partNumber) {
-                    return item;
-                }
-            });
-            if (itemMaster) {
-                dataGrid.cellValue(idx, "partDescription", itemMaster.partDescription);
-                dataGrid.cellValue(idx, "partRevision", itemMaster.partRevision);
-            } else if (this.caType.pnValidate == 'V') {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PART_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK);
-				dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
-                dataGrid.cellValue(idx, "partDescription", "");
-                dataGrid.cellValue(idx, "partRevision", "");
-            }
-        });
-    }
+		
+		if (partNumber && (options.value != partNumber)) {
+			options.setValue(partNumber);
+			let params: ItemMasterRequestDTO = {
+                "partNumber":   partNumber,
+			    "businessUnit": this.userData.businessUnit
+		    };
 
-	getPartNumberList(): Promise<void> {
-		if (this.partNumberList && this.partNumberList.length > 0) {
-			return Promise.resolve();
+		    this.caIdentificationService.getItemMaster( params ).subscribe( data =>{
+			    if ( data.message ) {
+				    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+				    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+			    } else {
+				    if (data.itemMaster) {
+					    dataGrid.cellValue(idx, "partDescription", data.itemMaster.partDesc);
+                        dataGrid.cellValue(idx, "partRevision", data.itemMaster.partRevision);
+						this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+					} else {
+					    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PART_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK);
+				        dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
+                        dataGrid.cellValue(idx, "partDescription", "");
+                        dataGrid.cellValue(idx, "partRevision", "");
+				    }
+			    }
+		    } );
 		}
-		return new Promise((resolve) => {
-			let params = {
-				"businessUnit": this.userData.businessUnit
-			};
-			this.caIdentificationService.getPartNumberList(params).subscribe(data => {
-				if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-				} else {
-					this.partNumberList = lodash.clone(data.gItemMasterList);
-				}
-			});
-		});
-	}
+    }
 
 	populateProjectRelatedFields(projectRecord: GProject): void {
 		if (this.caRecord) {
@@ -3682,7 +3739,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	disableDeleteAssociatedPN() {
-		return (this.associatedPartNumbersListResult && this.associatedPartNumbersListResult.length == 0) || this.addingAssociatedPN;
+		return (this.associatedPartNumbersListResult && this.associatedPartNumbersListResult.length == 0) || this.addingAssociatedPN || !this.selectedAssociatedPN;
 	}
 
 	closeAssociatedPNModal() {
@@ -4978,6 +5035,46 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                             resolve([]);
                         }
                     });
+            });
+        }
+    }
+
+    locationFactoryWorkCenterChanged(): void {
+        if (this.caType.useLocationFactoryRel == "T" && !isNullOrEmptyString(this.caRecord.caFactoryCode) && !isNullOrEmptyString(this.caRecord.caLocation)) {
+            let params: LocationCodeListRequestDTO = {
+                locateCode:     this.caRecord.caLocation,
+                businessUnit:   this.userData.businessUnit
+            }
+            this.caIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                    let exist: boolean = relations.some(rel => rel.factoryCode == this.caRecord.caFactoryCode);
+                    if (!exist) {
+                        this.caRecord.caFactoryCode = "";
+                        this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
+        if (this.caType.useLocationWorkCenterRel == "T" && !isNullOrEmptyString(this.caRecord.workCenter) && !isNullOrEmptyString(this.caRecord.caLocation)) {
+            let params: LocationCodeListRequestDTO = {
+                locateCode:     this.caRecord.caLocation,
+                businessUnit:   this.userData.businessUnit
+            }
+            this.caIdentificationService.getLocationWorkCenterRelList(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let relations: LocationWorkCenterRelDTO[] = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                    let exist: boolean = relations.some(rel => rel.workCenter == this.caRecord.workCenter);
+                    if (!exist) {
+                        this.caRecord.workCenter = "";
+						this.caRecord.workCenterDesc = "";
+                        this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
             });
         }
     }

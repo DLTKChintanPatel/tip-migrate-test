@@ -40,7 +40,7 @@ import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservic
 import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
@@ -835,7 +835,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                         $log.info("saveOrUpdateDmDocument response: ", data);
                         if (data.message && data.message != "AUTO_PROCESS") {
-                            this.showWarningMessage(data.message);
+                            if (data.validationFailed){
+                                this.handleValidationErrors(data.message, data.validationFailed);
+                                this.domain.dmData.attachedDocuments = this.attachedDocuments;
+                            } else {
+                                this.showWarningMessage(data.message);
+                            }
                         } else if (data.dmDocument) {
                             if (!this.domain.dmData.dmRecord.dmsn) {
                                 this.domain.dmResults.push(data.dmDocument);
@@ -849,15 +854,16 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                             this.domain.deleteDisable = false;
                             this.domain.saveDataDisable = true;
                             this.domain.makeDmCopy();
-                            if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
-                                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
-                            } else {
-                                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
-                            }
                             if (data.message && data.message === "AUTO_PROCESS") {
                                 this.processDm();
                             }
                         }
+                        if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
+                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                        } else {
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        }
+                        
                     });
                 }
             });
@@ -2001,6 +2007,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     setEditorConfigToComponent(component: DxHtmlEditorComponent): void {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(component, editorConfig);
     }
 

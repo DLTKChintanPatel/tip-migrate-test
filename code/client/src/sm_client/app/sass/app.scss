@@ -4332,6 +4332,11 @@ input[type=checkbox], input[type=radio] {
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Unifont';
+  src: url('../../fonts/unifont-15.1.01.otf') format('opentype');
+}
+
 //.form-group {
 //  position: relative;
 //  display: flex;
@@ -4852,6 +4857,14 @@ div.camera-modal > div.modal-dialog {
   overflow : auto
 }
 
+.dx-htmleditor-content {  
+  font-family: Unifont;  
+}
+
+.note-editable { 
+  font-family: 'Unifont' !important;
+}
+
 .customElementInputBox {
   color: #555;background-color: #fff;background-image: none;border: 1px solid #ccc;border-radius: 4px;
 }
@@ -5039,6 +5052,12 @@ a.title, a > span.title {
   cursor: not-allowed !important;
   background-color: #eee;
   opacity: 1;
+}
+
+.iconButtonDisabled {
+  cursor: not-allowed !important;
+  pointer-events: none; 
+  opacity: .5;
 }
 
 .dx-datagrid-group-panel .dx-group-panel-message {
@@ -5291,4 +5310,9 @@ input:checked + .slider-enabled:before {
 
 .note-editor.note-frame.fullscreen {
   background-color: white;
-  }
+}
+
+.tip-red-border {
+  border: 1px solid $tipweb-red-clr;
+  border-radius: 3px;
+}

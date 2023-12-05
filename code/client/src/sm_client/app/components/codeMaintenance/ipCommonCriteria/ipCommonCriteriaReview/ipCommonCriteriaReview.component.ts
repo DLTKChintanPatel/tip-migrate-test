@@ -5,7 +5,7 @@ import lodash from "lodash";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
@@ -201,6 +201,7 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
                     self.reviewTextEdited();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
 
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);

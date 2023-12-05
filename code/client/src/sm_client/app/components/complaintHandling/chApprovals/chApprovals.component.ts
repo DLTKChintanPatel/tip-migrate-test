@@ -21,7 +21,7 @@ import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/datas
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { showModal, hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -1154,6 +1154,11 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             "readOnly": 'true',
             "disabled": 'false'
         };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.instructionsMemoComponent, editorConfig);
     }
 
@@ -1165,6 +1170,11 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             "value":    'descriptionText',
             "readOnly": 'false',
             "disabled": 'false'
+        };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.instructionsMemoForModalComponent, editorConfig);
     }

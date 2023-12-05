@@ -7,6 +7,7 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/com
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 
 
 @Injectable({
@@ -109,6 +110,10 @@ export class IpMainIdentService {
         return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(
             map(response => response.body)
         )
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
+        return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
     }
 
 

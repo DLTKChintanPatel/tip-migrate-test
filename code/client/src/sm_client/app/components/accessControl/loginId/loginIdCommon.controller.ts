@@ -146,7 +146,7 @@ export class LoginIdCommonController extends BaseComponentController {
             };
 
             this.loginIdService.getAdhocAttachment(params).subscribe(result => {
-                if (result.attachment) {
+                if (result?.attachment) {
                     this.domain.digitalSignatureImageSrc = result.attachment;
                 } else {
                     this.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
@@ -766,9 +766,9 @@ export class LoginIdCommonController extends BaseComponentController {
 
     triggerDisablePersonnelId() {
         if (this.domain.isCreatingNew) {
-            this.domain.disablePersonnelId = this.domain.personnelIdLocked;
+            this.domain.disablePersonnelId = this.domain.personnelIdLocked || this.userData.businessUnitObj.activateTmPm != 'T';
         } else if (!this.domain.showingInactiveRecords && this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
-            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? false : true;
+            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? this.userData.businessUnitObj.activateTmPm != 'T' : true;
         } else {
             this.domain.disablePersonnelId = true;
         }

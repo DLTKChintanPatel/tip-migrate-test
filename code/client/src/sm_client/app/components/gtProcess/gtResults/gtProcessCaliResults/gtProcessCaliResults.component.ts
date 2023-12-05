@@ -43,7 +43,7 @@ import { GetCalRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GtCertificationLetterDTO } from 'src/sm_client/app/common/dataservice/dto/gtCertificationLetterDTO.model';
 import { SaveLabelDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLabelDataRequestDTO.model';
 import { LabelGtCal } from 'src/sm_client/app/common/dataservice/domain/labelGtCal.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -1640,6 +1640,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     self.remarkChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isReadOnlyOrNoEditClsAccess();
         setHtmlConfigToComponent(this.inspRemarkContainerEditorComponent, editorConfig);

@@ -3,7 +3,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ImSetupDomain} from '../imSetup.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
@@ -90,6 +90,7 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
                     this.updateTcmParamsCommentsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
     }

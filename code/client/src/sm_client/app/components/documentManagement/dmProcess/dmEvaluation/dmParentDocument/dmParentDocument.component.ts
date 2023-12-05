@@ -18,7 +18,7 @@ import { FactoryFindFormComponent, FactoryFindFormEvent } from "src/sm_client/ap
 import { FracasIdentifierFindFormComponent, fracasIdentifierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { DmTypeDomain } from "src/sm_client/app/components/codeMaintenance/dmType/dmType.domain";
-import { copyProperties, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { StateParams } from "@uirouter/core";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import lodash from "lodash";
@@ -78,6 +78,8 @@ import {
 import { FileFormComponent, FileFormParamsType, FileFormSubmitEvent } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.component";
 import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 
 @Component({
     selector: 'dmParentDocument',
@@ -485,15 +487,47 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
         this.domain.dmData.dmRecord.location = selectedRow[0].locateCode;
-        this.recordEdited();
+        this.locationCodeOrFactoryCodeChanged();
     }
 
     openFactoryFindForm(): void {
-        this.factoryFindForm.loadComponent().then(element => element.showFindForm('DM'));
+        let useLocationToFactoryRel = this.domain.dmData.dmType.useLocationFactoryRel=='T'
+        this.factoryFindForm.loadComponent().then(element =>
+            element.showFindForm('DM', false, useLocationToFactoryRel ? this.domain.dmData.dmRecord.location : null)
+        );
     }
 
     factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
         this.domain.dmData.dmRecord.factoryCode = selectedRow[0].factoryCode;
+        this.locationCodeOrFactoryCodeChanged();
+    }
+
+    locationCodeOrFactoryCodeChanged(){
+        let self = this;
+        if(self.domain.dmData?.dmType?.useLocationFactoryRel=='T'){
+            if(!isNullOrEmptyString(self.domain.dmData.dmRecord.factoryCode) && !isNullOrEmptyString(self.domain.dmData.dmRecord.location)){
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     self.domain.dmData.dmRecord.location,
+                    appliesToDm:    'T',
+                    businessUnit:   self.userData.businessUnit,
+                    queryLbu:       false,
+                }
+                self.dmParentDocumentService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = self.getVariMessage(data.message);
+                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.dmData.dmRecord.factoryCode);
+                        if(!isMatchFound){
+                            self.domain.dmData.dmRecord.factoryCode = "";
+                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            }
+        }
         this.recordEdited();
     }
 
@@ -2508,6 +2542,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "factoryCode",
                 "ngClickEvent":            this.openFactoryFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -2590,6 +2625,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "location",
                 "ngClickEvent":            this.openLocationForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

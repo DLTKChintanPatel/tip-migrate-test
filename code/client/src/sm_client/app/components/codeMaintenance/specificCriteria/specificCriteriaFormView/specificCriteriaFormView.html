@@ -244,7 +244,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView15' type="radio" [disabled]="readOnly  || isToleranceControlCustom" name="measurementTypeA" [(ngModel)]="domain.record.measurementType" value="A" 
+                                <input id='specificCriteriaFormView15' type="radio" [disabled]="readOnly  || isToleranceControlCustom" name="measurementType" [(ngModel)]="domain.record.measurementType" value="A" 
                                 (ngModelChange)="measurementReqToggle()" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:24')">
                                 {{vari[0].ATTRIBUTE}}
                             </label>              
@@ -264,7 +264,7 @@
                         <div class="col-sm-6" >
                             <label class="fixed-length" >
                                 <input id='specificCriteriaFormView17' type="radio" [disabled]="readOnly  || isToleranceControlCustom" [(ngModel)]="domain.record.measurementType" value="V" (ngModelChange)="measurementReqToggle()"
-                                (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:26')" name="measurementTypeV">
+                                (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:26')" name="measurementType">
                                 {{vari[0].VARIABLE}}
                             </label>                
                         </div>
@@ -297,21 +297,21 @@
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
                                     <input id='specificCriteriaFormView21' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly " [(ngModel)]="domain.record.machineDataRetrievalMethod" value="S" (ngModelChange)="dataChanged()"
-                                    (focus)="helpModalListener(vari[0].STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')" name="machineDataRetrievalMethodS">
+                                    (focus)="helpModalListener(vari[0].STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')" name="machineDataRetrievalMethod">
                                     {{ vari[0].STATIC }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
                                     <input id='specificCriteriaFormView22' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="P" (ngModelChange)="dataChanged()"
-                                    (focus)="helpModalListener(vari[0].POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')" name="machineDataRetrievalMethodP">
+                                    (focus)="helpModalListener(vari[0].POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')" name="machineDataRetrievalMethod">
                                     {{ vari[0].POLLING }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
                                     <input id='specificCriteriaFormView23' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="A" (ngModelChange)="dataChanged()"
-                                    (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')" name="machineDataRetrievalMethodA">
+                                    (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')" name="machineDataRetrievalMethod">
                                     {{ vari[0].AUTO_ACCEPT }}
                                 </label>                
                             </div>
@@ -344,13 +344,13 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView25' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType1" (ngModelChange)="dataChanged()"
+                                <input id='specificCriteriaFormView25' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')" > {{ vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>  
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12"> 
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView26' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyTypeM" (ngModelChange)="dataChanged()"
+                                <input id='specificCriteriaFormView26' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyType" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')"> {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>                     
                         </div>
@@ -358,7 +358,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView27' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyTypeS" (ngModelChange)="dataChanged()"
+                                <input id='specificCriteriaFormView27' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyType" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" > {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label> 
                         </div>
@@ -444,20 +444,20 @@
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView30' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="B" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceTypeB" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:41')" > {{ vari[0].BI_LATETERAL }}
+                                name="toleranceType" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:41')" > {{ vari[0].BI_LATETERAL }}
                             </label>                      
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView31' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="U" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceTypeU" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:42')" > {{ vari[0].UNILATERAL }}
+                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:42')" > {{ vari[0].UNILATERAL }}
                             </label> 
     
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
                                 <input id='specificCriteriaFormView32' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="X" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceTypeX" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:43')" > {{ vari[0].UNILATERAL_MAX_ONLY }}
+                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:43')" > {{ vari[0].UNILATERAL_MAX_ONLY }}
                             </label>                   
                         </div>
                     </div>
@@ -465,46 +465,46 @@
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView33' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="N" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceTypeN" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:44')" > {{ vari[0].UNILATERAL_MIN_ONLY }}
+                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:44')" > {{ vari[0].UNILATERAL_MIN_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
                                 <input id='specificCriteriaFormView34' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="M" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceTypeM" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:45')" > {{ vari[0].UNILATERAL_MIN_MAX }}
+                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:45')" > {{ vari[0].UNILATERAL_MIN_MAX }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView35' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="T" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceTypeT" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:46')"> {{ vari[0].TARGET_ONLY }}
+                                name="toleranceType" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:46')"> {{ vari[0].TARGET_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
-                                <input id='specificCriteriaFormView36' type="radio" name="toleranceTypeK" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="K" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].DATE_CAPTURE }}
+                                <input id='specificCriteriaFormView36' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="K" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].DATE_CAPTURE }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
-                                <input id='specificCriteriaFormView37' type="radio" name="toleranceTypeD" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="D" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView37' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="D" (ngModelChange)="toleranceTypeToggle()"
                                 (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:47')" > {{ vari[0].DATA_COLLECTION }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
-                                <input id='specificCriteriaFormView38' type="radio" name="toleranceTypeA" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="A" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].DATA_COLLECTION_ALPHA_NUMERIC }}
+                                <input id='specificCriteriaFormView38' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="A" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].DATA_COLLECTION_ALPHA_NUMERIC }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
-                                <input id='specificCriteriaFormView39' type="radio" name="toleranceTypeC" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="C" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView39' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="C" (ngModelChange)="toleranceTypeToggle()"
                                 (focus)="helpModalListener(vari[0].CUSTOM, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:48')" > {{ vari[0].CUSTOM }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
-                                <input id='specificCriteriaFormView40' type="radio" name="toleranceTypeP" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" 
+                                <input id='specificCriteriaFormView40' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" 
                                 [(ngModel)]="domain.record.toleranceType" value="P" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].POSITION }}
                             </label>                   
                         </div>
@@ -552,8 +552,8 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].BILETERAL_TOLERANCE }}</label>
-                            <input id='specificCriteriaFormView44' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue" 
-                            oninput = "makeValidFloatingPointData(this,7,6)" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
+                            <input id='specificCriteriaFormView44' type="text" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue" 
+                            makeValidFloatingPointData [integerLen]="7" [floatLen]="6" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:54')" />                      
                         </div>
@@ -673,28 +673,28 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label>
-                                    <input id='specificCriteriaFormView56' type="radio" name="periodTypeN" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="N" (ngModelChange)="scheduleTypeToggle()"
+                                    <input id='specificCriteriaFormView56' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="N" (ngModelChange)="scheduleTypeToggle()"
                                     (focus)="helpModalListener(vari[0].NONE, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:62')" >
                                     {{ vari[0].NONE }}
                                 </label> 
                             </div>
                             <div class="col-sm-6">   
                                 <label>
-                                    <input id='specificCriteriaFormView57' type="radio" name="periodTypeS" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="S" (ngModelChange)="scheduleTypeToggle()"
+                                    <input id='specificCriteriaFormView57' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="S" (ngModelChange)="scheduleTypeToggle()"
                                     (focus)="helpModalListener(vari[0].TIME, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:63')" >
                                     {{ vari[0].TIME }}
                                 </label>  
                             </div>
                             <div class="col-sm-6"> 
                                 <label>
-                                    <input id='specificCriteriaFormView58' type="radio" name="periodTypeQ" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="Q" (ngModelChange)="scheduleTypeToggle()"
+                                    <input id='specificCriteriaFormView58' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="Q" (ngModelChange)="scheduleTypeToggle()"
                                     (focus)="helpModalListener(vari[0].QUANTITY, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:64')" >
                                     {{ vari[0].QUANTITY }}
                                 </label>                     
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <input id='specificCriteriaFormView59' type="radio" name="periodTypeE" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="E" (ngModelChange)="scheduleTypeToggle()"
+                                    <input id='specificCriteriaFormView59' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="E" (ngModelChange)="scheduleTypeToggle()"
                                     (focus)="helpModalListener(vari[0].EXPIRES, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:65')" >
                                     {{ vari[0].EXPIRES }}
                                 </label> 
@@ -868,14 +868,14 @@
             <div class="modal-body">
                 <div class="col-md-6">
                     <label>
-                        <input id='specificCriteriaFormView64' type="radio" name="searchOnAssetTypeAssetNumber" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
+                        <input id='specificCriteriaFormView64' type="radio" name="searchOnAssetTypeAsset" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
                         (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:76')">
                         {{ vari[0].ASSET_NUMBER }}
                     </label>                      
                 </div>
                 <div class="col-md-6">
                     <label>
-                        <input id='specificCriteriaFormView65' type="radio" name="searchOnAssetTypeAssetFamily" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
+                        <input id='specificCriteriaFormView65' type="radio" name="searchOnAssetTypeAsset" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
                         (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:77')">
                         {{ vari[0].ASSET_FAMILY }}
                     </label>                      
@@ -904,14 +904,14 @@
             <div class="modal-body">
                 <div class="col-md-6">
                     <label>
-                        <input id='specificCriteriaFormView66' type="radio" name="searchOnAssetTypeAssetNumber" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
+                        <input id='specificCriteriaFormView66' type="radio" name="searchOnAssetTypeAsset1" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
                         (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:78')" >
                         {{ vari[0].ASSET_NUMBER }}
                     </label>                      
                 </div>
                 <div class="col-md-6">
                     <label>
-                        <input id='specificCriteriaFormView67' type="radio" name="searchOnAssetTypeAssetFamily" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
+                        <input id='specificCriteriaFormView67' type="radio" name="searchOnAssetTypeAsset1" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
                         (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:79')" >
                         {{ vari[0].ASSET_FAMILY }}
                     </label>                      

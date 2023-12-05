@@ -2898,6 +2898,15 @@ import { UpdateTraceSplitResponseDTO } from './dto/updateTraceSplitResponseDTO.m
 import { AmTypeToPfCodeRelListRequestDTO } from './dto/amTypeToPfCodeRelListRequestDTO.model';
 import { AmTypeToPfCodeRelListResponseDTO } from './dto/amTypeToPfCodeRelListResponseDTO.model';
 import { SaveAmTypeToPfCodeRelRequestDTO } from './dto/saveAmTypeToPfCodeRelRequestDTO.model';
+import { LocationFactoryRelDeleteRequestDTO } from './dto/locationFactoryRelDeleteRequestDTO.model';
+import { LocationFactoryRelListResponseDTO } from './dto/locationFactoryRelListResponseDTO.model';
+import { LocationFactoryRelSaveUpdateRequestDTO } from './dto/locationFactoryRelSaveUpdateRequestDTO.model';
+import { LocationWorkCenterRelDeleteRequestDTO } from './dto/locationWorkCenterRelDeleteRequestDTO.model';
+import { LocationWorkCenterRelListResponseDTO } from './dto/locationWorkCenterRelListResponseDTO.model';
+import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCenterRelSaveUpdateRequestDTO.model';
+import { FindFormWorkCenterRequestDTO } from './dto/findFormWorkCenterRequestDTO.model';
+import { FindFormFactoryCodeRequestDTO } from './dto/findFormFactoryCodeRequestDTO.model';
+import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -3084,7 +3093,7 @@ export class AngularDataService {
         return queryJson;
     }
 
-    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, preProcess?: (response: T) => any) {
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, fromLastActivityTime: boolean, shouldUpdateSessionTimeout: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
             tap((response: any) => {
                     if (preProcess) {
@@ -3095,7 +3104,9 @@ export class AngularDataService {
                     if (response?.url && !fromLastActivityTime) {
                         this.updateResponses(hideLoadPanel);
                     }
-                    this.updateSessionTimeout();
+                    if (shouldUpdateSessionTimeout) {
+                        this.updateSessionTimeout();
+                    }
                     if (!this.getPollForLoggedInUsersTimeout()) {
                         this.pollForLoggedInUsers();
                     }
@@ -3170,7 +3181,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
-            return this.processPutResponse(putObservable, hideLoadPanel, false, () => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3185,7 +3196,7 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
-            return this.processPutResponse(putObservable, hideLoadPanel, false,() => {
+            return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
                 console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
@@ -3277,7 +3288,7 @@ export class AngularDataService {
                 this.lastUserActivityUpdated = this.lastUserActivity;
                 //$log.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
                 const putObservable = this.http.put<void>(queryUrl, queryParams);
-                return firstValueFrom(this.processPutResponse(putObservable, false, false, () => {}).pipe(map(response => response))).then(() => {
+                return firstValueFrom(this.processPutResponse(putObservable, false, false, false, () => {}).pipe(map(response => response))).then(() => {
                     }, response => {
                     $log.error('Server Request Error: ', response);
                     $log.info('response: ', response.statusText);
@@ -3418,7 +3429,7 @@ export class AngularDataService {
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
-            return firstValueFrom(this.processPutResponse(putObservable, false, true,() => {}).pipe(map(response => response.body))).then(data => {
+            return firstValueFrom(this.processPutResponse(putObservable, false, true, false, () => {}).pipe(map(response => response.body))).then(data => {
                 let actualLastActive: number = this.lastUserActivity;
                 data.loggedInUsersList.forEach(item => {
                     if (item.loginId == this.getUser().getUserData().loginId) {
@@ -4239,6 +4250,10 @@ export class AngularDataService {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
     }
 
+    getPartNumberInfoList(params: PartNumberInfoRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('itemMaster/getPartNumberInfoList', params).pipe(map(response => response.body));
+    }
+
     findCauseCodeList(params: FindFormCauseCodeRequestDTO) {
         return this.doPut<FindFormCauseCodeResponseDTO>('find/getCauseCode', params).pipe(map(response => response.body));
     }
@@ -4279,7 +4294,7 @@ export class AngularDataService {
         return this.doPut<FindFormPartCriticalityListResponseDTO>('find/partCriticality', params, hideLoadPanel).pipe(map(response => response.body));
     }
 
-    getFactoryList(params: FactoryCodeListRequestDTO) {
+    getFactoryList(params: FindFormFactoryCodeRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesPerModule', params).pipe(map(response => response.body));
     }
 
@@ -4414,7 +4429,7 @@ export class AngularDataService {
         return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params).pipe(map(response => response.body));
     }
 
-    findWorkCenterListFindForm(params: WorkCenterListRequestDTO) {
+    findWorkCenterListFindForm(params: FindFormWorkCenterRequestDTO) {
         return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params).pipe(map(response => response.body));
     }
 
@@ -13380,5 +13395,29 @@ saveOrUpdateAccessControlModule(params) {
 
     saveAmTypeToPfCodeRel(params: SaveAmTypeToPfCodeRelRequestDTO) {
         return this.doPut<AmTypeToPfCodeRelListResponseDTO>('audit/saveAmTypeToPfCodeRel', params);
+    }
+
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
+        return this.doPut<LocationFactoryRelListResponseDTO>('ncGeneral/getLocationFactoryRelList', params);
+    }
+
+    saveUpdateLocationFactoryRel(params: LocationFactoryRelSaveUpdateRequestDTO) {
+        return this.doPut<LocationFactoryRelListResponseDTO>('ncGeneral/saveUpdateLocationFactoryRel', params);
+    }
+
+    deleteLocationFactoryRel(params: LocationFactoryRelDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ncGeneral/deleteLocationFactoryRel', params);
+    }
+
+    getLocationWorkCenterRelList(params: LocationCodeListRequestDTO) {
+        return this.doPut<LocationWorkCenterRelListResponseDTO>('ncGeneral/getLocationWorkCenterRelList', params);
+    }
+
+    saveUpdateLocationWorkCenterRel(params: LocationWorkCenterRelSaveUpdateRequestDTO) {
+        return this.doPut<LocationWorkCenterRelListResponseDTO>('ncGeneral/saveUpdateLocationWorkCenterRel', params);
+    }
+
+    deleteLocationWorkCenterRel(params: LocationWorkCenterRelDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ncGeneral/deleteLocationWorkCenterRel', params);
     }
 }

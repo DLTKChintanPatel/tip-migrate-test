@@ -20,7 +20,7 @@ import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipA
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
@@ -222,6 +222,11 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     setAuditEditorConfig(): void {
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.auditTextHtmlEditor, editorConfig);
     }
 
@@ -239,6 +244,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
                     this.dataChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.instructionHtmlEditor, editorConfig);
     }

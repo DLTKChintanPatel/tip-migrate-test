@@ -54,7 +54,7 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
                                 <input id='mdRoutingRoute5' type="text" capitalize="true" class="form-control"
-                                    [disabled]="domain.screenIsViewOnly || !domain.newRecord" maxlength="6"
+                                    [disabled]="domain.screenIsViewOnly || !domain.newRecord" maxlength="20"
                                     (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.mrpRouteRev" autocomplete="off">
                             </div>
                         </div>

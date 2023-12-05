@@ -71,6 +71,17 @@
                         (focus)="helpModalListener(vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" />
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8">
+                        <label class="wrap-lablel">{{vari[0].VALIDATE_ASSIGNED_TO_AND_DUE_DATE}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label> {{vari[0].WP_ONLY}}</label> 
+                        <input id='apqTypeActivation11' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.validateAssignedToDueDateWp" 
+                        (focus)="helpModalListener(vari[0].WP, 'Validate_Assigned_To_And_Due_Date')" />
+                    </div>
+                </div>
             </fieldset>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vari[0].DOCUMENT_REVIEW}}</legend>

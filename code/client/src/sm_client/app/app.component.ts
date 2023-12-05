@@ -22,7 +22,7 @@ import { TipDownloadFileComponent } from './components/tipBasicComponents/tip-do
 import { MotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component';
 import { firstValueFrom } from './utils/observableUtils';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from './utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from './utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
@@ -2388,6 +2388,20 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.factorytooperationrelation.factorytooperationrelationquery",
                                         "parentName": "app.factorytooperationrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmFactoryToOperation953 ? this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmLocationToFactoryCode953'),
+                                        "name":       lang.LOCATION_TO_FACTORY_CODE,
+                                        "url":        "app.locationtofactoryrelation.locationtofactoryrelationquery",
+                                        "parentName": "app.locationtofactoryrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToFactoryCode953 ? this.userData.menuAccessMap.MDfrmLocationToFactoryCode953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmLocationToWorkCenter953'),
+                                        "name":       lang.LOCATION_TO_WORK_CENTER,
+                                        "url":        "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
+                                        "parentName": "app.locationtoworkCenterrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToWorkCenter953 ? this.userData.menuAccessMap.MDfrmLocationToWorkCenter953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProcessToDefect953'),
@@ -6614,6 +6628,12 @@ export default class AppComponent extends BaseComponentController implements OnI
 
                 return builtInFunc.call(this, val); // retain the built-in logic
             };
+        };
+        
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.buHomeScreenEditorComponent, editorConfig);
     }

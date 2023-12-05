@@ -77,6 +77,7 @@ export interface ExtendedGtMaster extends Omit<GtMasterResponseDTO, modifiedProp
     toolLimitationComments?: string;
     isToolLimitationCommentUpdated?: boolean;
     isToolLimitationAttachmentUpdated?: boolean;
+    warehouse?: string;
 }
 
 @Injectable({

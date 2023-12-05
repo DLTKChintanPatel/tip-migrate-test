@@ -14,7 +14,7 @@ import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
 import $log from 'hlog';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import lodash from 'lodash';
+import lodash, { List } from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
@@ -28,7 +28,7 @@ import { NcTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataserv
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -173,6 +173,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         config({
 			forceIsoDateParsing: false,
 		})
+
 	}
 
 	ngOnDestroy(): void {
@@ -211,6 +212,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         // this.ncPwAdmin.allowRemoveTaskComplete = 'T';
         // this.ncPwAdmin.allowTaskEditOutOfSeq = 'F'
         //TEST DATA
+        // this.ncType.validateAssignedToDueDateWd = 'T';
+        // this.ncType.validateAssignedToDueDateWcl = 'T';
         this.ncRecord = this.ncDomainData.ncRecord;
         if (!this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'CLS' || this.ncPwAdmin.allowTaskPlanSequence == "F") {
             this.addDeleteDisable = true;
@@ -485,7 +488,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (e.data.isEditable == false) {
                 isEditable = false;
             }
-
+            console.log("editAccess ---> clicked on date action due", editAccess);
             if (editAccess) {
                 if (this.checkNcInWaitingStatus(this.ncRecord.ncStatus) && !this.recordIsViewOnly && isEditable) {
                     if (e.column.dataField === 'inspectComplete' && e.data.inspectCompleteIsEditable) {
@@ -556,7 +559,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     } else if (e.column.dataField === 'ncLetter') {
                         e.cancel = (this.ncType.consolidateTaskPlan != 'T') || !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
                     } else if (e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended') {
-                        e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
+                       // e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
+                        e.cancel = (this.ncPwAdmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus != 'WCL');
                     } else if (e.column.dataField === 'assignTo') {
                         e.cancel = !(this.ncRecord.ncStatus != 'WCL' || this.ncPwAdmin.allowEditKeyTaskData != 'T');
                     } else if ((this.ncRecord.ncStatus != 'WCL' || (this.ncPwAdmin.allowEditDescTaskPlanTemp == 'T'))) {
@@ -759,7 +763,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		if (this.isRowUpdated) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else {
-			if (this.ncRecord.ncStatus == 'CLS') {
+            if (this.ncRecord.ncStatus == 'CLS') {
                 let params = {
                     "currentNumber": this.currentNumber
                 };
@@ -778,6 +782,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
                 }
             }
+        
 		}
 	}
 
@@ -848,14 +853,15 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     saveTaskPlans (hideLoadPanel: boolean = false, cleanup: boolean = false, continueWithoutResultComment: boolean = false, 
-            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false): Promise<void> {
+            continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false, fromInsertTask: boolean = false): Promise<void> {
         let self = this;
         this.validFail = false;
+       // let map = new Map<string, any[]>(); 
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow, this.ncTaskPlanGridData[i])) {
                 continue;
             }
-
+            
             if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
                 this.ncTaskPlanGridData[i].taskComplete = 'T';
                 this.ncTaskPlanGridData[i].isTaskCompleting = true;
@@ -932,7 +938,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 */
             this.ncTaskPlanGridData[i].dateExtended = this.ncTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
             this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;
+
+            
         }
+      
         let ncLettersList;
         let lineNumbers;
         if (this.ncType.consolidateTaskPlan == 'T') {
@@ -1265,7 +1274,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             };
             this.ncTaskPlanGridData.push(taskObject);
         }
-        this.saveTaskPlans(false);
+        this.saveTaskPlans(false, false, false, false, false, true);
     }
 
     updateAttachmentAndMemoText(selectedRows: NcTaskPlanTemplateLower[], lastSequence: number): void {
@@ -1590,6 +1599,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.updateTaskPlanText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
     }
@@ -1604,6 +1614,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.updateResultText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.resultsComments, editorConfig);
         setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
@@ -1611,11 +1622,21 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     setEditorConfigForTaskCodeSelect() {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
     }
 
     setEditorConfigForTemplateSelect() {
         let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
     }
 
@@ -1700,4 +1721,5 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {
         return taskA.taskCode === taskB.taskCode && taskA.taskSequence === taskB.taskSequence;
     }
+
 }

@@ -17,7 +17,7 @@ import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/uti
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
 import { GTaskCode } from "src/sm_client/app/common/dataservice/domain/gTaskCode.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -43,6 +43,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { isNullOrUndefined } from "../../../utils/objectUtils";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -623,9 +624,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         });
     }
 
-    saveTaskPlans() {
+    saveTaskPlans(fromInsertTask?: boolean) {
         let errorMsg = "";
+        let validationMsg = "";
         let failedRowData = null;
+        let validateAssignedToDueDateWpflag = false;
         this.apqTaskPlanGridData.forEach(row => {
             if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
@@ -636,8 +639,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     failedRowData = row;
                 }
             }
+          
         });
-        if (errorMsg.length > 0) {
+        
+        if (errorMsg.length > 0 ) {
             errorMsg = errorMsg.slice(2);
             let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
             return this.tipSharedService.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -698,6 +703,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateTaskDescriptionText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         
@@ -728,6 +734,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.updateTaskResultsText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isScreenViewOnly;
         
@@ -888,6 +895,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.apqTaskCodeTextComponent, editorConfig);
     }
 
@@ -901,12 +913,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     closeAndNavBack() {
 		if (this.isModified) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-		} else {
-			this.navBackToApqProcessing();
+		}  else {
+            this.navBackToApqProcessing();
 		}
 	}
 
     cancelAndNavBack() {
+        // let failedRowData = null;
+        // let validationMsg = "";
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             this.isModified = false;
             this.navBackToApqProcessing();
@@ -1005,7 +1019,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             });
             this.apqTaskPlanGridData.push(taskObject);
         }
-        this.saveTaskPlans();
+        this.saveTaskPlans(true);
     }
 
     findLastSequenceNumber() {
@@ -1562,4 +1576,5 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 })
         }
     }
+
 }

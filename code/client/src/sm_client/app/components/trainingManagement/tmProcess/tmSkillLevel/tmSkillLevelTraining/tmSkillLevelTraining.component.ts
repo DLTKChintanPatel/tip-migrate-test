@@ -33,7 +33,7 @@ import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gIn
 import { TmTrainingType } from "src/sm_client/app/common/dataservice/domain/tmTrainingType.model";
 import { GInspSkillClass } from "src/sm_client/app/common/dataservice/domain/gInspSkillClass.model";
 import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import dxDataGrid from "devextreme/ui/data_grid";
 
 interface TypeCodeDropDownItem {
@@ -925,6 +925,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
                     this.tariningChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isTmSkillLevelViewOnly();
         

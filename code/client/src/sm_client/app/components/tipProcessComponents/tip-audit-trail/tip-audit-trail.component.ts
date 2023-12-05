@@ -13,7 +13,7 @@ import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-b
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
@@ -375,6 +375,11 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   setEditReversalCommentEditorConfig() {
     let editorConfig = getDefaultHtmlEditorConfig();
     editorConfig.height = 250;
+    editorConfig.onContentReady = (e) => {
+      let instance = e.component;
+      let quillInstane = instance.getQuillInstance();
+      removeFontOnPasteFromHtml(quillInstane);
+    };
     setHtmlConfigToComponent(this.editReversalCommentMemoComponent, editorConfig);
   }
 

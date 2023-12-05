@@ -117,4 +117,5 @@ export interface GtMasterHistRequestDTO extends BaseDTO {
     toolCriticalityCode?: string;
     priority?: number;
     gtMasterPk?: number;
+    warehouse?: string;
 }

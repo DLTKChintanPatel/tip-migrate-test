@@ -15,7 +15,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBa
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaDetailService } from "./ipCommonCriteriaDetail.service";
 import $log from 'hlog'
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
@@ -1601,6 +1601,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     this.instTextEdited();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }

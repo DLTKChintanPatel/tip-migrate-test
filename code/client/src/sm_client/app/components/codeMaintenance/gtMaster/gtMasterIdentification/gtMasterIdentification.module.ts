@@ -19,6 +19,7 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { WarehouseFindFormModule } from "../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
 
 @NgModule({
     imports: [
@@ -42,6 +43,7 @@ import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumber
         LoginIdFindFormModule,
         DataSegmentFindFormModule,
         PoNumberFindFormModule,
+        WarehouseFindFormModule,
     ],
     declarations: [GtMasterIdentificationComponent],
 })

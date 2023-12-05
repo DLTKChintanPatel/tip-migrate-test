@@ -127,7 +127,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 
 	getGridConfig() {
 		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-		if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
+		if (this.domain.currentSelectedRecord.enableApprovalRelation != "T") {
 			let locationCodeColumnIndex = gridColumns.findIndex(item => item["dataField"] == 'locateCode');
 			if (locationCodeColumnIndex != -1) {
 				gridColumns.splice(locationCodeColumnIndex, 1);

@@ -39,6 +39,8 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from "../../common/dataserv
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { WorkCenterFindFormEvent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { IPInspectDetailRequestDTO } from "../../common/dataservice/dto/iPInspectDetailRequestDTO.model";
+import { LocationFactoryRelDTO } from "../../common/dataservice/dto/locationFactoryRelDTO.model";
+import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -111,6 +113,7 @@ export class IpInspectCommonController extends BaseComponentController {
     stepChanged: boolean;
     previousOpCode: string;
     previousPartNumber: string;
+    showLimitedRecord: boolean;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -1324,7 +1327,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
         this.ipInspectGridConfig = this.getIpGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
         this.ncGridConfig = this.getNcGridConfig( this.getNCGridColumns( this.vari[0] ) );
-        this.loadNcIpHistoryData(true, self);
+        this.loadNcIpHistoryData(this.showLimitedRecord, self);
     }
     loadNcIpHistoryData(showLimitedRecord, self) {
         let promises = [];
@@ -1486,7 +1489,8 @@ export class IpInspectCommonController extends BaseComponentController {
             {
                 "alignment": 'left',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption":   lang.NC_NUMBER,
+                "cellTemplate": "navigateToLinkedDocTemplate"
             },
             {
                 "alignment": 'left',
@@ -2161,6 +2165,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":   this.newRec,
                 "bindValue":        "location",
                 "ngClickEvent": this.openLocationFind.bind(this),
+                "ngBlurEvent":  this.locationCodeOrFactoryCodeChanged.bind(this),
                 "maxlength":        "60"
             },
             {
@@ -2186,6 +2191,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":   this.newRec,
                 "bindValue":        "factoryCode",
                 "ngClickEvent": this.openFactoryFind.bind(this),
+                "ngBlurEvent":  this.locationCodeOrFactoryCodeChanged.bind(this),
                 "maxlength":        "10"
             },
             {
@@ -2849,6 +2855,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.newRec.productGroup = itemMasterRecord ? itemMasterRecord.prodGroup : null;
         this.newRec.productSubgroup = itemMasterRecord ? itemMasterRecord.productSubgroup : null;
         this.newRec.partCriticalityCode = itemMasterRecord ? itemMasterRecord.partCriticalityCode : null;
+        this.locationCodeOrFactoryCodeChanged();
     }
     clearProcessCodeListExceptBySteps() {
         this.inspectionProcessCodeGridData = this.inspectionProcessCodeGridData.filter(record => this.domain.processCodeByOperationStep.processCode == record.processCode);
@@ -2885,7 +2892,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     openFactoryFind () {
         this.domain.factoryFindForm.loadComponent().then(element => {
-            element.showFindForm("IP", false);
+            element.showFindForm("IP", false, this.myType.useLocationFactoryRel == "T" ? this.newRec.location : null);
         });
     }
 
@@ -2909,6 +2916,7 @@ export class IpInspectCommonController extends BaseComponentController {
     locationFindFormGridClickOK ( rowData ) {
         if (rowData && rowData.length > 0) {
             this.newRec.location = rowData[0].locateCode;
+            this.locationCodeOrFactoryCodeChanged();
         }
     }
 
@@ -3890,5 +3898,45 @@ export class IpInspectCommonController extends BaseComponentController {
 
     setStepQty(stepQty: number) {
         this.domain.stepQty = stepQty ? stepQty : this.domain.woInfo ? this.domain.woInfo.orderQty : null;
+    }
+
+    locationCodeOrFactoryCodeChanged(): void {
+        this.isValidFactoryAgainstLocation(this.newRec.factoryCode, this.newRec.location).then(valid => {
+            if (!valid) {
+                this.newRec.factoryCode = "";
+            }
+        });
+    }
+
+    isValidFactoryAgainstLocation(factoryCode: string, locateCode: string): Promise<boolean> {
+        return new Promise((resolve, reject) => {
+            if (this.myType.useLocationFactoryRel == "T" && lodash.size(factoryCode) && lodash.size(locateCode)) {
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     locateCode,
+                    businessUnit:   this.userData.businessUnit
+                }
+                this.ipInspectService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        reject(false);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList ?? [];
+                        let exist: boolean = relations.some(rel => rel.factoryCode == factoryCode);
+                        if (!exist) {
+                            this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                            resolve(false);
+                        } else {
+                            resolve(true);
+                        }
+                    }
+                });
+            } else {
+                resolve(true)
+            }
+        });
+    }
+
+    showMessageBox(msg: string, modalMode: string): Promise<string> {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
     }
 }

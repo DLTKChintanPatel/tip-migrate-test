@@ -404,11 +404,10 @@
 
             </fieldset>
         </div>
-        <div class="col-md-10 col-sm-12">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+            <legend class="scheduler-border">{{vari[0].NOTIFICATION_TEMPLATE}}</legend>
             <div class="row margin-btn-rows">
-                <div class="col-md-4 col-sm-6">
-                    <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
-                </div>
                 <div class="col-md-6 col-sm-6">
                     <input id='dmTypeActivation23' type="text" class="form-control" [(ngModel)]="domain.dmType.dmTypeExt.notiTempltReassigned"
                            (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly" (blur)="validateNotificationTemplate('notiTempltReassigned')"
@@ -439,7 +438,9 @@
                            (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly"/>
                 </div>
             </div>
+            </fieldset>
         </div>
+        
     </div>
 </div>
 

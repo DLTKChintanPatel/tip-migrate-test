@@ -23,6 +23,18 @@ import { AmReactivateScheduledAuditRequestDTO } from '../../common/dataservice/d
 import { AuditSchedulingTypeRequestDTO } from '../../common/dataservice/dto/auditSchedulingTypeRequestDTO.model';
 import { AmReverseAuditRequestDTO } from '../../common/dataservice/dto/amReverseAuditRequestDTO.model';
 import { AmTypeUpdateSaveRequestDTO } from '../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
+import { AmReportRequestDTO } from '../../common/dataservice/dto/amReportRequestDTO.model';
+
+type ProcessReportOption = {
+	reportType?: any;
+	reportOption?: string;
+	printRelatedAttachments?: boolean;
+	headerImage?: boolean;
+	includeTaskPlanning?: boolean;
+	businessUnit?: string;
+    useEmail?: boolean;
+    includePopUpInformation?: any;
+}
 
 @Component({
     selector: 'audit-process',
@@ -32,6 +44,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     amTypeListGridContainer: string;
     amTypeListGridConfig: TipGridConfig<AmType>;
     amTypeListGridData: AmType[];
+    processReport: ProcessReportOption;
+
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -54,6 +68,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
+        this.processReport = {
+            useEmail: false,
+            headerImage: true,
+            reportOption: "selectedCurAm",
+            printRelatedAttachments: false,
+            businessUnit: this.userData.businessUnit
+        };
 
         if (!this.vari) {
             this.initLanguage();
@@ -222,6 +243,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         return canReactivate;
     }
 
+    reactivateWarning() {
+        showModal('#reactivateWarning');
+    }
+
     reactivateAudit() {
         let selectedRow = this.domain.getSelectedListRow();
         let query = this.domain.getQuery();
@@ -241,13 +266,17 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.tipSharedService.uiRouter.stateService.go('error', {'data': data.message});
                 } else {
                     this.reloadList(data);
+                    this.uiRouter.stateService.go('app.auditprocess.auditlist');
                 }
             });
     }
 
     reloadList(data: AuditListResponseDTO) {
-        this.domain.clearAndInitiate();
+        this.domain.clearAndInitiate(false);
+        
         this.domain.setAuditList(data.auditResponseDTO);
+        this.domain.setCurrentGridResults(data.auditResponseDTO);
+
         if (data.auditResponseDTO.length > 0 && data.auditResponseDTO.length - 1 > this.domain.currentAuditRecordIndex - 1) {
             this.domain.currentAuditRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
@@ -257,7 +286,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         } else {
             this.domain.currentAuditRecordIndex = 0;
         }
-        this.domain.dispatchEvent("AM_RELOAD");
+
+        this.domain.dispatchEvent("AM_RELOAD");       
     }
 
     //Schedule Audit
@@ -607,18 +637,35 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         });
     }
 
+    emailReport() {
+        this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: this.prepParamsForReport()});
+    }
+
+    downloadProcessReport() {
+        this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: this.prepParamsForReport()});
+    }
+
+    printRelAttachDisable() {
+        let result = true;
+        if (this.processReport.reportOption != 'listOfAllAm') {
+            result = false;
+        } else {
+            this.processReport.printRelatedAttachments = false;
+        }
+        return result;
+    }
+
     downloadReport() {
         if (this.validateRequestData()) {
-            this.tipEmailReportComponent.openReportOption();
+            showModal('#processReport');
         }
     }
 
     reportSelectChoice(choice: string) {
         if (choice == 'download') {
-            this.tipDownloadFileComponent
-                   .downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: this.prepParamsForReport()});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: this.prepParamsForReport()});
         } else if (choice == 'email') {
-            this.tipEmailReportComponent.openEmailReport({emailClass: "AmProcessReportDTO", emailParams: this.prepParamsForReport()});
+            this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: this.prepParamsForReport()});
         }
     }
 
@@ -632,10 +679,29 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     prepParamsForReport() {
-        let params = {
-            "amsn": this.domain.sequenceNumber,
-            "businessUnit": this.domain.businessUnit
-        };
+        let params: AmReportRequestDTO = {};
+        params.amsn = this.domain.sequenceNumber;
+        params.amNumber = "";
+        params.amBusinessUnit = this.domain.businessUnit
+        params.reportBusinessUnit = ((this.domain.amRecord && this.domain.amRecord.businessUnit) ?  this.domain.amRecord.businessUnit : this.userData.businessUnit);
+        params.amsnList = [];
+        params.reportOption = this.processReport.reportOption;
+        params.printRelatedAttachments = this.processReport.printRelatedAttachments;
+        params.headerImage = this.processReport.headerImage;
+        if (this.processReport.reportOption == "selectedCurAm") {
+            params.amsnList = [];
+            if (this.domain.selectedListRow && this.domain.selectedListRow.amsn) {
+                params.amsnList.push(this.domain.selectedListRow.amsn);
+            }
+        } else if (this.processReport.reportOption == "selectedAm") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.amsnList = selectedRows.map(item => item.amsn);
+        } else if (!this.processReport || !this.processReport.reportOption) {
+            params.amsn = this.domain.selectedListRow.amsn;
+        } else {
+            params.amsnList = this.domain.auditListGridData.map(item => item.amsn);
+        }
+        params.amsn = this.domain.selectedListRow.amsn;
         return params;
     }
 

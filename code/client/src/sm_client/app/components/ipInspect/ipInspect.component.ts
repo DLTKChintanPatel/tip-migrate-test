@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -23,7 +22,7 @@ import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/
 import { buildfailedOpCode, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -53,9 +52,11 @@ import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseReque
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { map } from 'rxjs/operators';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { getSnFromNumber } from '../../utils/stringUtils';
+import { NonconformanceListDTO } from '../../common/dataservice/dto/nonconformanceListDTO.model';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -75,7 +76,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     disableIncludeInspectionCriteria: boolean;
     disableIncludeDetailedManagementResult: boolean;
     disableMeasurements: boolean;
-    showLimitedRecord: boolean;
     isInitiating: boolean;
     ipTraceGenericName: string;
     gridContainer: string;
@@ -153,6 +153,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     @ViewChild('keyDataGrid') keyDataGridComponent: GridComponent;
     @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
+    @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
 
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
         this.domain.processFindForm.componentSetter(element);
@@ -378,6 +379,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         // } else if (this.parentScope && !objectIsEmpty(this.userData.userParameters)) {
         //     this.parentScope.createIPInspect();
         // }
+    }
+
+    getIpStatus(){
+        let inspStatus = this.domain.inspectDetails?.ipRec?.inspStatus;
+        if(isNullOrUndefined(inspStatus)){
+            inspStatus = this.domain.ipSelectRow?.inspStatus;
+        }
+        return this.domain.ipStatus.get(inspStatus) ?? "";
     }
 
     getIpPwAdmin () {
@@ -1520,6 +1529,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 });
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
+                        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                         this.uiRouter.stateService.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
                     } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
@@ -2596,6 +2606,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
@@ -2624,6 +2639,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
     }
 
@@ -2649,6 +2669,16 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipsn = null;
             this.domain.ipSelectRow = null;
             this.domain.sessionSn = null;
+        }
+    }
+
+    navigateToLinkedDocument(row: NonconformanceListDTO) {
+        let ncsn = getSnFromNumber(row.ncnumber);
+        if (ncsn) {
+            hideModal(this.historyModal.nativeElement);
+            setTimeout(() => {
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+            }, 0);
         }
     }
 }

@@ -88,6 +88,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     previewCritDataList: CriteriaDetailsResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     addCol: {[key: string]: QueryBuilderField;};
+    allSelectedListRows: AuditListResultDTO[];
+    auditListGridData: AuditListResultDTO[];
     
     constructor() {
         super();
@@ -116,7 +118,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     clear() {
     }
 
-    clearAndInitiate() {
+    clearAndInitiate(clearAddCol: boolean = true) {
         this.auditResults = [];
         this.currentGridResults = [];
         this.auditListGridState = "";
@@ -130,7 +132,9 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
         this.amRecord = {};
-        this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
+        if(clearAddCol) {
+            this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
+        }
     }
 
     setCurrentGridResults(results: AuditListResultDTO[]) {

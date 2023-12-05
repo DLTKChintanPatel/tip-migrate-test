@@ -7,7 +7,7 @@ import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeHistoryService } from './gtTypeHistory.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GtTypeHist } from 'src/sm_client/app/common/dataservice/domain/gtTypeHist.model';
@@ -29,6 +29,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 	commentsForType: string;
     certificationReportForType: string;
 	gridHelper: GridHelper;
+    firstload: boolean;
 	@ViewChild("gtTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("gtTypeHistoryAttachment") gtTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -46,11 +47,13 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         this.gtTypeHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
 
         this.gtTypeHistoryList = [];
+        this.firstload = true;
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.angularDataService.returnLanguage();
 			this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.firstload = false;
 			this.loadGtTypeHistory();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
@@ -117,8 +120,9 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 		};
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if (this.gtTypeHistoryList.length > 0) {
+            if (this.gtTypeHistoryList.length > 0 && this.firstload) {
                 this.loadHistoryData(this.gtTypeHistoryList[0]);
+                this.firstload = false;
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes([0]);
@@ -192,6 +196,11 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
 		setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
 		setHtmlConfigToComponent(this.ertificationReportHtmlEditorComponent, editorConfig);
     }

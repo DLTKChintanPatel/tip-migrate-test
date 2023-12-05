@@ -8,7 +8,7 @@ import { MotdDetailService } from './motdDetail.service';
 import { MotdCommonController } from '../motdCommon.controller';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -487,6 +487,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     self.motdTextUpdated();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.motdDetailHtmlEditorComponent, editorConfig);
     }

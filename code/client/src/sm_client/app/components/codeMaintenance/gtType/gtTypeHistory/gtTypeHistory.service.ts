@@ -239,6 +239,11 @@ export class GtTypeHistoryService {
                 "alignment": 'center',
                 "dataField": 'ccAlternateLocationContact',
                 "caption":   lang['CC_ALTER_LOCATION_CONTACT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'requireToolClass',
+                "caption":   lang['ASSET_CLASSIFICATION_REQUIRED']
             }
         ];
         return columns;
