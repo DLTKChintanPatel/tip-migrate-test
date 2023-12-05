@@ -75,8 +75,6 @@ import org.springframework.stereotype.Repository;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import javax.servlet.ServletContext;
-
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -411,7 +409,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo);
                         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
-
+                        stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                        
                         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
                         if (!shouldSkipLower) {
@@ -1554,6 +1553,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
         stgBomLower.setTransType(transType);
+        stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
@@ -3229,6 +3229,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgCustomerSites.setFaxNumber((String) queryResult[16]);
                     stgCustomerSites.setEmailAddress((String) queryResult[17]);
                     stgCustomerSites.setInstitution((String) queryResult[18]);
+                    stgCustomerSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                     response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {
@@ -3340,6 +3341,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgCustomerSiteContacts.setLastName((String) queryResult[8]);
                     stgCustomerSiteContacts.setFirstName((String) queryResult[9]);
                     stgCustomerSiteContacts.setEmailAddress((String) queryResult[10]);
+                    stgCustomerSiteContacts.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() +

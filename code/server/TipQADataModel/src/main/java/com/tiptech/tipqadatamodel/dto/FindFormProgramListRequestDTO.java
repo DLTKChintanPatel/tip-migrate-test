@@ -21,6 +21,8 @@ public class FindFormProgramListRequestDTO extends BaseRequestDTO {
     private String project;
     private String useChTypeToProgram;
     private String chType;
+
+    private boolean ignoreLikeOp;
    
     public String getAppliesToFracas() {
         return appliesToFracas;
@@ -93,7 +95,15 @@ public class FindFormProgramListRequestDTO extends BaseRequestDTO {
     public void setChType(String chType) {
         this.chType = chType;
     }
-    
+
+    public boolean isIgnoreLikeOp() {
+        return ignoreLikeOp;
+    }
+
+    public void setIgnoreLikeOp(boolean ignoreLikeOp) {
+        this.ignoreLikeOp = ignoreLikeOp;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

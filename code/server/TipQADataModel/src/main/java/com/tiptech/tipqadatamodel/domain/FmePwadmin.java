@@ -199,6 +199,10 @@ public class FmePwadmin extends DomainBase implements Pwadmin {
     public void setAlwOverrideCaReq(String alwOverrideCaReq) {
         this.alwOverrideCaReq = alwOverrideCaReq;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 }
 
 

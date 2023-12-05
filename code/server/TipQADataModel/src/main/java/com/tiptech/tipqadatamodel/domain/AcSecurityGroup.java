@@ -43,6 +43,20 @@ public class AcSecurityGroup extends DomainBase {
     // one-to-ont
     private AcSecurityGroupExt acSecurityGroupExt;
 
+    // Ext Fields
+    private String performSkillOverride;
+    private String allowAccessSupplierAudit;
+    private String allowAcAuditTrail;
+    private String allowAcLabelPrint;
+    private String allowFreeformToUser;
+    private String allowDenyApqType;
+    private String allowDenyRskType;
+    private String allowDenyFmeType;
+    private String allowDenyCmType;
+    private String denyAppAccess;
+    private String viewOnlySecurityGroup;
+    private String allowShowSqlForReport;
+
     public AcSecurityGroup() {
     }
 
@@ -349,4 +363,103 @@ public class AcSecurityGroup extends DomainBase {
         this.acSecurityGroupExt = acSecurityGroupExt;
     }
 
+    public String getPerformSkillOverride() {
+        return acSecurityGroupExt == null ? null : acSecurityGroupExt.getPerformSkillOverride();
+    }
+
+    public void setPerformSkillOverride(String performSkillOverride) {
+        this.performSkillOverride = performSkillOverride;
+    }
+
+    public String getAllowAccessSupplierAudit() {
+        return allowAccessSupplierAudit;
+    }
+
+    public void setAllowAccessSupplierAudit(String allowAccessSupplierAudit) {
+        this.allowAccessSupplierAudit = allowAccessSupplierAudit;
+    }
+
+    public String getAllowAcAuditTrail() {
+        return allowAcAuditTrail;
+    }
+
+    public void setAllowAcAuditTrail(String allowAcAuditTrail) {
+        this.allowAcAuditTrail = allowAcAuditTrail;
+    }
+
+    public String getAllowAcLabelPrint() {
+        return allowAcLabelPrint;
+    }
+
+    public void setAllowAcLabelPrint(String allowAcLabelPrint) {
+        this.allowAcLabelPrint = allowAcLabelPrint;
+    }
+
+    public String getAllowFreeformToUser() {
+        return allowFreeformToUser;
+    }
+
+    public void setAllowFreeformToUser(String allowFreeformToUser) {
+        this.allowFreeformToUser = allowFreeformToUser;
+    }
+
+    public String getAllowDenyApqType() {
+        return allowDenyApqType;
+    }
+
+    public void setAllowDenyApqType(String allowDenyApqType) {
+        this.allowDenyApqType = allowDenyApqType;
+    }
+
+    public String getAllowDenyRskType() {
+        return allowDenyRskType;
+    }
+
+    public void setAllowDenyRskType(String allowDenyRskType) {
+        this.allowDenyRskType = allowDenyRskType;
+    }
+
+    public String getAllowDenyFmeType() {
+        return allowDenyFmeType;
+    }
+
+    public void setAllowDenyFmeType(String allowDenyFmeType) {
+        this.allowDenyFmeType = allowDenyFmeType;
+    }
+
+    public String getAllowDenyCmType() {
+        return allowDenyCmType;
+    }
+
+    public void setAllowDenyCmType(String allowDenyCmType) {
+        this.allowDenyCmType = allowDenyCmType;
+    }
+
+    public String getDenyAppAccess() {
+        return denyAppAccess;
+    }
+
+    public void setDenyAppAccess(String denyAppAccess) {
+        this.denyAppAccess = denyAppAccess;
+    }
+
+    public String getViewOnlySecurityGroup() {
+        return viewOnlySecurityGroup;
+    }
+
+    public void setViewOnlySecurityGroup(String viewOnlySecurityGroup) {
+        this.viewOnlySecurityGroup = viewOnlySecurityGroup;
+    }
+
+    public String getAllowShowSqlForReport() {
+        return allowShowSqlForReport;
+    }
+
+    public void setAllowShowSqlForReport(String allowShowSqlForReport) {
+        this.allowShowSqlForReport = allowShowSqlForReport;
+    }
+
+    public String getRecordBusinessUnitKey() {
+        return securityGroup + '-' + businessUnit;
+    }
 }

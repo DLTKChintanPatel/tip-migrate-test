@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWoOpStepSerialRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -102,6 +103,7 @@ import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionReportAndDataDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
@@ -451,6 +453,25 @@ public class WorkOrderService {
         return stepsThatWereChangedInApprovedChangeEvent;
     }
 
+    public boolean specificInstructionHasDataSegment(String operation, List<String> businessUnitList) throws SQLException {
+        SFEInstructionDataRequestDTO specificInstruction = new SFEInstructionDataRequestDTO();
+        specificInstruction.setOperationCode(operation);
+        specificInstruction.setrStatus("A");
+        SpecificInstructionQueryResponseDTO specificInstructions = shopFloorDAO.getSpecificInstructionQueryResult(specificInstruction, businessUnitList);
+        boolean specInstHasDataSegment = false;
+        if(specificInstructions != null) {
+            for (SnSpecInstructions snSpecInstruction : specificInstructions.getSpecificInstructionList()) {
+                CustomElementGetRequestDTO customElementGetRequestDTO =
+                        new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(), snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
+                CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
+                if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
+                    specInstHasDataSegment = true;
+                }
+            }
+        }
+        return specInstHasDataSegment;
+    }
+
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) throws Exception {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -459,6 +480,17 @@ public class WorkOrderService {
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         logger.debug("TWJ-8149: Started Fetching Operation List.");
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
+        for(WorkOrderOperationsResponseDTO opStep: resultList) {
+            GOperation operationData = operationDAO.getOperationByPk(opStep.getGOperationPk());
+            GUiCustomRecords gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationData.getGOperationPk(), operationData.getRevision(), "SN");
+            if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getOperationCode(),businessUnitList )) {
+                opStep.setDataCapture("T");
+            } else {
+                opStep.setDataCapture("F");
+            }
+        }
+
+
         logger.debug("TWJ-8149: Completed Fetching Operation List.");
         logger.debug("TWJ-8149: Total Record Fetched: " + resultList.size());
         if(!isNull(resultList) && resultList.size() > 0) {
@@ -1509,17 +1541,19 @@ public class WorkOrderService {
                 String reportName = workOrder + " Traveler Report.pdf";
                 reportName = reportService.removeSpecialCharacters(reportName);
 
-                reportService.exportToPdf(jasperPrint, responsePdf, reportName);
-                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
-                if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                    stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
-                }
-                if (stepToAttachmentsMap.size() > 0) {
-                    fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
-                    String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
-                    reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
-                } else {
-                    reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
+                if (!isNull(jasperPrint) && jasperPrint.size() != 0) {
+                    reportService.exportToPdf(jasperPrint, responsePdf, reportName);
+                    Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+                    if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                        stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                    }
+                    if (stepToAttachmentsMap.size() > 0) {
+                        fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
+                        String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
+                        reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
+                    } else {
+                        reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
+                    }
                 }
             }
         }

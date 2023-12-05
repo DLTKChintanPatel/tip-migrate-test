@@ -1135,7 +1135,7 @@ public class CorrectiveActionService extends BaseDAO {
         if (!isNull(caTaskPlansFromDb)) {
             for (int j = 0; j < caTaskPlansFromDb.size(); j++) {
                 boolean found = false;
-                for (int i = 0; i < caTaskPlans.size() && !found && caTaskPlans.get(i).getTpsn() != 0; i++) {
+                for (int i = 0; i < caTaskPlans.size() && !found; i++) {
                     found = (caTaskPlans.get(i).getTpsn() == caTaskPlansFromDb.get(j).getTpsn());
                     if (found) {
                         caTaskPlans.get(i).setIsExistInDb(true);
@@ -2160,6 +2160,7 @@ public class CorrectiveActionService extends BaseDAO {
                         if (isNull(calineCaCo)) {
                             CalineCaCo calineCaCoTemp = new CalineCaCo();
                             setFildsInCaCoTemp(calineCaCoTemp, calineD, caTypeObj);
+                            calineCaCoTemp.setContainImplemented("F");
                             correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
                             calineCaCoList.add(calineCaCoTemp);
                         } else {
@@ -2752,6 +2753,9 @@ public class CorrectiveActionService extends BaseDAO {
         }
         if (caline.getIsPreventTextRevised().equalsIgnoreCase("T")) {
             caline.setPreventMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getPreventiveActionDescription(), 0L));
+        }
+        if ("T".equals(caline.getIsContainTextRevised())) {
+            caline.setContainMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getContainmentText(), 0L));
         }
     }
 

@@ -1105,6 +1105,7 @@ public class InterfaceToTipQaDataService {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                 stgBomlower.setrStatus("E");
+                stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
                 interfaceAgentNotificationService.handleAgentNotifications(stgBomlower, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
         
@@ -1418,14 +1419,22 @@ public class InterfaceToTipQaDataService {
     
         stgBomlower.setLlPartRev(origStgLlPartRev);
         ErrorHandler.handleError(ErrorHandler.getStat(lowerBomResponse), errorMessage, stgBomlower);
-        //TWJ-4417 Keeping record in staging table as active until date expired is met so we can remove it.
-        boolean expireDateNotMet = lowerBomResponse && stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) > 0 ;
-        stgBomlower.setrStatus(lowerBomResponse ? expireDateNotMet ? "A" : "C" : "E");
-        try {
-            stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+        String rStatusToSet;
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+            //TWJ-4417 Keeping record in staging table as active until date expired is met so we can remove it.
+            //TFS: 1890989: the logic in this block is only for ORACLE interface
+            boolean expireDateNotMet = lowerBomResponse && stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) > 0;
+            rStatusToSet = lowerBomResponse ? expireDateNotMet ? "A" : "C" : "E";
             if(isNullorEmpty(errorMessage) && expireDateNotMet) {
                 errorMessage = "expireDateNotMet";
             }
+        } else{
+            rStatusToSet = lowerBomResponse ? "C" : "E";
+        }
+        stgBomlower.setrStatus(rStatusToSet);
+	    stgBomlower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+        try {
+            stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
         } catch (Exception e) {
             errorMessage = e.getMessage();
             logExceptionForAgent(e, agentLogExceptionPrefix, uniqueIdentifier, interfaceAgentLogDTO);

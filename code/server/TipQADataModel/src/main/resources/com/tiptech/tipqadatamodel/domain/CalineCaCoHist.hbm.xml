@@ -208,6 +208,37 @@
     <property name="subtierSupplier" type="string">
       <column length="30" name="SUBTIER_SUPPLIER"/>
     </property>
+
+    <property name="containImplemented" type="string">
+      <column length="1" name="CONTAIN_IMPLEMENTED">
+        <comment>Contain Implemented: True/False field indicating if the Containment Action has been implemented.</comment>
+      </column>
+    </property>
+    <property name="containPerformedBy" type="string">
+      <column length="8" name="CONTAIN_PERFORMED_BY">
+        <comment>Contain Performed By: The Login ID of the person who performed the Containment Action.</comment>
+      </column>
+    </property>
+    <property name="dateContainComplete" type="timestamp">
+      <column length="7" name="DATE_CONTAIN_COMPLETE">
+        <comment>Date Contain Complete: The date the Containment Action was completed.</comment>
+      </column>
+    </property>
+    <property name="dateContainmentDue" type="timestamp">
+      <column length="7" name="DATE_CONTAINMENT_DUE">
+        <comment>The date the CA Line Item D3 Containment is due.</comment>
+      </column>
+    </property>
+    <property name="containMtsn" type="java.lang.Long">
+      <column name="CONTAIN_MTSN" precision="10" scale="0">
+        <comment>Contain MTSN: A numerical value used to reference the Containment Action comment field.</comment>
+      </column>
+    </property>
+    <property name="containAttachmentGrp" type="long">
+      <column name="CONTAIN_ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default="0">
+        <comment>Contain Attachment Group: A numerical value used to reference the Containment Action attachment information</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
