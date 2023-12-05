@@ -614,21 +614,21 @@ export class TcDetailService {
             {
                 "alignment":    'center',
                 "dataField":    'llComponentFindNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang['COMPONENT_FIND_NUMBER']
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentLnNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang['COMPONENT_LINE_NUMBER']
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentType',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang['COMPONENT_TYPE']
             },

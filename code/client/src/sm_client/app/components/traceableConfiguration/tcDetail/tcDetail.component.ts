@@ -3553,47 +3553,48 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let allowEmptyField = await this.checkEmptyFields();
         if (!allowEmptyField) {
             return false;
-        }
-        if (!this.isFailedLowerLevelValidation) {
+        } else if (!this.isFailedLowerLevelValidation) {
             return true;
+        } else {
+            return this.tcDetailService.validateChanges(false, this);
         }
-        return this.tcDetailService.validateChanges(false, this);
     }
 
-    checkEmptyFields() {
-        let deferred = ($).Deferred();
+    checkEmptyFields(): Promise<boolean> {
         let lang = this.vari[0];
         let emptyFieldList: string[] = [];
         let currentRow = this.domain.currentLowerRecord;
+        let columns = this.tcDetailService.getLowerLevelGridColumns(this.vari[0], true, this.domain);
 
-        if (isNullOrEmptyString(currentRow.llQtyType)) {
+        if (isNullOrEmptyString(currentRow.llQtyType) && this.hasEditAccess(columns, 'llQtyType')) {
             emptyFieldList.push(lang['QUANTITY_TYPE']);
         }
-        if (isNullOrEmptyString(currentRow.llComponentFindNumber)) {
+        if (isNullOrEmptyString(currentRow.llComponentFindNumber) && this.hasEditAccess(columns, 'llComponentFindNumber')) {
             emptyFieldList.push(lang['COMPONENT_FIND_NUMBER']);
         }
-        if (isNullOrEmptyString(currentRow.llComponentType)) {
+        if (isNullOrEmptyString(currentRow.llComponentType) && this.hasEditAccess(columns, 'llComponentType')) {
             emptyFieldList.push(lang['COMPONENT_TYPE']);
         }
-        if (currentRow.llComponentLnNumber == null) {
+        if (currentRow.llComponentLnNumber == null && this.hasEditAccess(columns, 'llComponentLnNumber')) {
             emptyFieldList.push(lang['COMPONENT_LINE_NUMBER']);
         }
 
         let warningMessage = lang['FOLLOWING_FIELDS_ARE_EMPTY'].replace( "%1%", emptyFieldList.join(', ') );
         if (emptyFieldList.length > 0) {
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        deferred.resolve(true);
+                        return Promise.resolve(true);
                     } else if(this.enums.MESSAGE_DIALOG_BOX.NO){
-                        deferred.resolve(false);
+                        return Promise.resolve(false);
                     }
                 });
-        } else {
-            deferred.resolve(true);
-        }
-        
-        return deferred.promise();
+        }        
+        return Promise.resolve(true);
+    }
+
+    hasEditAccess(columns: any, dataField: string): boolean {
+        return columns.find((col) => col.dataField == dataField).allowEditing;
     }
 
     validateStepOrderSub () {
