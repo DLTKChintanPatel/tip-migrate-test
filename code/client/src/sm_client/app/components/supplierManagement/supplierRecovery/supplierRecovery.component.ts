@@ -11,7 +11,7 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { InfoDrillDownType } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { CorrectiveActionFindFormComponent } from '../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
@@ -528,6 +528,11 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(component, editorConfig);
     }
 

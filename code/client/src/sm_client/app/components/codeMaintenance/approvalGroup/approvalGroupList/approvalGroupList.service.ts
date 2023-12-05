@@ -47,6 +47,7 @@ export class ApprovalGroupListService {
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
+                cellTemplate: 'downloadModuleTypeSettingsTemplate',
                 caption: lang.BUSINESS_UNIT
             }
         ]

@@ -73,21 +73,6 @@ class CaTypeCommonController extends BaseComponentController {
         item.useDateResponseReceivedValue = item.useDateResponseReceived == 'T' ? true : false;
         item.appliesToPsValue = item.appliesToPs == 'T' ? true : false;
         item.allowPortalViewWoCauseValue = item.allowPortalViewWoCause == 'T' ? true : false;
-        item.caShowCcDescValue = item.caShowCcDesc == 'T' ? true : false;
-        item.caShowCaDescValue = item.caShowCaDesc == 'T' ? true : false;
-        item.useCaToCcValue = item.useCaToCc == 'T' ? true : false;
-        item.useCaToCaValue = item.useCaToCa == 'T' ? true : false;
-        item.useCaToStdTextValue = item.useCaToStdText == 'T' ? true : false;
-        item.useCaToCategoryValue = item.useCaToCategory == 'T' ? true : false;
-        item.useCaToProcessValue = item.useCaToProcess == 'T' ? true : false;
-        item.useCaTypeToFactoryValue = item.useCaTypeToFactory == 'T' ? true : false;
-        item.useCaToDefectLocationValue = item.useCaToDefectLocation == 'T' ? true : false;
-        item.useProjectToProgramValue = item.useProjectToProgram == 'T' ? true : false;
-        item.enableApprovalRelationValue = item.enableApprovalRelation == 'T' ? true : false;
-        item.fillCatNewValue = item.fillCatNew == 'T' ? true : false;
-        item.fillPcNewValue = item.fillPcNew == 'T' ? true : false;
-        item.fillCcWcaValue = item.fillCcWca == 'T' ? true : false;
-        item.fillCaWcaValue = item.fillCaWca == 'T' ? true : false;
         item.frcCmpltDisPopValue = item.frcCmpltDisPop == 'T' ? true : false;
         item.frcCmpltCaPopValue = item.frcCmpltCaPop == 'T' ? true : false;
         item.frcCmpltFlwPopValue = item.frcCmpltFlwPop == 'T' ? true : false;
@@ -163,6 +148,9 @@ class CaTypeCommonController extends BaseComponentController {
         item.useDateResponseReceived = item.useDateResponseReceivedValue == true ? 'T' : 'F';
         item.appliesToPs = item.appliesToPsValue == true ? 'T' : 'F';
         item.allowPortalViewWoCause = item.allowPortalViewWoCauseValue == true ? 'T' : 'F';
+        item.frcCmpltDisPop = item.frcCmpltDisPopValue == true ? 'T' : 'F';
+        item.frcCmpltCaPop = item.frcCmpltCaPopValue == true ? 'T' : 'F';
+        item.frcCmpltFlwPop = item.frcCmpltFlwPopValue == true ? 'T' : 'F';
         item.caShowCcDesc = item.caShowCcDescValue == true ? 'T' : 'F';
         item.caShowCaDesc = item.caShowCaDescValue == true ? 'T' : 'F';
         item.useCaToCc = item.useCaToCcValue == true ? 'T' : 'F';
@@ -178,6 +166,7 @@ class CaTypeCommonController extends BaseComponentController {
         item.fillPcNew = item.fillPcNewValue == true ? 'T' : 'F';
         item.fillCcWca = item.fillCcWcaValue == true ? 'T' : 'F';
         item.fillCaWca = item.fillCaWcaValue == true ? 'T' : 'F';
+
         item.alwVdFromNew = item.alwVdFromNewValue == true ? 'T' : 'F';
         item.alwVdFromWca = item.alwVdFromWcaValue == true ? 'T' : 'F';
         item.alwVdFromWa = item.alwVdFromWaValue == true ? 'T' : 'F';

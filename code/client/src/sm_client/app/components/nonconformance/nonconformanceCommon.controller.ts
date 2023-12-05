@@ -2044,6 +2044,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
 
+    showMessageBox(msg: string, modalMode: string): Promise<string> {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
+    }
     openPopup84(isScreenViewOnly: boolean, ncRecord, isRequired, letter) {
         return new Promise((resolve, reject) => {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {

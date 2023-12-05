@@ -14,6 +14,7 @@ import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.ut
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupListService } from './acSecurityGroupList.service';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'ac-security-group-list',
@@ -31,6 +32,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
     @ViewChild('gridSecurityGroupComponent') gridSecurityGroupComponent: GridComponent;
     acSecurityGroupComponent: AcSecurityGroupComponent;
     securityGridHelper: GridHelper;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
     constructor(acSecurityGroupListService : AcSecurityGroupListService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupList", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
@@ -146,5 +148,9 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
     changeSelectedRow() {
         let dataGrid = this.gridSecurityGroupComponent.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+    
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SEC_GRP', businessUnit, selectedModuleType);
     }
 }

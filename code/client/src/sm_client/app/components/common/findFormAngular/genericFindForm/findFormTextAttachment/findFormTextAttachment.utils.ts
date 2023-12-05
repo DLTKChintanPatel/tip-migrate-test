@@ -1,5 +1,5 @@
 import { TipAttachmentModuleType, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
 
 export class FindFormTextAttachmentUtils {
     constructor() {
@@ -9,6 +9,11 @@ export class FindFormTextAttachmentUtils {
     static getDefaultFindFormTextEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         return editorConfig;
     }
 

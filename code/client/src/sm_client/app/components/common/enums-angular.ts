@@ -2780,7 +2780,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // Mass Process and Mass Reverse Validation Report Grid
   MASS_VALIDATION_REPORT_GRID_CONTAINER = "massValidationReportGridContainer",
+
+  // MD > Location to Factory Code
+  LOCATION_CODE_LIST_GRID_CONTAINER = "locationCodeListGridContainer",
+  LOCATION_CODE_LIST_GRID_GENERIC_NAME = "ocationCodeListGridGenericName",
+  LOCATION_TO_FACTORY_RELATION_GRID_CONTAINER = "locationToFactoryRelationGridContainer",
+  LOCATION_TO_FACTORY_RELATION_GRID_GENERIC_NAME = "locationToFactoryRelationGridGenericName",
     
+  //Supplier Find Form
+  SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",
+  SUPPLIER_FIND_FORM_GRID_GENERIC_NAME = "supplierFindFormGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -2834,6 +2843,7 @@ export enum INFO_DRILLDOWN_TYPE {
   COMMODITY =    9,
   CUSTOMER =     10,
   MANUFACTURER = 11,
+  DEPARTMENT = 12,
 };
 
 export enum STATUS_CODE_TYPE {

@@ -20,7 +20,7 @@ import { ConsumableTransactionDomain } from '../consumableTransaction.domain';
 import { ConsumableTransactionCommonController } from "../consumableTransactionCommon.controller";
 import { ConsumableTransactionService } from '../consumableTransaction.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -338,6 +338,11 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.outCommentsHtmlEditorComponent, editorConfig);
     }
 }

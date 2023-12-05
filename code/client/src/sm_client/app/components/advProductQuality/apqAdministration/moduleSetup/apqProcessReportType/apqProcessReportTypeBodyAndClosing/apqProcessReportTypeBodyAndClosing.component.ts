@@ -8,7 +8,7 @@ import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipZoomMemoFormComponent,
@@ -84,6 +84,7 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
                     this.closeTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.closeHtmlEditorComponent, editorConfig);
     }
@@ -99,6 +100,7 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
                     this.pageFooterTextEdit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.footerHtmlEditorComponent, editorConfig);
     }

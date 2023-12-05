@@ -22,7 +22,7 @@ import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSampl
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -575,6 +575,13 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
+        } else if ( this.critRecord.toleranceType == "R" ) {
+            this.specMinDisable = true;
+            this.specMaxDisable = true;
+            this.bilateralToleranceDisable = true;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
+            this.targetDisable = true;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
@@ -741,6 +748,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                     this.dataChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstance);
         };
         editorConfig.readOnly = this.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);

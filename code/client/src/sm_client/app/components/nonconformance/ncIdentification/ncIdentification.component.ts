@@ -111,6 +111,9 @@ import {
 import {FindFormAssetNumberRequestDTO} from "../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model";
 import { isNumericString } from "src/sm_client/app/utils/stringUtils";
 import { GFracasIdentifier } from "src/sm_client/app/common/dataservice/domain/gFracasIdentifier.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
+import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -391,6 +394,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     disableValidateSerial: boolean = false;
     oldPoNumber: string;
     oldWorkOrder: string;
+    physicalAccountabilityModalOpened: boolean;
+    ncQtyToAddOrRemove: number;
+    isAssocWoDeleting: boolean;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -678,6 +684,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
                 this.stepQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
 
+                this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment(true);
@@ -1414,7 +1421,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 resolve(false);
             }
     
-            if (this.ncRecord.ncQtyNc > this.ncRecord.ncLotQty) {
+            if (Number(this.ncRecord.ncQtyNc) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
                 this.warningMessage = (this.domain.isShopFloorNc && this.domain.sfeOperation?.woOperationStepRecord?.stepQty) ? this.getVariMessage("NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY").replace("%1%", this.domain.sfeOperation.woOperationStepRecord.stepQty.toString()) : this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
@@ -1425,7 +1432,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = false;
             }
     
-            if (this.ncRecord.ncQtyInsp > this.ncRecord.ncLotQty) {
+            if (Number(this.ncRecord.ncQtyInsp) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
                 this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_LOT_QTY;
@@ -2983,11 +2990,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 super.lockNc(this.ncRecord.ncsn);
             }
         }
-        if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
-            this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
-        } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
-            this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
-        }
+        setTimeout( () => {
+            if (this.ncRecord.ncLotQty && Number(this.ncRecord.ncLotQty) == 1) {
+                this.ncRecord.ncQtyNc =  Number(this.ncRecord.ncLotQty);
+            } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
+                this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
+            }
+        }, 0);
     }
 
     receiverModified(): void {
@@ -3071,6 +3080,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncPnCost = woData.partStdCost;
         this.ncRecord.lotCode = woData.lotCode;
         this.ncRecord.dueDate = (woData.schCompleteDate ? frmtDateToDate(woData.schCompleteDate) : null);
+        this.locationFactoryWorkCenterChanged();
     }
 
     loadPartNumberDetails(partNumber: string, modLink?: boolean): void {
@@ -3522,6 +3532,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "bindValue":               "workCenter",
             "ngChangeEvent":           this.changeWorkCenter.bind(this),
             "ngClickEvent":            this.openWorkCenterFindForm.bind(this),
+            "ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
             "maxlength":               30,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -4279,6 +4290,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "bindValue":               "ncLocation",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openLocationFindForm.bind(this),
+            "ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
             "maxlength":               60,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -4299,6 +4311,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "bindValue":               "ncFactoryCode",
             "ngChangeEvent":           this.dataModified.bind(this),
             "ngClickEvent":            this.openFactoryFindForm.bind(this),
+            "ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
             "maxlength":               10,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -4920,6 +4933,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     openPhysicalAccountability(): void {
+        this.physicalAccountabilityModalOpened = true;
         this.currentPhysUpdate = false;
         if (this.ncRecord.physAccountMtsn) {
             let ncParams = {
@@ -4999,6 +5013,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     closePhysicalAccountability(): void {
+        this.physicalAccountabilityModalOpened = false;
         if (this.currentPhysAccountability.ncLocation != this.ncRecord.ncLocation) {
             this.currentPhysUpdate = true;
         }
@@ -5027,6 +5042,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     cancelPhysicalAccountability(): void {
+        this.physicalAccountabilityModalOpened = false;
         this.currentPhysAccountability = {};
         this.currentPhysUpdate == false;
         this.isPaCommentsUpdating == false;
@@ -5253,7 +5269,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
         gridConfig.onRowRemoved = (e) => {
             $log.info('onRowRemoved', e);
-            this.assocWo = e.data;
+            this.assocWo = e.data; 
             this.updateAssociatedWO(null, null);
         };
 
@@ -5539,6 +5555,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     setFactoryCode(factoryCode): void {
         if (!this.isNcPopulatedFromRI() && !this.isNcPopulatedFromIP() && this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
             this.ncRecord.ncFactoryCode = factoryCode;
+            this.locationFactoryWorkCenterChanged();
         }
     }
 
@@ -5682,6 +5699,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.customerNumber = selectedRow.customerNumber;
             if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
                 this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
+                this.locationFactoryWorkCenterChanged();
             }
             this.updateSiteCode();
             this.loadPartNumberDetails(this.ncRecord.ncPn);
@@ -5726,6 +5744,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.ncRecord.customerNumber = receiverData.customerNumber;
                     if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
                         this.ncRecord.ncFactoryCode = receiverData.factoryCode;
+                        this.locationFactoryWorkCenterChanged();
                     }
                     this.updateSiteCode();
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
@@ -5798,6 +5817,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
         }
         this.locationFormFrom = "";
+        this.locationFactoryWorkCenterChanged();
     }
 
     openBinLocationFindForm(): void {
@@ -5912,7 +5932,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openFactoryFindForm(): void {
         this.factoryFindForm.loadComponent().then(element => {
-            element.showFindForm("NC", false);
+            element.showFindForm("NC", false, this.ncType.useLocationFactoryRel == "T" ? this.ncRecord.ncLocation : null);
         });
     }
 
@@ -5945,7 +5965,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openWorkCenterFindForm(): void {
         this.workCenterFindForm.loadComponent().then(element => {
-            element.showFindForm(false);
+            element.showFindForm(false, this.ncType.useLocationWorkCenterRel == "T" ? this.ncRecord.ncLocation : null);
         });
     }
 
@@ -6686,29 +6706,36 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!alreadyExists) {
             this.assocWo = workOrder;
             this.woQtyToAdd = workOrder.orderQty;
+            this.woQtyMax = workOrder.orderQty;
+            this.isAssocWoDeleting = false;
+            this.ncQtyToAddOrRemove = null;
+          
+            showModal('#assocWoQty'); 
+        }
+    }
 
-            if (this.ncRecord.ncSerials == "F") {
-                if (this.ncType.adjustNcQtyToWoQty == "T") {
-                    this.appendAssocWO(this.assocWo);
-                    this.updateAssociatedWO(null, null);
-                } else {
-                    this.woQtyMax = workOrder.orderQty;
-                    showModal('#assocWoQty');
-                }
+    assocWoQtyAccept(): void {
+        if(this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null) {
+            this.warningMessage = this.vari[0].NCQT_GREATER_THAN_ZERO;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        if(this.isAssocWoDeleting) {
+            this.deleteAssocWO();
+            this.isAssocWoDeleting = false;
+        } else {
+            if (this.ncRecord.ncSerials == "F") {     
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(null, null);
             } else {
                 if (this.ncType.autoAllocateWoSn == "F") {
                     this.openAllocateDeallocateWorkOrderModal(this.assocWo.workOrder, true);
                 } else {
                     this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
                 }
-            }
+            }     
         }
-    }
-
-    assocWoQtyAccept(): void {
-        showModal('#assocWoQty');
-        this.appendAssocWO(this.assocWo);
-        this.updateAssociatedWO(null, null);
+        hideModal('#assocWoQty'); 
     }
 
     appendAssocWO(workOrder: NcAssocWorkOrder): void {
@@ -6751,6 +6778,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.navigateAssocWo(this.assocWoCount);
     }
 
+    showModalForDeleteAssocWO(): void {
+        this.isAssocWoDeleting = true;
+        let dataGrid = this.associatedWoListGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
+        this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
+
+        showModal('#assocWoQty');
+        document.getElementById('ncIdentification23').focus();
+    }
+
     deleteAssocWO(): void {
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
@@ -6759,7 +6797,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let self = this;
             lodash.forEach(rowKeys, (row) => {
                 $log.info('clickDelete row', row);
-                let rIndex = dataGrid.getRowIndexByKey(row);
+                let rIndex = dataGrid.getRowIndexByKey(row);          
                 dataGrid.deleteRow(rIndex);
             });
         }
@@ -6928,7 +6966,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "workOrderList":         this.associatedWoListGridData,
             "selectedNcLetterLines": selectedNcLetterLines,
             "traceabilityList":      serialNumbers,
-            "isSerialized":          (this.ncRecord.ncSerials == 'T')
+            "isSerialized":          (this.ncRecord.ncSerials == 'T'),
+            "ncQtyToAddOrRemove":    this.ncQtyToAddOrRemove
         };
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {
@@ -7379,15 +7418,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
-        let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
-        let ncLineList = [];
+        //let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
+        let parentLines = lodash.get(this.stateParams, "ncDataInfo.ncRecordParams.ncLineList", []);
+       
+        let ncLineList:any[] = [];
         for (let j = 0; j < parentLines.length; j++) {
-            if (selectLinesNotSerialNumbers ||
-               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
                     parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
-            }
+            
         }
         if (!listNullOrEmpty(ncLineList)) {
             let param_B: NclineListDTO = {
@@ -7806,5 +7845,45 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         });
+    }
+
+    locationFactoryWorkCenterChanged(): void {
+        let locateCode: string = this.physicalAccountabilityModalOpened ? this.currentPhysAccountability.ncLocation : this.ncRecord.ncLocation;
+        if (this.ncType.useLocationFactoryRel == "T" && !isNullOrEmptyString(this.ncRecord.ncFactoryCode) && !isNullOrEmptyString(locateCode)) {
+            let params: LocationCodeListRequestDTO = {
+                locateCode:     locateCode,
+                businessUnit:   this.userData.businessUnit
+            }
+            this.ncIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList ? data.locationFactoryRelList : [];
+                    let exist: boolean = relations.some(rel => rel.factoryCode == this.ncRecord.ncFactoryCode);
+                    if (!exist) {
+                        this.ncRecord.ncFactoryCode = "";
+                        this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
+        if (this.ncType.useLocationWorkCenterRel == "T" && !isNullOrEmptyString(this.ncRecord.workCenter) && !isNullOrEmptyString(locateCode)) {
+            let params: LocationCodeListRequestDTO = {
+                locateCode:     locateCode,
+                businessUnit:   this.userData.businessUnit
+            }
+            this.ncIdentificationService.getLocationWorkCenterRelList(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let relations: LocationWorkCenterRelDTO[] = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
+                    let exist: boolean = relations.some(rel => rel.workCenter == this.ncRecord.workCenter);
+                    if (!exist) {
+                        this.ncRecord.workCenter = "";
+                        this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
     }
 }

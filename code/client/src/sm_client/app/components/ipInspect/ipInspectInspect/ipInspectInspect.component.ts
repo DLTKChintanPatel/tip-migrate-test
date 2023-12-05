@@ -28,7 +28,7 @@ import {isNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipAttachmentBarComponent,
@@ -3424,6 +3424,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         editorConfig.height = this.instructionEditorHeight;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.instructionsCommentsTextEditor, editorConfig);
     }
@@ -3437,11 +3440,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.changedMemotext();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.result,

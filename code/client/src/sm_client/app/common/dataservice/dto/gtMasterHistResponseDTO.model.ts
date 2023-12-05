@@ -116,5 +116,6 @@ export interface GtMasterHistResponseDTO extends BaseDTO {
     whoConfirmed?: string;
     toolCriticalityCode?: string;
     priority?: number;
-    gtMasterPk?: number;
+    gtMasterPk?: number;    
+    warehouse?: string;
 }

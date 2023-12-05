@@ -20,7 +20,7 @@ import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride
 import {isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipAttachmentBarComponent,
@@ -424,6 +424,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.changedInstructionsMemotext();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.instructionsText,
@@ -446,6 +447,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.changedMemotext();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
             "value":    this.domain.selectedCriteria.resultText,
@@ -1131,7 +1133,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
         } else if (selectedRowsData.length > 0) {
             // dxdatagrid.selectRowsByIndexes(this.domain.selectedCriteriaIndex);
-            this.domain.selectedCriteria = lodash.cloneDeep(selectedRowsData[0]);
+            this.domain.selectedCriteria = selectedRowsData[0];
             let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.domain.selectedCriteriaIndex) {
                 if (this.domain.selectedCriteria.riNumResultPk != this.domain.RICriteriaListData[futureRowIndex].riNumResultPk) {
@@ -1589,12 +1591,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     // memo
     changedMemotext() {
         this.dataModified();
-        this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.currentRIIndex]);
+        this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
     }
 
     changedInstructionsMemotext() {
         this.dataModified();
-        this.processInstructionsRemarks(this.domain.RICriteriaListData[this.domain.currentRIIndex]);
+        this.processInstructionsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
     }
 
     dataModified() {
@@ -1605,6 +1607,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     processResultsRemarks(rowData: RICriteriaRecordDTO) {
+        if(!this.currentModifiedRICriteriaPKList.includes(rowData.riNumResultPk)) {
+            this.currentModifiedRICriteriaPKList.push(rowData.riNumResultPk);
+        }
         if (!this.loading && !this.loadingFirstArticle) {
             rowData.isTextRevised = true;
             let critList = this.domain.RICriteriaListData.filter(c => {

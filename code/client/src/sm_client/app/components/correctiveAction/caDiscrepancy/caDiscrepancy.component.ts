@@ -35,7 +35,7 @@ import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStan
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
@@ -2601,6 +2601,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.readOnly = true;
+		editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.standardTextComments, editorConfig);
 	}
 
@@ -2608,6 +2613,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;
         editorConfig.readOnly = false;
+		editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.closureComments, editorConfig);
     }
 

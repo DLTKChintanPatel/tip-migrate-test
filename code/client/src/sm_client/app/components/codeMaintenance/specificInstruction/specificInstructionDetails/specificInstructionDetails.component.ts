@@ -51,7 +51,6 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     buildElementsList: any;
     originalTimeLapseEvents: any[];
     summerNoteConfig: any;
-    summerNoteFonts: string[];
     displaySpecInstHeader: boolean;
     stateParams: any;
     uiRouter: UIRouter;
@@ -163,7 +162,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.buildElementsList = {};
         this.originalTimeLapseEvents = [];
         this.specificInstructionAuditTrailSelectedRecord = {};
-        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana"];
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
         this.summernoteOptions = this.getSummerNoteConfig();
@@ -294,11 +292,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     getSummerNoteConfig() {
         let self = this;
         let config = {
-            'fontNames': [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ],
             'toolbar':   [
                 [ 'headline', [ 'style' ] ],
                 [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
-                [ 'fontface', [ 'fontname' ] ],
                 [ 'textsize', [ 'fontsize' ] ],
                 [ 'color', [ 'color' ] ],
                 [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
@@ -318,8 +314,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         allSpans.forEach(span => {
                             let font = span.style.fontFamily;
                             font = font ? font.replace("\"", "").replace("'", "") : null;
-                            if (font && !self.summerNoteFonts.includes(font)) {
-                                span.style.fontFamily = "Open Sans";
+                            if (font) {
+                                span.style.fontFamily = "Unifont";
                             }
                         });
                     }
@@ -2426,9 +2422,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     setFocusAtCursorPosition() {
-        $('#summernote').summernote('editor.saveRange');
-        $('#summernote').summernote('editor.restoreRange');
-        $('#summernote').summernote('editor.focus');
+        // $('#summernote').summernote('editor.saveRange');
+        // $('#summernote').summernote('editor.restoreRange');
+        // $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {

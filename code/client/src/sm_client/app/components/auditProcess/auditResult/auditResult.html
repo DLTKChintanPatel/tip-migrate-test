@@ -431,7 +431,7 @@
 
 <ng-template #passFailViewTemplate let-options="options">
     <div class="cell-findform-editbox" 
-        [ngClass]="{ 'tip-blue-background': options.value !== 'PASS' && options.value !== 'FAIL', 'tip-green-background': options.value === 'PASS', 'tip-red-background': options.value === 'FAIL' }">
+        [ngClass]="{ 'tip-blue-background': getPfStatusFromCode(options.value) !== 'P' && getPfStatusFromCode(options.value) !== 'F', 'tip-green-background': getPfStatusFromCode(options.value) === 'P', 'tip-red-background': getPfStatusFromCode(options.value) === 'F' }">
         {{options.value ? options.value : ""}}
     </div>
 </ng-template>

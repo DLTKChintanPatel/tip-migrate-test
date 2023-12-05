@@ -174,7 +174,9 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
                 "notiTempltReassigned": 'Default DM Notification Template',
                 "requireCompleteCm":    'F',
                 "programValidate":      "O"
-            }
+            },
+            "validateAssignedToDueDateWe": "F",
+            "validateAssignedToDueDateWr": "F"
 
         };
     }

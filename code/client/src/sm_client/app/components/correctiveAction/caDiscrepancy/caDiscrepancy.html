@@ -65,8 +65,8 @@
             className="row tipitem margin-betn-divs"
             [(list)]="responseActionView"
             [options]="sortableOptionsResponseActionView"
-            *ngIf="caData?.caTypes?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView && responseActionView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D0 </span>{{vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
+            *ngIf="caType?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView && responseActionView.length > 0))">
+            <b><span *ngIf="caType?.typeStyle === 'T'">D0 </span>{{vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
             <div *ngFor="let element of responseActionView"
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -79,8 +79,8 @@
             className="row tipitem margin-betn-divs"
             [(list)]="containmentActionView"
             [options]="sortableOptionsContainmentActionView"
-            *ngIf="caData?.caTypes?.containment == 'T' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
+            *ngIf="caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'D' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
+            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
             <div *ngFor="let element of containmentActionView"
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
@@ -93,7 +93,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="riskAssessmentView"
             [options]="sortableOptionsRiskAssessmentView"
-            *ngIf="caData?.caTypes?.useRiskAssessment == 'T' && (isFromCaUIConfig || ( riskAssessmentView && riskAssessmentView.length > 0))">
+            *ngIf="caType?.useRiskAssessment == 'T' && (isFromCaUIConfig || ( riskAssessmentView && riskAssessmentView.length > 0))">
             <b>{{vari[0].RISK_ASSESSMENT}}</b><br/><br/>
             <div *ngFor="let element of riskAssessmentView"
                 class="tip-ui-sortable-item {{element.width}}"
@@ -113,7 +113,7 @@
         className="row tipitem margin-betn-divs"
         [(list)]="popupView"
         [options]="sortableOptionsPopupView"
-        *ngIf="isFromCaUIConfig || ( popupView && popupView.length > 0)">
+        *ngIf="( popupView && popupView.length > 0)">
         <div *ngFor="let element of popupView"
             class="tip-ui-sortable-item {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}" >

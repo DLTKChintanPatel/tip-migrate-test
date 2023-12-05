@@ -32,7 +32,7 @@
             </div>
             <div>
                 <button id='tcDetailButton3' class="btn btn-primary btn-sm btn-inline" type="button" name="uid" (click)="openUidForm(true)" 
-                    [disabled]="!snUpperLevel.ulSerialNumber || configurationComplete || isFromUIConfig || snUpperLevel.rstatus == 'D' || isScreenViewOnly">{{vari[0].UID}}</button>
+                    [disabled]="!canOpenUidModal()">{{vari[0].UID}}</button>
             </div>
             <div class="col-md-8 pull-right">
                 <div class="col-sm-4">
@@ -881,7 +881,7 @@
                                 <datalist id="partNumberMRUListNC">
                                     <option *ngFor="let partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>
-                                <span (click)="openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="(domain.snSetup.snUniqueOrSnPn != 'S') && openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>     
                         <div class="row margin-btn-rows">
@@ -1613,7 +1613,7 @@
 
 <ng-template #storedUidEditTemplate let-options="options">
     <div class="cell-findform-editbox"
-    [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByUid != 'F'}">
+    [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByUid, options.data.llComponentType)}">
         <dx-text-box 
             [value]="options.data.storedUid" [maxLength]="20"
             (onValueChanged)="storedUidValueChanged($event, options)"

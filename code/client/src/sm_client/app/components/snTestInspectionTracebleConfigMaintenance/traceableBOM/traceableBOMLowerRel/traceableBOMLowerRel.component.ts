@@ -10,7 +10,7 @@ import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { getAllSortOptions, GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -612,6 +612,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     this.updateMemoText();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
 
         setHtmlConfigToComponent(this.llHistoryMemoEditorComponent, editorConfig);

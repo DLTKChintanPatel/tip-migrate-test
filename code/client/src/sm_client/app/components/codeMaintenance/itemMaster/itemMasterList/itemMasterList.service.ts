@@ -281,6 +281,15 @@ export class ItemMasterListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'traceByInventoryItemNumber',
+                "caption": lang['TRACE_BY_INVENTORY_ITEM_NUMBER'],
+                "dataType": 'boolean',
+                "calculateCellValue": function (data) {
+                    return (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true);
+                },
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'itemMake',
                 "caption": lang['ITEM_MAKE'],
                 "dataType": 'boolean',

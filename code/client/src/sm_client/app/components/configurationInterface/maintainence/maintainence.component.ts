@@ -18,6 +18,10 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { Workbook } from 'exceljs';
+import { exportDataGrid } from 'devextreme/excel_exporter';
+import { saveAs } from 'file-saver';
 
 @Component({
     selector: 'maintainence',
@@ -49,8 +53,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     agentMaintenanceGrid: Map<string,any>;
     gridAgentMaintenanceContainer: Map<string,string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any> >;
+    gridAgentMaintenanceHelper: Map<string, GridHelper>;
     boundType: string;
     editedNow: boolean;
+    isExporting: boolean = false;
 
     @ViewChildren("maintainenceGrid") gridComponents: QueryList<GridComponent>;
 
@@ -286,6 +292,27 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             }
         };
 
+        gridConfig.onExporting = (e) => {
+            this.isExporting = true;
+            let fileName: any = e.component.option('export.fileName');
+            if(!fileName) {
+                fileName = "DataFile";
+            }
+            const workbook = new Workbook();
+            const worksheet = workbook.addWorksheet(fileName);
+            exportDataGrid({
+                component: e.component,
+                worksheet,
+                autoFilterEnabled: true,
+            }).then(() => {
+                workbook.xlsx.writeBuffer().then((buffer) => {
+                    saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
+                    this.isExporting = false;
+                });
+            });
+            e.cancel = true;
+        }
+
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -310,6 +337,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.domain.recordEdited = true;
             };
         }
+
+        gridConfig.stateStoring = this.gridAgentMaintenanceHelper[agent].initGridStateStoring();
+        gridConfig.toolbar = this.gridAgentMaintenanceHelper[agent].getToolBarConfig(gridConfig.columns);
+
         return gridConfig;
     }
 
@@ -330,6 +361,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.childOnlyList = [];
         this.gridAgentMaintenanceContainer = new Map();
         this.gridAgentMaintenanceConfig = new Map();
+        this.gridAgentMaintenanceHelper = new Map();
         this.paginatedGridDataSource = new Map();
         this.arrayOfGridColumns = new Map();
         this.boundType = this.getBoundType();
@@ -883,7 +915,14 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     }
 
     getAgentMaintenanceGridConfigs() {
+        let gridComponentList = this.gridComponents.toArray();
         for (let i = 0; i < this.agentGrids.length; i++) {
+            this.gridAgentMaintenanceHelper[this.agentGrids[i].grid] = new GridHelper(
+                this.angularDataService,
+                this.gridAgentMaintenanceContainer[this.agentGrids[i].grid],
+                this.basicGridContainerName + this.agentGrids[i].grid,
+                gridComponentList[i].getGridInstance()
+            );
             this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.arrayOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
         }
     }
@@ -1301,6 +1340,12 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                             this.editedNow = false;
                         }
                    
+                        return Promise.resolve({
+                            "data":       this.agentMaintenanceGrid[this.agentParentGrids[i].grid],
+                            "totalCount": this.totalCountList[this.agentParentGrids[i].grid]
+                        });
+                    }
+                    if (this.isExporting) {
                         return Promise.resolve({
                             "data":       this.agentMaintenanceGrid[this.agentParentGrids[i].grid],
                             "totalCount": this.totalCountList[this.agentParentGrids[i].grid]

@@ -21,7 +21,7 @@ import { RskProcessReport } from "../../common/dataservice/domain/rskProcessRepo
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { RskReportRequestDTO } from "../../common/dataservice/dto/rskReportRequestDTO.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { RskProcessStatusRequestDTO } from "../../common/dataservice/dto/rskProcessStatusRequestDTO.model";
@@ -157,7 +157,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             !this.isScreenReadOnly() &&
             (
                 (this.domain.currentTab == "rskProcessing" && this.canProcessRskRecordOnProcessingTab()) ||
-                (this.domain.currentTab == "rskApproval" && this.getRskRecordToRead().rskStatus == "WA") ||
+                (this.domain.currentTab == "rskApprovals" && this.getRskRecordToRead().rskStatus == "WA") ||
                 (this.domain.currentTab == "rskClosure" && this.canProcessRskRecordOnClosureTab())
             );
     }
@@ -586,6 +586,11 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
         editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 

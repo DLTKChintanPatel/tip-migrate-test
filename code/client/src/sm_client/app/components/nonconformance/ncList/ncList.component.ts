@@ -40,6 +40,7 @@ import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecut
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
+import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     templateUrl: './ncList.html',
@@ -465,6 +466,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 e.component.columnOption("partExtendedCost", "visible", false);
             }
             e.component.endUpdate();
+            storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`ncList onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -512,7 +514,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.formatRows(e);
             }
         };
-        gridConfig.stateStoring = this.ncListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.ncListGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));

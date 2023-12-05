@@ -146,7 +146,7 @@ export class LoginIdCommonController extends BaseComponentController {
             };
 
             this.loginIdService.getAdhocAttachment(params).subscribe(result => {
-                if (result.attachment) {
+                if (result?.attachment) {
                     this.domain.digitalSignatureImageSrc = result.attachment;
                 } else {
                     this.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";

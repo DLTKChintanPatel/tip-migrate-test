@@ -386,7 +386,8 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
             "businessUnit":              this.userData.businessUnit,
             "useEmailForApq":            'T',
             "scheduleAutomation":        'M',
-            "nextRunDate":               null
+            "nextRunDate":               null,
+            "validateAssignedToDueDateWp": 'F',
         };
     }
 

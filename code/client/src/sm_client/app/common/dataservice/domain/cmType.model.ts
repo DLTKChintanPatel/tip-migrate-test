@@ -86,4 +86,5 @@ export interface CmType extends DomainBase {
     lockBuyerFld?: string;
     ownerValidate?: string;
     forceChangeDisposition?: string;
+    validateAssignedToDueDateWp?: string;
 }

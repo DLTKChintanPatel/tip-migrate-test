@@ -1,6 +1,6 @@
 // LINT_TAG 76F34441FA0EA50CF7639904B51E4A2EFA3D5D9F9742ACBC2C0DAA284CA7A096
 'use strict';
-import $log from 'hlog';
+
 import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
 import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/iPInspectionResponseDTO.model";
 import {map} from "rxjs/operators";
@@ -8,9 +8,9 @@ import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRe
 import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
-import { IpCheckSkipLotRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCheckSkipLotRecordRequestDTO.model';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 @Injectable()
 export class IpInspectIdentService {
     locus: string;

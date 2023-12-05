@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
-import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderField, QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { AuditListResultDTO } from "../../common/dataservice/dto/auditListResultDTO.model";
 import { AmPwadmin } from "../../common/dataservice/domain/amPwadmin.model";
 import DataSource from "devextreme/data/data_source";
@@ -87,6 +87,9 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     ignoreUrl: boolean;
     previewCritDataList: CriteriaDetailsResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    addCol: {[key: string]: QueryBuilderField;};
+    allSelectedListRows: AuditListResultDTO[];
+    auditListGridData: AuditListResultDTO[];
     
     constructor() {
         super();
@@ -115,7 +118,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     clear() {
     }
 
-    clearAndInitiate() {
+    clearAndInitiate(clearAddCol: boolean = true) {
         this.auditResults = [];
         this.currentGridResults = [];
         this.auditListGridState = "";
@@ -129,6 +132,9 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
         this.amRecord = {};
+        if(clearAddCol) {
+            this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
+        }
     }
 
     setCurrentGridResults(results: AuditListResultDTO[]) {

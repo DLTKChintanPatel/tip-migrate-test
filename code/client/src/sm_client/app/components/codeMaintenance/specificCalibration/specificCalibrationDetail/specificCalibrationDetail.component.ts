@@ -24,7 +24,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
@@ -882,6 +882,13 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
+        } else if ( this.critRecord.toleranceType == "R" ) {
+            this.specMinDisable = true;
+            this.specMaxDisable = true;
+            this.bilateralToleranceDisable = true;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
+            this.targetDisable = true;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
@@ -1035,6 +1042,11 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             "readOnly": true,
             "disabled": false
         };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.memoTextContainerComponent, editorConfig);
     }
 
@@ -1113,6 +1125,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                     self.instTextEdited();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstance);
         };
         editorConfig.readOnly = this.isScreenReadOnly;
         editorConfig.bindingOptions = {

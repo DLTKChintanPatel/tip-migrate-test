@@ -3330,16 +3330,17 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.dataModified();
         }
         this.criteriaModalOpened = false;
-        this.loadSpecificCriterias()
+        this.loadSpecificCriterias(this.charManagementRecord.inspectionType)
         .then(() => {
             hideModal("#openCriteriaModal");
         });
     }
 
-    loadSpecificCriterias() {
-        let promise1 = this.riSpecificCriteria.loadComponent();
-        let promise2 = this.specificCriteria.loadComponent();
-        return Promise.all([promise1, promise2]);
+    loadSpecificCriterias(inspectionType: string) {
+        return new Promise((resolve, reject) => {
+            let promise = inspectionType == 'IP' ? this.specificCriteria.loadComponent() : this.riSpecificCriteria.loadComponent();
+            resolve(promise);
+        });
     }
 
     criteriaClickCancel() {
@@ -3384,7 +3385,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     showCriteriaModal() {
-        this.loadSpecificCriterias().then(() => {
+        this.loadSpecificCriterias(this.charManagementRecord.inspectionType).then(() => {
             this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
             this.criteriaModalOpened = true;
             this.currentCriteriaModalScope = this.charManagementRecord.inspectionType == "IP" ? this.ipCriteriaModalScope : this.riCriteriaModalScope;
@@ -3478,6 +3479,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             criteriaScope.domain = {};
         }
         criteriaScope.domain.riSetup = this.domain.riSetup;
+        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
         criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
@@ -3486,6 +3488,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             criteriaScope.domain = {};
         }
         criteriaScope.domain.ipSetup = this.domain.ipSetup;
+        criteriaScope.domain.currentSelectedRecord = this.currentCritRecord;
         criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 

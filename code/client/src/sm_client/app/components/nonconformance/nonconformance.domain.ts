@@ -167,6 +167,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     ignoreUrl: boolean;
     saveDispositionCalled: boolean;
     isDoneButtonClicked: boolean;
+    gridSettings: any;
 
 
     constructor () {
@@ -432,6 +433,14 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     clearProcessReportTypeLists(): void {
         this.ncProcessTypeList = null;
         this.ncTypeToNcProcessReportList = null;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }
 

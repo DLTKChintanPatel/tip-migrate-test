@@ -13,6 +13,14 @@
                     {
                         templateName: 'actionByDrillDown',
                         template: actionByDrillDown
+                    },
+                    {
+                        templateName: 'afterRespDrillDown',
+                        template: afterRespDrillDown
+                    },
+                    {
+                        templateName: 'afterDeptDrillDown',
+                        template: afterDeptDrillDown
                     }]">
             </tip-grid> 
         </div>
@@ -45,6 +53,23 @@
         {{options.data.actionBy}}
         <i *ngIf="options.data.actionBy" 
             class="glyphicon glyphicon-info-sign show-pointert" (click)="drillDownActionBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+
+<ng-template #afterRespDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.afterResp}}
+        <i *ngIf="options.data.afterResp" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drillDownAfterResp(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #afterDeptDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.afterDept}}
+        <i *ngIf="options.data.afterDept" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drillDownAfterDept(options.rowIndex)"></i>
     </div>
 </ng-template>
 

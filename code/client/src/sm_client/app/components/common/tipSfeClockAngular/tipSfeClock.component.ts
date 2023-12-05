@@ -20,6 +20,7 @@ import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils'
 import { UIRouter } from '@uirouter/angular';
 import { Column } from 'devextreme/ui/data_grid';
 import CheckBox from 'devextreme/ui/check_box';  
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 
 @Component({
@@ -38,7 +39,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 	@ViewChild(TipTwoPaneFormComponent) twoPaneForm: TipTwoPaneFormComponent;
 	@ViewChild('sfeClockGrid') sfeClockGrid: GridComponent;
     
-	@ViewChild(NonconformanceFindFormComponent) nonconformanceFindForm: NonconformanceFindFormComponent;
+    nonconformanceFindForm = new LazyLoadedChildHelper<NonconformanceFindFormComponent>();
+	@ViewChild(NonconformanceFindFormComponent) set nonconformanceFindFormInit(element: NonconformanceFindFormComponent) {
+        this.nonconformanceFindForm.componentSetter(element);
+    }
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -1571,10 +1575,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     openNcNumberFindForm() {
-        this.formLoaded.nonconformance = true;
-        setTimeout(() => {
-            this.nonconformanceFindForm.showFindForm();
-        }, 100);
+        this.nonconformanceFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
     nonconformanceFindFormGridClickOK(rowData) {
@@ -2212,6 +2215,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         }
         this.fromGroupManagement = clockOnFromGroupManagement;
         return firstValueFrom(this.clockMulti(isForExternalDataSend));
+    }
+
+    changeLaborType(value: boolean) {
+        this.isNcNumberDisabled = value;
     }
 }
 

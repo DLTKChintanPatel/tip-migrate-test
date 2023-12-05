@@ -35,7 +35,7 @@
                 {{ vari[0].REVERSE }}
             </button>
             <button id='ipMainButton10' class="btn btn-primary" [disabled]="domain.readOnly ||
-                domain.inspectDetails.ipRec.ipsn == null" [hidden]="!domain.inactiveList"
+                domain.inspectDetails.ipRec?.ipsn == null" [hidden]="!domain.inactiveList"
                     (click)="deleteOrReactivateIP()">{{vari[0].REACTIVATE}}
             </button>
         </div>

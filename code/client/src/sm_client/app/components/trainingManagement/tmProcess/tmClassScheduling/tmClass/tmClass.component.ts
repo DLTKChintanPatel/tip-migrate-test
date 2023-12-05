@@ -9,7 +9,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TmClassService } from './tmClass.service';
 import { DOMAIN_EVENT_TYPES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { CourseTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.component';
@@ -236,6 +236,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                     this.classPurposeChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.classPurposeContainer, editorConfig);
     }
@@ -252,6 +253,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                     this.instructorCommentsChanged();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         if(this.instructorCommentsContainer){
             setHtmlConfigToComponent(this.instructorCommentsContainer, editorConfig);

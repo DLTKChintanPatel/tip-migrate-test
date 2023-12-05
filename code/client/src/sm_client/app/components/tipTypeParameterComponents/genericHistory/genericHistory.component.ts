@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentSettings, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -166,6 +166,7 @@ export class GenericHistory implements AfterViewInit {
                     this.recordUpdated.emit();
                 }
             });
+            removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsEditor, editorConfig);
     }
@@ -180,6 +181,41 @@ export class GenericHistory implements AfterViewInit {
                         element.showInfoDrilldown(this.vari[0].TRANSACTED_BY, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
                             drilldownValue: data.actionBy,
+                            businessUnit: data.businessUnit
+                        });
+                    })
+            });
+		}
+    }
+
+    
+    drillDownAfterResp(index: number): void {
+        let datagrid = this.dataGrid.getGridInstance();
+        let key = datagrid.getKeyByRowIndex(index);
+		if (key) {
+			datagrid.byKey(key).then(data => {
+                this.infoDrillDown.loadComponent()
+                    .then(element => {
+                        element.showInfoDrilldown(this.vari[0].AFTER_RESPONSIBLE, {
+                            drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                            drilldownValue: data.afterResp,
+                            businessUnit: data.businessUnit
+                        });
+                    })
+            });
+		}
+    }
+
+    drillDownAfterDept(index: number): void {
+        let datagrid = this.dataGrid.getGridInstance();
+        let key = datagrid.getKeyByRowIndex(index);
+		if (key) {
+			datagrid.byKey(key).then(data => {
+                this.infoDrillDown.loadComponent()
+                    .then(element => {
+                        element.showInfoDrilldown(this.vari[0].DEPARTMENT_DETAILS, {
+                            drilldownType: new Enums().INFO_DRILLDOWN_TYPE.DEPARTMENT,
+                            drilldownValue: data.afterDept,
                             businessUnit: data.businessUnit
                         });
                     })

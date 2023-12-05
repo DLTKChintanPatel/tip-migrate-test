@@ -3,11 +3,30 @@
     <div id="CAFollowUpParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='caFollowUpButton1' class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showFlwPopUp()" [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}" [disabled]="caData?.caTypes?.typeFlwPopup == null || (caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
-                <button id='caFollowUpButton2' class="btn btn-primary btn-sm" type="button" name="button" (click)="showStandardText()" [disabled]="shouldDisableStandardTextButton()" *ngIf="!isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
-                <button id='caFollowUpButton3' class="btn btn-primary btn-sm" type="button" name="button" (click)="openTaskPlanning()" *ngIf="caData?.caTypes?.disableTaskPlan == 'F'" [disabled]="!hasTaskPlans">{{vari[0].TASK_PLANNING}}</button>
-                <button id='caFollowUpButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                <button id='caFollowUpButton1' 
+                    class="btn btn-primary btn-md has-feedback" type="button" 
+                    name="button" 
+                    (click)="showFlwPopUp()" 
+                    [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}" 
+                    [disabled]="shouldDisablePopUpDetailsButton()" 
+                    *ngIf="!shouldHidePopUpDetailsButton()">{{vari[0].POP_UP}}</button>
+                <button id='caFollowUpButton2' 
+                    class="btn btn-primary btn-sm"
+                    type="button" name="button" 
+                    (click)="showStandardText()" 
+                    [disabled]="shouldDisableStandardTextButton()" 
+                    *ngIf="!shouldHideStandardTextButton()">{{vari[0].STANDARD_TEXT}}</button>
+                <button id='caFollowUpButton3' 
+                    class="btn btn-primary btn-sm" 
+                    type="button" name="button" 
+                    (click)="openTaskPlanning()" 
+                    *ngIf="!shouldHideTaskPlanningButton()" 
+                    [disabled]="shouldDisableTaskPlanningButton()">{{vari[0].TASK_PLANNING}}</button>
+                <button id='caFollowUpButton4' 
+                    class="btn btn-sm btn-primary" 
+                    type="button" name="button" 
+                    [hidden]="shouldHideAddDataSegmentButton()"
+                    (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
 
@@ -70,8 +89,9 @@
             className="row tipitem margin-betn-divs"
             [(list)]="d6PermanentCorrectiveView"
             [options]="sortableOptionsD6PermanentCorrectiveView"
-            *ngIf="d6PermanentCorrectiveView && (isFromCaUIConfig || ( d6PermanentCorrectiveView.length > 0))">
+            *ngIf="caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView && (isFromCaUIConfig || ( d6PermanentCorrectiveView.length > 0))">
             <b>{{vari[0].CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
+            <b><span *ngIf="caType?.typeStyle === 'T'">D6 </span>{{vari[0].CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
             <div *ngFor="let element of d6PermanentCorrectiveView"
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -85,7 +105,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="popupView"
             [options]="sortableOptionsPopupView"
-            *ngIf="popupView && (isFromCaUIConfig || ( popupView.length > 0))">
+            *ngIf="popupView && popupView.length > 0">
             <div *ngFor="let element of popupView"
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >

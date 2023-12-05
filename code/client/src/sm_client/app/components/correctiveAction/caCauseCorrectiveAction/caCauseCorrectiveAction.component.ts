@@ -33,11 +33,12 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
+import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -59,11 +60,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	correctiveActionAttachSettings: TipAttachmentSettings;
 	preventiveActionAttachSettings: TipAttachmentSettings;
 	standardTextAttachSettings: TipAttachmentSettings;
+	containmentAttachSettings: TipAttachmentSettings;
 	generalView: TipQaUiElement[] = [];
 	subTierSupplierView: TipQaUiElement[] = [];
 	causeDescriptionView: TipQaUiElement[] = [];
 	correctiveActionDescView: TipQaUiElement[] = [];
 	preventiveActionDescView: TipQaUiElement[] = [];
+	containmentActionView: TipQaUiElement[] = [];
 	firstPassYieldView: TipQaUiElement[] = [];
 	rootCauseView: TipQaUiElement[] = [];
 	humanFactorView: TipQaUiElement[] = [];
@@ -79,6 +82,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	sortableOptionsHumanFactorView: TipUiSortableOptions;
 	sortableOptionsPermanentView: TipUiSortableOptions;
 	sortableOptionsPopupView: TipUiSortableOptions;
+	sortableOptionsContainmentActionView: TipUiSortableOptions;
 	standardTextGridContainer: string = 'standardTextGridContainer';
 	standardTextGridConfig: TipGridConfig<GStandardText>;
 	standardTextGridData: GStandardText[];
@@ -295,11 +299,23 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			"attachmentGrp": 0,
 			"viewingDoc": false
 		};
+        this.containmentAttachSettings = {
+			"isViewOnly": isViewOnly,
+			"moduleType": "CA",
+			"canInsertAttachment": !isViewOnly,
+			"maxAttachmentSize": 0,
+			"allowProprietary": false,
+			"canShowProprietary": false,
+			"businessUnit": "",
+			"attachmentGrp": 0,
+			"viewingDoc": false
+		};
 
 		this.setupAttachBars(this.causeAttachSettings);
 		this.setupAttachBars(this.correctiveActionAttachSettings);
 		this.setupAttachBars(this.preventiveActionAttachSettings);
 		this.setupAttachBars(this.standardTextAttachSettings);
+		this.setupAttachBars(this.containmentAttachSettings);
 	}
 
 	/** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -325,6 +341,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.sortableOptionsCauseDescriptionView = this.getSortableOptionsProperties(this.causeDescriptionView, this.updateCaType.bind(this));
 		this.sortableOptionsCorrectiveActionDescView = this.getSortableOptionsProperties(this.correctiveActionDescView, this.updateCaType.bind(this));
 		this.sortableOptionsPreventiveActionDescView = this.getSortableOptionsProperties(this.preventiveActionDescView, this.updateCaType.bind(this));
+		this.sortableOptionsContainmentActionView = this.getSortableOptionsProperties(this.containmentActionView, this.updateCaType.bind(this));
 		this.sortableOptionsRootCauseView = this.getSortableOptionsProperties(this.rootCauseView, this.updateCaType.bind(this));
 		this.sortableOptionsHumanFactorView = this.getSortableOptionsProperties(this.humanFactorView, this.updateCaType.bind(this));
 		this.sortableOptionsFirstPassYieldView = this.getSortableOptionsProperties(this.firstPassYieldView, this.updateCaType.bind(this));
@@ -381,6 +398,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.sortableOptionsPopupView = {
 				"disabled": true
 			};
+            this.sortableOptionsContainmentActionView = {
+                "disabled": true
+            };
 		}
 	}
 
@@ -436,8 +456,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					let uiLayoutObj = JSON.parse(result.layoutObject);
 					if (uiLayoutObj) {
 						$log.info("Loading custom layout from server");
-						let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.rootCauseView, uiLayoutObj.humanFactorView, uiLayoutObj.firstPassYieldView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
-						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView]);
+						let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.containmentActionView, uiLayoutObj.rootCauseView, uiLayoutObj.humanFactorView, uiLayoutObj.firstPassYieldView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
+						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.containmentActionView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView]);
 						if (uiLayoutObj.adminDrawerView) {
 							this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
 						}
@@ -471,6 +491,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 						if (uiLayoutObj.popupView) {
 							this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
 						}
+                        if (uiLayoutObj.containmentActionView) {
+							this.containmentActionView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.containmentActionView, this.containmentActionView, allSavedElements, allDefaultElements);
+						}
 					}
 				} else {
 					$log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
@@ -481,8 +504,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 				this.applyMenuItemAccess();
 				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
-                this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
-                let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
+                this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.containmentActionView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.containmentActionView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
@@ -535,6 +558,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					uiLayoutUtils.disableValidationIcons(this.humanFactorView);
 					uiLayoutUtils.disableValidationIcons(this.permanentView);
 					uiLayoutUtils.disableValidationIcons(this.popupView);
+					uiLayoutUtils.disableValidationIcons(this.containmentActionView);
 				}
 				if (this.caRecord && this.caRecord.casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -571,6 +595,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
+		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         if (this.caLineItem.detailTaskPlanReq == 'T') {
@@ -578,11 +603,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         }
         // this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
         // this.updateUiElementDataSource();
-        this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
+        this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, 
+            this.containmentActionView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
-    assingViewDataSources(generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, rootCauseView, humanFactorView, firstPassYieldView, permanentView, adminDrawerView, popupView) {
+    assingViewDataSources(generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, containmentActionView, rootCauseView, humanFactorView, firstPassYieldView, permanentView, adminDrawerView, popupView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(subTierSupplierView);
         this.assignUILayoutDataSources(causeDescriptionView);
@@ -594,10 +620,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.assignUILayoutDataSources(permanentView);
         this.assignUILayoutDataSources(adminDrawerView);
         this.assignUILayoutDataSources(popupView);
+        this.assignUILayoutDataSources(containmentActionView);
     }
 
 	updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
+        let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView, this.containmentActionView];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -609,13 +636,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	/**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
 	activateTypeCodeSetup(): void {
-		let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
+		let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView, this.containmentActionView];
 		uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
 	}
 
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
-		let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
+		let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView, this.containmentActionView];
 		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
@@ -656,6 +683,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.setElementState("firstPassYield", this.caPwadmin?.allowFirstPassYield == "F" ? "T" : "F", this.caType?.activateFirstPass == "F" ? "D" : "O", "F");
 			this.setElementState("firstPassApprovalDate", this.caPwadmin?.allowFirstPassYield == "F" ? "T" : "F", this.caType?.activateFirstPass == "F" ? "D" : "O", "F");
 			this.setElementState("actionDueDate", this.domain.getCaPwadmin()?.allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType?.caTypeExt?.forceActionDueDate);
+			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
+            if (this.caType.containment === 'T') {
+				this.setElementState("containmentText", "F", "O", this.caType.mustEnterContainmentText);
+			}
 		}
 		if (this.isFromCaUIConfig) {
 			this.lookUpUIElementById.get("rcaDefined").isReadOnly = true;
@@ -663,6 +694,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.lookUpUIElementById.get("pcaDefined").isReadOnly = true;
 			this.lookUpUIElementById.get("correctiveAction").isReadOnly = true;
 			this.lookUpUIElementById.get("preventiveAction").isReadOnly = true;
+			this.lookUpUIElementById.get("containImplemented").isReadOnly = true;
+            this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
 		}
 		// setTimeout(() => {
 		// 	$('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
@@ -736,6 +769,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				this.popupView = this.popupView.filter(function (el) {
 					return el.id != element;
 				});
+				this.containmentActionView = this.containmentActionView.filter((el) => {
+					return el.id != element;
+				});
 				this.adminDrawerView.push(elmentToMove);
 				this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
 			}
@@ -744,7 +780,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], subTierSupplierView: TipQaUiElement[], causeDescriptionView: TipQaUiElement[],
 		correctiveActionDescView: TipQaUiElement[], preventiveActionDescView: TipQaUiElement[], rootCauseView, humanFactorView: TipQaUiElement[], firstPassYieldView: TipQaUiElement[],
-		permanentView: TipQaUiElement[], adminDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]) {
+		permanentView: TipQaUiElement[], adminDrawerView: TipQaUiElement[], popupView: TipQaUiElement[], containmentActionView: TipQaUiElement[]) {
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(generalView);
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subTierSupplierView);
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(causeDescriptionView);
@@ -756,6 +792,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(permanentView);
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(adminDrawerView);
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupView);
+		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(containmentActionView);
 	}
 
     defaultUiFields(): void {
@@ -1105,6 +1142,98 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
         ];
 
+        this.containmentActionView = [
+			{
+				"id": "containmentText",
+				"elementType": "attachmentbarWithTextarea",
+				"displayLabelID": "CONTAINMENT_COMMENTS",
+				"isVisible": true,
+				"isReadOnly": false,
+				"dataSource": this.caLineItem,
+				"dataSourceName": "caLineItem",
+				"bindValue": "containmentText",
+				"attachmentSettings": this.containmentAttachSettings,
+				"attachmentSaveEvent": this.saveContainmentAttachments.bind(this),
+				"ngChangeEvent": this.updateContainmentText.bind(this),
+				"zoomMemoEvent": this.openZoomMemoFormCaCo.bind(this),
+				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"isLockIconVisible": false,
+				"isRequiredIconVisible": false,
+				"isLookupIconVisible": false,
+				"isNullIconVisible": false,
+				"isValidationIconVisible": false,
+				"helpdoc_key": "COMMENTS_GLOBAL"
+			},
+			{
+				"id": "dateContainmentDue",
+				"elementType": "date",
+				"displayLabelID": "DATE_CONTAINMENT_DUE",
+				"isVisible": true,
+				"isReadOnly": false,
+				"dataSource": this.caLineItem,
+				"dataSourceName": "caLineItem",
+				"bindValue": "dateContainmentDue",
+				"isLockIconVisible": false,
+				"isRequiredIconVisible": false,
+				"isLookupIconVisible": false,
+				"isNullIconVisible": false,
+				"isValidationIconVisible": false,
+				"helpdoc_key": "DATE_CONTAINMENT_DUE"
+			},
+			{
+				"id": "containPerformedBy",
+				"elementType": "input",
+				"displayLabelID": "CONTAINMENT_PERFORMED_BY",
+				"isVisible": true,
+				"isReadOnly": true,
+				"dataSource": this.caLineItem,
+				"dataSourceName": "caLineItem",
+				"bindValue": "containPerformedBy",
+				"isDrilldown": true,
+				"drilldownClickEvent": this.drilldownContainPerformedBy.bind(this),
+				"isLockIconVisible": false,
+				"isRequiredIconVisible": false,
+				"isLookupIconVisible": false,
+				"isNullIconVisible": false,
+				"isValidationIconVisible": false,
+				"helpdoc_key": "PERFORMED_BY"
+			},
+			{
+				"id": "dateContainComplete",
+				"elementType": "input",
+				"displayLabelID": "DATE_CONTAINMENT_COMPLETE",
+				"isVisible": true,
+				"isReadOnly": true,
+				"dataSource": this.caLineItem,
+				"dataSourceName": "caLineItem",
+				"bindValue": "dateContainComplete",
+				"isLockIconVisible": false,
+				"isRequiredIconVisible": false,
+				"isLookupIconVisible": false,
+				"isNullIconVisible": false,
+				"isValidationIconVisible": false,
+				"helpdoc_key": "DATE_COMPLETED"
+			},
+			{
+				"id": "containImplemented",
+				"elementType": "checkbox",
+				"displayLabelID": "CONTAINMENT_IMPLEMENTED",
+				"isVisible": true,
+				"isReadOnly": false,
+				"isRequired": false,
+				"dataSource": this.caLineItem,
+				"dataSourceName": "caLineItem",
+				"bindValue": "containImplemented",
+				"ngChangeEvent": this.setResetContainment.bind(this),
+				"isLockIconVisible": false,
+				"isRequiredIconVisible": false,
+				"isLookupIconVisible": false,
+				"isNullIconVisible": false,
+				"isValidationIconVisible": false,
+				"helpdoc_key": "CONTAINMENT_IMPLEMENTED"
+			},
+		];
+
         this.rootCauseView = [
             {
                 "id":                      "rcaDefined",
@@ -1261,6 +1390,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 ...this.causeDescriptionView,
                 ...this.correctiveActionDescView,
                 ...this.preventiveActionDescView,
+                ...this.containmentActionView,
                 ...this.rootCauseView,
                 ...this.humanFactorView,
                 ...this.permanentView
@@ -1278,6 +1408,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	formatDate() {
 		this.caLineItem.actionDueDate = this.caLineItem.actionDueDate ? frmtDateToDate(this.caLineItem.actionDueDate) : null;
 		this.caLineItem.firstPassApprovalDate = this.caLineItem.firstPassApprovalDate ? frmtDateToDate(this.caLineItem.firstPassApprovalDate) : null;
+        this.caLineItem.dateContainmentDue = this.caLineItem.dateContainmentDue ? frmtDateToDate(this.caLineItem.dateContainmentDue) : null;
 	}
 
 	populateCodes(): void {
@@ -1319,6 +1450,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.caData.calineCaCo[i].isCauseAttachmentRevised = 'F';
                 this.caData.calineCaCo[i].isCaAttachmentRevised = 'F';
                 this.caData.calineCaCo[i].isPaAttachmentRevised = 'F';
+                this.caData.calineCaCo[i].isContainTextRevised = 'F';
+                this.caData.calineCaCo[i].isContainAttachmentRevised = 'F';
             }
         }
     }
@@ -1406,6 +1539,29 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.caLineItem.preventiveActionDescription = '';
             }
         }
+
+        let containmentMemoReqDto = {
+			"moduleType": "CA",
+			"rStatus": "A",
+			"mtsn": this.caLineItem.containMtsn,
+			"businessUnit": this.userData.businessUnit
+		};
+
+		if (containmentMemoReqDto.mtsn != null && containmentMemoReqDto.mtsn != 0) {
+			let coMemoText = this.domain.getMemoText(containmentMemoReqDto.mtsn);
+
+			if (coMemoText != null) {
+				this.caLineItem.containmentText = coMemoText;
+			} else {
+				this.caCauseCorrectiveActionService.getMemoText(containmentMemoReqDto)
+					.subscribe(data => {
+						this.caLineItem.containmentText = data.text;
+						this.domain.setMemoText(containmentMemoReqDto.mtsn, data.text);
+					});
+			}
+		} else {
+			this.caLineItem.containmentText = '';
+		}
     }
 
 	getAllAttachmentBarSettings () {
@@ -1420,6 +1576,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.firstPassYieldView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.permanentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+		this.containmentActionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -1441,8 +1598,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		let firstPassYieldView = uiLayoutUtils.getViewWithoutDataSources(this.firstPassYieldView, true);
 		let permanentView = uiLayoutUtils.getViewWithoutDataSources(this.permanentView, true);
 		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
+		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView, true);
 
-		let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "firstPassYieldView": firstPassYieldView, "permanentView": permanentView, "popupView": popupView };
+		let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "firstPassYieldView": firstPassYieldView, "permanentView": permanentView, "popupView": popupView, "containmentActionView": containmentActionView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
 		let params = {
@@ -1601,6 +1759,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.get("preventiveActionDescription").displayLabelID] );
                 this.addWarningMessageToList(message);
             }
+            if ( this.lookUpUIElementById.get("containmentText").isRequired && (this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caData.calineCaCo[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+                this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caData.calineCaCo[i].caLetter);
+            }
+            // TWJ-8387 only warn when containment text is filled out
+            if ( this.caData.calineCaCo[i].containImplemented === 'F' && this.caType.containment === 'T' && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caData.calineCaCo[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+                this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caData.calineCaCo[i].caLetter);
+            }
             this.validData = true;
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
@@ -1632,6 +1797,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.popupView.forEach((element) => {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
+            });
+            this.containmentActionView.forEach(element =>  {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             if (!this.validData) {
@@ -1772,7 +1940,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		//         });
 		//     }
 		// });
-		let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
+		let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView, this.containmentActionView];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 	}
 
@@ -1800,6 +1968,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			for (var i = 0; i < caLineList.length; i++) {
 				caLineList[i].actionDueDate = dateToFrmtDate(caLineList[i].actionDueDate);
 				caLineList[i].firstPassApprovalDate = dateToFrmtDate(caLineList[i].firstPassApprovalDate);
+                caLineList[i].dateContainmentDue = dateToFrmtDate(caLineList[i].dateContainmentDue);
 			}
 			let params = {
 				"calineCaCoList": caLineList,
@@ -2068,6 +2237,16 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         }
     }
 
+    drilldownContainPerformedBy(): void {
+		if (this.caRecord && this.caLineItem) {
+			this.showInfoDrillDown(this.vari[0].CONTAINMENT_PERFORMED_BY, {
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+				drilldownValue: this.caLineItem.containPerformedBy,
+				businessUnit: this.caLineItem.businessUnit
+			});
+		}
+	}
+
 	setResetRcaDefined (): void {
         let today = new Date();
         this.caLineItem.rcaDefined === 'T' ? this.caLineItem.dateRcaDefined = dateToFrmtDate( today ) : this.caLineItem.dateRcaDefined = null;
@@ -2320,6 +2499,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if ( this.caLineItem.isPreventTextRevised == 'T' ) {
             this.domain.setMemoText( this.caLineItem.preventMtsn, this.caLineItem.preventiveActionDescription );
         }
+
+        if (this.caLineItem.isContainTextRevised == 'T') {
+			this.domain.setMemoText(this.caLineItem.containMtsn, this.caLineItem.containmentText);
+		}
     }
 
 	forceLoginIdOpen(loginList) {
@@ -2361,6 +2544,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
         setHtmlConfigToComponent(this.standardTextComments, editorConfig);
 	}
 
@@ -2368,7 +2556,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
             if (this.caData.caTypes.typeCaPopup == 81) {
                 let params = {
-                    "isStatusViewOnly": this.isStatusViewOnly,
+                    "isStatusViewOnly": this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
                     "caRecord": this.caRecord,
                     "caLineItem": this.caLineItem
                 };
@@ -2393,7 +2581,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
 							caLineItem: this.caLineItem,
 							caRecord: this.caRecord,
-							isStatusViewOnly: this.isStatusViewOnly,
+							isStatusViewOnly: this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA',
 						}
 						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
                     }
@@ -2404,11 +2592,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
 			}
         }
-    }
-
-	shouldDisableRootCauseTextButton() {
-        //root cause text button should not be editable when caStatus is passed WCA state
-        return !this.caRecord || !(this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA');
     }
 
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {
@@ -2475,4 +2658,64 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         return true;
 	}
 
+    isMemberOfContainmentGroup(element) {
+		return element && this.containmentActionView && this.containmentActionView.find(e => e.id == element.id);
+	}
+
+    setContainmentFieldsEditable() {
+		const combinedArrayOfAllSection = [this.containmentActionView];
+		uiLayoutUtils.restoreScreenViewable(combinedArrayOfAllSection);
+	}
+
+    saveContainmentAttachments(attachmentGrp: number): void {
+		this.caLineItem.containAttachmentGrp = attachmentGrp;
+		this.caLineItem.isContainAttachmentRevised = 'T';
+		this.dataModified();
+	}
+
+    updateContainmentText(): void {
+		this.caLineItem.isContainTextRevised = 'T';
+		this.dataModified();
+	}
+
+    setResetContainment(): void {
+		console.log("setResetContainment");
+		let today = new Date();
+		this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = dateToFrmtDate(today) : this.caLineItem.dateContainComplete = null;
+		this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
+		this.dataModified();
+		if (this.caRecord && this.caLineItem.containImplemented == 'F') {
+			this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = false;
+		} else if (this.caRecord) {
+			this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
+		}
+	}
+
+	shouldDisableRootCauseTextButton() {
+        return !this.caRecord || this.caRecord.caStatus !== 'WCA';
+    }
+
+    shouldHideRootCauseTextButton() {
+        return this.isStatusViewOnly;
+    }
+
+    shouldDisableTaskPlanningButton() {
+        return this.caLineItem.detailTaskPlanReq == 'F' || this.isStatusViewOnly;
+    }
+
+    shouldHideTaskPlanningButton() {
+        return this.caData?.caTypes?.disableTaskPlan === 'T';
+    }
+
+    shouldDisablePopUpDetailsButton() {
+        return this.caData?.caTypes?.typeCaPopup == null || (this.caData?.caTypes?.typeCaPopup != null && this.caData?.caTypes?.typeCaPopup == 0)
+    }
+
+    shouldHidePopUpDetailsButton() {
+        return this.isStatusViewOnly;
+    }
+
+    shouldHideAddDataSegmentButton() {
+        return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
+    }
 }

@@ -18,7 +18,7 @@ import { FactoryFindFormComponent, FactoryFindFormEvent } from "src/sm_client/ap
 import { FracasIdentifierFindFormComponent, fracasIdentifierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { DmTypeDomain } from "src/sm_client/app/components/codeMaintenance/dmType/dmType.domain";
-import { copyProperties, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { StateParams } from "@uirouter/core";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import lodash from "lodash";
@@ -78,6 +78,8 @@ import {
 import { FileFormComponent, FileFormParamsType, FileFormSubmitEvent } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.component";
 import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 
 @Component({
     selector: 'dmParentDocument',
@@ -485,15 +487,47 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
         this.domain.dmData.dmRecord.location = selectedRow[0].locateCode;
-        this.recordEdited();
+        this.locationCodeOrFactoryCodeChanged();
     }
 
     openFactoryFindForm(): void {
-        this.factoryFindForm.loadComponent().then(element => element.showFindForm('DM'));
+        let useLocationToFactoryRel = this.domain.dmData.dmType.useLocationFactoryRel=='T'
+        this.factoryFindForm.loadComponent().then(element =>
+            element.showFindForm('DM', false, useLocationToFactoryRel ? this.domain.dmData.dmRecord.location : null)
+        );
     }
 
     factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
         this.domain.dmData.dmRecord.factoryCode = selectedRow[0].factoryCode;
+        this.locationCodeOrFactoryCodeChanged();
+    }
+
+    locationCodeOrFactoryCodeChanged(){
+        let self = this;
+        if(self.domain.dmData?.dmType?.useLocationFactoryRel=='T'){
+            if(!isNullOrEmptyString(self.domain.dmData.dmRecord.factoryCode) && !isNullOrEmptyString(self.domain.dmData.dmRecord.location)){
+                let params: LocationCodeListRequestDTO = {
+                    locateCode:     self.domain.dmData.dmRecord.location,
+                    appliesToDm:    'T',
+                    businessUnit:   self.userData.businessUnit,
+                    queryLbu:       false,
+                }
+                self.dmParentDocumentService.getLocationFactoryRelList(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = self.getVariMessage(data.message);
+                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
+                        let isMatchFound = relations.some(relation => relation.factoryCode == self.domain.dmData.dmRecord.factoryCode);
+                        if(!isMatchFound){
+                            self.domain.dmData.dmRecord.factoryCode = "";
+                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }
+                });
+            }
+        }
         this.recordEdited();
     }
 
@@ -1574,19 +1608,15 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig['onRowPrepared'] = (e) => {
-            $log.info('rowPrepared', e);
-            if (e.rowType != 'data') {
-                return;
+        gridConfig['onCellPrepared'] = (e) => {
+            $log.info('onCellPrepared', e);
+            if (e.rowType == "data" && e.column.dataField == "docRev") {
+                if (e.data.docSuperseded == 'T') {
+                    e.cellElement.classList.add('tip-yellow-background');
+                } else if (e.data.dmStatus == 'OBS') {
+                    e.cellElement.classList.add('tip-red-background');
+                }
             }
-            if (e.data.docSuperseded == 'T') {
-                e.rowElement.classList.add('tip-yellow-background');
-            } else if (e.data.dmStatus == 'OBS') {
-                e.rowElement.classList.add('tip-red-background');
-            }
-            e.rowElement.innerText = e.data.docRev ? e.data.docRev : "";
-			// Could not migrate, not sure what is the functionality
-            // e.rowElement.addClass('myRow').data('keyValue', e.key); 
         };
 
         return gridConfig;
@@ -1680,37 +1710,35 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             {
                 "dataField": "dmsn",
                 "caption":   lang["DOC_NUM"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "docRev",
                 "caption":   lang["DM_REVISION"],
                 "alignment": "center",
-                "dataType":     'string'
+                "setCellValue": function (rowData, value, currentRowData) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
+                }
             },
             {
                 "dataField": "dmStatus",
                 "caption":   lang["DOC_STATUS"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "docTitle",
                 "caption":   lang["DOC_TITLE"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "filename",
                 "caption":   lang["DOCUMENT"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "ownedByParent",
                 "caption":   lang["OWNED_BY_PARENT"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
@@ -1726,31 +1754,26 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             {
                 "dataField": "documentRevision",
                 "caption":   lang["DOCUMENT_REVISION"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmCategory",
                 "caption":   lang["DM_CATEGORY_CODE"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmTypeCode",
                 "caption":   lang["DM_TYPE_CODE"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmReferenceDoc",
                 "caption":   lang["REFERENCE_DOCUMENT"],
-                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "documentIdentifier",
                 "caption":   lang["IDENTIFIER"],
-                "dataType":  'string',
                 "alignment": "center",
             }
         ];
@@ -2519,6 +2542,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "factoryCode",
                 "ngClickEvent":            this.openFactoryFindForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -2601,6 +2625,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "location",
                 "ngClickEvent":            this.openLocationForm.bind(this),
+                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

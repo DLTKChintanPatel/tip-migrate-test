@@ -44,7 +44,7 @@
             <button id='auditProcessButton10' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='auditProcessButton11' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button id='auditProcessButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!domain.sequenceNumber" [hidden]="domain.getQuery().rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
-            <button id='auditProcessButton13' class="btn btn-primary btn-md" attr.title="{{vari[0].REACTIVATE}}" type="button" name="button" [hidden]="!viewReactivateButton()"  (click)="reactivateAudit()">{{vari[0].REACTIVATE}}</button>
+            <button id='auditProcessButton13' class="btn btn-primary btn-md" attr.title="{{vari[0].REACTIVATE}}" type="button" name="button" [hidden]="!viewReactivateButton()"  (click)="reactivateWarning()">{{vari[0].REACTIVATE}}</button>
             <button id='auditProcessButton14' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="!canPrintOrPreviewReport()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
         </div>
     </div>
@@ -223,6 +223,97 @@
             </div>
             <div class="modal-footer">
                 <button id='auditProcessButton31' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reactivate Warning -->
+<div class="modal" id="reactivateWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].REACTIVATE_AUDIT}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton32' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='auditProcessButton33' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reactivateAudit()">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<!-- CA Process Print -->
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 900px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='auditProcessButton32' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].AUDIT_MANAGEMENT_REPORT}}</h5>
+                <div class="modal-title text-right">    
+                    <button id='auditProcessButton33' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='auditProcessButton34' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='auditProcessButton35' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess1' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_AUDIT, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
+                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_AUDIT}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess2' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
+                                    <label>{{vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess3' type="radio" [(ngModel)]="processReport.reportOption" value="allAmInCq"
+                                    (focus)="helpModalListener(vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
+                                    <label>{{vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess4' type="radio" [(ngModel)]="processReport.reportOption" value="selectedAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_SELECTED_AUDITS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
+                                    <label>{{vari[0].PRINT_SELECTED_AUDITS}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input id='auditProcess5' [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
+                                        (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <input id='auditProcess6' type="checkbox" [(ngModel)]="processReport.headerImage"
+                                        (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

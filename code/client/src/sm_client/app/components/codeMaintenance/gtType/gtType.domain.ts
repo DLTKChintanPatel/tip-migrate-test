@@ -543,7 +543,8 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
                 'notiTempltWarnUser':   'Default CA Notification Template',
                 'notiTempltEscalation': 'Default CA Escalation Template',
                 'gtPrgNotifTemplt':     'Default GT Program Notification Template',
-            }
+            },
+            "requireToolClass":           "F"
         };
     }
 

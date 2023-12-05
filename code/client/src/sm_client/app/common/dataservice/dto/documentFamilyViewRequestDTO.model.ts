@@ -3,4 +3,5 @@ export interface DocumentFamilyViewRequestDTO extends BaseRequestDTO {
     dmsn?: number;
     showAll?: boolean;
     unAuthorizedDmViewer?: Boolean;
+    fromRelDocScreen?: boolean;
 }

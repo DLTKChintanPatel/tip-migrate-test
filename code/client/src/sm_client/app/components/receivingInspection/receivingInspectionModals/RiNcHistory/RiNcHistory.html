@@ -35,7 +35,10 @@
                         #ncHistoryListGrid
                         [gridContainer]="riNcHistoryListGridContainer"
                         [gridConfig]="riNcHistoryListGridConfig"
-                        [results]="riNcHistoryListGridData">
+                        [results]="riNcHistoryListGridData"
+                        [templates]="[
+                            {templateName: 'navigateToLinkedDocTemplate', template: navigateToLinkedDocTemplate}
+                        ]">
                         </tip-grid>
                     </div>
                 </div>
@@ -46,3 +49,13 @@
         </div>
     </div>
 </div>
+
+<ng-template #navigateToLinkedDocTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" 
+            class="fa fa-external-link pull-right cell-external-link" 
+            (click)="navigateToLinkedDocument(options.data)">
+        </i>
+    </div>
+</ng-template>

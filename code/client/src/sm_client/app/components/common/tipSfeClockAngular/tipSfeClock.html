@@ -25,13 +25,13 @@
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock2' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable" value="SET"><label> {{lang[0].SETUP}}</label>
+                        <input id='tipSfeClock2' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable" value="SET"><label> {{lang[0].SETUP}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock3' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable" value="REG"><label> {{lang[0].REGULAR}}</label>
+                        <input id='tipSfeClock3' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable" value="REG"><label> {{lang[0].REGULAR}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock4' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = false" [disabled]="laborTypeDisable" value="REW"><label> {{lang[0].REWORK}}</label>
+                        <input id='tipSfeClock4' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable" value="REW"><label> {{lang[0].REWORK}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -58,7 +58,7 @@
     </div>
 </div>
 
-<tip-nonconformance-find-form lang='lang' *ngIf="formLoaded.nonconformance" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
+<tip-nonconformance-find-form [lang]='lang[0]' *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
 <tip-two-pane-form lang='lang' (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
 
 <div #sfeClockMultiModal class="modal" id="sfeClockMultiModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1049">
@@ -122,20 +122,20 @@
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock8' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="SET"><label> {{lang[0].SETUP}}</label>
+                        <input id='tipSfeClock8' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="SET"><label> {{lang[0].SETUP}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock9' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = true" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="REG"><label> {{lang[0].REGULAR}}</label>
+                        <input id='tipSfeClock9' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="REG"><label> {{lang[0].REGULAR}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock10' type="radio"  [(ngModel)]="laborType" (click)="isNcNumberDisabled = false" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="REW"><label> {{lang[0].REWORK}}</label>
+                        <input id='tipSfeClock10' type="radio" [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="REW"><label> {{lang[0].REWORK}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{lang[0].NC_NUMBER}}</label>
                         <input id='tipSfeClock11' type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isLoginDisabled || laborTypeDisable || isNcNumberDisabled || sfeMultiClockScreenViewOnly" name="none" autocomplete="off"/>
-                        <span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i>/></span>
+                        <span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

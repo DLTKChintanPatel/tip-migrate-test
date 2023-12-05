@@ -27,7 +27,7 @@ import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
 import { AssigneeRecordDataDTO } from "../../../common/dataservice/dto/assigneeRecordDataDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -409,7 +409,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						//     }
 						// });
 						if (this.isModified) {
-							this.saveTaskPlans(false, false, true).then(() => {
+							this.saveTaskPlans(false, false).then(() => {
 								e.component.selectRowsByIndexes([currentRow]);
 								this.updateViews();
 							});
@@ -561,7 +561,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 	}
 
-	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, doNotSaveAttachmentBars: boolean = false): Promise<void> {
+	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, fromInsertTask: boolean = false): Promise<void> {
 		// let deferred = this.$q.defer();
 		// deferred.resolve([]);
 		this.validFail = false;
@@ -577,6 +577,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					return Promise.resolve();
 				}
 			}
+			
 			// if (!doNotSaveAttachmentBars) {
 			//     promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings);
 			// }
@@ -709,7 +710,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	cancelAndNavBack() {
 		TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
 			this.isModified = false;
-			this.changeStateOnCloseOrCancel();
+			this.changeStateOnCloseOrCancel(); 
 		});
 	}
 
@@ -838,7 +839,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.caTaskPlanGridData.splice(lastSequence-1, 0, taskObject);
         }
         this.isModified = true;
-        this.saveTaskPlans( true );
+        this.saveTaskPlans( true, false, true);
         this.isModified = false;
     }
 
@@ -1162,6 +1163,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.updateTaskPlanText();
                 }
             });
+			removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
     }
@@ -1176,6 +1178,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.updateFollowupText();
                 }
             });
+			removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.followUpComments, editorConfig);
     }
@@ -1238,6 +1241,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 					return false;
 				}
+				
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
@@ -1280,5 +1284,4 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         }
         return true;
     }
-
 }

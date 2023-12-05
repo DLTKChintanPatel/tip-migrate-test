@@ -70,4 +70,5 @@ export interface ApqType extends DomainBase, BaseInterface {
     useEmailForApq?: string;
     scheduleAutomation?: string;
     nextRunDate?: string | Date;
+    validateAssignedToDueDateWp?: string;
 }
