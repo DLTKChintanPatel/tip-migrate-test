@@ -250,6 +250,10 @@ public class IpPwadmin  extends DomainBase implements Pwadmin {
         this.allowInspDelete = allowInspDelete;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
+
     @Override
     public String toString() {
         return "IpPwadmin{" + "ipPwadminPk=" + ipPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", useTemplates=" + useTemplates + ", insertCriteria=" + insertCriteria + ", allowEditKeyData=" + allowEditKeyData + ", allowOffline=" + allowOffline + ", allowUnlockOffline=" + allowUnlockOffline + ", allowConfigUpdate=" + allowConfigUpdate + ", allowViewEditInspections=" + allowViewEditInspections + ", allowEditInspectBy=" + allowEditInspectBy + ", allowCompleteInspection=" + allowCompleteInspection + ", allowUncheckFaiComplete=" + allowUncheckFaiComplete + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowEditClsInspCrit=" + allowEditClsInspCrit + ", allowConfigCreate=" + allowConfigCreate + ", allowInspectReverse=" + allowInspectReverse + ", allowIpCriteriaImport=" + allowIpCriteriaImport + ", allowIpResultsImport=" + allowIpResultsImport + ", allowInspDelete=" + allowInspDelete + '}';

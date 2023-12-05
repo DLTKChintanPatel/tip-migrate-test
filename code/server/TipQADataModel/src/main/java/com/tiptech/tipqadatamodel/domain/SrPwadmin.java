@@ -67,6 +67,9 @@ public class SrPwadmin  extends DomainBase implements Pwadmin {
         this.businessUnit = businessUnit;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
 
 
 

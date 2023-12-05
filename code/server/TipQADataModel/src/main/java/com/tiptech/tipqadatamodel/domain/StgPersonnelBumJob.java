@@ -2,10 +2,20 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
+import java.util.Date;
+
 public class StgPersonnelBumJob extends StgBase {
     private long personnelBumJobId;
     private String personnelId;
     private String jobCode;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
 
 
     public long getPersonnelBumJobId() {
@@ -30,6 +40,14 @@ public class StgPersonnelBumJob extends StgBase {
 
     public void setJobCode(String jobCode) {
       this.jobCode = jobCode;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override

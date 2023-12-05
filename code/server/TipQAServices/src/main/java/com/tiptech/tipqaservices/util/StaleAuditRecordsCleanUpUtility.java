@@ -57,7 +57,7 @@ public class StaleAuditRecordsCleanUpUtility {
             // current date minus user set logout time. Defaulted to 120 ie 2 hours.
             short defaultInactiveUserTime = 120;
             GSetup gSetup = gSetupDOA.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-            if (!isNull(gSetup.getInactiveUserTime()) && gSetup.getInactiveUserTime() > 0) {
+            if (!isNull(gSetup) && !isNull(gSetup.getInactiveUserTime()) && gSetup.getInactiveUserTime() > 0) {
                 defaultInactiveUserTime =  gSetup.getInactiveUserTime();
             }
             Date currentDateMinusLogoutTime = getCurrentDateMinusXMinutes(defaultInactiveUserTime);

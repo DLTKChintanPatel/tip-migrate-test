@@ -121,6 +121,12 @@ public class WorkOrderOperationsResponseDTO {
     private Long mfgPercentageCmplt;
     private BigDecimal stepQty;
 
+
+    //non DB field
+
+    private String dataCapture;
+
+
     public WorkOrderOperationsResponseDTO () {
 
     }
@@ -841,6 +847,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setStepQty(BigDecimal stepQty) {
         this.stepQty = stepQty;
+    }
+
+    public String getDataCapture() {
+        return dataCapture;
+    }
+
+    public void setDataCapture(String dataCapture) {
+        this.dataCapture = dataCapture;
     }
 
     @Override

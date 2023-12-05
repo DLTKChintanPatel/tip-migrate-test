@@ -216,7 +216,6 @@ import java.util.stream.Collectors;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
-import com.tiptech.tipqadatamodel.domain.DmNotifications;
 
 //import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 //import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -545,28 +544,59 @@ public class DMDocumentService {
     public DocumentFamilyViewResponseDTO getDocumentFamilyView(
             DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+        List<DocumentFamilyNodeView> dmNodeViewList = new ArrayList<>();
+        List<DmDocumentHist> upperLevelList = new ArrayList<>();
 
-        //Get a parent level dm document
-        DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
-                req.isShowAll());
-        if (upperLevel != null) {
-            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel, req.isShowAll());
+        if(!req.getFromRelDocScreen()) {
+            //Get a parent level dm document
+            DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
+                    req.isShowAll());
+            DmDocumentHist dmDocumentHistTemp = new DmDocumentHist();
+            BeanUtils.copyProperties(dmDocumentHistTemp, upperLevelDm);
+            upperLevelList.add(dmDocumentHistTemp);
+        } else {
+            upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
+        }
 
-        //setting parent record for tree view with parentId of 0(top node)
-        List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
-        DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
-            BeanUtils.copyProperties(parentTree, upperLevel);
-            parentTree.setKeyId(upperLevel.getDmsn());
-            parentTree.setParentId(0L);
-            tempTree.add(parentTree);
-            tempResponse.setDocumentFamilyTreeView(tempTree);
-
-        response = tempResponse;
+        Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
+        Boolean isLatestRivRec = true;
+        List<String> parentDmDocRevList = new ArrayList<>();
+        for(DmDocumentHist upperLevel : upperLevelList) {
+            String major = majorRev(upperLevel.getDocRev());
+            if (StringUtils.isEmpty(major)) {
+                continue;
+            }
+            String minor = upperLevel.getDocRev().substring(major.length());
+            if (StringUtils.isEmpty(minor)) {
+                continue;
+            }
+            if (minor.equals(majorMinor.get(major))) {
+                DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel, req.isShowAll());
+                //setting parent record for tree view with parentId of 0(top node)
+                List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+                DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+                BeanUtils.copyProperties(parentTree, upperLevel);
+                parentTree.setKeyId(upperLevel.getDmsn());
+                parentTree.setParentId(0L);
+                tempTree.add(parentTree);
+                if(isLatestRivRec) {
+                    // Adding the latest doc rev for screens(like DMViewer > List  >  View DM Family) that display the most recent document revision tree only.
+                    response.setDocumentFamilyTreeView(tempTree);
+                    isLatestRivRec = false;
+                }
+                dmNodeViewList.add(tempResponse.getDocumentFamilyNodeView());
+                parentDmDocRevList.add(upperLevel.getDocRev());
+            }
+        }
+        if(!dmNodeViewList.isEmpty()) {
+            response.setDocumentFamilyNodeView(dmNodeViewList.get(0));
+            response.setDocumentFamilyNodeViewList(dmNodeViewList);
+            response.setParentDmDocRevList(parentDmDocRevList);
         }
         return response;
     }
 
-    public DocumentFamilyViewResponseDTO documentFamilyViews(DmDocument req,
+    public DocumentFamilyViewResponseDTO documentFamilyViews(DmDocumentHist req,
                                                              boolean showAllDocs) throws IllegalAccessException,
             InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
@@ -579,14 +609,16 @@ public class DMDocumentService {
         DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
         if ( dMChildDocs != null ) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
                 DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
-                
+                DmDocumentHist dmDocumentHist = new DmDocumentHist();
+                BeanUtils.copyProperties(dmDocumentHist, upperLevel);
                 BeanUtils.copyProperties( tempTree, upperLevel );
                 tempTree.setParentId( req.getDmsn() );
                 tempTree.setOwnedByParent(lowerList1.getOwnedByParent());
@@ -603,7 +635,7 @@ public class DMDocumentService {
 
                 if ( upperLevel != null ) {
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
-                    responseTemp = documentFamilyViews( upperLevel, showAllDocs );
+                    responseTemp = documentFamilyViews( dmDocumentHist, showAllDocs );
                     childChart = responseTemp.getDocumentFamilyNodeView();
                     chartChildren.add( childChart );
                     BeanUtils.copyProperties( tempTree, upperLevel );
@@ -701,8 +733,9 @@ public class DMDocumentService {
         DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(),
                 req.getDocRev());
         if ( dMChildDocs != null ) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs, businessUnitList);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -1216,6 +1249,8 @@ public class DMDocumentService {
         String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings()  || isNull(req.isFromDmEvaluation()));
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
             return response;
         }
         
@@ -2002,6 +2037,7 @@ public class DMDocumentService {
         String generalValidate = genValidation(req, dmDocument);
         if(!isNullorEmpty(generalValidate)){
             response.setMessage(generalValidate);
+            response.setDmSnListToAcknowledge(getDmSnListToAcknowledge(req));
             return response;
         }  
         
@@ -2009,7 +2045,8 @@ public class DMDocumentService {
             case "WE":  
                 //validate WE process
                 String validateWe = dmWeValidation(req, dmDocument, dmType);
-                if(!isNullorEmpty(validateWe)){
+                if(!isNullorEmpty(validateWe) &&
+                        !("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN".equals(validateWe) && req.getReqLevel() > 0)) {
                     response.setMessage(validateWe);
                     return response;
                 }
@@ -2328,6 +2365,13 @@ public class DMDocumentService {
                         DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(),
                                 child.getChildDmsn(), child.getChildDmStatus());
                         tempRequest.setChildCheckConfirmed(true);
+                        if (req.isChildWarningAcknowledged()) {
+                            tempRequest.setChildWarningAcknowledged(true);
+                            tempRequest.setByPassSecondary(true);
+                            tempRequest.setUseSystemCalculatedDate("T");
+                        } else {
+                            tempRequest.setUseSystemCalculatedDate("F");
+                        }
                         tempRequest.setReqLevel(req.getReqLevel() + 1);
                         DmDocumentNextStatusResponseDTO tempResponse = documentProcessToNextStatus(tempRequest);
                         if(!isNullorEmpty(tempResponse.getMessage())){
@@ -3893,5 +3937,44 @@ public class DMDocumentService {
         response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(req.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
 
         return response;
+    }
+
+    public List<Long> getDmSnListToAcknowledge(DmDocumentRequestDTO req) {
+        List<Long> dmSnListToAcknowledge = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+
+        switch (req.getDmStatus()) {
+            case "WE" -> {
+                String validateWe = dmWeValidation(req, dmDocument, dmType);
+                if ("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN".equals(validateWe)) {
+                    dmSnListToAcknowledge.add(dmDocument.getDmsn());
+                }
+            }
+            case "WR" -> {
+                List<DmChildDocsResponseDTO> validateWr = dmWrValidation(req, dmDocument);
+                boolean childDocsReadyToRelease = (isNull(validateWr) || validateWr.isEmpty());
+                boolean softWarnWhenDocReviewed = (!isNullorEmpty(dmType.getFrequencyType()) && !isNull(dmType.getFrequencyNumber()) &&
+                        "T".equals(dmType.getReqReviewScheduled()) && "M".equals(dmType.getAlwEditPeriodicReview()) &&
+                        isNullorEmpty(req.getUseSystemCalculatedDate()) && !isNull(dmDocument.getDocReviewDate()));
+                if (childDocsReadyToRelease && softWarnWhenDocReviewed) {
+                    dmSnListToAcknowledge.add(dmDocument.getDmsn());
+                }
+            }
+        }
+
+        List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
+                dmDocument.getBusinessUnit());
+        for (DmChildDocsResponseDTO child : childDocs) {
+            if ("T".equals(child.getOwnedByParent()) && child.getChildDmStatus().equals(req.getDmStatus())) {
+                DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(),
+                        child.getChildDmsn(), child.getChildDmStatus());
+                List<Long> tempResponse = getDmSnListToAcknowledge(tempRequest);
+                dmSnListToAcknowledge.addAll(tempResponse);
+            }
+        }
+
+        return dmSnListToAcknowledge;
     }
 }

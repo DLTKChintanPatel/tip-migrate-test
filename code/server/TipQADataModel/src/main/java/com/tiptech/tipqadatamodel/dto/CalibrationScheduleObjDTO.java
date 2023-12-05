@@ -25,6 +25,7 @@ public class CalibrationScheduleObjDTO {
     private String location;
     private String businessUnit;
     private String locationCode;
+    private String locationCmnts;
     private String toolNumDesc;
     private Long frequency;
     private String commRefNum;
@@ -74,6 +75,7 @@ public class CalibrationScheduleObjDTO {
         this.groupByDesc = (String) item[22];
         this.statCodeLoginFullName = (String) item[23];
         this.preventToolsFromReport = (String) item[24];
+        this.locationCmnts = (String) item[25];
     }
 
     public CalibrationScheduleObjDTO(Long count, String gType, String toolNum, String category, String location, String businessUnit, String locationCode, String toolNumDesc, Long frequency, String commRefNum, String technician, Date calDueDate, Long calUses, String calIntOrExt, String calStandard, String gtStatusCode, String statusCodeLogin, String calSatus, String locationDesc, String workCenter, String groupBy, String groupByDesc, String statCodeLoginFullName, String preventToolsFromReport) {
@@ -158,6 +160,10 @@ public class CalibrationScheduleObjDTO {
     public void setLocationCode(String locationCode) {
         this.locationCode = locationCode;
     }
+
+    public String getLocationCmnts() { return locationCmnts; }
+
+    public void setLocationCmnts(String locationCmnts) { this.locationCmnts = locationCmnts; }
 
     public String getToolNumDesc() {
         return toolNumDesc;

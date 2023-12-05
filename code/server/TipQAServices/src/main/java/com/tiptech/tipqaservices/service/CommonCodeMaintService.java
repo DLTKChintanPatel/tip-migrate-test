@@ -5698,9 +5698,11 @@ public class CommonCodeMaintService {
                 }
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
-                crit.setSpecMin(calHist.getSpecMin());
-                crit.setSpecMax(calHist.getSpecMax());
-                crit.setTarget(calHist.getTarget());
+                if(!"R".equals(crit.getToleranceType())){
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                }
                 crit.setMeasurementReq(calHist.getMeasurementReq());
                 crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
                 crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
@@ -5731,9 +5733,11 @@ public class CommonCodeMaintService {
                 }
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
-                crit.setSpecMin(calHist.getSpecMin());
-                crit.setSpecMax(calHist.getSpecMax());
-                crit.setTarget(calHist.getTarget());
+                if (!"R".equals(crit.getToleranceType())) {
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                }
                 crit.setMeasurementReq(calHist.getMeasurementReq());
                 crit.setComponentPartNumber(calHist.getComponentPartNumber());
                 crit.setToolNumbersRequired(calHist.getToolNumbersRequired());

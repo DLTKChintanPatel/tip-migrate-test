@@ -139,6 +139,12 @@
     <property name="llHostLastModifiedDate" type="timestamp">
       <column name="LL_HOST_LAST_MODIFIED_DATE" length="8"/>
     </property>
+
+    <property name="hostLastImportDate" type="timestamp">
+      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" >
+        <comment>Date when record was last imported</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

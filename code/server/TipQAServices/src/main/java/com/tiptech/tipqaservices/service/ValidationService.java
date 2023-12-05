@@ -673,6 +673,7 @@ public class ValidationService {
             req.setBusinessUnit(aBusinessUnit);
             req.setUseContractToLocation(useContractToLocation);
             req.setContract(contract);
+            req.setIgnoreLikeOp(true);
 
             List<GLocationCodes> locationCodes = locationDAO.getLocationCodesPerModule(session, businessUnits, req);
             resultPair.isSuccessful = (!locationCodes.isEmpty());
@@ -715,6 +716,7 @@ public class ValidationService {
             req.setUseProjectToProgram(useProjectToProgram);
             req.setProject(project);
             req.setBusinessUnit(aBusinessUnit);
+            req.setIgnoreLikeOp(true);
             List<GProgramCode> programCodes;
             if(session == null) {
                 programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
@@ -762,7 +764,6 @@ public class ValidationService {
             req.setUseProgramToProject(useProgramToProject);
             req.setProgramCode(programCode);
             req.setBusinessUnit(aBusinessUnit);
-
             List<GProject> projects;
             if(session == null) {
                 projects = projectDAO.getProjectCodesPerModule(businessUnits, req, null, null);
@@ -3057,7 +3058,7 @@ public class ValidationService {
             resultPair.isSuccessful = true;
         } else {
             GLocationCodes aRecord = gLocationCodeDAO.getLocationCode(locateCode, aBusinessUnits);
-            resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()) && "T".equals(aRecord.getAppliesToGt()));
+            resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()) && "T".equals(aRecord.getAppliesToTm()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Location Code", locateCode);
             }

@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -129,6 +131,9 @@ public class SupplierPerformanceReportService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    AccessControlDAO accessControlDAO;
 
     public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws IOException{
 
@@ -349,6 +354,8 @@ public class SupplierPerformanceReportService {
         parameters.put("showQualityChart", reportDto.getShowQualityChart());
         parameters.put("showSubjectLine", reportSetup.getShowSubjectLine());
         parameters.put("showSalutation", reportSetup.getShowSalutation());
+        parameters.put("primaryInternalContact", reportDto.getPrimaryInternalContact());
+        parameters.put("showPrimaryContact", reportSetup.getShowPrimaryInternalContract());
         SupplierRatingDTO currentMonthRatings = new SupplierRatingDTO();
         if(!subReport1DataMonthlyRating.isEmpty()) {
             currentMonthRatings = subReport1DataMonthlyRating.get(subReport1DataMonthlyRating.size() - 1);
@@ -575,6 +582,7 @@ public class SupplierPerformanceReportService {
             reportDto.setShowPoDelivery(letterSetupQm.getShowPoDelivery());
             reportDto.setShowDelvryChart(reportSetup.getShowDelvryChart());
             reportDto.setShowQualityChart(reportSetup.getShowQualityChart());
+            reportDto.setShowPrimaryContact(reportSetup.getShowPrimaryInternalContract());
             reportDtoList.add(reportDto);
         }
     }
@@ -588,6 +596,8 @@ public class SupplierPerformanceReportService {
                 siteCode = vendorList.get(i).getSiteCode();
             }
             SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i), siteCode);
+            String primaryInternalContact = supplierAddress.getDefaultInternalContact1();
+            AcIds  contactInfo = accessControlDAO.getLoginId(primaryInternalContact);
             if(supplierAddress == null){
                 vendorList.get(i).setUseForPrinting(false);
             }else{
@@ -598,6 +608,13 @@ public class SupplierPerformanceReportService {
             }
             reportDtoList.get(i).setSupplier(vendorList.get(i).getSupplier());
             reportDtoList.get(i).setSiteCode(vendorList.get(i).getSiteCode());
+            StringBuilder contact = new StringBuilder();
+            if (contactInfo != null) {
+                contact.append(contactInfo.getFirstname()).append(" ");
+                contact.append(contactInfo.getLastname()).append(" ");
+                contact.append(contactInfo.getEmail());
+            }
+            reportDtoList.get(i).setPrimaryInternalContact(contact.toString());
         }
 
         List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(businessUnit);

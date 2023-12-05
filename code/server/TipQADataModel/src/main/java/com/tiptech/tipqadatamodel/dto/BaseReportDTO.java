@@ -12,7 +12,7 @@ public class BaseReportDTO {
     private String emailFrom;
 
     // until we get a way to dynamically create objects import all dtos used by this method
-    private AmProcessReportDTO amProcessReport;
+    private AmReportRequestDTO amProcessReport;
     private CaReportRequestDTO caReportRequestDTO;
     private GtProcessReportRequestDTO gtProcessReportRequestDTO;
     private IpReportRequestDTO ipReportRequestDTO;
@@ -107,11 +107,11 @@ public class BaseReportDTO {
         this.emailBody = emailBody;
     }
 
-    public AmProcessReportDTO getAmProcessReport() {
+    public AmReportRequestDTO getAmProcessReport() {
         return amProcessReport;
     }
 
-    public void setAmProcessReport(AmProcessReportDTO amProcessReport) {
+    public void setAmProcessReport(AmReportRequestDTO amProcessReport) {
         this.amProcessReport = amProcessReport;
     }
 
