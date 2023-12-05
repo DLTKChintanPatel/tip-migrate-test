@@ -1682,14 +1682,14 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.caData.caResults = data.caRecord;
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                     this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                    this.domain.setSelectedListRow(this.caData.caResults);
+                    this.domain.setSelectedListRow(data.caRecord);
                     if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsApprovals336) || this.userData.menuAccessMap.CAtsApprovals336 == 'N') {
 						this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                     } else {
 						this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
                     }
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
-                    this.domain.setHeaderInfo( this.caData.caResults );
+                    this.domain.setHeaderInfo( data.caRecord );
                 }
             }
         } );
