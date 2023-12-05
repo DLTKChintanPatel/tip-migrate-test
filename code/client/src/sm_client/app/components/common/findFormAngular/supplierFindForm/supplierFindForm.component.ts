@@ -3,7 +3,7 @@ import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/g
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import  { Enums } from '../../enums-angular';
+import  { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
@@ -34,6 +34,9 @@ export class SupplierFindFormComponent implements OnInit {
     parentScope?: any;
     readOnlySupplierAndSite: boolean;
     supplierMRUValues: string[];
+    gridContainer: string;
+    gridGenericName: string;
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
         this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -44,17 +47,18 @@ export class SupplierFindFormComponent implements OnInit {
         this.mfgReadOnly = false;
         this.readOnlySupplierAndSite = false;
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_FIND_FORM_GRID_CONTAINER;
+        this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_FIND_FORM_GRID_GENERIC_NAME;
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
-		let gridContainer = 'supplierFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
+            "gridContainer":    this.gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.supplierGridClickOK.bind(this)),
             "gridData":         []
         }

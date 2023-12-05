@@ -369,8 +369,7 @@ export class DashboardComponent
             loginid: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
         };
-        this.loadActionCountGrid(params);
-        this.loadApprovalGroupGirdData();
+        this.loadActionCountAndApprovalGroupGridData(params);
         this.loadTrendGrid(params);
         this.refreshTrendData();
         this.initUiSortableOptions();
@@ -723,7 +722,7 @@ export class DashboardComponent
 
     loadActionCountGrid(params) {
         let self = this;
-        this.dashboardService.getActionCountData(params).subscribe((data) => {
+        return firstValueFrom(this.dashboardService.getActionCountData(params)).then((data) => {
             self.totalDashboardAssingedRecord = [];
             self.actionCountGridData = data.dashboardAssignedToCountList;
             self.totalDashboardAssingedRecord = self.getAssingedRecordsCount(
@@ -1759,8 +1758,7 @@ export class DashboardComponent
             viewSupervised: this.viewSupervised,
             businessUnit: this.userData.businessUnit,
         };
-        this.loadActionCountGrid(actionCountGridParams);
-        this.loadApprovalGroupGirdData();
+        this.loadActionCountAndApprovalGroupGridData(actionCountGridParams);
         let params = {
             loginid: this.reqLoginId,
         };
@@ -1865,7 +1863,7 @@ export class DashboardComponent
         return gridConfig;
     }
 
-    loadApprovalGroupGirdData() {
+    loadApprovalGroupGridData() {
         let params: DashboardCountRequestDTO = {
             loginid: this.reqLoginId,
             businessUnit: this.userData.businessUnit,
@@ -2354,5 +2352,11 @@ export class DashboardComponent
     openChartTab(evt, idName) {
         this.openTab(evt, idName);
         this.reRenderChart();
+    }
+
+    loadActionCountAndApprovalGroupGridData(params) {
+        this.loadActionCountGrid(params).then(() => {
+            this.loadApprovalGroupGridData();
+        });
     }
 }
