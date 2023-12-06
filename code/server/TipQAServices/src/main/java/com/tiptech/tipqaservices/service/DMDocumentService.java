@@ -379,6 +379,9 @@ public class DMDocumentService {
     @Autowired
     private ProjectDAO projectDAO;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1032,6 +1035,11 @@ public class DMDocumentService {
                             0L);
                     dmType2.setCommentsMtsn(savedComments);
                     DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
+                    if ("T".equals(req.getUseHistory())) {
+                        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(dmType3.getAttachmentGrp(), "DM",
+                                dmType3.getBusinessUnit(), "A", false);
+                        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+                    }
                     dmType1.setDmType(dmType3);
                     dmType1.getDmType().setDmTypeExt(dmTypeExt2);
                 }
@@ -3587,7 +3595,9 @@ public class DMDocumentService {
             session.delete(dmType);
             
             session.save(dmHist);
-            
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(dmType.getAttachmentGrp(), "DM",
+                    dmType.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO), session);
             deleteDmTypeRelations(dmType.getDmTypeCode(), dmType.getBusinessUnit());
             response.setSuccess(true);    
         } else {
@@ -3989,22 +3999,22 @@ public class DMDocumentService {
         return response;
     }
 
-    public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req) {
+    public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req) throws SQLException {
         BaseDTO response = new BaseDTO();
         for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
-            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), null,
-                    dto.getAttachmentGrp(), dto.getBusinessUnit());
-            List<AttachmentResponseDTO> attachmentList = attachmentsDAO.getDmAttachmentList(attachmentRequestDTO);
+            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(),
+                    dto.getBusinessUnit(), dto.getAttachmentGrp(), true);
+            List<AttachmentResponseDTO> currentDmAttachList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
 
-//            If multiple DMs are removed before saving data, we cannot identify all removed attachments using current attachmentGrp.
-//            In this case, we need to use previous attachmentGrp.
+//            If multiple DMs are removed before saving data, we cannot identify all removed attachments using the current attachmentGrp.
+//            To identify all removed attachments, we need to use the previous attachmentGrp.
             if (dto.getPrevAttachGrp() > 0) {
                 List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
                         dto.getModuleType(), dto.getBusinessUnit());
-                List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream()
-                        .filter(dmWhereUsed -> attachmentList.stream().noneMatch(att -> att.getAtSn() == dmWhereUsed.getAtSn()))
-                        .toList();
+                List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream().filter(prevDmWhereUsed ->
+                                currentDmAttachList.stream().noneMatch(att -> att.getAtSn() == prevDmWhereUsed.getAtSn())).toList();
                 for (DmWhereUsed dmWhereUsed: removedDmAttachList) {
+                    dmWhereUsed.setAttachmentGrp(dto.getAttachmentGrp());
                     dmWhereUsed.setActive("I");
                     dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
                     dmWhereUsed.setRevisedBy(userInfo.getLoginId());
@@ -4012,7 +4022,7 @@ public class DMDocumentService {
                 }
             }
 
-            for (AttachmentResponseDTO att: attachmentList) {
+            for (AttachmentResponseDTO att: currentDmAttachList) {
                 List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
                         dto.getModuleType(), att.getBusinessUnit());
                 DmWhereUsed dmWhereUsed = new DmWhereUsed();
@@ -4025,9 +4035,36 @@ public class DMDocumentService {
                 dmWhereUsed.setRevisedBy(userInfo.getLoginId());
                 dmWhereUsed.setLinked(att.getStoreDoc());
                 dmWhereUsed.setActive("A".equals(att.getrStatus()) ? "A" : "I");
+                dmWhereUsed.setRStatus("A");
                 attachmentsDAO.saveOrUpdate(dmWhereUsed);
             }
         }
         return response;
+    }
+
+    @Transactional
+    public void deleteOrReactivateDmWhereUsedList(List<DmWhereUsedDTO> dmWhereUsedDTOList) {
+        Session session = sessionFactory.getCurrentSession();
+        deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList, session);
+    }
+
+    public void deleteOrReactivateDmWhereUsedList(List<DmWhereUsedDTO> dmWhereUsedDTOList, Session session) {
+        for (DmWhereUsedDTO dto: dmWhereUsedDTOList) {
+            if (dto.getAttachmentGrp() == 0) {
+                continue;
+            }
+            List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getAttachmentGrp(),
+                    dto.getModuleType(), dto.getBusinessUnit(), session);
+            for (DmWhereUsed dmWhereUsed: dmWhereUsedList) {
+                if (dto.isHardDelete()) {
+                    attachmentsDAO.deleteObject(dmWhereUsed, session);
+                } else {
+                    dmWhereUsed.setRStatus(dto.getRStatus());
+                    dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+                    dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+                    attachmentsDAO.saveOrUpdate(session, dmWhereUsed);
+                }
+            }
+        }
     }
 }

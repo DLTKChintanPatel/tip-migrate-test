@@ -1,6 +1,7 @@
 // LINT_TAG AFDB935A3C00EF9EFFD43D8141A2BCE954BB1B55880CAC333487F42AEA5F37EF
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleAudit;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
@@ -351,5 +352,12 @@ public class RiFirstArticleDAO extends BaseDAO {
         } else {
             return results.get(0);
         }
+    }
+
+    public RiFirstArticle getRiFirstArticle(long riFirstArticlePk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riFirstArticlePk", riFirstArticlePk));
+        RiFirstArticle riFirstArticle = querySingle(RiFirstArticle.class, conditions);
+        return riFirstArticle;
     }
 }
