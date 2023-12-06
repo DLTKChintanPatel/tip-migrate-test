@@ -429,9 +429,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     openRiNcHistoryModal() {
         if (this.domain.riSetup.dispRiNcBthHst != 'N') {
             this.findFormLoaded.rinchistorymodal = true;
-            this.domain.riNcHistoryModal.loadComponent().then(element => {
-                element.openRiNcHistoryModal();
-            })
+            setTimeout(() => {
+                this.domain.riNcHistoryModal.loadComponent().then(element => {
+                    element.openRiNcHistoryModal();
+                })
+            }, 0);
         }
     }
 
@@ -696,7 +698,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 } else {
                     this.performNextStep = this.actuallyDoInitiation;
                     this.domain.performNextStepParams = [ checkForAutomation ];
-                    this.handleValidationErrors(data.message);
+                    setTimeout(() => {
+                        this.handleValidationErrors(data.message);
+                    }, 0);
                 }
             } else {
                 this.hideRiInitiationModal();

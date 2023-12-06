@@ -17,6 +17,8 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import lodash from 'lodash';
 
 @Component({
   selector: 'crit-asset-usage-entry',
@@ -39,6 +41,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     selectedCriteriaList: any[];
     selectedAssetRecordedIndex: number;
     allAssetsRecordedData: any[];
+    origAllAssetsRecordedData: any[];
     assetRecordedGridData: any[];
     newAssetRecordedData: any[];
     deletedAssetRecordedData: any[];
@@ -340,7 +343,8 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 "businessUnit":   this.inspectionBusinessUnit,
                 "reasonModified": 'I',
                 "revision":       1,
-                "numResultSn":    crit.numResultSn
+                "numResultSn":    crit.numResultSn,
+                "dateUsed": dateToFrmtDateDetailed(new Date())
             };
             resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
             this.newAssetRecordedData.push(resultToolUsageDTO);
@@ -375,6 +379,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                         }
                        
                     }
+                    this.origAllAssetsRecordedData = lodash.cloneDeep(this.allAssetsRecordedData);
                 }
             });
         }
@@ -684,6 +689,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.inspectionBusinessUnit = inspectionBusinessUnit;
         this.inspectionCriteriaListData = inspectionCriteriaListData;
         this.allAssetsRecordedData = allAssetsRecordedData;
+        this.origAllAssetsRecordedData = lodash.cloneDeep(allAssetsRecordedData);
         this.requiredAssetListingAllData = requiredAssetListingAllData;
         this.currentSelectedInspectionCriteria = currentSelectedInspectionCriteria;
         this.gageValidate = gageValidate;
@@ -717,5 +723,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     compareCriteria(crit, row) : boolean {
         return crit.critCode == row.critCode && crit.critSn == row.critSn && crit.critType == row.critType
         &&   row.numResultSn === crit.numResultSn;
+    }
+
+    cancelClicked() {
+        this.domain.inspectDetails.ipToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
     }
 }
