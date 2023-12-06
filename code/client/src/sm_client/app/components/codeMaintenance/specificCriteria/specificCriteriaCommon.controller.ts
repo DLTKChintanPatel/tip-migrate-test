@@ -501,13 +501,12 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar];
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
-        this.visibleAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpViewable;
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

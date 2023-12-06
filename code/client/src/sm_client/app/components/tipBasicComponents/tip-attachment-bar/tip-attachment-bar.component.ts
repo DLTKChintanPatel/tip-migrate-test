@@ -182,7 +182,11 @@ export class TipAttachmentBarComponent implements OnChanges {
         await attachmentBars[0].angularDataService.deleteEditedFilesFromDirectory();
       }
     }
-
+    
+    /**
+     * This method is used to update the DM_WHERE_USED data for the given attachment bars.
+     * @param attachmentBars - The list of attachment bars for which the DM_WHERE_USED data needs to be updated.
+     */
     static updateDmWhereUsedList(attachmentBars: TipAttachmentBarComponent[]): void {
       if (!lodash.size(attachmentBars)) {
         return;

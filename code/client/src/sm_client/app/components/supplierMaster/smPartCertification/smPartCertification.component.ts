@@ -207,7 +207,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     initAttachmentBars(): void {
         this.commentAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "G",
+            "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,

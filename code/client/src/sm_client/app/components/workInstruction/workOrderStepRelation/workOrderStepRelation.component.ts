@@ -46,7 +46,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     firstPaneVisible: boolean;
     secondPaneVisible: boolean;
     selectCopyStepsGridContainer: string;
-    initOpStepListGridData: any;
+    initOpStepListGridData: WoOpStepResultTextDTO[];
     isScreenReadOnly: boolean;isFetchByStep: boolean;
 ;
     viewOnly: boolean;
@@ -874,6 +874,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
                     } else {
+                        this.updateDmWhereUsedList();
                         if (this.domain.newRecord == true) {
                             this.domain.current.gridResults.push(data.workOrder);
 
@@ -912,7 +913,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
                         this.isFetchByStep = true;
                         this.loadAssignedSerialNumbersForOperationStep();
-                        this.updateDmWhereUsedList();
                     }
                 });
         }
@@ -1535,6 +1535,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (this.opRecordedEdited == false) {
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
+        this.stepOrderAttachSettings.attachmentGrp = grp;
         this.selectedStep.stepOrderAttachmentGrp = grp;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
@@ -2534,11 +2535,21 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     updateDmWhereUsedList(): void {
-        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
-        this.stepOrderAttachComponent.settings.attachmentGrp = this.selectedStep?.stepOrderAttachmentGrp;
-        this.stepOrderAttachComponent.settings.planNumber = this.selectedStep?.planNumber?.toString();
-        this.stepOrderAttachComponent.settings.planRevision = this.selectedStep?.planRevision?.toString();
-        this.stepOrderAttachComponent.settings.operationCode = this.selectedStep?.operationCode;
+        this.stepOrderAttachComponent.settings.dmWhereUsedDTOList = [];
+        for (let savedOpStep of this.updatedOpSteps) {
+            let prevOpStep = this.initOpStepListGridData?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
+            if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
+                this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
+                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
+                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
+                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
+                    planNumber:    savedOpStep.planNumber?.toString(),
+                    planRevision:  savedOpStep.planRevision?.toString(),
+                    operationCode: savedOpStep.operationCode,
+                });
+            }
+        };
         TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
     }
 }
