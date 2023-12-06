@@ -3571,6 +3571,9 @@ public class NonconformanceService {
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         } else if (aRequest.getNcsn() > 0) {
             nonconformance = nonconformanceDAO.getNonconformanceNative(aRequest.getNcsn(), aRequest.getBusinessUnit(), userInfo.getLoginId());
+        } else if (aRequest.getWorkOrder() != null) {
+            nonconformance = nonconformanceDAO.getNonconformance(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getStepOrderSub(),
+                                                                            aRequest.getBusinessUnit());
         }
         if (nonconformance != null) {
             BeanUtils.copyProperties(nonconformance, ncResponse, getNullPropertyNames(nonconformance));

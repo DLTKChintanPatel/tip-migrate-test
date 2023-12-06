@@ -26,6 +26,10 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     private String siteCode;
     private String supplierNumber;
     private List<String> securityGroups;
+    private String workOrder;
+    private String operationCode;
+    private Long stepOrder;
+    private Long stepOrderSub;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -105,6 +109,38 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
 
     public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 
     @Override

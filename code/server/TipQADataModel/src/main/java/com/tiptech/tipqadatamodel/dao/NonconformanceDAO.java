@@ -308,6 +308,22 @@ public class NonconformanceDAO extends BaseDAO {
         return querySingle(Nonconform.class, conditions);
     }
 
+    public Nonconform getNonconformance(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        if(operationCode != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        }
+        if(stepOrder != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        }
+        if(stepOrderSub != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(Nonconform.class, conditions);
+    }
+
     
     public Nonconform getNonconformance(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();

@@ -11791,3 +11791,5 @@ NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE=No NC Types defined with "NC Type Availab
 SAME_STANDARD_TOOL_NUM_WARN=Asset Number cannot be added as a relation to itself. Please enter a different Asset Number.
 WO_NC_QTY_TO_ADD=Enter Nonconforming Quantity to add to the Nonconformance
 WO_NC_QTY_TO_REMOVE=Enter New Nonconforming Quantity to set in the Nonconformance
+NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED = One or more Nonconformance records are associate to this step, so it cannot be deleted
+NC_RECORDS_ASSOCIATED_SO_ROUTE_CODE_CANNOT_BE_CHANGED = One or more Nonconformance records are associate to this Work Order, so Route Template Used cannot be changed
