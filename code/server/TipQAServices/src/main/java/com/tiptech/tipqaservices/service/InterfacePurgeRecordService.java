@@ -42,9 +42,14 @@ public class InterfacePurgeRecordService {
     @Autowired
     private InterfaceReportsDAO interfaceReportsDAO;
 
+    private final Long NO_OF_BUFFER_DAYS_FOR_CHILD_TABLE = 5L;
+
     final static Logger logger = LogManager.getLogger(InterfacePurgeRecordService.class);
 
-    private Date getPurgeRecordDate(AgentInfoDTO agentInfo) throws Exception {
+    private Date getPurgeRecordDate(AgentInfoDTO agentInfoDTO) throws Exception {
+        return getPurgeRecordDate(agentInfoDTO, false);
+    }
+    private Date getPurgeRecordDate(AgentInfoDTO agentInfo, boolean isChildTable) throws Exception {
         Long purgeRecordOlderThanDays = null;
         if (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION) {
             TEmailOptions tEmailOptions = interfaceReportsDAO.getEmailOptions(agentInfo.getBusinessUnit());
@@ -54,7 +59,7 @@ public class InterfacePurgeRecordService {
         } else {
             purgeRecordOlderThanDays = agentInfo.getAgentOptions().interfaceAgentOptions.noOfDaysToPurgeSuccRec;
         }
-        return isNull(purgeRecordOlderThanDays) ? null : calculatePurgeRecordDate(purgeRecordOlderThanDays);
+        return isNull(purgeRecordOlderThanDays) ? null : calculatePurgeRecordDate(purgeRecordOlderThanDays + (isChildTable ? NO_OF_BUFFER_DAYS_FOR_CHILD_TABLE : 0L));
     }
 
     private Date calculatePurgeRecordDate(Long purgeRecordOlderThanDays) {
@@ -321,14 +326,15 @@ public class InterfacePurgeRecordService {
         }
     }
 
-    private void purgeChildRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
+    private void purgeChildRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
 
 
         //List<String> joinColumns = getJoinColumns(parentTable);
         //String joinColumnsOn = joinColumns.get(0);
+        Date purgeRecordDate = getPurgeRecordDate(agentInfo, true);
         StringBuilder sql = new StringBuilder(1024);
         sql.append("DELETE FROM ").append(tableName).append(" WHERE ");
-        sql.append(" R_STATUS IN ('C','D') ");
+        sql.append(" R_STATUS = 'D' OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate) ");
         //TWJ-6158 - Temporary solution until dates are added to child tables.
 //        sql.append(joinColumnsOn).append(" NOT IN ( ");
 //        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
@@ -336,7 +342,7 @@ public class InterfacePurgeRecordService {
 
         List<String> relatedTables = getChildTables(tableName);
          int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, false,
-                 !relatedTables.isEmpty(), null);
+                 !relatedTables.isEmpty(), purgeRecordDate);
          if(recordsPurged > 0) {
              agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                      "Purging Records From " + tableName , logs);

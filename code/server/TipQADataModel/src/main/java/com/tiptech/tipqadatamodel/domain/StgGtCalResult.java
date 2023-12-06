@@ -2,6 +2,10 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -31,6 +35,9 @@ public class StgGtCalResult extends StgBase {
     private long revision;
     private String isTextRevised;
     private String critCode;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
 
     @JsonIgnore
     @Lob
@@ -185,6 +192,14 @@ public class StgGtCalResult extends StgBase {
 
   public Clob getCalResultMemoTextClob() {
     return calResultMemoTextClob;
+  }
+
+  public Date getHostLastImportDate() {
+    return hostLastImportDate;
+  }
+
+  public void setHostLastImportDate(Date hostLastImportDate) {
+    this.hostLastImportDate = hostLastImportDate;
   }
 
   public void setCalResultMemoTextClob(Clob calResultMemoTextClob) throws SQLException {
