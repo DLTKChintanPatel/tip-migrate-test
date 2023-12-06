@@ -664,7 +664,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             "upper":            this.domain.currentSelectedRecord,
             "isNew":            this.domain.newRecord,
             "modKeyData":       this.domain.modKeyData,
-            "lowerList":        this.domain.unfilteredLowerRecords || [],
+            "lowerList":        this.domain.unfilteredLowerRecords || this.domain.traceableBOMLowerRelGridData || [],
             "ulMemoText":       this.domain.memoText,
             "ulMemoTextEdited": this.domain.memoTextEdited,
             "businessUnit":     this.userData.businessUnit,

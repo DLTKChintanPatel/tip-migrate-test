@@ -335,6 +335,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     readOnlyForSupplierRestrictedUser: boolean;
     dispositionManagerIndex: number;
     splittedWarningMsgs: string[];
+    prevClsAttachGrp: number;
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -5441,6 +5442,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     openClosureComments(): void {
         this.closureCommentsModel = "";
         this.closureAttachmentSettings.attachmentGrp = 0;
+        this.prevClsAttachGrp = 0;
         showModal('#closureCommentModel');
 
         let params: NcClsLetterRequestDTO = {
@@ -5457,6 +5459,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 } else {
                     if (data && data.nclineCls) {
                         this.closureAttachmentSettings.attachmentGrp = data.nclineCls.attachmentGrp;
+                        this.prevClsAttachGrp = data.nclineCls.attachmentGrp;
                         this.closureAttachmentSettings.businessUnit = data.nclineCls.businessUnit;
                         let params1: MemoRequestDTO = {
                             "moduleType":   "NC",
@@ -6352,8 +6355,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     updateDmWhereUsedListForNonDispositionManager(): void {
-        let dmAttachmentBarComponents = [this.closureAttachment];
-		this.closureAttachment.settings.prevAttachGrp = 0;
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        if (this.ncLineItem.closureCommentsEdited) {
+            dmAttachmentBarComponents = [this.closureAttachment];
+            this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+        }
         let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "dispDescription");
         if (dispositionAttachment) {
             dmAttachmentBarComponents.push(dispositionAttachment);

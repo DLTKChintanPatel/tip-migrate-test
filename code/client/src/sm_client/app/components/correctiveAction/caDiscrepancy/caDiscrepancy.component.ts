@@ -93,6 +93,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     loginIdGridConfig: TipGridConfig<AcIds>;
 	continueWithoutSaving: boolean;
 	closureCommentsModel: string;
+    prevClsAttachGrp: number;
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
 
@@ -2600,6 +2601,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	openClosureComments() {
         this.closureCommentsModel = "";
         this.closureAttachmentSettings.attachmentGrp = 0;
+        this.prevClsAttachGrp = 0;
 		showModal('#closureCommentModel');
 
         let params = {
@@ -2615,6 +2617,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 } else {
                     if (data && data.calineCls) {
                         this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
+                        this.prevClsAttachGrp = data.calineCls.attachmentGrp;
                         this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
                         let params1 = {
                             "moduleType":   "CA",
@@ -2721,8 +2724,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.closureAttachment];
-		this.closureAttachment.settings.prevAttachGrp = 0;
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        if (this.caLineItem.closureCommentsEdited) {
+            dmAttachmentBarComponents = [this.closureAttachment];
+            this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+        }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);

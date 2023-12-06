@@ -286,6 +286,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     thisContext: NcDiscrepancyComponent;
     isCreateApprovalGroup: boolean;
     splittedWarningMsgs: string[];
+    prevCauseAttachGrp: number;
+    prevCaAttachGrp: number;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -4294,6 +4296,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.caCommentsModel = "";
         this.causeAttachmentSettings.attachmentGrp = 0;
         this.caAttachmentSettings.attachmentGrp = 0;
+        this.prevCauseAttachGrp = 0;
+        this.prevCaAttachGrp = 0;
         showModal('#wcaCommentModel');
 
         let params: NcCaCoLetterRequestDTO = {
@@ -4310,6 +4314,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     if (data && data.nclineC) {
                         this.causeAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCause;
                         this.caAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCa;
+                        this.prevCauseAttachGrp = data.nclineC.attachGrpCause;
+                        this.prevCaAttachGrp = data.nclineC.attachGrpCa;
                         let params1: MemoRequestDTO = {
                             "moduleType":   "NC",
                             "rStatus":      "A",
@@ -5658,9 +5664,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	}
 
     updateDmWhereUsedListForNcDiscrepancy(): void {
-        let dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
-		this.causeAttachment.settings.prevAttachGrp = 0;
-		this.caAttachment.settings.prevAttachGrp = 0;
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        if (this.ncLineItem.wcaCommentsEdited) {
+            dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
+            this.causeAttachment.settings.prevAttachGrp = this.prevCauseAttachGrp;
+            this.caAttachment.settings.prevAttachGrp = this.prevCaAttachGrp;
+        }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
