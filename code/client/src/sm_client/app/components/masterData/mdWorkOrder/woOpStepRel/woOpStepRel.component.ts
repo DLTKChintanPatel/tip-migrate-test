@@ -24,6 +24,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import NonconformanceService from "../../../nonconformance/nonconformance.service";
 
 
 @Component({
@@ -93,7 +94,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.operationFindForm.componentSetter(element);
     }
 
-    constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
+                public nonconformanceService: NonconformanceService) {
         super("woOpStepRel", domain, tipSharedService);
     }
  
@@ -357,21 +359,36 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     deleteStepRelation(): void {
-        this.domain.recordEdited = true;
-        this.selectedStep.RStatus = 'I';
-        this.updateSaveStepsList(this.selectedStep);
-        this.opStepListGridData.splice(this.selectedStepIndex, 1);
-        if (this.opStepListGridData.length > 0) {
-            if (this.selectedStepIndex == 0) {
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-            } else {
-                this.selectedStepIndex--;
-                this.newRec = this.selectedStepIndex;
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-            }
-            let dataGrid = this.woOpStepGridComponent.getGridInstance();
-            dataGrid.selectRows([this.selectedStep], false);
-        }
+        let request = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "workOrder":      this.selectedStep.workOrder,
+            "operationCode":  this.selectedStep.operationCode,
+            "stepOrder":      this.selectedStep.stepOrder,
+            "stepOrderSub":   this.selectedStep.stepOrderSub
+        };
+        this.nonconformanceService.getNcRecord(request)
+            .subscribe(data => {
+                if ((!data.message || data.messageType === 'INFO') && data.ncRecord !=null) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.recordEdited = true;
+                    this.selectedStep.RStatus = 'I';
+                    this.updateSaveStepsList(this.selectedStep);
+                    this.opStepListGridData.splice(this.selectedStepIndex, 1);
+                    if (this.opStepListGridData.length > 0) {
+                        if (this.selectedStepIndex == 0) {
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        } else {
+                            this.selectedStepIndex--;
+                            this.newRec = this.selectedStepIndex;
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        }
+                        let dataGrid = this.woOpStepGridComponent.getGridInstance();
+                        dataGrid.selectRows([this.selectedStep], false);
+                    }
+                }
+            });
     }
 
     applyRequest(): void {
