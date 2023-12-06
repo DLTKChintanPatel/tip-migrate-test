@@ -660,7 +660,7 @@ public class AccountController {
     }
     @RequestMapping(value = "/saveOrUpdateLoginIdProgramCodeAccess", method = RequestMethod.PUT)
     public BaseDTO saveOrUpdateLoginIdProgramCodeAccess(@RequestBody LoginIdProgramCodeAccessSaveRequestDTO request) {
-        BaseDTO response = null;
+        BaseDTO response = new BaseDTO();
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
@@ -674,7 +674,6 @@ public class AccountController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
