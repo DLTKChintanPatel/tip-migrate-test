@@ -108,7 +108,7 @@
 <tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="workOrderFindFormGridClickOK($event)"></tip-work-order-find-form>
 <tip-commodity-find-form [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
 <tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" moduleType="NC" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" [moduleType]="'RI'" *ngIf="locationFindForm.componentLoaded" moduleType="NC" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-part-criticality-find-form [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"></tip-part-criticality-find-form>
 <tip-part-group-find-form [lang]="vari[0]" *ngIf="partGroupFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
 <tip-part-family-find-form [lang]="vari[0]" *ngIf="partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>

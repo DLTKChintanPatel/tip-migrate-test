@@ -333,7 +333,7 @@
 
 <tip-factory-find-form [lang]="vari[0]" *ngIf="domain.factoryFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 
-<tip-location-find-form [lang]="vari[0]" *ngIf="domain.locationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" [moduleType]="'IP'" *ngIf="domain.locationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 
 <tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" style="z-index: 1090;" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
 
