@@ -1623,10 +1623,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
+				this.domain.setSelectedListRow( this.caData.caResults );
+                this.domain.setHeaderInfo( this.caData.caResults );
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                this.domain.setSelectedListRow(data.caRecord);
-                this.domain.setHeaderInfo( data.caRecord );
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {
                     this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
                 } else {
