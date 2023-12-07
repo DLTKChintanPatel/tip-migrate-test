@@ -918,7 +918,7 @@ export class CaListService {
                 "alignment": 'center',
                 "dataField": 'dateEffectivenessDue',
                 "dataType": 'datetime',
-                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "format":    "MM/dd/yyyy",
                 "caption": lang.DATE_EFFECTIVENESS_DUE
             }
         ];
