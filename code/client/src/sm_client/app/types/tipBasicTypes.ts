@@ -29,3 +29,37 @@ export type TipLanguageElementType = {
     key: string;
     display: string;
 }
+
+export type ObjectKeyOfElement = {
+    supplier?: string;
+    partNumber?: string;
+    contract?: string;
+    project?: string;
+    poNumber?: string;
+    productGroup?: string;
+    programCode?: string;
+    planner?: string;
+    customer?: string;
+    productSubGroup?: string;
+    manufacturerPartNumber?: string;
+    partCriticality?: string;
+    salesOrderNumber?: string;
+    salesOrderLineNumber?: string;
+    siteCode?: string;
+    buyer?: string;
+    priorityRating?: string;
+    releaseNumber?: string;
+    partRevision?: string;
+    commodityCode?: string;
+    summary?: string;
+    endUsePartModelNumber?: string;
+    partDescription?: string;
+    poLineNumber?: string;
+    changeDescription?: string;
+};
+
+export enum ModelTypes {
+    CmType,
+    ExtendedCmRecord,
+    ExtendedCaRecord,
+}

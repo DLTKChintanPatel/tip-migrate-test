@@ -40,6 +40,9 @@ import { GManufacturingPlan } from "../../common/dataservice/domain/gManufacturi
 import { CmTaskPlanListRequestDTO } from "../../common/dataservice/dto/cmTaskPlanListRequestDTO.model";
 import { map } from "rxjs/operators";
 import { CmTaskPlan } from "../../common/dataservice/domain/cmTaskPlan.model";
+import { FlowOverParams, FlowOverService } from "../../sharedTools/flowOverService";
+import { ExtendedCaRecord } from "../correctiveAction/correctiveAction.domain";
+import { ModelTypes } from "../../types/tipBasicTypes";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -117,7 +120,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService) {
             super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
@@ -770,24 +773,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     createCa(): void {
-        let propertyMap = {
-            "modLinkSn":     "cmsn",
-            "caSummary":     "cmSummary",
-            "caSupplier":    "cmSupplier",
-            "siteCode":      "siteCode",
-            "caPn":          "cmPn",
-            "caPnRev":       "cmPnRev",
-            "caSupPn":       "cmSupPn",
-            "mfgPartNumber": "mfgPartNumber",
-            "caContract":    "cmContract",
-            "caProject":     "cmProject",
-            "caProgramCode": "cmProgramcode",
-            "caPo":          "cmPo",
-            "caLn":           "cmLn",
-            "releaseNum":     "releaseNum",
-            "partDescription": "partDescription",
-            "caCommodity":      "cmCommodity",
-        };
+        let flowedOverCaRecord = this.getCmToCaFlowOverData();
 
         let lines = this.prepareCaLines();
 
@@ -795,7 +781,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         let params: LinkedCaCreationParams = {
             "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
             "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":          new Map<string, string>(Object.entries(propertyMap)),      //Map which map properties of two module
             "currentModule":       'CM',           //Module in which you are currently in
             "letterFieldName":     'cmsn',    //Filed name of letter eg: ncLetter, chLetter
             "allowLetterSelect":   false,     //If you want to create CA using multiple letter then true, else false
@@ -806,6 +791,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             "moduleSn":            copiedRecord.cmsn,
             "screenName":          "cmProcessing",
             "skipLetterSelection": true,
+            "flowedOverCaValues":  flowedOverCaRecord
         };
 
         this.lockCm(this.domain.getCmRecord().cmsn).then(data => {
@@ -818,6 +804,20 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.showMessageBox("UNABLE_TO_GET_LOCK", MESSAGE_DIALOG_BOX.OK);
             }
         });
+    }
+
+    getCmToCaFlowOverData(): ExtendedCaRecord {
+        let flowOverParams: FlowOverParams = {
+            source: this.domain.getCmRecord(),
+            sourceType: ModelTypes.ExtendedCmRecord,
+            target: {},
+            targetType: ModelTypes.ExtendedCaRecord,
+            sourceUiConfig: this.domain.getCmType(),
+            sourceUiConfigType: ModelTypes.CmType
+        }
+        let flowedRecord = this.flowOverService.flowOver(flowOverParams) as ExtendedCaRecord;
+
+        return flowedRecord;
     }
 
     canCreateCa (): boolean {
