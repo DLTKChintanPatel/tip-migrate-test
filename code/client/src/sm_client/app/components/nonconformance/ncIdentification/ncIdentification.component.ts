@@ -49,7 +49,7 @@ import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate, dateToFrmtDateDetailsWithMilliSeconds } from "src/sm_client/app/utils/dateUtils";
 import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { NcHoldRel } from "src/sm_client/app/common/dataservice/domain/ncHoldRel.model";
@@ -1020,21 +1020,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let ncRecordParams: NcCreateAndUpdateRequestDTO = {};
                     ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
                     if (ncRecordParams.nonconformance.ncDateCreat) {
-                        ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+                        ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.ncDateCreat);
                     } else {
-                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailed($('#ncDateCreat').val()) : null;
+                        ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailsWithMilliSeconds($('#ncDateCreat').val()) : null;
                     }
                     if (ncRecordParams.nonconformance.dueDate) {
                         ncRecordParams.nonconformance.dueDate = dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
                     }
                     if (ncRecordParams.nonconformance.dateCheckedIn) {
-                        ncRecordParams.nonconformance.dateCheckedIn = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateCheckedIn);
+                        ncRecordParams.nonconformance.dateCheckedIn = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.dateCheckedIn);
                     }
                     if (ncRecordParams.nonconformance.dateCheckedOut) {
-                        ncRecordParams.nonconformance.dateCheckedOut = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateCheckedOut);
+                        ncRecordParams.nonconformance.dateCheckedOut = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.dateCheckedOut);
                     }
                     if (ncRecordParams.nonconformance.dateReleased) {
-                        ncRecordParams.nonconformance.dateReleased = dateToFrmtDateDetailed(ncRecordParams.nonconformance.dateReleased);
+                        ncRecordParams.nonconformance.dateReleased = dateToFrmtDateDetailsWithMilliSeconds(ncRecordParams.nonconformance.dateReleased);
                     }
 
                     ncRecordParams.loginId = this.userData.loginId;
@@ -1160,9 +1160,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         ncParams.preventPopulatingFactoryCodeFromPartNumber = true;
         ncParams.customElementsData = this.stateParams.ncDataInfo.ncRecordParams.customElementsData;
         if (ncParams.ncDateCreat) {
-            ncParams.ncDateCreat = dateToFrmtDateDetailed(ncParams.ncDateCreat);
+            ncParams.ncDateCreat = dateToFrmtDateDetailsWithMilliSeconds(ncParams.ncDateCreat);
         } else {
-            ncParams.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailed($('#ncDateCreat').val()) : null;
+            ncParams.ncDateCreat = $('#ncDateCreat').val() ? dateToFrmtDateDetailsWithMilliSeconds($('#ncDateCreat').val()) : null;
         }
         if (ncParams.dueDate) {
             ncParams.dueDate = dateToFrmtDate(ncParams.dueDate);
@@ -7126,7 +7126,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.getCurrentDBTime().then(result => {
             let currentDate = new Date(result);
-            ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
+            ncHoldRelParams.dateModified = dateToFrmtDateDetailsWithMilliSeconds(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
         });
     }
@@ -7144,7 +7144,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         ncHoldRelParams.businessUnit = this.userData.businessUnit;
         this.getCurrentDBTime().then(result => {
             let currentDate = new Date(result);
-            ncHoldRelParams.dateModified = dateToFrmtDateDetailed(currentDate);
+            ncHoldRelParams.dateModified = dateToFrmtDateDetailsWithMilliSeconds(currentDate);
             this.holdOrrelNc(ncHoldRelParams);
         });
     }
