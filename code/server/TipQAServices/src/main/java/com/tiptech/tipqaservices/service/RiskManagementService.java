@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.RskVoidDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -244,7 +246,7 @@ public class RiskManagementService extends BaseDAO {
     private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
-    private AccessControlService accessControlService;
+    private AccessControlDAO accessControlDAO;
 
     public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
         RskListResponseDTO response = new RskListResponseDTO();
@@ -1165,13 +1167,9 @@ public class RiskManagementService extends BaseDAO {
     public Set<String> populateReassignFieldsAndSendEmail(RskRecord rskRecord, RskTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<RskAppr> rskApprList) {
-        if(!isNullorEmpty(assignedTo)) {
-            rskRecord.setRskWhoResp(assignedTo);
-            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
-            loginIdRequestDTO.setLoginid(assignedTo);
-            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
-            rskRecord.setRskDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
-        }
+        rskRecord.setRskWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, rskRecord.getBusinessUnit());
+        rskRecord.setRskDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
 
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {

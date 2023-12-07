@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqEscalationDAO;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
@@ -232,7 +234,7 @@ public class AdvProductQualityService extends BaseDAO {
     private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
-    private AccessControlService accessControlService;
+    private AccessControlDAO accessControlDAO;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -1087,13 +1089,9 @@ public class AdvProductQualityService extends BaseDAO {
     public Set<String> populateReassignFieldsAndSendEmail(ApqRecord apqRecord, ApqTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<ApqAppr> apqApprList) {
-        if(!isNullorEmpty(assignedTo)) {
-            apqRecord.setApqWhoResp(assignedTo);
-            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
-            loginIdRequestDTO.setLoginid(assignedTo);
-            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
-            apqRecord.setApqDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
-        }
+        apqRecord.setApqWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, apqRecord.getBusinessUnit());
+        apqRecord.setApqDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
 
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {

@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
@@ -279,7 +281,7 @@ public class ChangeManagementService {
     private GApprovalGroupsDAO gApprovalGroupDAO;
 
     @Autowired
-    private AccessControlService accessControlService;
+    private AccessControlDAO accessControlDAO;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -1109,13 +1111,9 @@ public class ChangeManagementService {
     public Set<String> populateReassignFieldsAndSendEmail(CmRecord cmRecord, CmTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<CmAppr> cmApprList) throws  Exception {
-        if(!isNullorEmpty(assignedTo)) {
-            cmRecord.setCmWhoResp(assignedTo);
-            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
-            loginIdRequestDTO.setLoginid(assignedTo);
-            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
-            cmRecord.setCmDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
-        }
+        cmRecord.setCmWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, cmRecord.getBusinessUnit());
+        cmRecord.setCmDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
 
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {

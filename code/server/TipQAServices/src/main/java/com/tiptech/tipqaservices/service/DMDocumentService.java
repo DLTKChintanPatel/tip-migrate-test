@@ -2854,13 +2854,10 @@ public class DMDocumentService {
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-        if(!isNullorEmpty(req.getNewDmWhoResp())) {
-            dmDocument.setWhoResp(req.getNewDmWhoResp());
-            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
-            loginIdRequestDTO.setLoginid(req.getNewDmWhoResp());
-            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
-            dmDocument.setDeptNumber(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
-        } 
+        dmDocument.setWhoResp(req.getNewDmWhoResp());
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(req.getNewDmWhoResp(), dmDocument.getBusinessUnit());
+        dmDocument.setDeptNumber(acIdsBum != null ? acIdsBum.getDeptNum(): null);
+
         dmDocument.setRevision(dmDocument.getRevision() + 1);
         DmType dmType = dmTypeDAO.getDmType(businessUnits, dmDocument.getDmTypeCode());
         if("T".equals(dmType.getReassignResetEscalation())){

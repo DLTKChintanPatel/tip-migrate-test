@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -230,7 +232,7 @@ public class FailureModeEffectsService extends BaseDAO {
     private UiLayoutService uiLayoutService;
 
     @Autowired
-    private AccessControlService accessControlService;
+    private AccessControlDAO accessControlDAO;
 
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
@@ -1160,13 +1162,9 @@ public class FailureModeEffectsService extends BaseDAO {
     public Set<String> populateReassignFieldsAndSendEmail(FmeRecord fmeRecord, FmeTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<FmeAppr> fmeApprList) {
-        if(!isNullorEmpty(assignedTo)) {
-            fmeRecord.setFmeWhoResp(assignedTo);
-            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
-            loginIdRequestDTO.setLoginid(assignedTo);
-            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
-            fmeRecord.setFmeDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
-        }
+        fmeRecord.setFmeWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, fmeRecord.getBusinessUnit());
+        fmeRecord.setFmeDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
 
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
