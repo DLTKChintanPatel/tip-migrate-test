@@ -402,6 +402,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.idDisplayMap.set("processCode", "PROCESS_CODE");
         this.idDisplayMap.set("workCenter", "WORK_CENTER");
         this.idDisplayMap.set("workOrder", "WORK_ORDER");
+        this.idDisplayMap.set("ncPartCriticality", "PART_CRITICALITY");
     }
 
     lookupTypeCode(tc: string) {
