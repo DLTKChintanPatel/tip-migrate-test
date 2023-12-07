@@ -13,7 +13,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
@@ -148,6 +148,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
     @ViewChild("descriptionEditor") descriptionEditor: DxHtmlEditorComponent;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    siteCodeList: string[];
+    partCriticalityList: { id: string; name: string; }[];
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormComponentInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
     }
@@ -318,6 +320,32 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 promises.push(promise2);
             }
 
+            this.partCriticalityList = [ {
+                "id":   '',
+                "name": ''
+            } ];
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "rstatus":      'A'
+            };
+            let promise3 = new Promise<void>(resolve => {
+                firstValueFrom(this.angularDataService.listPartCriticalities(params)
+                .pipe(map(response => response.body))).then(data => {
+                    if (data.partCriticalityList) {
+                        data.partCriticalityList.forEach(code => {
+                            let item = {
+                                "id":   code.partCriticalityCode,
+                                "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
+                            };
+                            this.partCriticalityList.push(item);
+                        });
+                        this.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                    }
+                    resolve();
+                });
+            })
+            promises.push(promise3);
+
             let h = Math.round((this.wh - 180) * .75) + 'px';
             this.pheight = {
                 'height': h,
@@ -364,6 +392,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.idDisplayMap.set("ncSummary", "SUMMARY");
         this.idDisplayMap.set("ncSupPn", "SUPPLIER_PART_NUMBER");
         this.idDisplayMap.set("ncSupplier", "SUPPLIER");
+        this.idDisplayMap.set("siteCode", "SITE_CODE");
         this.idDisplayMap.set("ncType", "NC_TYPE");
         this.idDisplayMap.set("ncTypeRev", "TYPE_REV");
         this.idDisplayMap.set("ncWhoResp", "ASSIGNED_TO");
@@ -517,6 +546,46 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     setChanged() {
         this.changed = true;
+    }
+
+    supplierValueChanged() {
+        this.setChanged();
+        this.updateSiteCode();
+    }
+
+    updateSiteCode(): void {
+        this.siteCodeList = [];
+        if (this.userData.restrictSupplier) {
+            let ncSupplier = this.newNc.ncSupplier;
+            for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
+                this.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
+            }
+            //Clear the sitecode on supplier number change
+            if (this.siteCodeList && this.newNc.siteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
+                this.newNc.siteCode = "";
+            }
+            this.siteCodeList.sort();
+        } else {
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(): void {
+        if (this.newNc && this.newNc.ncSupplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.newNc.ncSupplier
+            };
+            let tempSiteCode = this.newNc.siteCode;
+            this.angularDataService.getSupplierName(params).pipe(map(result => result.body)).subscribe(data => {
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.newNc.siteCode = tempSiteCode;
+                if (this.siteCodeList && tempSiteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
+                    this.newNc.siteCode = "";
+                }
+                this.siteCodeList.sort();
+            });
+        }
     }
 
     canCopy() {
@@ -738,6 +807,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             line.businessUnit = this.userData.businessUnit;
             params.ncline.push(line);
         }
+        params.ncPartCriticality = row.ncPartCriticality;
 
         return params;
     }
@@ -924,6 +994,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
         this.newNc.releaseNum = row.releaseNum;
         this.newNc.siteCode = row.siteCode;
+        this.newNc.ncPartCriticality = row.ncPartCriticality;
     }
 
     getSelectedNcRecordData(): void {
@@ -947,6 +1018,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     let row = data;
                     this.newNcLines = row.ncline;
                     this.loadNewNcFromDb(row.ncRecord);
+                    this.updateSiteCode();
                     this.setDefaultNcData();
                     this.lookupTypeCode(this.newNc.ncType);
                     this.ncTypeChanged();
