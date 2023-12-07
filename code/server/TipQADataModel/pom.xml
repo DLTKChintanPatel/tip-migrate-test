@@ -114,12 +114,6 @@
 <!--            <type>jar</type>-->
 <!--        </dependency>-->
         <!-- https://mvnrepository.com/artifact/jakarta.xml.bind/jaxb-api -->
-<!--        <dependency>-->
-<!--            <groupId>jakarta.xml.bind</groupId>-->
-<!--            <artifactId>jaxb-api</artifactId>-->
-<!--            <version>2.3.1</version>-->
-<!--        </dependency>-->
-
         <dependency>
             <groupId>jakarta.xml.bind</groupId>
             <artifactId>jakarta.xml.bind-api</artifactId>

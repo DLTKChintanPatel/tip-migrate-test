@@ -19,8 +19,6 @@ import org.hibernate.type.descriptor.jdbc.spi.JdbcTypeRegistry;
  */
 
 public class TipSqlServerDialect extends SQLServerDialect {
-    
-    private static final int NVARCHAR_MAX_LENGTH = 4000; // from SQLServer2008Dialect
 
     public TipSqlServerDialect() {
         super(DatabaseVersion.make(15));
@@ -42,8 +40,8 @@ public class TipSqlServerDialect extends SQLServerDialect {
             case Types.NCHAR:
             case Types.NVARCHAR:
             case Types.VARCHAR:
-                jdbcTypeRegistry.addDescriptor(customNVarcharJdbctype);
-                break;
+                jdbcTypeRegistry.addDescriptor(customNVarcharJdbctype);   // converting character to string
+                break;                                                    // https://discourse.hibernate.org/t/how-to-get-value-as-string-object-instead-of-character-object/8512/3
         }
 
         return super.resolveSqlTypeDescriptor(
@@ -54,6 +52,5 @@ public class TipSqlServerDialect extends SQLServerDialect {
                 jdbcTypeRegistry
         );
     }
-
 
 }

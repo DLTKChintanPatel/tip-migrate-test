@@ -9,8 +9,6 @@ import java.sql.Types;
 
 public class TipERPOracleDialect extends OracleDialect {
 
-    private static final int NVARCHAR_MAX_LENGTH = 4000;
-
     public TipERPOracleDialect() {
         super();
     }
@@ -36,7 +34,7 @@ public class TipERPOracleDialect extends OracleDialect {
                 break;
             case Types.INTEGER:
             case Types.NUMERIC:
-                return jdbcTypeRegistry.getDescriptor(3);
+                return jdbcTypeRegistry.getDescriptor(3);  // Converting to BigDecimal
         }
 
         return super.resolveSqlTypeDescriptor(
