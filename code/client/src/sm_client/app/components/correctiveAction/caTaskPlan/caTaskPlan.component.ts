@@ -1238,6 +1238,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	updateDmWhereUsedList(): void {
+        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
+        this.followUpAttachment.settings.prevAttachGrp = this.followUpAttachment.settings.attachmentGrp;
         this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
         this.followUpAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.caTaskPlanGridData) {

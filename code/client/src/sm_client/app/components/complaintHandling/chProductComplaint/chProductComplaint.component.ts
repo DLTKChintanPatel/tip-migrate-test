@@ -4188,10 +4188,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentsText");
         if (commentAttachment) {
+			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
             dmAttachmentBarComponents.push(commentAttachment);
         }
         let problemAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eventProblemDescription");
         if (problemAttachment) {
+			problemAttachment.settings.prevAttachGrp = problemAttachment.settings.attachmentGrp;
             dmAttachmentBarComponents.push(problemAttachment);
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);

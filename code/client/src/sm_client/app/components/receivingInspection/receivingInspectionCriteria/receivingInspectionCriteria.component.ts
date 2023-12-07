@@ -3196,6 +3196,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     updateDmWhereUsedList(): void {
         this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
         this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        this.resultsCommentsAttachment.settings.prevAttachGrp = this.resultsCommentsAttachment.settings.attachmentGrp;
         this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.domain.RICriteriaListData) {
             let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);

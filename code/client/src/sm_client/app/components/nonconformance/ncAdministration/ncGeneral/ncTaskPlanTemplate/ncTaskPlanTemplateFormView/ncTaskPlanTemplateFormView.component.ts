@@ -772,6 +772,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: TaskPlanTemplateLowerDTO[]): void {
+        this.ncTaskCodeAttachment.settings.prevAttachGrp = this.ncTaskCodeAttachment.settings.attachmentGrp;
         this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of savedData) {
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);

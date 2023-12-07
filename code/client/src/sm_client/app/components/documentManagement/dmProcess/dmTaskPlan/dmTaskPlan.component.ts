@@ -1175,6 +1175,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 	}
 
     updateDmWhereUsedList(): void {
+        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
+        this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
         this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
         this.resultsAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.dmTaskPlanGridData) {

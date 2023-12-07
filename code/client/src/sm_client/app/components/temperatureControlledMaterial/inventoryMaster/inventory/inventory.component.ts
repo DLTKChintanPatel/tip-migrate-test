@@ -1583,6 +1583,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     updateDmWhereUsedList(attachmentGrpList: number[]): void {
         if (lodash.size(attachmentGrpList)) {
+            this.inventoryMasterAttachmentComponent.settings.prevAttachGrp = this.inventoryMasterAttachmentComponent.settings.attachmentGrp;
             this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList = [];
             for (let attachmentGrp of attachmentGrpList) {
                 this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList.push({

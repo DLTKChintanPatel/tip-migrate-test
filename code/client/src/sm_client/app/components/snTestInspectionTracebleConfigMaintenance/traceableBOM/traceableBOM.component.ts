@@ -743,6 +743,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.ulAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
         if (this.domain.lowerRelAttachmentBarComponent) {
             dmAttachmentBarComponents.push(this.domain.lowerRelAttachmentBarComponent);
+            this.domain.lowerRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.lowerRelAttachmentBarComponent.settings.attachmentGrp;
             this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList = [];
             for (let savedBOMLower of this.domain.traceableBOMLowerRelGridData) {
                 let prevBOMLower = this.domain.traceableBOMLowerRelOriginalGridData?.find(lowerBom => lowerBom.snBomLowerPk == savedBOMLower.snBomLowerPk);

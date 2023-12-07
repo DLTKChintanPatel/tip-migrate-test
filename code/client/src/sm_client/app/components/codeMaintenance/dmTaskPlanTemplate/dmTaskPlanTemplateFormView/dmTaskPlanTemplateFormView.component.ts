@@ -882,6 +882,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: GTaskPlanTemplateLowerDetailsDTO[]): void {
+        this.instructionAttachment.settings.prevAttachGrp = this.instructionAttachment.settings.attachmentGrp;
         this.instructionAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of savedData) {
             let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);

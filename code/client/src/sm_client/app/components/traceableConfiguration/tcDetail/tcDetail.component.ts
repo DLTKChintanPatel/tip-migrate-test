@@ -6561,6 +6561,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     updateDmWhereUsedListForLowerLevel(): void {
         let lowerLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "lowerLevelComments");
         if (lowerLevelAttachment) {
+            lowerLevelAttachment.settings.prevAttachGrp = lowerLevelAttachment.settings.attachmentGrp;
             lowerLevelAttachment.settings.dmWhereUsedDTOList = [];
             for (let savedLowerLevel of this.domain.tcLowerLevelList) {
                 let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);

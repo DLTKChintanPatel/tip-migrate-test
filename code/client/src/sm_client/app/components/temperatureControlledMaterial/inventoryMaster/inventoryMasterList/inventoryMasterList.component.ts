@@ -640,6 +640,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     updateDmWhereUsedList(updatedInfo: TcmInventoryMassUpdateRespObj[]): void {
         if (lodash.size(updatedInfo)) {
+            this.inventoryMassUpdateAttachementComponent.settings.prevAttachGrp = this.inventoryMassUpdateAttachementComponent.settings.attachmentGrp;
             this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList = [];
             for (let savedRow of updatedInfo) {
                 let prevRow = this.domain.inventoryMasterListGridData.find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);

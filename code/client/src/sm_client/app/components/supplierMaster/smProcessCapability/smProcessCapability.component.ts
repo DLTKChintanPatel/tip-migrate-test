@@ -582,6 +582,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
         this.commentAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.smProcessCapabilityGridData ) {
             let prevRow = this.smProcessCapabilityGridDataCopy?.find(row => row.srPCodesPk == savedRow.srPCodesPk);

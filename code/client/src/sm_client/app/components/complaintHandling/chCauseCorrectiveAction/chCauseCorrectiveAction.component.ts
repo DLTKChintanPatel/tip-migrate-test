@@ -1584,14 +1584,17 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         let causeAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "causeDescription");
         if (causeAttachment) {
             dmAttachmentBarComponents.push(causeAttachment);
+			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
         }
         let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
         if (correctiveAttachment) {
             dmAttachmentBarComponents.push(correctiveAttachment);
+			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
         }
         let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
         if (preventiveAttachment) {
             dmAttachmentBarComponents.push(preventiveAttachment);
+			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.chData.causeCorrectiveActions) {

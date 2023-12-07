@@ -1334,6 +1334,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     updateDmWhereUsedList(): void {
         let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
         if (commentAttachment) {
+			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
             commentAttachment.settings.dmWhereUsedDTOList = [];
             for (let savedLine of this.chData.chClosures) {
                 let prevLine = this.chDataCopy.chClosures?.find(row => row.chClosurePk == savedLine.chClosurePk);

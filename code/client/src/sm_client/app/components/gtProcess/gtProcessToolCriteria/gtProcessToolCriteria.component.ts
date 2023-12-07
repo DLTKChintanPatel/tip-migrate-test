@@ -1767,6 +1767,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     updateDmWhereUsedList(): void {
         this.instructionEditAttachmentBar.settings.prevAttachGrp = this.instructionEditAttachmentBar.settings.attachmentGrp;
         this.instructionEditAttachmentBar.settings.attachmentGrp = this.insertCriteriaObj.attachmentGroup;
+        this.resultRemarksAttachmentBar.settings.prevAttachGrp = this.resultRemarksAttachmentBar.settings.attachmentGrp;
         this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.gtToolCriteriaGridData) {
             let prevRow = this.domain.toolCriteriaOrg?.find(row => row.gtCalResultPk == savedRow.gtCalResultPk);

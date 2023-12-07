@@ -2732,18 +2732,22 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
+			discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
         }
         let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eraText");
         if (eraAttachment) {
             dmAttachmentBarComponents.push(eraAttachment);
+			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
+			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
         }
         let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentText");
         if (riskAssessmentAttachment) {
             dmAttachmentBarComponents.push(riskAssessmentAttachment);
+			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineD) {

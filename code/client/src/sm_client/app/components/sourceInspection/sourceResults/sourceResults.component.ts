@@ -2905,6 +2905,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
    updateDmWhereUsedList(): void {
        this.instructionMemoAttachment.settings.prevAttachGrp = this.instructionMemoAttachment.settings.attachmentGrp;
        this.instructionMemoAttachment.settings.attachmentGrp = this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp;
+       this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
        this.resultsAttachment.settings.dmWhereUsedDTOList = [];
        for (let savedRow of this.siCritGridData) {
            let prevRow = this.originalSiCritGridData?.find(row => row.pk == savedRow.pk);

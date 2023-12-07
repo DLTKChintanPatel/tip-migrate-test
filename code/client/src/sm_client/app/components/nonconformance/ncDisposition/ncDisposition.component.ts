@@ -6364,11 +6364,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (dispositionAttachment) {
             dmAttachmentBarComponents.push(dispositionAttachment);
             dispositionAttachment.settings.dmWhereUsedDTOList = [];
+            dispositionAttachment.settings.prevAttachGrp = dispositionAttachment.settings.attachmentGrp;
         }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
         if (investigationAttachment) {
             dmAttachmentBarComponents.push(investigationAttachment);
             investigationAttachment.settings.dmWhereUsedDTOList = [];
+            investigationAttachment.settings.prevAttachGrp = investigationAttachment.settings.attachmentGrp;
         }
         for (let savedLine of this.ncData.nclinesD) {
             let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);

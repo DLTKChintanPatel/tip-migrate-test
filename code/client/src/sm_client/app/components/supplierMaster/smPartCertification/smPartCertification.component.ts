@@ -770,6 +770,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
         this.commentAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.smPartCertificationGridData ) {
             let prevRow = this.smPartCertificationGridDataCopy?.find(row => row.srPnCertPk == savedRow.srPnCertPk);

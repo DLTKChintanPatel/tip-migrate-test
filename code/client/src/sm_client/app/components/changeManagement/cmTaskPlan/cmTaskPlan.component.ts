@@ -1251,6 +1251,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     updateDmWhereUsedList(): void {
+        this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = this.taskDescriptionAttachmentComponent.settings.attachmentGrp;
+        this.taskResultAttachmentComponent.settings.prevAttachGrp = this.taskResultAttachmentComponent.settings.attachmentGrp;
         this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList = [];
         this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.cmTaskPlanGridData) {

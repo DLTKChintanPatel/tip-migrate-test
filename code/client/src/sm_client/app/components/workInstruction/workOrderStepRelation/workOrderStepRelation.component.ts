@@ -2535,6 +2535,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     updateDmWhereUsedList(): void {
+        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
         this.stepOrderAttachComponent.settings.dmWhereUsedDTOList = [];
         for (let savedOpStep of this.updatedOpSteps) {
             let prevOpStep = this.initOpStepListGridData?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);

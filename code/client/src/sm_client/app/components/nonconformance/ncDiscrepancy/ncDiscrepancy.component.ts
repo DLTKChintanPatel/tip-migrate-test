@@ -5673,13 +5673,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
+            discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+            discrepancyAttachment.settings.dmWhereUsedDTOList = [];
         }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
         if (investigationAttachment) {
             dmAttachmentBarComponents.push(investigationAttachment);
+            investigationAttachment.settings.prevAttachGrp = investigationAttachment.settings.attachmentGrp;
+            investigationAttachment.settings.dmWhereUsedDTOList = [];
         }
-        discrepancyAttachment.settings.dmWhereUsedDTOList = [];
-        investigationAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedLine of this.ncData.nclines) {
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {

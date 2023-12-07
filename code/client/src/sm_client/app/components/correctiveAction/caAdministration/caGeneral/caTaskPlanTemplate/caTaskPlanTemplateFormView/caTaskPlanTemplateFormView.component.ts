@@ -757,6 +757,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: CaTaskPlanTemplateLowerDTO[]): void {
+        this.caCodeAttachment.settings.prevAttachGrp = this.caCodeAttachment.settings.attachmentGrp;
         this.caCodeAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of savedData) {
             let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);

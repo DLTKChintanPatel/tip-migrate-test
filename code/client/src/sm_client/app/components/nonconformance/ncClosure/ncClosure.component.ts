@@ -2008,6 +2008,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     updateDmWhereUsedList(): void {
         let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
         if (clsAttachment) {
+            clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
             clsAttachment.settings.dmWhereUsedDTOList = [];
             for (let savedLine of this.ncData.nclinesCls) {
                 let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);

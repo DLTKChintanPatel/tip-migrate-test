@@ -469,6 +469,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
         this.commentAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.smQAGridData ) {
             let prevRow = this.originalSmQAGridData?.find(row => row.qicCode == savedRow.qicCode);

@@ -12882,6 +12882,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateDmWhereUsedListFromTraceabiltyModal(uppelevel?: TraceableConfigurationUpdateLowerLevelRequestDTO): void {
+        this.lowerLevelAttachmentComponent.settings.prevAttachGrp = this.lowerLevelAttachmentComponent.settings.attachmentGrp;
         this.lowerLevelAttachmentComponent.settings.dmWhereUsedDTOList = [];
         for (let savedLowerLevel of uppelevel.lowerConfigurationList) {
             let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
