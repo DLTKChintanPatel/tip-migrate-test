@@ -440,13 +440,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
 			this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
 			this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+
 			if (this.stateParams.isCreateFromOtherMod) {
 				this.assignDatafromOtherModToCa();
 			}
+			
 			this.domain.setHeaderInfo(this.caRecord);
+
 			if (this.caData && this.caData.caResults && this.caData.caResults.canumber.includes("NEW")) {
 				this.caData.message = null;
 			}
+
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
 			this.showCaLinkedDocuments();
@@ -704,12 +708,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.lookUpUIElementById.get('owner').isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
 				}
 				if (this.isViewOnlyUIConfig()) {
-					uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-					uiLayoutUtils.disableValidationIcons(this.criticalView);
-					uiLayoutUtils.disableValidationIcons(this.quantityView);
-					uiLayoutUtils.disableValidationIcons(this.partView);
-					uiLayoutUtils.disableValidationIcons(this.standardView);
-					uiLayoutUtils.disableValidationIcons(this.popupView);
+					this.disableUiConfigValidationIcons();
 				}
 
 				if (this.caRecord && this.caRecord.casn > 0) {
@@ -745,8 +744,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.setScreenViewOnly();
 				}
 				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+				
+				if (this.stateParams.flowOverItemMasterDataSegments) {
+					this.lookupPartNumber(true);
+				}
 			});
 		});
+	}
+
+	disableUiConfigValidationIcons() {
+		uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+		uiLayoutUtils.disableValidationIcons(this.criticalView);
+		uiLayoutUtils.disableValidationIcons(this.quantityView);
+		uiLayoutUtils.disableValidationIcons(this.partView);
+		uiLayoutUtils.disableValidationIcons(this.standardView);
+		uiLayoutUtils.disableValidationIcons(this.popupView);
 	}
 
 	updateViews() {
@@ -757,12 +769,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecordOrig = lodash.cloneDeep(this.caRecord);
 		}
 		this.loadCustomElementsData();
-		setTimeout(() => {
-			this.assignViewDataSources();
-			let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
-            uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
-			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-		}, 500);
+		this.updateIdentificationUiView();
 	}
 
 	enableDisableFields() {
@@ -3174,7 +3181,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 	}
 
-	lookupPartNumber() {
+	lookupPartNumber(customElementsOnly: boolean = false) {
 		if (this.caRecord && this.caRecord.caPn) {
 			let params = {
 				"partNumber": this.caRecord.caPn,
@@ -3187,7 +3194,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 				this.dataModified();
 			});
-		} else {
+		} else if(!customElementsOnly) {
 			this.partInfoFromItemMaster({});
 		}
 	}
@@ -5137,5 +5144,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 break;
         }
         return true;
+    }
+
+	updateIdentificationUiView() {
+        setTimeout(() => {
+			this.assignViewDataSources();
+			let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
+            uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+		}, 500);
     }
 }
