@@ -1148,7 +1148,14 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 if (!found) {
                     try {
-                        caTaskPlanDAO.deleteTaskPlan(caTaskPlansFromDb.get(j));
+                        CaTaskPlan taskToDelete = caTaskPlansFromDb.get(j);
+                        caTaskPlanDAO.deleteTaskPlan(taskToDelete);
+                        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "CA",
+                                taskToDelete.getBusinessUnit(), null, true));
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpFollowup(), "CA",
+                                taskToDelete.getBusinessUnit(), null, true));
+                        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
                     } catch (Exception ex) {
                         Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
                     }

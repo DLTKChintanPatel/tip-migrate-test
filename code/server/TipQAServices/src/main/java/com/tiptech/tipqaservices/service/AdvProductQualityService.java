@@ -85,6 +85,7 @@ import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -228,6 +229,9 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -1313,6 +1317,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         if (!isNull(apqTaskPlansFromDB)) {
             List<ApqTaskPlan> taskPlansToDelete = new ArrayList<>();
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             for (int i = 0; i < apqTaskPlansFromDB.size(); ++i) {
                 boolean isFound = false;
                 for (int j = 0; j < apqTaskPlans.size() && !isFound && apqTaskPlans.get(j).getTpsn() != 0; ++j) {
@@ -1323,11 +1328,17 @@ public class AdvProductQualityService extends BaseDAO {
                     }
                 }
                 if (isFound == false) {
-                    taskPlansToDelete.add(apqTaskPlansFromDB.get(i));
+                    ApqTaskPlan taskToDelete = apqTaskPlansFromDB.get(i);
+                    taskPlansToDelete.add(taskToDelete);
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "APQ",
+                            taskToDelete.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "APQ",
+                            taskToDelete.getBusinessUnit(), null, true));
                 }
             }
             if (!taskPlansToDelete.isEmpty()) {
                 apqTaskPlanDAO.deleteObjects(taskPlansToDelete);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
         }
 
