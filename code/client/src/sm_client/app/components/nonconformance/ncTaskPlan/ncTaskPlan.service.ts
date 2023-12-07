@@ -12,6 +12,7 @@ import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/datas
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { ExtendedNonconform } from "../nonconformanceCommon.controller";
 
 @Injectable({
     providedIn: "root"
@@ -50,7 +51,7 @@ export class NcTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
-    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string): TipGridColumn[] {
+    getTaskPlanGridColumns(lang: Map<string, string>, ncPwAdmin: NcPwadmin, userId: string, ncRecord: ExtendedNonconform): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -126,7 +127,7 @@ export class NcTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang["ASSIGNED_TO"],
-                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T",
+                "allowEditing": ncPwAdmin.allowEditAssignedTo == "T" && (ncRecord.ncStatus == 'WCL' && ncPwAdmin.allowEditKeyTaskData == 'T') || ncPwAdmin.allowEditKeyTaskData != 'T',
                 "cellTemplate": "assignToViewTemplate",
                 "editCellTemplate": "assignToEditTemplate"
             },
