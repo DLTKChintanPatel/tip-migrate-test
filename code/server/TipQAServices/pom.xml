@@ -107,22 +107,11 @@
             <version>${org.springframework-version}</version>
             <type>jar</type>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>javax</groupId>-->
-<!--            <artifactId>javaee-endorsed-api</artifactId>-->
-<!--            <version>7.0</version>-->
-<!--            <type>jar</type>-->
-<!--        </dependency>-->
         <dependency>
             <groupId>jakarta.xml.ws</groupId>
             <artifactId>jakarta.xml.ws-api</artifactId>
             <version>4.0.1</version>
         </dependency>
-<!--        <dependency>-->
-<!--          <groupId>jakarta.xml.ws</groupId>-->
-<!--          <artifactId>jaxws-api</artifactId>-->
-<!--          <version>2.3.1</version>-->
-<!--        </dependency>-->
         <dependency>
             <groupId>com.sun.xml.messaging.saaj</groupId>
             <artifactId>saaj-impl</artifactId>
@@ -133,12 +122,6 @@
           <artifactId>rt</artifactId>
           <version>4.0.2</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>javax</groupId>-->
-<!--            <artifactId>javaee-web-api</artifactId>-->
-<!--            <version>8.0.1</version>-->
-<!--            <scope>provided</scope>-->
-<!--        </dependency>-->
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-web-api</artifactId>
