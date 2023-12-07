@@ -3573,6 +3573,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         {
             "id":                      "ncDateCreat",
             "elementType":             "datetime",
+            "showSeconds":             true,
             "displayLabelID":          "DATE_CREATED",
             "isVisible":               true,
             "drawRedBorder":           false,
