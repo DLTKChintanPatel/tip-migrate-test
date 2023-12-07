@@ -91,9 +91,9 @@ public class GSecToDisCdRel  extends DomainBase {
         this.whoModified = whoModified;
     }
 
-
-
-
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + '-' + businessUnit;
+    }
 }
 
 

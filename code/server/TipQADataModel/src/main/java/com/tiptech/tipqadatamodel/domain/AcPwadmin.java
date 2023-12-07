@@ -140,6 +140,10 @@ public class AcPwadmin  extends DomainBase implements Pwadmin {
         this.interfaceAgentAdministrator = interfaceAgentAdministrator;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
+
     @Override
     public String toString() {
         return "AcPwadmin{" + "acPwadminPk=" + acPwadminPk + ", securityGroup=" + securityGroup + ", businessUnit=" + businessUnit + ", alwFullOrLimitedLoginEdit=" + alwFullOrLimitedLoginEdit + ", alwApprScheduleRecPurge=" + alwApprScheduleRecPurge + '}';

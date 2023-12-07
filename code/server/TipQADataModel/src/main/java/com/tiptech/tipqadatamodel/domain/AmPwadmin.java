@@ -202,6 +202,10 @@ public class AmPwadmin  extends DomainBase implements Pwadmin {
     public void setAlwCreateSchedAudit(String alwCreateSchedAudit) {
         this.alwCreateSchedAudit = alwCreateSchedAudit;
     }
+
+    public String getParentRecordBusinessUnitKey() {
+        return securityGroup + "-" + businessUnit;
+    }
     
     @Override
     public String toString() {

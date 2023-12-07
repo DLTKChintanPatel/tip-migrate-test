@@ -532,6 +532,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         String rStatus = Objects.toString(queryResult[16], null);
         stgPersonnelBum.setTransType("I".equals(rStatus) ? "D" : "A");
 
+        stgPersonnelBum.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+
         return stgPersonnelBum;
      }
 

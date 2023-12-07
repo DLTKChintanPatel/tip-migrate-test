@@ -56,6 +56,9 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
     private List<String> spcTypeList;
     private List<String>tcmParamsList;
     private List<String> tmParamsList;
+    private List<String> approvalGroupList;
+    private List<String> securityGroupList;
+    private MenuItemAccessRequestDTO menuItemAccessRequestDTO;
 
     public String getExportAcParameters() {
         return exportAcParameters;
@@ -391,5 +394,29 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
 
     public void setTmParamsList(List<String> tmParamsList) {
         this.tmParamsList = tmParamsList;
+    }
+
+    public List<String> getApprovalGroupList() {
+        return approvalGroupList;
+    }
+
+    public void setApprovalGroupList(List<String> approvalGroupList) {
+        this.approvalGroupList = approvalGroupList;
+    }
+
+    public List<String> getSecurityGroupList() {
+        return securityGroupList;
+    }
+
+    public void setSecurityGroupList(List<String> securityGroupList) {
+        this.securityGroupList = securityGroupList;
+    }
+
+    public MenuItemAccessRequestDTO getMenuItemAccessRequestDTO() {
+        return menuItemAccessRequestDTO;
+    }
+
+    public void setMenuItemAccessRequestDTO(MenuItemAccessRequestDTO menuItemAccessRequestDTO) {
+        this.menuItemAccessRequestDTO = menuItemAccessRequestDTO;
     }
 }

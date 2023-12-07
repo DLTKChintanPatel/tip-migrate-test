@@ -421,7 +421,7 @@ public class RoutingCodeService {
    public RoutingStepRelationResponseDTO getRoutingStepRelation(RoutingDataRequestDTO req, boolean fromPlanSpecific){
        RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
        List<String> businessUnitList = new ArrayList<>();
-       businessUnitList.add( req.getBusinessUnit() );
+       businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
        GRouteCode routeCodeObj;
        if(fromPlanSpecific) {
            routeCodeObj = routeCodeDAO.getLatestRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "A");

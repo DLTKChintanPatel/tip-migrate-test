@@ -1,6 +1,13 @@
 // LINT_TAG 8A53D3AA3C387E296BF1E0B90B106F324E4549B1A09AA6BA50A8B3CA72BF3F6F
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
+import java.util.Date;
+
 public class StgPersonnelBum extends StgBase {
 
     private long personnelBumId;
@@ -34,6 +41,9 @@ public class StgPersonnelBum extends StgBase {
     private String sprTrace;
     private String sfeTrace;
     private String personnelId;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
 
     public String getPersonnelId() {
         return personnelId;
@@ -317,6 +327,14 @@ public class StgPersonnelBum extends StgBase {
 
     public String getSfeTrace() {
         return sfeTrace;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
 
     @Override
