@@ -74,6 +74,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     documentReversalCommentModel: string;
     documentEditClosedCommentModel: string;
     documentReversalWarning: string;
+    inspectionRequiredModalWarning: string;
     deltekUnitOfMeasure:boolean = false;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
@@ -1745,6 +1746,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openInspectionNotRequiredWarningModal() {
+        this.inspectionRequiredModalWarning = this.getVariMessage('INITIATE_RI_WITHOUT_REQUIRING_INSPECTION').replace('%1%', this.domain.currentSelectedRI.receiverNum);
         showModal("#initiateWithoutInspRequired");
     }
 
