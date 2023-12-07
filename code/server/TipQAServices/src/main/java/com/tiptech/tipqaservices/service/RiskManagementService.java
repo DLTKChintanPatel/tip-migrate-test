@@ -37,6 +37,8 @@ import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateResponseDTO;
@@ -240,6 +242,9 @@ public class RiskManagementService extends BaseDAO {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private AccessControlService accessControlService;
 
     public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
         RskListResponseDTO response = new RskListResponseDTO();
@@ -1160,7 +1165,14 @@ public class RiskManagementService extends BaseDAO {
     public Set<String> populateReassignFieldsAndSendEmail(RskRecord rskRecord, RskTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<RskAppr> rskApprList) {
-        rskRecord.setRskWhoResp(assignedTo);
+        if(!isNullorEmpty(assignedTo)) {
+            rskRecord.setRskWhoResp(assignedTo);
+            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
+            loginIdRequestDTO.setLoginid(assignedTo);
+            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
+            rskRecord.setRskDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
+        }
+
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
             setEscalationFields(typeHist, rskRecord);

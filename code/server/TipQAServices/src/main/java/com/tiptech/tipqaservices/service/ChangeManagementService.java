@@ -64,6 +64,8 @@ import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
@@ -275,6 +277,9 @@ public class ChangeManagementService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupDAO;
+
+    @Autowired
+    private AccessControlService accessControlService;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -1104,7 +1109,14 @@ public class ChangeManagementService {
     public Set<String> populateReassignFieldsAndSendEmail(CmRecord cmRecord, CmTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<CmAppr> cmApprList) throws  Exception {
-        cmRecord.setCmWhoResp(assignedTo);
+        if(!isNullorEmpty(assignedTo)) {
+            cmRecord.setCmWhoResp(assignedTo);
+            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
+            loginIdRequestDTO.setLoginid(assignedTo);
+            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
+            cmRecord.setCmDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
+        }
+
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
             setEscalationFields(typeHist, cmRecord);

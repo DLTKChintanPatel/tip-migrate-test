@@ -53,6 +53,8 @@ import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
@@ -228,6 +230,9 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private AccessControlService accessControlService;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -1082,7 +1087,14 @@ public class AdvProductQualityService extends BaseDAO {
     public Set<String> populateReassignFieldsAndSendEmail(ApqRecord apqRecord, ApqTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<ApqAppr> apqApprList) {
-        apqRecord.setApqWhoResp(assignedTo);
+        if(!isNullorEmpty(assignedTo)) {
+            apqRecord.setApqWhoResp(assignedTo);
+            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
+            loginIdRequestDTO.setLoginid(assignedTo);
+            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
+            apqRecord.setApqDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
+        }
+
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
             setEscalationFields(typeHist, apqRecord);

@@ -54,6 +54,8 @@ import com.tiptech.tipqadatamodel.dto.FmeVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveFmeEscalationDataRequestDTO;
@@ -226,6 +228,9 @@ public class FailureModeEffectsService extends BaseDAO {
 
     @Autowired
     private UiLayoutService uiLayoutService;
+
+    @Autowired
+    private AccessControlService accessControlService;
 
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
@@ -1155,7 +1160,14 @@ public class FailureModeEffectsService extends BaseDAO {
     public Set<String> populateReassignFieldsAndSendEmail(FmeRecord fmeRecord, FmeTypeHist typeHist,
                                                            String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<FmeAppr> fmeApprList) {
-        fmeRecord.setFmeWhoResp(assignedTo);
+        if(!isNullorEmpty(assignedTo)) {
+            fmeRecord.setFmeWhoResp(assignedTo);
+            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
+            loginIdRequestDTO.setLoginid(assignedTo);
+            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
+            fmeRecord.setFmeDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
+        }
+
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
             setEscalationFields(typeHist, fmeRecord);
