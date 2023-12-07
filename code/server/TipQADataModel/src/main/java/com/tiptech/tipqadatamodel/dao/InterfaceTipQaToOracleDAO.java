@@ -33,6 +33,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.exception.JDBCConnectionException;
 import org.hibernate.internal.SessionImpl;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -885,12 +886,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[710] ", e);
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                            status.setErrorMsg(e.getMessage());
-                            status.setHostTransDate(dateUtils.getCurrentUTCDate());
-                            status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
-                            status.setTranstat("E");
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+                            if(e instanceof JDBCConnectionException){
+                                // handle connection failure
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                            } else {
+                                // handle other failures
+                                status.setErrorMsg(e.getMessage());
+                                status.setHostTransDate(dateUtils.getCurrentUTCDate());
+                                status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
+                                status.setTranstat("E");
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+                            }
+
 
                             StgBase stgBase = new StgBase();
                             copyProperties(status, stgBase);
