@@ -329,8 +329,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "rstatus":      'A'
             };
             let promise3 = new Promise<void>(resolve => {
-                firstValueFrom(this.angularDataService.listPartCriticalities(params)
-                .pipe(map(response => response.body))).then(data => {
+                let partCriticalityPromise: Promise<any> = firstValueFrom(this.angularDataService.listPartCriticalities(params).pipe(map(response => response.body)));
+                partCriticalityPromise.then(data => {
                     if (data.partCriticalityList) {
                         data.partCriticalityList.forEach(code => {
                             let item = {
