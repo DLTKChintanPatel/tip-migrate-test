@@ -1128,6 +1128,14 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             validationOnFields.push('processCode');
         }
 
+        if (this.typeCode.partCriticalityValidate === 'V') {
+            validationOnFields.push('ncPartCriticality');
+        }
+
+        if (this.typeCode.siteCodeValidate === 'V') {
+            validationOnFields.push('siteCode');
+        }
+
         validationOnFields.forEach(key => {
             this.redBorder[key] = true;
         });
