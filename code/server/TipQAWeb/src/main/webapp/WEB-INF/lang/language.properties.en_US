@@ -11790,4 +11790,5 @@ NO_NC_TYPE_WITH_CREATING_MULTI_NC_TRUE=No NC Types defined with "NC Type Availab
 SAME_STANDARD_TOOL_NUM_WARN=Asset Number cannot be added as a relation to itself. Please enter a different Asset Number.
 WO_NC_QTY_TO_ADD=Enter Nonconforming Quantity to add to the Nonconformance
 WO_NC_QTY_TO_REMOVE=Enter New Nonconforming Quantity to set in the Nonconformance
+FOLLOWING_FIELDS_ARE_EMPTY=The following fields are empty (%1%) and can cause information to not properly flow to the Work Order or Host System. Do you wish to continue?
 PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_COMBINATION=Prior Usage Of Part Number/Serial Number Combination
