@@ -31,9 +31,9 @@ public class InterfaceD365Service extends InterfaceERPService {
         return restService;
     }
 
-    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo) {
+    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, String companyId, Date lastRanDate, AgentInfoDTO agentInfo) {
         String url = getUrlForD365Agent(agentName, agentInfo);
-        return url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
+        return url.replace("%companyId%", companyId).replace("%lastRanDate%", timeStampFormatter.format(lastRanDate)).replace("%companyId%", companyId);
     }
 
     public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, AgentInfoDTO agentInfo) {
@@ -113,7 +113,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.routing + "?sap-client=%SAP_CLIENT_ID%&$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
                 break;
             case WORK_CENTER:
-                agentUrl = "data/" + d365AgentServiceName.workCenter + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.workCenter + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case BOMUPPERSVERSIONV3:
                 agentUrl =  "data/" + d365AgentServiceName.BillOfMaterialsVersions + "?cross-company=true&$filter=IsApproved eq Microsoft.Dynamics.DataEntities.NoYes'Yes' and TTModifiedDateTime_BOMVersion gt %lastRanDate%Z";
