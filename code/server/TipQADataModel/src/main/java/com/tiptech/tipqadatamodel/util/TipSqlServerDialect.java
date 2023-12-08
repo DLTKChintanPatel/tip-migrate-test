@@ -32,7 +32,7 @@ public class TipSqlServerDialect extends SQLServerDialect {
                                              JdbcTypeRegistry jdbcTypeRegistry) {
 
 
-        CustomJdbcType customNVarcharJdbctype = new CustomJdbcType();
+        CustomNVarCharJdbcType customNVarcharJdbctype = new CustomNVarCharJdbcType();
 
         switch ( jdbcTypeCode ) {
 

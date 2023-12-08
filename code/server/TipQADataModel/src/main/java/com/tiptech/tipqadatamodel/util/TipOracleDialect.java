@@ -23,7 +23,7 @@ public class TipOracleDialect extends OracleDialect {
                                              JdbcTypeRegistry jdbcTypeRegistry) {
 
 
-        CustomJdbcType customNVarcharJdbctype = new CustomJdbcType();
+        CustomNVarCharJdbcType customNVarcharJdbctype = new CustomNVarCharJdbcType();
         CustomVarcharJdbcType customVarcharJdbcType = new CustomVarcharJdbcType();
 
         switch ( jdbcTypeCode ) {
