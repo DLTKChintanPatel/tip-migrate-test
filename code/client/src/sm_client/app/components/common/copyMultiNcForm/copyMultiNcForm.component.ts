@@ -1251,6 +1251,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 dataGrid.selectRowsByIndexes([this.cmnfListIdx]);
                 this.cmnfCurrentLines = this.newNcListLines.get(this.cmnfSelectedRow.ncsn);
                 this.newNc = lodash.cloneDeep(this.cmnfSelectedRow);
+                this.updateSiteCode();
                 this.newNcLines = [];
                 this.newLinesFromOld(this.newNc.ncsn);
                 this.redBorder = {};
@@ -1697,6 +1698,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     let ncsn = this.cmnfSelectedRow.ncsn;
                     this.cmnfListIdx = this.newNcList.indexOf(e.data);
                     this.newNc = lodash.cloneDeep(this.cmnfSelectedRow);
+                    this.updateSiteCode();
                     this.cmnfCurrentLines = this.newNcListLines.get(ncsn);
                     this.newNcLines = [];
                     this.newLinesFromOld(ncsn);
