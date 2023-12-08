@@ -546,6 +546,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnelBum.setLoginid(extractText(userInformation, "Alias", null));
         stgPersonnelBum.setPersonnelTitle(extractText(worker, "PersonalTitle", null));
         stgPersonnelBum.setPersonnelId(extractText(worker, "PersonnelNumber", null));
+        stgPersonnelBum.setHostLastImportDate(extractDate(worker, "TTCreatedDateTime_HcmWorker", null));
         return stgPersonnelBum;
     }
 
