@@ -3832,7 +3832,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         },
         {
             "id":                      "ncPartCriticality",
-            "elementType":             "dropdownOper",
+            "elementType":             "dropdown",
             "displayLabelID":          "PART_CRITICALITY",
             "isVisible":               true,
             "drawRedBorder":           false,
