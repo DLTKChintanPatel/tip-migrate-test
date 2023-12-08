@@ -336,8 +336,13 @@ public class SupplierMasterDAO extends BaseDAO{
                 if(join.contains("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
                     continue;
                 }
-                sql.append(join);
-                sql.append("\n");
+                if(join.contains("INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
+                    sql.append("LEFT JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE");
+                    sql.append("\n");
+                } else {
+                    sql.append(join);
+                    sql.append("\n");
+                }
             }
         }
 

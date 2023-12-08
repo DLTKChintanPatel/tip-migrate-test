@@ -133,6 +133,26 @@ public final class TipUtils {
         }
         return result;
     }
+
+    public static String clobToStringWithNewLine(Object obj) throws SQLException, IOException {
+        String result = null;
+
+        if (!isNull(obj)) {
+            StringBuilder sb = new StringBuilder();
+            try (BufferedReader br = new BufferedReader(((Clob)obj).getCharacterStream())) {
+                String line;
+                while (null != (line = br.readLine())) {
+                    if (sb.length() > 0) {
+                        sb.append("\n");
+                    }
+                    sb.append(line);
+                }
+                br.close();
+            }
+            result = sb.toString();
+        }
+        return result;
+    }
     
     public static boolean isApprovalGroup(String cand) {
         boolean result = false;
