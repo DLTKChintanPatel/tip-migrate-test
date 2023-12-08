@@ -277,7 +277,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.domain = this.parentScope.domain;
             let promises: Promise<void>[] = [];
             // this.typeCodeList = this.domain.typeCodeList;
-            if (this.typeCodeList.length == 0) {
+            if (!this.typeCodeList || this.typeCodeList.length == 0) {
                 let params: NcTypeRequestDTO = {};
                 params.businessUnit = this.userData.businessUnit;
                 params.modLinkFrom = "";
@@ -444,7 +444,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
-        this.addRedBorderForValidation();
+        this.addRedBorderForRequiredFields();
         //list
         // disposition
         if (this.typeCode.useDisToTypRel != this.useDisToTypRel ||
@@ -1062,82 +1062,35 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         }
     }
 
-    addRedBorderForValidation(): void {
-        let validationOnFields: string[] = [];
+    addRedBorderForRequiredFields(): void {
+        let requiredFields: string[] = [];
         this.redBorder = {};
-        if (this.typeCode.woValidate === 'V') {
-            validationOnFields.push('workOrder');
+        
+        if (this.typeCode.forceNcSummary === 'T') {
+            requiredFields.push('ncSummary');
         }
 
-        if (this.typeCode.pnValidate === 'V') {
-            validationOnFields.push('ncPn');
+        if (this.typeCode.forcePartRevision === 'T') {
+            requiredFields.push('ncPnRev');
         }
 
-        if (this.typeCode.contractValidate === 'V') {
-            validationOnFields.push('ncContract');
+        if (this.typeCode.forceDrawingNum === 'T') {
+            requiredFields.push('ncDrawNum');
         }
 
-        if (this.typeCode.projectValidate === 'V') {
-            validationOnFields.push('ncProject');
+        if (this.typeCode.forceDrawingRev === 'T') {
+            requiredFields.push('ncDrawRev');
         }
 
-        if (this.typeCode.customerNumberValidate === 'V') {
-            validationOnFields.push('customerNumber');
+        if (this.typeCode.forceDrawingRev === 'T') {
+            requiredFields.push('ncDrawRev');
         }
 
-        if (this.typeCode.rNmbrValidate === 'V') {
-            validationOnFields.push('ncRecNum');
+        if (this.typeCode.forceReferenceDoc === 'T') {
+            requiredFields.push('ncReferenceDoc');
         }
-
-        if (this.typeCode.poNumberValidate === 'V') {
-            validationOnFields.push('ncPo');
-        }
-
-        if (this.typeCode.locationValidate === 'V') {
-            validationOnFields.push('ncLocation');
-        }
-
-        if (this.typeCode.binLocationValidate === 'V') {
-            validationOnFields.push('binLocationCode');
-        }
-
-        if (this.typeCode.wcValidate === 'V') {
-            validationOnFields.push('workCenter');
-        }
-
-        if (this.typeCode.factryCdValidate === 'V') {
-            validationOnFields.push('ncFactoryCode');
-        }
-
-        if (this.typeCode.operValidate === 'V') {
-            validationOnFields.push('operationCode');
-        }
-
-        if (this.typeCode.mfgValidate === 'V') {
-            validationOnFields.push('manufacturer');
-        }
-
-        if (this.typeCode.snValidate === 'V') {
-            validationOnFields.push('ncSupplier');
-        }
-
-        if (this.typeCode.programValidate === 'V') {
-            validationOnFields.push('ncProgramcode');
-        }
-
-        if (this.typeCode.processValidate === 'V') {
-            validationOnFields.push('processCode');
-        }
-
-        if (this.typeCode.partCriticalityValidate === 'V') {
-            validationOnFields.push('ncPartCriticality');
-        }
-
-        if (this.typeCode.siteCodeValidate === 'V') {
-            validationOnFields.push('siteCode');
-        }
-
-        validationOnFields.forEach(key => {
+        
+        requiredFields.forEach(key => {
             this.redBorder[key] = true;
         });
 
