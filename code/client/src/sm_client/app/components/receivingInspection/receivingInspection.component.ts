@@ -567,27 +567,32 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     RIInitiationClickOK(e?:any) {
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
-                this.selectSI();
+                this.selectSI().then(() => {
+                    this.processAfterSelectingSI();
+                });
             } else {
                 this.doInitiation();
             }
         });
     }
 
-    selectSI() {
-        if (!this.riSelectSIModalHasClosed) {
-            if (this.domain.riSetup.activateSrcInsp == 'T') {
-                this.domain.riSelectSIModal.loadComponent().then(element => {
-                    element.openRiSelectSIModal();
-                })
+    selectSI(): Promise<void> {
+        return new Promise((resolve, reject) => {
+            this.selectSIDefer = resolve;
+            if (!this.riSelectSIModalHasClosed) {
+                if (this.domain.riSetup.activateSrcInsp == 'T') {
+                    this.domain.riSelectSIModal.loadComponent().then(element => {
+                        element.openRiSelectSIModal();
+                    })
+                } else {
+                    this.selectedSIRecord = null;
+                    this.autoFillWithSelectedSI = false;
+                    resolve();
+                }
             } else {
-                this.selectedSIRecord = null;
-                this.autoFillWithSelectedSI = false;
-                this.processAfterSelectingSI();
+                resolve();
             }
-        } else {
-            this.processAfterSelectingSI();
-        }
+        });
     }
 
 
@@ -1732,11 +1737,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             if (this.autoFillWithSelectedSI) {
                 this.validateSiAndReceiverCombination();
             } else {
-                this.processAfterSelectingSI();
+                this.selectSIDefer();
             }
         } else {
             this.autoFillWithSelectedSI = false;
-            this.processAfterSelectingSI();
+            this.selectSIDefer();
         }
     }
 
@@ -1750,16 +1755,16 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.validMatchingSiWithReceiver = false;
-                this.processAfterSelectingSI();
+                this.selectSIDefer();
             } else {
                 let serialOrTraceabilityFailureMessage = this.validatingMatchingSiRecord(data.transactList);
                 if (isNullOrEmpty(serialOrTraceabilityFailureMessage)) {
                     this.validMatchingSiWithReceiver = true;
-                    this.processAfterSelectingSI();
+                    this.selectSIDefer();
                 } else {
                     this.tipShardService.messageDialogBoxService.show(this.getVariMessage(serialOrTraceabilityFailureMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.validMatchingSiWithReceiver = false;
-                        this.processAfterSelectingSI();
+                        this.selectSIDefer();
                     });
                 }
             } 
@@ -1823,7 +1828,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = null;
         this.autoFillWithSelectedSI = false;
-        this.processAfterSelectingSI();
+        this.selectSIDefer();
     }
 
     processAfterSelectingSI() {
