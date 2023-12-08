@@ -578,7 +578,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     selectSI(): Promise<void> {
         return new Promise((resolve, reject) => {
-            this.selectSIDefer = resolve;
+            this.selectSIDeferResolve = resolve;
             if (!this.riSelectSIModalHasClosed) {
                 if (this.domain.riSetup.activateSrcInsp == 'T') {
                     this.domain.riSelectSIModal.loadComponent().then(element => {
@@ -1737,11 +1737,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             if (this.autoFillWithSelectedSI) {
                 this.validateSiAndReceiverCombination();
             } else {
-                this.selectSIDefer();
+                this.selectSIDeferResolve();
             }
         } else {
             this.autoFillWithSelectedSI = false;
-            this.selectSIDefer();
+            this.selectSIDeferResolve();
         }
     }
 
@@ -1755,16 +1755,16 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.validMatchingSiWithReceiver = false;
-                this.selectSIDefer();
+                this.selectSIDeferResolve();
             } else {
                 let serialOrTraceabilityFailureMessage = this.validatingMatchingSiRecord(data.transactList);
                 if (isNullOrEmpty(serialOrTraceabilityFailureMessage)) {
                     this.validMatchingSiWithReceiver = true;
-                    this.selectSIDefer();
+                    this.selectSIDeferResolve();
                 } else {
                     this.tipShardService.messageDialogBoxService.show(this.getVariMessage(serialOrTraceabilityFailureMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.validMatchingSiWithReceiver = false;
-                        this.selectSIDefer();
+                        this.selectSIDeferResolve();
                     });
                 }
             } 
@@ -1828,7 +1828,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = null;
         this.autoFillWithSelectedSI = false;
-        this.selectSIDefer();
+        this.selectSIDeferResolve();
     }
 
     processAfterSelectingSI() {
