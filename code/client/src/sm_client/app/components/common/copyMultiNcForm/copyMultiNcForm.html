@@ -154,6 +154,12 @@
                             <label >{{lang.PART_REVISION}}</label><span *ngIf="typeCode?.forcePartRevision == 'T'" class="required">*</span>
                             <input id="ncPnRev" maxlength = "20" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncPnRev" [ngClass]="{'required-field': redBorder['ncPnRev']}" (ngModelChange)="setChanged()" name="ncPnRev" autocomplete="off"/>
                         </div>
+                        <div class="col-md-2 col-sm-6" >
+                            <label >{{lang.PART_CRITICALITY}}</label>
+                            <select id="ncPartCriticality" class="form-control" [(ngModel)]="newNc.ncPartCriticality" [ngClass]="{'required-field': redBorder['ncPartCriticality']}" (ngModelChange)="setChanged()">
+                                <option *ngFor="let option of partCriticalityList" [ngValue]="option.id">{{option.name}}</option>
+                            </select>
+                        </div>
                         <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.contractValidate == 'D')">
                             <label >{{lang.CONTRACT}}</label>
                             <div class="row noMargin">
@@ -367,7 +373,7 @@
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncSupplier" type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="newNc.ncSupplier" [ngClass]="{'required-field': redBorder['ncSupplier']}" (ngModelChange)="setChanged()" name="ncSupplier" autocomplete="off"/>
+                                        <input id="ncSupplier" type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="newNc.ncSupplier" [ngClass]="{'required-field': redBorder['ncSupplier']}" (ngModelChange)="supplierValueChanged()" name="ncSupplier" autocomplete="off"/>
                                         <datalist id="supplierMRUList">
                                             <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData"></option>
                                         </datalist>
@@ -377,6 +383,12 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6" >
+                            <label >{{lang.SITE_CODE}}</label>
+                            <select id="siteCode" class="form-control" [(ngModel)]="newNc.siteCode" [ngClass]="{'required-field': redBorder['siteCode']}" (ngModelChange)="setChanged()">
+                                <option *ngFor="let option of siteCodeList" [ngValue]="option">{{option}}</option>
+                            </select>
                         </div>
                         <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.supplierPartValidate == 'D')">
                             <label >{{lang.SUPPLIER_PART_NUMBER}}</label>
