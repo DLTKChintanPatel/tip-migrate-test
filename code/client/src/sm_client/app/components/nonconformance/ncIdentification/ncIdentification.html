@@ -853,7 +853,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <p>The following Nonconformances have a matching Serial Number/Part Numnber combination with the current Nonconformance</p>
+                        <p>{{vari[0].NC_THAT_MATHCES_SERIAL_AND_PART_NUMBER_COMBINATION}}</p>
                     </div>
                 </div>
                 <div class="row">
@@ -869,7 +869,7 @@
                                     [gridHelper]="ncSerialListGridHelper"
                                     [lang]="vari[0]"
                                     [results]="ncSerialListGridData"
-                                    [templates] = "[
+                                    [templates] ="[
                                         {
                                             templateName: 'NcNumberViewTemplate',
                                             template: NcNumberViewTemplate
@@ -894,7 +894,7 @@
 <ng-template #NcNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i class="glyphicon glyphicon-info-sign" (click)="openNc(options)">
+        <i class="glyphicon glyphicon-info-sign" (click)="goToNCSelectedFromPartSerialCombModal(options)">
         </i>   
     </div>
 </ng-template>

@@ -2136,10 +2136,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.navigateToParentNc(this.domain.parentncsn);
             }
         }
-
-        if(this.domain.fromPartSerialModal) {
-
-        }
     }
 
     navigateToParentNc(ncsn: number): void {

@@ -2066,7 +2066,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.validateTraceBySerial().then(success => {
                     if (success) {
                         hideModal('#traceBySerial');
-                        //this.isShowAlertMessageForDuplicateSerialNumber();
                         if(!isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
                             this.showPartSerialCombModal = true;
                         }
@@ -2090,14 +2089,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.processNextFromSerialModel();
                 }
             }
-        }
-    }
-
-    isShowAlertMessageForDuplicateSerialNumber(): void {
-        if (this.showPartSerialCombModal) {
-            this.isDuplicateSerialExistInOtherNC();
-        } else {
-            this.processToDiscrepancy();
         }
     }
 
@@ -7909,7 +7900,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    openNc(row?: any) {
+    goToNCSelectedFromPartSerialCombModal(row?: any) {
        let data = row.data;
        if (data.ncsn) {
             this.domain.fromPartSerialModal = true;
