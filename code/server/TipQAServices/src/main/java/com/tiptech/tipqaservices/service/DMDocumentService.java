@@ -129,6 +129,8 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
@@ -380,8 +382,10 @@ public class DMDocumentService {
     private ProjectDAO projectDAO;
 
     @Autowired
-    private DMDocumentService dmDocumentService;
+    private AccessControlService accessControlService;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1298,7 +1302,7 @@ public class DMDocumentService {
                 saveOrUpdateDmDocumentToKeyword(req);
              
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
-                    saveDocument.getWhoResp(), " ", saveDocument.getDocRev(), null, userInfo.getLoginId(),
+                    saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(), null, userInfo.getLoginId(),
                     saveDocument.getBusinessUnit());
             
             //auto process from create(WE) to WA
@@ -1480,7 +1484,7 @@ public class DMDocumentService {
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(),
-                    saveDocument.getDmStatus(), saveDocument.getWhoResp(), " ", saveDocument.getDocRev(), null,
+                    saveDocument.getDmStatus(), saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(), null,
                     userInfo.getLoginId(), saveDocument.getBusinessUnit());
             
             //auto process from create(WE) to WA
@@ -2357,7 +2361,7 @@ public class DMDocumentService {
         
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), req.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), null, userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), null, userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
         
         //by Pass process children
@@ -2862,9 +2866,10 @@ public class DMDocumentService {
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-        if(!isNullorEmpty(req.getNewDmWhoResp())) {
-            dmDocument.setWhoResp(req.getNewDmWhoResp());
-        } 
+        dmDocument.setWhoResp(req.getNewDmWhoResp());
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(req.getNewDmWhoResp(), dmDocument.getBusinessUnit());
+        dmDocument.setDeptNumber(acIdsBum != null ? acIdsBum.getDeptNum(): null);
+
         dmDocument.setRevision(dmDocument.getRevision() + 1);
         DmType dmType = dmTypeDAO.getDmType(businessUnits, dmDocument.getDmTypeCode());
         if("T".equals(dmType.getReassignResetEscalation())){
@@ -2886,7 +2891,7 @@ public class DMDocumentService {
 
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
               
         getNcRecordForDm(returnDmObject);
@@ -3233,7 +3238,7 @@ public class DMDocumentService {
                 dmRecord.setDmStatus("VD");
                 dmDocumentDAO.saveOrUpdateDmDocument(dmRecord);
                 agingService.saveAgingInfo("DM", dmRecord.getDmsn(), previousStatus, dmRecord.getDmStatus(),
-                        dmRecord.getWhoResp(), "", dmRecord.getDocRev(), req.getCommentText(), userInfo.getLoginId(),
+                        dmRecord.getWhoResp(), dmRecord.getDeptNumber(), dmRecord.getDocRev(), req.getCommentText(), userInfo.getLoginId(),
                         dmRecord.getBusinessUnit(), req.getAttachmentGrp());
             }
 
@@ -3319,7 +3324,7 @@ public class DMDocumentService {
         
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
         
         //updateRelation children
@@ -3563,7 +3568,7 @@ public class DMDocumentService {
         dmDocument.setWhoModified(req.getLoginId());
         dmDocumentDAO.saveDmDocument(dmDocument);
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), null, userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), null, userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
 
         response.setDmDocument(dmDocument);
