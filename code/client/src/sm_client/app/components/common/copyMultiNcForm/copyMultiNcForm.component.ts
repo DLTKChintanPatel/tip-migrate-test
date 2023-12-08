@@ -14,7 +14,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { frmtDateToDate, dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
@@ -963,7 +963,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncStatus = row.ncStatus;
         this.newNc.ncWhoResp = row.ncWhoResp;
         this.newNc.ncDateCreat = row.ncDateCreat ? frmtDateToDate(row.ncDateCreat) : null;
-        this.newNc.dueDate = row.dueDate ? frmtDateToDate(row.dueDate) : null;
+        this.newNc.dueDate = row.dueDate ? dateToFrmtDateYyyyMmDd(row.dueDate) : null;
         this.newNc.workOrder = row.workOrder;
         this.newNc.ncPn = row.ncPn;
         this.newNc.ncPnRev = row.ncPnRev;
@@ -980,6 +980,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncLocation = row.ncLocation;
         this.newNc.binLocationCode = row.binLocationCode;
         this.newNc.workCenter = row.workCenter;
+        this.newNc.workCenterDesc = row.workCenterDesc;
         this.newNc.ncFactoryCode = row.ncFactoryCode;
         this.newNc.ncLotQty = row.ncLotQty;
         this.newNc.ncQtyInsp = row.ncQtyInsp;
@@ -992,7 +993,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncDrawRev = row.ncDrawRev;
         this.newNc.ncProgramcode = row.ncProgramcode;
         this.newNc.processCode = row.processCode;
-        this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
+        this.newNc.ncReferenceDoc = row.ncReferenceDoc;
         this.newNc.releaseNum = row.releaseNum;
         this.newNc.siteCode = row.siteCode;
         this.newNc.ncPartCriticality = row.ncPartCriticality;
