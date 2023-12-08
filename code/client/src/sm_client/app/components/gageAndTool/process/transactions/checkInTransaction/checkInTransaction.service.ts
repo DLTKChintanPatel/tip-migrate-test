@@ -170,14 +170,4 @@ export class CheckInTransactionService {
         return this.angularDataService.listStockRoomLocation( request )
             .pipe(map(result => result));
     }
-
-    getAssetToStockRoomLocationRelList( request: GtAssetToStockRoomDTO ): Observable<GtAssetToStockRoomSaveUpdateDeleteRequestDTO> {
-        return this.angularDataService.getAssetToStockRoomLocationRelList( request )
-            .pipe(map(result => result.body));
-    }
-
-    findAssetNumberList( request: FindFormAssetNumberRequestDTO ): Observable<FindFormAssetNumberResponseDTO> {
-        return this.angularDataService.findAssetNumberList( request )
-            .pipe(map(result => result));
-    }
 }
