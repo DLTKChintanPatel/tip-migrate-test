@@ -2253,7 +2253,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
     }
 
-    validateLoginId(loginId: string): Promise<boolean> {
+    validateLoginId(loginId: string, elementId: string): Promise<boolean> {
+        if (!this.lookUpUIElementById.get(elementId).isRequired) {
+            return Promise.resolve(true);
+        }
         if (loginId) {
             let params: NcBaseDTO = {
                 "loginId": loginId,
@@ -2266,7 +2269,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
     }
 
-    validateAssignTo(loginId: string): Promise<boolean> {
+    validateAssignTo(loginId: string, elementId: string): Promise<boolean> {
+        if (!this.lookUpUIElementById.get(elementId).isRequired) {
+            return Promise.resolve(true);
+        }
         if (loginId) {
             let params: NcBaseDTO = {
                 "loginId": loginId,
@@ -2316,8 +2322,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             } else {
                 this.lookUpUIElementById.get("documentRevision").drawRedBorder = false;
             }
-            this.validateLoginId(this.domain.dmData.dmRecord.docAuthor).then(success => {
-                if (!success && this.lookUpUIElementById.get("docAuthor").isRequired) {
+            this.validateLoginId(this.domain.dmData.dmRecord.docAuthor, "docAuthor").then(success => {
+                if (!success) {
                     str = this.vari[0].ENTER_VALID_VARIABLE;
                     errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("docAuthor").displayLabelID]) + '\n';
                     this.lookUpUIElementById.get("docAuthor").drawRedBorder = true;
@@ -2325,8 +2331,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 } else {
                     this.lookUpUIElementById.get("docAuthor").drawRedBorder = false;
                 }
-                this.validateAssignTo(this.domain.dmData.dmRecord.owner).then(success => {
-                    if (!success && this.lookUpUIElementById.get("owner").isRequired) {
+                this.validateAssignTo(this.domain.dmData.dmRecord.owner, "owner").then(success => {
+                    if (!success) {
                         str = this.vari[0].ENTER_VALID_VARIABLE;
                         errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("owner").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("owner").drawRedBorder = true;

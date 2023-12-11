@@ -14,7 +14,7 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/f
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
@@ -835,32 +835,15 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                     this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                         $log.info("saveOrUpdateDmDocument response: ", data);
-                        let validateOwnerAuthor: string[] = [];
-                        let params: LoadLayoutRequestDTO = {
+                        let layOutParams: LoadLayoutRequestDTO = {
                             "loginId":      this.userData.loginId,
                             "screenName":   "dmParentDocument",
                             "typeCode":     this.createDm.dmTypeCode,
                             "typeRev":      1,
                             "businessUnit": this.userData.businessUnit
                         };
-                        super.loadUILayout(params).then(result => {
-                            if (result && lodash.isString(result.layoutObject)) {
-                                let uiLayoutObj = JSON.parse(result.layoutObject);
-                                if (uiLayoutObj && uiLayoutObj.adminDrawerView) {
-                                    let isAuthoreInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'docAuthor');
-                                    let isOwnerInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'owner');
-                                    if (isAuthoreInAdminDrawer === undefined) {
-                                        validateOwnerAuthor.push("Author");
-                                    }
-                                    if (isOwnerInAdminDrawer === undefined) {
-                                        validateOwnerAuthor.push("Owner");
-                                    }
-                                }
-                            }else{
-                                validateOwnerAuthor.push("Author");
-                                validateOwnerAuthor.push("Owner");
-                            }
-
+                        super.loadUILayout(layOutParams).then(result => {
+                            let validateOwnerAuthor = this.validateOwnerAuthorBasedOnValueAndAdminDrawer(result, params);
                             if (data.message && data.message != "AUTO_PROCESS") {
                                 if (data.validationFailed){
                                     this.handleValidationErrors(data.message, data.validationFailed, validateOwnerAuthor);
@@ -905,6 +888,31 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
             }
         }
+    }
+
+    validateOwnerAuthorBasedOnValueAndAdminDrawer(result: any, dmRequest: DmDocumentManagementRequestDTO): string[] {
+        let validateOwnerAuthor: string[] = [];
+        if (result && lodash.isString(result.layoutObject)) {
+            let uiLayoutObj = JSON.parse(result.layoutObject);
+            if (uiLayoutObj && uiLayoutObj.adminDrawerView) {
+                let isAuthoreInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'docAuthor');
+                let isOwnerInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'owner');
+                if (isAuthoreInAdminDrawer === undefined && isNullOrEmpty(dmRequest.docAuthor)) {
+                    validateOwnerAuthor.push("Author");
+                }
+                if (isOwnerInAdminDrawer === undefined && isNullOrEmpty(dmRequest.owner)) {
+                    validateOwnerAuthor.push("Owner");
+                }
+            }
+        }else{
+            if (isNullOrEmpty(dmRequest.docAuthor)) {
+                validateOwnerAuthor.push("Author");
+            }
+            if (isNullOrEmpty(dmRequest.owner)) {
+                validateOwnerAuthor.push("Owner");
+            }
+        }
+        return validateOwnerAuthor;
     }
 
     getDmAttachGridConfig(): TipGridConfig<AttachmentUploadDTO> {
