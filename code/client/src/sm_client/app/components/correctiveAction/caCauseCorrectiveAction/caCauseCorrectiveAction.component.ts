@@ -675,7 +675,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.setElementState("firstPassApprovalDate", this.caPwadmin?.allowFirstPassYield == "F" ? "T" : "F", this.caType?.activateFirstPass == "F" ? "D" : "O", "F");
 			this.setElementState("actionDueDate", this.domain.getCaPwadmin()?.allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType?.caTypeExt?.forceActionDueDate);
 			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
-            if (this.caType.containment === 'T') {
+            if (this.caType.containment === 'T' && this.caType.caTypeExt.tabOptForContainmentAction == 'C') {
 				this.setElementState("containmentText", "F", "O", this.caType.mustEnterContainmentText);
 			}
 		}
@@ -1754,7 +1754,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caData.calineCaCo[i].caLetter);
             }
             // TWJ-8387 only warn when containment text is filled out
-            if ( this.caData.calineCaCo[i].containImplemented === 'F' && this.caType.containment === 'T' && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caData.calineCaCo[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+            if ( this.caData.calineCaCo[i].containImplemented === 'F' && this.caType.containment === 'T' && this.caType.caTypeExt.tabOptForContainmentAction == 'C'
+                 && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caData.calineCaCo[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caData.calineCaCo[i].caLetter);
             }
             this.validData = true;

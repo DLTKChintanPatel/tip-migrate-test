@@ -74,6 +74,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     documentReversalCommentModel: string;
     documentEditClosedCommentModel: string;
     documentReversalWarning: string;
+    inspectionRequiredModalWarning: string;
     deltekUnitOfMeasure:boolean = false;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
@@ -734,13 +735,25 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                         }
                     } else {
-                        this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+                        this.redirectAfterInitiation();
                     }
                     
                     // }
                 });
             }
         });
+    }
+
+    redirectAfterInitiation() {
+        if(!this.domain.requireRiInspection || this.domain.requireRiInspection !== 'T') {
+            if(this.isTraceControlled()) {
+                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.traceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+            } else {
+                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.nontraceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+            }
+        } else {
+            this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+        }
     }
 
     populateRiCriteriaFromSI() {
@@ -1734,6 +1747,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openInspectionNotRequiredWarningModal() {
+        this.inspectionRequiredModalWarning = this.getVariMessage('INITIATE_RI_WITHOUT_REQUIRING_INSPECTION').replace('%1%', this.domain.currentSelectedRI.receiverNum);
         showModal("#initiateWithoutInspRequired");
     }
 

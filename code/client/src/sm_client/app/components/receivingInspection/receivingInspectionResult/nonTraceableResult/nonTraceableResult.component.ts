@@ -241,6 +241,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 this.loadNonTraceableResultGridData();
                 this.loadData();
             });
+        } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+            this.loadNonTraceableResultGridData();
+            this.loadData();
         } else {
             this.loadNonTraceableResultGridData();
         }
