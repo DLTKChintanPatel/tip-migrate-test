@@ -6505,13 +6505,15 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("NONCONFORM.NC_PN, \n");
         sql.append("NONCONFORM.NC_STATUS, \n");
         sql.append("NC_SERIAL_MASTER.SN, \n");
-        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT, \n");
+        sql.append("NONCONFORM.NCSN \n");
         sql.append("FROM NONCONFORM \n");
         sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
         sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
 
         sql.append("WHERE NONCONFORM.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        sql.append("AND (NONCONFORM.NC_STATUS <> 'VD') \n");
         sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
 
 
@@ -6529,7 +6531,7 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setNcStatus((String) item[2]);
             dto.setSn((String) item[3]);
             dto.setNcDateCreat((Date) item[4]);
-
+            dto.setNcsn(Long.parseLong(item[5].toString()));
             response.add(dto);
         }
         return response;
