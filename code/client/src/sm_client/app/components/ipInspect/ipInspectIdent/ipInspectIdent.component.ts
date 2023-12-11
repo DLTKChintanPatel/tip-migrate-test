@@ -1927,10 +1927,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openLocationCodeFindForm() {
-        let findFormParams: any = {};
-        findFormParams.moduleType = "IP";
-        this.locationFindForm.loadComponent()
-            .then(element => {
+        this.locationFindForm.loadComponent().then(element => {
+                let findFormParams = {
+                    "moduleType": "IP"
+                }
                 element.showFindForm(findFormParams, false);
             });
     }

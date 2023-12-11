@@ -1257,7 +1257,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.setElementState("caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab);
 			this.setElementState("processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab);
 			this.setElementState("defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F", this.caType.editDefLocOnDiscrepTab);
-			if (caType.containment === 'T') {
+			if (caType.containment === 'T' && caType.caTypeExt.tabOptForContainmentAction == 'D') {
 				this.setElementState("containmentText", "F", "O", caType.mustEnterContainmentText);
 			}
 			if (caType.useRiskAssessment === 'T') {
@@ -1501,7 +1501,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
 			// TWJ-8387 only warn when containment text is filled out
-			if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+			if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' && caType.caTypeExt.tabOptForContainmentAction == 'D'
+				&& !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
 				this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
 			}
             if ( this.lookUpUIElementById.get("riskAssessmentLevel").isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
@@ -2139,7 +2140,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	getNextDateInRange() {
-		if (this.caData.caTypes.containment === 'T') {
+		if (this.caData.caTypes.containment === 'T' && this.caData.caTypes.caTypeExt.tabOptForContainmentAction == 'D') {
 			if (this.caData.caTypes.defaultContainDays) {
 				let params = {
 					"businessUnit": this.userData.businessUnit,
