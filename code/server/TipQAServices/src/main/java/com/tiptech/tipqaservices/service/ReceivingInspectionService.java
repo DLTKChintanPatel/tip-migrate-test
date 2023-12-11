@@ -2803,7 +2803,11 @@ public class ReceivingInspectionService {
                     riRecord.setReinspect(req.getReinspect());
                 }
             }
-            riRecord.setInspStatus("S"); //Started
+
+            if(req.isInitialize() && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) != 0) {
+                riRecord.setInspStatus("S");
+            }
+
             riRecord.setDateInsp(now);
             riRecord.setStartedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             riRecord.setInspBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
@@ -4225,9 +4229,6 @@ public class ReceivingInspectionService {
         if("R".equals(riRecord.getInspOrigin())) {
             if(isNull(riRecord.getDateRec())) {
                 response.setMessage("PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING");
-                return response;
-            } else if(isNull(riRecord.getDueDate())) {
-                response.setMessage("PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING");
                 return response;
             }
         }
