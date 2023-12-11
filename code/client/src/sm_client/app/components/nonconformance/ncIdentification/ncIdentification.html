@@ -848,9 +848,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_CONFIGURATION}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_COMBINATION}}</h5>
             </div>
             <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <p>{{vari[0].NC_THAT_MATHCES_SERIAL_AND_PART_NUMBER_COMBINATION}}</p>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
@@ -864,20 +869,35 @@
                                     [gridHelper]="ncSerialListGridHelper"
                                     [lang]="vari[0]"
                                     [results]="ncSerialListGridData"
+                                    [templates] ="[
+                                        {
+                                            templateName: 'NcNumberViewTemplate',
+                                            template: NcNumberViewTemplate
+                                        },
+                                    
+                                    ]"
                                 ></tip-grid>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button id='ncIdentificationButton54' type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                        (click)="processNextFromSerialModel()">{{vari[0].OK}}</button>
+                        (click)="processToDiscrepancy()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
+<ng-template #NcNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="glyphicon glyphicon-info-sign" (click)="goToNCSelectedFromPartSerialCombModal(options)">
+        </i>   
+    </div>
+</ng-template>
 
 <tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
 <tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
