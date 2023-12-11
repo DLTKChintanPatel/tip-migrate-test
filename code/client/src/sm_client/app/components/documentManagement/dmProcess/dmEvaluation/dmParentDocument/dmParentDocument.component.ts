@@ -1971,6 +1971,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
     updateDMType(): void {
         if (this.dmTypeDomain && !this.dmTypeDomain.screenIsViewOnly) {
+            uiLayoutUtils.setValidationTypeOffForAdminDrawerElements(this.adminDrawerView, this.lookUpUIElementById);
             this.updateCustomElementValidations();
             if (this.lookUpUIElementById.get("contract")) {
                 this.dmTypeDomain.dmType.contractValidate = this.lookUpUIElementById.get("contract").validationType;
@@ -1998,7 +1999,19 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.dmTypeDomain.deleteDisable = true;
             this.dmTypeDomain.saveDataDisable = false;
             this.dmTypeDomain.edited = true;
+
+
+            this.setIsRequireForOwnerAndAuthorBasedOnDrawerView();
+            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, 
+                [this.criticalView, this.projectView, this.classificationView, this.linkView, this.confManagementView, this.nonconfomView]);
         }
+    }
+
+    setIsRequireForOwnerAndAuthorBasedOnDrawerView() {
+        let isAuthoreInAdminDrawer = this.adminDrawerView.find(element => element.id == 'docAuthor');
+        let isOwnerInAdminDrawer = this.adminDrawerView.find(element => element.id == 'owner');
+        this.lookUpUIElementById.get('docAuthor').isRequired = isAuthoreInAdminDrawer === undefined;
+        this.lookUpUIElementById.get('owner').isRequired = isOwnerInAdminDrawer === undefined;
     }
 
     //
@@ -2225,10 +2238,17 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 }
             }
         }
-        if (this.lookUpUIElementById.get("docAuthor")) {
+        this.updateIsRequiredForOwnerAndAuthor();
+    }
+
+    updateIsRequiredForOwnerAndAuthor() {
+        let isAuthoreInAdminDrawer = this.adminDrawerView.find(element => element.id == 'docAuthor');
+        let isOwnerInAdminDrawer = this.adminDrawerView.find(element => element.id == 'owner');
+
+        if (this.lookUpUIElementById.get("docAuthor") && isAuthoreInAdminDrawer === undefined) {
             this.lookUpUIElementById.get("docAuthor").isRequired = true;
         }
-        if (this.lookUpUIElementById.get("owner")) {
+        if (this.lookUpUIElementById.get("owner") && isOwnerInAdminDrawer === undefined) {
             this.lookUpUIElementById.get("owner").isRequired = true;
         }
     }
@@ -2297,7 +2317,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 this.lookUpUIElementById.get("documentRevision").drawRedBorder = false;
             }
             this.validateLoginId(this.domain.dmData.dmRecord.docAuthor).then(success => {
-                if (!success) {
+                if (!success && this.lookUpUIElementById.get("docAuthor").isRequired) {
                     str = this.vari[0].ENTER_VALID_VARIABLE;
                     errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("docAuthor").displayLabelID]) + '\n';
                     this.lookUpUIElementById.get("docAuthor").drawRedBorder = true;
@@ -2306,7 +2326,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     this.lookUpUIElementById.get("docAuthor").drawRedBorder = false;
                 }
                 this.validateAssignTo(this.domain.dmData.dmRecord.owner).then(success => {
-                    if (!success) {
+                    if (!success && this.lookUpUIElementById.get("owner").isRequired) {
                         str = this.vari[0].ENTER_VALID_VARIABLE;
                         errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("owner").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("owner").drawRedBorder = true;
