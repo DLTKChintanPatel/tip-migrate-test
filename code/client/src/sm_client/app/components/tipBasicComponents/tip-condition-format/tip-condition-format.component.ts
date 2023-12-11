@@ -532,8 +532,12 @@ export class TipConditionFormatComponent implements AfterViewInit {
      * @param {Map<String, *>} getterMap a map that will contain the getter for each different type of condition/criteria available for that condition format setup
      * @param {string} conditionalFormatMapKey the string key to the information, specially the operation for each different type of condition/criteria available for that condition format setup. General value can be {operation: 'type'}
      */
-    formatGridRows<T>(e: RowPreparedEvent<T>, getterMap: Map<string, Function>, conditionalFormatMapKey: string): void {
+    formatGridRows<T>(e: RowPreparedEvent<T>, getterMap: Map<string, Function>, conditionalFormatMapKey: string)  {
         let formattingConditions = this.conditionFormatListComponent.getFormattingConditions();
+        let styleApplied = {
+          background: "",
+          textColor: ""
+        };
         let conditionalFormatMap = CONDITIONAL_FORMAT_COLUMN_MAP.get(conditionalFormatMapKey);
         if ( e && e.rowType == 'data' && getterMap && conditionalFormatMap && formattingConditions) {
             formattingConditions
@@ -543,12 +547,15 @@ export class TipConditionFormatComponent implements AfterViewInit {
                     if (cf.fillColor) {
                         e.rowElement.style.background = cf.fillColor;
                         e.rowElement.classList.remove("dx-row-alt");
+                        styleApplied.background = cf.fillColor;
                     }
                     if (cf.textColor) {
                         e.rowElement.style.color = cf.textColor;
+                        styleApplied.textColor = cf.textColor;
                     }
                 });
         }
+        return styleApplied;
     }
     
     conditionUpdated($event: ConditionFormatEvent) {

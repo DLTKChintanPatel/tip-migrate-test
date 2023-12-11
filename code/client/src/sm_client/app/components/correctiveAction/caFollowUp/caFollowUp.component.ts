@@ -956,10 +956,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.caClosure = data.calineCls;
+                this.domain.setSelectedListRow( this.caData.caResults );
+                this.domain.setHeaderInfo( this.caData.caResults );
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                this.domain.setSelectedListRow(this.caData.caResults);
-                this.domain.setHeaderInfo( this.caData.caResults);
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsClosure336) || this.userData.menuAccessMap.CAtsClosure336 == 'N') {
                     this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                 } else {

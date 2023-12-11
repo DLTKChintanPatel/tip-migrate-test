@@ -313,6 +313,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             "apqStatus": 'NEW',
             "whoModified": '',
             "apqWhoResp": this.userData.loginId,
+            "apqDeptResp": this.userData.deptResp,
             "apqSupplier": this.userData.restrictSupplier,
             "siteCode": this.userData.restrictSupplierSite,
             "businessUnit": this.userData.businessUnit,
