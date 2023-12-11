@@ -2807,7 +2807,11 @@ public class ReceivingInspectionService {
                     riRecord.setReinspect(req.getReinspect());
                 }
             }
-            riRecord.setInspStatus("S"); //Started
+
+            if(req.isInitialize() && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) != 0) {
+                riRecord.setInspStatus("S");
+            }
+
             riRecord.setDateInsp(now);
             riRecord.setStartedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             riRecord.setInspBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
