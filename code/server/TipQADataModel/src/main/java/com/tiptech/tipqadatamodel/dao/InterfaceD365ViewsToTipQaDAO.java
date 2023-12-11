@@ -427,8 +427,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgWorkCenter.setWcDesc(workCenterObject.get("Name").asText());
         stgWorkCenter.setHostOrganization(workCenterObject.get("LegalEntity").asText());
         stgWorkCenter.setHostLastModifiedDate(getDateObjectFromHostRecord(workCenterObject.get("ModifiDateTime")));
-//        stgWorkCenter.setHostLastImportDate(getDateObjectFromHostRecord(workCenterObject.get("CreatDateTime"))); // we are setting the current date in this field later
-
         return stgWorkCenter;
     }
 
