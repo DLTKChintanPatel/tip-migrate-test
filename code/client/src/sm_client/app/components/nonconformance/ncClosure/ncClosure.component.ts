@@ -449,6 +449,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             {
                 "id":             "ndate",
                 "elementType":    "datetime",
+                "showSeconds":    true,                
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
