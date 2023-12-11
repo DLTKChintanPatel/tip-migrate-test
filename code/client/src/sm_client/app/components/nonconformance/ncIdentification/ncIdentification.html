@@ -150,8 +150,9 @@
                     <div class="row" style="margin-top:10px; margin-left:0px">
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vari[0].DATE_CHECKED_OUT}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
-                            <input class="form-control" id="checkoutDate" type="text" [disabled]="true" [(ngModel)]="currentPhysAccountability.dateCheckedOut" name="checkoutDate"
-                                autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CHECKED_OUT, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:1')" >
+                            <input class="form-control" id="checkoutDate" type="text" [disabled]="true" name="checkoutDate" autocomplete="off"
+                            [ngModel]="currentPhysAccountability.dateCheckedOut | date:'MM/dd/yyyy, hh:mm:ss a'"
+                            (focus)="helpModalListener(vari[0].DATE_CHECKED_OUT, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:1')" >
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vari[0].CHECKED_OUT_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
@@ -166,7 +167,7 @@
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vari[0].DATE_CHECKED_IN}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="text" [disabled]="true"
-                                [(ngModel)]="currentPhysAccountability.dateCheckedIn" name="checkinDate" autocomplete="off"
+                                [ngModel]="currentPhysAccountability.dateCheckedIn | date:'MM/dd/yyyy, hh:mm:ss a'" name="checkinDate" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].DATE_CHECKED_IN, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:3')" >
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vari[0].CHECKED_IN_BY}}</label>
@@ -181,7 +182,8 @@
                     <div class="row" style="margin-top:10px; margin-left:0px">
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vari[0].DATE_RELEASED}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
-                            <input class="form-control" id="releasedDate" type="text" [disabled]="true" [(ngModel)]="currentPhysAccountability.dateReleased" name="releasedDate"
+                            <input class="form-control" id="releasedDate" type="text" [disabled]="true" name="releasedDate"
+                            [ngModel]="currentPhysAccountability.dateReleased | date:'MM/dd/yyyy, hh:mm:ss a'"
                             autocomplete="off" (focus)="helpModalListener(vari[0].DATE_RELEASED, 'Physical_Accountability_GB', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:5')">
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vari[0].RELEASED_BY}}</label>
