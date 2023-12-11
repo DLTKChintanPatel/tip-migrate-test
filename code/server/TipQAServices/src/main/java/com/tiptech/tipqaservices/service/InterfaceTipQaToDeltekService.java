@@ -60,6 +60,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.net.ConnectException;
 
 import static java.util.Objects.isNull;
 
@@ -141,6 +142,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+vendorApprovalList.size()+" records.", logs);
 
+            boolean isSuccess = true;
+
             for(GHostVendorStatus vendorApproval: vendorApprovalList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -149,7 +152,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing vendor approval record: (VNumber= " + vendorApproval.getVNumber() +
                                 ", VStatus= " + vendorApproval.getVStatus() + ")", logs);
-                processSingleVendorApprovalRecord(vendorApproval, interfaceAgentLogDTO);
+                isSuccess = processSingleVendorApprovalRecord(vendorApproval, interfaceAgentLogDTO);
+
+                if(!isSuccess) {
+                    break;
+                }
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceTipQaToDeltekService.processAgentVendorApproval", interfaceAgentLogDTO);
@@ -182,6 +189,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + tipQaASLRecords.size() + " records.", logs);
 
+            boolean isSuccess = true;
+
             for (TipQaAslOut tipQaAslOut : tipQaASLRecords) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -191,7 +200,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         "Processing TipQA ASL record: (TransId= " + tipQaAslOut.getTransId() +
                                 ", PartNumber= " + tipQaAslOut.getPartNumber() + ", supplierNumber= " + tipQaAslOut.getSupplierNumber() +
                                 ", TransType= " + tipQaAslOut.getTransType() + ")", logs);
-                processSingleTipQaAslRecord(tipQaAslOut, interfaceAgentLogDTO);
+                isSuccess = processSingleTipQaAslRecord(tipQaAslOut, interfaceAgentLogDTO);
+                if(!isSuccess) {
+                    break;
+                }
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceTipQaToDeltekService.processAgentASL", interfaceAgentLogDTO);
@@ -246,7 +258,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
-    private void processSingleVendorApprovalRecord(GHostVendorStatus vendorApproval, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private boolean processSingleVendorApprovalRecord(GHostVendorStatus vendorApproval, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
@@ -273,25 +285,32 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             deltekRequestComplete = true;
         } catch (Exception ex) {
-            String errorMessage = "";
-            if(deltekRequestComplete == false) {
-                errorMessage = "InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception(while making soap request): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs, AgentUtil.getStackTraceMessage(ex));
+            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        logs);
+                return false;
             } else {
-                errorMessage = "InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception(while saving data in TIPQA): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage , logs, AgentUtil.getStackTraceMessage(ex));
+                String errorMessage = "";
+                if (deltekRequestComplete == false) {
+                    errorMessage = "InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception(while making soap request): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs, AgentUtil.getStackTraceMessage(ex));
+                } else {
+                    errorMessage = "InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception(while saving data in TIPQA): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs, AgentUtil.getStackTraceMessage(ex));
+                }
+                logger.error("InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception "
+                        + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+                vendorApproval.setTranstat("E");
+                vendorApproval.setErrorMsg(errorMessage);
+                interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             }
-            logger.error("InterfaceTipQaToDeltekService.processSingleVendorApprovalRecord Exception "
-                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
-            vendorApproval.setTranstat("E");
-            vendorApproval.setErrorMsg(errorMessage);
-            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
         }
         supplierStatusCodesDAO.updateGHostVendorStatus(vendorApproval);
-
+        return true;
     }
 
-    private void processSingleTipQaAslRecord(TipQaAslOut tipQaAslOut, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private boolean processSingleTipQaAslRecord(TipQaAslOut tipQaAslOut, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -318,21 +337,30 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
             }
         } catch (Exception e) {
-            String errorMsg = "InterfaceTipQaToDeltekService.processAgentASL Exception: " + e.getMessage();
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg, logs, AgentUtil.getStackTraceMessage(e));
-            logger.error("InterfaceTipQaToDeltekService.processAgentASL Exception ", e);
-            tipQaAslOut.setTranstat("E");
-            tipQaAslOut.setErrorMsg(errorMsg);
-            interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+            if (e instanceof ConnectException || (e.getCause() != null && e.getCause() instanceof ConnectException)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        logs);
+                return false;
+            } else {
+                String errorMsg = "InterfaceTipQaToDeltekService.processAgentASL Exception: " + e.getMessage();
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg, logs, AgentUtil.getStackTraceMessage(e));
+                logger.error("InterfaceTipQaToDeltekService.processAgentASL Exception ", e);
+                tipQaAslOut.setTranstat("E");
+                tipQaAslOut.setErrorMsg(errorMsg);
+                interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+            }
         } finally {
             agentLog.pushAgentLog(logs, true);
         }
         GHostVendorPartStatus gHostVendorPartStatus = new GHostVendorPartStatus();
         PropertyHelper.copyProperties(tipQaAslOut, gHostVendorPartStatus);
         srPartNumberStatusDAO.updateGHostVendorPartStatus(gHostVendorPartStatus);
+
+        return true;
     }
 
-    private void processSingleManufacturingRecord(GHostTrans manufacturingRecord, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private boolean processSingleManufacturingRecord(GHostTrans manufacturingRecord, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean deltekRequestComplete = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
@@ -360,27 +388,34 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             deltekRequestComplete = true;
         } catch (Exception ex) {
-            String errorMsg = "";
-            if (!deltekRequestComplete) {
-                errorMsg = "InterfaceTipQaToDeltekService.processSingleManufacturingRecord Exception(while making soap request): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        errorMsg, logs,
-                        AgentUtil.getStackTraceMessage(ex));
+            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        logs);
+                return false;
             } else {
-                errorMsg = "InterfaceTipQaToDeltekService.processSingleManufacturingRecord Exception(while saving data in TIPQA): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        errorMsg, logs,
-                        AgentUtil.getStackTraceMessage(ex));
-            }
-            manufacturingRecord.setTranstat("E");
-            manufacturingRecord.setErrorMsg(errorMsg);
-            logger.error("InterfaceTipQaToDeltekService.processSingleManufacturingRecord Exception "
-                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+                String errorMsg = "";
+                if (!deltekRequestComplete) {
+                    errorMsg = "InterfaceTipQaToDeltekService.processSingleManufacturingRecord Exception(while making soap request): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            errorMsg, logs,
+                            AgentUtil.getStackTraceMessage(ex));
+                } else {
+                    errorMsg = "InterfaceTipQaToDeltekService.processSingleManufacturingRecord Exception(while saving data in TIPQA): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            errorMsg, logs,
+                            AgentUtil.getStackTraceMessage(ex));
+                }
+                manufacturingRecord.setTranstat("E");
+                manufacturingRecord.setErrorMsg(errorMsg);
+                logger.error("InterfaceTipQaToDeltekService.processSingleManufacturingRecord Exception "
+                        + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
 
-            interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+            }
         }
         gHostTransDAO.updateGHostTrans(manufacturingRecord);
-
+        return true;
     }
 
     @Override
@@ -402,6 +437,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             List<GHostTrans> manufacturingRecordsList = gHostTransDAO.getGHostTransListForManufacturingOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID, Arrays.asList(new String[]{"SFE"}));
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + manufacturingRecordsList.size() + " records.", logs);
 
+            boolean isSuccess = true;
+
             for (GHostTrans manufacturingRecord : manufacturingRecordsList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -409,7 +446,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing Manufacturing Record: (Operation Code = " + manufacturingRecord.getOperationCode()
                                 + ", Operation Status= " + manufacturingRecord.getOperationStatus() + ")", logs);
-                processSingleManufacturingRecord(manufacturingRecord, interfaceAgentLogDTO);
+                isSuccess = processSingleManufacturingRecord(manufacturingRecord, interfaceAgentLogDTO);
+
+                if(!isSuccess) {
+                    break;
+                }
             }
 
 
@@ -418,6 +459,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             List<GHostTrans> operationInspectionList = gHostTransDAO.getGHostTransListForOperationOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Found " + operationInspectionList.size() + " records.", logs);
+
+            isSuccess = true;
             for(GHostTrans operationInspection : operationInspectionList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -426,7 +469,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         "Processing Operation record: (QA Order Number = " + operationInspection.getQaOrderNumber() +
                                 ", Operation Code = " + operationInspection.getOperationCode() + ")", logs);
 
-                processSingleOperationRecord(operationInspection, interfaceAgentLogDTO);
+                isSuccess = processSingleOperationRecord(operationInspection, interfaceAgentLogDTO);
+
+                if(!isSuccess) {
+                    break;
+                }
             }
 
         } catch (Exception e) {
@@ -437,7 +484,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return true;
     }
 
-    private void processSingleOperationRecord(GHostTrans operationInsp, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private boolean processSingleOperationRecord(GHostTrans operationInsp, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean deltekRequestComplete = false;
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -467,23 +514,30 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             deltekRequestComplete = true;
         } catch (Exception ex) {
-            String errorMsg = "";
-            if (!deltekRequestComplete) {
-                errorMsg = "InterfaceTipQaToDeltekService.processSingleOperationRecord Exception(while making soap request): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg, logs, AgentUtil.getStackTraceMessage(ex));
+            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        logs);
+                return false;
             } else {
-                errorMsg = "InterfaceTipQaToDeltekService.processSingleOperationRecord Exception(while saving data in TIPQA): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg, logs, AgentUtil.getStackTraceMessage(ex));
-            }
-            operationInsp.setTranstat("E");
-            operationInsp.setErrorMsg(errorMsg);
-            logger.error("InterfaceTipQaToDeltekService.processSingleOperationRecord Exception "
-                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+                String errorMsg = "";
+                if (!deltekRequestComplete) {
+                    errorMsg = "InterfaceTipQaToDeltekService.processSingleOperationRecord Exception(while making soap request): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg, logs, AgentUtil.getStackTraceMessage(ex));
+                } else {
+                    errorMsg = "InterfaceTipQaToDeltekService.processSingleOperationRecord Exception(while saving data in TIPQA): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg, logs, AgentUtil.getStackTraceMessage(ex));
+                }
+                operationInsp.setTranstat("E");
+                operationInsp.setErrorMsg(errorMsg);
+                logger.error("InterfaceTipQaToDeltekService.processSingleOperationRecord Exception "
+                        + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
 
-            interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+            }
         }
         gHostTransDAO.saveOrUpdateGHostTrans(operationInsp, false);
-
+        return true;
     }
 
     @Override
@@ -509,14 +563,19 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + hostSerialAssignmentsList.size() + " records.", logs);
 
+            boolean isSuccess = true;
+
             for( int index = 0; index < hostSerialAssignmentsList.size(); index++){
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
                 hostSnAssignmentsQueue.add(hostSerialAssignmentsList.get(index));
                 if(shouldSendSnAssignmentRecords(index, hostSerialAssignmentsList)){
-                    processSerialAssignRecords(hostSnAssignmentsQueue, interfaceAgentLogDTO);
+                    isSuccess = processSerialAssignRecords(hostSnAssignmentsQueue, interfaceAgentLogDTO);
                     hostSnAssignmentsQueue.clear();
+                }
+                if(!isSuccess) {
+                    break;
                 }
             }
 
@@ -528,7 +587,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
-    private void processSerialAssignRecords(List<GHostSerialAssignments> hostSerialAssignments, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private boolean processSerialAssignRecords(List<GHostSerialAssignments> hostSerialAssignments, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean deltekRequestComplete = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
@@ -567,29 +626,36 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             deltekRequestComplete = true;
 
         } catch (Exception ex) {
-
-            if(!deltekRequestComplete) {
-                errorMsg = "InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception(while making soap request): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        errorMsg, logs,
-                        AgentUtil.getStackTraceMessage(ex));
+            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        logs);
+                return false;
             } else {
-                errorMsg = "InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception(while saving data in TIPQA): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        errorMsg, logs,
-                        AgentUtil.getStackTraceMessage(ex));
-            }
-            transStatTobeSaved = "E";
-            logger.error("InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception "
-                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+                if (!deltekRequestComplete) {
+                    errorMsg = "InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception(while making soap request): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            errorMsg, logs,
+                            AgentUtil.getStackTraceMessage(ex));
+                } else {
+                    errorMsg = "InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception(while saving data in TIPQA): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            errorMsg, logs,
+                            AgentUtil.getStackTraceMessage(ex));
+                }
+                transStatTobeSaved = "E";
+                logger.error("InterfaceTipQaToDeltekService.processSingleSerialAssignRecord Exception "
+                        + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
 
-            interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+            }
         }
         for(GHostSerialAssignments hostSerialAssignmentToBeUpdated: hostSerialAssignments){
             hostSerialAssignmentToBeUpdated.setTranstat(transStatTobeSaved);
             hostSerialAssignmentToBeUpdated.setErrorMsg(errorMsg);
             snProcDAO.saveOrUpdateGHostSerialAssignments(hostSerialAssignmentToBeUpdated);
         }
+        return true;
     }
 
 
@@ -641,13 +707,20 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             boolean isTipInternalLotSerialAllowed = "Accept".equals(businessUnit.getSerialLotAssignmentAt());
 
+            Boolean isSuccess = true;
+
             for(GHostTrans hostTrans: hostTransList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
                try {
-
-                   processSingleReceiverOutHostTrans(interfaceAgentLogDTO, hostTrans, isTipInternalLotSerialAllowed);
+                   if(isSuccess) {
+                       isSuccess = processSingleReceiverOutHostTrans(interfaceAgentLogDTO, hostTrans, isTipInternalLotSerialAllowed);
+                   }
+                   if(!isSuccess){
+                       hostTrans.setTranstat("R"); // Processing
+                       gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
+                   }
                } catch (Exception processSingleException) {
                    // it might not be possible to come here, still for safety as we are setting transtat to P earlier
                    hostTrans.setTranstat("E");
@@ -668,7 +741,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return deltekDateFormatter.format(date);
     }
 
-    private void processSingleReceiverOutHostTrans(InterfaceAgentLogDTO interfaceAgentLogDTO, GHostTrans hostTrans, boolean isTipInternalLotSerialAllowed) throws Exception {
+    private Boolean processSingleReceiverOutHostTrans(InterfaceAgentLogDTO interfaceAgentLogDTO, GHostTrans hostTrans, boolean isTipInternalLotSerialAllowed) throws Exception {
         String scopeNameOfTheSourceExceptionOccured = "processSingleReceiverOutHostTrans";
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -697,7 +770,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         errorMsg, logs);
                 updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
-                return;
+                return true;
             }
             String inspImplId;
             if ("system".equals(hostTrans.getInspBy().toLowerCase())) {
@@ -718,7 +791,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         errorMsg, logs);
                 updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
                 interfaceAgentNotificationService.handleAgentNotifications(hostTrans.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
-                return;
+                return true;
             }
 
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -811,19 +884,28 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception ex) {
-            String errorMsg = putExceptionLog(agentInfo, logId, logs, scopeNameOfTheSourceExceptionOccured, ex, null);
-            updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
-            interfaceAgentNotificationService.handleAgentNotifications(hostTrans.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
-            for(GHostTransDisp hostTransDisp: hostTransDispList) {
-                hostTransDisp.setTranstat("E");
-                try {
-                    gHostTransDispDAO.updateGHostTransDisp(hostTransDisp);
-                } catch (Exception sqlException) {
+            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                                        logs);
+                return false;
+            } else {
+                String errorMsg = putExceptionLog(agentInfo, logId, logs, scopeNameOfTheSourceExceptionOccured, ex, null);
+                updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
+                interfaceAgentNotificationService.handleAgentNotifications(hostTrans.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                for (GHostTransDisp hostTransDisp : hostTransDispList) {
+                    hostTransDisp.setTranstat("E");
+                    try {
+                        gHostTransDispDAO.updateGHostTransDisp(hostTransDisp);
+                    } catch (Exception sqlException) {
 
+                    }
                 }
+                gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
             }
-            gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
         }
+
+        return true;
     }
 
     private boolean isTipInternalLotSerial(Object lotSerial) {
@@ -1486,6 +1568,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecordsForDeltekOutboundTcm(Arrays.asList("TCM"),
                     "R", agentInfo.getBusinessUnit(), deltekOptions.companyID);
+
+            boolean isSuccess = true;
+
             for(GHostTrans materialTransactionRecord : gHostTransList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -1500,7 +1585,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                                     + materialTransactionRecord.getQtyAccepted(),logs);
                     continue;
                 }
-                processMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO);
+                isSuccess = processMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO);
+                if(!isSuccess) {
+                    break;
+                }
                 gHostTransDAO.saveOrUpdateGHostTrans(materialTransactionRecord, false);
                 if(gHostTransDisp != null) {
                     gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
@@ -1515,7 +1603,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
-    private void processMaterialTransaction(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private boolean processMaterialTransaction(GHostTrans materialTransactionRecord, GHostTransDisp gHostTransDisp, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
@@ -1563,22 +1651,31 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
             }
         } catch (Exception ex) {
-            String errorMessage = "";
-            if(deltekRequestComplete == false) {
-                errorMessage = "InterfaceTipQaToDeltekService.processMaterialTransaction Exception(while making soap request): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs, AgentUtil.getStackTraceMessage(ex));
+            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        logs);
+                return false;
             } else {
-                errorMessage = "InterfaceTipQaToDeltekService.processMaterialTransaction Exception(while saving data in TIPQA): " + ex.getMessage();
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage , logs, AgentUtil.getStackTraceMessage(ex));
+                String errorMessage = "";
+                if (deltekRequestComplete == false) {
+                    errorMessage = "InterfaceTipQaToDeltekService.processMaterialTransaction Exception(while making soap request): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs, AgentUtil.getStackTraceMessage(ex));
+                } else {
+                    errorMessage = "InterfaceTipQaToDeltekService.processMaterialTransaction Exception(while saving data in TIPQA): " + ex.getMessage();
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs, AgentUtil.getStackTraceMessage(ex));
+                }
+                materialTransactionRecord.setTranstat("E");
+                if (gHostTransDisp != null) {
+                    gHostTransDisp.setTranstat("E");
+                }
+                materialTransactionRecord.setErrorMsg(errorMessage);
+                logger.error("InterfaceTipQaToDeltekService.processMaterialTransaction Exception "
+                        + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
+                interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             }
-            materialTransactionRecord.setTranstat("E");
-            if(gHostTransDisp != null) {
-                gHostTransDisp.setTranstat("E");
-            }
-            materialTransactionRecord.setErrorMsg(errorMessage);
-            logger.error("InterfaceTipQaToDeltekService.processMaterialTransaction Exception "
-                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
-            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
         }
+
+        return true;
     }
 }
