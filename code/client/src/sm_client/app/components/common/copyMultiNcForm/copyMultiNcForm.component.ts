@@ -67,6 +67,7 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -1005,11 +1006,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.isCopy = true;
         let mainrow = this.domain.getSelectedListRow();
         if (mainrow && mainrow != null) {
-            let params = {
+            let params: NonconformanceGetRequestDTO = {
                 "ncsn": mainrow.ncsn,
                 "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
-                "isNcViewOnly": true
+                "isNcViewOnly": true,
+                "shouldFetchWorkCenterDescription": true
             };
             this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
                 $log.info("getNonConformance", data);
