@@ -478,7 +478,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             $log.info( 'onRowPrepared', e );
             if ( e.column?.dataField == 'target' && e.data?.toleranceType == 'R') {
                 $(e.cellElement).removeClass('readonly');
-               // e.component.columnOption("target", "allowEditing", true);
             } 
         };
         gridConfig.onEditorPreparing = ( e ) => {
