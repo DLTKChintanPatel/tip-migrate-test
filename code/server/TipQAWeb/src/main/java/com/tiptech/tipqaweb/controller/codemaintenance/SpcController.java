@@ -38,7 +38,7 @@ import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqaservices.service.SpcService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -880,7 +880,7 @@ public class SerialDAO extends BaseDAO {
     }
 
     public Pattern getRegexFromCommaString ( String cs ) {
-        if ( org.apache.commons.lang.StringUtils.isEmpty( cs ) ) {
+        if ( org.apache.commons.lang3.StringUtils.isEmpty( cs ) ) {
             return null;
         }
         StringBuilder sb = new StringBuilder( 100 );

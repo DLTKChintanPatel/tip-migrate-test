@@ -16,7 +16,7 @@ import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

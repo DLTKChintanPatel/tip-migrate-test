@@ -52,7 +52,7 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementReportService;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import com.tiptech.tipqaservices.service.CmProductQualityReportService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1157,7 +1157,7 @@ public class DMDocumentController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentListResultDTO();
-            String message = org.apache.commons.lang.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            String message = org.apache.commons.lang3.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

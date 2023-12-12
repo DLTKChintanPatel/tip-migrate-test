@@ -3545,7 +3545,7 @@ public class ShopFloorService {
                     GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit());
                     if (!isNull(gSerialAssign)) {
                         if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
-                                && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
+                                && org.apache.commons.lang3.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
                             UidDTO uDto = new UidDTO();
                             uDto.setStoredUid(gSerialAssign.getStoredUid());
                             uDto.setRawUid(gSerialAssign.getRawUid());

@@ -721,7 +721,7 @@ public class IPInspectionController {
         } catch (Throwable e) {
             response = new IpResultToolUsageHistResponseDTO();
             logger.error(e.getMessage(), e);
-            String message = org.apache.commons.lang.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            String message = org.apache.commons.lang3.StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

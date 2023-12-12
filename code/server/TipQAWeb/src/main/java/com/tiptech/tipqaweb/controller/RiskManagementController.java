@@ -54,7 +54,7 @@ import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.service.ReportService;
 import com.tiptech.tipqaservices.service.RiskManagementReportService;
 import com.tiptech.tipqaservices.service.RiskManagementService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

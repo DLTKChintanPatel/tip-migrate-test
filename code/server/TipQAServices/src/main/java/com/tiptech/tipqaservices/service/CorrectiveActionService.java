@@ -3670,39 +3670,39 @@ public class CorrectiveActionService extends BaseDAO {
         Map<String, List<String>> lists = qOptions.getLists();
         Map<String, Long> numberCrit = qOptions.getNumbers();
         String temp = req.getCanumber();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CANUMBER", temp);
         }
         temp = req.getCaPn();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_PN", temp);
         }
         temp = req.getCaCommodity();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_COMMODITY", temp);
         }
         temp = req.getCaWhoResp();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_WHO_RESP", temp);
         }
         temp = req.getCaPo();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_PO", temp);
         }
         temp = req.getCaLn();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_LN", temp);
         }
         temp = req.getCaSupplier();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_SUPPLIER", temp);
         }
         temp = req.getCaSupPn();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_SUP_PN", temp);
         }
         temp = req.getWorkOrder();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+        if (org.apache.commons.lang3.StringUtils.isNotEmpty(temp)) {
             crit.put("CORRECT.WORK_ORDER", temp);
         }
         List<String> ncs = req.getCaStatus();
