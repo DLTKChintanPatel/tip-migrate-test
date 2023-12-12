@@ -173,19 +173,33 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         boolean isThereUrl = true;
         JsonNode hostResponse;
 
+        long skipLimit = 0;
+        String baseUrl = url;
         while(isThereUrl){
             hostResponse = getHostResponse(restService, url, logDTO);
             if(hostResponse.has("value")){
                 records.addAll((ArrayNode) hostResponse.get("value"));
             }
             if(hostResponse.has("@odata.nextLink")){
-                url = hostResponse.get("@odata.nextLink").asText();
+                url = addDataLimitToTheUrl(baseUrl,skipLimit);
+                skipLimit++;
             } else {
                 isThereUrl = false;
             }
         }
 
         return records;
+    }
+
+    private String addDataLimitToTheUrl(String url, long skipLimit) {
+        String modifiedUrl = url;
+        if(skipLimit == 0) {
+            modifiedUrl += "&$top=10000";
+        } else {
+            modifiedUrl += ("&$skip="+(skipLimit*10000)+"&$top=10000");
+        }
+
+        return modifiedUrl;
     }
 
     private JsonNode getHostResponse(D365RestService restService, String url, InterfaceAgentLogDTO logDTO) throws Exception {
