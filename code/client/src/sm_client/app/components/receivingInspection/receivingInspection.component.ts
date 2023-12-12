@@ -43,7 +43,7 @@ import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCr
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
-import { objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
 @Component({
@@ -569,34 +569,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
-                    if (this.validMatchingSiWithReceiver) {
-                        this.integrateInventory().then(() => {
-                            if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
-                                && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
-                                let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
-                                let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
-                                let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
-                                let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
-                                let dateInspected = this.domain.skipMaster.lastInspection ? this.domain.skipMaster.lastInspection : null;
-                                let currentDate = new Date();
-                                let differenceInTime = dateInspected ? (currentDate.getTime() - new Date(dateInspected).getTime()) : 0;
-                                let differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
-                                let overrideDays = this.domain.skipMaster.overrideDays ? this.domain.skipMaster.overrideDays : 0;
-
-                                if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
-                                    // show skip lot screen
-                                    this.openSkipLotModal();
-                                } else {
-                                    this.doInitiation();
-                                }
-                            } else {
-                                this.doInitiation();
-                            }
-                        });
-                    } else {
-                        this.riSelectSIModalHasClosed = false;
-                        this.validMatchingSiWithReceiver = true;
-                    }
+                    this.processAfterSelectingSI();
                 });
             } else {
                 this.doInitiation();
@@ -604,22 +577,23 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
     }
 
-    selectSI () {
-        this.selectSIDefer =  $.Deferred();
-        if (!this.riSelectSIModalHasClosed) {
-            if (this.domain.riSetup.activateSrcInsp == 'T') {
-                this.domain.riSelectSIModal.loadComponent().then(element => {
-                    element.openRiSelectSIModal();
-                })
+    selectSI(): Promise<void> {
+        return new Promise((resolve, reject) => {
+            this.selectSIDeferResolve = resolve;
+            if (!this.riSelectSIModalHasClosed) {
+                if (this.domain.riSetup.activateSrcInsp == 'T') {
+                    this.domain.riSelectSIModal.loadComponent().then(element => {
+                        element.openRiSelectSIModal();
+                    })
+                } else {
+                    this.selectedSIRecord = null;
+                    this.autoFillWithSelectedSI = false;
+                    resolve();
+                }
             } else {
-                this.selectedSIRecord = null;
-                this.autoFillWithSelectedSI = false;
-                this.selectSIDefer.resolve([]);
+                resolve();
             }
-        } else {
-            this.selectSIDefer.resolve([]);
-        }
-        return this.selectSIDefer.resolve([]);
+        });
     }
 
 
@@ -1760,6 +1734,147 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
         this.closeInspectionNotRequiredWarningModal();
         this.openInitiationModal();
+    }
+
+    riSelectSIClickOk(siRecord) {
+        this.riSelectSIModalHasClosed = true;
+        this.selectedSIRecord = siRecord;
+        if (siRecord) {
+            if (this.domain.riSetup.autofillRcvrCrit == 'M') {
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage('AUTOFILL_RI_CRITERIA_WITH_SI_CRITERIA'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    this.autoFillWithSelectedSI = choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                });
+            } else if (this.domain.riSetup.autofillRcvrCrit == 'A') {
+                this.autoFillWithSelectedSI = true;
+            } else {
+                this.autoFillWithSelectedSI = false;
+            }
+            if (this.autoFillWithSelectedSI) {
+                this.validateSiAndReceiverCombination();
+            } else {
+                this.selectSIDeferResolve();
+            }
+        } else {
+            this.autoFillWithSelectedSI = false;
+            this.selectSIDeferResolve();
+        }
+    }
+
+    validateSiAndReceiverCombination() {
+        let params: RIIdentificationRequestDTO = {};
+        params.risn = this.selectedSIRecord.risn;
+        params.businessUnit = this.userData.businessUnit;
+        this.receivingInspectionService.getRIIdent(params).subscribe(data => {
+            $log.info("getRIIdent results: ", data);
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.validMatchingSiWithReceiver = false;
+                this.selectSIDeferResolve();
+            } else {
+                let serialOrTraceabilityFailureMessage = this.validatingMatchingSiRecord(data.transactList);
+                if (isNullOrEmpty(serialOrTraceabilityFailureMessage)) {
+                    this.validMatchingSiWithReceiver = true;
+                    this.selectSIDeferResolve();
+                } else {
+                    this.tipShardService.messageDialogBoxService.show(this.getVariMessage(serialOrTraceabilityFailureMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.validMatchingSiWithReceiver = false;
+                        this.selectSIDeferResolve();
+                    });
+                }
+            } 
+        });
+    }
+
+    validatingMatchingSiRecord(siRecTransactList) {
+        let warningMessage = this.compareSerialsNumbersWithMatchingSi(siRecTransactList);
+        if (!isNullOrEmpty(warningMessage)) {
+            return warningMessage;
+        }
+        warningMessage = this.compareTraceabilityWithMatchingSi(siRecTransactList);
+        return warningMessage;
+    }
+
+    compareSerialsNumbersWithMatchingSi(siRecTransactList) {
+        let siSerials = siRecTransactList.map( siTrans => {
+            if (!isNullOrEmpty(siTrans.beginningSn)) {
+                return siTrans.beginningSn;
+            }
+        });
+
+        let receiverTransactList = lodash.get(this.domain, 'modifiedRiIdentRec.transactList', []);
+
+        let receiverSerials = receiverTransactList.map( receiverSerial => {
+            if (!isNullOrEmpty(receiverSerial.beginningSn)) {
+                return receiverSerial.beginningSn;
+            }
+        });
+
+        if (siSerials.length == 0 || receiverSerials.length == 0) {
+            return "";
+        }
+
+        return receiverSerials.every( serial => {
+            return siSerials.includes(serial);
+        } ) ? "" : "THE_RECEIVER_SERIALS_DOES_NOT_MATCH_WITH_LINKED_SI_SERIAL" ;
+    }
+
+    compareTraceabilityWithMatchingSi(siRecTransactList) {
+        let receiverTransactList = lodash.get(this.domain, 'modifiedRiIdentRec.transactList', []);
+        if (receiverTransactList.length == 0 || siRecTransactList.length == 0) {
+            return "";
+        }
+        return receiverTransactList.every((receiverTrans) => {
+            return siRecTransactList.some( (siRecTrans) => {
+                return this.isMatchingTraceableRec(receiverTrans, siRecTrans);
+            });
+        }) ? "" : "THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY";
+    }
+
+    isMatchingTraceableRec(receiverTrans, siRecordTrans) {
+        return receiverTrans.beginningSn == siRecordTrans.beginningSn
+                && receiverTrans.traceCode == siRecordTrans.traceCode
+                && receiverTrans.heatCode == siRecordTrans.heatCode
+                && receiverTrans.lotCode == siRecordTrans.lotCode
+                && receiverTrans.dateCode == siRecordTrans.dateCode;
+    }
+
+    riSelectSIClickCancel() {
+        this.riSelectSIModalHasClosed = true;
+        this.selectedSIRecord = null;
+        this.autoFillWithSelectedSI = false;
+        this.selectSIDeferResolve();
+    }
+
+    processAfterSelectingSI() {
+        if (this.validMatchingSiWithReceiver) {
+            this.integrateInventory().then(() => {
+                if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
+                    && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
+                    let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
+                    let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
+                    let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
+                    let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
+                    let dateInspected = this.domain.skipMaster.lastInspection ? this.domain.skipMaster.lastInspection : null;
+                    let currentDate = new Date();
+                    let differenceInTime = dateInspected ? (currentDate.getTime() - new Date(dateInspected).getTime()) : 0;
+                    let differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
+                    let overrideDays = this.domain.skipMaster.overrideDays ? this.domain.skipMaster.overrideDays : 0;
+
+                    if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
+                        // show skip lot screen
+                        this.openSkipLotModal();
+                    } else {
+                        this.doInitiation();
+                    }
+                } else {
+                    this.doInitiation();
+                }
+            });
+        } else {
+            this.riSelectSIModalHasClosed = false;
+            this.validMatchingSiWithReceiver = true;
+        }
     }
 }
 

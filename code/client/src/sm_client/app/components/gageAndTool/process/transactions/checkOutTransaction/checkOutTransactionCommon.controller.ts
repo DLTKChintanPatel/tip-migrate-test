@@ -174,10 +174,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
-            "mode":               'multiple',
-            "allowSelectAll":     false,
-            "selectAllMode":      'allPages',
-            "showCheckBoxesMode": 'none'
+            "mode": 'multiple',
         };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {

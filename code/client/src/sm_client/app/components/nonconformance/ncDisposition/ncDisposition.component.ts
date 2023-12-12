@@ -992,6 +992,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             {
                 "id":             "ndate",
                 "elementType":    "datetime",
+                "showSeconds":    true,
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,

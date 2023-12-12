@@ -14,7 +14,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { frmtDateToDate, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { frmtDateToDate, dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
@@ -67,6 +67,7 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -277,7 +278,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.domain = this.parentScope.domain;
             let promises: Promise<void>[] = [];
             // this.typeCodeList = this.domain.typeCodeList;
-            if (this.typeCodeList.length == 0) {
+            if (!this.typeCodeList || this.typeCodeList.length == 0) {
                 let params: NcTypeRequestDTO = {};
                 params.businessUnit = this.userData.businessUnit;
                 params.modLinkFrom = "";
@@ -444,7 +445,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
-        this.addRedBorderForValidation();
+        this.addRedBorderForRequiredFields();
         //list
         // disposition
         if (this.typeCode.useDisToTypRel != this.useDisToTypRel ||
@@ -963,7 +964,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncStatus = row.ncStatus;
         this.newNc.ncWhoResp = row.ncWhoResp;
         this.newNc.ncDateCreat = row.ncDateCreat ? frmtDateToDate(row.ncDateCreat) : null;
-        this.newNc.dueDate = row.dueDate ? frmtDateToDate(row.dueDate) : null;
+        this.newNc.dueDate = row.dueDate ? dateToFrmtDateYyyyMmDd(row.dueDate) : null;
         this.newNc.workOrder = row.workOrder;
         this.newNc.ncPn = row.ncPn;
         this.newNc.ncPnRev = row.ncPnRev;
@@ -980,6 +981,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncLocation = row.ncLocation;
         this.newNc.binLocationCode = row.binLocationCode;
         this.newNc.workCenter = row.workCenter;
+        this.newNc.workCenterDesc = row.workCenterDesc;
         this.newNc.ncFactoryCode = row.ncFactoryCode;
         this.newNc.ncLotQty = row.ncLotQty;
         this.newNc.ncQtyInsp = row.ncQtyInsp;
@@ -992,7 +994,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.ncDrawRev = row.ncDrawRev;
         this.newNc.ncProgramcode = row.ncProgramcode;
         this.newNc.processCode = row.processCode;
-        this.newNc.ncReferenceDoc = row.ncRenferenceDoc;
+        this.newNc.ncReferenceDoc = row.ncReferenceDoc;
         this.newNc.releaseNum = row.releaseNum;
         this.newNc.siteCode = row.siteCode;
         this.newNc.ncPartCriticality = row.ncPartCriticality;
@@ -1004,11 +1006,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.newNc.isCopy = true;
         let mainrow = this.domain.getSelectedListRow();
         if (mainrow && mainrow != null) {
-            let params = {
+            let params: NonconformanceGetRequestDTO = {
                 "ncsn": mainrow.ncsn,
                 "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
-                "isNcViewOnly": true
+                "isNcViewOnly": true,
+                "shouldFetchWorkCenterDescription": true
             };
             this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
                 $log.info("getNonConformance", data);
@@ -1062,82 +1065,35 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         }
     }
 
-    addRedBorderForValidation(): void {
-        let validationOnFields: string[] = [];
+    addRedBorderForRequiredFields(): void {
+        let requiredFields: string[] = [];
         this.redBorder = {};
-        if (this.typeCode.woValidate === 'V') {
-            validationOnFields.push('workOrder');
+        
+        if (this.typeCode.forceNcSummary === 'T') {
+            requiredFields.push('ncSummary');
         }
 
-        if (this.typeCode.pnValidate === 'V') {
-            validationOnFields.push('ncPn');
+        if (this.typeCode.forcePartRevision === 'T') {
+            requiredFields.push('ncPnRev');
         }
 
-        if (this.typeCode.contractValidate === 'V') {
-            validationOnFields.push('ncContract');
+        if (this.typeCode.forceDrawingNum === 'T') {
+            requiredFields.push('ncDrawNum');
         }
 
-        if (this.typeCode.projectValidate === 'V') {
-            validationOnFields.push('ncProject');
+        if (this.typeCode.forceDrawingRev === 'T') {
+            requiredFields.push('ncDrawRev');
         }
 
-        if (this.typeCode.customerNumberValidate === 'V') {
-            validationOnFields.push('customerNumber');
+        if (this.typeCode.forceDrawingRev === 'T') {
+            requiredFields.push('ncDrawRev');
         }
 
-        if (this.typeCode.rNmbrValidate === 'V') {
-            validationOnFields.push('ncRecNum');
+        if (this.typeCode.forceReferenceDoc === 'T') {
+            requiredFields.push('ncReferenceDoc');
         }
-
-        if (this.typeCode.poNumberValidate === 'V') {
-            validationOnFields.push('ncPo');
-        }
-
-        if (this.typeCode.locationValidate === 'V') {
-            validationOnFields.push('ncLocation');
-        }
-
-        if (this.typeCode.binLocationValidate === 'V') {
-            validationOnFields.push('binLocationCode');
-        }
-
-        if (this.typeCode.wcValidate === 'V') {
-            validationOnFields.push('workCenter');
-        }
-
-        if (this.typeCode.factryCdValidate === 'V') {
-            validationOnFields.push('ncFactoryCode');
-        }
-
-        if (this.typeCode.operValidate === 'V') {
-            validationOnFields.push('operationCode');
-        }
-
-        if (this.typeCode.mfgValidate === 'V') {
-            validationOnFields.push('manufacturer');
-        }
-
-        if (this.typeCode.snValidate === 'V') {
-            validationOnFields.push('ncSupplier');
-        }
-
-        if (this.typeCode.programValidate === 'V') {
-            validationOnFields.push('ncProgramcode');
-        }
-
-        if (this.typeCode.processValidate === 'V') {
-            validationOnFields.push('processCode');
-        }
-
-        if (this.typeCode.partCriticalityValidate === 'V') {
-            validationOnFields.push('ncPartCriticality');
-        }
-
-        if (this.typeCode.siteCodeValidate === 'V') {
-            validationOnFields.push('siteCode');
-        }
-
-        validationOnFields.forEach(key => {
+        
+        requiredFields.forEach(key => {
             this.redBorder[key] = true;
         });
 
