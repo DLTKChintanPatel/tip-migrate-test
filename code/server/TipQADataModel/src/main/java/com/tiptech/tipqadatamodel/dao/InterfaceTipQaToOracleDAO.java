@@ -461,14 +461,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             if(tx != null) {
                                 tx.rollback();
                             }
-                            gHostTrans.setTranstat("E");
-                            gHostTransDisp.setTranstat("E");
-                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
-                                        + id +" for Work Order  " + gHostTrans.getQaOrderNumber()
-                                        + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
-                                        + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
+                            if (e instanceof JDBCConnectionException) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                            } else {
+                                gHostTrans.setTranstat("E");
+                                gHostTransDisp.setTranstat("E");
+                                String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
+                                                + id +" for Work Order  " + gHostTrans.getQaOrderNumber()
+                                                + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
+                                                + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
+                            }
 
                             handleAgentNotifications(e.getMessage(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
@@ -886,7 +890,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[710] ", e);
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                            if(e instanceof JDBCConnectionException){
+                            if (e instanceof JDBCConnectionException) {
                                 // handle connection failure
                                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
                             } else {
@@ -1179,13 +1183,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 tx.rollback();
                             }
                             logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[956] ", e);
-                            status.setErrorMsg(e.getMessage());
-                            status.setHostTransDate(dateUtils.getCurrentUTCDate());
-                            status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
-                            status.setTranstat("E");
-                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+                            if (e instanceof JDBCConnectionException) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                            } else {
+                                status.setErrorMsg(e.getMessage());
+                                status.setHostTransDate(dateUtils.getCurrentUTCDate());
+                                status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
+                                status.setTranstat("E");
+                                String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+                            }
                             StgBase stgBase = new StgBase();
                             copyProperties(status, stgBase);
                             handleAgentNotifications(stgBase, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
@@ -1892,14 +1900,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterfaceForDeliveryEnable Exception[1543] ", e);
-            record.setTranstat("E");
-            record.setDateModified(now);
-            gHostTransDAO.saveOrUpdateGHostTrans(record, false);
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: DELIVER"
-                + ", Host Order Number: " + record.getHostOrderNumber()
-                + ", Error Message: " + e.getMessage(), logs, stackTrace);
+            if (e instanceof JDBCConnectionException) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+            } else {
+                record.setTranstat("E");
+                record.setDateModified(now);
+                gHostTransDAO.saveOrUpdateGHostTrans(record, false);
+                String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: DELIVER"
+                                + ", Host Order Number: " + record.getHostOrderNumber()
+                                + ", Error Message: " + e.getMessage(), logs, stackTrace);
+            }
             if (tx != null) {
                 tx.rollback();
             }
@@ -2911,14 +2923,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterface Exception[1682] ", e);
-            record.setTranstat("E");
-            record.setDateModified(now);
-            gHostTransDAO.saveOrUpdateGHostTrans(record, false);
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "Exception : Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: " + status
-                                        + ", Host Order Number: " + record.getHostOrderNumber()
-                                        + ", Error Message: " + e.getMessage(), logs, stackTrace);
+            if (e instanceof JDBCConnectionException) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+            } else {
+                record.setTranstat("E");
+                record.setDateModified(now);
+                gHostTransDAO.saveOrUpdateGHostTrans(record, false);
+                String stackTrace =  AgentUtil.getStackTraceMessage(e);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "Exception : Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: " + status
+                                + ", Host Order Number: " + record.getHostOrderNumber()
+                                + ", Error Message: " + e.getMessage(), logs, stackTrace);
+            }
         } finally {
             if (session != null) {
                 session.close();
@@ -3357,14 +3373,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 } catch (Exception e) {
                     logger.error("InterfaceTipQaToOracleDAO.processLotSnTraceableDeliveryEnabled Exception[2019] ", e);
-                    gHostTransDisp.setTranstat("E");
-                    gHostTransDisp.setDateModified(now);
-                    gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
-                    String stackTrace = AgentUtil.getStackTraceMessage(e);
-                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Receiver Number: " + gHostTrans.getQaOrderNumber() + ", Transaction Type: DELIVER"
-                                    + ", Host Order Number: " + gHostTrans.getHostOrderNumber()
-                                    + ", Error Message: " + e.getMessage(), logs, stackTrace);
+                    if (e instanceof JDBCConnectionException) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                    } else {
+                        gHostTransDisp.setTranstat("E");
+                        gHostTransDisp.setDateModified(now);
+                        gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
+                        String stackTrace = AgentUtil.getStackTraceMessage(e);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Receiver Number: " + gHostTrans.getQaOrderNumber() + ", Transaction Type: DELIVER"
+                                        + ", Host Order Number: " + gHostTrans.getHostOrderNumber()
+                                        + ", Error Message: " + e.getMessage(), logs, stackTrace);
+                    }
                 }
                 gHostTransDisp.setTranstat(gHostTransDispSuccess ? "C" : "E");
                 gHostTransDisp.setDateModified(now);
