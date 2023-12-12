@@ -1060,7 +1060,8 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("                AND PM_TYPE = 'Uses' ");
             sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS USES_COUNT, ");
             sql.append("        GT_MASTER.BUSINESS_UNIT, ");
-            sql.append("        GT_VEND_USE.VEND_USE_OUT_MTSN ");
+            sql.append("        GT_VEND_USE.VEND_USE_OUT_MTSN, ");
+            sql.append("        GT_MASTER.USE_ASSET_STOCK_LOC_REL ");
             sql.append(" FROM   GT_MASTER ");
             sql.append("        LEFT JOIN GT_VEND_USE ");
             sql.append("               ON ( GT_MASTER.TOOL_NUM = GT_VEND_USE.TOOL_NUM ) ");
@@ -1249,7 +1250,8 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(" (SELECT Count(*) FROM   GT_PREVENT_MAINTENANCE \n");
             sql.append(" WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM \n");
             sql.append(" AND PM_TYPE = 'Interval' \n");
-            sql.append(" AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) AS INTERVAL_COUNT \n");
+            sql.append(" AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) AS INTERVAL_COUNT, \n");
+            sql.append(" GT_MASTER.USE_ASSET_STOCK_LOC_REL ");
             sql.append(" FROM GT_MASTER GT_MASTER \n");
             sql.append(" LEFT JOIN GT_TRANS_USE GT_TRANS_USE ON \n");
             sql.append(" (GT_MASTER.TOOL_NUM = GT_TRANS_USE.TOOL_NUM AND GT_MASTER.BUSINESS_UNIT = GT_TRANS_USE.BUSINESS_UNIT) \n");
@@ -1347,7 +1349,8 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
           sql.append("                AND PM_TYPE = 'Interval' ");
           sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
-          sql.append("        GT_MASTER.BUSINESS_UNIT "); 
+          sql.append("        GT_MASTER.BUSINESS_UNIT, ");
+          sql.append("        GT_MASTER.USE_ASSET_STOCK_LOC_REL ");
           sql.append(" FROM   GT_MASTER ");
           sql.append("        LEFT JOIN GT_TOOL_USE ");
           sql.append("              ON ( GT_MASTER.TOOL_NUM = GT_TOOL_USE.TOOL_NUM )");
@@ -1440,7 +1443,8 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
           sql.append("                AND PM_TYPE = 'Interval' ");
           sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
-          sql.append("        GT_MASTER.BUSINESS_UNIT ");
+          sql.append("        GT_MASTER.BUSINESS_UNIT, ");
+          sql.append("        GT_MASTER.USE_ASSET_STOCK_LOC_REL ");
           sql.append(" FROM   GT_MASTER ");
           sql.append("        LEFT JOIN GT_CUST_TRANS ");
           sql.append("              ON ( GT_MASTER.TOOL_NUM = GT_CUST_TRANS.TOOL_NUM ) ");

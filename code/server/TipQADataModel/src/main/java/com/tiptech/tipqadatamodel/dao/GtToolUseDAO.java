@@ -234,8 +234,12 @@ public class GtToolUseDAO extends BaseDAO{
             builder.equal(root.get("toolNumStatus"), toolNumStatus),
             builder.in(root.get("businessUnit")).value(businessUnits)
         );
-        GtToolUse gtToolUse = session.createQuery(criteria).uniqueResult();
-        return gtToolUse;
+        List<GtToolUse> gtToolUseList = session.createQuery(criteria).getResultList();
+        if (gtToolUseList.isEmpty()) {
+            return new GtToolUse();
+        } else {
+            return gtToolUseList.get(0);
+        }
     } 
     
     public GtToolUse getGtToolUse(long gtToolUsePk){
