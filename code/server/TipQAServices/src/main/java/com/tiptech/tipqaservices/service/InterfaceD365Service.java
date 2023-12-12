@@ -171,7 +171,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.productionOrderHeaders + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
                 break;
             case PRODUCTION_BILL_OF_MAT_LINES:
-                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=TTModifiedDateTime_ProdBOM gt %lastRanDate%Z";
                 break;
             case PRODUCTION_ROUTE_OPERATIONS:
                 agentUrl = "data/" + d365AgentServiceName.productionOrderRouteOperations + "?cross-company=true&$filter=TTModifiedDateTime_ProdRoute gt %lastRanDate%Z";

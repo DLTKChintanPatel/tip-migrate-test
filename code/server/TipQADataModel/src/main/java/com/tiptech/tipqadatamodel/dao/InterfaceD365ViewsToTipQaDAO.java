@@ -25,7 +25,6 @@ import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -195,30 +194,24 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWoPickList;
     }
 
-    public StgWorkOrderRouteHeader populateWoRouteHeaderFromJSON(JsonNode woRoutingHeaderObject, AgentInfoDTO agentInfo) {
-        StgWorkOrderRouteHeader stgWorkOrderRouteHeader = new StgWorkOrderRouteHeader();
-
-        // TODO: need to revised beacuse routing header mapping key didn't present in the document
-        stgWorkOrderRouteHeader.setHostLastModifiedDate(new Date(woRoutingHeaderObject.get("Created_DateTime").asLong()));
-        stgWorkOrderRouteHeader.setHostOrganization(woRoutingHeaderObject.get("BOMID").asText());
-        stgWorkOrderRouteHeader.setWorkOrder(woRoutingHeaderObject.get("BOMID").asText());
-        stgWorkOrderRouteHeader.setMrpRouteRev(woRoutingHeaderObject.get("BOMID").asText());
-        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(woRoutingHeaderObject.get("JOURNALID").asLong());
-        stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
-
-        return stgWorkOrderRouteHeader;
-    }
-
-    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) throws ParseException {
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo, boolean isWorkOrderSub) throws ParseException {
         stgBomUpper.generateDefaultValues(agentInfo);
-         stgBomUpper.setAttachmentGrp(0);
-        stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
-        stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
-        stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
-        stgBomUpper.setHostLastImportDate(getDateObjectFromHostRecord(bomUpperObject.get("TTCreatedDateTime_BOMVersion")));
-        stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_BOMVersion")));
-        stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
-
+        if (isWorkOrderSub) {
+            stgBomUpper.setAttachmentGrp(0);
+            stgBomUpper.setUlPartNumber(bomUpperObject.get("ItemNumber").asText());
+            stgBomUpper.setAlternate(bomUpperObject.get("SourceBOMId").asText());
+            stgBomUpper.setBomConfigId(bomUpperObject.get("SourceBOMId").asText());
+            stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_ProdBOM")));
+            stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
+        } else {
+            stgBomUpper.setAttachmentGrp(0);
+            stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
+            stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
+            stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
+            stgBomUpper.setHostLastImportDate(getDateObjectFromHostRecord(bomUpperObject.get("TTCreatedDateTime_BOMVersion")));
+            stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_BOMVersion")));
+            stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
+        }
         return stgBomUpper;
     }
 
