@@ -7876,7 +7876,6 @@ PRIOR_PLAN_ON_HOLD=Prior Plan on Hold
 PRIOR_STEPS_COMPLETED=Prior steps have been completed successfully.
 PRIOR_TO_WAITING_CLOSURE=Prior To Waiting Closure
 PRIOR_TO_WAITING_FOLLOW_UP=Prior To Waiting Follow-up
-PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_CONFIGURATION=Prior Usage Of Part Number/Serial Number Configuration
 PROBABLE=Probable
 PROBLEM_DESC=Problem Description
 PROBLEM_DESCRIPTION=Problem Description
@@ -11794,3 +11793,5 @@ FOLLOWING_FIELDS_ARE_EMPTY=The following fields are empty (%1%) and can cause in
 WHERE_USED = Where Used
 LINKED = Linked
 INITIATE_RI_WITHOUT_REQUIRING_INSPECTION = Receiver Number: %1% is set to Inspection Required = False.\nPlease select 'Update and Continue' to set Inspection Required = True, 'Continue' to process Receiver with no inspection,
+PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_COMBINATION=Prior Usage Of Part Number/Serial Number Combination
+NC_THAT_MATHCES_SERIAL_AND_PART_NUMBER_COMBINATION=The following Nonconformances have a matching Serial Number/Part Numnber combination with the current Nonconformance
