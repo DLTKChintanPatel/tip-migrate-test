@@ -1000,6 +1000,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
                     moduleType:    this.stepOrderAttachComponent.settings.moduleType,
                     businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
+                    operationCode: savedOpStep.operationCode,
                 });
             }
         };
