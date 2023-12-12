@@ -3223,8 +3223,7 @@ public class DMDocumentDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        List<DmWhereUsed> resList = queryList(DmWhereUsed.class, conditions);
-        return resList;
+        return queryList(DmWhereUsed.class, conditions);
     }
 
     public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit) {
@@ -3243,7 +3242,6 @@ public class DMDocumentDAO extends BaseDAO {
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", moduleType));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        List<DmWhereUsed> resList = queryList(DmWhereUsed.class, conditions, session);
-        return resList;
+        return queryList(DmWhereUsed.class, conditions, session);
     }
 }

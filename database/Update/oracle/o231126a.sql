@@ -5,7 +5,7 @@
        date: 11/26/2023
    versions: 10.18
       issue: 2006380
-       desc: Add menu item access record for "DM -> Document Management -> Wher Used" tab and Create DM_WHERE_USED table.
+       desc: Add menu item access record for "DM -> Document Management -> Where Used" tab and Create DM_WHERE_USED table.
 */
 
 DECLARE 
