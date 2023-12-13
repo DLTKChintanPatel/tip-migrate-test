@@ -730,9 +730,17 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             "businessUnit":   this.userData.businessUnit,
             "workOrder":      this.workOrderData.workOrder,
         };
-        this.nonconformanceService.getNcRecord(request)
+        this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                if ((!data.message || data.messageType === 'INFO') && data.ncRecord !=null) {
+                let doesNcExist = false;
+                if((!data.message || data.messageType === 'INFO')) {
+                    for(var i = 0;i < data.length; i++) {
+                        if(data[i].ncRecord.ncStatus != 'VD') {
+                            doesNcExist = true;
+                        }
+                    }
+                }
+                if (doesNcExist) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_ROUTE_CODE_CANNOT_BE_CHANGED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let routeCodeRowData = rows[0];

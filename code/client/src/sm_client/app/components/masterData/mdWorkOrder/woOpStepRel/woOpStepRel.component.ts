@@ -367,9 +367,17 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "stepOrder":      this.selectedStep.stepOrder,
             "stepOrderSub":   this.selectedStep.stepOrderSub
         };
-        this.nonconformanceService.getNcRecord(request)
+        this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                if ((!data.message || data.messageType === 'INFO') && data.ncRecord !=null) {
+                let doesNcExist = false;
+                if((!data.message || data.messageType === 'INFO')) {
+                    for(var i = 0;i < data.length; i++) {
+                        if(data[i].ncRecord.ncStatus != 'VD') {
+                            doesNcExist = true;
+                        }
+                    }
+                }
+                if (doesNcExist) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.recordEdited = true;

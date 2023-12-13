@@ -6494,6 +6494,10 @@ export class AngularDataService {
         return this.doPut<NonconformanceDTO>('nc/get', params, hideLoadPanel);
     }
 
+    getNcRecordList(params: NonconformanceGetRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<NonconformanceDTO>('nc/getList', params, hideLoadPanel);
+    }
+
     getNcKeyData(params: NcKeyDataGetRequestDTO) {
         return this.doPut<NcKeyDataGetResponseDTO>('nc/getKeyData', params);
     }
