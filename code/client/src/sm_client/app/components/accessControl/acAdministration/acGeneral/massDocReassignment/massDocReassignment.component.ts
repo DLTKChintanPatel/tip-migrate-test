@@ -14,6 +14,7 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'mass-doc-reassignment',
@@ -107,10 +108,19 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
 
     isMassDocViewOnly() {
         let isViewOnly = false;
-        if (!this.isEditAccess() || !this.domain.currentSelectedRecord || this.domain.selectionValidationFail || this.uiRouter.globals.current.name.includes("massdocreassignmentquery") || this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
+        if (!this.isEditAccess() || !this.domain.currentSelectedRecord || this.domain.selectionValidationFail || this.uiRouter.globals.current.name.includes("massdocreassignmentquery") || this.isSelectedRowsBuMismatchedWithUserBu()) {
             isViewOnly = true;
         }
         return isViewOnly;
+    }
+
+    isSelectedRowsBuMismatchedWithUserBu() {
+      let selectedRecords : any[] = this.domain.dataGrid?.getGridInstance()?.getSelectedRowsData();
+      if (isNullOrUndefined(selectedRecords)) {
+        selectedRecords = [];
+      }
+      let hasNonUserBu = selectedRecords.filter(row => this.userData.businessUnit != row.businessUnit);
+      return hasNonUserBu.length > 0 ? true : false;
     }
 
     isEditAccess() : boolean{
