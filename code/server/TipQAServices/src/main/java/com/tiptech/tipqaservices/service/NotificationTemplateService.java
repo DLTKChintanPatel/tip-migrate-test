@@ -2360,7 +2360,9 @@ public class NotificationTemplateService {
         }
         if(toId != null) {
             List<TmPersonnel> personnels = trainingManagementDAO.getTmPersonnelByPersonnelId(toId);
-            personnel = personnels.get(0);
+            if (personnels != null && !personnels.isEmpty()) {
+                personnel = personnels.get(0);
+            }
         }
         if (response) {
             emailResponse.setSentSuccess(response);
