@@ -50,8 +50,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextHolderStrategy;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-//import org.springframework.security.saml.SAMLCredential;
-import org.springframework.security.saml2.core.Saml2X509Credential;
+import org.springframework.security.saml.SAMLCredential;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -78,7 +77,6 @@ import java.util.concurrent.ExecutionException;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
-import static org.springframework.security.web.context.HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY;
 
 import com.tiptech.tipqaweb.security.EncryptionPassPhraseGenerator;
 
@@ -195,11 +193,11 @@ public class LoginController {
         boolean addTipInfoToAuth = false;
          boolean samlAuthEnabled = false;
         try{
-            Object credential = authentication.getCredentials();
+            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
             logger.info("credential:"+ credential); 
-//            logger.info("credential attribute:"+ credential.getAttributes().toString());
-//            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
-//            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            logger.info("credential attribute:"+ credential.getAttributes().toString());
+            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
+            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
             addTipInfoToAuth = true;
             logger.info("SAML Login Enabled");
             samlAuthEnabled = true;
@@ -335,134 +333,134 @@ public class LoginController {
         return response;
    }
     
-//   @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
-//    public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        UserLoginResponseDTO response = new UserLoginResponseDTO();
-//        logger.info("sessionId :"+request.getSession().getId());
-//        logger.info("authentication.getName :"+authentication.getName());
-//        UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
-//        boolean addTipInfoToAuth = false;
-//        String applicationId = null;
-//        boolean samlAuthEnabled = false;
-//        String userParams = null;
-//        try {
-//            Object credentialObj = authentication.getCredentials();
-//            SAMLCredential credential = (SAMLCredential)credentialObj;
-//            logger.info("credential attribute:"+ credential.getAttributes().toString());
-//            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
-//            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
-//            logger.info("SAML Login Enabled");
-//            samlAuthEnabled = true;
-//            logger.info("RelayState attribute:"+ credential.getRelayState());
-//            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
-//                //when switching to SFE from TIPQA
-//                requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
-//                applicationId = userLoginRequestDTO.getModuleId();
-//            } else if(isNullorEmpty(credential.getRelayState())) {
-//                //saml/login
-//                requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
-//                applicationId = credential.getAttributeAsString("moduleId");
-//            } else {
-//                if(!"SFE".equalsIgnoreCase(credential.getRelayState())) {
-//                    userParams = credential.getRelayState();
-//                    System.out.println("userParams2: " + userParams);
-//                } else {
-//                    //saml/login?moduleId=SFE
-//                    requestDTO.setModuleId(credential.getRelayState().toUpperCase());
-//                    applicationId = credential.getRelayState().toUpperCase();
-//                    System.out.println("userParams3: " + userParams);
-//                }
-//            }
-//            addTipInfoToAuth = true;
-//        } catch(Exception e){
-//            logger.info(e.getMessage());
-//            requestDTO.setLoginId(authentication.getName());
-//            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
-//                applicationId = userLoginRequestDTO.getModuleId();
-//            } else if (!isNull(userInfo) && userInfo.getApplicationId() != null){
-//                applicationId = userInfo.getApplicationId().toString();
-//            }
-//            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
-//                requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
-//            } else if( !isNull(userLoginRequestDTO) && isNullorEmpty(userLoginRequestDTO.getBusinessUnit()) ) {
-//                requestDTO.setBusinessUnit(userInfo.getBusinessUnit());
-//            }
-//        }
-//        try {
-//            requestDTO.setRemoteHost(request.getRemoteHost());
-//
-//            System.out.println("userParams: " + userParams);
-//            Map<String, String> userParamsResp = new HashMap<>();
-//            if(!isNullorEmpty(userParams)) {
-//                if(userParams.startsWith("?")) {
-//                    //Handle url parameters for record link via saml
-//                    userParamsResp.put("urlParams", userParams);
-//                } else {
-//                    //IP creation using SAML login
-//                    String[] userParamTokens = userParams.split("\\?");
-//                    for (String token : userParamTokens) {
-//                        if(token.contains("=")) {
-//                            String[] keyValue = token.split("=");
-//                            if (keyValue.length > 1) {
-//                                userParamsResp.put(keyValue[0], keyValue[1]);
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//
-//            if(!isNullorEmpty(userParamsResp.get("businessUnit"))) {
-//                requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
-//            }
-//
-//            if(samlAuthEnabled || userLoginRequestDTO.isSamlUser()) {
-//                response.setSamlUser(true);
-//                requestDTO.setSamlUser(true);
-//            }
-//
-//            //If module id doesn't work in request then default it to SQM for now
-//            if(applicationId != null && "SFE".equals(applicationId)) {
-//                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
-//
-//            } else {
-//                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
-//            }
-//
-//            System.out.println("userParams: " + userParams);
-//            if(!userParamsResp.isEmpty()) {
-//                response.setUserParameters(userParamsResp);
-//            }
-//            // TWJ-9437 - Set menuAccessMap in getUser call such that SAML user will have menuAccessMap in currentSession.
-//            HttpSession currentSession = request.getSession();
-//            if(currentSession != null){
-//                UserSettingsRequestDTO userSettingsRequest = new UserSettingsRequestDTO();
-//                userSettingsRequest.setLoginId(response.getLoginId());
-//                UserSettingsResponseDTO userSettingsResponseDTO = userSettingsService.getUserPreferences(userSettingsRequest);
-//                if (userSettingsResponseDTO != null && !StringHelper.isNullorEmpty(userSettingsResponseDTO.getLData())) {
-//                    JsonNode jsonNode = JsonHelper.stringToJSON(userSettingsResponseDTO.getLData());
-//                    currentSession.setAttribute("showDashboard", jsonNode.get("ShowDashboard"));
-//                }
-//                currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
-//                currentSession.setAttribute("userLogin", response.getLoginId());
-//            }
-//
-//            if (addTipInfoToAuth) {
-//                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
-//                final UserDetails principal = new TipUser(
-//                        response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(),
-//                        "none", response.getIsSupplier(), response.getModuleId(),
-//                        ((request.getSession() != null) ? request.getSession().getId() :null), grantedAuths);
-//                authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
-//                SecurityContextHolder.getContext().setAuthentication(authentication);
-//                setSessionTimeout(response, request);
-//            }
-//        } catch (Throwable e) {
-//            e.printStackTrace();
-//            throw new AuthenticationServiceException(e.getMessage());
-//        }
-//        return response;
-//    }
+   @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
+    public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserLoginResponseDTO response = new UserLoginResponseDTO();
+        logger.info("sessionId :"+request.getSession().getId());
+        logger.info("authentication.getName :"+authentication.getName());
+        UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
+        boolean addTipInfoToAuth = false;
+        String applicationId = null;
+        boolean samlAuthEnabled = false;
+        String userParams = null;
+        try {
+            Object credentialObj = authentication.getCredentials();
+            SAMLCredential credential = (SAMLCredential)credentialObj;
+            logger.info("credential attribute:"+ credential.getAttributes().toString());
+            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
+            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            logger.info("SAML Login Enabled");
+            samlAuthEnabled = true;
+            logger.info("RelayState attribute:"+ credential.getRelayState());
+            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
+                //when switching to SFE from TIPQA
+                requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
+                applicationId = userLoginRequestDTO.getModuleId();
+            } else if(isNullorEmpty(credential.getRelayState())) {
+                //saml/login
+                requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
+                applicationId = credential.getAttributeAsString("moduleId");
+            } else {
+                if(!"SFE".equalsIgnoreCase(credential.getRelayState())) {
+                    userParams = credential.getRelayState();
+                    System.out.println("userParams2: " + userParams);
+                } else {
+                    //saml/login?moduleId=SFE
+                    requestDTO.setModuleId(credential.getRelayState().toUpperCase());
+                    applicationId = credential.getRelayState().toUpperCase();
+                    System.out.println("userParams3: " + userParams);
+                }
+            }
+            addTipInfoToAuth = true;
+        } catch(Exception e){
+            logger.info(e.getMessage());
+            requestDTO.setLoginId(authentication.getName());
+            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
+                applicationId = userLoginRequestDTO.getModuleId();
+            } else if (!isNull(userInfo) && userInfo.getApplicationId() != null){
+                applicationId = userInfo.getApplicationId().toString();
+            }
+            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
+                requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
+            } else if( !isNull(userLoginRequestDTO) && isNullorEmpty(userLoginRequestDTO.getBusinessUnit()) ) {
+                requestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+            }
+        }
+        try {
+            requestDTO.setRemoteHost(request.getRemoteHost());
+
+            System.out.println("userParams: " + userParams);
+            Map<String, String> userParamsResp = new HashMap<>();
+            if(!isNullorEmpty(userParams)) {
+                if(userParams.startsWith("?")) {
+                    //Handle url parameters for record link via saml
+                    userParamsResp.put("urlParams", userParams);
+                } else {
+                    //IP creation using SAML login
+                    String[] userParamTokens = userParams.split("\\?");
+                    for (String token : userParamTokens) {
+                        if(token.contains("=")) {
+                            String[] keyValue = token.split("=");
+                            if (keyValue.length > 1) {
+                                userParamsResp.put(keyValue[0], keyValue[1]);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if(!isNullorEmpty(userParamsResp.get("businessUnit"))) {
+                requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
+            }
+
+            if(samlAuthEnabled || userLoginRequestDTO.isSamlUser()) {
+                response.setSamlUser(true);
+                requestDTO.setSamlUser(true);
+            }
+
+            //If module id doesn't work in request then default it to SQM for now
+            if(applicationId != null && "SFE".equals(applicationId)) {
+                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
+
+            } else {
+                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
+            }
+
+            System.out.println("userParams: " + userParams);
+            if(!userParamsResp.isEmpty()) {
+                response.setUserParameters(userParamsResp);
+            }
+            // TWJ-9437 - Set menuAccessMap in getUser call such that SAML user will have menuAccessMap in currentSession.
+            HttpSession currentSession = request.getSession();
+            if(currentSession != null){
+                UserSettingsRequestDTO userSettingsRequest = new UserSettingsRequestDTO();
+                userSettingsRequest.setLoginId(response.getLoginId());
+                UserSettingsResponseDTO userSettingsResponseDTO = userSettingsService.getUserPreferences(userSettingsRequest);
+                if (userSettingsResponseDTO != null && !StringHelper.isNullorEmpty(userSettingsResponseDTO.getLData())) {
+                    JsonNode jsonNode = JsonHelper.stringToJSON(userSettingsResponseDTO.getLData());
+                    currentSession.setAttribute("showDashboard", jsonNode.get("ShowDashboard"));
+                }
+                currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
+                currentSession.setAttribute("userLogin", response.getLoginId());
+            }
+
+            if (addTipInfoToAuth) {
+                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+                final UserDetails principal = new TipUser(
+                        response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(),
+                        "none", response.getIsSupplier(), response.getModuleId(),
+                        ((request.getSession() != null) ? request.getSession().getId() :null), grantedAuths);
+                authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+                setSessionTimeout(response, request);
+            }
+        } catch (Throwable e) {
+            e.printStackTrace();
+            throw new AuthenticationServiceException(e.getMessage());
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/sfs/callback", method = RequestMethod.POST)
     public String sfsCallback(String username, String businessUnit, HttpServletRequest request, HttpServletResponse resp){
