@@ -115,10 +115,15 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     }
 
     isSelectedRowsBuMismatchedWithUserBu() {
-      let selectedRecords : any[] = this.domain.dataGrid?.getGridInstance()?.getSelectedRowsData();
-      if (isNullOrUndefined(selectedRecords)) {
-        selectedRecords = [];
+      let selectedRecords = []; 
+      let dataGrid = this.domain.dataGrid?.getGridInstance();
+      if (dataGrid) {
+        selectedRecords = dataGrid.getSelectedRowsData();
       }
+      if (isNullOrUndefined(selectedRecords) || selectedRecords.length <= 0) {
+         return false;
+      }
+      
       let hasNonUserBu = selectedRecords.filter(row => this.userData.businessUnit != row.businessUnit);
       return hasNonUserBu.length > 0 ? true : false;
     }
