@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+import java.util.List;
 
 public class GtTransactionInFromTransferDTO {
     //GT_MASTER
@@ -51,6 +52,8 @@ public class GtTransactionInFromTransferDTO {
     
     //For memo text
     private String commentInText;
+    private String useAssetStockLocRel;
+    private List<GtAssetToStockRoomDTO> assetToStockRoomLocationList;
     
     public GtTransactionInFromTransferDTO() {
         
@@ -91,6 +94,7 @@ public class GtTransactionInFromTransferDTO {
         this.partDesc = (String)element[i++];
         this.location = (String) element[i++];
         this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+        this.useAssetStockLocRel = (String) element[i++];
     }
 
     public void setOutMtsn(long outMtsn) {
@@ -364,5 +368,20 @@ public class GtTransactionInFromTransferDTO {
     public void setLocation(String location) {
         this.location = location;
     }
-    
+
+    public String getUseAssetStockLocRel() {
+        return useAssetStockLocRel;
+    }
+
+    public void setUseAssetStockLocRel(String useAssetStockLocRel) {
+        this.useAssetStockLocRel = useAssetStockLocRel;
+    }
+
+    public List<GtAssetToStockRoomDTO> getAssetToStockRoomLocationList() {
+        return assetToStockRoomLocationList;
+    }
+
+    public void setAssetToStockRoomLocationList(List<GtAssetToStockRoomDTO> assetToStockRoomLocationList) {
+        this.assetToStockRoomLocationList = assetToStockRoomLocationList;
+    }
 }

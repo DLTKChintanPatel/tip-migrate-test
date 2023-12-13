@@ -26,6 +26,7 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     private String siteCode;
     private String supplierNumber;
     private List<String> securityGroups;
+    private boolean shouldFetchWorkCenterDescription;
     private String workOrder;
     private String operationCode;
     private Long stepOrder;
@@ -111,6 +112,14 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
         this.supplierNumber = supplierNumber;
     }
 
+    public boolean isShouldFetchWorkCenterDescription() {
+        return shouldFetchWorkCenterDescription;
+    }
+
+    public void setShouldFetchWorkCenterDescription(boolean shouldFetchWorkCenterDescription) {
+        this.shouldFetchWorkCenterDescription = shouldFetchWorkCenterDescription;
+    }
+
     public String getWorkOrder() {
         return workOrder;
     }
@@ -141,8 +150,7 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
-    }
-
+    }   
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

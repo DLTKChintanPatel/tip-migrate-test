@@ -2215,9 +2215,9 @@ public class NotificationTemplateService {
                 sanitizeString(dmRecord.getDocumentIdentifier()));
 
         if (isNullorEmpty(comments)) {
-            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "Reassignment Comment: " + "");
         } else {
-            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "Reassignment Comment: " + comments);
         }
         String evalComment = "",  relComment = "";
         if(dmRecord.getEvalMtsn() != null) {
