@@ -49,8 +49,10 @@ public class WorkCenterDAO extends BaseDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GWorkCenter> criteria = builder.createQuery(GWorkCenter.class);
         Root<GWorkCenter> root = criteria.from(GWorkCenter.class);
-        Root<GLocationWorkCenterRel> subRoot = criteria.from(GLocationWorkCenterRel.class);
+
         List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
 
         if (!StringHelper.isNullorEmpty(req.getrStatus())) {
             predicates.add(builder.equal(root.get("RStatus"), req.getrStatus()));
@@ -75,12 +77,11 @@ public class WorkCenterDAO extends BaseDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getLocateCode())) {
-            predicates.add(builder.equal(root.get("workCenter"), subRoot.get("workCenter")));
-            predicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            Root<GLocationWorkCenterRel> subRoot = criteria.from(GLocationWorkCenterRel.class);
+           predicates.add(builder.equal(root.get("workCenter"), subRoot.get("workCenter")));
+           predicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
             predicates.add(builder.equal(subRoot.get("locateCode"), req.getLocateCode()));
         }
-
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
 
         criteria.select(root)
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
@@ -88,6 +89,7 @@ public class WorkCenterDAO extends BaseDAO {
                 .distinct(true);
 
         List<GWorkCenter> resultList = session.createQuery(criteria).getResultList();
+
         return resultList;
     }
     

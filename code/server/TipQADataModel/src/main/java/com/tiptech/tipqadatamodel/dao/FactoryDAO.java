@@ -90,7 +90,7 @@ public class FactoryDAO extends BaseDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GFactoryCode> criteria = builder.createQuery(GFactoryCode.class);
         Root<GFactoryCode> root = criteria.from(GFactoryCode.class);
-        Root<GLocationFactoryRel> subRoot = criteria.from(GLocationFactoryRel.class);
+
 
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
@@ -117,6 +117,7 @@ public class FactoryDAO extends BaseDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getLocateCode())) {
+            Root<GLocationFactoryRel> subRoot = criteria.from(GLocationFactoryRel.class);
             predicates.add(builder.equal(root.get("factoryCode"), subRoot.get("factoryCode")));
             predicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
             predicates.add(builder.equal(subRoot.get("locateCode"), req.getLocateCode()));
@@ -128,6 +129,7 @@ public class FactoryDAO extends BaseDAO {
                 .distinct(true);
 
         List<GFactoryCode> resultList = session.createQuery(criteria).getResultList();
+        System.out.println("Here is the criteria factory DAO ==>"+ session.createQuery(criteria).unwrap(org.hibernate.Query.class).getQueryString());
         return resultList;
     }
 
