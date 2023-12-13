@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -308,7 +309,7 @@ public class NonconformanceDAO extends BaseDAO {
         return querySingle(Nonconform.class, conditions);
     }
 
-    public Nonconform getNonconformance(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) {
+    public List<Nonconform> getNonconformanceList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         if(operationCode != null) {
@@ -321,7 +322,7 @@ public class NonconformanceDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return querySingle(Nonconform.class, conditions);
+        return queryList(Nonconform.class, conditions);
     }
 
     

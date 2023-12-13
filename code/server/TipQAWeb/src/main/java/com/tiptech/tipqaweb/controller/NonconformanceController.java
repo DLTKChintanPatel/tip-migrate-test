@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
@@ -898,6 +899,30 @@ public class NonconformanceController {
             response = new NonconformanceDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @LoggableProcessScreen
+    @RequestMapping(value = "/nc/getList", method = RequestMethod.PUT)
+    public @ResponseBody
+    List <NonconformanceDTO> getNcRecordList(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        List <NonconformanceDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "IPfrmIpInspect4", "NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsClosure349", "NCtsApprovals349", "NCtsDisposition349"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = nonconformanceService.getNcRecordList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.add(new NonconformanceDTO());
+            response.get(0).setMessage(e.getMessage());
+            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

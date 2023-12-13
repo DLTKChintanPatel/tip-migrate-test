@@ -118,6 +118,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
@@ -209,6 +210,7 @@ import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationReportDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
@@ -3571,9 +3573,6 @@ public class NonconformanceService {
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         } else if (aRequest.getNcsn() > 0) {
             nonconformance = nonconformanceDAO.getNonconformanceNative(aRequest.getNcsn(), aRequest.getBusinessUnit(), userInfo.getLoginId());
-        } else if (aRequest.getWorkOrder() != null) {
-            nonconformance = nonconformanceDAO.getNonconformance(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getStepOrderSub(),
-                                                                            aRequest.getBusinessUnit());
         }
         if (nonconformance != null) {
             BeanUtils.copyProperties(nonconformance, ncResponse, getNullPropertyNames(nonconformance));
@@ -3774,6 +3773,19 @@ public class NonconformanceService {
 //                ncResponse.setRecordAlreadyLocked(false);
 //            }
 //        }
+
+        return ncResponse;
+    }
+
+    public List <NonconformanceDTO> getNcRecordList(NonconformanceGetRequestDTO aRequest) throws Exception {
+        List <NonconformanceDTO> ncResponse = new ArrayList<>();
+
+        List <Nonconform> nonconformanceList = nonconformanceDAO.getNonconformanceList(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(),
+                                                                                        aRequest.getStepOrderSub(), aRequest.getBusinessUnit());
+
+        for(Nonconform ncItem: nonconformanceList) {
+            ncResponse.add(new NonconformanceDTO(ncItem));
+        }
 
         return ncResponse;
     }
