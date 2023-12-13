@@ -121,9 +121,9 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
         selectedRecords = dataGrid.getSelectedRowsData();
       }
       if (isNullOrUndefined(selectedRecords) || selectedRecords.length <= 0) {
-         return false;
+         return true;
       }
-      
+
       let hasNonUserBu = selectedRecords.filter(row => this.userData.businessUnit != row.businessUnit);
       return hasNonUserBu.length > 0 ? true : false;
     }
