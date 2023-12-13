@@ -76,7 +76,7 @@ export class SpcPastResultsListService {
                 "alignment": 'center',
                 "dataField": 'sessionDate',
                 "dataType":  "datetime",
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang["DATE_OF_SESSION"]
             },
             {

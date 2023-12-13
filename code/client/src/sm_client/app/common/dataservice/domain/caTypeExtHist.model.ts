@@ -24,4 +24,5 @@ export interface CaTypeExtHist {
     discrepancyDescTable?: string;
     followUpDesc?: string;
     followUpDescTable?: string;
+    tabOptForContainmentAction?: string;
 }

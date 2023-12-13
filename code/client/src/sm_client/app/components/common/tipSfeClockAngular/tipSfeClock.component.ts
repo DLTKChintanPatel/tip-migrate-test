@@ -1581,7 +1581,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     nonconformanceFindFormGridClickOK(rowData) {
-        this.ncNumber = rowData.ncnumber;
+        if (rowData && rowData.length > 0 && rowData[0].ncnumber) {
+            this.ncNumber = rowData[0].ncnumber;
+        }
     }
 
     clockMulti(alreadyWarn, deferred?: Subject<DeferredReturnVal>) {

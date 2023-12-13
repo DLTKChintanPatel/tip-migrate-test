@@ -676,7 +676,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.setElementState("firstPassApprovalDate", this.caPwadmin?.allowFirstPassYield == "F" ? "T" : "F", this.caType?.activateFirstPass == "F" ? "D" : "O", "F");
 			this.setElementState("actionDueDate", this.domain.getCaPwadmin()?.allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType?.caTypeExt?.forceActionDueDate);
 			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
-            if (this.caType.containment === 'T') {
+            if (this.caType.containment === 'T' && this.caType.caTypeExt.tabOptForContainmentAction == 'C') {
 				this.setElementState("containmentText", "F", "O", this.caType.mustEnterContainmentText);
 			}
 		}
@@ -1680,16 +1680,16 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					}, 0);
                 } else {
                     this.caData.caResults = data.caRecord;
+                    this.domain.setSelectedListRow( this.caData.caResults );
+                    this.domain.setHeaderInfo( this.caData.caResults );
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                     this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                    this.domain.setSelectedListRow(this.caData.caResults);
                     if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsApprovals336) || this.userData.menuAccessMap.CAtsApprovals336 == 'N') {
 						this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                     } else {
 						this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
                     }
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
-                    this.domain.setHeaderInfo( this.caData.caResults );
                 }
             }
         } );
@@ -1755,7 +1755,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caData.calineCaCo[i].caLetter);
             }
             // TWJ-8387 only warn when containment text is filled out
-            if ( this.caData.calineCaCo[i].containImplemented === 'F' && this.caType.containment === 'T' && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caData.calineCaCo[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+            if ( this.caData.calineCaCo[i].containImplemented === 'F' && this.caType.containment === 'T' && this.caType.caTypeExt.tabOptForContainmentAction == 'C'
+                 && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caData.calineCaCo[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caData.calineCaCo[i].caLetter);
             }
             this.validData = true;
