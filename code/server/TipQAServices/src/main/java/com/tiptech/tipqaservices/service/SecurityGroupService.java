@@ -873,22 +873,8 @@ public class SecurityGroupService {
     
     public SecGrpToDispCdRelResponseDTO getSecToDispCdRelList(SecGrpRelListRequestDTO request) {
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
-        List<SecGrpToDispCdRelDTO> res = new ArrayList();
         List<GSecToDisCdRel> secGrpToDispCds = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToDisCdRel.class);
-
-        for(Iterator<GSecToDisCdRel> iterator = secGrpToDispCds.iterator(); iterator.hasNext(); ){
-            SecGrpToDispCdRelDTO obj = new SecGrpToDispCdRelDTO();
-            GSecToDisCdRel currentRelation = iterator.next();
-            BeanUtils.copyProperties(currentRelation, obj);
-            GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(Collections.singletonList(currentRelation.getOrigBusinessUnit()), currentRelation.getDisCode());
-            if( gDispCodes != null ) {
-                obj.setDispCdDesc(gDispCodes.getDisLongDesc());
-                res.add(obj);
-            } else {
-               iterator.remove(); 
-            }
-        }
-        
+        List<SecGrpToDispCdRelDTO> res = filterSecurityGroupToDispCodeRel(secGrpToDispCds);
         response.setSecurityGrpToDispCdRelList(res);
 
         return response;
@@ -1104,4 +1090,17 @@ public class SecurityGroupService {
         return response;
     }
 
+    public List<SecGrpToDispCdRelDTO> filterSecurityGroupToDispCodeRel(List<GSecToDisCdRel> secGrpToDispCds) {
+        List<SecGrpToDispCdRelDTO> secGrpToDisCdRels = new ArrayList<>();
+        for (GSecToDisCdRel currentRelation : secGrpToDispCds) {
+            SecGrpToDispCdRelDTO obj = new SecGrpToDispCdRelDTO();
+            BeanUtils.copyProperties(currentRelation, obj);
+            GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(Collections.singletonList(currentRelation.getOrigBusinessUnit()), currentRelation.getDisCode());
+            if (gDispCodes != null) {
+                obj.setDispCdDesc(gDispCodes.getDisLongDesc());
+                secGrpToDisCdRels.add(obj);
+            }
+        }
+        return secGrpToDisCdRels;
+    }
 }
