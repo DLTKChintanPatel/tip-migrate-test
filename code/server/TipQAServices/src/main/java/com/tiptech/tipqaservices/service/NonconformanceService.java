@@ -3782,15 +3782,11 @@ public class NonconformanceService {
         return ncResponse;
     }
 
-    public List <NonconformanceDTO> getNcRecordList(NonconformanceGetRequestDTO aRequest) throws Exception {
-        List <NonconformanceDTO> ncResponse = new ArrayList<>();
+    public NonconformListResponseDTO getNcRecordList(NonconformanceGetRequestDTO aRequest) throws Exception {
+        NonconformListResponseDTO ncResponse = new NonconformListResponseDTO();
 
-        List <Nonconform> nonconformanceList = nonconformanceDAO.getNonconformanceList(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(),
-                                                                                        aRequest.getStepOrderSub(), aRequest.getBusinessUnit());
-
-        for(Nonconform ncItem: nonconformanceList) {
-            ncResponse.add(new NonconformanceDTO(ncItem));
-        }
+        ncResponse.setNcList(nonconformanceDAO.getNonconformanceList(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(),
+                                                                                        aRequest.getStepOrderSub(), aRequest.getBusinessUnit()));
 
         return ncResponse;
     }

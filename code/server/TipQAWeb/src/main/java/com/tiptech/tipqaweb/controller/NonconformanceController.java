@@ -906,8 +906,8 @@ public class NonconformanceController {
     @LoggableProcessScreen
     @RequestMapping(value = "/nc/getList", method = RequestMethod.PUT)
     public @ResponseBody
-    List <NonconformanceDTO> getNcRecordList(@RequestBody NonconformanceGetRequestDTO aRequest) {
-        List <NonconformanceDTO> response = null;
+    NonconformListResponseDTO getNcRecordList(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        NonconformListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"CAfrmCaProcess1", "IPfrmIpInspect4", "NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsClosure349", "NCtsApprovals349", "NCtsDisposition349"};
         try {
@@ -920,9 +920,9 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.add(new NonconformanceDTO());
-            response.get(0).setMessage(e.getMessage());
-            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response = new NonconformListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -80,10 +80,6 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public NonconformanceDTO() {
     }
 
-    public NonconformanceDTO(Nonconform ncRecord) {
-        this.ncRecord = ncRecord;
-    }
-
     public List<TraceableElementDTO> getSerialMaster() {
         return serialMaster;
     }
