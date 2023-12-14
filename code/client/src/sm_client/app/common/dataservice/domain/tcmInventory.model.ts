@@ -62,5 +62,5 @@ export interface TcmInventory extends DomainBase {
     purchasingUom?: string;
     risn?: number;
     remainingContainerQty?: number;
-    reasonForAdjustmentMtsn?: string;
+    reasonForAdjustment?: string;
 }
