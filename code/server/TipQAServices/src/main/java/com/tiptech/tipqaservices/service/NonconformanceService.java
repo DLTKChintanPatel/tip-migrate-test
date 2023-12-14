@@ -535,8 +535,13 @@ public class NonconformanceService {
         } else {
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         }
-        copyProperties(nonconformance, ncResponse, getNullPropertyNames(nonconformance));
 
+        if(aRequest.isShouldFetchWorkCenterDescription()) {
+            GWorkCenter workCenter = workCenterDAO.getWorkCenter(nonconformance.getWorkCenter(), List.of(nonconformance.getBusinessUnit()));
+            nonconformance.setWorkCenterDesc(workCenter.getWcDesc());
+        }
+
+        copyProperties(nonconformance, ncResponse, getNullPropertyNames(nonconformance));
         ncResponse.setNcRecord(nonconformance);
 
         List<NcLineDTO> nclines = getNclineDTOs(ncResponse.getNcsn(), ncResponse.getBusinessUnit());

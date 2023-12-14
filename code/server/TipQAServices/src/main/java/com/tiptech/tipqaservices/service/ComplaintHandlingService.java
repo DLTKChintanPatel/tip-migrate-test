@@ -36,7 +36,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
@@ -81,6 +81,7 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
+import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -3860,10 +3861,8 @@ public class ComplaintHandlingService {
             if("T".equals(chTypeObj.getResetEscIfReassign())){
                 setCHEscalationInfo(null, chTypeObj, chRecord);
             }
-            LoginIdRequestDTO loginIdRequestDTO = new LoginIdRequestDTO();
-            loginIdRequestDTO.setLoginid(req.getNewChWhoResp());
-            LoginIdResponseDTO loginIdResponseDTO = accessControlService.getLoginIdData(loginIdRequestDTO);
-            chRecord.setChDeptResp(loginIdResponseDTO.getCurrentBusinessUnit().getDeptNum());
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(req.getNewChWhoResp(), chRecord.getBusinessUnit());
+            chRecord.setChDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
         }
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
