@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 public class GtTransactionInFromSupplierDTO {
     private String toolNum;
@@ -51,6 +52,8 @@ public class GtTransactionInFromSupplierDTO {
     private String businessUnit;
     private String commentInText;
     private Date inDate;
+    private String useAssetStockLocRel;
+    private List<GtAssetToStockRoomDTO> assetToStockRoomLocationList;
 
     public void setInDate(Date inDate) {
         this.inDate = inDate;
@@ -111,6 +114,7 @@ public class GtTransactionInFromSupplierDTO {
         this.businessUnit = (String) element[i++];
         this.outMtsn = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
+        this.useAssetStockLocRel = (String) element[i++];
     }
 
     public String getToolNum() {
@@ -432,5 +436,20 @@ public class GtTransactionInFromSupplierDTO {
     public void setContractAuthDate(Date contractAuthDate) {
         this.contractAuthDate = contractAuthDate;
     }
-    
+
+    public String getUseAssetStockLocRel() {
+        return useAssetStockLocRel;
+    }
+
+    public void setUseAssetStockLocRel(String useAssetStockLocRel) {
+        this.useAssetStockLocRel = useAssetStockLocRel;
+    }
+
+    public List<GtAssetToStockRoomDTO> getAssetToStockRoomLocationList() {
+        return assetToStockRoomLocationList;
+    }
+
+    public void setAssetToStockRoomLocationList(List<GtAssetToStockRoomDTO> assetToStockRoomLocationList) {
+        this.assetToStockRoomLocationList = assetToStockRoomLocationList;
+    }
 }

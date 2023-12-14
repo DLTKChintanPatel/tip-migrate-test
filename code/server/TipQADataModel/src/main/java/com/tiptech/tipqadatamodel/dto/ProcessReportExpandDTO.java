@@ -1,6 +1,12 @@
 // LINT_TAG EE17EC69FCD24CBE270398A3DD296A8E18E143102DC6E0065458EBC984EBB245
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
+import java.util.Date;
 import java.util.List;
 
 public class ProcessReportExpandDTO {
@@ -26,6 +32,7 @@ public class ProcessReportExpandDTO {
     private List<CustomReportFieldDTO> custom2;
     private List<CustomReportFieldDTO> custom3;
     private List<CustomReportFieldDTO> custom4;
+
 
     public ProcessReportExpandDTO() {
     }
@@ -64,6 +71,8 @@ public class ProcessReportExpandDTO {
             this.attachmentNames4 = sect.getAttachmentNames();
             this.custom4 = sect.getCustomData();
         }
+
+
     }
 
     public String getLetter() {
@@ -201,4 +210,6 @@ public class ProcessReportExpandDTO {
     public void setCustom4(List<CustomReportFieldDTO> custom4) {
         this.custom4 = custom4;
     }
+
+
 }
