@@ -5,7 +5,7 @@ import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import $log from 'hlog';
-import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
+import { hideModal, openTabFunction, removeNegativeTabIndexFromExistingModals, showModal } from '../../utils/htmlComponentUtils';
 import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
@@ -482,6 +482,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     woNotes: string;
     skipLowerLevelValidation: boolean;
     isTcLowerGridFirstLoad: boolean;
+    restoreTabIndex: Function;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -7133,24 +7134,45 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (this.currentLowerLevelTransactionType.transactionType === "P" 
                     && ((this.totalQtyRequired - this.totalQuantityIssued) < this.transactMaterialModalTransactionQuantity)) {
                         let docRef = document.getElementById('transactMaterialModalTransactionQuantity');
+                        this.warningMessageYesNo = this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE");
+                        this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+                        // showModal("#transactWarningMessageYesNoModal");
                         this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
                             MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.continueTransactMaterialModalClickTransact();
                             } else {
-                                // this.focusId = "transactMaterialModalTransactionQuantity";
-                                // this.doFocus();
+                                this.focusId = "transactMaterialModalTransactionQuantity";
+                                this.doFocus();
                                 // docRef.focus();
                                 // this.domain.dispatchEvent("FOCUS_ON_TRANSACT_QTY")
-                                let a = $('#transactMaterialModalTransactionQuantity');
-                                a.trigger('focus');
+                                // let a = $('#transactMaterialModalTransactionQuantity');
+                                // a.trigger('focus');
                             }
                         });
+                        
                 } else {
                     this.continueTransactMaterialModalClickTransact();
                 }
             }
         }
+    }
+
+    clickYesTransact() {
+        if (this.restoreTabIndex) {
+            this.restoreTabIndex();
+        }
+        this.continueTransactMaterialModalClickTransact();
+    }
+
+    clickNoTransact() {
+        // this.focusId = "transactMaterialModalTransactionQuantity";
+        // this.doFocus();
+        hideModal("#transactWarningMessageYesNoModal");
+        super.doFocus("#transactMaterialModalTransactionQuantity");
+        // if (this.restoreTabIndex) {
+        //     this.restoreTabIndex();
+        // }
     }
 
     continueTransactMaterialModalClickTransact(): void {

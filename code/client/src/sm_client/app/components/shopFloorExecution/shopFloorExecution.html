@@ -2648,7 +2648,7 @@
                                     <label>{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id='transactMaterialModalTransactionQuantity' type="number" [disabled]="disableToalQtyToAllocate" class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" (keypress)="makeValidFloatingPointData()"/>
+                                    <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate" class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" (keypress)="makeValidFloatingPointData()"/>
                                 </div>
                             </div>
                         </div>
@@ -3328,6 +3328,21 @@
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton193' type="button" class="btn btn-default" data-dismiss="modal" (click)="clickNoTracability()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
                     <button id='shopFloorExecutionButton194' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickYesTracability()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yes No warning modal Transact Material -->
+    <div class="modal" id="transactWarningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{warningMessageYesNo}}
+                </div>
+                <div class="modal-footer">
+                    <button id='shopFloorExecutionButton193' type="button" class="btn btn-default" (click)="clickNoTransact()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                    <button id='shopFloorExecutionButton194' type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickYesTransact()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
                 </div>
             </div>
         </div>
