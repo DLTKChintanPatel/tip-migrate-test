@@ -667,7 +667,7 @@ public class TCMInventoryMasterService {
             inventory.setCommentMtsn(memosDAO.updateMemo(session, "TCM", req.getCommentText(), req.getBusinessUnit(), inventory.getCommentMtsn()));
         }
         
-        inventory.setReasonForAdjustmentMtsn(memosDAO.updateMemo(session, "TCM", req.getReasonForAdjustmentText(), req.getBusinessUnit(), inventory.getReasonForAdjustmentMtsn()));
+        inventory.setReasonForAdjustment(req.getReasonForAdjustmentText());
 
         TipUtils.dateEqual(now, now);
         Long days = partObj.getShelfLife();
@@ -1653,7 +1653,7 @@ public class TCMInventoryMasterService {
                 existingMemoText = existingMemoText.concat(request.getCommentText());
                 long mtsn = memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
                 inventory.setCommentMtsn(mtsn);
-                inventory.setReasonForAdjustmentMtsn(mtsn);
+                inventory.setReasonForAdjustment(request.getCommentText().substring(0, 200));
             }
 
             if(!isNull(request.getAttachmentGroup()) && request.getAttachmentGroup() > 0 ){
@@ -2375,7 +2375,7 @@ public class TCMInventoryMasterService {
                     existingMemoText = existingMemoText.concat(req.getMassComments());
                     long mtsn = memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
                     inventory.setCommentMtsn(mtsn);
-                    inventory.setReasonForAdjustmentMtsn(mtsn);
+                    inventory.setReasonForAdjustment(req.getMassComments());
                 }
 
                 if(!isNull(req.getAttachmentGroup()) && req.getAttachmentGroup() > 0 ){

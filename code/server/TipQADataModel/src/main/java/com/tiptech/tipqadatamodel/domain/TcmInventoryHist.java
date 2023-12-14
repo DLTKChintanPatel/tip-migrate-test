@@ -86,7 +86,7 @@ public class TcmInventoryHist extends DomainBase {
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
     private BigDecimal remainingContainerQty;
-    private long reasonForAdjustmentMtsn;
+    private String reasonForAdjustment;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -544,11 +544,11 @@ public class TcmInventoryHist extends DomainBase {
         this.remainingContainerQty = remainingContainerQty;
     }
     
-    public long getReasonForAdjustmentMtsn() {
-        return reasonForAdjustmentMtsn;
+    public String getReasonForAdjustment() {
+        return reasonForAdjustment;
     }
     
-    public void setReasonForAdjustmentMtsn(long reasonForAdjustmentMtsn) {
-        this.reasonForAdjustmentMtsn = reasonForAdjustmentMtsn;
+    public void setReasonForAdjustment(String reasonForAdjustment) {
+        this.reasonForAdjustment = reasonForAdjustment;
     }
 }
