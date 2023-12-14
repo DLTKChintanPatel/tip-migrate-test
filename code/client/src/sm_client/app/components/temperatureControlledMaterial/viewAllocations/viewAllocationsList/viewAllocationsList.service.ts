@@ -346,6 +346,11 @@ export class ViewAllocationsListService {
           },
           {
             "alignment": 'center',
+            "dataField": 'warehouse',
+            "caption":   lang["WAREHOUSE"]
+          },
+          {
+            "alignment": 'center',
             "dataField": 'customerCode',
             "caption":   lang["CUSTOMER_CODE"]
           },
@@ -353,6 +358,11 @@ export class ViewAllocationsListService {
             "alignment": 'center',
             "dataField": 'transactionType',
             "caption":   lang["TRANSACTION_TYPE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'reasonCode',
+            "caption":   lang["REASON_CODE"]
           },
       ];
       return columns;

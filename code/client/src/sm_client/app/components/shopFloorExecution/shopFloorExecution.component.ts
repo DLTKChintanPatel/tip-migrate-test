@@ -837,9 +837,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         
         this.subscribeToEventQueueService(this.domain, "FOCUS_ON_TRANSACT_QTY",() => {
             setTimeout(()=>{
+                this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
                 this.focusId = "transactMaterialModalTransactionQuantity";
                 
                 this.doFocus();
+
+                this.restoreTabIndex();
             }, 100);
         });
 
