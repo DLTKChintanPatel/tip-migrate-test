@@ -825,9 +825,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
                 let doesNcExist = false;
-                if((!data.message || data.messageType === 'INFO')) {
-                    for(var i = 0;i < data.length; i++) {
-                        if(data[i].ncRecord.ncStatus != 'VD') {
+                if(!data.message) {
+                    for(var i = 0;i < data.ncList.length; i++) {
+                        if(data.ncList[i].ncStatus != 'VD') {
                             doesNcExist = true;
                         }
                     }
