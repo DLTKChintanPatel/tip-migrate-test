@@ -42,6 +42,7 @@ import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/
 import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { map } from "rxjs/operators";
+import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -52,7 +53,7 @@ type ProcessReportOption = {
 	includeTaskPlanning?: boolean;
 	businessUnit?: string;
     useEmail?: boolean;
-    includePopUpInformation?: any;
+    includePopUpInformation?: boolean;
 }
 
 @Component({
@@ -118,6 +119,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.reassignFindForm.componentSetter(element);
     }
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.domain.popup5WhyComponent.componentSetter(element);
+    }
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -157,6 +161,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.domain.pwadminLoaded = this.getPwadmin();
         this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
     }
 
     ngOnDestroy(): void {
@@ -694,6 +699,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             params.casnList = this.domain.gridList.map(item => item.casn);
         }
         params.casn = this.domain.selectedListRow.casn;
+        params.includePopUpInformation = this.processReport.includePopUpInformation;
         return params;
     }
 

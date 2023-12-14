@@ -38,6 +38,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { StateParams } from "@uirouter/core";
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -49,6 +50,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    isScreenViewOnly: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
@@ -83,6 +85,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     zoomElement: TipQaUiElement;
     splittedWarningMsgs: string[];
+    stateParams: StateParams;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -101,6 +104,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 	ngOnInit(): void {		
 		super.onInit();
+        this.isScreenViewOnly = false;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
@@ -811,6 +816,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.isScreenViewOnly = true;
     }
 
     setIsStatusViewOnly(disabled: boolean, canEditThisStatus: boolean = false): void {
@@ -1097,17 +1103,21 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WPD') {
             let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 75) : false;
-            super.navigateToPage('ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75 });
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
+            super.navigateToPage('ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75,
+        "autoDisplayPopup84":  isAutoDisplayPopup84});
         } else if (this.ncRecord.ncStatus == 'WD') {
             if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F') {
                 super.navigateToPage('ncidentification');
             } else {
-                super.navigateToPage('ncdisposition');
+                let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncType.typeDisPopup == 84) : false;
+                super.navigateToPage( 'ncdisposition' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
             }
         } else if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
         } else if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            super.navigateToPage('ncclosure');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T' && this.ncRecord.ncStatus == 'CLS' && this.ncType.typeClsPopup == 84) : false;
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
     }
 
@@ -1214,6 +1224,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 } else {
+                    if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
+                        this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                    }
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
@@ -1564,5 +1577,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     clickSplittedWarningYes(): void {
         this.splittedWarningMsgs.splice(0, 1);
         this.showNextSplittedWarningMessage();
+    }
+
+    openPopup(popupVal): void {
+        if (popupVal === 84) {
+            this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+        }
     }
 }

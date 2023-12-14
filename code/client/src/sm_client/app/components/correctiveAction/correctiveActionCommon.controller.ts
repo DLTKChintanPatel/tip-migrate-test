@@ -55,6 +55,7 @@ import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 
+
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
 export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
@@ -135,6 +136,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         parentType?: any;
     } = {}
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    fiveWhyPopUpTitle: string;
+    moduleName: string;
 
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -146,6 +149,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.moduleName = "CA";
         this.domain.allAttachmentBarComponents = [];
     }
 
@@ -1665,5 +1669,22 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //     }
     //     return doLogout;
     // }
+
+    openPopup82(isScreenViewOnly: boolean, caRecord, isRequired, letter) {
+        return new Promise((resolve, reject) => {
+            this.domain.popup5WhyComponent.loadComponent().then((element) => {
+                let params = {
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : caRecord.casn,
+                    letter : letter,
+                    record : caRecord,
+                    isRequired : isRequired 
+                };
+                this.moduleName = "CA";
+                element.openPopup5Why(params);
+                resolve('');
+             });
+        });
+    }
 
 }

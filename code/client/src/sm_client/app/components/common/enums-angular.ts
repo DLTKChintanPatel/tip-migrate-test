@@ -33,6 +33,7 @@ export class Enums {
   frequencyTypeList = frequencyTypeList;
   COLLAPSIBLE_PANEL_STATE = COLLAPSIBLE_PANEL_STATE;
   INVENTORY_STATUS_TYPES = INVENTORY_STATUS_TYPES;
+  POP_UP_5_WHY_TITLES = POP_UP_5_WHY_TITLES;
 
   constructor() {};
 }
@@ -2850,6 +2851,12 @@ export enum STATUS_CODE_TYPE {
   PART,
   COMMODITY,
   ALL
+}
+
+export enum POP_UP_5_WHY_TITLES {
+  NC_5_WHY_POPUP_TITLE="Popup Id 84 - NC 5 Why Popup",
+  CA_5_WHY_POPUP_TITLE="Popup Id 82 - CA 5 Why Popup",
+  CH_5_WHY_POPUP_TITLE="Popup Id 83 - CH 5 Why Popup"
 }
 
 export enum EMAIL_TEMPLATE_NAMES {

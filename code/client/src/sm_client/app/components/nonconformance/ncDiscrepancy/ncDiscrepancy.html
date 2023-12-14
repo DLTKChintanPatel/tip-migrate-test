@@ -46,9 +46,9 @@
                         <button id='ncDiscrepancyButton11' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()"
                             [hidden]="ncLineItem.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType?.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType?.activateDis == 'T')"
                             [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].TASK_PLANNING}}</button>
-                        <button id='ncDiscrepancyButton12' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup75()"
-                            [hidden]="ncType?.typePrePopup != 75"
-                            [disabled]="isFromNcUIConfig || isPopup75ModalReadOnly || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
+                        <button id='ncDiscrepancyButton12' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup(ncType.typePrePopup)"
+                            [hidden]="ncType?.typePrePopup === 0"
+                            [disabled]="isFromNcUIConfig || (isPopup75ModalReadOnly && ncType?.typePrePopup === 75) || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
                             <button id='ncDiscrepancyButton13' class="btn btn-primary btn-md" [disabled] = "!domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit" type="button" name="button" (click)="openWcaComments()" *ngIf="!isStatusViewOnly && ncPwAdmin?.allowEarlyEditWclComments == 'T' &&(ncRecord?.ncStatus =='NEW' || ncRecord?.ncStatus =='SPR' ) ">{{vari[0].PRE_FILL_WCA_COMMENTS}}</button>
                     </div>
                 </div>

@@ -23,6 +23,10 @@
             <div class="pull-right">
                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                     <button id='ncCauseCorrectiveActionButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData?.isWebAdmin" [disabled] = "ncTypeSetupDomain?.screenIsViewOnly" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button id='ncCauseCorrectiveActionButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeCaPopup)"
+                    [ngClass]="{'required-button': ncType?.frcCmpltCaPop == 'T'}"
+                    [hidden]="ncType?.typeCaPopup === 0"
+                    [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
                 </div>
             </div>
         </div>
