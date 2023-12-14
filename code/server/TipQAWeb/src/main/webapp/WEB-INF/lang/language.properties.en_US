@@ -11795,5 +11795,9 @@ FOLLOWING_FIELDS_ARE_EMPTY=The following fields are empty (%1%) and can cause in
 INITIATE_RI_WITHOUT_REQUIRING_INSPECTION = Receiver Number: %1% is set to Inspection Required = False.\nPlease select 'Update and Continue' to set Inspection Required = True, 'Continue' to process Receiver with no inspection,
 PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_COMBINATION=Prior Usage Of Part Number/Serial Number Combination
 NC_THAT_MATHCES_SERIAL_AND_PART_NUMBER_COMBINATION=The following Nonconformances have a matching Serial Number/Part Numnber combination with the current Nonconformance
+FIVE_WHY_POPUP=5 Why Popup
+WHY=Why?
+ROOT_CAUSE = Root Cause
+THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES=The associated Popup is not complete with all required data entries
 NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED = One or more Nonconformance records are associate to this step so it cannot be deleted
 NC_RECORDS_ASSOCIATED_SO_ROUTE_CODE_CANNOT_BE_CHANGED = One or more Nonconformance records are associate to this Work Order so Route Template Used cannot be changed
