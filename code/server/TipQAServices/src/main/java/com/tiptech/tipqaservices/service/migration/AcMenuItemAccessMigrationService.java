@@ -67,6 +67,9 @@ public class AcMenuItemAccessMigrationService extends BaseMigrationService {
                     continue;
                 }
                 AcSecurityGroup securityGroupRecord = securityDAO.getSecurityGroup(securityGroup, acMenuItemDTOs.get(0).getBusinessUnit());
+                if (securityGroupRecord == null) {
+                    continue;
+                }
                 migrationDTO.setMenuItemsAccessList(acMenuItemDTOs);
                 migrationDTO.setSecurityGroupDescription(securityGroupRecord.getSecurityDesc());
                 String pwadminKey = acMenuItemDTOs.get(0).getSecurityGroup() + "-" + acMenuItemDTOs.get(0).getBusinessUnit();
