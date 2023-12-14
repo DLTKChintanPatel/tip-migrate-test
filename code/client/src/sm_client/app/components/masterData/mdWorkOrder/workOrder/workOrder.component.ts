@@ -26,6 +26,8 @@ import { validatePartNumAndPopulateRequestDTO } from "src/sm_client/app/common/d
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import NonconformanceService from "../../../nonconformance/nonconformance.service";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 
 
 @Component({
@@ -105,7 +107,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
    
 
-    constructor(private workOrderService: WorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(private workOrderService: WorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, public nonconformanceService: NonconformanceService) {
         super('workOrder', domain, tipSharedService);
     ;
     }
@@ -724,25 +726,45 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
 
     routeCodeFindFormGridClickOK(rows: RouteCodeFindFormEvent): void {
-        let routeCodeRowData = rows[0];
-        let warningMessage = this.vari[0].ROUTING_TEMPLATE_APPLIED_WO;
-        warningMessage = warningMessage.replace("%1%", routeCodeRowData.routeCode);
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.okClick();
-        })
-        this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
-        this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
-        this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
-        this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-        //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
-        this.workOrderData.planNumber = routeCodeRowData.planNumber;
-        this.workOrderData.planRevision = routeCodeRowData.planRevision;
-        this.workOrderData.woRoutingTemplate = "";
-        this.workOrderData.woRoutingTemplateRev = null;
-        this.skipSpecificRouting = false;
-        this.domain.recordEdited = true;
-        this.dataChanged();
-        this.getWorkOrderAssociatedPlan();
+        let request: NonconformanceGetRequestDTO = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "workOrder":      this.workOrderData.workOrder,
+        };
+        this.nonconformanceService.getNcRecordList(request)
+            .subscribe(data => {
+                let doesNcExist = false;
+                if(!data.message) {
+                    for(var i = 0;i < data.ncList.length; i++) {
+                        if(data.ncList[i].ncStatus != 'VD') {
+                            doesNcExist = true;
+                        }
+                    }
+                }
+                if (doesNcExist) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_ROUTE_CODE_CANNOT_BE_CHANGED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let routeCodeRowData = rows[0];
+                    let warningMessage = this.vari[0].ROUTING_TEMPLATE_APPLIED_WO;
+                    warningMessage = warningMessage.replace("%1%", routeCodeRowData.routeCode);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.okClick();
+                    })
+                    this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
+                    this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
+                    this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
+                    this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
+                    //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+                    this.workOrderData.planNumber = routeCodeRowData.planNumber;
+                    this.workOrderData.planRevision = routeCodeRowData.planRevision;
+                    this.workOrderData.woRoutingTemplate = "";
+                    this.workOrderData.woRoutingTemplateRev = null;
+                    this.skipSpecificRouting = false;
+                    this.domain.recordEdited = true;
+                    this.dataChanged();
+                    this.getWorkOrderAssociatedPlan();
+                }
+            });  
     }
 
     // End Find Form

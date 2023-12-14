@@ -31,6 +31,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import NonconformanceService from '../../nonconformance/nonconformance.service';
+import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 
 
 
@@ -141,7 +143,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.workOrderFindFormComponent.componentSetter(element);
     }
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService) {
+    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService, 
+                  public nonconformanceService: NonconformanceService) {
         super( 'workInstructionStepRelation', domain, tipSharedService );
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -812,27 +815,50 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     deleteStepRelation() {
-        this.domain.recordEdited = true;
-        this.selectedStep.RStatus = 'I';
-        this.deletedStepRelationList.push(this.selectedStep);
-        this.updateSaveStepsList(this.selectedStep);
-        this.clearUpdatedOpStepsList(this.selectedStep);
-        this.opStepListGridData.splice(this.selectedStepIndex, 1);
-        if (this.opStepListGridData.length > 0) {
-            if (this.selectedStepIndex == 0) {
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
-                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
-            } else {
-                this.selectedStepIndex--;
-                this.newRec = this.selectedStepIndex;
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
-                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
-            }
-            let dataGrid = this.workOrderStepGridComponent.getGridInstance();
-            dataGrid.selectRows([this.selectedStep], false);
-        }
+        let request: NonconformanceGetRequestDTO = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "workOrder":      this.selectedStep.workOrder,
+            "operationCode":  this.selectedStep.operationCode,
+            "stepOrder":      this.selectedStep.stepOrder,
+            "stepOrderSub":   this.selectedStep.stepOrderSub
+        };
+        this.nonconformanceService.getNcRecordList(request)
+            .subscribe(data => {
+                let doesNcExist = false;
+                if(!data.message) {
+                    for(var i = 0;i < data.ncList.length; i++) {
+                        if(data.ncList[i].ncStatus != 'VD') {
+                            doesNcExist = true;
+                        }
+                    }
+                }
+                if (doesNcExist) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.recordEdited = true;
+                    this.selectedStep.RStatus = 'I';
+                    this.deletedStepRelationList.push(this.selectedStep);
+                    this.updateSaveStepsList(this.selectedStep);
+                    this.clearUpdatedOpStepsList(this.selectedStep);
+                    this.opStepListGridData.splice(this.selectedStepIndex, 1);
+                    if (this.opStepListGridData.length > 0) {
+                        if (this.selectedStepIndex == 0) {
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                            this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                            this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                        } else {
+                            this.selectedStepIndex--;
+                            this.newRec = this.selectedStepIndex;
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                            this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                            this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                        }
+                        let dataGrid = this.workOrderStepGridComponent.getGridInstance();
+                        dataGrid.selectRows([this.selectedStep], false);
+                    }
+                }
+            });     
     }
 
     applyRequest() {
