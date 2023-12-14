@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: TIP
-       date: 11/28/2023
+       date: 12/14/2023
    versions: 10.18
       issue: 2016681
-       desc: Add new data elements to the IM_MATERIAL_ALLOCATION table
+       desc: Add new columns in IM_MATERIAL_ALLOCATION table and add new query builder fields for View Allocation screen
 */
 DECLARE 
 	filename varchar(10);
@@ -14,7 +14,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o231128b';
+	filename := 'o231214b';
 	res := update_begin_step(filename, '10.18');
 	
 	IF res = 1 THEN
