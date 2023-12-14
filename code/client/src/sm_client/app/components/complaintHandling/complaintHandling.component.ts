@@ -52,6 +52,7 @@ import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/
 import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 
 @Component({
     selector: 'complainthandling',
@@ -109,6 +110,11 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     subscriptionIdentifiers: GSubscriptionIdent[];
     processParams: ChProcessReportRequestDTO;
+    moduleName: string;
+
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.domain.popup5WhyComponent.componentSetter(element);
+    }
 
     @ViewChild('chTypeGrid') chTypeDataGrid: GridComponent;
     @ViewChild('chSubscriptionGrid') chSubscriptionDataGrid: GridComponent;
@@ -202,7 +208,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             let loginIdFindFormEvent: LoginIdFindFormEvent = payload.payload.event;
             this.loginIdFindFormGridClickOK(loginIdFindFormEvent);
         })
-        
+        this.moduleName = 'CH';
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
     }
 
 

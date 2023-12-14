@@ -701,6 +701,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.domain.isChCreating = false;
                         this.domain.setChType("");
                         this.domain.setChTypeObject({});
+                        this.domain.firstLetterAdded = true;
                         super.navigateToPage('chproductcomplaint');
                     }
                     if (this.userData.restrictSupplier) {

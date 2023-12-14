@@ -451,7 +451,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             }
             setTimeout(() => {
                 self.dataLoading = false;
-                this.calculateToleranceFieldValues();
+                this.calculateToleranceFieldValues(true);
             }, 300);
         }
     }
@@ -982,7 +982,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         }
     }
 
-    calculateToleranceFieldValues() {
+    calculateToleranceFieldValues(isLoadingInitialData: boolean = false) {
         if (!this.dataLoading && this.domain.record) {
             switch ( this.domain.record.toleranceType ) {
                 case "B":
@@ -1015,7 +1015,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 default:
                     break;
             }
-            this.dataChanged();
+            if(!isLoadingInitialData) {
+                this.dataChanged();
+            }
         }
     }
 

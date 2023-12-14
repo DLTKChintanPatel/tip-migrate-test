@@ -6,6 +6,7 @@ export const caCauseCorrectiveActionState: Ng2StateDeclaration = {
   url: "/cacausecorrectiveaction",
   component: CaCauseCorrectiveActionComponent,
   params: {
-    "caTaskPlanSaved":	null
+    "caTaskPlanSaved":	null,
+    "autoDisplayPopup82": false,
   }
 };

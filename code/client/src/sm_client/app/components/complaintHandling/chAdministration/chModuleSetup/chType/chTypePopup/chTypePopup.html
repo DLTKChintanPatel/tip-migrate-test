@@ -1,0 +1,94 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-offset-7 col-md-2">
+            <label>{{ vari[0].MUST_COMPLETE }}</label>
+        </div>
+        <div class="col-md-2">
+            <label>{{ vari[0].AUTO_DISPLAY }}</label>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <label>{{ vari[0].PRODUCT_COMPLAINT }}</label>
+        </div>
+        <div class="col-md-3">
+            <select id='chTypePopupDropdown1' class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.typeCompPopup" (ngModelChange)="popupModified()">
+            <option *ngFor="let option of popupListforComplaint" [ngValue]="option.value">{{option.label}}</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button id='chPopUpButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="domain.currentSelectedRecord.typeCompPopup == 0"
+                (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeCompPopup, domain.currentSelectedRecord.frcCmpltCompPop)">{{vari[0].PREVIEW}}</button>
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup1' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcCmpltCompPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeCompPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup2' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcDsplyCompPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeCompPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <label>{{ vari[0].CAUSE_CORRECTIVE_ACTION }}</label>
+        </div>
+        <div class="col-md-3">
+            <select id='chTypePopupDropdown2' class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.typeCaPopup" (ngModelChange)="popupModified()">
+                <option *ngFor="let option of popupListforCa" [ngValue]="option.value">{{option.label}}</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button id='chPopUpButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="domain.currentSelectedRecord.typeCaPopup == 0"
+                (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeCaPopup, domain.currentSelectedRecord.frcCmpltCaPop)">{{vari[0].PREVIEW}}</button>
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup3' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcCmpltCaPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeCaPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup4' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcDsplyCaPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeCaPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <label>{{ vari[0].EVALUATION }}</label>
+        </div>
+        <div class="col-md-3">
+            <select id='chTypePopupDropdown2' class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.typeEvalPopup" (ngModelChange)="popupModified()">
+                <option *ngFor="let option of popupListforEval" [ngValue]="option.value">{{option.label}}</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button id='chPopUpButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="domain.currentSelectedRecord.typeEvalPopup == 0"
+                (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeEvalPopup, domain.currentSelectedRecord.frcCmpltEvalPop)">{{vari[0].PREVIEW}}</button>
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup3' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcCmpltEvalPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeEvalPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup4' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcDsplyEvalPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeEvalPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <label>{{ vari[0].CLOSURE }}</label>
+        </div>
+        <div class="col-md-3">
+            <select id='chTypePopupDropdown3' class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.typeClsPopup" (ngModelChange)="popupModified()"
+            (focus)="helpModalListener(vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" >
+                <option *ngFor="let option of popupListforCLS" [ngValue]="option.value">{{option.label}}</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button id='chPopUpButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="domain.currentSelectedRecord.typeClsPopup == 0"
+                (click)="clickPreviewPopUp(domain.currentSelectedRecord.typeClsPopup, domain.currentSelectedRecord.frcCmpltClsPop)">{{vari[0].PREVIEW}}</button>
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup5' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcCmpltClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeClsPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+        <div class="col-md-2">
+            <input id='chTypePopup6' type="checkbox" [(ngModel)]="domain.currentSelectedRecord.frcDsplyClsPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.typeClsPopup == 0" (ngModelChange)="dataModified()">
+        </div>
+    </div>
+</div>
+
+<tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="popup5WhyComponent.componentLoaded"></tip-5why-popup>

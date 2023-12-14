@@ -29,6 +29,7 @@ import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.mod
 import { ChCcaListDTO } from "src/sm_client/app/common/dataservice/dto/chCcaListDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import $log from 'hlog';
+import { StateParams} from "@uirouter/core";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
@@ -80,7 +81,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     inserCaText: boolean;
     insertCauseText: boolean;
     validData: boolean;
-
+    stateParams: StateParams;
     sortableOptionsGeneralView : TipUiSortableOptions;
     sortableOptionsAdminDrawerView: TipUiSortableOptions;
     generalView: TipQaUiElement[] = [];
@@ -123,6 +124,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.currentNumber = 0;
         this.letterHighest = 'A';
         this.domain.isFromChUIConfig = false;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.sName = this.lastDotName(this.tipSharedService.stateInfoService.getCurrentState());
         if ( this.tipSharedService.stateInfoService.getCurrentState().includes('chtypeuiconfig') ) {
             this.domain.isFromChUIConfig = true;
@@ -1107,7 +1109,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             super.navigateToPage( 'chapprovals' );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
-            super.navigateToPage( 'chclosure' );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chRecord.chStatus == 'CLS' && this.chTypeObject.typeClsPopup == 83) : false;
+            super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
     }
 
@@ -1172,8 +1175,12 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             }
                         }
                     }
-                    if ( !userCanEdit || !self.canEditThisStatus || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.chRecord.chWhoResp, MODULE_NAME.CH ) ) ) {
+                    let screenIsViewOnly = !userCanEdit || !self.canEditThisStatus || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.chRecord.chWhoResp, MODULE_NAME.CH ) );
+                    if (screenIsViewOnly) {
                         self.setScreenViewOnly();
+                    }
+                    if (this.stateParams.autoDisplayPopup83) {
+                        this.openPopup83(screenIsViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCaPop === 'T') ? true : false, this.chLineItem.chLetter);
                     }
                 }
 
@@ -1568,5 +1575,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     userCanEditCauseCorrective(): boolean {
         return this.userData.menuAccessMap.CHtsCause503 && this.userData.menuAccessMap.CHtsCause503.accessType == 'E';
+    }
+
+    openPopup(popupVal) {
+        if (popupVal == 83) {
+            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCaPop === 'T'), this.chLineItem.chLetter);
+        }
     }
 }

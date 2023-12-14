@@ -72,6 +72,7 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../c
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
 import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -228,6 +229,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    fiveWhyPopUpTitle: string;
+    moduleName: string;
     
    
 
@@ -241,7 +244,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     onInit() {
         super.onInit();
         this.getPwAdmin();
-        
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
@@ -2044,5 +2046,20 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     showMessageBox(msg: string, modalMode: string): Promise<string> {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), modalMode);
+    }
+    openPopup84(isScreenViewOnly: boolean, ncRecord, isRequired, letter) {
+        return new Promise((resolve, reject) => {
+            this.domain.popup5WhyComponent.loadComponent().then((element) => {
+                let params = {
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : ncRecord.ncsn,
+                    letter : letter,
+                    record : ncRecord,
+                    isRequired : isRequired
+                };
+                element.openPopup5Why(params);
+                resolve('');
+             });
+        });
     }
 }
