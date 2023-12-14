@@ -5342,6 +5342,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             upperLevel.allocationStatus = this.lowerLevelTransactionType;
             if( this.currentSelectedTransactionModalRecord){
                 upperLevel.gLotLocatorId = this.currentSelectedTransactionModalRecord.locatorId;
+                upperLevel.gLotTransactionsPk = this.currentSelectedTransactionModalRecord.gLotTransactionsPk;
+                upperLevel.gSnTransactionsPk = this.currentSelectedTransactionModalRecord.gSnTransactionsPk;
             }
             
             if ( this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType == "N") {

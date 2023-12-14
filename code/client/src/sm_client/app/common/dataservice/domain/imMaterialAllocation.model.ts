@@ -30,7 +30,6 @@ export interface ImMaterialAllocation {
     location?: string;
     invAbbr?: string;
     warehouse?: string;
-    locationCode?: string;
     customerCode?: string;
     transactionType?: string;
 }
