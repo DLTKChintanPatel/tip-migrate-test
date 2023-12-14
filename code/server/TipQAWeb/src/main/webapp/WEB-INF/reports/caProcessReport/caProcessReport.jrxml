@@ -58,9 +58,11 @@
 	<parameter name="printEmergencyResponse" class="java.lang.Boolean"/>
 	<parameter name="printEffectiveness" class="java.lang.Boolean"/>
 	<parameter name="caIdentAssocPartsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ca5WhyPopUpDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
+	<field name="popUpTitle" class="java.lang.String"/>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true"/>
 	<pageHeader>
 		<band height="144" splitType="Stretch">
@@ -544,6 +546,73 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{closingTitle}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="50">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean ($P{ca5WhyPopUpDataSource}  != null)]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="3" width="539" height="15" backcolor="#CCCCCC" uuid="390f1eab-e12f-4b1d-aa63-87b993a12214">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean ($P{ca5WhyPopUpDataSource}  != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["5WhyPopUp"]]></textFieldExpression>
+			</textField>
+			<subreport overflowType="Stretch">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="19" width="555" height="20" uuid="15050a43-2458-4946-a396-3108a6f3a9ca">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="attachmentLabel4">
+					<subreportParameterExpression><![CDATA["Risk Assessment Attachments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel3">
+					<subreportParameterExpression><![CDATA["Containment Attachments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="printContainment">
+					<subreportParameterExpression><![CDATA[$P{printContainment}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel2">
+					<subreportParameterExpression><![CDATA["ERA Attachments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="printUseRiskAssessment">
+					<subreportParameterExpression><![CDATA[$P{printUseRiskAssessment}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="printEmergencyResponse">
+					<subreportParameterExpression><![CDATA[$P{printEmergencyResponse}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sectionHeading4">
+					<subreportParameterExpression><![CDATA["Risk Assessment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sectionHeading3">
+					<subreportParameterExpression><![CDATA["Containment Action"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sectionHeading2">
+					<subreportParameterExpression><![CDATA["Emergency Response Action"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="parentReport">
+					<subreportParameterExpression><![CDATA["Discrepency"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel4">
+					<subreportParameterExpression><![CDATA["Risk Assessment Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel1">
+					<subreportParameterExpression><![CDATA["Discrepancy Description"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel3">
+					<subreportParameterExpression><![CDATA["Containment Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel2">
+					<subreportParameterExpression><![CDATA["ERA Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{ca5WhyPopUpDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caWhyPopup.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 	<pageFooter>
