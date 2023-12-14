@@ -7143,11 +7143,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 this.continueTransactMaterialModalClickTransact();
                             } else {
                                 this.focusId = "transactMaterialModalTransactionQuantity";
-                                this.doFocus();
-                                // docRef.focus();
-                                // this.domain.dispatchEvent("FOCUS_ON_TRANSACT_QTY")
-                                // let a = $('#transactMaterialModalTransactionQuantity');
-                                // a.trigger('focus');
+                                setTimeout(() => {
+                                    $('#' + this.focusId).trigger("focus");
+                                }, 200);
                             }
                         });
                         
