@@ -116,17 +116,12 @@
             </column>
         </property>
         <property name="invAbbr" type="string">
-            <column name="INV_ABREV" length="20">
+            <column name="INV_ABBREV" length="20">
                 <comment>Default Build-To Inventory Abbreviations value.</comment>
             </column>
         </property>
         <property name="warehouse" type="string">
             <column length="8" name="WAREHOUSE"/>
-        </property>
-        <property name="locationCode" type="string">
-            <column name="LOCATION_CODE" length="60">
-                <comment> Location Code of the Inventory</comment>
-            </column>
         </property>
         <property name="customerCode" type="string">
             <column length="20" name="CUSTOMER_CODE">

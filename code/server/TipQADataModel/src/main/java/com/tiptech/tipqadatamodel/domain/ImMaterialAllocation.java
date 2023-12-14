@@ -57,7 +57,6 @@ public class ImMaterialAllocation {
     
     private String invAbbr;
     private String warehouse;
-    private String locationCode;
     private String customerCode;
     private String transactionType;
 
@@ -301,14 +300,6 @@ public class ImMaterialAllocation {
     
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
-    }
-    
-    public String getLocationCode() {
-        return locationCode;
-    }
-    
-    public void setLocationCode(String locationCode) {
-        this.locationCode = locationCode;
     }
     
     public String getCustomerCode() {
