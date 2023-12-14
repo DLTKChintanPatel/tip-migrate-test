@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
-import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -18,6 +17,7 @@ import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.ApprovalGroupService;
 import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,6 +53,9 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
+
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> apprGrps, List<String> businessUnitList) {
         return exportBatch(resultantMigrationDTO, exportTracker, apprGrps, businessUnitList, false);
@@ -70,6 +73,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                 exportTracker.getApprovalGroupSet().addAll(newApprGrps);
                 List<GApprGroups> apprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(new ArrayList<>(newApprGrps), businessUnitList);
                 List<GApprGroupsToLoginRel> apprGroupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(new ArrayList<>(newApprGrps), businessUnitList);
+                approvalGroupService.setFirstAndLastNameForApprGroupsToLoginRelation(apprGroupsToLoginRels);
                 resultantMigrationDTO.getApprGroupsToLoginRelList().addAll(apprGroupsToLoginRels);
                 List<GApprGroupMigrationDTO> apprGroupMigrationDTOList = new ArrayList<>();
                 for (GApprGroups gApprGroups : apprGroupsList) {

@@ -26,6 +26,7 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     private String siteCode;
     private String supplierNumber;
     private List<String> securityGroups;
+    private boolean shouldFetchWorkCenterDescription;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -105,6 +106,14 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
 
     public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
+    }
+
+    public boolean isShouldFetchWorkCenterDescription() {
+        return shouldFetchWorkCenterDescription;
+    }
+
+    public void setShouldFetchWorkCenterDescription(boolean shouldFetchWorkCenterDescription) {
+        this.shouldFetchWorkCenterDescription = shouldFetchWorkCenterDescription;
     }
 
     @Override

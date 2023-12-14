@@ -163,6 +163,7 @@ import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RefactorBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -2021,7 +2022,7 @@ public class ImportExportBuSettingsService {
             ignoreProperties = Arrays.asList("acGtAccessPk");
             populateSheetWithDataList(workbook, "Stock Room - Asset Type Rel", getRelationDataArray(securityGroupMigrationDTO.getAcGtAccessList(), AcGtAccess.class), ignoreProperties);
             ignoreProperties = Arrays.asList("GSecToDisCdRelPk");
-            populateSheetWithDataList(workbook, "NC Disposition Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToDisCdRelList(), GSecToDisCdRel.class), ignoreProperties);
+            populateSheetWithDataList(workbook, "NC Disposition Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToDisCdRelList(), SecGrpToDispCdRelDTO.class), ignoreProperties);
             ignoreProperties = Arrays.asList("acItemMasterUiConfigPk");
             populateSheetWithDataList(workbook, "Item Master UI Configuration", getRelationDataArray(securityGroupMigrationDTO.getAcItemMasterUiConfigList(), AcItemMasterUiConfig.class), ignoreProperties);
             ignoreProperties = Arrays.asList("GSecToApqTypePk");
@@ -2034,7 +2035,7 @@ public class ImportExportBuSettingsService {
             populateSheetWithDataList(workbook, "CM Type Relation", getRelationDataArray(securityGroupMigrationDTO.getgSecToCmTypeList(), GSecToCmType.class), ignoreProperties);
 
 
-            fileName = getReadableSetupFileName("Security Group", securityGroup.getSecurityGroup(), securityGroup.getSecurityDesc(), null, "BU" + securityGroup.getBusinessUnit());
+            fileName = getReadableSetupFileName("Security Group", securityGroup.getSecurityGroup(), securityGroup.getSecurityDesc(), null, "BU " + securityGroup.getBusinessUnit());
             fileLocation = getFileLocationForReadableSetups(tracker, fileName);
             writeReadableSetupsToFile(workbook, fileLocation);
             workbook.close();
