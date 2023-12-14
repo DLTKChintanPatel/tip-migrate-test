@@ -538,7 +538,9 @@ public class NonconformanceService {
 
         if(aRequest.isShouldFetchWorkCenterDescription()) {
             GWorkCenter workCenter = workCenterDAO.getWorkCenter(nonconformance.getWorkCenter(), List.of(nonconformance.getBusinessUnit()));
-            nonconformance.setWorkCenterDesc(workCenter.getWcDesc());
+            if(workCenter != null) {
+                nonconformance.setWorkCenterDesc(workCenter.getWcDesc());
+            }
         }
 
         copyProperties(nonconformance, ncResponse, getNullPropertyNames(nonconformance));
