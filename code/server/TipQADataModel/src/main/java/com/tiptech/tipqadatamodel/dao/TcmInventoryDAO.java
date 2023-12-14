@@ -1167,7 +1167,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.COMMENTS_MTSN, ");
         sql.append("        IM_MATERIAL_ALLOCATION.ISSUED_QUANTITY, ");
         sql.append("        IM_MATERIAL_ALLOCATION.LOCATION, ");
-        sql.append("        TCM_INVENTORY.INITIAL_CONTAINER_QTY ");
+        sql.append("        TCM_INVENTORY.INITIAL_CONTAINER_QTY, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.INV_ABBREV,  ");
+        sql.append("        IM_MATERIAL_ALLOCATION.WAREHOUSE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.CUSTOMER_CODE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REASON_CODE ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -1241,7 +1246,7 @@ public class TcmInventoryDAO extends BaseDAO{
         }
 
         List<Object[]> queryResponse = query.list();
-        List<ViewAllocationDTO> response = new ArrayList();
+            List<ViewAllocationDTO> response = new ArrayList();
 
         for(Object[] element : queryResponse) {
             ViewAllocationDTO viewTransactionDTO = new ViewAllocationDTO(element);
