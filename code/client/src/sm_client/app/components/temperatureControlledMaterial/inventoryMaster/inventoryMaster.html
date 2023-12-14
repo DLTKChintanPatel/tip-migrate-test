@@ -499,7 +499,8 @@
 <ng-template #copyRecordGeneratorGridEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.container"
-            [inputAttr]="{'style': 'text-transform: uppercase'}">
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onTemplateRecordValueChanged($event, options)">
         </dx-text-box>
     </div>
 </ng-template>

@@ -27,6 +27,8 @@ import { CopyInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -1096,5 +1098,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.auditTrailComponent.loadComponent().then(element => {
             element.showAuditTrail('TCM', this.domain.currentSelectedIM.tcmInventoryPk, this.userData.businessUnit)
         });
+    }
+
+    onTemplateRecordValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        options.setValue(e.value ? e.value.toUpperCase() : '');
     }
 }
