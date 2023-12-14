@@ -34,7 +34,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
    //$q: any;
     partNumberMRUValues:any;
     validMatchingSiWithReceiver: boolean;
-    selectSIDefer: any;
+    selectSIDeferResolve: any;
     autoFillWithSelectedSI: boolean;
     selectedSIRecord: any;
     riSelectSIModalHasClosed: boolean;

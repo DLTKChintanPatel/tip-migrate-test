@@ -2078,7 +2078,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
         }
         let ncRec = this.domain.getNcData();
-        if (this.domain.previousState) {
+        if (this.domain.fromPartSerialModal) {
+            let stateToGo = 'app.nonconformance.ncidentification';
+            if (this.domain.isShopFloorNc) {
+                stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencidentification';
+            }
+
+            this.domain.stateToReturn = null;
+            if (!isNullOrEmpty(this.domain.modLinkNc) && !this.domain.isShopFloorNc) {
+                this.domain.stateToReturn = this.domain.parentStateToReturn;
+            }
+            
+            let params = {"ncsn": this.domain.partSerialModalParentNc, "fromPartSerialModal": true, "stateToReturn":  this.domain.stateToReturn};
+            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.domain.fromPartSerialModal = false;
+            this.domain.partSerialModalParentNc = 0;  
+        } else if (this.domain.previousState) {
             let params = {
                 "ncsn": null,
                 "risn": null,
