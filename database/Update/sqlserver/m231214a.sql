@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 11/16/2023
+       date: 12/14/2023
    versions: 10.18
       issue: 2026445
        desc: Create CA_5WHY_POPUP and CA_5WHY_POPUP_AUDIT table.
@@ -13,7 +13,7 @@ DECLARE @res int;
 DECLARE @cnt int;
 DECLARE @ex int
 
-SELECT @filename = 'm231116a';
+SELECT @filename = 'm231214a';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 IF @res = 1
 BEGIN
