@@ -32,6 +32,7 @@ import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/da
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import NonconformanceService from '../../nonconformance/nonconformance.service';
+import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 
 
 
@@ -814,7 +815,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     deleteStepRelation() {
-        let request = {
+        let request: NonconformanceGetRequestDTO = {
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
             "workOrder":      this.selectedStep.workOrder,

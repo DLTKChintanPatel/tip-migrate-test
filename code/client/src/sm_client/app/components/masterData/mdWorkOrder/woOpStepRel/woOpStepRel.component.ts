@@ -25,6 +25,7 @@ import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservic
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 
 
 @Component({
@@ -359,7 +360,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     deleteStepRelation(): void {
-        let request = {
+        let request: NonconformanceGetRequestDTO = {
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
             "workOrder":      this.selectedStep.workOrder,

@@ -27,6 +27,7 @@ import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 
 
 @Component({
@@ -725,7 +726,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
 
     routeCodeFindFormGridClickOK(rows: RouteCodeFindFormEvent): void {
-        let request = {
+        let request: NonconformanceGetRequestDTO = {
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
             "workOrder":      this.workOrderData.workOrder,
