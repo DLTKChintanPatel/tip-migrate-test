@@ -6724,18 +6724,22 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.woQtyMax = workOrder.orderQty;
             this.isAssocWoDeleting = false;
             this.ncQtyToAddOrRemove = null;
-          
-            showModal('#assocWoQty'); 
+            
+            if (this.ncRecord.ncSerials == "F") {
+                showModal('#assocWoQty'); 
+            } else {
+                this.assocWoQtyAccept();
+            }
         }
     }
 
     assocWoQtyAccept(): void {
-        if(this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null) {
+        if (this.ncRecord.ncSerials == "F" && (this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null)) {
             this.warningMessage = this.vari[0].NCQT_GREATER_THAN_ZERO;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if(this.isAssocWoDeleting) {
+        if (this.isAssocWoDeleting) {
             this.deleteAssocWO();
             this.isAssocWoDeleting = false;
         } else {
@@ -6800,8 +6804,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
         this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
 
-        showModal('#assocWoQty');
-        document.getElementById('ncIdentification23').focus();
+        if (this.ncRecord.ncSerials == "F") {
+            showModal('#assocWoQty');
+            document.getElementById('ncIdentification23').focus();
+        } else {
+            this.assocWoQtyAccept();
+        }
     }
 
     deleteAssocWO(): void {
