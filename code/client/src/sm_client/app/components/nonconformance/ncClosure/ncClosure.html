@@ -23,9 +23,9 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_CLOSURE}}</button>
                         <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
-                        <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
+                        <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeClsPopup)"
                             [ngClass]="{'required-button': ncType?.frcCmpltClsPop == 'T'}"
-                            [hidden]="ncType.typeClsPopup != 67"
+                            [hidden]="ncType.typeClsPopup == 0"
                             [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>

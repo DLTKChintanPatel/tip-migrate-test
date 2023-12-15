@@ -143,6 +143,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.setIsStatusViewOnly(false);
+		this.domain.addedNewLine = false;
 		this.canEditThisStatus = false;
 		this.domain.defaultContacts = [];
 		if (this.userData.restrictSupplier) {
@@ -475,8 +476,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
 				} else if (this.caRecord) {
+					let isScreenViewOnly = false;
 					if (!this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
 						this.setScreenViewOnly();
+						isScreenViewOnly = true;
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
 					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
@@ -487,18 +490,25 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.canEditWithoutReverse = canEditWithoutReverse;
 					if (!userCanEdit || !this.canEditThisStatus) {
 						this.setScreenViewOnly();
+						isScreenViewOnly = true;
 					} else if (this.userData.restrictSupplier) {
 						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
 									this.setScreenViewOnly();
+									isScreenViewOnly = true;
 								}
 							});
 					}
 
 					if (!this.canEditThisRecord(this.caRecord)) {
 						this.setScreenViewOnly();
+						isScreenViewOnly = true;
 					}
+
+					if (this.stateParams.autoDisplayPopup82) {
+                        this.openPopup82(isScreenViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+                    }
 				}
 				this.enableDisableFields();
 				if (this.isViewOnlyUIConfig()) {
@@ -1601,13 +1611,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	processToWCA (reassignTo?: string): void {
         let params: CaProcessRequestDTO = {
-            "nextState":    'WCA',
-            "currentState": this.caRecord.caStatus,
-            "casn":         this.caRecord.casn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "reassignTo":   reassignTo,
-        };
+			"nextState": 'WCA',
+			"currentState": this.caRecord.caStatus,
+			"casn": this.caRecord.casn,
+			"businessUnit": this.userData.businessUnit,
+			"loginId": this.userData.loginId,
+			"reassignTo": reassignTo,
+		};
         $log.info( "processToWCA:params", params );
         this.caDiscrepancyService.processCa( params ).subscribe( data => {
             let message = data.message;
@@ -1632,6 +1642,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {
                     this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
                 } else {
+					let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
+					params.autoDisplayPopup82 = isautoDisplayPopup82;
                     this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cacausecorrectiveaction', params );
                 }
             }
@@ -1786,7 +1798,17 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										}
 									}
 									this.caDataCopy = lodash.cloneDeep(this.caData);
-									resolve(true);
+									let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
+									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
+										this.domain.firstLetterAdded = false;
+										this.domain.addedNewLine = false;
+										this.openPopup82(false, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter)
+										.then(() => {
+											resolve(true);
+										});
+									} else {
+										resolve(true);
+									}
 								}
 							});
 					}
@@ -2072,6 +2094,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						"riskAssessmentLevel": ''
 					};
 
+					this.domain.addedNewLine = true;
+
 					this.updateDateContainmentDueInGridList(date);
 					if (this.shouldLoadDefaultDiscrepancyText()) {
 						this.handleCaDiscrepancyLineLoad();
@@ -2112,6 +2136,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.domain.clearMemoText();
         this.caLineItem = this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.updateViews();
+		this.domain.addedNewLine = false;
     }
 
     getCALineIndex ( currentLetter ) {
@@ -2691,6 +2716,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                     }
                 });
             }
+			if (this.caData.caTypes.typeDisPopup == 82) {
+				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+			}
         }
     }
 

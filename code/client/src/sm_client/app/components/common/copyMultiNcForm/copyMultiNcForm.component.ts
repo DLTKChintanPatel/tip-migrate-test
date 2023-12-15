@@ -1092,12 +1092,18 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         if (this.typeCode.forceReferenceDoc === 'T') {
             requiredFields.push('ncReferenceDoc');
         }
+
+        if (this.typeCode.forceInspectQty === 'T') {
+            requiredFields.push('ncQtyInsp');
+        }
+
+        if(this.typeCode.forceDefectQty === 'T') {
+            requiredFields.push('defectQty');
+        } 
         
         requiredFields.forEach(key => {
             this.redBorder[key] = true;
         });
-
-
     }
 
     localValidate() {

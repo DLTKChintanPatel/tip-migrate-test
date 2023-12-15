@@ -514,8 +514,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
 				} else if (this.caRecord) {
+                    let screenIsViewOnly = false;
 					if (!this.caRecord.caStatus.match(/^(WCA)$/)) {
 						this.setScreenViewOnly();
+                        screenIsViewOnly = true;
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
 					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
@@ -526,18 +528,24 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					this.setIsStatusViewOnly(!this.canEditThisStatus);
 					if (!userCanEdit || !this.canEditThisStatus) {
 						this.setScreenViewOnly();
+                        screenIsViewOnly = true;
 					} else if (this.userData.restrictSupplier) {
 						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
 									this.setScreenViewOnly();
+                                    screenIsViewOnly = true;
 								}
 							});
 					}
 
 					if (!this.canEditThisRecord(this.caRecord)) {
 						this.setScreenViewOnly();
+                        screenIsViewOnly = true;
 					}
+                    if (this.stateParams.autoDisplayPopup82) {
+                        this.openPopup82(screenIsViewOnly, this.caRecord, (this.caType.frcCmpltCaPop === 'T') ? true : false, this.caLineItem.caLetter);
+                    }
 				}
 				this.enableDisableFields();
 				if (this.isViewOnlyUIConfig()) {
@@ -2581,6 +2589,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     }
                 });
             }
+
+            if (this.caData.caTypes.typeDisPopup == 82) {
+				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+			}
         }
     }
 

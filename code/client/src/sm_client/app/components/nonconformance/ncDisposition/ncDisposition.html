@@ -37,9 +37,9 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='ncDispositionButton10' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit">{{vari[0].STANDARD_DISPOSITION}}</button>
                         <button id='ncDispositionButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{vari[0].TASK_PLANNING}}</button>
-                        <button id='ncDispositionButton12' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup67()"
+                        <button id='ncDispositionButton12' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeDisPopup)"
                             [ngClass]="{'required-button': ncType.frcCmpltDisPop == 'T'}"
-                            [hidden]="ncType?.typeDisPopup != 67"
+                            [hidden]="ncType?.typeDisPopup == 0"
                             [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
                         <button id='ncDispositionButton13' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" [disabled]="!isPrefillComment || !domain.relatedNcTypeAllowsEdit" *ngIf="((!isStatusViewOnly && ncRecord?.ncStatus =='WD') || (domain.userHasEditAccess && ncRecord?.ncStatus =='WA') || (domain.userHasEditAccess && isMoveWcaToCls() && ncRecord?.ncStatus =='WCA')) && ncPwAdmin?.allowEarlyEditWclComments == 'T'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>

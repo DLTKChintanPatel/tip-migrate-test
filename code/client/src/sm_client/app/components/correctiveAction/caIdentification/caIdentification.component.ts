@@ -1301,6 +1301,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
 												this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState.name, {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState.name });
 											} else {
+												this.domain.firstLetterAdded = true;
 												this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
 											}
 										}
@@ -1541,7 +1542,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	processToWCA() {
-        let params = {
+        let params : any = {
             "nextState":    'WCA',
             "currentState": this.caRecord.caStatus,
             "casn":         this.caRecord.casn,
@@ -1560,6 +1561,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
+				let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
+				params.autoDisplayPopup82 = isautoDisplayPopup82;
                 this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cacausecorrectiveaction', params);
             }
         });
