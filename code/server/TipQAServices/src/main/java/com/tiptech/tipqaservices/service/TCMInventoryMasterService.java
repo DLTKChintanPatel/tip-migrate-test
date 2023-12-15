@@ -191,6 +191,7 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.max;
+import static java.lang.Math.min;
 import static java.util.Objects.isNull;
 
 /**
@@ -1653,7 +1654,7 @@ public class TCMInventoryMasterService {
                 existingMemoText = existingMemoText.concat(request.getCommentText());
                 long mtsn = memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
                 inventory.setCommentMtsn(mtsn);
-                inventory.setReasonForAdjustment(request.getCommentText().substring(0, 200));
+                inventory.setReasonForAdjustment(request.getCommentText().substring(0, min(request.getCommentText().length(), 200)));
             }
 
             if(!isNull(request.getAttachmentGroup()) && request.getAttachmentGroup() > 0 ){
