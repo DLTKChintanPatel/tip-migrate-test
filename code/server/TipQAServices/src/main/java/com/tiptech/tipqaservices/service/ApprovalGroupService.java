@@ -512,18 +512,7 @@ public class ApprovalGroupService {
         }
 
         List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-
-        if (result != null) {
-            for (GApprGroupsToLoginRel rel : result) {
-                if (rel.getLoginid() != null) {
-                    AcIds acIds = userDAO.getAcIds(rel.getLoginid());
-                    if (acIds != null) {
-                        rel.setFirstName(acIds.getFirstname());
-                        rel.setLastName(acIds.getLastname());
-                    }
-                }
-            }
-        }
+        setFirstAndLastNameForApprGroupsToLoginRelation(result);
         response.setRelations(result);
 
         return response;
@@ -1001,5 +990,19 @@ public class ApprovalGroupService {
         }
         return approvalGroupList;
 
+    }
+
+    public void setFirstAndLastNameForApprGroupsToLoginRelation(List<GApprGroupsToLoginRel> gApprGroupsToLoginRelList) {
+        if (gApprGroupsToLoginRelList!= null) {
+            for (GApprGroupsToLoginRel rel : gApprGroupsToLoginRelList) {
+                if (rel.getLoginid()!= null) {
+                    AcIds acIds = userDAO.getAcIds(rel.getLoginid());
+                    if (acIds!= null) {
+                        rel.setFirstName(acIds.getFirstname());
+                        rel.setLastName(acIds.getLastname());
+                    }
+                }
+            }
+        }
     }
 }

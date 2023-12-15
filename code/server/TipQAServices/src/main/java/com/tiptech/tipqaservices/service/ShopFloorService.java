@@ -884,7 +884,7 @@ public class ShopFloorService {
             CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
             row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
-                                || workOrderService.specificInstructionHasDataSegment(row.getOperationCode(),businessUnitList ));
+                                || workOrderService.specificInstructionHasDataSegment(row.getWorkOrder(), row.getOperationCode(),businessUnitList ));
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
             //Contains all elements including time controlled

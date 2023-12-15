@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CA5WhyPopup;
 import com.tiptech.tipqadatamodel.domain.Ca6MPopup;
 import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
@@ -2164,6 +2165,13 @@ public class CorrectiveActionService extends BaseDAO {
             return response;
         }
         String ccLoginId = "";
+        List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+        int caLetterCnt = calineDList.stream()
+                .filter(caLine -> caLine.getCaLetter().length() == 1).toList().size();
+        if (checkPopupDataNeeded(caTypeObj, previousStatus, correctObj.getCasn(), req.getBusinessUnit(), caLetterCnt)) {
+            response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
+            return response;
+        }
         switch (req.getNextState()) {
             case "WCA":
                 //server check to make sure processing from right state
@@ -2171,7 +2179,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setMessage("INVALID_CA_STATUS");
                     return response;
                 }
-                List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+
                 if (calineDList == null || calineDList.isEmpty()) {
                     response.setMessage("WARN_DISCREPANCY_LETTER");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -4746,5 +4754,41 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return tabColNameMap;
+    }
+
+    public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit,
+                                        int caLetterCnt) {
+        boolean popUpDataNeededToCheck = false;
+        switch (originalStatus) {
+            case "NEW":
+                popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltDisPop()) ? true : false;
+                break;
+            case "WCA":
+                popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
+                break;
+        }
+        if (popUpDataNeededToCheck) {
+            return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit, int caLetterCnt) {
+        List<CA5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, CA5WhyPopup.class, businessUnit, "casn");
+        List<Long> allMtsns = popUpData.
+                stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy2Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy3Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
+        if (allMtsns.size() < caLetterCnt * 5) {
+            return false;
+        }
+        return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CA");
     }
 }

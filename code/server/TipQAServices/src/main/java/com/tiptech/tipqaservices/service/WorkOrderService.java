@@ -457,7 +457,7 @@ public class WorkOrderService {
         return stepsThatWereChangedInApprovedChangeEvent;
     }
 
-    public boolean specificInstructionHasDataSegment(String operation, List<String> businessUnitList) throws SQLException {
+    public boolean specificInstructionHasDataSegment(String workOrder, String operation, List<String> businessUnitList) throws SQLException {
         SFEInstructionDataRequestDTO specificInstruction = new SFEInstructionDataRequestDTO();
         specificInstruction.setOperationCode(operation);
         specificInstruction.setrStatus("A");
@@ -465,11 +465,14 @@ public class WorkOrderService {
         boolean specInstHasDataSegment = false;
         if(specificInstructions != null) {
             for (SnSpecInstructions snSpecInstruction : specificInstructions.getSpecificInstructionList()) {
-                CustomElementGetRequestDTO customElementGetRequestDTO =
-                        new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(), snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
-                CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
-                if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
-                    specInstHasDataSegment = true;
+                if (workOrder.equals(snSpecInstruction.getWorkOrder())) {
+                    CustomElementGetRequestDTO customElementGetRequestDTO =
+                            new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(),
+                                    snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
+                    CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
+                    if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
+                        specInstHasDataSegment = true;
+                    }
                 }
             }
         }
@@ -487,7 +490,7 @@ public class WorkOrderService {
         for(WorkOrderOperationsResponseDTO opStep: resultList) {
             GOperation operationData = operationDAO.getOperationByPk(opStep.getGOperationPk());
             GUiCustomRecords gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationData.getGOperationPk(), operationData.getRevision(), "SN");
-            if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getOperationCode(),businessUnitList )) {
+            if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getWorkOrder(), opStep.getOperationCode(),businessUnitList )) {
                 opStep.setDataCapture("T");
             } else {
                 opStep.setDataCapture("F");
