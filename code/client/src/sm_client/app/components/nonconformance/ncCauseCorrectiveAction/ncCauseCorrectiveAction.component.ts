@@ -557,6 +557,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 						}
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					} else {
+                        this.updateDmWhereUsedList();
 						let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
 						return this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
 							this.ncDomainData.nclinesCaCo = data.ncLineCList;
@@ -668,8 +669,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         $log.info('updateViews');
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.populateCodes();
-        this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
-        this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
+        this.getAllAttachments();
         this.resetMemoTextFlags();
         let promise1 = this.loadMemosForLine();
         promise1.then(() => {
@@ -1583,5 +1583,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (popupVal === 84) {
             this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         }
+    }
+	getAllAttachments() {
+        this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
+        this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
+	}
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

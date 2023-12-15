@@ -32,7 +32,7 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
     customTabSettings: CustomTabInfoListSettings;
 
     mtsnMap: {};
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     actualCommentsText: string;
     commentsText: string;
     commentsTextUpdated: boolean;
@@ -92,7 +92,7 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
         this.currentSelectedRecord = {};
         this.lastSelectedRecord = {};
         this.mtsnMap = {};
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.actualCommentsText = "";
         this.commentsTextUpdated = false;
         this.excludedLocationGridData = [];

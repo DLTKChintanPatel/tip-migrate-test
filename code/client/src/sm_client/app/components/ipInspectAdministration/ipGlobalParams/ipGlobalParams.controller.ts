@@ -277,6 +277,7 @@ export class IpGlobalParamsController extends BaseComponentController {
                     if (data.message == "NO_MODIFICATION_MADE") {
                         this.cancelEdit();
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.originalRecord.isActive = 'F';
                         this.domain.globalParamsGridData.unshift( data.ipSetup );
                         let index = this.domain.globalParamsGridData.findIndex(row => row.ipSetupPk == this.domain.selectedListRow.ipSetupPk && row.businessUnit == this.domain.selectedListRow.businessUnit);
@@ -305,5 +306,11 @@ export class IpGlobalParamsController extends BaseComponentController {
         return memoText;
     }
 
-
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
 }

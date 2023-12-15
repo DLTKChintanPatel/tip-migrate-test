@@ -281,6 +281,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
                     this.unlockCm(this.cmRecord.cmsn);
                     this.commentsAttachSettings.attachmentGrp = this.cmRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModal');
+                    this.updateDmWhereUsedList();
                 });
             }
         });
@@ -570,5 +571,11 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(drilldownValue, caption, INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.cmRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

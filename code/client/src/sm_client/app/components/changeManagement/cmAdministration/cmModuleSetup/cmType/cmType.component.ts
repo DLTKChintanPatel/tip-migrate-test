@@ -246,6 +246,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
                     } else {
                         this.useHistory = null;
                         data.cmType.dateModified = dateToFrmtDateDetailed(data.cmType.dateModified);
+                        this.updateDmWhereUsedList();
                         this.updateCmTypeGridData(data.cmType, true);
                     }
                 });
@@ -336,5 +337,13 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
             this.navigateToListTab();
             this.domain.dispatchEvent('CM_SHOW_HISTORY_CHANGED');
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBars.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }
 }

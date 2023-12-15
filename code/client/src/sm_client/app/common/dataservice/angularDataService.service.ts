@@ -2910,6 +2910,8 @@ import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
 import { Common5WhyPopupResponseDTO } from './dto/common5WhyPopupResponseDTO.model';
 import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
 import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseListDTO.model';
+import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
+import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13433,5 +13435,13 @@ saveOrUpdateAccessControlModule(params) {
 
     get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
         return this.doPut<Common5WhyPopupResponseListDTO>('get5WhyPopupData', params);
+    }
+
+    getDmWhereUsedList(params: DmDocumentManagementRequestDTO) {
+        return this.doPut<DmWhereUsedResponseDTO>('dm/getDmWhereUsedList', params);
+    }
+
+    updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
+        return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
     }
 }

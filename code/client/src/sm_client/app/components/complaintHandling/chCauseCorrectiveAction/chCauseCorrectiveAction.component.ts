@@ -19,7 +19,7 @@ import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -248,6 +248,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         // No need to check where it came from, chList always loads current record
         this.dataLoading = true;
         this.chData = this.domain.getChData();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.chRecord = this.chData.chRecord;
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
@@ -565,6 +566,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
     bindDataToScreen () {
         this.chDomainData = this.domain.getChData();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         // this.caLineItem = this.caDomainData.calineCaCo[0];
         this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions, 'A' );
         if ( !this.objectIsEmpty( this.chLineItem ) ) {
@@ -616,6 +618,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     if ( message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.chDomainData.causeCorrectiveActions = data.causeCorrectiveActions;
                         super.chDataWasSaved ();
                         this.dataLoading = true;
@@ -629,6 +632,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                         setTimeout( function () {
                             this.dataLoading = false;
                         }, 250 );
+                        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                     }
                 } );
         }
@@ -729,9 +733,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.chLineItemOrig = lodash.cloneDeep(this.chLineItem );
         // this.formatDate();
         this.populateCodes();
-        this.causeAttachSettings.attachmentGrp = this.chLineItem.attachGrpCause;
-        this.correctiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpCorr;
-        this.preventiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpPrev;
+        this.getAllAttachments();
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.CHDrawerView );
@@ -1086,6 +1088,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.setChData( chData );
+                                    this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                                     self.chRecord = chData.chRecord;
                                     this.updateWithChRecord(self.chRecord);
                                     // self.eraseRedBorders();
@@ -1581,5 +1584,59 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         if (popupVal == 83) {
             this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCaPop === 'T'), this.chLineItem.chLetter);
         }
+    }
+    
+	getAllAttachments() {
+        this.causeAttachSettings.attachmentGrp = this.chLineItem.attachGrpCause;
+        this.correctiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpCorr;
+        this.preventiveActionAttachSettings.attachmentGrp = this.chLineItem.attachGrpPrev;
+	}
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        let causeAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "causeDescription");
+        if (causeAttachment) {
+            dmAttachmentBarComponents.push(causeAttachment);
+			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
+        }
+        let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
+        if (correctiveAttachment) {
+            dmAttachmentBarComponents.push(correctiveAttachment);
+			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
+        }
+        let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
+        if (preventiveAttachment) {
+            dmAttachmentBarComponents.push(preventiveAttachment);
+			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
+        }
+        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        for (let savedLine of this.chData.causeCorrectiveActions) {
+            let prevLine = this.chDataCopy.causeCorrectiveActions?.find(row => row.chCcaPk == savedLine.chCcaPk);
+            if (causeAttachment && (!prevLine || savedLine.attachGrpCause != prevLine.attachGrpCause)) {
+                causeAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
+                    attachmentGrp: savedLine.attachGrpCause ?? 0,
+                    moduleType:    causeAttachment.settings.moduleType,
+                    businessUnit:  causeAttachment.settings.businessUnit,
+                });
+            }
+            if (correctiveAttachment && (!prevLine || savedLine.attachGrpCorr != prevLine.attachGrpCorr)) {
+                correctiveAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCorr : 0,
+                    attachmentGrp: savedLine.attachGrpCorr ?? 0,
+                    moduleType:    correctiveAttachment.settings.moduleType,
+                    businessUnit:  correctiveAttachment.settings.businessUnit,
+                });
+            }
+            if (preventiveAttachment && (!prevLine || savedLine.attachGrpPrev != prevLine.attachGrpPrev)) {
+                preventiveAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachGrpPrev : 0,
+                    attachmentGrp: savedLine.attachGrpPrev ?? 0,
+                    moduleType:    preventiveAttachment.settings.moduleType,
+                    businessUnit:  preventiveAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

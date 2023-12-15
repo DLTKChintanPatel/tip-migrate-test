@@ -372,6 +372,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     let result: SrQICRanksResponseDTO = this.calculateIndividualScore(data);
                     this.smQAGridData = result.srQICRanksList;
                     this.originalSmQAGridData = lodash.cloneDeep(this.smQAGridData);
@@ -465,6 +466,23 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             this.selectedRowAudit = row;
             this.auditAttachmentSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
+        this.commentAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.smQAGridData ) {
+            let prevRow = this.originalSmQAGridData?.find(row => row.qicCode == savedRow.qicCode);
+            if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
+                this.commentAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
+                    attachmentGrp: savedRow.attachmentGrp,
+                    moduleType:    this.commentAttachment.settings.moduleType,
+                    businessUnit:  this.commentAttachment.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

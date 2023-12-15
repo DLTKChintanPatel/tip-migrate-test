@@ -47,6 +47,7 @@ import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
 
 @Component({
 	selector: 'gt-process-query',
@@ -1152,6 +1153,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
                         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
@@ -1247,6 +1249,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.gtProcessToolCriteriaService.saveGSkillOverride(requestDTO).subscribe(data => {
             if(data && data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.updateDmWhereUsedListForSkillOverride(attachmentGrp);
             }
         })
        
@@ -1447,6 +1451,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.domain.ipInspectMessage = data.message;
                         this.messageDialogBoxService.show(this.getVariMessage(this.domain.ipInspectMessage), MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
@@ -1759,4 +1764,28 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         return this.gtToolCriteriaGridData.findIndex(item => criteiraRow.gtNumResultPk + '#' + criteiraRow.gtCalResultPk == item.gtNumResultPk + '#' + item.gtCalResultPk);
     }
 
+    updateDmWhereUsedList(): void {
+        this.instructionEditAttachmentBar.settings.prevAttachGrp = this.instructionEditAttachmentBar.settings.attachmentGrp;
+        this.instructionEditAttachmentBar.settings.attachmentGrp = this.insertCriteriaObj.attachmentGroup;
+        this.resultRemarksAttachmentBar.settings.prevAttachGrp = this.resultRemarksAttachmentBar.settings.attachmentGrp;
+        this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.gtToolCriteriaGridData) {
+            let prevRow = this.domain.toolCriteriaOrg?.find(row => row.gtCalResultPk == savedRow.gtCalResultPk);
+            if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
+                this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
+                    attachmentGrp: savedRow.resultAttachmentGrp,
+                    moduleType:    this.resultRemarksAttachmentBar.settings.moduleType,
+                    businessUnit:  this.resultRemarksAttachmentBar.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultRemarksAttachmentBar, this.instructionEditAttachmentBar]);
+    }
+
+    updateDmWhereUsedListForSkillOverride(attachmentGrp: number): void {
+        this.instructionEditAttachmentBar.settings.prevAttachGrp = 0;
+        this.instructionEditAttachmentBar.settings.attachmentGrp = attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionEditAttachmentBar]);
+    }
 }

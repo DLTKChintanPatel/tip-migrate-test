@@ -77,7 +77,8 @@ export class PurchasingDetailService {
     sortedFilteredGpoLineList: PurchasingDetailListResponseDTO[];
     currentPOLine: any;
     newRouteCode: any;
-    newPlanningStatus: any; 
+    newPlanningStatus: any;
+    poLineNoteAttachment: TipAttachmentBarComponent; 
   
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
            this.angularDataService = angularDataService;
@@ -639,6 +640,7 @@ export class PurchasingDetailService {
                     }
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.UpdatePDData = data;
                     this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.riPoLineItem.purchNotesMtsn;
                     this.currentPOLine.routeCode = this.newRouteCode;
@@ -651,6 +653,14 @@ export class PurchasingDetailService {
                     this.origPoLine = lodash.cloneDeep(this.currentPOLine);
                 }
             });
+        }
+    }
+
+    updateDmWhereUsedList(): void {
+        if (this.poLineNoteAttachment) {
+            this.poLineNoteAttachment.settings.prevAttachGrp = this.poLineNoteAttachment.settings.attachmentGrp;
+            this.poLineNoteAttachment.settings.attachmentGrp = this.currentPOLine.attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.poLineNoteAttachment]);
         }
     }
 

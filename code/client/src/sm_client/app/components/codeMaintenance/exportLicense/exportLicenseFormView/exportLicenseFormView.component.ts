@@ -174,6 +174,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
             this.auditLowerLevelPartNumberGridGenericName, this.dataGridLowerPartNumRel.getGridInstance());
         this.setEditorConfig();
         this.setAuditEditorConfig();
+        this.domain.commentAttachment = this.commentAttachment;
     }
 
     getMemo() {

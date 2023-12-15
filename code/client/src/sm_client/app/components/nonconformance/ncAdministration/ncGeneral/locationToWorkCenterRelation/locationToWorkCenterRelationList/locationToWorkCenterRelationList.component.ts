@@ -26,8 +26,8 @@ export class LocationToWorkCenterRelationListComponent extends LocationToWorkCen
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.gridInfo.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_CODE_LIST_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_CODE_LIST_GRID_GENERIC_NAME;
+        this.gridInfo.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_WORK_CENTER_LIST_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_WORK_CENTER_LIST_GRID_GENERIC_NAME;
     }
 
     ngOnDestroy(): void {

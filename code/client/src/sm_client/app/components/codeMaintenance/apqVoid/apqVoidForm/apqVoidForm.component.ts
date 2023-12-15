@@ -339,6 +339,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( data.success ) {
+                    this.updateDmWhereUsedList();
                     self.removeCurrentRecord();
                     if (self.domain.currentRecordIndex > -1) {
                         this.navigateToPage("apqvoidlist", null, true);
@@ -366,6 +367,12 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
             removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 
 

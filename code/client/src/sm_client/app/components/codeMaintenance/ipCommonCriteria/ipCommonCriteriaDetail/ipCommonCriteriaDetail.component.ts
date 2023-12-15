@@ -126,7 +126,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    @ViewChild("instructionAttachment") insturctionAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
@@ -312,11 +312,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
-        this.ipCommonCriteriaDomain.allAttachmentBarSettings = [
+        this.ipCommonCriteriaDomain.allAttachmentBarComponents = [
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
-            this.insturctionAttachmentBar,
+            this.instructionAttachmentBar,
         ];
+        this.ipCommonCriteriaDomain.instructionAttachmentBar = this.instructionAttachmentBar;
+        this.ipCommonCriteriaDomain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }
     
 

@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { FindFormLocationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model";
@@ -10,6 +11,7 @@ import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { TCMInventoryPartDataDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryPartDataDTO.model";
 import { TCMInventoryPoValidationDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryPoValidationDTO.model";
 import { TCMInventorySaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model";
+import { TCMInventorySaveOrUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateResponseDTO.model";
 import { TCMTransactionUpdateLocationCodeDTO } from "src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model";
 import { ToolNumLookUpRequestDTO } from "src/sm_client/app/common/dataservice/dto/toolNumLookUpRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
@@ -39,7 +41,7 @@ export class InventoryService {
     }
 
     
-    saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {
+    saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO): Observable<TCMInventorySaveOrUpdateResponseDTO> {
         return this.angularDataService.saveOrUpdateInventory(params).pipe(
             map(res => res.body)
         );

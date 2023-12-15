@@ -64,7 +64,7 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
             "viewingDoc": false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarSettings = [this.commentsAttachmentBar];
+        this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar];
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {

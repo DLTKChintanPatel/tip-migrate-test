@@ -47,6 +47,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
     allowEditRouteFromHost: boolean;
     opStepListGridData: WoOpStepResultTextDTO[];
+    opStepListGridDataCopy: WoOpStepResultTextDTO[];
     opRecordedEdited: boolean;
     opNewRecord: boolean;
     newRec: number;
@@ -434,6 +435,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         if (this.domain.newRecord == true) {
                             this.domain.currentGridResults.push(data.workOrder);
 
@@ -455,6 +457,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                         this.maxRouteRev = this.domain.selectedListRow.routeRev;
                         this.opStepListGridData = data.woOperationStepsList;
+                        this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
@@ -854,6 +857,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.opStepListGridData = data.woOpStepList;
+                        this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                     }
                 });
         }
@@ -998,6 +1002,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
         this.selectedStep.stepOrderAttachmentGrp = grp;
+        this.stepOrderAttachSettings.attachmentGrp = grp;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
     }
@@ -1009,8 +1014,25 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     isStepOrderNotesDisable(): boolean {
         return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !this.canEditSteps() || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
      }
-     
 
+    updateDmWhereUsedList(): void {
+        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
+        this.stepOrderAttachComponent.settings.dmWhereUsedDTOList = [];
+        for (let savedOpStep of this.updatedOpSteps) {
+            let prevOpStep = this.opStepListGridDataCopy?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
+            if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
+                this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
+                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
+                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
+                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
+                    operationCode: savedOpStep.operationCode,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
+    }
+     
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {

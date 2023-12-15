@@ -408,6 +408,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
         this.setupAttachBars(this.commentsAttachSettings);
         this.domain.lowerAttachmentBarComponents = [ this.lowerRelAttachmentBarComponent ];
+        this.domain.lowerRelAttachmentBarComponent = this.lowerRelAttachmentBarComponent;
     }
 
 

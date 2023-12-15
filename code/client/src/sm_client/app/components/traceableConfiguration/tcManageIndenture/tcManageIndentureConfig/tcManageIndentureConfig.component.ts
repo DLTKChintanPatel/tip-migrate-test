@@ -123,6 +123,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.manageIndenturedConfig  = data.serialAssign;
                         this.domain.manageIndenturedListsData.serialRelation = lodash.cloneDeep(this.manageIndenturedConfig);
                         this.domain.manageIndenturedMemoText = lodash.cloneDeep(this.memoText);
@@ -633,6 +634,12 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
     dataModified() : void {
         this.domain.isConfigUpdating = true;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.serialAssignAttachment.settings.prevAttachGrp = this.serialAssignAttachment.settings.attachmentGrp;
+        this.serialAssignAttachment.settings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.serialAssignAttachment]);
     }
 }
 

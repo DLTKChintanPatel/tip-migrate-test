@@ -98,6 +98,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                     if ( response.message ) {
                         this.handleValidationErrors(response.message);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.clearFlags();
                         let index = -1;
                         if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
@@ -286,5 +287,20 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             return true;
         }
         return false;
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [];
+        if (this.domain.commentTextAttachComponent) {
+            dmAttachmentBarComponents.push(this.domain.commentTextAttachComponent);
+            this.domain.commentTextAttachComponent.settings.prevAttachGrp = this.domain.commentTextAttachComponent.settings.attachmentGrp;
+            this.domain.commentTextAttachComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        }
+        if (this.domain.trainingCommentAttachmentComponet) {
+            dmAttachmentBarComponents.push(this.domain.trainingCommentAttachmentComponet);
+            this.domain.trainingCommentAttachmentComponet.settings.prevAttachGrp = this.domain.trainingCommentAttachmentComponet.settings.attachmentGrp;
+            this.domain.trainingCommentAttachmentComponet.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp2;
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

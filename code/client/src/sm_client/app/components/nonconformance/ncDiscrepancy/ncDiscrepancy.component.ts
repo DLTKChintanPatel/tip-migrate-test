@@ -82,6 +82,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { map } from "rxjs/operators";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -286,6 +287,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     thisContext: NcDiscrepancyComponent;
     isCreateApprovalGroup: boolean;
     splittedWarningMsgs: string[];
+    prevCauseAttachGrp: number;
+    prevCaAttachGrp: number;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -346,11 +349,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.hasDependency = true;
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" || this.siState == "app.testinspect.testinspectnccreate") {
             this.domain.setNcData(this.tipSharedService.angularDataService.getNcData());
+            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
             this.domain.setSiStateData(this.siState);
             this.domain.setSelectedListRow(this.tipSharedService.angularDataService.getNcData().ncRecord);
             this.domain.selectedListRow.isNcViewOnly = false;
         } else if (this.tipSharedService.stateInfoService.getPreviousState() == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.tipSharedService.stateInfoService.getPreviousState() == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData(this.stateParams.ncData);
+            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
             let ncType = lodash.get(this.stateParams, 'ncData.ncTypeObject', this.domain.getNcType());
             this.domain.setNcType(ncType);
             this.domain.setSelectedListRow(this.domain.getNcData().ncRecord as NcSQMListDTO);
@@ -448,6 +453,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
         this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
             this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
         });
@@ -2045,6 +2051,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     }
                                     resolveFunc();
                                 } else {
+                                    this.updateDmWhereUsedListForNcDiscrepancy();
                                     if (data.ncLineC) {
                                         this.ncData.nclinesCaCo = data.ncLineC;
                                     }
@@ -2052,6 +2059,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
                                     return this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                         this.ncData.nclines = data.ncLineList;
+                                        this.ncDataCopy = lodash.cloneDeep(this.ncData);
                                         this.ncLineItem = this.getNCLineDiscrepancy(this.currentLetterScope.currentNumber);
                                         this.resetMemoTextFlags();
                                         this.domain.lineItemUpdated = true;
@@ -2136,6 +2144,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         let ncsn = this.ncData.ncRecord.ncsn;
                         let parentSerials = this.ncRecord.ncSerials;
                         this.ncData = {};
+                        this.ncDataCopy = lodash.cloneDeep(this.ncData);
                         this.ncData.ncRecord = {};
                         this.ncData.ncRecord.ncsn = ncsn;
                         this.ncData.ncRecord.ncSerials = parentSerials;
@@ -2148,6 +2157,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                         }
                         this.domain.setNcData(this.ncData);
+                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                         this.ncType = data.ncType;
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
@@ -2413,6 +2423,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     this.domain.setNcData(ncData);
+                                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
                                     this.domain.setHighestLetter(this.currentLetterScope.letterHighest);
@@ -2788,9 +2799,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.enableDisableTaskPlanButton();
         this.populateCodes();
         let defectPromise = this.loadDefectCodes();
-
-        this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+        this.getAllAttachments();
         let memoPromise = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         Promise.all([ defectPromise, memoPromise ]).then(() => {
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView);
@@ -4308,6 +4317,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.caCommentsModel = "";
         this.causeAttachmentSettings.attachmentGrp = 0;
         this.caAttachmentSettings.attachmentGrp = 0;
+        this.prevCauseAttachGrp = 0;
+        this.prevCaAttachGrp = 0;
         showModal('#wcaCommentModel');
 
         let params: NcCaCoLetterRequestDTO = {
@@ -4324,6 +4335,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     if (data && data.nclineC) {
                         this.causeAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCause;
                         this.caAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCa;
+                        this.prevCauseAttachGrp = data.nclineC.attachGrpCause;
+                        this.prevCaAttachGrp = data.nclineC.attachGrpCa;
                         let params1: MemoRequestDTO = {
                             "moduleType":   "NC",
                             "rStatus":      "A",
@@ -5489,6 +5502,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (!listNullOrEmpty(data.ncTaskPlans)){
+                    this.updateDmWhereUsedListForTaskPlans(data.ncTaskPlans);
                     for (let i = 0; i < data.ncTaskPlans.length; i++) {
                         let taskPlan: NcTaskPlanExtended =  data.ncTaskPlans[i];
                         //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
@@ -5498,6 +5512,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                     this.ncData.ncRecord = data.ncRecord;
                     this.domain.setNcData(this.ncData);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.updateNcLineItem();
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (this.forceProcessChildNc) {
@@ -5662,5 +5677,64 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else if (this.warningMessage == "SUBASSY_COMPONENT_PART_NUMBER_WARN") {
             $("#dispPn").trigger("focus");
         }
+    }
+
+    getAllAttachments() {
+		this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+	}
+
+    updateDmWhereUsedListForNcDiscrepancy(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        if (this.ncLineItem.wcaCommentsEdited) {
+            dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
+            this.causeAttachment.settings.prevAttachGrp = this.prevCauseAttachGrp;
+            this.caAttachment.settings.prevAttachGrp = this.prevCaAttachGrp;
+        }
+        let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
+        if (discrepancyAttachment) {
+            dmAttachmentBarComponents.push(discrepancyAttachment);
+            discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+            discrepancyAttachment.settings.dmWhereUsedDTOList = [];
+        }
+        let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
+        if (investigationAttachment) {
+            dmAttachmentBarComponents.push(investigationAttachment);
+            investigationAttachment.settings.prevAttachGrp = investigationAttachment.settings.attachmentGrp;
+            investigationAttachment.settings.dmWhereUsedDTOList = [];
+        }
+        for (let savedLine of this.ncData.nclines) {
+            let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
+            if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                discrepancyAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                    attachmentGrp: savedLine.attachmentGrp ?? 0,
+                    moduleType:    discrepancyAttachment.settings.moduleType,
+                    businessUnit:  discrepancyAttachment.settings.businessUnit,
+                });
+            }
+            if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
+                investigationAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
+                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
+                    moduleType:    investigationAttachment.settings.moduleType,
+                    businessUnit:  investigationAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    updateDmWhereUsedListForTaskPlans(ncTaskPlanGridData: NcTaskPlanDTO[]): void {
+        this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of ncTaskPlanGridData) {
+            this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList.push({
+                prevAttachGrp: 0,
+                attachmentGrp: savedRow.attachGrpTaskPlan,
+                moduleType:    this.ncTaskTemplateCodeAttach.settings.moduleType,
+                businessUnit:  this.ncTaskTemplateCodeAttach.settings.businessUnit,
+            });
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskTemplateCodeAttach]);
     }
 }
