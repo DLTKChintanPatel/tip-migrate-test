@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GDispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -88,6 +89,9 @@ public class SupplierCategoryService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
@@ -477,6 +481,11 @@ public class SupplierCategoryService {
                     srCategory.setRevisedBy(request.getLoginId());
                     srCategory.setRevisionDate(dateUtils.getCurrentUTCDate());
                     isSuccess = srSetupDao.deleteSrCategory(srCategory);
+                    if (isSuccess) {
+                        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(srCategory.getAttachmentGrp(), "SR",
+                                srCategory.getBusinessUnit(), null, true);
+                        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+                    }
                 }
             }else{
                 isSuccess = false;

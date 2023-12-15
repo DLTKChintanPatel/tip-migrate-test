@@ -132,6 +132,7 @@ import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
@@ -500,6 +501,9 @@ public class NonconformanceService {
 
     @Autowired
     private CorrectiveActionService correctiveActionService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2348,6 +2352,11 @@ public class NonconformanceService {
             }
             NcTypeExtDTO savedNcType = ncTypeDAO.saveOrUpdateNcType(session, request.getNcType(), request.isNewNcType());
             response.setNcType(savedNcType);
+            if (request.isHistoryRecord()) {
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(savedNcType.getAttachmentGrp(), "NC",
+                        savedNcType.getBusinessUnit(), "A", false);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO), session);
+            }
         }
         return response;
     }
@@ -4265,14 +4274,31 @@ public class NonconformanceService {
         List<Ncline> nclineList = req.getNcLineList();
         List<Ncline> nclineListFromDb = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
         if(!isNull(nclineListFromDb)){
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             nclineListFromDb.forEach((nclineFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < nclineList.size() && !found; i++) {
                     found = nclineList.get(i).getNcLetter().equals(nclineFromDb.getNcLetter());
                 }
                 if (!found) {
+                    NclineC nclineC = nonconformanceDAO.getNclineCaCo(nclineFromDb.getNcsn(), nclineFromDb.getBusinessUnit(),
+                            nclineFromDb.getNcLetter());
                     nonconformanceDAO.deleteNcLetter(nclineFromDb);
                     nclineFromDb.setDeleteTaskPlans(true);
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineFromDb.getAttachmentGrp(), "NC",
+                            nclineFromDb.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineFromDb.getAttachmentGrpInvestigation(), "NC",
+                            nclineFromDb.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineFromDb.getAttachGrpCa(), "NC",
+                            nclineFromDb.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineFromDb.getAttachGrpCause(), "NC",
+                            nclineFromDb.getBusinessUnit(), null, true));
+                    if(!isNull(nclineC)) {
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineC.getAttachGrpCa(), "NC",
+                                nclineC.getBusinessUnit(), null, true));
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineC.getAttachGrpCause(), "NC",
+                                nclineC.getBusinessUnit(), null, true));
+                    }
                     try {
                         this.deleteTaskIfNotRequiredInNcLine(nclineFromDb);
                         NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(nclineFromDb.getNcsn(), nclineFromDb.getBusinessUnit(), nclineFromDb.getNcLetter());
@@ -4284,6 +4310,7 @@ public class NonconformanceService {
                     }
                 }
             });
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         }
         if(nclineList != null){
             for(Ncline ncline: nclineList){
@@ -6462,6 +6489,7 @@ public class NonconformanceService {
         List<NclineD> nclineDList = req.getNcLineDList();
         List<NclineD> nclineDListFromDb = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
         if(!isNull(nclineDListFromDb)){
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             nclineDListFromDb.forEach((nclineDFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < nclineDList.size() && !found; i++) {
@@ -6470,11 +6498,17 @@ public class NonconformanceService {
                 if (!found) {
                     nonconformanceDAO.deleteNcLetterFromNclineD(nclineDFromDb);
                     nclineDFromDb.setDeleteTaskPlans(true);
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineDFromDb.getAttachmentGrp(), "NC",
+                            nclineDFromDb.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineDFromDb.getAttachmentGrpInvestigation(), "NC",
+                            nclineDFromDb.getBusinessUnit(), null, true));
                     try {
                         this.deleteTaskIfNotRequiredInNcLineD(nclineDFromDb);
                         NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineDFromDb.getNcsn(),nclineDFromDb.getBusinessUnit(),nclineDFromDb.getNcLetter(),nclineDFromDb.getLineNumber());
                         if(!isNull(nclineCls)){
                             nonconformanceDAO.deleteObject(nclineCls);
+                            dmWhereUsedDTOList.add(new DmWhereUsedDTO(nclineCls.getAttachmentGrp(), "NC",
+                                    nclineCls.getBusinessUnit(), null, true));
                             nonconformanceDAO.deleteNcLetterFromNclineCls(nclineCls);
                         }
                     } catch (Exception ex) {
@@ -6482,6 +6516,7 @@ public class NonconformanceService {
                     }
                 }
             });
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         }
         for(NclineD nclineD: nclineDList){
             NclineD nclineDUpdate = null;
@@ -6653,9 +6688,15 @@ public class NonconformanceService {
             letters.add(nclineDUpdate.getNcLetter());
             long[] lineNumbers = { nclineDUpdate.getLineNumber() };
             List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nclineDUpdate.getBusinessUnit(), nclineDUpdate.getNcsn(), letters, lineNumbers);
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
                 nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "NC",
+                        taskToDelete.getBusinessUnit(), null, true));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "NC",
+                        taskToDelete.getBusinessUnit(), null, true));
             }
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             nclineDUpdate.setDeleteTaskPlans(false);
         }
     }
@@ -6666,9 +6707,15 @@ public class NonconformanceService {
             letters.add(nclineUpdate.getNcLetter());
             long[] lineNumbers = { 1 };
             List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nclineUpdate.getBusinessUnit(), nclineUpdate.getNcsn(), letters, lineNumbers);
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
                 nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "NC",
+                        taskToDelete.getBusinessUnit(), null, true));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "NC",
+                        taskToDelete.getBusinessUnit(), null, true));
             }
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             nclineUpdate.setDeleteTaskPlans(false);
         }
     }
@@ -6678,9 +6725,15 @@ public class NonconformanceService {
         letters.add(nclineDUpdate.getNcLetter());
         long[] lineNumbers = { nclineDUpdate.getLineNumber() };
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nclineDUpdate.getBusinessUnit(), nclineDUpdate.getNcsn(), letters, lineNumbers);
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
         for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
             nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "NC",
+                    taskToDelete.getBusinessUnit(), null, true));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "NC",
+                    taskToDelete.getBusinessUnit(), null, true));
         }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
     }
 
 

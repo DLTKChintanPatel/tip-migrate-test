@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -69,6 +70,9 @@ public class DmTaskCodeService {
     @Autowired
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
     public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -101,6 +105,11 @@ public class DmTaskCodeService {
             gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
+            if (request.isIsReactivating() || "I".equals(gTaskCode.getRStatus())) {
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(gTaskCode.getAttachGrpTaskPlan(), "G",
+                        gTaskCode.getBusinessUnit(), gTaskCode.getRStatus(), false);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+            }
             GTaskCode dmTaskCode = codeMaintenanceUtilDAO.querySingleWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), request.getBusinessUnit(), "gTaskCodeId");
             response.setGTaskCode(dmTaskCode);
         }

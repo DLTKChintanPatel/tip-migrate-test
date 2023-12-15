@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GTaskPLanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
@@ -73,6 +74,9 @@ public class GTaskPlanTemplateService {
 
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public GTaskPlanTemplatesResponseDTO getTaskPlanTemplate(GTaskPLanTemplateListRequestDTO request) {
         GTaskPlanTemplatesResponseDTO response = new GTaskPlanTemplatesResponseDTO();
@@ -207,6 +211,15 @@ public class GTaskPlanTemplateService {
         }
         gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(Arrays.asList(req.getBusinessUnit()), req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
         response.setTaskTemplate(gTaskPlanTemplateUpper);
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<GTaskPlanTemplateLowerDetailsDTO> lowerRecordList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(
+                gTaskPlanTemplateUpper.getTemplateULSN(), buList);
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        for (GTaskPlanTemplateLowerDetailsDTO lowerRecord : lowerRecordList) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerRecord.getAttachGrpTaskPlan(), "G",
+                    lowerRecord.getBusinessUnit(), gTaskPlanTemplateUpper.getRStatus(), false));
+        }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         return response;
     }
     
@@ -233,6 +246,9 @@ public class GTaskPlanTemplateService {
             org.apache.commons.beanutils.BeanUtils.copyProperties(lowerRecord, relation);
             if(req.isIsDeleting()) {
                 gTaskPlanTemplateDAO.deleteObject(lowerRecord);
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(lowerRecord.getAttachGrpTaskPlan(), "G",
+                        lowerRecord.getBusinessUnit(), null, true);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             } else {
                 GTaskCode currentTaskCode = new GTaskCode();
                 if(isNullorEmpty(lowerRecord.getTaskCode())) {
