@@ -361,6 +361,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   private getAuditTrailCaptions(columnNames) {
     columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
       "dataField": nameObj.dataField, "caption": "R Status", "alignment": 'center'
+    } : nameObj.dataField.toLowerCase().includes('date') ? {
+      "dataField": nameObj.dataField, "alignment": 'center', "dataType" : 'datetime', 
+      "format":    "MM/dd/yyyy hh:mm:ss a"
     } : {
       "dataField": nameObj.dataField, "alignment": 'center'
     });

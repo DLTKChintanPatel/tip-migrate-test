@@ -354,7 +354,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     .saveAttachmentBars([this.tmSchedulingAttachment])
                     .then(() => {
                         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
-                            this.setMemoAndAttachment();
                             if (data.message) {
                                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                                 if (data.message != 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
@@ -374,6 +373,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                                     this.domain.currentGridResults[this.domain.currentRecordIndex] = lodash.cloneDeep(data.tmClassScheduleDTO[0]);
                                 }
                             } else {
+                                this.updateDmWhereUsedList();
                                 this.tmClassSchedulingListData = lodash.cloneDeep(data.tmClassScheduleDTO[0].tmSchedulingDTO);
                                 this.originalClassSchedulingListData = lodash.cloneDeep(this.tmClassSchedulingListData);
                                 this.domain.recordEdited = false;
@@ -386,6 +386,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                             }
                             this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                             this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                            this.setMemoAndAttachment();
                         });
                     });
                 } else if (repeatCount > 1) {
@@ -614,5 +615,11 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.tmSchedulingHtmlEditorComponent, editorConfig);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.tmSchedulingAttachment.settings.prevAttachGrp = this.tmSchedulingAttachment.settings.attachmentGrp;
+        this.tmSchedulingAttachment.settings.attachmentGrp = this.selectedRelationKey?.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.tmSchedulingAttachment]);
     }
 }

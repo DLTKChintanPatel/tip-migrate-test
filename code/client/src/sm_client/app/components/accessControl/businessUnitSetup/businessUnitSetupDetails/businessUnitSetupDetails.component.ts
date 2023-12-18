@@ -57,6 +57,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         } );
 
         this.subscribeToEventQueueService(this.domain,'RECORD_SAVED',  () => {
+            this.updateDmWhereUsedList();
             this.updateTimeZone();
         });
     }
@@ -281,6 +282,12 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
          img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
          return img;
 
+    }
+
+    updateDmWhereUsedList(): void {
+        this.homeScreenAttachmentmentComponent.settings.prevAttachGrp = this.homeScreenAttachmentmentComponent.settings.attachmentGrp;
+        this.homeScreenAttachmentmentComponent.settings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.homeScreenAttachmentmentComponent]);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

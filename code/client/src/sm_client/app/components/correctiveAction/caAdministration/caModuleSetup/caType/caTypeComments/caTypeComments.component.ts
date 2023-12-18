@@ -76,7 +76,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
             "viewingDoc":          false
         };
         this.setupAttachBars(this.caTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.caTypeAttachment ];
+        this.domain.allAttachmentBarComponents = [ this.caTypeAttachment ];
     }
 
 	saveCaTypeAttachment(attachmentGrp) {

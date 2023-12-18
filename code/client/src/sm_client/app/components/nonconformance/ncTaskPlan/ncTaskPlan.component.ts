@@ -122,6 +122,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     thisContext: any;
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
+    taskPlanGridDataCopy: NcTaskPlanExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, 
@@ -309,7 +310,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId);
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin, this.userData.loginId, this.ncRecord);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit
@@ -678,6 +679,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList);
                 this.skillLevels = result.skillLevels;
                 this.resetRevisionFlag();
+                this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
                 this.updateViews();
             }
         });
@@ -1002,6 +1004,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         }
                         this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans);
                         this.resetRevisionFlag();
+                        this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
+                        this.updateDmWhereUsedList();
                         this.updateViews();
                         this.fillMemoText();
                         this.isRowUpdated = false;
@@ -1720,6 +1724,33 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     areSimilarTaskPlan(taskA: NcTaskPlanExtended, taskB: NcTaskPlanExtended): boolean {
         return taskA.taskCode === taskB.taskCode && taskA.taskSequence === taskB.taskSequence;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
+        this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
+        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
+        this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.ncTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.taskInsAttachment.settings.moduleType,
+                    businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
+                this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
+                    attachmentGrp: savedRow.attachGrpResult ?? 0,
+                    moduleType:    this.resultsAttachment.settings.moduleType,
+                    businessUnit:  this.resultsAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
     }
 
 }

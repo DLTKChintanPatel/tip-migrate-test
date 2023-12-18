@@ -958,7 +958,7 @@
 
 <!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
 <ri-initiation-modal [lang]="vari[0]" *ngIf="domain.riInitiationModal.componentLoaded" (okfunction)="RIInitiationClickOK($event)"></ri-initiation-modal>
-<!-- <ri-select-si-modal [lang]="vari[0]" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel($event)"></ri-select-si-modal> -->
+<ri-select-si-modal [lang]="vari[0]" *ngIf="domain.riSelectSIModal.componentLoaded" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel()"></ri-select-si-modal>
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
 <tip-commodity-find-form [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
@@ -1048,7 +1048,7 @@
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-left: 15px; margin-right: 15px;">
-                    <div class="row">{{vari[0].INITIATE_RI_WITHOUT_REQUIRING_INSPECTION}}</div>
+                    <div class="row">{{inspectionRequiredModalWarning}}</div>
             </div>
             <div class="modal-footer">
                 <button id='receivingInspectionButton43' type="button" class="btn btn-primary" (click)="startInitiationProcess(true)">{{vari[0].UPDATE_CONTINUE}}</button>

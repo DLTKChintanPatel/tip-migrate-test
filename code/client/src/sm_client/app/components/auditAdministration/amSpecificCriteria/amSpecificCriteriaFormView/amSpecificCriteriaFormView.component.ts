@@ -294,6 +294,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     data.amCriteria.critDate = dateToFrmtDateYyyyMmDd(frmtDateToDate(data.amCriteria.critDate));
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.amCriteria, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data.amCriteria);
@@ -452,5 +453,15 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.domain.isViewOnly() 
             || (objectIsEmpty(record) && !this.domain.isNewRecord())
             || this.domain.record.businessUnit != this.userData.businessUnit;
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

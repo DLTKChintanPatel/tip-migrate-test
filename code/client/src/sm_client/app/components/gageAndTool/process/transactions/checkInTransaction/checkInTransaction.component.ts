@@ -409,32 +409,25 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 "stockRoom":    this.userData.gtData.stockRoom,
                 "businessUnit": this.userData.businessUnit
             };
-            let transactionPromise: Observable<ListResponseDTO> = this.fetchTransactionData(params);
+            this.loadTransactionData(params);
+        }
+    }
 
-            if (transactionPromise) {
-                transactionPromise.subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else if (lodash.size(data.transactionList) == 0) {
-                        this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING').replace('%1%', this.domain.header.toolNum));
-                    } else {
-                        this.getGtMaster(this.domain.header.toolNum).then(result => {
-                            if (result.message) {
-                                this.showWarningMessage(this.getVariMessage(result.message));
-                            }
-                            this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-                            this.domain.transactionTreeData.forEach(row => {
-                                row.gtLocationList = result.locations;
-                                if (result.locations.length === 1) {
-                                    row.location = result.locations[0].location;
-                                }
-                                row.gtLocationList.unshift({});
-                            });
-                            this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
-                        });
-                    }
-                });
-            }
+    loadTransactionData(params: ListRequestDTO): void {
+        let transactionPromise: Observable<ListResponseDTO> = this.fetchTransactionData(params);
+        if (transactionPromise) {
+            transactionPromise.subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (lodash.size(data.transactionList) == 0) {
+                    this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING').replace('%1%', this.domain.header.toolNum));
+                } else {
+                    this.domain.transactionTreeData = data.transactionList ?? [];
+                    this.domain.transactionTreeData.forEach(row => this.loadStockRoomLocation(row));
+                    this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
+                }
+                this.domain.header.toolNum = "";
+            });
         }
     }
 
@@ -755,33 +748,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                     "stockRoom":    rows.selectedRows[0].stockRoom,
                     "businessUnit": this.userData.businessUnit
                 };
-                let transactionPromise: Observable<ListResponseDTO> = this.fetchTransactionData(params);
-                if (transactionPromise) {
-                    transactionPromise.subscribe(data => {
-                        if (data.message) {
-                            this.showWarningMessage(data.message);
-                        } else {
-                            return this.filterStockRoomLocationDropDownList(rows.selectedRows[0]).then(result => {
-                                if (result.message) {
-                                    this.warningMessage = this.getVariMessage(result.message);
-                                    showModal('#warningMess');
-                                    return;
-                                }
-                                this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-                                this.domain.transactionTreeData.forEach(row => {
-                                    row.gtLocationList = result.locations;
-                                    if (result.locations.length === 1) {
-                                        row.location = result.locations[0].location;
-                                    }
-                                    row.gtLocationList.unshift({}); row.gtLocationList[0].location = "";
-                                });
-                                setTimeout(()=> {
-                                    this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
-                                }, 1000);
-                            });
-                        }
-                    });
-                }
+                this.loadTransactionData(params);
             }
     }
 
@@ -841,7 +808,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     keypressOnAssetNumber(keyEvent): void {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
             this.createRecord();
-            this.domain.header.toolNum = "";
             this.focusId('gtTransactionInAssetNumber');
         }
     }
@@ -862,44 +828,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 }
             });
         }
-    }
-
-    filterStockRoomLocationDropDownList(gtMaster: GtMaster): Promise<GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt> {
-        if (gtMaster && gtMaster.useAssetStockLocRel === "T") {
-            let params: GtAssetToStockRoomDTO = {
-                "toolNum":      gtMaster.toolNum,
-                "businessUnit": this.userData.businessUnit,
-            };
-            return firstValueFrom(this.checkInTransactionService.getAssetToStockRoomLocationRelList(params)).then(data => {
-                if (data.message) {
-                    return  { 'message': data.message };
-                } else {
-                    let locations: string[] = data.assetToStockRoomLocationList.map(row => row.location + "#" + row.gtype + "#" + row.stockRoom) ;
-                    let filteredLocations: GtLocationResponseDTO[] = this.domain.gtLocationList.filter(row => {
-                        return locations.includes(row.location + "#" + row.gtype + "#" + row.stockRoom);
-                    });
-                    return { 'locations': filteredLocations };
-                }
-            });
-        } else {
-            return new Promise((resolve) => {
-                let locations: GtLocationResponseDTO[] = this.domain.gtLocationList.filter(row => row.gtype === gtMaster.gtype && row.stockRoom === gtMaster.stockRoom);
-                resolve( { 'locations': locations });
-            });
-        }
-    }
-
-    getGtMaster(toolNumber: string): Promise<GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt> {
-        let params: FindFormAssetNumberRequestDTO = {
-            "toolNum":      toolNumber,
-            "businessUnit": this.userData.businessUnit
-        };
-        return firstValueFrom(this.checkInTransactionService.findAssetNumberList(params)).then(data => {
-            if (data.message) {
-                return { 'message': data.message };
-            }
-            return this.filterStockRoomLocationDropDownList(data.gtMasterList[0]);
-        });
     }
 
     setEditorConfigCheckOut(): void {

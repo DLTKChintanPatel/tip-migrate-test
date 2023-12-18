@@ -17,7 +17,7 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
@@ -243,12 +243,12 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     updateFmeType() {
         if (this.isWebAdminAndFromUiConfig()) {
             this.removeFieldsFromAdminDrawerView();
-            this.setValidationTypeOffForAdminDrawerElements();
+            uiLayoutUtils.setValidationTypeOffForAdminDrawerElements(this.adminDrawerView, this.lookUpUIElementById);
             this.updateCustomElementsValidations();
             this.fmeTypeDomain.recordEdited = true;
             this.fmeTypeDomain.saveDataDisable = false;
             this.domain.getFmeType().ownerValidate = this.lookUpUIElementById.get('owner').validationType;
-            this.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.standardView]);
+            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.standardView]);
         }
     }
 
@@ -436,6 +436,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                     this.showWarningMessage(message);
                 }
             } else {
+                this.updateDmWhereUsedList();
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
@@ -747,5 +748,11 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.standardView);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

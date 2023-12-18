@@ -790,7 +790,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 "displayLabelID":          "DATE_MRP_NEEDED",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              true,
+                "isRequired":              false,
                 "drawRedBorder":           true,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "dueDate",

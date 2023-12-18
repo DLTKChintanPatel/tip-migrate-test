@@ -890,6 +890,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
+            this.updateDmWhereUsedList();
             response = response;
             let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
             if (response && response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
@@ -2968,6 +2969,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
          })[0]
     }
 
+    updateDmWhereUsedList(): void {
+        this.resultAttachmentComponent.settings.prevAttachGrp = this.resultAttachmentComponent.settings.attachmentGrp;
+        this.resultAttachmentComponent.settings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
+    }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
         $log.info( "cleanup eventType =" + eventType );

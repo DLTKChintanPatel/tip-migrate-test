@@ -2907,6 +2907,11 @@ import { LocationWorkCenterRelSaveUpdateRequestDTO } from './dto/locationWorkCen
 import { FindFormWorkCenterRequestDTO } from './dto/findFormWorkCenterRequestDTO.model';
 import { FindFormFactoryCodeRequestDTO } from './dto/findFormFactoryCodeRequestDTO.model';
 import { PartNumberInfoRequestDTO } from './dto/partNumberInfoRequestDTO.model';
+import { Common5WhyPopupResponseDTO } from './dto/common5WhyPopupResponseDTO.model';
+import { Get5WhyPopupRequestDTO } from './dto/get5WhyPopupRequestDTO.model';
+import { Common5WhyPopupResponseListDTO } from './dto/common5WhyPopupResponseListDTO.model';
+import { DmWhereUsedResponseDTO } from './dto/dmWhereUsedResponseDTO.model';
+import { DmWhereUsedRequestDTO } from './dto/dmWhereUsedRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4850,11 +4855,11 @@ export class AngularDataService {
         if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
-                return Promise.resolve(lodash.clone(this.gridLayoutConfigCache[key]));
+                return Promise.resolve(lodash.cloneDeep(this.gridLayoutConfigCache[key]));
             } else {
                 return firstValueFrom(this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(map(response => response.body))).then(result => {
                     this.gridLayoutConfigCache[key] = result.gridConfigs;
-                    return lodash.clone(result.gridConfigs);
+                    return lodash.cloneDeep(result.gridConfigs);
                 });
             }
         } else {
@@ -6492,6 +6497,10 @@ export class AngularDataService {
 
     getNcRecord(params: NonconformanceGetRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<NonconformanceDTO>('nc/get', params, hideLoadPanel);
+    }
+
+    getNcRecordList(params: NonconformanceGetRequestDTO) {
+        return this.doPut<NonconformanceDTO>('nc/getList', params);
     }
 
     getNcKeyData(params: NcKeyDataGetRequestDTO) {
@@ -13419,5 +13428,20 @@ saveOrUpdateAccessControlModule(params) {
 
     deleteLocationWorkCenterRel(params: LocationWorkCenterRelDeleteRequestDTO) {
         return this.doPut<BaseDTO>('ncGeneral/deleteLocationWorkCenterRel', params);
+    }
+    save5WhyPopupData(params: Common5WhyPopupResponseDTO) {
+        return this.doPut<BaseDTO>('save5WhyPopupData', params);
+    }
+
+    get5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.doPut<Common5WhyPopupResponseListDTO>('get5WhyPopupData', params);
+    }
+
+    getDmWhereUsedList(params: DmDocumentManagementRequestDTO) {
+        return this.doPut<DmWhereUsedResponseDTO>('dm/getDmWhereUsedList', params);
+    }
+
+    updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
+        return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
     }
 }

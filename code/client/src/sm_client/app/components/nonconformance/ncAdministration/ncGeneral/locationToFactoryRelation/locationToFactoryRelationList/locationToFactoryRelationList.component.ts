@@ -26,8 +26,8 @@ export class LocationToFactoryRelationListComponent extends LocationToFactoryRel
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.gridInfo.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_CODE_LIST_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_CODE_LIST_GRID_GENERIC_NAME;
+        this.gridInfo.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_FACTORY_LIST_GRID_GENERIC_NAME;
+        this.gridInfo.gridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LOCATION_TO_FACTORY_LIST_GRID_GENERIC_NAME;
     }
 
     ngOnDestroy(): void {

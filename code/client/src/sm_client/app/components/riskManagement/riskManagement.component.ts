@@ -271,6 +271,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             "rskStatus":      'NEW',
             "whoModified":    '',
             "rskWhoResp":     this.userData.loginId,
+            "rskDeptResp":    this.userData.deptResp,
             "rskSupplier":    this.userData.restrictSupplier,
             "siteCode":       this.userData.restrictSupplierSite,
             "businessUnit":   this.userData.businessUnit,

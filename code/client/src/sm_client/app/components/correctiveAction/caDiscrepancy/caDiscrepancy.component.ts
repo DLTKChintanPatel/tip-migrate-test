@@ -93,6 +93,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     loginIdGridConfig: TipGridConfig<AcIds>;
 	continueWithoutSaving: boolean;
 	closureCommentsModel: string;
+    prevClsAttachGrp: number;
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
 
@@ -111,6 +112,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.reassignFindForm.componentSetter(element);
     }
 	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
+	@ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
     @ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild("closureComments") closureComments: DxHtmlEditorComponent;
     @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
@@ -125,6 +127,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.caData = this.domain.getCaData();
+        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
@@ -140,6 +143,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.setIsStatusViewOnly(false);
+		this.domain.addedNewLine = false;
 		this.canEditThisStatus = false;
 		this.domain.defaultContacts = [];
 		if (this.userData.restrictSupplier) {
@@ -392,6 +396,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	/** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
 	bindDataToScreen() {
 		this.caDiscrepancyData = this.domain.getCaData();
+        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		this.loadContainmentTexts();
 		// this.caLineItem = this.caDiscrepancyData.calineD[0];
 		this.caLineItem = this.getCALine('A');
@@ -471,8 +476,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
 				} else if (this.caRecord) {
+					let isScreenViewOnly = false;
 					if (!this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
 						this.setScreenViewOnly();
+						isScreenViewOnly = true;
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
 					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
@@ -483,18 +490,25 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.canEditWithoutReverse = canEditWithoutReverse;
 					if (!userCanEdit || !this.canEditThisStatus) {
 						this.setScreenViewOnly();
+						isScreenViewOnly = true;
 					} else if (this.userData.restrictSupplier) {
 						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
 									this.setScreenViewOnly();
+									isScreenViewOnly = true;
 								}
 							});
 					}
 
 					if (!this.canEditThisRecord(this.caRecord)) {
 						this.setScreenViewOnly();
+						isScreenViewOnly = true;
 					}
+
+					if (this.stateParams.autoDisplayPopup82) {
+                        this.openPopup82(isScreenViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+                    }
 				}
 				this.enableDisableFields();
 				if (this.isViewOnlyUIConfig()) {
@@ -564,10 +578,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.forcedProcessCode();
 		this.formatDate();
 		this.populateCodes();
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+        this.getAllAttachments();
 		this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
 		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
 		// this.updateUiElementDataSource();
@@ -1257,7 +1268,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.setElementState("caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab);
 			this.setElementState("processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab);
 			this.setElementState("defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F", this.caType.editDefLocOnDiscrepTab);
-			if (caType.containment === 'T') {
+			if (caType.containment === 'T' && caType.caTypeExt.tabOptForContainmentAction == 'D') {
 				this.setElementState("containmentText", "F", "O", caType.mustEnterContainmentText);
 			}
 			if (caType.useRiskAssessment === 'T') {
@@ -1501,7 +1512,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
 			// TWJ-8387 only warn when containment text is filled out
-			if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+			if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' && caType.caTypeExt.tabOptForContainmentAction == 'D'
+				&& !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
 				this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
 			}
             if ( this.lookUpUIElementById.get("riskAssessmentLevel").isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
@@ -1599,13 +1611,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	processToWCA (reassignTo?: string): void {
         let params: CaProcessRequestDTO = {
-            "nextState":    'WCA',
-            "currentState": this.caRecord.caStatus,
-            "casn":         this.caRecord.casn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "reassignTo":   reassignTo,
-        };
+			"nextState": 'WCA',
+			"currentState": this.caRecord.caStatus,
+			"casn": this.caRecord.casn,
+			"businessUnit": this.userData.businessUnit,
+			"loginId": this.userData.loginId,
+			"reassignTo": reassignTo,
+		};
         $log.info( "processToWCA:params", params );
         this.caDiscrepancyService.processCa( params ).subscribe( data => {
             let message = data.message;
@@ -1623,13 +1635,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
+				this.domain.setSelectedListRow( this.caData.caResults );
+                this.domain.setHeaderInfo( this.caData.caResults );
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                this.domain.setSelectedListRow(this.caData.caResults);
-                this.domain.setHeaderInfo( data.caRecord );
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {
                     this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
                 } else {
+					let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
+					params.autoDisplayPopup82 = isautoDisplayPopup82;
                     this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cacausecorrectiveaction', params );
                 }
             }
@@ -1762,6 +1776,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 									}
 									resolve(false);
 								} else {
+									this.updateDmWhereUsedList();
 									if (data.caLineCls) {
 										this.domain.caData.caClosure = data.caLineCls;
 									}
@@ -1782,7 +1797,18 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.tipSharedService.uiRouter.stateService.go("app.correctiveaction.caidentification", {});
 										}
 									}
-									resolve(true);
+									this.caDataCopy = lodash.cloneDeep(this.caData);
+									let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
+									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
+										this.domain.firstLetterAdded = false;
+										this.domain.addedNewLine = false;
+										this.openPopup82(false, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter)
+										.then(() => {
+											resolve(true);
+										});
+									} else {
+										resolve(true);
+									}
 								}
 							});
 					}
@@ -2068,6 +2094,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						"riskAssessmentLevel": ''
 					};
 
+					this.domain.addedNewLine = true;
+
 					this.updateDateContainmentDueInGridList(date);
 					if (this.shouldLoadDefaultDiscrepancyText()) {
 						this.handleCaDiscrepancyLineLoad();
@@ -2108,6 +2136,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.domain.clearMemoText();
         this.caLineItem = this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.updateViews();
+		this.domain.addedNewLine = false;
     }
 
     getCALineIndex ( currentLetter ) {
@@ -2139,7 +2168,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	getNextDateInRange() {
-		if (this.caData.caTypes.containment === 'T') {
+		if (this.caData.caTypes.containment === 'T' && this.caData.caTypes.caTypeExt.tabOptForContainmentAction == 'D') {
 			if (this.caData.caTypes.defaultContainDays) {
 				let params = {
 					"businessUnit": this.userData.businessUnit,
@@ -2598,6 +2627,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	openClosureComments() {
         this.closureCommentsModel = "";
         this.closureAttachmentSettings.attachmentGrp = 0;
+        this.prevClsAttachGrp = 0;
 		showModal('#closureCommentModel');
 
         let params = {
@@ -2613,6 +2643,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 } else {
                     if (data && data.calineCls) {
                         this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
+                        this.prevClsAttachGrp = data.calineCls.attachmentGrp;
                         this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
                         let params1 = {
                             "moduleType":   "CA",
@@ -2685,6 +2716,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                     }
                 });
             }
+			if (this.caData.caTypes.typeDisPopup == 82) {
+				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+			}
         }
     }
 
@@ -2710,6 +2744,78 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			});
 		}
 	}
+	
+	getAllAttachments() {
+		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
+		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+	}
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        if (this.caLineItem.closureCommentsEdited) {
+            dmAttachmentBarComponents = [this.closureAttachment];
+            this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
+        }
+        let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
+        if (discrepancyAttachment) {
+            dmAttachmentBarComponents.push(discrepancyAttachment);
+			discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+        }
+        let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eraText");
+        if (eraAttachment) {
+            dmAttachmentBarComponents.push(eraAttachment);
+			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+        }
+        let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
+        if (containmentAttachment) {
+            dmAttachmentBarComponents.push(containmentAttachment);
+			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+        }
+        let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentText");
+        if (riskAssessmentAttachment) {
+            dmAttachmentBarComponents.push(riskAssessmentAttachment);
+			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+        }
+        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        for (let savedLine of this.caData.calineD) {
+            let prevLine = this.caDataCopy.calineD?.find(row => row.calineDPk == savedLine.calineDPk);
+            if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+                discrepancyAttachment.settings.dmWhereUsedDTOList.push({
+					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+					attachmentGrp: savedLine.attachmentGrp ?? 0,
+					moduleType:    discrepancyAttachment.settings.moduleType,
+					businessUnit:  discrepancyAttachment.settings.businessUnit,
+                });
+            }
+            if (eraAttachment && (!prevLine || savedLine.eraAttachmentGrp != prevLine.eraAttachmentGrp)) {
+                eraAttachment.settings.dmWhereUsedDTOList.push({
+					prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0,
+					attachmentGrp: savedLine.eraAttachmentGrp ?? 0,
+					moduleType:    eraAttachment.settings.moduleType,
+					businessUnit:  eraAttachment.settings.businessUnit,
+                });
+            }
+            if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
+                containmentAttachment.settings.dmWhereUsedDTOList.push({
+					prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
+					attachmentGrp: savedLine.containAttachmentGrp ?? 0,
+					moduleType:    containmentAttachment.settings.moduleType,
+					businessUnit:  containmentAttachment.settings.businessUnit,
+                });
+            }
+            if (riskAssessmentAttachment && (!prevLine || savedLine.riskAttachmentGrp != prevLine.riskAttachmentGrp)) {
+                riskAssessmentAttachment.settings.dmWhereUsedDTOList.push({
+					prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0,
+					attachmentGrp: savedLine.riskAttachmentGrp ?? 0,
+					moduleType:    riskAssessmentAttachment.settings.moduleType,
+					businessUnit:  riskAssessmentAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
 
 	cleanup(eventType, event) {
 		$log.info("cleanup eventType =" + eventType);

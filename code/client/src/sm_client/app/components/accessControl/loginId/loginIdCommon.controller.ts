@@ -531,6 +531,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.createPersonnelRecord = false;
                     this.domain.personnelIdLocked = true;
                     this.domain.preserveLoginIdAssociationGridData = lodash.cloneDeep(this.domain.loginIdAssociationGridData);
+                    this.updateDmWhereUsedList();
                 }
             });
         }
@@ -1029,6 +1030,14 @@ export class LoginIdCommonController extends BaseComponentController {
    
     isDisableDeleteReactive() {
         return this.domain.loginIdGridData === null || this.domain.loginIdGridData.length === 0;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {

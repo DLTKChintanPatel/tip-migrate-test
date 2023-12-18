@@ -5,7 +5,7 @@ import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -368,6 +368,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
                 this.saveCustomElementsData(this.domain.getCmRecord())
                     .then( () => this.initializeCmClosureFields() );
+                this.updateDmWhereUsedList();
             }
         });
     }
@@ -521,5 +522,11 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                     }
                 });
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

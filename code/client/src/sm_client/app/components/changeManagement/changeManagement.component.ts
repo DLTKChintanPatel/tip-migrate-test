@@ -352,6 +352,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             "cmStatus":       'NEW',
             "whoModified":    '',
             "cmWhoResp":      this.userData.loginId,
+            "cmDeptResp":     this.userData.deptResp,
             "cmSupplier":     this.userData.restrictSupplier,
             "siteCode":       this.userData.restrictSupplierSite,
             "businessUnit":   this.userData.businessUnit,

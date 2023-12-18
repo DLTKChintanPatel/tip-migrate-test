@@ -762,6 +762,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
                     this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
+                this.updateDmWhereUsedList();
                 if (!params.isNew) {
                     let index: number = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (index != -1) {
@@ -779,6 +780,16 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
                 this.loadDataOnScreen();
             }
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

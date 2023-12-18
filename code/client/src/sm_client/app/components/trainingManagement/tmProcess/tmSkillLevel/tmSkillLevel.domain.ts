@@ -72,6 +72,8 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     courseTempList: TmSkillToCourseTemplate[];
     skillLevelHistoryList: GInspSkillLevelAudit[];
     retryDeletionAfterValidationFailure: boolean;
+    commentTextAttachComponent: TipAttachmentBarComponent;
+    trainingCommentAttachmentComponet: TipAttachmentBarComponent;
 
     constructor () {
         super();

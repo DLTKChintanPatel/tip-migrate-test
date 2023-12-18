@@ -280,6 +280,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 this.loadData();
                 this.setAccess();
             });
+        } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+            this.loadGridDataLocal();
+            this.loadData();
+            this.setAccess();
         } else {
             this.loadGridDataLocal();
         }

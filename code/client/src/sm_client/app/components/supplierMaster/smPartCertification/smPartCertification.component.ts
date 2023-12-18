@@ -42,6 +42,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     smPartCertificationGridConfig: TipGridConfig<SupplierPartCertificationDTO>;
     smPartCertificationGridHelper: GridHelper;
     smPartCertificationGridData: SupplierPartCertificationDTO[];
+    smPartCertificationGridDataCopy: SupplierPartCertificationDTO[];
     partListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     partListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     partListGridConfig: TipGridConfig<GItemMaster>;
@@ -110,6 +111,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.isSkipLotEnabled = false;
         this.pnCertParams = {};
         this.smPartCertificationGridData = [];
+        this.smPartCertificationGridDataCopy = [];
         this.applyMenuItemAccess();
         this.initAttachmentBars();
 
@@ -205,7 +207,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     initAttachmentBars(): void {
         this.commentAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "G",
+            "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -245,6 +247,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 });
             } else {
                 this.smPartCertificationGridData = data.pnCertifications;
+                this.smPartCertificationGridDataCopy = lodash.cloneDeep(this.smPartCertificationGridData);
             }
         });
     }
@@ -568,11 +571,15 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             if (data.messageType == 'INFO' && data.refreshGrid) {
+                this.updateDmWhereUsedList();
                 this.smPartCertificationGridData = data.pnCertifications;
+                this.smPartCertificationGridDataCopy = lodash.cloneDeep(this.smPartCertificationGridData);
             }
         } else {
             if (data.refreshGrid) {
+                this.updateDmWhereUsedList();
                 this.smPartCertificationGridData = data.pnCertifications;
+                this.smPartCertificationGridDataCopy = lodash.cloneDeep(this.smPartCertificationGridData);
             }
             this.domain.dataEdited = false;
         }
@@ -760,5 +767,22 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     openTab(evt, idName) {
         openTabFunction(evt, idName);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
+        this.commentAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.smPartCertificationGridData ) {
+            let prevRow = this.smPartCertificationGridDataCopy?.find(row => row.srPnCertPk == savedRow.srPnCertPk);
+            if (!prevRow || savedRow.pnCertAttachmentGrp != prevRow.pnCertAttachmentGrp) {
+                this.commentAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.pnCertAttachmentGrp : 0,
+                    attachmentGrp: savedRow.pnCertAttachmentGrp,
+                    moduleType:    this.commentAttachment.settings.moduleType,
+                    businessUnit:  this.commentAttachment.settings.businessUnit,
+                });
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
     }
 }

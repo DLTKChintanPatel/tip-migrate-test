@@ -16,7 +16,7 @@ import { RiParametersDomain } from '../../riAdministration/riParameters/riParame
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
@@ -99,6 +99,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     failedCriteriaQtyInsp: number;
     failedCriteriaQtyMrb: number;
     memoTextModuleType: string;
+    prevInspectorsAttachGrp: number;
     inspectorRemarkElement: ZoomElementDataType;
     zoomElement: ZoomElementDataType;
     
@@ -108,6 +109,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
+    @ViewChild("inspectorsRemarksAttachment") inspectorsRemarksAttachment: TipAttachmentBarComponent;
+    @ViewChild("faiScopeAttachment") faiScopeAttachment: TipAttachmentBarComponent;
     
 
     constructor(public receivingInspectionService: ReceivingInspectionService, 
@@ -163,6 +166,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
             this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec) ?? {};
+            this.prevInspectorsAttachGrp = this.domain.modifiedRiIdentRec.riRecord.attachmentGrp;
             if (!this.domain.modifiedRiIdentRec.riRecord) {
                 this.domain.modifiedRiIdentRec.riRecord = {};
             }
@@ -238,6 +242,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (!this.domain.modifiedRiIdentRec.riRecord) {
                     this.domain.modifiedRiIdentRec.riRecord = {};
                 }
+                this.prevInspectorsAttachGrp = this.domain.modifiedRiIdentRec.riRecord.attachmentGrp;
                 if ((this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
                         (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
                         this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
@@ -458,10 +463,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    inspectorsRemarksSaveEvent(attachmentGrp) {
+    inspectorsRemarksSaveEvent(attachmentGrp: number): void {
         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
         }
+        this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
         this.valueChanged();
     }
 
@@ -1100,6 +1106,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.resultAcceptedWarnings = [];
                     // angular.element('#faiCompletionModal').modal('hide');
                     hideModal(this.faiCompletionModal.nativeElement);
@@ -1879,6 +1886,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (!this.domain.modifiedRiIdentRec.riRecord) {
                     this.domain.modifiedRiIdentRec.riRecord = {};
                 }
+                this.prevInspectorsAttachGrp = this.domain.modifiedRiIdentRec.riRecord.attachmentGrp;
                 this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord ?? {};
             }
         });
@@ -1980,5 +1988,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
 
         return isValid;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.inspectorsRemarksAttachment.settings.prevAttachGrp = this.prevInspectorsAttachGrp;
+        this.faiScopeAttachment.settings.prevAttachGrp = this.faiScopeAttachment.settings.attachmentGrp;
+        this.faiScopeAttachment.settings.attachmentGrp = this.riFirstArticle?.faiScopeAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachment, this.faiScopeAttachment]);
     }
 }

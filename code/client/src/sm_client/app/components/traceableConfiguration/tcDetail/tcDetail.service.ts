@@ -968,12 +968,6 @@ export class TcDetailService {
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'llComponentType',
-                "caption":      lang['COMPONENT_TYPE'],
-                "allowEditing": false
-            },
-            {
                 "type":    'buttons',
                 "buttons": [ 'edit', 'save', 'cancel' ],
                 "name":    'myButtons',
@@ -1924,6 +1918,7 @@ export class TcDetailService {
             }
         }
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
+        thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList);
         thisScope.domain.tcLowerLevelListGridDataSource?.refreshMapSource();
     }
 

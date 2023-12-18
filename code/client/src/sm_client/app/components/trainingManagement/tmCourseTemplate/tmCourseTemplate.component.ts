@@ -122,6 +122,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                                 .show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.currentSelectedRecord = data.tmCourseTemplate;
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmCourseTemplate );
@@ -245,5 +246,13 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         $("#coursePurposeMemo").html('');
         this.domain.memoText = "";
         this.uiRouter.stateService.go('app.tmcoursetemplate.tmcoursetemplatecourse', {}, { "reload": "app.tmcoursetemplate.tmcoursetemplatecourse" });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponent.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
 }

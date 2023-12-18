@@ -1984,6 +1984,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.handleValidationErrors( data.message );
                 showModal(this.ipWarningMessageResult.nativeElement);
             } else {
+                this.updateDmWhereUsedList();
                 this.quantities = {
                     "openQuantity":       0,
                     "qtyAcceptedChanged": 0,
@@ -2344,6 +2345,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.handleValidationErrors( data.message );
                 showModal(this.ipWarningMessageResult.nativeElement);
             } else {
+                this.updateDmWhereUsedList();
                 this.quantities = {
                     "openQuantity":       0,
                     "qtyAcceptedChanged": 0,
@@ -4186,5 +4188,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             .then(element => {
                 element.showAuditTrail('IP', this.domain.inspectDetails.ipRec.ipsn,  this.domain.inspectDetails.ipRec.businessUnit);
             });
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponent = this.traceableRecord ? this.inspectorRemarksAttach : this.inspectorRemarks;
+        dmAttachmentBarComponent.settings.prevAttachGrp = dmAttachmentBarComponent.settings.attachmentGrp;
+        dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
     }
 }

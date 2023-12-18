@@ -636,10 +636,19 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
                         hideModal("#approvalCommentsModel");
                         this.memoText = this.memoTextModal;
                         this.setWithUpdatedValue(data);
+                        this.updateDmWhereUsedList();
                         this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
                     }
                 });
         });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachmentBar.settings.prevAttachGrp = this.originalCommentAttachmentGrpAppr;
+        this.updateCommentsAttachmentBar.settings.attachmentGrp = this.parentObject.attachGrpAppr;
+        this.updateCommentsAttachmentBar.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
+        this.updateCommentsAttachmentBar.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachmentBar]);
     }
 
     setWithUpdatedValue(data) {

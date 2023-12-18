@@ -232,4 +232,10 @@ export class GenericHistory implements AfterViewInit {
     getComments(): string {
         return this.commentString;
     }
+
+    updateDmWhereUsedList(updatedAttachmentGrp: number): void {
+        this.attachmentBar.settings.prevAttachGrp = this.attachmentBar.settings.attachmentGrp;
+        this.attachmentBar.settings.attachmentGrp = updatedAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBar]);
+    }
 }

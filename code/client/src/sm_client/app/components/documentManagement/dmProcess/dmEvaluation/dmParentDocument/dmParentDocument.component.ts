@@ -805,6 +805,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                             if (data.message && data.message != "AUTO_PROCESS") {
                                 this.handleValidationErrors(data.message);
                             } else if (data.dmDocument) {
+                                this.updateDmWhereUsedList();
                                 if (!this.domain.dmData.dmRecord.dmsn) {
                                     this.domain.dmResults.push(data.dmDocument);
                                     this.domain.getCurrentGridResults().push(data.dmDocument);
@@ -1971,6 +1972,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
     updateDMType(): void {
         if (this.dmTypeDomain && !this.dmTypeDomain.screenIsViewOnly) {
+            uiLayoutUtils.setValidationTypeOffForAdminDrawerElements(this.adminDrawerView, this.lookUpUIElementById);
             this.updateCustomElementValidations();
             if (this.lookUpUIElementById.get("contract")) {
                 this.dmTypeDomain.dmType.contractValidate = this.lookUpUIElementById.get("contract").validationType;
@@ -1998,7 +2000,19 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.dmTypeDomain.deleteDisable = true;
             this.dmTypeDomain.saveDataDisable = false;
             this.dmTypeDomain.edited = true;
+
+
+            this.setIsRequireForOwnerAndAuthorBasedOnDrawerView();
+            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, 
+                [this.criticalView, this.projectView, this.classificationView, this.linkView, this.confManagementView, this.nonconfomView]);
         }
+    }
+
+    setIsRequireForOwnerAndAuthorBasedOnDrawerView() {
+        let isAuthoreInAdminDrawer = this.adminDrawerView.find(element => element.id == 'docAuthor');
+        let isOwnerInAdminDrawer = this.adminDrawerView.find(element => element.id == 'owner');
+        this.lookUpUIElementById.get('docAuthor').isRequired = isAuthoreInAdminDrawer === undefined;
+        this.lookUpUIElementById.get('owner').isRequired = isOwnerInAdminDrawer === undefined;
     }
 
     //
@@ -2225,15 +2239,25 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 }
             }
         }
-        if (this.lookUpUIElementById.get("docAuthor")) {
+        this.updateIsRequiredForOwnerAndAuthor();
+    }
+
+    updateIsRequiredForOwnerAndAuthor() {
+        let isAuthoreInAdminDrawer = this.adminDrawerView.find(element => element.id == 'docAuthor');
+        let isOwnerInAdminDrawer = this.adminDrawerView.find(element => element.id == 'owner');
+
+        if (this.lookUpUIElementById.get("docAuthor") && isAuthoreInAdminDrawer === undefined) {
             this.lookUpUIElementById.get("docAuthor").isRequired = true;
         }
-        if (this.lookUpUIElementById.get("owner")) {
+        if (this.lookUpUIElementById.get("owner") && isOwnerInAdminDrawer === undefined) {
             this.lookUpUIElementById.get("owner").isRequired = true;
         }
     }
 
-    validateLoginId(loginId: string): Promise<boolean> {
+    validateLoginId(loginId: string, elementId: string): Promise<boolean> {
+        if (!this.lookUpUIElementById.get(elementId).isRequired) {
+            return Promise.resolve(true);
+        }
         if (loginId) {
             let params: NcBaseDTO = {
                 "loginId": loginId,
@@ -2246,7 +2270,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
     }
 
-    validateAssignTo(loginId: string): Promise<boolean> {
+    validateAssignTo(loginId: string, elementId: string): Promise<boolean> {
+        if (!this.lookUpUIElementById.get(elementId).isRequired) {
+            return Promise.resolve(true);
+        }
         if (loginId) {
             let params: NcBaseDTO = {
                 "loginId": loginId,
@@ -2296,7 +2323,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             } else {
                 this.lookUpUIElementById.get("documentRevision").drawRedBorder = false;
             }
-            this.validateLoginId(this.domain.dmData.dmRecord.docAuthor).then(success => {
+            this.validateLoginId(this.domain.dmData.dmRecord.docAuthor, "docAuthor").then(success => {
                 if (!success) {
                     str = this.vari[0].ENTER_VALID_VARIABLE;
                     errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("docAuthor").displayLabelID]) + '\n';
@@ -2305,7 +2332,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 } else {
                     this.lookUpUIElementById.get("docAuthor").drawRedBorder = false;
                 }
-                this.validateAssignTo(this.domain.dmData.dmRecord.owner).then(success => {
+                this.validateAssignTo(this.domain.dmData.dmRecord.owner, "owner").then(success => {
                     if (!success) {
                         str = this.vari[0].ENTER_VALID_VARIABLE;
                         errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("owner").displayLabelID]) + '\n';
@@ -3257,5 +3284,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     allowObsVdDocPrint(): boolean {
         return !(this.domain.dmData.dmRecord.dmStatus === "OBS" || this.domain.dmData.dmRecord.dmStatus === "VD")
             || this.domain.getPwadmin().alwObsoleteDocPrint == "T";
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.commentAttachmentSetting.attachmentGrp = this.domain.dmData.dmRecord.attachGrpEval;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }
