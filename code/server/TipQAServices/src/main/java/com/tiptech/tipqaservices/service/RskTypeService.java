@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
@@ -110,6 +111,9 @@ public class RskTypeService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
 
 //    @Autowired
@@ -218,6 +222,11 @@ public class RskTypeService {
             // TODO: Update memo hist ?
         }
         rskTypeDAO.saveOrUpdateRskType(rskType, request.isIsNew());
+        if (request.getUseHistory()) {
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(rskType.getAttachmentGrp(), "RSK",
+                    rskType.getBusinessUnit(), "A", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+        }
         response.setRskType(rskType);
         return response;
     }
@@ -237,6 +246,9 @@ public class RskTypeService {
             response.setMessage("RSK_TYPE_NOT_FOUND");
         } else {
             rskTypeDAO.deleteObject(rskType);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(rskType.getAttachmentGrp(), "RSK",
+                    rskType.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             deleteRskTypeRelations(rskType.getType(), rskType.getBusinessUnit());
         }
         return response;

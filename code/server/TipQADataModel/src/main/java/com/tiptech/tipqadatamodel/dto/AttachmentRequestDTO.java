@@ -26,6 +26,7 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     private String dmsnBusinessUnit;
     private Long page;
     private boolean definitionOnly;
+    private boolean dmOnly;
 
     public AttachmentRequestDTO(String moduleType, String rStatus, long attachmentGrp, String businessUnit) {
         this.moduleType = moduleType;
@@ -40,6 +41,13 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
         this.businessUnit = businessUnit;
         this.atSn = atSn;
         this.atRev = atRev;
+    }
+
+    public AttachmentRequestDTO(String moduleType, String businessUnit, long attachmentGrp, boolean dmOnly) {
+        this.moduleType = moduleType;
+        this.businessUnit = businessUnit;
+        this.attachmentGrp = attachmentGrp;
+        this.dmOnly = dmOnly;
     }
 
     public AttachmentRequestDTO() {
@@ -187,6 +195,14 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
 
     public void setDefinitionOnly(boolean definitionOnly) {
         this.definitionOnly = definitionOnly;
+    }
+
+    public boolean isDmOnly() {
+        return dmOnly;
+    }
+
+    public void setDmOnly(boolean dmOnly) {
+        this.dmOnly = dmOnly;
     }
 //    @Override
 //    public String toString(){

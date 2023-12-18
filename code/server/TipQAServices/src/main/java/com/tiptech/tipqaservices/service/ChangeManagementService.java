@@ -105,6 +105,7 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -282,6 +283,9 @@ public class ChangeManagementService {
 
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -1166,6 +1170,7 @@ public class ChangeManagementService {
 
         if (!isNull(cmTaskPlansFromDB)) {
             List<CmTaskPlan> taskPlansToDelete = new ArrayList<>();
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             for (int i = 0; i < cmTaskPlansFromDB.size(); ++i) {
                 boolean isFound = false;
                 for (int j = 0; j < cmTaskPlans.size() && !isFound && cmTaskPlans.get(j).getTpsn() != 0; ++j) {
@@ -1176,11 +1181,17 @@ public class ChangeManagementService {
                     }
                 }
                 if (isFound == false) {
-                    taskPlansToDelete.add(cmTaskPlansFromDB.get(i));
+                    CmTaskPlan taskToDelete = cmTaskPlansFromDB.get(i);
+                    taskPlansToDelete.add(taskToDelete);
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "CM",
+                            taskToDelete.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "CM",
+                            taskToDelete.getBusinessUnit(), null, true));
                 }
             }
             if (!taskPlansToDelete.isEmpty()) {
                 cmTaskPlanDAO.deleteObjects(taskPlansToDelete);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
         }
 

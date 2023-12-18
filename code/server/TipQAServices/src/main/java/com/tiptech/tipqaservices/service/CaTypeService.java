@@ -100,6 +100,7 @@ import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -164,6 +165,8 @@ public class CaTypeService {
     @Autowired
     private UtilService utilService;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
@@ -293,6 +296,11 @@ public class CaTypeService {
         caTypeDAO.updateSaveCaTypeRecord(newCaTypeRecord, request.isIsNew());
         caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
         response.setCaTypeRecord(caTypeRecord);
+        if (request.getUseHistory()) {
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(caTypeRecord.getAttachmentGrp(), "CA",
+                    caTypeRecord.getBusinessUnit(), "A", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+        }
         return response;
     }
 
@@ -303,6 +311,9 @@ public class CaTypeService {
         if (!isNull(caTypeRecord)) {
             deleteCaTypeRelations(request.getType(), request.getBusinessUnit());
             caTypeDAO.deleteCaType(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(caTypeRecord.getAttachmentGrp(), "CA",
+                    caTypeRecord.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
         }

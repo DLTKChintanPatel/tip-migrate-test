@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
 import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;

@@ -102,6 +102,7 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteDayOfWeekRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDispCommentlRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryDispositionCommentDataResponseDTO;
@@ -201,6 +202,9 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     @Autowired
     private WorkCenterDAO workCenterDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
@@ -573,8 +577,11 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public NcTaskPlanTemplateNameResponseDTO deleteTaskCodeTemplateData(NcTaskPlanTaskCodeTemplatelDeleteRequestDTO request) {
         NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
-
+        NcTaskPlanTemplateLower lowerRecord = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerByPk(request.getNcTaskPlanTemplateLowPk());
         nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getNcTaskPlanTemplateLowPk());
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(lowerRecord.getAttachGrpTaskPlan(), "NC",
+                lowerRecord.getBusinessUnit(), null, true);
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         NcTaskPlanTemplateNameRequestDTO ncTaskPlanTemplateNameRequestDTO = new NcTaskPlanTemplateNameRequestDTO();
         ncTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
         response = getNcTaskPlanTemplateNameData(ncTaskPlanTemplateNameRequestDTO);
@@ -618,9 +625,17 @@ public class NonconformanceGeneralService extends BaseDAO {
         NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper = utilDAO.getRecordByPk(request.getNcTaskPlanTemplateUppPk(),
                 "ncTaskPlanTemplateUppPk", NcTaskPlanTemplateUpper.class);
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncTaskPlanTemplateUpper.getBusinessUnit());
+        List<NcTaskPlanTemplateLower> lowerRecordList = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerData(
+                request.getTemplateUlsn(), businessUnitList);
         ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncTaskPlanTemplateUpper.getTemplateName(), "templateName", NcTypeTaskPlanTemplate.class);
         nonconformanceGeneralDAO.deleteNcTaskPlanUpperData(request.getNcTaskPlanTemplateUppPk());
         nonconformanceGeneralDAO.deleteAllNcTaskUpperDataFromLower(request.getTemplateUlsn(), ncTaskPlanTemplateUpper.getBusinessUnit());
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        for (NcTaskPlanTemplateLower lowerRecord : lowerRecordList) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerRecord.getAttachGrpTaskPlan(), "NC",
+                    lowerRecord.getBusinessUnit(), null, true));
+        }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
     }
 
     public DefectListResponseDTO getDefectList(DefectListRequestDTO request) {

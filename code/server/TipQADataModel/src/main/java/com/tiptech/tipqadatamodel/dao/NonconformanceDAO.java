@@ -121,6 +121,7 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static org.apache.commons.beanutils.BeanUtils.copyProperties;
 
@@ -306,6 +307,22 @@ public class NonconformanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncnumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(Nonconform.class, conditions);
+    }
+
+    public List<Nonconform> getNonconformanceList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        if(!isNullorEmpty(operationCode)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        }
+        if(!isNull(stepOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        }
+        if(!isNull(stepOrderSub)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(Nonconform.class, conditions);
     }
 
     
