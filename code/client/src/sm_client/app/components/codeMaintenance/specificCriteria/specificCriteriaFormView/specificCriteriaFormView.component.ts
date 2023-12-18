@@ -439,7 +439,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.readOnly = false;
                 }
             }
-            this.calculateToleranceFieldValues();
+            this.calculateToleranceFieldValues(true);
         }
     }
 
@@ -949,7 +949,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    calculateToleranceFieldValues() {
+    calculateToleranceFieldValues(isLoadingInitialData: boolean = false) {
         if (this.domain.record) {
             switch ( this.domain.record.toleranceType ) {
                 case "B":
@@ -1004,7 +1004,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.domain.record.positiveTolerance = this.convertToDecimalPlaces(this.domain.record.positiveTolerance);
                     break;
             }
-            this.dataChanged();
+            if(!isLoadingInitialData) {
+                this.dataChanged();
+            }
         }
     }
 
