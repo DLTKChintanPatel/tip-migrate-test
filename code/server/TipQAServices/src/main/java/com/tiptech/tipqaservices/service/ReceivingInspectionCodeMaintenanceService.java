@@ -109,6 +109,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -359,11 +360,16 @@ public class ReceivingInspectionCodeMaintenanceService {
         long riCriteriaPk = 0;
         long critSn = 0;
         RiCommCritHist maxRevCritHist = null;
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
         if(request.isIsDeleting()){
             List<String> bu = businessUnitService.getBusinessUnitList(requestData.getBusinessUnit());
             if (canDeleteRiCommonCritList(requestData.getCritCode(),bu)) {
                 riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
                 riCommCritDAO.deleteRiCommonCriteria(riCriteria);
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrp(), "RI",
+                        riCriteria.getBusinessUnit(), "I", false));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrpTemplate(), "RI",
+                        riCriteria.getBusinessUnit(), "I", false));
             } else {
                 request.setMessage("ACTIVE_RELATION_CRITERIA_DELETE_WARNING");
                 return request;
@@ -498,6 +504,12 @@ public class ReceivingInspectionCodeMaintenanceService {
             } else if(request.isIsUpdating() || request.isIsReactivating()){
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, false, request.getRequiredToolsList(), instMtsnHist);
             }
+            if (request.getUseHistory()) {
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrp(), "RI",
+                        riCriteria.getBusinessUnit(), "A", false));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrpTemplate(), "RI",
+                        riCriteria.getBusinessUnit(), "A", false));
+            }
             riCriteria.setIsInstTextRevised("F");
 
             request.setCritRecord(riCriteria);
@@ -521,6 +533,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
             }
         }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
 
         return request;
     }
@@ -617,6 +630,12 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             riCriteria.setRStatus("I");
             riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false, request.getRequiredToolsList());
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrp(), "RI",
+                    riCriteria.getBusinessUnit(), "I", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrpTemplate(), "RI",
+                    riCriteria.getBusinessUnit(), "I", false));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             return request;
         } else if(request.isIsReactivating()){
             riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk(), "I");
@@ -628,6 +647,12 @@ public class ReceivingInspectionCodeMaintenanceService {
                 return request;
             }
             riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false, request.getRequiredToolsList());
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrp(), "RI",
+                    riCriteria.getBusinessUnit(), "A", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(riCriteria.getAttachmentGrpTemplate(), "RI",
+                    riCriteria.getBusinessUnit(), "A", false));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             return request;
         } else if(request.isIsUpdating()) {
             if (requestData.getRiCriteriaPk() > 0) {
@@ -1185,10 +1210,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             response = new RiFaiSaveUpdateDTO();
             response.setMessage( "No primary key included. Unable to delete.");
         } else {
-
+            RiFirstArticle riFirstReceipt = riFirstArticleDAO.getRiFirstArticle(riFirstArticlePk);
             boolean success = riFirstArticleDAO.deleteRiFAI( riFirstArticlePk );
 
             if ( success ) {
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(riFirstReceipt.getFaiScopeAttachGrp(), "RI",
+                        riFirstReceipt.getBusinessUnit(), null, true);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
                 response = req;
             } else {
                 response = new RiFaiSaveUpdateDTO();

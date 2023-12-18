@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -87,6 +88,9 @@ public class NonconformanceTaskService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
@@ -170,7 +174,14 @@ public class NonconformanceTaskService {
                 }
                 if (!found) {
                     try {
-                        nonconformanceTaskDAO.deleteNcTaskPlan(ncTaskPlansFromDb.get(j));
+                        NcTaskPlan taskToDelete = ncTaskPlansFromDb.get(j);
+                        nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
+                        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "NC",
+                                taskToDelete.getBusinessUnit(), null, true));
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "NC",
+                                taskToDelete.getBusinessUnit(), null, true));
+                        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
                     } catch (Exception ex) {
                         Logger.getLogger(NonconformanceTaskService.class.getName()).log(Level.SEVERE, null, ex);
                     }

@@ -173,6 +173,7 @@ import com.tiptech.tipqaservices.dto.BaseSupplierHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
@@ -799,6 +800,11 @@ public class SupplierMasterService {
         GVendor smRecord = gVendorDAO.getGVendor( request.getSupplierNumber(), request.getBusinessUnit() );
         smRecord.setRStatus( action );
         boolean isSuccess = gVendorDAO.updateSmRecord( smRecord, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate() );//
+        if (isSuccess) {
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(smRecord.getAttachmentGrp(), "SR",
+                    smRecord.getBusinessUnit(), action, false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+        }
         response.setIsSuccess( isSuccess );
         return response;
     }
@@ -1263,6 +1269,11 @@ public class SupplierMasterService {
                 SrPCodes srPCodes = new SrPCodes();
                 BeanUtils.copyProperties( capabilitiesFromDb.get( j ), srPCodes );
                 boolean success = supplierProcessCapabilityDAO.deleteProcessCapability( srPCodes, latestSupplierRevision, currentUser, currentDate );
+                if (success) {
+                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(srPCodes.getAttachmentGrp(), "SR",
+                            srPCodes.getBusinessUnit(), null, true);
+                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+                }
                 response.setSuccess(success);
             }
         }

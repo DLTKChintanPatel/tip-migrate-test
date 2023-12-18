@@ -10,8 +10,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GtAssetToStockRoomRelDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -105,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.GetAssetStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
@@ -138,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
@@ -173,6 +177,7 @@ import com.tiptech.tipqaservices.dto.ConsumableTransactionResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.ExistingCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ExistingCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
@@ -468,6 +473,18 @@ public class GageAndToolService {
 
     @Autowired
     private GtInventoryDAO gtInventoryDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private GtLocationDAO gtLocationDAO;
+
+    @Autowired
+    private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -1128,6 +1145,7 @@ public class GageAndToolService {
                 gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
                 gtMaster.setWhoModified(userInfo.getLoginId());
                 gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
                 if (req.isIsDeleting()) {
                     if (gtMaster.getGtMasterMtsn() != null && gtMaster.getGtMasterMtsn() > 0L) {
                         memosDAO.deleteMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getGtMasterMtsn());
@@ -1138,6 +1156,10 @@ public class GageAndToolService {
                     if (gtMaster.getToolLimitationMtsn() != null && gtMaster.getToolLimitationMtsn() > 0L) {
                         memosDAO.deleteMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getToolLimitationMtsn());
                     }
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getAttachmentGrp(), "GT",
+                            gtMaster.getBusinessUnit(), "I", false));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getToolLimitationAttachGrp(), "GT",
+                            gtMaster.getBusinessUnit(), "I", false));
                 } else if (req.isIsReactivating()) {
                     if (gtMaster.getGtMasterMtsn() != null && gtMaster.getGtMasterMtsn() > 0L) {
                         memosDAO.activateMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getGtMasterMtsn());
@@ -1148,7 +1170,12 @@ public class GageAndToolService {
                     if (gtMaster.getToolLimitationMtsn() != null && gtMaster.getToolLimitationMtsn() > 0L) {
                         memosDAO.activateMemo("GT", gtMaster.getBusinessUnit(), gtMaster.getToolLimitationMtsn());
                     }
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getAttachmentGrp(), "GT",
+                            gtMaster.getBusinessUnit(), "A", false));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtMaster.getToolLimitationAttachGrp(), "GT",
+                            gtMaster.getBusinessUnit(), "A", false));
                 }
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
         }
         if(!failedList.isEmpty()) {
@@ -2150,7 +2177,7 @@ public class GageAndToolService {
                 gtMaster.setStockRoom(transaction.getInStockRoom());
                 gtMaster.setLocation(transaction.getLocation());
                 gtMaster.setLastActivityDate(currentDbDate);
-                gtMaster.setGtStatusCode(transaction.getGtStatusCode().compareTo("OE") == 0 ? "IE" : transaction.getGtStatusCode());
+                gtMaster.setGtStatusCode("OE".equals(transaction.getGtStatusCode()) ? "IE" : transaction.getGtStatusCode());
                 gtMaster.setStatusCodeDate(currentDbDate);
                 gtMaster.setDueDate(null);
                 gtMaster.setDateModified(currentDbDate);
@@ -2945,27 +2972,64 @@ public class GageAndToolService {
         return response;
     }
 
+    public Map<String, List<GtAssetToStockRoomDTO>> getAssetToStockRoomLocationList(List<String> toolNumList,
+                                                                                    String gtType, String stockRoom,
+                                                                                    String businessUnit) {
+        Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = new HashMap<>();
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(businessUnit);
+        for (String toolNum: toolNumList) {
+            List<GtAssetToStockRoomDTO> stockRoomLocationList = gtAssetToStockRoomRelDAO.getGtAssetToStockRoomRelationList(
+                    toolNum, stockRoom, gtType, businessUnitList);
+            assetToStockRoomLocationList.put(toolNum, stockRoomLocationList);
+        }
+        return assetToStockRoomLocationList;
+    }
+
     public GetTransactionInFromSupplierListResponseDTO getTransactionInFromSupplierList(GetTransactionInFromSupplierListRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInFromSupplierListResponseDTO response = new GetTransactionInFromSupplierListResponseDTO();
-        response.setTransactionList(gtMasterDAO.getTransactionInFromSupplierList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
-                request.getGtype(), request.getStockRoom()));
+        List<GtTransactionInFromSupplierDTO> transactionList = gtMasterDAO.getTransactionInFromSupplierList(
+                request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
+                request.getGtype(), request.getStockRoom());
+        List<String> toolNumList = transactionList.stream().map(GtTransactionInFromSupplierDTO::getToolNum)
+                .distinct().toList();
+        Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
+                toolNumList, request.getGtype(), request.getStockRoom(), request.getBusinessUnit());
+        transactionList.forEach(transaction ->
+                transaction.setAssetToStockRoomLocationList(assetToStockRoomLocationList.get(transaction.getToolNum())));
+        response.setTransactionList(transactionList);
         return response;
     }
 
     public GetTransactionInByEmployeeListResponseDTO getTransactionInByEmployeeList(GetTransactionInByEmployeeListRequestDTO request){
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInByEmployeeListResponseDTO response = new GetTransactionInByEmployeeListResponseDTO();
-        response.setTransactionList(gtMasterDAO.getTransactionInByEmployeeList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
-                request.getGtype(), request.getStockRoom()));
+        List<GtTransactionInByEmployeeRequestDTO> transactionList = gtMasterDAO.getTransactionInByEmployeeList(
+                request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
+                request.getGtype(), request.getStockRoom());
+        List<String> toolNumList = transactionList.stream().map(GtTransactionInByEmployeeRequestDTO::getToolNum)
+                .distinct().toList();
+        Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
+                toolNumList, request.getGtype(), request.getStockRoom(), request.getBusinessUnit());
+        transactionList.forEach(transaction ->
+                transaction.setAssetToStockRoomLocationList(assetToStockRoomLocationList.get(transaction.getToolNum())));
+        response.setTransactionList(transactionList);
         return response;
     }
 
     public GetTransactionInFromCustomerListResponseDTO getTransactionInFromCustomerList(GetTransactionInFromCustomerListRequestDTO request){
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInFromCustomerListResponseDTO response = new GetTransactionInFromCustomerListResponseDTO();
-        response.setTransactionList(gtMasterDAO.getTransactionInFromCustomerList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
-                request.getGtype(), request.getStockRoom(), userInfo.getRestrictCustomer()));
+        List<GtTransactionInFromCustomerDTO> transactionList = gtMasterDAO.getTransactionInFromCustomerList(
+                request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
+                request.getGtype(), request.getStockRoom(), userInfo.getRestrictCustomer());
+        List<String> toolNumList = transactionList.stream().map(GtTransactionInFromCustomerDTO::getToolNum)
+                .distinct().toList();
+        Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
+                toolNumList, request.getGtype(), request.getStockRoom(), request.getBusinessUnit());
+        transactionList.forEach(transaction ->
+                transaction.setAssetToStockRoomLocationList(assetToStockRoomLocationList.get(transaction.getToolNum())));
+        response.setTransactionList(transactionList);
         return response;
     }
 
@@ -2983,7 +3047,16 @@ public class GageAndToolService {
     public GetTransactionInFromTransferListResponseDTO getTransactionInFromTransferList(GetTransactionInFromTransferListRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInFromTransferListResponseDTO response = new GetTransactionInFromTransferListResponseDTO();
-        response.setTransactionList(gtMasterDAO.getTransactionInFromTransferList(request.getToolNumList(), request.getGtype(), request.getStockRoom(), request.getBusinessUnit(), businessUnitList));
+        List<GtTransactionInFromTransferDTO> transactionList = gtMasterDAO.getTransactionInFromTransferList(
+                request.getToolNumList(), request.getGtype(), request.getStockRoom(),
+                request.getBusinessUnit(), businessUnitList);
+        List<String> toolNumList = transactionList.stream().map(GtTransactionInFromTransferDTO::getToolNum)
+                .distinct().toList();
+        Map<String, List<GtAssetToStockRoomDTO>> assetToStockRoomLocationList = getAssetToStockRoomLocationList(
+                toolNumList, request.getGtype(), request.getStockRoom(), request.getBusinessUnit());
+        transactionList.forEach(transaction ->
+                transaction.setAssetToStockRoomLocationList(assetToStockRoomLocationList.get(transaction.getToolNum())));
+        response.setTransactionList(transactionList);
         return response;
     }
 
@@ -5274,6 +5347,12 @@ public class GageAndToolService {
             GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType(), dto.getCritSn() );
             if(gtCalResult != null) {
                 gtProcessDAO.deleteObject(gtCalResult);
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCalResult.getInstAttachmentGrp(), "GT",
+                        gtCalResult.getBusinessUnit(), null, true));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(gtCalResult.getResultAttachmentGrp(), "GT",
+                        gtCalResult.getBusinessUnit(), null, true));
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
 
             List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType(), dto.getCritSn() );
@@ -6068,6 +6147,12 @@ public class GageAndToolService {
             consumableItem.setCommentsMtsn(memoService.saveMemo("GT", consumableItem.getBusinessUnit(), request.getComments(), consumableItem.getCommentsMtsn()));
         }
         gtConsumablesDAO.saveOrUpdate(consumableItem);
+        boolean rStatusChanged = !isNull(previousRecord) && !consumableItem.getRStatus().equals(previousRecord.getRStatus());
+        if (rStatusChanged) {
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(consumableItem.getAttachmentGrp(), "GT",
+                    consumableItem.getBusinessUnit(), consumableItem.getRStatus(), false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+        }
         if (!isNull(previousRecord) && previousRecord.getCost() != consumableItem.getCost()) {
             GtInventory consumableInv = gtInventoryDAO.getConsumableInventoryByItemNumber(consumableItem.getItemNumber(), businessUnitList);
             if (!isNull(consumableInv)) {
@@ -6143,6 +6228,9 @@ public class GageAndToolService {
             consumableInventory.setCommentsMtsn(memoService.saveMemo("GT", consumableInventory.getBusinessUnit(), request.getComments(), consumableInventory.getCommentsMtsn()));
         }
         gtInventoryDAO.saveOrUpdate(consumableInventory);
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(consumableInventory.getAttachmentGrp(), "GT",
+                consumableInventory.getBusinessUnit(), consumableInventory.getRStatus(), false);
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         response.setConsumableInventory(consumableInventory);
         return response;
     }

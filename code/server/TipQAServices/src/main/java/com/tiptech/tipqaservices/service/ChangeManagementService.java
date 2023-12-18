@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
@@ -64,6 +66,8 @@ import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
@@ -101,6 +105,7 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -275,6 +280,12 @@ public class ChangeManagementService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupDAO;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -1105,6 +1116,9 @@ public class ChangeManagementService {
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<CmAppr> cmApprList) throws  Exception {
         cmRecord.setCmWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, cmRecord.getBusinessUnit());
+        cmRecord.setCmDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
+
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
             setEscalationFields(typeHist, cmRecord);
@@ -1156,6 +1170,7 @@ public class ChangeManagementService {
 
         if (!isNull(cmTaskPlansFromDB)) {
             List<CmTaskPlan> taskPlansToDelete = new ArrayList<>();
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             for (int i = 0; i < cmTaskPlansFromDB.size(); ++i) {
                 boolean isFound = false;
                 for (int j = 0; j < cmTaskPlans.size() && !isFound && cmTaskPlans.get(j).getTpsn() != 0; ++j) {
@@ -1166,11 +1181,17 @@ public class ChangeManagementService {
                     }
                 }
                 if (isFound == false) {
-                    taskPlansToDelete.add(cmTaskPlansFromDB.get(i));
+                    CmTaskPlan taskToDelete = cmTaskPlansFromDB.get(i);
+                    taskPlansToDelete.add(taskToDelete);
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "CM",
+                            taskToDelete.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "CM",
+                            taskToDelete.getBusinessUnit(), null, true));
                 }
             }
             if (!taskPlansToDelete.isEmpty()) {
                 cmTaskPlanDAO.deleteObjects(taskPlansToDelete);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
         }
 

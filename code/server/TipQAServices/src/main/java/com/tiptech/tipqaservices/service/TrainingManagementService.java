@@ -79,6 +79,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -203,6 +204,9 @@ public class TrainingManagementService {
 
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
+    
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
@@ -246,6 +250,7 @@ public class TrainingManagementService {
         GInspSkillLevel requestData = request.getgInspSkillLevel();
         GInspSkillLevel skillLevelRec = null;
         long gInspSkillLevelPk = 0;
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
         if(request.isIsDeleting()){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), Arrays.asList(request.getBusinessUnit()));
             skillLevelRec.setRStatus("I");
@@ -253,6 +258,10 @@ public class TrainingManagementService {
             skillLevelRec.setDateModified(dateUtils.getCurrentUTCDate());
             skillLevelRec.setWhoModified(userInfo.getLoginId());
             inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(skillLevelRec.getAttachmentGrp(), "TM",
+                    requestData.getBusinessUnit(), "I", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(skillLevelRec.getAttachmentGrp2(), "TM",
+                    requestData.getBusinessUnit(), "I", false));
         }
         else if(request.isIsUpdating() || request.isIsReactivating()){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), Arrays.asList(request.getBusinessUnit()));
@@ -310,6 +319,10 @@ public class TrainingManagementService {
                 requestData.setDateModified(dateUtils.getCurrentUTCDate());
                 requestData.setWhoModified(userInfo.getLoginId());
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(requestData.getAttachmentGrp(), "TM",
+                        requestData.getBusinessUnit(), "A", false));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(requestData.getAttachmentGrp2(), "TM",
+                        requestData.getBusinessUnit(), "A", false));
             }
             else if(request.isIsCreating()){
                 TmValidateDTO tmVal = new TmValidateDTO(requestData.getBusinessUnit(), requestData.getTrainingType(), requestData.getSkillClass());
@@ -391,6 +404,7 @@ public class TrainingManagementService {
             skillLevelRec.setIsTrainingTextRevised("F");
             request.setgInspSkillLevel(skillLevelRec);
         }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         return request;
     }
 
@@ -859,6 +873,21 @@ public class TrainingManagementService {
                 tmTrainingClass.setTiMtsn(instMtsn);
             }
             trainingManagementDAO.updateSaveTrainingClass(tmTrainingClass, req.isIsNew());
+            boolean rStatusChanged = !isNull(tmTrainingClassOld) && !tmTrainingClass.getRStatus().equals(tmTrainingClassOld.getRStatus());
+            if (rStatusChanged) {
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(tmTrainingClass.getAttachmentGrp(), "TM",
+                                tmTrainingClass.getBusinessUnit(), tmTrainingClass.getRStatus(), false));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(tmTrainingClass.getAttachmentGrp2(), "TM",
+                        tmTrainingClass.getBusinessUnit(), tmTrainingClass.getRStatus(), false));
+                List<TmSchedulingDTO> scheduleResult = trainingManagementDAO.getTrainingScheduleQueryResult(
+                        tmTrainingClass.getTrainingClassSn(), tmTrainingClass.getSkillLevel(), tmTrainingClass.getBusinessUnit());
+                for (TmSchedulingDTO schedulingDTO: scheduleResult) {
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(schedulingDTO.getAttachmentGrp(), "TM",
+                            schedulingDTO.getBusinessUnit(), tmTrainingClass.getRStatus(), false));
+                }
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+            }
             copyProperties(tmTrainingClass, tmClassScheduleDTO, getNullPropertyNames(tmTrainingClass));
 
             // For saving test data when date completed is updated
@@ -983,6 +1012,9 @@ public class TrainingManagementService {
                 }
                 else if(req.getIsDeleting()){
                     trainingManagementDAO.deleteTmClassSchedule(tmClassSchedule);
+                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(tmClassSchedule.getAttachmentGrp(), "TM",
+                            tmClassSchedule.getBusinessUnit(), null, true);
+                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
                 }
 
                 // For updating test data
@@ -1251,6 +1283,9 @@ public class TrainingManagementService {
                     }
                     tmPersonnelToSkillRelFromDb.setWhoModified(userInfo.getLoginId());
                     inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(tmPersonnelToSkillRelFromDb, false);
+                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(tmPersonnelToSkillRelFromDb.getAttachmentGrp(), "TM",
+                            tmPersonnelToSkillRelFromDb.getBusinessUnit(), "I", false);
+                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
                 }
             });
         }
@@ -1585,6 +1620,11 @@ public class TrainingManagementService {
         }
 
         trainingManagementDAO.saveUpdateTmCourseTemplate(tmCourseTemplate);
+        if (rstatusChanged) {
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(tmCourseTemplate.getAttachmentGrp(), "TM",
+                    tmCourseTemplate.getBusinessUnit(), tmCourseTemplate.getRStatus(), false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+        }
         tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), businessUnits);
         response.setTmCourseTemplate(new TmCourseTemplateDTO(tmCourseTemplate));
         if (!isNullorEmpty(request.getTmCourseTemplate().getSkillLevelDesc())) {
