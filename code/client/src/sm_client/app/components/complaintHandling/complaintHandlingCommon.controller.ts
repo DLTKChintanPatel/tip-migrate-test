@@ -68,6 +68,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     chType: string;
     chTypeObject: ChType;
     chData: ComplaintHandlingDTO;
+    chDataCopy: ComplaintHandlingDTO;
     currentNumber: number;
     sortableOptionsCHDrawer: TipUiSortableOptions;
     CHDrawerView: TipQaUiElement[] = [];
@@ -227,6 +228,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 .subscribe(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setChData(data);
+                        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                         this.setHeaderInfo(data.chRecord);
                         this.domain.setChType(data.chRecord.chType);
                         this.domain.chTypeObject = data.chTypeObject;

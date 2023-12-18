@@ -55,8 +55,9 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 	memoChanged: boolean;
 	descriptionTextUpdate: string;
 	currentRevision: string;
-	dmApprovalsGridConfig: TipGridConfig<DmAppr>;;
+	dmApprovalsGridConfig: TipGridConfig<DmAppr>;
     gridHelper: GridHelper;
+    previousMemoAttachement: number;
     @ViewChild('dmApprovalsGrid') dataGrid: GridComponent;
     @ViewChild("dmApprovalsAttachment") dmApprovalsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("approvalCommentsModalAttachment") approvalCommentsModalAttachmentComponent: TipAttachmentBarComponent;
@@ -670,6 +671,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     addMemoText(): void {
         this.memoChanged = false;
         this.updatecommentsAttachSettings.attachmentGrp = lodash.cloneDeep(this.domain.dmData.dmRecord.attachGrpAppr);
+        this.previousMemoAttachement = this.domain.dmData.dmRecord.attachGrpAppr;
         this.descriptionTextUpdate = lodash.cloneDeep(this.descriptionText);
 		showModal('#approvalCommentsModel');
     }
@@ -696,6 +698,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     this.domain.dmData.dmRecord = data.dmDocument;
                     this.domain.makeDmCopy();
                     this.setApprovalData();
+                    this.updateDmWhereUsedList();
                 }
             });
         });
@@ -809,5 +812,11 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 break;
             }
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.approvalCommentsModalAttachmentComponent.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.approvalCommentsModalAttachmentComponent.settings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.approvalCommentsModalAttachmentComponent]);
     }
 }

@@ -439,6 +439,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.previousComments = this.ncData.descriptionText;
                     this.previousMemoAttachement = this.ncRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModel');
+                    this.updateDmWhereUsedList();
                 });
         });
     }
@@ -1355,5 +1356,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     clickSplittedWarningYes(): void {
         this.splittedWarningMsgs.splice(0, 1);
         this.showNextSplittedWarningMessage();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.ncRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

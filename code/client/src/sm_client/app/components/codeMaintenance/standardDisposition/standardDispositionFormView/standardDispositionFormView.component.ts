@@ -203,6 +203,7 @@ export class StandardDispositionFormView extends BaseComponentController impleme
                     warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.dispositionRecord, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data.dispositionRecord);
                     this.domain.clearFlags();
@@ -268,5 +269,13 @@ export class StandardDispositionFormView extends BaseComponentController impleme
     recordChanged(record: GStandardDisp) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.toolbarAttachmentBar.settings.prevAttachGrp = this.toolbarAttachmentBar.settings.attachmentGrp;
+        this.toolbarAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
     }
 }

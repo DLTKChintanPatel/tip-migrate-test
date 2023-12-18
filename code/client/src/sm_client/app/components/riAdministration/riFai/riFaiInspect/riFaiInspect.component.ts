@@ -232,6 +232,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.riFaiListData.push( data );
                         this.domain.riFaiListIdx = -1;
                         this.domain.isNewRecord = false;
@@ -251,6 +252,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
+                        this.updateDmWhereUsedList();
                         // copy to selectedRow
                         this.domain.selectedRow = lodash.cloneDeep(data);
                         this.domain.currentRecord = data;
@@ -448,6 +450,12 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         if ( this.goingToStateWithoutSaving ) {
             this.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.faiScopeAttachmentComponent.settings.prevAttachGrp = this.faiScopeAttachmentComponent.settings.attachmentGrp;
+        this.faiScopeAttachmentComponent.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.faiScopeAttachmentComponent]);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

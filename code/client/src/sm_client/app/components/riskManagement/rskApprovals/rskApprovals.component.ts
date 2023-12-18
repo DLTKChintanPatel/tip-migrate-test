@@ -293,6 +293,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                     this.unlockRsk(this.rskRecord.rsksn);
                     this.commentsAttachSettings.attachmentGrp = this.rskRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModal');
+                    this.updateDmWhereUsedList();
                 });
             }
         });
@@ -585,5 +586,11 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         if (approvalRecord && dataGrid) {
             dataGrid.selectRows([approvalRecord], false);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.rskRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

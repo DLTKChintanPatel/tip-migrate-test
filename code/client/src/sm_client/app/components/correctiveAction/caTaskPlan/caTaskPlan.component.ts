@@ -104,6 +104,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	taskPlanTextChanged: boolean = false;
 	followUpTextChanged: boolean = false;
 	canEditTextBox: boolean;
+    taskPlanGridDataCopy: CaTaskPlanDTO[];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -499,6 +500,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.caTaskPlanGridData = data?.caTaskPlans;
 					this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 					this.resetRevisionFlag();
+					this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
 					if (message && data?.messageType === 'INFO') {
 						this.warningMessage = this.vari[0][message];
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -618,6 +620,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								}
 
 								this.resetRevisionFlag();
+								this.updateDmWhereUsedList();
+								this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
 								let self = this;
 								setTimeout(() => {
 									self.updateViews();
@@ -1231,6 +1235,33 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				$gridElement.dxDataGrid("instance").repaint();
 			}
 		});
+	}
+
+	updateDmWhereUsedList(): void {
+        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
+        this.followUpAttachment.settings.prevAttachGrp = this.followUpAttachment.settings.attachmentGrp;
+        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
+        this.followUpAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.caTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+					prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+					moduleType:    this.taskInsAttachment.settings.moduleType,
+					businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevRow || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
+                this.followUpAttachment.settings.dmWhereUsedDTOList.push({
+					prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0,
+					attachmentGrp: savedRow.attachGrpFollowup ?? 0,
+					moduleType:    this.followUpAttachment.settings.moduleType,
+					businessUnit:  this.followUpAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.followUpAttachment]);
 	}
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

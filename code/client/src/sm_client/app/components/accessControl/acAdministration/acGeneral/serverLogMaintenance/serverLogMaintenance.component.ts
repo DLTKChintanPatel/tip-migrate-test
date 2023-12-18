@@ -31,6 +31,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     serverLogGridContainer: string;
     serverLogGridConfig: TipGridConfig<any>;
     isReadOnly: boolean;
+    prevAttachGrp: number;
     dataSource: {
         logLevel?: string;
         module?: string,
@@ -254,6 +255,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     prepareDataAndShowEmailSendingModal(data) : void {
         this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
         this.emailAttachmentSettings.businessUnit = data.businessUnit;
+        this.prevAttachGrp = data.attachmentGrp;
 
         showModal('#emailSendingModal');
     }
@@ -336,6 +338,8 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
             this.serverLogMaintenanceService.sendServerLogEmail(params).subscribe(data => {
                 if (data.message != "Success") {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateDmWhereUsedList();
                 }
 
                 this.cancelEmailSending(true);
@@ -351,6 +355,11 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
 
     saveAttachment(attachmentGrp: number): void  {
         this.emailAttachmentSettings.attachmentGrp = attachmentGrp;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.emailAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.emailAttachmentBarComponent]);
     }
 
     dmDocumentFindClickCancel(): void {

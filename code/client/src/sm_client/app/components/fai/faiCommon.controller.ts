@@ -12,6 +12,7 @@ export class FaiCommonController extends BaseComponentController {
     currentModified: boolean;
     isNewRecord: boolean;
     loginField: string;
+    prevFaiScopeAttachGrp: number;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
     standardView: TipQaUiElement[] = [];
@@ -34,6 +35,7 @@ export class FaiCommonController extends BaseComponentController {
         } else {
             this.domain.currentRecord = {};
         }
+        this.prevFaiScopeAttachGrp = this.domain.currentRecord.faiScopeAttachGrp;
         // handle dates
         let sr = this.domain.selectedRow;
         let cr = this.domain.currentRecord;

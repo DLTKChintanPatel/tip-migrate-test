@@ -146,6 +146,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                             this.showWarningMessage(data.message);
                         } else {
                             if (data.dmType) {
+                                this.updateDmWhereUsedList();
                                 this.useHistory = "";
                                 this.domain.dmType = data.dmType;
                                 this.domain.dmTypeOriginal = lodash.cloneDeep(this.domain.dmType);
@@ -410,6 +411,14 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         let allowedState = [ 'app.dmtype.dmtypeactivation', 'app.dmtype.dmtypecodeusage', 'app.dmtype.dmtypecomments', 'app.dmtype.dmtypeescalation', 'app.dmtype.dmtypeintegration', 'app.dmtype.dmtypevalidation', 'app.dmtype.dmtypevoidrevreassign' ];
         shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.dmtype.dmtypeuiconfig'));
         return shouldPreventStateChange;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponent.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.dmType.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

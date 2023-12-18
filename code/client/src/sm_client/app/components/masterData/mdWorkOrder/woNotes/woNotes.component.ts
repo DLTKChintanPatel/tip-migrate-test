@@ -24,7 +24,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     workOrderData: WorkOrderQueryResultMod = {};
     dataLoading: boolean;
     workOrderNotes: string;
-
+    prevAttachmentGrp: number;
 
     @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
  
@@ -141,6 +141,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                     } else {
                         this.workOrderNotes = data.text;
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
+                        this.prevAttachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
                     }
                     setTimeout(() => {
@@ -166,8 +167,10 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                     if (data.message && data.messageType == 'ERROR') {
                         this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
                     } else {
+                        this.updateDmWhereUsedList();
                         this.workOrderNotes = data.text;
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
+                        this.prevAttachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
                         this.domain.recordEdited = false;
                         setTimeout(() => {
@@ -178,7 +181,12 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         }
     }
 
-    
+    updateDmWhereUsedList(): void {
+        this.workOrderAttachmentComponent.settings.prevAttachGrp = this.prevAttachmentGrp;
+        this.workOrderAttachmentComponent.settings.attachmentGrp = this.workOrderAttachSettings.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.workOrderAttachmentComponent]);
+    }
+
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {

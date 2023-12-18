@@ -219,6 +219,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data?.consumableItem, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data?.consumableItem); 
                     this.domain.clearFlags();
@@ -290,5 +291,11 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    updateDmWhereUsedList(): void {
+        this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

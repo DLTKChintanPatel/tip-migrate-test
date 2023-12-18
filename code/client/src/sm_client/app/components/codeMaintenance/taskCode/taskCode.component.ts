@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import {UIRouter} from '@uirouter/angular';
 import  { TaskCodeService } from './taskCode.service'
 import  { TaskCodeDomain } from './taskCode.domain'
+import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskCodeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'task-code',
@@ -120,12 +121,15 @@ import  { TaskCodeDomain } from './taskCode.domain'
     }
 
     deleteOrReactivateSegment(rStatus: string) {
-        let params = {
+        let params: TaskCodeUpdateRequestDTO = {
             "isNew":        false,
             "taskRecord":   this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.taskRecord.RStatus = rStatus;
+        if (rStatus == "A") {
+            params.isReactivating = true;
+        }
 
         this.taskCodeService.saveUpdateTaskCode( params )
             .subscribe( data => {

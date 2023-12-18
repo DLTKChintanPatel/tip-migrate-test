@@ -476,10 +476,12 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                                 this.setParamOnError();
                             }
                         } else {
+                            this.updateDmWhereUsedList(data.taskPlanTemplateNameData);
                             this.relationDataEdited = false;
                             this.relationNewRecord = false;
                             this.templateTextUpdated = false;
                             this.multiSelectFormViewFindForm = false;
+                            this.domain.caTaskPlanTemplateRelationList = lodash.cloneDeep(data.taskPlanTemplateNameData);
                             this.caTaskPlanTemplateRelationGridData = lodash.cloneDeep(data.taskPlanTemplateNameData);
                             this.currentCaTaskPlanTemplateRelationGridData = lodash.cloneDeep(data.taskPlanTemplateNameData);
                             this.setRecordAndRefresh();
@@ -752,5 +754,22 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         }
         
         return true;
+    }
+
+    updateDmWhereUsedList(savedData: CaTaskPlanTemplateLowerDTO[]): void {
+        this.caCodeAttachment.settings.prevAttachGrp = this.caCodeAttachment.settings.attachmentGrp;
+        this.caCodeAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of savedData) {
+            let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.caCodeAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.caCodeAttachment.settings.moduleType,
+                    businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
     }
 }

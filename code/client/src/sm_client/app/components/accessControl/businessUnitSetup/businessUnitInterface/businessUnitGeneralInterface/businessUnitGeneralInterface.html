@@ -59,7 +59,8 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].INBOUND_INTERFACE}}">{{vari[0].INBOUND_INTERFACE}}</legend>
-                <div class="row margin-btn-rows">
+                
+                <div class="col-md-6 col-sm-12"><div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <input id="interfaceModifySupMRPStatus" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.modSupStatChng" tipTrueFalseValue trueValue="T" falseValue="F"
@@ -104,8 +105,33 @@
                         </label>                                 
                     </div>
                 </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].INBOUND_INTERFACE}}">{{vari[0].HOST_ORDER_SUPPRESSION}}</legend>
+                        <div class="row">    
+                            <div class="col-md-12 col-sm-12">
+                                <label>
+                                    <input id="suppHostOrderForWip" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.suppHostOrderForWip"
+                                    tipTrueFalseValue trueValue="T" falseValue="F" > 
+                                    {{vari[0].SUPPRESS_HOST_ORDER_COMPLETION_UPDATES_FOR_WIP_ORDERS}}  
+                                </label>                                 
+                            </div>
+                        </div>
+                        <div class="row">    
+                            <div class="col-md-12 col-sm-12">
+                                <label>
+                                    <input id="suppHostOrderForCompleted" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.suppHostOrderForCompleted"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"> 
+                                    {{vari[0].SUPPRESS_HOST_ORDER_UPDATES_FOR_COMPLETED_ORDERS}}  
+                                </label>                                 
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
             </fieldset>
         </div>
+        
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_GENERAL_DEFAULTS}}">{{vari[0].INTERFACE_GENERAL_DEFAULTS}}</legend>

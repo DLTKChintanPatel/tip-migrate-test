@@ -63,7 +63,7 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
         };
 
         this.setupAttachBars( this.snParamsAttachmentSettings );
-        this.domain.allAttachmentBarSettings = [ this.snParamsCommentsAttachmentComponent ];
+        this.domain.allAttachmentBarComponents = [ this.snParamsCommentsAttachmentComponent ];
     }
 
     loadSnSetupCommentsData() {

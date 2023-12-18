@@ -184,6 +184,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.updateDmWhereUsedList(false);
                     hideModal("#caSupplierRecoveryPopUpForm");
                 }
             });
@@ -325,6 +326,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.updateDmWhereUsedList(true);
                     this.gridDataEdited = false;
                     this.isItemRemarksModified = false;
                     this.newGridRecord = false;
@@ -960,6 +962,18 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     disableOkButton() {
         return this.isRecordReadOnly;
+    }
+
+    updateDmWhereUsedList(itemRemarks: boolean): void {
+        if (itemRemarks) {
+            this.itemRemarksAttachmentComponent.settings.prevAttachGrp = this.itemRemarksAttachmentComponent.settings.attachmentGrp;
+            this.itemRemarksAttachmentComponent.settings.attachmentGrp = this.selectedRecord.itemAttachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.itemRemarksAttachmentComponent]);
+        } else {
+            this.summaryRemarksAttachmentComponent.settings.prevAttachGrp = this.summaryRemarksAttachmentComponent.settings.attachmentGrp;
+            this.summaryRemarksAttachmentComponent.settings.attachmentGrp = this.caSupplierRecoveryPopupData.summaryAttachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.summaryRemarksAttachmentComponent]);
+        }
     }
 }
 

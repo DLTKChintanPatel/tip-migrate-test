@@ -170,6 +170,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                         this.domain.saveDataDisable = true;
                         this.domain.gtType.isNew = false;
                         this.domain.dispatchEvent('SAVE_CONFIGURATION');
+                        this.updateDmWhereUsedList();
                     }
                 }
             });
@@ -322,5 +323,13 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         let allowedState = [ 'app.gttype.gttypeactivation', 'app.gttype.gttypecodeusage', 'app.gttype.gttypecomments', 'app.gttype.gttypeescalation', 'app.gttype.gttypeintegration', 'app.gttype.gttypevalidation', 'app.gttype.gttypevoidrevreassign' ];
         shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.gttype.gttypeuiconfig'));
         return shouldPreventStateChange;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponent.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.gtType.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
 }

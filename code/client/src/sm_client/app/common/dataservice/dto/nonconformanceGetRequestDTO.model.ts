@@ -11,4 +11,8 @@ export interface NonconformanceGetRequestDTO extends BaseDTO {
     supplierNumber?: string;
     securityGroups?: string[];
     shouldFetchWorkCenterDescription?: boolean;
+    workOrder?: string;
+    operationCode?: string;
+    stepOrder?: number;
+    stepOrderSub?: number;
 }

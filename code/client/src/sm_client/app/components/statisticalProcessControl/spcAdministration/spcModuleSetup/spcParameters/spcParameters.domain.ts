@@ -33,7 +33,7 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
     customTabSettings: CustomTabInfoListSettings;
     latestSpcSetupSn?: number;
 
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     constructor() {
         super();
@@ -84,7 +84,7 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = {};
         this.currentSelectedOriginalRecord = {};
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
     }
 
     initiateCurrentRecord() {

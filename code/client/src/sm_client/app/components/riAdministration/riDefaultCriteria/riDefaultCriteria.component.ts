@@ -435,6 +435,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.activate();
                 }
             });
@@ -953,5 +954,15 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instAttachmentBar, this.dmTemplateToolBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
+        this.dmTemplateToolBar.settings.attachmentGrp = this.domain.critRecord.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

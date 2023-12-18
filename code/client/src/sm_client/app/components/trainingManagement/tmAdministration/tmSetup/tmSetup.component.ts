@@ -225,6 +225,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.tmSetupRecord) {
+                            this.updateDmWhereUsedList();
                             this.resetFlags();
                             if (this.domain.originalGridData.length > 0) {
                                 this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
@@ -258,5 +259,13 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     openDownloadModuleTypeSettingsModal(): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TM", 
             this.domain.currentSelectedRecord.businessUnit);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponent.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
 }

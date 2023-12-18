@@ -287,6 +287,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+				this.genericHistoryComponent.updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
                 this.domain.isNcUpdating = false;
                 this.latestActionHistoryRecord = lodash.cloneDeep(data.ncAging);
                 this.selectedActionHistory.agingMtsn = data.ncAging.agingMtsn;

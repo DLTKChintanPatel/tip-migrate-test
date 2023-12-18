@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
@@ -24,7 +24,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
@@ -34,6 +34,7 @@ import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/doma
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
 import { StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { map } from 'rxjs/operators';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'ch-identification',
@@ -82,6 +83,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
     @ViewChild("letterList") letterList: ElementRef;
     @ViewChild("loginIdDataGrid") loginIdDataGrid: GridComponent;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element);
@@ -239,6 +241,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // No need to check where it came from, chList always loads current record
         this.dataLoading = true;
         this.chData = this.domain.getChData();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.chRecord = this.chData.chRecord;
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
@@ -664,12 +667,14 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return Promise.resolve([]);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.chData.chClosures = data.chClosures;
                     super.chDataWasSaved ();
                     this.dataLoading = true;
                     this.saveCustomElementsData(this.chLineItem.chLetter);
                     this.chLineItem = this.getCHLine( this.currentNumber );
                     this.domain.setChData( this.chData );
+                    this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                     this.updateWithChRecord(this.chData.chRecord);
                     if ( !this.processClick ) {
                         this.checkFromState();
@@ -1335,6 +1340,26 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     openPopup(popupVal) {
         if (popupVal === 83) {
             this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T'), this.chLineItem.chLetter);
+        }
+    }
+
+    updateDmWhereUsedList(): void {
+        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
+        if (commentAttachment) {
+			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
+            commentAttachment.settings.dmWhereUsedDTOList = [];
+            for (let savedLine of this.chData.chClosures) {
+                let prevLine = this.chDataCopy.chClosures?.find(row => row.chClosurePk == savedLine.chClosurePk);
+                if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
+                    commentAttachment.settings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
+                        attachmentGrp: savedLine.attachmentGrp ?? 0,
+                        moduleType:    commentAttachment.settings.moduleType,
+                        businessUnit:  commentAttachment.settings.businessUnit,
+                    });
+                }
+            };
+            TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
         }
     }
 }

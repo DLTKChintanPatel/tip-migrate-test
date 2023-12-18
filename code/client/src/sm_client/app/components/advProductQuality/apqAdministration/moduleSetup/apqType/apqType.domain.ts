@@ -7,6 +7,7 @@ import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqType
 import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type ApqTypeDomainEventTypes = 
     'APQ_TYPE_RECORD_CHANGED' |
@@ -43,7 +44,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     showHistory: boolean;
     mapSource: any;
     timeOfDayWarn: boolean;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     businessUnit: string;
     gridSettings: any;
     dataGrid: any;
@@ -119,7 +120,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
         this.showHistory = false;
         this.mapSource = {};
         this.timeOfDayWarn = false;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
     }
 
     clearFlags() {
