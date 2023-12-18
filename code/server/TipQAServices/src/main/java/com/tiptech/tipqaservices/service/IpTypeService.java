@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.domain.IpTypeExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTypeSaveDeleteRequestDTO;
@@ -22,6 +24,8 @@ import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  *
@@ -47,6 +51,9 @@ public class IpTypeService {
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
     public IpTypeSaveDeleteRequestDTO saveDeleteIpTypeRecord(IpTypeSaveDeleteRequestDTO request) throws Exception {
         IpType requestData = request.getIpTypeRecord();
         IpType ipType = null;
@@ -58,6 +65,9 @@ public class IpTypeService {
             ipType.setRevisedBy(userInfo.getLoginId());
             ipType.setRevisionDate(dateUtil.getCurrentUTCDate());
             ipTypeDAO.saveUpdateDeleteIpType(ipType, null, false, true);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(ipType.getAttachmentGrp(), "IP",
+                    ipType.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         }
         else if(request.isIsUpdating()){
             ipTypeOld = ipTypeDAO.getIpTypeRecord(requestData.getTypeCode(),requestData.getBusinessUnit());
@@ -141,6 +151,11 @@ public class IpTypeService {
                 }
                 ipType.setRStatus("A");
                 ipTypeDAO.saveUpdateDeleteIpType(ipType, null,true, false);
+                if (request.getUseHistory()) {
+                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(ipType.getAttachmentGrp(), "IP",
+                            ipType.getBusinessUnit(), "A", false);
+                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+                }
             }
             else if(request.isIsUpdating()){ // || request.isIsReactivating()
                 ipTypeDAO.saveUpdateDeleteIpType(ipType, ipTypeOld, false, false);

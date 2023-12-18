@@ -120,6 +120,7 @@ import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnByTcmInventoryResponseDTO;
@@ -330,6 +331,9 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -1027,6 +1031,7 @@ public class TCMInventoryMasterService {
     }
 
     public BaseDTO deleteOrReactivateInventory(TCMInventoryDeleteOrReactivateRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
         MaterialAllocationDTO matAlloc = tcmInventoryDAO.getMaterialAllocationByInventoryItemNumber(req.getTcmInventoryPk());
 
         if(matAlloc != null) {
@@ -1036,8 +1041,14 @@ public class TCMInventoryMasterService {
         if (!isNull(req.getRisn()) && "A".equals(req.getrStatus())) {
             this.validateUpdateReceiverWhenDeletingInventory(req);
         }
-
-        return tcmInventoryDAO.deleteOrReactivateInventory(req.getTcmInventoryPk());
+        TcmInventory tcmInventory = tcmInventoryDAO.getTCMInventory(req.getTcmInventoryPk());
+        if (!isNull(tcmInventory)) {
+            response = tcmInventoryDAO.deleteOrReactivateInventory(req.getTcmInventoryPk());
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(tcmInventory.getAttachmentGrp(), "TCM",
+                    tcmInventory.getBusinessUnit(), "A".equals(tcmInventory.getrStatus()) ? "I" : "A", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+        }
+        return response;
     }
 
     public void validateUpdateReceiverWhenDeletingInventory(TCMInventoryDeleteOrReactivateRequestDTO req) throws Exception {

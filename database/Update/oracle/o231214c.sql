@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 11/16/2023
+       date: 12/14/2023
    versions: 10.18
       issue: 2026445
        desc: Create NC_5WHY_POPUP and NC_5WHY_POPUP_AUDIT table.
@@ -17,7 +17,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o231116c';
+	filename := 'o231214c';
 	res := update_begin_step(filename, '10.18');
 	
 	IF res = 1 THEN

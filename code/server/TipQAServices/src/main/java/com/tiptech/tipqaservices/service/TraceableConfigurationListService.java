@@ -126,6 +126,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
@@ -439,6 +440,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private InterfaceService interfaceService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -3045,6 +3049,14 @@ public class TraceableConfigurationListService {
                 req.getUpper().setRStatus("A");
             }
             itemDAO.updateTraceableBom(null, null, req.getUpper());
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(req.getUpper().getAttachmentGrp(), "SN",
+                    req.getUpper().getBusinessUnit(), req.getUpper().getRStatus(), false));
+            for (SnBomLower lowerLevel: req.getLowerList()) {
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerLevel.getAttachmentGrp(), "SN",
+                        lowerLevel.getBusinessUnit(), req.getUpper().getRStatus(), false));
+            }
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         } else {
 
             boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
@@ -3403,6 +3415,18 @@ public class TraceableConfigurationListService {
 
         success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
         if(success) {
+            if (requestDTO.isReactivating()) {
+                List<LowerLevelResponseDTO> lowerLevels = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
+                        snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), buList, null);
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
+                        snUpperLevel.getBusinessUnit(), "A", false));
+                for (LowerLevelResponseDTO lowerLevel: lowerLevels) {
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerLevel.getAttachmentGrp(), "SN",
+                            lowerLevel.getBusinessUnit(), "A", false));
+                }
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+            }
             //Create SnLowerLevel if BOMLower exist -- unless reactivating, if reactivating we are setting upper to active without touching lower level
             // which should already be in place.
             if(bomLowerList.size() > 0 && requestDTO.isReactivating() == false) {
@@ -3797,6 +3821,18 @@ public class TraceableConfigurationListService {
         boolean isSuccess = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
         if(!isSuccess) {
             response.setMessage("RECORD_DELETION_FAILED");
+        } else {
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
+                    snUpperLevel.getBusinessUnit(), "I", false));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
+            List<LowerLevelResponseDTO> lowerLevels = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
+                    snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnits, null);
+            for (LowerLevelResponseDTO lowerLevel: lowerLevels) {
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerLevel.getAttachmentGrp(), "SN",
+                        lowerLevel.getBusinessUnit(), "I", false));
+            }
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         }
         return response;
     }
