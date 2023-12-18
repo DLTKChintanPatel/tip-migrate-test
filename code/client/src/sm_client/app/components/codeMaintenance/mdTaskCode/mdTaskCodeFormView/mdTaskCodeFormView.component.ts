@@ -149,6 +149,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data?.gtaskCode) {
+                    this.updateDmWhereUsedList();
                     this.updateRecordInGrid(data.gtaskCode);
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data.gtaskCode);
                     this.domain.clearFlags();
@@ -316,5 +317,10 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         this.record.riskAssesmentRequired = this.record.header ? 'F' : this.record.riskAssesmentRequired ;
         this.record.taskApprovalRequired = this.record.header ? 'F' : this.record.taskApprovalRequired ;
     }
-    
+
+    updateDmWhereUsedList(): void {
+        this.taskAttachmentsComponent.settings.prevAttachGrp = this.taskAttachmentsComponent.settings.attachmentGrp;
+        this.taskAttachmentsComponent.settings.attachmentGrp = this.record.attachGrpTaskPlan;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskAttachmentsComponent]);
+    }
 }

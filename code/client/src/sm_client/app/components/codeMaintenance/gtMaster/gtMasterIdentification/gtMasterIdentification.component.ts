@@ -697,6 +697,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.commentAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentText");
             });
         });
     }

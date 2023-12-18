@@ -140,6 +140,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
             } else {
                 if ( data?.success ) {
+                    this.updateDmWhereUsedList();
                     this.removeCurrentRecord();
                     if (this.domain.currentRecordIndex > -1) {
                         this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
@@ -520,5 +521,11 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.htmlEditorComponent, editorConfig);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.attachmentsComponent.settings.prevAttachGrp = this.attachmentsComponent.settings.attachmentGrp;
+        this.attachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentsComponent]);
     }
 }

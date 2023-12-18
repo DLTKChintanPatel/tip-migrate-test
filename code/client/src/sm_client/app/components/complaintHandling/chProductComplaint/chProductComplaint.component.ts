@@ -77,6 +77,9 @@ import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataserv
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { Popup5WhyComponent } from "../../5WhyPopup/5WhyPopup.component";
+import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export interface TraceOrAssignGridRecord extends ChSerialMaster {
     chsn?:            number;
@@ -223,6 +226,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
 
+    addedNewLine: boolean;
+    moduleName: string;
+    popup5WhyData: any;
+
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
     @ViewChild('standardDispGrid') standardDispDataGrid: GridComponent;
@@ -239,6 +246,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
+    fiveWhyPopUpTitle: string;
     @ViewChild(CorrectiveActionFindFormComponent) set correctiveActionFindFormInit(element: CorrectiveActionFindFormComponent) {
         this.correctiveActionFindFormComponent.componentSetter(element);
     }
@@ -375,6 +383,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
             this.domain.setChData( this.tipSharedService.angularDataService.getChData() );
+            this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSiStateData( this.siState );
             let chRecord: ChIdentification = !lodash.isEmpty(this.tipSharedService.angularDataService.getChData()) ? this.tipSharedService.angularDataService.getChData().chRecord
                 : undefined; 
@@ -384,6 +393,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             }
         } else if ( this.previousStateName == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
             this.domain.setChData( this.stateParams.chData );
+            this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSelectedListRow( this.domain.getChData().chRecord );
             this.domain.selectedListRow.isChViewOnly = false;
         }
@@ -392,6 +402,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
         this.domain.isChUpdating = false;
+        this.addedNewLine = false;
         // $scope.$on( 'tip:logout', () => {
         //     $log.info( "chProductComplaint tip:logout" );
         //     this.removeOrAddListeners( false );
@@ -474,6 +485,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
             this.setLanguageFromUiConfiguration();
         })
+        this.moduleName = "CH";
     }
 
     ngOnDestroy(): void {
@@ -539,6 +551,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // No need to check where it came from, chList always loads current record
         this.dataLoading = true;
         this.chData = this.domain.getChData();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.chRecord = !lodash.isEmpty(this.chData.chRecord) ? this.chData.chRecord : {};
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
@@ -2079,6 +2092,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             }, () => {
                 reject("chProductComplaint not valid");
             } );
+
         })
     }
 
@@ -2297,6 +2311,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             this.warningMessage = this.getVariMessage(message);
                             showModal("#warningMessChDiscrep");
                         } else {
+                            this.updateDmWhereUsedList();
                             self.chData.chProductComplaint = data.chProductComplaint;
                             self.domain.chData.chProductComplaint = data.chProductComplaint;
                             self.chProductComplaint = self.getChProductComplaint( self.currentNumber );
@@ -2314,6 +2329,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             if ( !self.processClick ) {
                                 self.checkFromState();
                             }
+                            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && this.chTypeObject.typeCompPopup == 83) : false;
+                            if ((this.addedNewLine || this.domain.firstLetterAdded) && isAutoDisplayPopup83) {
+                                this.openPopup83(false, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T') ? true : false, this.chProductComplaint.product.chLetter);
+                                this.domain.firstLetterAdded = false;
+                            }
+                            this.addedNewLine = false;
+                            this.chDataCopy = lodash.cloneDeep(this.chData);
                         }
                         return [];
                     } );
@@ -2431,6 +2453,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.setChData( chData );
+                                    this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                                     self.chRecord = chData.chRecord;
                                     this.updateWithChRecord(this.chRecord);
                                     // this.eraseRedBorders();
@@ -2438,7 +2461,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     self.domain.setHighestLetter( self.letterHighest );
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
                                         // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
-                                        super.navigateToPage( 'chproductcomplaint', {}, true );
+                                        let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
+                                        super.navigateToPage('chproductcomplaint', { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
                                     } else {
                                         self.changeState();
                                     }
@@ -2525,16 +2549,19 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage('chevaluation');
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyEvalPop == 'T' && this.chTypeObject.typeEvalPopup == 83) : false;
+            super.navigateToPage('chevaluation', { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage( 'chcausecorrectiveaction' );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
+            super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
-            super.navigateToPage( 'chclosure' );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chRecord.chStatus == 'CLS' && this.chTypeObject.typeClsPopup == 83) : false;
+            super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
     }
 
@@ -2613,7 +2640,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.setActiveRecord( index );
     }
 
-    clickAdd (): void {
+    clickAdd (addButtonClicked?): void {
         $log.info( 'clickAdd' );
         if ( this.letterHighest === 'ZZ' ) {
             this.warningMessage = this.vari[0].MAX_CH_LINES;
@@ -2623,6 +2650,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
         // this.validateChProductComplaintData().then( () => {
         this.saveData().then( () => {
+            if (addButtonClicked) {
+                this.addedNewLine = true;
+            }
             this.addLine();
         } );
         //}, () => {
@@ -2777,6 +2807,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
         // this.checkModifyChProductComplaint();    //TODO - Need to implement
         this.updateViews();
+        this.addedNewLine = false;
     }
 
 
@@ -2844,8 +2875,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.commentAttachSettings.attachmentGrp = this.chProductComplaint.product.attachmentGrp;
-        this.problemAttachSettings.attachmentGrp = this.chProductComplaint.complaint.attachmentGrp;
+        this.getAllAttachments();
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
             this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
@@ -3115,8 +3145,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) ) ) {
+                    let isScreenViewOnly = !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) );
+                    if (isScreenViewOnly) {
                         this.setScreenViewOnly();
+                    } 
+                    if (this.stateParams.autoDisplayPopup83) {
+                        this.openPopup83(isScreenViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T') ? true : false, this.chProductComplaint.product.chLetter);
                     }
                 }
                 this.enableDisableFields();
@@ -4172,5 +4206,55 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openTab(event: ValueChangedEvent, id: "product" | "complaint", specificTab: string, specificTabLinks: string): void {
         openTabFunction(event, id, specificTab, specificTabLinks);
+    }
+
+    Ch5WhyPopupSaved(allTextFieldOf5WhyPopupPopulated) {
+        this.domain.allTextFieldOf5WhyPopupPopulated = allTextFieldOf5WhyPopupPopulated;
+    }
+
+    openPopup(popupVal) {
+        if (popupVal === 83) {
+            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T'), this.chProductComplaint.product.chLetter);
+        }
+    }
+    
+	getAllAttachments() {
+        this.commentAttachSettings.attachmentGrp = this.chProductComplaint.product.attachmentGrp;
+        this.problemAttachSettings.attachmentGrp = this.chProductComplaint.complaint.attachmentGrp;
+	}
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentsText");
+        if (commentAttachment) {
+			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
+            dmAttachmentBarComponents.push(commentAttachment);
+        }
+        let problemAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eventProblemDescription");
+        if (problemAttachment) {
+			problemAttachment.settings.prevAttachGrp = problemAttachment.settings.attachmentGrp;
+            dmAttachmentBarComponents.push(problemAttachment);
+        }
+        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        for (let savedLine of this.chData.chProductComplaint) {
+            let prevLine = this.chDataCopy.chProductComplaint?.find(row => row.complaint.chComplaintPk == savedLine.complaint.chComplaintPk);
+            if (commentAttachment && (!prevLine || savedLine.product.attachmentGrp != prevLine.product.attachmentGrp)) {
+                commentAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0,
+                    attachmentGrp: savedLine.product.attachmentGrp ?? 0,
+                    moduleType:    commentAttachment.settings.moduleType,
+                    businessUnit:  commentAttachment.settings.businessUnit,
+                });
+            }
+            if (problemAttachment && (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp)) {
+                problemAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0,
+                    attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
+                    moduleType:    problemAttachment.settings.moduleType,
+                    businessUnit:  problemAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

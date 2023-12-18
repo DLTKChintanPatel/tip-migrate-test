@@ -645,6 +645,10 @@
 <tip-linked-nc-creation-modal *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-modal>
 <ri-associated-subtier-suppliers-listing-modal (okfunction)="RIAssocaitedSubTierSuppliersCLickOk()" (cancelfunction)="RIAssociatedSubTierSuppliersClickCancel" *ngIf="riAssociatedSubTierSuppliersListing.componentLoaded"></ri-associated-subtier-suppliers-listing-modal>
 <ri-label-modal [lang]="vari[0]" *ngIf="riLabel.componentLoaded"></ri-label-modal>
+<tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" 
+    [lang]="vari[0]" moduleType="appliesToRiResult" [isStandardText]="true" 
+    (onOkClicked)="memoTextFindFormGridClickOK($event)">
+</tip-memo-text-find-form>
 
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]="vari[0]"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">

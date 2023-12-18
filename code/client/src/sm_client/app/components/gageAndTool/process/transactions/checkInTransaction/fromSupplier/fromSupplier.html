@@ -119,7 +119,7 @@
                                     class="form-control" [disabled]="fieldReadOnly()"  (ngModelChange)="valueChanged()"
                                     [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"
                                     (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')">
-                                    <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location? temp.location : temp">
+                                    <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location">
                                         {{(temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : ''))}}
                                     </option>
                                 </select>
@@ -132,7 +132,7 @@
         </fieldset>
     </div>
     <div class="row">
-        <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
+        <div class="col-md-12 gt-transaction-in">
             <tip-tree-list
                 [treeListContainer]="domain.treeListContainer"
                 [treeListConfig]="domain.treeListConfig"

@@ -8,6 +8,7 @@ export const NcClosureState: Ng2StateDeclaration = {
   params: {
     "reverse":           false,
     "currentNumber":     null,
-    "validationMessage": null
+    "validationMessage": null,
+    "autoDisplayPopup84": false,
   }
 };

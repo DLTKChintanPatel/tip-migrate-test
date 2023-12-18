@@ -23,6 +23,7 @@ import { InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilld
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
+import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
@@ -71,6 +72,9 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     @ViewChild('changeCommentsContainer') changeCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('planCommentsContainer') planCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('checkBoxTemplate') checkBoxTemplate: ElementRef;
+    @ViewChild('sfHeaderText') sfHeaderAttachment: TipAttachmentBarComponent;
+    @ViewChild('changeComments') changeCommentsAttachment: TipAttachmentBarComponent;
+    @ViewChild('planComments') planCommentsAttachment: TipAttachmentBarComponent;
 
     constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
         super("mdManufacturingPlanFormView", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -483,6 +487,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                 this.mdManufacturingPlanComponent.setRecord();
                 this.getSfHeaderEnableState();
                 this.domain.clearFlags();
+                this.updateDmWhereUsedList();
             }
         });
     }
@@ -693,6 +698,17 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         setHtmlConfigToComponent(this.planCommentsEditor, editorConfig);
     }
 
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.changeCommentsAttachment, this.planCommentsAttachment];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
+            att.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
+        });
+        this.changeCommentsAttachment.settings.attachmentGrp = this.domain.currentSelectedRecord.changeCommentsAttachmentGrp;
+        this.planCommentsAttachment.settings.attachmentGrp = this.domain.currentSelectedRecord.planCommentsAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
 }
 
 

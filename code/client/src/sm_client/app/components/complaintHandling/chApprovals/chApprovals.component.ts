@@ -89,6 +89,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     markAsApprovalMsg: string;
     assignToTemp: string;
     apprPassword: string;
+    previousAttachmentGrp: number;
     @ViewChild("instructionsMemo") instructionsMemoComponent: DxHtmlEditorComponent;
     @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
@@ -430,6 +431,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     addMemoText (): void {
         this.updatecommentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;
+        this.previousAttachmentGrp = this.chRecord.attachGrpAppr;
         showModal('#approvalCommentsModel')
     }
 
@@ -449,6 +451,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     this.chRecord = data.chRecord;
                     this.domain.chData.chRecord = this.chRecord;
                     hideModal('#approvalCommentsModel');
+                    this.updateDmWhereUsedList();
                 } );
         });
     }
@@ -575,10 +578,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             super.navigateToPage( 'chapprovals' );
             // this.$state.go('app.complainthandling.chapprovals');
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS') {
-            super.navigateToPage( 'chclosure' );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chRecord.chStatus == 'CLS' && this.chTypeObject.typeClsPopup == 83) : false;
+            super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
             // this.$state.go('app.complainthandling.chclosure');
         } else if ( this.chRecord.chStatus == 'WCA' ) {
-            super.navigateToPage( 'chcausecorrectiveaction' );
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
+            super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
         }
     }
@@ -1182,5 +1187,11 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     checkAllApproved(): boolean {
         return this.chApprovalsGridData.every(record =>
             !(record.revision == this.chRecord.chRev && isNullOrEmpty(record.datetimeAppr)));
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentFormModalComponent.settings.prevAttachGrp = this.previousAttachmentGrp;
+        this.commentsAttachmentFormModalComponent.settings.attachmentGrp = this.chRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentFormModalComponent]);
     }
 }

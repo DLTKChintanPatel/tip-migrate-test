@@ -6,7 +6,7 @@ import { InfoDrilldownRequestDTO } from './../../../common/dataservice/dto/infoD
 import { FmeCreateOrUpdateRequestDTO } from './../../../common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
 import { TipUiSortableOptions } from './../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from './../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FmeTypeDomain } from './../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { FmeClosureService } from './fmeClosure.service';
@@ -279,12 +279,12 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     updateFmeType() {
-        this.setValidationTypeOffForAdminDrawerElements();
+        uiLayoutUtils.setValidationTypeOffForAdminDrawerElements(this.adminDrawerView, this.lookUpUIElementById);
         this.updateCustomElementsValidations();
         this.removeFieldsFromAdminDrawerView();
         this.fmeTypeDomain.recordEdited = true;
         this.fmeTypeDomain.saveDataDisable = false;
-        this.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.generalView]);
+        uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.generalView]);
     }
 
     saveConfiguration () {
@@ -360,6 +360,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                     this.showWarningMessage(message);
                 }
             } else {
+                this.updateDmWhereUsedList();
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
@@ -524,5 +525,11 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

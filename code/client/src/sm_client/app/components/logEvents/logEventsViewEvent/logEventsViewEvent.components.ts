@@ -480,6 +480,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                                 }, 100);
                             });
                         } else {
+                            this.updateDmWhereUsedList();
                             hideModal(this.eventDetails.nativeElement);
                             this.domain.dispatchEvent('REQUEST_RELOAD_EVENT_HISTORY');
                         }
@@ -1286,6 +1287,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     dateToFrmtDateDetailedWithoutAmPm(dateModified) {
         return dateToFrmtDateDetailedWithoutAmPm(dateModified);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 
     cleanup(eventType, transitionInfo?): boolean {

@@ -2,8 +2,10 @@ import { QueryList } from '@angular/core';
 import lodash from 'lodash'
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipQaUiElement } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 class UiLayoutUtils {
     setScreenViewOnly(allSections: TipQaUiElement[][]): void {
@@ -310,6 +312,26 @@ class UiLayoutUtils {
         element.attachmentBarComponent = null;
         element.dataGrid = null;
         return lodash.cloneDeep(element);
+    }
+
+    /** set validationType off for all of the AdminDrawer elements **/
+    setValidationTypeOffForAdminDrawerElements(adminDrawerView: TipQaUiElement[], lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>) {
+        adminDrawerView.forEach(element => {
+            lookUpUIElementById.get(element.id).validationType = 'O';
+            lookUpUIElementById.get(element.id).forceRequired = false;
+        });
+    }
+
+    /** set validationIcon disable for all of the AdminDrawer elements and enable for other Views**/
+    setValidationIconDisableForAdminDrawerAndEnableForOtherViews(drawerView, otherViews) {
+        if (!isNullOrUndefined(drawerView)) {
+            this.disableValidationIcons(drawerView);
+        }
+        if (!isObjectNullOrEmpty(otherViews)) {
+            otherViews.forEach(view => {
+                this.enableValidationIcons(view);
+            });
+        }
     }
 }
 

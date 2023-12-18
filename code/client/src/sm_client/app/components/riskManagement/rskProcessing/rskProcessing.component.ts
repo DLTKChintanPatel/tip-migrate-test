@@ -11,7 +11,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -417,6 +417,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                 }
             } else {
                 if(data && data.rskData) {
+                    this.updateDmWhereUsedList();
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.subscribeForRecordLockNotification();
@@ -683,5 +684,11 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     openAddDataSegment(): void {
         this.dataSegmentFindForm.loadComponent()
             .then(element => super.addDataSegment(element))
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

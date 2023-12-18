@@ -76,7 +76,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         };
 
         this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarSettings = [ this.commentsAttachmentComponent ];
+        this.domain.allAttachmentBarComponents = [ this.commentsAttachmentComponent ];
     }
 
     setupAttachBars(settings: TipAttachmentSettings) {
@@ -157,7 +157,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                     this.suppressSave = true;
                     let goingToState = transitionInfo.goingToState;
                     let goingToStateParams = transitionInfo.goingToStateParams;
-                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasSavedAttachmentBars = true;
                         this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
                     });

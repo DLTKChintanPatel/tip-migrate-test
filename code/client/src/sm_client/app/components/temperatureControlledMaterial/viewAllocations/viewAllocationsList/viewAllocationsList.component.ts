@@ -492,6 +492,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.updateGridData(data.viewAllocationList);
                     hideModal("#viewAllocationsMassUpdateModal");
                     this.clearSelectionForViewAllocationGrid();
@@ -559,5 +560,11 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         } else {
             this.changeCommentsText = '';
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.viewAllocMassUpdateAttachementComponent.settings.prevAttachGrp = this.viewAllocMassUpdateAttachementComponent.settings.attachmentGrp;
+        this.viewAllocMassUpdateAttachementComponent.settings.attachmentGrp = this.massAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.viewAllocMassUpdateAttachementComponent]);
     }
 }

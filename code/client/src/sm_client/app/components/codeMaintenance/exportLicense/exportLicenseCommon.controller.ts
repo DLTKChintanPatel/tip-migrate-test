@@ -14,12 +14,14 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export class ExportLicenseCommonController extends BaseComponentController {
     exportLicenseService: any;
     messageDialogBoxService: MessageDialogBoxService;
     domain: ExportLicenseDomain;
     dateTypes: string[];
+    prevAttachGrp: number;
 
     constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
@@ -116,6 +118,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                         warningMessage = warningMessage.replace("%1%", replaceMessage);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         this.convertDataForUI(data.exportLicenseRecord);
                         this.domain.currentSelectedRecord = data.exportLicenseRecord;
                         this.domain.exportLicenseRelations = data.exportLicenseRelations;
@@ -136,6 +139,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
     changeRecordTo(record: AcExportLicense) {
         this.domain.record = record ? lodash.cloneDeep(record) : {};
         this.recordChanged(this.domain.record);
+        this.prevAttachGrp = this.domain.record.attachmentGrp;
     }
 
     recordChanged(record: AcExportLicense) {
@@ -165,6 +169,14 @@ export class ExportLicenseCommonController extends BaseComponentController {
             this.domain.setCurrentRecordIndex(currentGridResults.length-1);
         }
         this.domain.setCurrentGridResults(currentGridResults);
+    }
+
+    updateDmWhereUsedList(): void {
+        if (this.domain.commentAttachment) {
+            this.domain.commentAttachment.settings.prevAttachGrp = this.prevAttachGrp;
+            this.domain.commentAttachment.settings.attachmentGrp = this.domain.record.attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
+        }
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {

@@ -323,6 +323,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( data.success ) {
+                    this.updateDmWhereUsedList();
                     self.removeCurrentRecord();
                     if (self.domain.currentRecordIndex > -1) {
                         this.navigateToPage("rskvoidlist", null, true);
@@ -358,5 +359,11 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         } else {
             this.uiRouter.stateService.go(pagePath, params);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.query.voidAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

@@ -4450,7 +4450,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.workingQty = 0;
         this.totalQuantityIssued = 0;
         this.sumOfIssuedQuantity = 0;
-        let selectedRows = this.domain.parentScope.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData();
+        let selectedRows = this.domain.parentScope.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
         selectedRows.forEach(row => {
             this.workingQty += row.ulQuantity;
             this.totalQuantityIssued += row.totalIssuedQuantity;

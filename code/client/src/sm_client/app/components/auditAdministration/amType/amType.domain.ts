@@ -33,7 +33,7 @@ export class AmTypeDomain extends EventQueueService<AmTypeDomainEventType, any> 
     amTypeGridResults: AmType[];
     savedamTypeGridOriginalData: AmType[];
     savedamTypeGridData: AmType[];
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     currentSelectedRecordOriginalData: AmType;
     previouslySelectedRecordIndex: number;
     firstLoad: boolean;
@@ -76,7 +76,7 @@ export class AmTypeDomain extends EventQueueService<AmTypeDomainEventType, any> 
         this.showHistory = false;
         this.memoTextEdited = false;
         this.mapSource = null;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.saveDataWarningModalActive = false;
     }
 

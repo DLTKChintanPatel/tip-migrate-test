@@ -159,6 +159,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
                         this.useHistory = null;
                     } else {
                         this.useHistory = null;
+                        this.updateDmWhereUsedList();
                         this.updateRskTypeGridData(data.rskType, true);
                     }
                 });
@@ -284,5 +285,13 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
             this.navigateToListTab();
             this.domain.dispatchEvent('RSK_SHOW_HISTORY_CHANGED');
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBars.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }
 }

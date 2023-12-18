@@ -194,6 +194,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_ELEMENT_REL', () => {
+            this.updateDmWhereUsedList();
             this.saveUpdateElementsRelation();
             this.setAttachmentGrps();
         });
@@ -2195,6 +2196,19 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
         this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.visibleAttachmentBar, this.specificAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.planNumber = this.domain.workInstructions.specificInstructionsHeader?.planNumber;
+            att.settings.planRevision = this.domain.workInstructions.specificInstructionsHeader?.planRevision;
+            att.settings.operationCode = this.domain.workInstructions.specificInstructionsHeader?.operationCode;
+        });
+        this.visibleAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrpViewable;
+        this.specificAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
 

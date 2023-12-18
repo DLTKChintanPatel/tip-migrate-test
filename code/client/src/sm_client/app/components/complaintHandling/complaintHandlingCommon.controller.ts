@@ -54,6 +54,7 @@ import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
 import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
 
+
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
 
 export class ComplaintHandlingCommonController extends BaseComponentController {
@@ -67,6 +68,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     chType: string;
     chTypeObject: ChType;
     chData: ComplaintHandlingDTO;
+    chDataCopy: ComplaintHandlingDTO;
     currentNumber: number;
     sortableOptionsCHDrawer: TipUiSortableOptions;
     CHDrawerView: TipQaUiElement[] = [];
@@ -91,7 +93,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         ncsn?: number; 
         stateToReturn?: string
     } = {};
-
+    fiveWhyPopUpTitle: string;
 
 
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
@@ -226,6 +228,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 .subscribe(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setChData(data);
+                        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                         this.setHeaderInfo(data.chRecord);
                         this.domain.setChType(data.chRecord.chType);
                         this.domain.chTypeObject = data.chTypeObject;
@@ -1505,5 +1508,19 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             hideModal('#warningMessCh');
         };
         okAction();
+    }
+
+    openPopup83(isScreenViewOnly: boolean, chRecord, isRequired, letter) {
+        this.domain.popup5WhyComponent.loadComponent().then((element) => {
+            let params = {
+                screenIsViewOnly : isScreenViewOnly,
+                moduleSn : chRecord.chsn,
+                letter : letter,
+                record : chRecord,
+                isRequired : isRequired 
+            };
+            this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
+            element.openPopup5Why(params);
+         });
     }
 }

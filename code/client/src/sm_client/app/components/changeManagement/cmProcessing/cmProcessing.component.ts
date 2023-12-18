@@ -16,7 +16,7 @@ import { ChangemanagementCommonController } from "../changeManagementCommon.cont
 import { CmProcessingService } from "./cmProcessing.svc";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -641,6 +641,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     this.showWarningMessage(message);
                 }
             } else {
+                this.updateDmWhereUsedList();
                 this.saveDataCompleted(data?.cmData, data?.cmListRow, cmRecordParams.isCreating);
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
@@ -1984,5 +1985,11 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.currentProcessingGridRecordIndex = -1;
         this.domain.processingGridDataEdited = false;
         this.isCreatingNewGridRecord = false;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.getAllAttachments();
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

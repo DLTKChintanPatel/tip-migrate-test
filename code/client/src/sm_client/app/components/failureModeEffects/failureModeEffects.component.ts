@@ -290,6 +290,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             "fmeStatus":      'NEW',
             "whoModified":    '',
             "fmeWhoResp":     this.userData.loginId,
+            "fmeDeptResp":    this.userData.deptResp,
             "fmeSupplier":    this.userData.restrictSupplier,
             "siteCode":       this.userData.restrictSupplierSite,
             "businessUnit":   this.userData.businessUnit,

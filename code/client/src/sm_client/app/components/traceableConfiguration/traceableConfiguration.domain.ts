@@ -16,6 +16,7 @@ import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-fil
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import {MemoResponseDTO} from "../../common/dataservice/dto/memoResponseDTO.model";
+import { TcIndentureGridDTO } from './tcManageIndenture/tcManageIndenture.component';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
 
@@ -23,6 +24,16 @@ export interface LowerLevelResponseDTOExtended extends LowerLevelResponseDTO {
     id?:number;
     traceByModified?: any,
     validateSerialNumber?:any
+}
+
+export type TcIndentureGridDTOTypeKeys = 'useLifeLimited'|'hoursLifeLimited';
+
+export interface ExtendedTcIndentureGrid extends Omit<TcIndentureGridDTO, TcIndentureGridDTOTypeKeys>  {
+    'hoursLifeLimited'?: boolean | string;
+    'useLifeLimited'?: boolean | string;
+    backgroundColor?: string; // row background color of conditional formatting
+    textColor?: string; // text color of conditional formatting
+    cellToColorMap?: Map<string, string>; // cell color should be set here
 }
 @Injectable({
     providedIn: 'root'
@@ -95,6 +106,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     currentLowerIndex: number;
     lowerGridResults: LowerLevelResponseDTOExtended[];
     tcLowerLevelList: LowerLevelResponseDTOExtended[];
+    tcLowerLevelListCopy: LowerLevelResponseDTOExtended[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     massEntryLowerLevelList: any[];

@@ -77,6 +77,8 @@ import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
 import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
+import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -1306,6 +1308,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
 												this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState.name, {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState.name });
 											} else {
+												this.domain.firstLetterAdded = true;
 												this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
 											}
 										}
@@ -1546,7 +1549,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	processToWCA() {
-        let params = {
+        let params : any = {
             "nextState":    'WCA',
             "currentState": this.caRecord.caStatus,
             "casn":         this.caRecord.casn,
@@ -1565,6 +1568,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
+				let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
+				params.autoDisplayPopup82 = isautoDisplayPopup82;
                 this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cacausecorrectiveaction', params);
             }
         });
@@ -4119,6 +4124,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         this.warningMessage = this.getVariMessage(message);
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+						this.updateDmWhereUsedList(caLineDList);
                         this.handleCreatedCaRecordFromOtherMods(caRecord, selectedLetters);
                         // parentScope.createLinkedCaCallback(data.caResults, self.selectedLetters);
                     }
@@ -5085,6 +5091,27 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 }
             });
         }
+    }
+
+    updateDmWhereUsedList(caLineDList: CalineD[]): void {
+		let dmWhereUsedDTOList: DmWhereUsedDTO[] = caLineDList.map(caLineD => {
+			return {
+				attachmentGrp:  caLineD.attachmentGrp ?? 0,
+				prevAttachGrp:  0,
+				moduleType:     "CA",
+				businessUnit:   this.userData.businessUnit,
+			  }
+		}).filter(att => att.attachmentGrp);
+		if (lodash.size(dmWhereUsedDTOList)) {
+			let req: DmWhereUsedRequestDTO = {
+			dmWhereUsedDTOList: dmWhereUsedDTOList
+			}
+			this.caIdentificationService.updateDmWhereUsedList(req).subscribe(data => {
+				if (data.message) {
+					this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+				}
+			});
+		}
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

@@ -64,13 +64,17 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
    * The value of the date field. Two way binding supported.
    */
   @Input() value?: any;
+  /**
+   * If showSeconds is true, then the datetime field will show seconds
+   */
+  @Input() showSeconds?: boolean;
   @Output() valueChange = new EventEmitter<any>();
   @Output() onValueChanged = new EventEmitter<any>();
   @Output() onFocusOut = new EventEmitter<any>();
   @Output() onFocusIn = new EventEmitter<any>();
 
-  maskFormat: string = TipDateFieldComponent.getDefaultDisplayFormat("date");
-  placeholder: string = TipDateFieldComponent.getDefaultPlaceHolder("date");
+  maskFormat: string = TipDateFieldComponent.getDefaultDisplayFormat("date", this.showSeconds);
+  placeholder: string = TipDateFieldComponent.getDefaultPlaceHolder("date", this.showSeconds);
   showingWarning: boolean = false;
   vari: any;
   enums: any;
@@ -93,8 +97,8 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['type']) {
-      this.maskFormat = TipDateFieldComponent.getDefaultDisplayFormat(changes['type'].currentValue);
-      this.placeholder = TipDateFieldComponent.getDefaultPlaceHolder(changes['type'].currentValue);
+      this.maskFormat = TipDateFieldComponent.getDefaultDisplayFormat(changes['type'].currentValue, this.showSeconds);
+      this.placeholder = TipDateFieldComponent.getDefaultPlaceHolder(changes['type'].currentValue, this.showSeconds);
     }
   }
 
@@ -127,7 +131,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
 
   setMinMaxForDateBoxConfiguration() {
     if (!this.dateOutOfRangeMessage) {
-      this.dateOutOfRangeMessage = TipDateFieldComponent.getDefaultDateOutOfRangeMessage(this.min, this.max, this.vari[0], TipDateFieldComponent.getDefaultDateFormatForMessage(this.type));
+      this.dateOutOfRangeMessage = TipDateFieldComponent.getDefaultDateOutOfRangeMessage(this.min, this.max, this.vari[0], TipDateFieldComponent.getDefaultDateFormatForMessage(this.type, this.showSeconds));
     }
   }
 
@@ -146,34 +150,46 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
     }
   }
 
-  static getDefaultDisplayFormat(type: AllowedTypes) {
+  static getDefaultDisplayFormat(type: AllowedTypes, showSeconds: boolean) {
     switch (type) {
       case 'date':
         return "MM/dd/yyyy";
       case 'datetime':
-        return "MM/dd/yyyy hh:mm a";
+        if (showSeconds) {
+          return "MM/dd/yyyy hh:mm:ss a";
+        } else {
+          return "MM/dd/yyyy hh:mm a";
+        }
       default:
         return undefined;
     }
   }
 
-  static getDefaultPlaceHolder(type: AllowedTypes) {
+  static getDefaultPlaceHolder(type: AllowedTypes, showSeconds: boolean) {
     switch (type) {
       case 'date':
         return "mm/dd/yyyy";
       case 'datetime':
-        return "mm/dd/yyyy hh:mm";
+        if (showSeconds) {
+          return "mm/dd/yyyy hh:mm:ss";
+        } else {
+          return "mm/dd/yyyy hh:mm";
+        }
       default:
         return undefined;
     }
   }
 
-  static getDefaultDateFormatForMessage(type: AllowedTypes) {
+  static getDefaultDateFormatForMessage(type: AllowedTypes, showSeconds: boolean) {
     switch (type) {
       case 'date':
         return "MM/DD/YYYY";
       case 'datetime':
-        return "MM/DD/YYYY hh:mm a";
+        if (showSeconds) {
+          return "MM/DD/YYYY hh:mm:ss a";
+        } else {
+          return "MM/DD/YYYY hh:mm a";
+        }
       default:
         return "";
     }

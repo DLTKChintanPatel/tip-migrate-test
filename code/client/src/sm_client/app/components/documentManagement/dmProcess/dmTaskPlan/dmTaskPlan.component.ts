@@ -109,6 +109,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     dmTaskTemplateCodeText: string;
     zoomElement: TipQaUiElement;
     gridKey: GTaskPlanDTO;
+    taskPlanGridDataCopy: GTaskPlanDTO[];
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
@@ -401,6 +402,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     // convert to Boolean from String
                     this.dmTaskPlanGridData = data.taskPlanData;
                     this.resetRevisionFlag();
+                    this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
                     this.updateViews();
                 }
             });
@@ -740,6 +742,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                             }
                             this.dmTaskPlanGridData = data.gtaskPlans;
                             this.resetRevisionFlag();
+                            this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
+                            this.updateDmWhereUsedList();
                             this.updateViews();
                             this.fillMemoText();
                         }
@@ -1169,6 +1173,33 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     onCellValueChanged(options, event) {
 		options.setValue(event.value);
 	}
+
+    updateDmWhereUsedList(): void {
+        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
+        this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
+        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
+        this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+        for (let savedRow of this.dmTaskPlanGridData) {
+            let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
+            if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
+                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType:    this.taskInsAttachment.settings.moduleType,
+                    businessUnit:  this.taskInsAttachment.settings.businessUnit,
+                });
+            }
+            if (!prevRow || savedRow.attachGrpTaskResult != prevRow.attachGrpTaskResult) {
+                this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskResult : 0,
+                    attachmentGrp: savedRow.attachGrpTaskResult ?? 0,
+                    moduleType:    this.resultsAttachment.settings.moduleType,
+                    businessUnit:  this.resultsAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
+    }
 
 
 }
