@@ -1529,7 +1529,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 });
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
-                        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                         this.uiRouter.stateService.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
                     } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
