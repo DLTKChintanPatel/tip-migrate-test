@@ -213,6 +213,7 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
@@ -601,6 +602,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ToolUsageService toolUsageService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -2803,7 +2807,11 @@ public class ReceivingInspectionService {
                     riRecord.setReinspect(req.getReinspect());
                 }
             }
-            riRecord.setInspStatus("S"); //Started
+
+            if(req.isInitialize() && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) != 0) {
+                riRecord.setInspStatus("S");
+            }
+
             riRecord.setDateInsp(now);
             riRecord.setStartedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             riRecord.setInspBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
@@ -4225,9 +4233,6 @@ public class ReceivingInspectionService {
         if("R".equals(riRecord.getInspOrigin())) {
             if(isNull(riRecord.getDateRec())) {
                 response.setMessage("PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING");
-                return response;
-            } else if(isNull(riRecord.getDueDate())) {
-                response.setMessage("PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING");
                 return response;
             }
         }
@@ -5927,6 +5932,12 @@ public class ReceivingInspectionService {
                     }
                 }
                 riResultDAO.deleteRiResult(session, receiverResult, userInfo.getLoginId(), req.getInspOrigin());
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(receiverResult.getInstAttachmentGrp(), "RI",
+                        receiverResult.getBusinessUnit(), null, true));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(receiverResult.getResultAttachmentGrp(), "RI",
+                        receiverResult.getBusinessUnit(), null, true));
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList, session);
                 tx.commit();
                 response.setSuccess(true);
             } catch (Throwable e) {

@@ -16,11 +16,13 @@ import com.tiptech.tipqadatamodel.domain.GSecToFmeType;
 import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.GSecToRskType;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelDTO;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SecurityGroupMigrationDTO;
+import com.tiptech.tipqaservices.service.SecurityGroupService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -36,6 +38,9 @@ public class AcSecurityGroupMigrationService extends BaseMigrationService {
 
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private SecurityGroupService securityGroupService;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                List<String> securityGroups, List<String> businessUnitList, boolean isReadableSetup) {
@@ -58,7 +63,7 @@ public class AcSecurityGroupMigrationService extends BaseMigrationService {
                 Map<String, List<GSecToDmType>> gSecToDmTypeRel = getGSecToDmTypeRelMap(newSecurityGroupList, businessUnitList, isReadableSetup);
                 Map<String, List<GSecToChType>> gSecToChTypeRel = getGSecToChTypeRelMap(newSecurityGroupList, businessUnitList, isReadableSetup);
                 Map<String, List<AcGtAccess>> acGtAccessRel = getAcGtAccessRelMap(newSecurityGroupList, businessUnitList, isReadableSetup);
-                Map<String, List<GSecToDisCdRel>> gSecToDisCdRel = getGSecToDisCdRelMap(newSecurityGroupList, businessUnitList, isReadableSetup);
+                Map<String, List<SecGrpToDispCdRelDTO>> gSecToDisCdRel = getGSecToDisCdRelMap(newSecurityGroupList, businessUnitList, isReadableSetup);
                 Map<String, List<AcItemMasterUiConfig>> acItemMasterUiConfigRel = getItemMasterUiConfigRelMap(newSecurityGroupList);
                 Map<String, List<GSecToApqType>> gSecToApqTypeRel = getGSecToApqTypeRelMap(newSecurityGroupList, businessUnitList, isReadableSetup);
                 Map<String, List<GSecToFmeType>> gSecToFmeTypeRel = getGSecToFmeTypeRelMap(newSecurityGroupList, businessUnitList, isReadableSetup);
@@ -148,8 +153,9 @@ public class AcSecurityGroupMigrationService extends BaseMigrationService {
         return ListUtils.groupList(acGtAccessRels, isReadableSetup? AcGtAccess::getParentRecordBusinessUnitKey : AcGtAccess::getSecurityGroup);
     }
 
-    private Map<String, List<GSecToDisCdRel>> getGSecToDisCdRelMap(List<String> securityGroups, List<String> businessUnitList, boolean isReadableSetup) {
-        List<GSecToDisCdRel> secGrpToDisCdRels = securityDAO.getSecGrpRelList(securityGroups, businessUnitList, GSecToDisCdRel.class);
+    private Map<String, List<SecGrpToDispCdRelDTO>> getGSecToDisCdRelMap(List<String> securityGroups, List<String> businessUnitList, boolean isReadableSetup) {
+        List<GSecToDisCdRel> securityToDisCodeRelList = securityDAO.getSecGrpRelList(securityGroups, businessUnitList, GSecToDisCdRel.class);
+        List<SecGrpToDispCdRelDTO> secGrpToDisCdRels = securityGroupService.filterSecurityGroupToDispCodeRel(securityToDisCodeRelList);
         return ListUtils.groupList(secGrpToDisCdRels, isReadableSetup? GSecToDisCdRel::getParentRecordBusinessUnitKey : GSecToDisCdRel::getSecurityGroup);
     }
 

@@ -90,6 +90,17 @@
                 <comment>Parameter to check if email should be sent or not.</comment>
             </column>
         </property>
+        <property name="suppHostOrderForWip" type="string">
+            <column name="SUPP_HOST_ORDER_FOR_WIP" length="1" not-null="true" default="'F'">
+                <comment>Parameter to check if the agent should process the WIP Work order which is complete state in host.</comment>
+            </column>
+        </property>
+        <property name="suppHostOrderForCompleted" type="string">
+            <column name="SUPP_HOST_ORDER_FOR_COMPLETED" length="1" not-null="true" default="'F'">
+                <comment>Parameter to check if the agent should process the CMP Work order which is complete state in host.</comment>
+            </column>
+        </property>
+
     </class>
 
     <database-object>

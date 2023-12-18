@@ -14,7 +14,7 @@ goto :EOF
 set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
-set CostpointViewCompatibleVersion=1.5
+set CostpointViewCompatibleVersion=1.6
 set OracleViewCompatibleVersion=1.1
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
@@ -59,7 +59,7 @@ call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpoint
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_installation_root\SQLViewUtility.jar
-copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV15.zip ..\product\TIPQAcpupdatesV15.zip
+copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV16.zip ..\product\TIPQAcpupdatesV16.zip
 
 cd ..
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Help\Multimedia tipqa-help\helpDoc\WHP\Content\Resources\Multimedia /e /i /Y 

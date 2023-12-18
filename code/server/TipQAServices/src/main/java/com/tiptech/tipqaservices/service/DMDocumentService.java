@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
@@ -128,6 +129,8 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
@@ -159,6 +162,9 @@ import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
@@ -375,6 +381,11 @@ public class DMDocumentService {
     @Autowired
     private ProjectDAO projectDAO;
 
+    @Autowired
+    private AccessControlService accessControlService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1028,6 +1039,11 @@ public class DMDocumentService {
                             0L);
                     dmType2.setCommentsMtsn(savedComments);
                     DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
+                    if ("T".equals(req.getUseHistory())) {
+                        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(dmType3.getAttachmentGrp(), "DM",
+                                dmType3.getBusinessUnit(), "A", false);
+                        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+                    }
                     dmType1.setDmType(dmType3);
                     dmType1.getDmType().setDmTypeExt(dmTypeExt2);
                 }
@@ -1286,7 +1302,7 @@ public class DMDocumentService {
                 saveOrUpdateDmDocumentToKeyword(req);
              
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
-                    saveDocument.getWhoResp(), " ", saveDocument.getDocRev(), null, userInfo.getLoginId(),
+                    saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(), null, userInfo.getLoginId(),
                     saveDocument.getBusinessUnit());
             
             //auto process from create(WE) to WA
@@ -1468,7 +1484,7 @@ public class DMDocumentService {
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(),
-                    saveDocument.getDmStatus(), saveDocument.getWhoResp(), " ", saveDocument.getDocRev(), null,
+                    saveDocument.getDmStatus(), saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(), null,
                     userInfo.getLoginId(), saveDocument.getBusinessUnit());
             
             //auto process from create(WE) to WA
@@ -2345,7 +2361,7 @@ public class DMDocumentService {
         
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), req.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), null, userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), null, userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
         
         //by Pass process children
@@ -2850,9 +2866,10 @@ public class DMDocumentService {
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-        if(!isNullorEmpty(req.getNewDmWhoResp())) {
-            dmDocument.setWhoResp(req.getNewDmWhoResp());
-        } 
+        dmDocument.setWhoResp(req.getNewDmWhoResp());
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(req.getNewDmWhoResp(), dmDocument.getBusinessUnit());
+        dmDocument.setDeptNumber(acIdsBum != null ? acIdsBum.getDeptNum(): null);
+
         dmDocument.setRevision(dmDocument.getRevision() + 1);
         DmType dmType = dmTypeDAO.getDmType(businessUnits, dmDocument.getDmTypeCode());
         if("T".equals(dmType.getReassignResetEscalation())){
@@ -2874,7 +2891,7 @@ public class DMDocumentService {
 
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
               
         getNcRecordForDm(returnDmObject);
@@ -3221,7 +3238,7 @@ public class DMDocumentService {
                 dmRecord.setDmStatus("VD");
                 dmDocumentDAO.saveOrUpdateDmDocument(dmRecord);
                 agingService.saveAgingInfo("DM", dmRecord.getDmsn(), previousStatus, dmRecord.getDmStatus(),
-                        dmRecord.getWhoResp(), "", dmRecord.getDocRev(), req.getCommentText(), userInfo.getLoginId(),
+                        dmRecord.getWhoResp(), dmRecord.getDeptNumber(), dmRecord.getDocRev(), req.getCommentText(), userInfo.getLoginId(),
                         dmRecord.getBusinessUnit(), req.getAttachmentGrp());
             }
 
@@ -3307,7 +3324,7 @@ public class DMDocumentService {
         
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
         
         //updateRelation children
@@ -3551,7 +3568,7 @@ public class DMDocumentService {
         dmDocument.setWhoModified(req.getLoginId());
         dmDocumentDAO.saveDmDocument(dmDocument);
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                dmDocument.getWhoResp(), " ", dmDocument.getDocRev(), null, userInfo.getLoginId(),
+                dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), null, userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
 
         response.setDmDocument(dmDocument);
@@ -3583,7 +3600,9 @@ public class DMDocumentService {
             session.delete(dmType);
             
             session.save(dmHist);
-            
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(dmType.getAttachmentGrp(), "DM",
+                    dmType.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO), session);
             deleteDmTypeRelations(dmType.getDmTypeCode(), dmType.getBusinessUnit());
             response.setSuccess(true);    
         } else {
@@ -3976,5 +3995,81 @@ public class DMDocumentService {
         }
 
         return dmSnListToAcknowledge;
+    }
+
+    public DmWhereUsedResponseDTO getDmWhereUsedList(DmDocumentManagementRequestDTO req) {
+        DmWhereUsedResponseDTO response = new DmWhereUsedResponseDTO();
+        List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(req.getBusinessUnit(), req.getDmsn());
+        response.setDmWhereUsedList(dmWhereUsedList);
+        return response;
+    }
+
+    public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req) throws SQLException {
+        BaseDTO response = new BaseDTO();
+        for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
+            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(),
+                    dto.getBusinessUnit(), dto.getAttachmentGrp(), true);
+            List<AttachmentResponseDTO> currentDmAttachList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
+
+//            If multiple DMs are removed before saving data, we cannot identify all removed attachments using the current attachmentGrp.
+//            To identify all removed attachments, we need to use the previous attachmentGrp.
+            if (dto.getPrevAttachGrp() > 0) {
+                List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
+                        dto.getModuleType(), dto.getBusinessUnit());
+                List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream().filter(prevDmWhereUsed ->
+                                currentDmAttachList.stream().noneMatch(att -> att.getAtSn() == prevDmWhereUsed.getAtSn())).toList();
+                for (DmWhereUsed dmWhereUsed: removedDmAttachList) {
+                    dmWhereUsed.setAttachmentGrp(dto.getAttachmentGrp());
+                    dmWhereUsed.setActive("I");
+                    dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+                    dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+                    attachmentsDAO.saveOrUpdate(dmWhereUsed);
+                }
+            }
+
+            for (AttachmentResponseDTO att: currentDmAttachList) {
+                List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
+                        dto.getModuleType(), att.getBusinessUnit());
+                DmWhereUsed dmWhereUsed = new DmWhereUsed();
+                if (!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
+                    dmWhereUsed = dmWhereUsedList.get(0);
+                }
+                PropertyHelper.copyProperties(dto, dmWhereUsed, new String[]{"dmWhereUsedPk"});
+                PropertyHelper.copyProperties(att, dmWhereUsed);
+                dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+                dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+                dmWhereUsed.setLinked(att.getStoreDoc());
+                dmWhereUsed.setActive("A".equals(att.getrStatus()) ? "A" : "I");
+                dmWhereUsed.setRStatus("A");
+                attachmentsDAO.saveOrUpdate(dmWhereUsed);
+            }
+        }
+        return response;
+    }
+
+    @Transactional
+    public void deleteOrReactivateDmWhereUsedList(List<DmWhereUsedDTO> dmWhereUsedDTOList) {
+        Session session = sessionFactory.getCurrentSession();
+        deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList, session);
+    }
+
+    public void deleteOrReactivateDmWhereUsedList(List<DmWhereUsedDTO> dmWhereUsedDTOList, Session session) {
+        for (DmWhereUsedDTO dto: dmWhereUsedDTOList) {
+            if (dto.getAttachmentGrp() == 0) {
+                continue;
+            }
+            List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getAttachmentGrp(),
+                    dto.getModuleType(), dto.getBusinessUnit(), session);
+            for (DmWhereUsed dmWhereUsed: dmWhereUsedList) {
+                if (dto.isHardDelete()) {
+                    attachmentsDAO.deleteObject(dmWhereUsed, session);
+                } else {
+                    dmWhereUsed.setRStatus(dto.getRStatus());
+                    dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
+                    dmWhereUsed.setRevisedBy(userInfo.getLoginId());
+                    attachmentsDAO.saveOrUpdate(session, dmWhereUsed);
+                }
+            }
+        }
     }
 }

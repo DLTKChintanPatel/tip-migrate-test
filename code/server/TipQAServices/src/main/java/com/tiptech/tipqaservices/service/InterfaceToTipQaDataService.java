@@ -2859,6 +2859,22 @@ public class InterfaceToTipQaDataService {
         workOrder.setAlternate(stgWorkOrder.getAlternate());
     }
 
+    private boolean skipProcessOfWipOrCmpWO(String statusOfWoInHost, String statusOfWoInTip, GBusinessUnit businessUnit) {
+        if("CMP".equals(statusOfWoInHost) && "WIP".equals(statusOfWoInTip) && "T".equals(businessUnit.getgBusinessUnitExt().getSuppHostOrderForWip() ) ) {
+            return true;
+        }
+        if("CMP".equals(statusOfWoInHost) && "CMP".equals(statusOfWoInTip) && "T".equals(businessUnit.getgBusinessUnitExt().getSuppHostOrderForCompleted() ) ) {
+            return true;
+        }
+        return false;
+    }
+
+    private String getLogOfSuppressionWORecord(String statusOfWoInTip) {
+        return "WIP".equals(statusOfWoInTip) ? "Work Order cannot be Completed as it's in a WIP status in TIPQA. " +
+                "Update is Suppressed via Interface setup parameters, please review with your administrator." : "Work Order cannot be updated as it's in a Completed status in TIPQA. " +
+                "Update is Suppressed via Interface setup parameters, please review with your administrator.";
+    }
+
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         Boolean routingExists = false;
@@ -2899,6 +2915,10 @@ public class InterfaceToTipQaDataService {
                 boolean responseStgWorkOrder = false;
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+                if(!newRecord && skipProcessOfWipOrCmpWO(stgWorkOrder.getWorkOrderStatus(), workOrder.getWorkOrderStatus(), businessUnitObject)) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), logs);
+                    continue;
+                }
                 if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
                     qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
                 }
@@ -3093,6 +3113,7 @@ public class InterfaceToTipQaDataService {
 
             List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(
                     businessUnit);
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(businessUnit);
             if(stgWorkOrderRouteHeaders != null) {
                 agentRecordProcessCount = stgWorkOrderRouteHeaders.size();
             }
@@ -3150,7 +3171,8 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
 
-                if ("CLS".equals(gWorkOrder.getWorkOrderStatus()) || "CMP".equals(gWorkOrder.getWorkOrderStatus())
+                if ("CLS".equals(gWorkOrder.getWorkOrderStatus()) || ("CMP".equals(gWorkOrder.getWorkOrderStatus())
+                        && "F".equals(businessUnitObj.getgBusinessUnitExt().getSuppHostOrderForCompleted()))
                         || !(isMfgPlanWOUpdating || "REL".equals(gWorkOrder.getWorkOrderStatus()))) {
                     statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     continue;
@@ -3187,7 +3209,7 @@ public class InterfaceToTipQaDataService {
                 stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo,
                         logs);
                 processWorkOrderOperationSteps(gWorkOrder, stgWorkOrderRouteHeader, businessUnit, agentInfo, logId,
-                        logs, isMfgPlanWOUpdating);
+                        logs, isMfgPlanWOUpdating, businessUnitObj);
 
                 if(!saveResult){
                     StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
@@ -3309,12 +3331,13 @@ public class InterfaceToTipQaDataService {
 
     private void processWorkOrderOperationSteps(GWorkOrders gWorkOrder, StgWorkOrderRouteHeader stgWorkOrderRouteHeader,
                                                 String businessUnit, AgentInfoDTO agentInfo, long logId,
-                                                List<AgentLogDTO> logs, boolean isMfgPlanWOUpdating) throws Exception {
+                                                List<AgentLogDTO> logs, boolean isMfgPlanWOUpdating, GBusinessUnit businessUnitObj) throws Exception {
         List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(
                 stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
         boolean saveResult = true;
         boolean newOpStepFound = false;
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+        boolean operationStepInsertedOrUpdated = false;
         for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
 
             GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(
@@ -3376,6 +3399,8 @@ public class InterfaceToTipQaDataService {
                     stgWoOpStep.setrStatus("C");
                     stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
                     continue;
+                } else {
+                    operationStepInsertedOrUpdated = true;
                 }
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
                 if (isNull(gWoOpSteps.getStepQty())) {
@@ -3418,10 +3443,15 @@ public class InterfaceToTipQaDataService {
 
             if (saveResult) {
                 newOpStepFound = newOpStepFound || newOpStepsRecord;
+                operationStepInsertedOrUpdated = operationStepInsertedOrUpdated || newOpStepFound;
             }
         }
 
-        if (newOpStepFound && isMfgPlanWOUpdating) {
+        if( operationStepInsertedOrUpdated && "CMP".equals(gWorkOrder.getWorkOrderStatus())
+                && "T".equals(businessUnitObj.getgBusinessUnitExt().getSuppHostOrderForCompleted())) {
+            gWorkOrder.setWorkOrderStatus("WIP");
+            handleChangeEventForWorkOrderWithMfgPlan(gWorkOrder);
+        } else if (newOpStepFound && isMfgPlanWOUpdating) {
             handleChangeEventForWorkOrderWithMfgPlan(gWorkOrder);
         }
     }

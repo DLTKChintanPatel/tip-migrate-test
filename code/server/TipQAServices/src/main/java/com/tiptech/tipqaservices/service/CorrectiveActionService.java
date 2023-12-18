@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CA5WhyPopup;
 import com.tiptech.tipqadatamodel.domain.Ca6MPopup;
 import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
@@ -221,6 +222,7 @@ import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaRequestObj;
 import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
@@ -458,6 +460,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1144,7 +1149,14 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 if (!found) {
                     try {
-                        caTaskPlanDAO.deleteTaskPlan(caTaskPlansFromDb.get(j));
+                        CaTaskPlan taskToDelete = caTaskPlansFromDb.get(j);
+                        caTaskPlanDAO.deleteTaskPlan(taskToDelete);
+                        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "CA",
+                                taskToDelete.getBusinessUnit(), null, true));
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpFollowup(), "CA",
+                                taskToDelete.getBusinessUnit(), null, true));
+                        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
                     } catch (Exception ex) {
                         Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -1690,6 +1702,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CalineDDTO> calineDList = req.getCaLineDList();
         List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
         if (!isNull(calineDListFromDb)) {
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             calineDListFromDb.forEach((calineDFromDb) -> {
                 boolean found = false;
                 for (int i = 0; i < calineDList.size() && !found; i++) {
@@ -1698,9 +1711,19 @@ public class CorrectiveActionService extends BaseDAO {
                 if (!found) {
                     try {
                         correctiveActionDAO.deleteCaLetter(calineDFromDb);
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(calineDFromDb.getAttachmentGrp(), "CA",
+                                calineDFromDb.getBusinessUnit(), null, true));
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(calineDFromDb.getEraAttachmentGrp(), "CA",
+                                calineDFromDb.getBusinessUnit(), null, true));
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(calineDFromDb.getContainAttachmentGrp(), "CA",
+                                calineDFromDb.getBusinessUnit(), null, true));
+                        dmWhereUsedDTOList.add(new DmWhereUsedDTO(calineDFromDb.getRiskAttachmentGrp(), "CA",
+                                calineDFromDb.getBusinessUnit(), null, true));
                         CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(calineDFromDb.getCasn(),calineDFromDb.getBusinessUnit(),calineDFromDb.getCaLetter());
                         if(!isNull(calineCls)){
                             correctiveActionDAO.deleteClsLetter(calineCls);
+                            dmWhereUsedDTOList.add(new DmWhereUsedDTO(calineCls.getAttachmentGrp(), "CA",
+                                    calineCls.getBusinessUnit(), null, true));
                         }
                         
                     } catch (Exception ex) {
@@ -1708,6 +1731,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 }
             });
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         }
 
         // Validate fields
@@ -2141,6 +2165,13 @@ public class CorrectiveActionService extends BaseDAO {
             return response;
         }
         String ccLoginId = "";
+        List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+        int caLetterCnt = calineDList.stream()
+                .filter(caLine -> caLine.getCaLetter().length() == 1).toList().size();
+        if (checkPopupDataNeeded(caTypeObj, previousStatus, correctObj.getCasn(), req.getBusinessUnit(), caLetterCnt)) {
+            response.setMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES");
+            return response;
+        }
         switch (req.getNextState()) {
             case "WCA":
                 //server check to make sure processing from right state
@@ -2148,7 +2179,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setMessage("INVALID_CA_STATUS");
                     return response;
                 }
-                List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+
                 if (calineDList == null || calineDList.isEmpty()) {
                     response.setMessage("WARN_DISCREPANCY_LETTER");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3611,8 +3642,11 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaTaskPlanTemplateNameResponseDTO deleteCaCodeTemplateData(CaTaskPlanCaCodeTemplateDeleteRequestDTO request) {
         CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
-
+        CaTaskPlanTemplateLower lowerRecord = correctiveActionDAO.getCaTaskPlanTemplateLowerByPk(request.getCaTaskPlanTemplateLowPk());
         correctiveActionDAO.deleteCaCodeTemplateData(request.getCaTaskPlanTemplateLowPk());
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(lowerRecord.getAttachGrpTaskPlan(), "CA",
+                lowerRecord.getBusinessUnit(), null, true);
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
         caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
         caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getBusinessUnit());
@@ -3660,9 +3694,17 @@ public class CorrectiveActionService extends BaseDAO {
         CaTaskPlanTemplateUpper caTaskPlanTemplateUpper = utilDAO.getRecordByPk(request.getCaTaskPlanTemplateUppPk(), 
                 "caTaskPlanTemplateUppPk", CaTaskPlanTemplateUpper.class);
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(caTaskPlanTemplateUpper.getBusinessUnit());
+        List<CaTaskPlanTemplateLower> lowerRecordList = correctiveActionDAO.getCaTaskPlanTemplateLowerData(
+                request.getTemplateUlsn(), businessUnitList);
         caTypeDAO.deleteCaTypeRelations(businessUnitList, caTaskPlanTemplateUpper.getTemplateName(), "templateName", CaTypeTaskPlanTemplate.class);
         correctiveActionDAO.deleteCaTaskPlanUpperData(request.getCaTaskPlanTemplateUppPk());
         correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn(), caTaskPlanTemplateUpper.getBusinessUnit());
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        for (CaTaskPlanTemplateLower lowerRecord : lowerRecordList) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerRecord.getAttachGrpTaskPlan(), "CA",
+                    lowerRecord.getBusinessUnit(), null, true));
+        }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
     }
 
     private void buildQuery(CaVoidDataRequestDTO req, BetterQueryOptionsDTO qOptions) {
@@ -4444,6 +4486,9 @@ public class CorrectiveActionService extends BaseDAO {
             
             if (req.isIsDeleting()) {
                 correctiveActionDAO.deleteCaSupplierRecoveryPopupDetailData(caSupplierRecoveryDetailData);
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(caSupplierRecoveryDetailData.getItemAttachmentGrp(), "CA",
+                        caSupplierRecoveryDetailData.getBusinessUnit(), null, true);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             } else {                
                 correctiveActionDAO.saveCaSupplierRecoveryPopupDetailData(caSupplierRecoveryDetailData, caSupplierRecoveryDetailAuditData);
             }
@@ -4709,5 +4754,41 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return tabColNameMap;
+    }
+
+    public boolean checkPopupDataNeeded(CaTypeHistDTO caTypeObj, String originalStatus, long moduleSn, String businessUnit,
+                                        int caLetterCnt) {
+        boolean popUpDataNeededToCheck = false;
+        switch (originalStatus) {
+            case "NEW":
+                popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltDisPop()) ? true : false;
+                break;
+            case "WCA":
+                popUpDataNeededToCheck = "T".equals(caTypeObj.getFrcCmpltCaPop()) ? true : false;
+                break;
+        }
+        if (popUpDataNeededToCheck) {
+            return !checkAllDataPopulatedForPopup(moduleSn, businessUnit, caLetterCnt);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkAllDataPopulatedForPopup(long moduleSn, String businessUnit, int caLetterCnt) {
+        List<CA5WhyPopup> popUpData = codeMaintenanceUtilDAO.get5WhyPopupData(moduleSn, CA5WhyPopup.class, businessUnit, "casn");
+        List<Long> allMtsns = popUpData.
+                stream().map(rec -> rec.getWhy1Mtsn()).collect(Collectors.toList());
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy2Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy3Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy4Mtsn()).collect(Collectors.toList()));
+        allMtsns.addAll(popUpData.
+                stream().map(rec -> rec.getWhy5Mtsn()).collect(Collectors.toList()));
+        if (allMtsns.size() < caLetterCnt * 5) {
+            return false;
+        }
+        return !codeMaintenanceUtilService.checkAnyMemoNullOrEmpty(allMtsns, businessUnit, "CA");
     }
 }

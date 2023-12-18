@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseAuditTrailListResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
@@ -98,6 +99,9 @@ public class ExportLicenseService {
 
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     private long elsn = 0L;
     private boolean hasParts = false;
@@ -626,6 +630,11 @@ public class ExportLicenseService {
         try {
             //Save the main export license record
             exportLicenseDAO.saveExportLicense(exportLicense, session);
+            if (request.isIsReactivate() || request.isIsDeleting()) {
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(exportLicense.getAttachmentGrp(), "AC",
+                        exportLicense.getBusinessUnit(), exportLicense.getRStatus(), false);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO), session);
+            }
             //Save the relation
             if(!request.isIsDeleting() && !request.isIsReactivate()) {
                 List<AcExportLicenseDetail> oldRelations = exportLicenseDAO.getExportLicenseRelation(request.getExportLicenseRecord().getElsn(), request.getExportLicenseRecord().getBusinessUnit());

@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveResponseDTO;
@@ -93,6 +94,9 @@ public class FmeTypeService {
 
     @Autowired
     FmeProcessReportDAO fmeProcessReportDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -164,6 +168,9 @@ public class FmeTypeService {
             // TODO: Update memo hist ?
         }
         fmeTypeDAO.saveOrUpdateFmeType(fmeType, request.isIsNew());
+        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(fmeType.getAttachmentGrp(), "FME",
+                fmeType.getBusinessUnit(), "A", false);
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         response.setFmeType(fmeType);
         return response;
     }
@@ -183,6 +190,9 @@ public class FmeTypeService {
             response.setMessage("FME_TYPE_NOT_FOUND");
         } else {
             fmeTypeDAO.deleteObject(fmeType);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(fmeType.getAttachmentGrp(), "FME",
+                    fmeType.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             deleteFmeTypeRelations(fmeType.getType(), fmeType.getBusinessUnit());
         }
         return response;

@@ -256,6 +256,7 @@ import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.ExternalClockResponseDTO;
 import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
@@ -647,6 +648,9 @@ public class ShopFloorService {
     @Autowired
     private TCMAllocationStatusDAO TCMAllocationStatusDAO;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
         String customer = userInfo.getRestrictCustomer();
@@ -880,7 +884,7 @@ public class ShopFloorService {
             CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
             row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
-                                || workOrderService.specificInstructionHasDataSegment(row.getOperationCode(),businessUnitList ));
+                                || workOrderService.specificInstructionHasDataSegment(row.getWorkOrder(), row.getOperationCode(),businessUnitList ));
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
             //Contains all elements including time controlled
@@ -1559,6 +1563,9 @@ public class ShopFloorService {
                     SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
                     oldSpecInstruction.setRStatus("I");
                     shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false, null);
+                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(oldSpecInstruction.getAttachmentGrp(),
+                            "SN", oldSpecInstruction.getBusinessUnit(), "I", false);
+                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
 
                     // set it to make sure new SnSpecInstructions is saved
                     specificInstructionToSave.setSnSpecInstructionsPk(0);
@@ -1721,6 +1728,9 @@ public class ShopFloorService {
                 specInstructionService.changeBusinessUnitOfSpecificInstruction(specificInstructionToSave, mfgPlanBusinessUnit);
             }
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(specificInstructionToSave.getAttachmentGrp(), "SN",
+                    specificInstructionToSave.getBusinessUnit(), specificInstructionToSave.getRStatus(), false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
                 GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(),
                         specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
@@ -7575,6 +7585,14 @@ public class ShopFloorService {
                 }
                 deleteObjects.add(workOrderGroupRecord);
                 shopFloorDAO.deleteObjects(deleteObjects);
+                List<SfeWorkOrderGroups> remainingGroupRecords = shopFloorDAO.getGroupListByGroupNumberAndBu(
+                        request.getGroupNumber(), request.getBusinessUnit());
+                if (remainingGroupRecords.isEmpty()) {
+                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(workOrderGroupRecord.getGroupNoteAttachGrp(),
+                            "SN", workOrderGroupRecord.getBusinessUnit(), null, true);
+                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+
+                }
             }
         }
         return response;
@@ -9025,6 +9043,14 @@ public class ShopFloorService {
             actionItem.setResolutionMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getResolutionText(), 0L));
         }
         shopFloorDAO.saveOrUpdate(actionItem);
+        if ("I".equals(actionItem.getRStatus())) {
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(actionItem.getActionItemAttachmentGrp(), "SN",
+                    actionItem.getBusinessUnit(), "I", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(actionItem.getResolutionAttachmentGrp(), "SN",
+                    actionItem.getBusinessUnit(), "I", false));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+        }
         if (request.getActionItemReassigned()) {
             notificationTemplateService.sendActionItemReassignmentEmail(actionItem);
         }

@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -88,6 +89,9 @@ public class PurchasingDetailService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
         List<PurchasingDetailListResponseDTO> purchasingDetailList;
@@ -329,6 +333,11 @@ public class PurchasingDetailService {
         poRecord.setRStatus(action);
         boolean isSuccess = purchasingDetailDao.updatePoRecord(poRecord);
         response.setMessageType(isSuccess? EnumTypes.MESSAGE_TYPE.INFO : EnumTypes.MESSAGE_TYPE.ERROR);
+        if (isSuccess) {
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(poRecord.getAttachmentGrp(), "RI",
+                    poRecord.getBusinessUnit(), action, false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+        }
         return response;
     }
 

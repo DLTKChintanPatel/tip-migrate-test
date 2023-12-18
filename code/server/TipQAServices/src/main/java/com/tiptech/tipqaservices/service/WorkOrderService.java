@@ -160,6 +160,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
@@ -400,6 +401,9 @@ public class WorkOrderService {
     @Autowired
     private DMDocumentDAO dmDocumentDAO;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
 //    private static final String TRUE_FLAG = "T";
 
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
@@ -453,7 +457,7 @@ public class WorkOrderService {
         return stepsThatWereChangedInApprovedChangeEvent;
     }
 
-    public boolean specificInstructionHasDataSegment(String operation, List<String> businessUnitList) throws SQLException {
+    public boolean specificInstructionHasDataSegment(String workOrder, String operation, List<String> businessUnitList) throws SQLException {
         SFEInstructionDataRequestDTO specificInstruction = new SFEInstructionDataRequestDTO();
         specificInstruction.setOperationCode(operation);
         specificInstruction.setrStatus("A");
@@ -461,11 +465,14 @@ public class WorkOrderService {
         boolean specInstHasDataSegment = false;
         if(specificInstructions != null) {
             for (SnSpecInstructions snSpecInstruction : specificInstructions.getSpecificInstructionList()) {
-                CustomElementGetRequestDTO customElementGetRequestDTO =
-                        new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(), snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
-                CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
-                if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
-                    specInstHasDataSegment = true;
+                if (workOrder.equals(snSpecInstruction.getWorkOrder())) {
+                    CustomElementGetRequestDTO customElementGetRequestDTO =
+                            new CustomElementGetRequestDTO(snSpecInstruction.getSnSpecInstructionsPk(),
+                                    snSpecInstruction.getSpecInstRev(), snSpecInstruction.getBusinessUnit(), "SNS", "specificInstructions");
+                    CustomElementGetResponseDTO customElementGetResponseDTO = customDataCaptureService.getElementsByCustomRecord(null, customElementGetRequestDTO);
+                    if (customElementGetResponseDTO.getgUiRecordsToElements().size() > 0) {
+                        specInstHasDataSegment = true;
+                    }
                 }
             }
         }
@@ -483,7 +490,7 @@ public class WorkOrderService {
         for(WorkOrderOperationsResponseDTO opStep: resultList) {
             GOperation operationData = operationDAO.getOperationByPk(opStep.getGOperationPk());
             GUiCustomRecords gUiCustomRecords = customElementDao.getMaxVersionedCustomRecord(operationData.getGOperationPk(), operationData.getRevision(), "SN");
-            if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getOperationCode(),businessUnitList )) {
+            if((gUiCustomRecords != null  && "T".equals(gUiCustomRecords.getEnableCustomDataCapture())) || specificInstructionHasDataSegment(opStep.getWorkOrder(), opStep.getOperationCode(),businessUnitList )) {
                 opStep.setDataCapture("T");
             } else {
                 opStep.setDataCapture("F");
@@ -1061,6 +1068,9 @@ public class WorkOrderService {
                 workOrderNew.setWorkOrderRevision(histRecord.getWorkOrderRevision()+1);
             }
             workOrderDAO.saveGWorkOrders(workOrderNew);
+            if ("I".equals(workOrder.getRStatus())) {
+                deleteOrReactivateDmWhereUsedListForWoAndOpSteps(workOrderNew);
+            }
             response.setWorkOrder(workOrderNew);
             sfePriorityDAO.saveOrUpdateWorkOrderPriority(workOrderNew.getWorkOrder(),
                     request.getPriority(),
@@ -1079,6 +1089,7 @@ public class WorkOrderService {
                 //Update Work Order Operation Steps
                 List<WoOpStepResultTextDTO> opSteps = request.getWoOperationStepsList();
                 if(opSteps != null && !opSteps.isEmpty()) {
+                    List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
                     for(WoOpStepResultTextDTO op : opSteps) {
                         if(op.isTextEdited() == true) {
                             long mtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), op.getText(), op.getStepOrderMtsn());
@@ -1117,6 +1128,8 @@ public class WorkOrderService {
                         workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrderNew);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
                         if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
+                            dmWhereUsedDTOList.add(new DmWhereUsedDTO(gWorkOrderOperationSteps.getStepOrderAttachmentGrp(),
+                                    "G", gWorkOrderOperationSteps.getBusinessUnit(), "I", false));
                             List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
                                     gWorkOrderOperationSteps.getWorkOrder(),
                                     gWorkOrderOperationSteps.getOperationCode(),
@@ -1126,6 +1139,10 @@ public class WorkOrderService {
                             );
                             for (ActionItem actionItem : actionItemList) {
                                 actionItem.setRStatus("I");
+                                dmWhereUsedDTOList.add(new DmWhereUsedDTO(actionItem.getActionItemAttachmentGrp(),
+                                        "SN", actionItem.getBusinessUnit(), "I", false));
+                                dmWhereUsedDTOList.add(new DmWhereUsedDTO(actionItem.getResolutionAttachmentGrp(),
+                                        "SN", actionItem.getBusinessUnit(), "I", false));
                             }
                             shopFloorDAO.saveOrUpdateObjects(actionItemList);
                         }
@@ -1135,6 +1152,7 @@ public class WorkOrderService {
                             cloneSpecificInstruction(workOrderNew, op, request, businessUnits, newInstructionSnAndBu);
                         }
                     }
+                    dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
                 }
                 if ("CMP".equals(workOrderNew.getWorkOrderStatus())) {
                     dashboardService.decreaseCallBoardCount(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
@@ -1349,7 +1367,21 @@ public class WorkOrderService {
 
         dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         workOrderDAO.saveGWorkOrders(workOrder);
+        deleteOrReactivateDmWhereUsedListForWoAndOpSteps(workOrder);
         return response;
+    }
+
+    public void deleteOrReactivateDmWhereUsedListForWoAndOpSteps(GWorkOrders gWorkOrders) {
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        dmWhereUsedDTOList.add(new DmWhereUsedDTO(gWorkOrders.getAttachmentGrp(), "G",
+                gWorkOrders.getBusinessUnit(), gWorkOrders.getRStatus(), false));
+        List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationSteps(gWorkOrders.getWorkOrder(),
+                gWorkOrders.getBusinessUnit());
+        for (GWorkOrderOperationSteps opStep: opSteps) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(opStep.getStepOrderAttachmentGrp(), "G",
+                    opStep.getBusinessUnit(), gWorkOrders.getRStatus(), false));
+        }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
     }
 
     public validatePartNumAndPopulateResponseDTO validatePartNumAndPopulate(validatePartNumAndPopulateRequestDTO req) throws Exception {
@@ -2659,6 +2691,7 @@ public class WorkOrderService {
         }
         List<SnSpecInstructions> updatedInstructions = new ArrayList<>();
         Set<Long> updatedInstructionPks = new HashSet<>();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
         for (SnSpecInstructions inst : instructionToDelete) {
             if(inst != null
                     && inst.getWorkOrder() != null
@@ -2667,9 +2700,12 @@ public class WorkOrderService {
                 inst.setRStatus("I");
                 updatedInstructions.add(inst);
                 updatedInstructionPks.add(inst.getSnSpecInstructionsPk());
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(inst.getAttachmentGrp(), "SN",
+                        inst.getBusinessUnit(), "I", false));
             }
         }
         snSpecInstDAO.saveOrUpdateObjects(updatedInstructions);
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
     }
 
     private void getInstructionsToBeDeleted( WoOpStepResultTextDTO woOpStepResult, Set<String> newInstructionSnAndBu, GWorkOrders workOrderNew, List<SnSpecInstructions> instructionToDelete) {
