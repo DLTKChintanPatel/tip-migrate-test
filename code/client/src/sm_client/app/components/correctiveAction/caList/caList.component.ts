@@ -256,7 +256,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
 
         gridConfig.paging = {
-            "enabled": true,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';

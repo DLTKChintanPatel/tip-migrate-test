@@ -277,9 +277,7 @@ export class TipDxListHelper {
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
                 let tempLayoutArray = data;
                 for (let j = 0; j < tempLayoutArray.length; j++) {
-                    if(typeof tempLayoutArray[j].ldata === 'string'){
-                        tempLayoutArray[j].ldata = JSON.parse(tempLayoutArray[j].ldata);
-                    }
+                    tempLayoutArray[j].ldata = JSON.parse(tempLayoutArray[j].ldata);
                     let canEdit = true;
                     let secGroupCount = 0;
                     for (let securityGroup in tempLayoutArray[j].securityGroups) {
