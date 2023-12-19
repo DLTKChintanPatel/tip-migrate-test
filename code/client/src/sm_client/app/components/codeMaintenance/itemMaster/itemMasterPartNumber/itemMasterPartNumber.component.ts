@@ -746,6 +746,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.lifeLimitDays = 0;
         this.itemMasterRecord.temperatureControlledItem = "F";
         this.itemMasterRecord.treatInventoryAsSingleItem = "F";
+        this.itemMasterRecord.storageLifeDays = 0;
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();
@@ -1143,6 +1144,9 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("matHandlingLifeMinutes", "T", "O", "F");
         this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
         this.setElementState("shelfLifeCalcDateType", "F", "O", "F");
+        this.setElementState("storageLifeDays", "F", "O", "F");
+        this.setElementState("handlingLifeMinutes", "F", "O", "F");
+        this.setElementState("handlingLifeWarningMinutes", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
     }
@@ -2035,6 +2039,44 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "helpdoc_key": "COOLER_LIFE_WARNING_MINUTES"
             },
             {
+                "id": "handlingLifeMinutes",
+                "elementType": "number",
+                "displayLabelID": "HANDLING_LIFE_MINUTES",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "handlingLifeMinutes",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "numMinValue": 0,
+                "numMaxValue": 999999999,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "HANDLING_LIFE_MINUTES"
+            },
+            {
+                "id": "handlingLifeWarningMinutes",
+                "elementType": "number",
+                "displayLabelID": "HANDLING_LIFE_WARNING_MINUTES",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "HandlingLifeMinutes",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "numMinValue": 0,
+                "numMaxValue": 999999999,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "HANDLING_LIFE_WARNING_MINUTES"
+            },
+            {
                 "id": "matHandlingLifeMinutes",
                 "elementType": "number",
                 "displayLabelID": "STAGING_LIFE_MINUTES",
@@ -2109,6 +2151,25 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "REQUALIFICATION_LIMIT"
+            },
+            {
+                "id": "storageLifeDays",
+                "elementType": "number",
+                "displayLabelID": "STORAGE_LIFE_DAYS",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "storageLifeDays",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "numMinValue": 0,
+                "numMaxValue": 999999999,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STORAGE_LIFE_DAYS"
             },
             {
                 "id": "cureType",
