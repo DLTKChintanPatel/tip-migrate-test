@@ -11810,3 +11810,6 @@ STAGING_LIFE_MINUTES=Staging Life Minutes
 STAGING_LIFE_WARNING_MINUTES=Staging Life Warning Minutes
 MECHANICAL_LIFE_MINUTES=Mechanical Life Minutes
 MECHANICAL_LIFE_WARNING_MINUTES=Mechanical Life Warning Minutes
+STORAGE_LIFE_DAYS=Storage Life Days
+HANDLING_LIFE_MINUTES=Handling Life Minutes
+HANDLING_LIFE_WARNING_MINUTES=Handling Life Warning Minutes

@@ -147,6 +147,10 @@ public class ItemMasterDTO {
 
     private String shelfLifeCalcDateType;
 
+    private Long storageLifeDays;
+    private Long handlingLifeMinutes;
+    private Long handlingLifeWarningMinutes;
+
     // non-db fields
     private boolean itemMakeBoolean;
     private boolean itemBuyBoolean;
@@ -1132,5 +1136,29 @@ public class ItemMasterDTO {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeWarningMinutes() {
+        return handlingLifeWarningMinutes;
+    }
+
+    public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
+        this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
     }
 }

@@ -2358,7 +2358,13 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.WO_SN_SUFF_PATTERN, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE \n");
+        sql.append("G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.HANDLING_LIFE_WARNING_MINUTES \n");
         cnt++;
         return cnt;
     }

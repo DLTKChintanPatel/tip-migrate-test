@@ -317,6 +317,9 @@ public class ItemMasterService {
                         if (itemMasterExt.getShelfLifeCalcDateType() == null) {
                             itemMasterExt.setShelfLifeCalcDateType("I");
                         }
+                        if(itemMasterExt.getStorageLifeDays() == null) {
+                            itemMasterExt.setStorageLifeDays(0L);
+                        }
                         itemDAO.saveOrUpdate(itemMasterExt);
                         
                         this.performItemMasterSynchronization(itemMasterRecord);

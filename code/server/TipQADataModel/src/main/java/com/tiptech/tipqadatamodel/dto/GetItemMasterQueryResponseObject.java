@@ -145,6 +145,10 @@ public class GetItemMasterQueryResponseObject {
     private String woSnSuffPattern;
 
     private String shelfLifeCalcDateType;
+
+    private Long storageLifeDays;
+    private Long handlingLifeMinutes;
+    private Long handlingLifeWarningMinutes;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -187,6 +191,7 @@ public class GetItemMasterQueryResponseObject {
     public void setModelLoginId(String modelLoginId) {
         this.modelLoginId = modelLoginId;
     }
+
 
     public GetItemMasterQueryResponseObject() {
     }
@@ -311,6 +316,9 @@ public class GetItemMasterQueryResponseObject {
         this.autoGenSnWorkOrder = (String)queryResult[114];
         this.woSnSuffPattern = (String)queryResult[115];
         this.shelfLifeCalcDateType = (String)queryResult[116];
+        this.storageLifeDays = (queryResult[117] != null) ? ((BigDecimal)queryResult[117]).longValue() : 0L;
+        this.handlingLifeMinutes = (queryResult[118] != null) ? ((BigDecimal)queryResult[118]).longValue() : null;
+        this.handlingLifeWarningMinutes = (queryResult[119] != null) ? ((BigDecimal)queryResult[119]).longValue() : null;
 
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
@@ -1271,5 +1279,29 @@ public class GetItemMasterQueryResponseObject {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeWarningMinutes() {
+        return handlingLifeWarningMinutes;
+    }
+
+    public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
+        this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
     }
 }
