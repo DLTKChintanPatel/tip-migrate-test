@@ -18,4 +18,5 @@ export interface NcAssocWorkOrder {
     schCompleteDate?: string;
     businessUnit?: string;
     addedWoQty?: number;
+    woSerialCount?: number;
 }

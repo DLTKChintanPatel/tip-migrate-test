@@ -6725,7 +6725,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.isAssocWoDeleting = false;
             this.ncQtyToAddOrRemove = null;
             
-            if (this.ncRecord.ncSerials == "F") {
+            if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {
                 showModal('#assocWoQty'); 
             } else {
                 this.assocWoQtyAccept();
@@ -6734,7 +6734,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     assocWoQtyAccept(): void {
-        if (this.ncRecord.ncSerials == "F" && (this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null)) {
+        if ((this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) && (this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null)) {
             this.warningMessage = this.vari[0].NCQT_GREATER_THAN_ZERO;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
@@ -6743,7 +6743,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.deleteAssocWO();
             this.isAssocWoDeleting = false;
         } else {
-            if (this.ncRecord.ncSerials == "F") {     
+            if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {     
                 this.appendAssocWO(this.assocWo);
                 this.updateAssociatedWO(null, null);
             } else {
@@ -6804,12 +6804,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
         this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
 
-        if (this.ncRecord.ncSerials == "F") {
+        if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {
             showModal('#assocWoQty');
             document.getElementById('ncIdentification23').focus();
         } else {
             this.assocWoQtyAccept();
         }
+    }
+
+    isAssocWorkOrderNonSerialized(): boolean {
+        return (this.assocWo.woSerialCount == undefined || this.assocWo.woSerialCount == null || this.assocWo.woSerialCount == 0);
     }
 
     deleteAssocWO(): void {
