@@ -1961,7 +1961,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "id": "roomLifeMinutes",
                 "elementType": "number",
-                "displayLabelID": "ROOM_LIFE_MINUTES",
+                "displayLabelID": "MECHANICAL_LIFE_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -1975,12 +1975,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ROOM_LIFE_MINUTES"
+                "helpdoc_key": "MECHANICAL_LIFE_MINUTES"
             },
             {
                 "id": "roomLifeWarningMinutes",
                 "elementType": "number",
-                "displayLabelID": "ROOM_LIFE_WARNING_MINUTES",
+                "displayLabelID": "MECHANICAL_LIFE_WARNING_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -1994,7 +1994,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ROOM_LIFE_WARNING_MINUTES"
+                "helpdoc_key": "MECHANICAL_LIFE_WARNING_MINUTES"
             },
             {
                 "id": "coolerLifeMinutes",
@@ -2037,10 +2037,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "id": "matHandlingLifeMinutes",
                 "elementType": "number",
-                "displayLabelID": "MATERIAL_HANDLING_LIFE_MINUTES",
+                "displayLabelID": "STAGING_LIFE_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
-                "isReadOnly": false,
+                "isReadOnly": true,
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "matHandlingLifeMinutes",
                 "ngChangeEvent": this.dataChanged.bind(this),
@@ -2051,12 +2051,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MATERIAL_HANDLING_LIFE_MINUTES"
+                "helpdoc_key": "STAGING_LIFE_MINUTES"
             },
             {
                 "id": "matHandlingLifeWarnMinutes",
                 "elementType": "number",
-                "displayLabelID": "MATERIAL_HANDLING_LIFE_WARNING_MINUTES",
+                "displayLabelID": "STAGING_LIFE_WARNING_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -2070,7 +2070,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MATERIAL_HANDLING_LIFE_WARNING_MINUTES"
+                "helpdoc_key": "STAGING_LIFE_WARNING_MINUTES"
             },
             {
                 "id": "minimumWarmupMinutes",
