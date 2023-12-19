@@ -47,7 +47,7 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
     showHistory: boolean;
     mapSource: any;
     timeOfDayWarn: boolean;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     businessUnit: string;
     gridSettings: any;
     dataGrid: any;
@@ -78,7 +78,7 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.currentSelectedRecord = {
             "caTypeExt": {
                 "notiTempltWarnUser":      'Default CA Escalation Template',

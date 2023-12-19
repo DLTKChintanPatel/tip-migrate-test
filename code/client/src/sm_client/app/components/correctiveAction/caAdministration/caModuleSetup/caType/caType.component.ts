@@ -41,7 +41,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         super.onInit();
         this.activate();
         this.useHistory = null;
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBarComponents = [];
         this.hasSavedAttachmentBars = false;
         this.setScreenStatus();
     }
@@ -206,7 +206,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "useHistory":   this.useHistory
         };
         if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
-            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.caTypeService.updateSaveCaTypeRecord(params).subscribe(data => {
                     if (data?.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {
                         let warningMessage = this.getVariMessage(data.message);
@@ -227,6 +227,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
                         this.domain.currentSelectedRecordOriginalData = data.caTypeRecord;
                         this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                        this.updateDmWhereUsedList();
                         this.updateCaTypeGridData();
                         this.domain.clearFlags();
                         this.domain.dispatchEvent("CA_TYPE_RECORD_CHANGED");
@@ -269,7 +270,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 	}
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
@@ -601,7 +602,12 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         }
     }
 
-
-
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
 }
 

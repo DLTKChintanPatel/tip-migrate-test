@@ -44,6 +44,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
             this.setCommentsAttachSettings();
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_SAVED", () => {
+            this.updateDmWhereUsedList();
             this.populateComment();
         });
         this.subscribeToEventQueueService(this.domain, "RESET_COMMENT_ATTACHMENT", () => {
@@ -121,5 +122,11 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
             this.domain.currentSelectedRecord.commentsText = "";
             this.domain.currentSelectedRecordOriginal.commentsText = "";
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

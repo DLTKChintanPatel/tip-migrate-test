@@ -71,7 +71,7 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
             "viewingDoc":          false
         };
         this.setupAttachBars(this.fmeTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [this.commentsAttachmentComponent];
+        this.domain.allAttachmentBarComponents = [this.commentsAttachmentComponent];
     }  
     
     saveFmeTypeAttachment(attachmentGrp: number) {

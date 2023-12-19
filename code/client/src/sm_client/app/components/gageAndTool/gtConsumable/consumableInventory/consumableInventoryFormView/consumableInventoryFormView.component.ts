@@ -256,6 +256,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data?.consumableInventory, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data?.consumableInventory);
                     this.domain.clearFlags();
@@ -299,5 +300,11 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    updateDmWhereUsedList(): void {
+        this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
+        this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
     }
 }

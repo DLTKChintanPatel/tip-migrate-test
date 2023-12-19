@@ -7,6 +7,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
+import lodash from "lodash";
 
 
 export class IpCommonCriteriaController extends BaseComponentController {
@@ -29,7 +30,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
 
         this.ipCommonCriteriaDomain.requiredToolsList = [];
         this.ipCommonCriteriaDomain.requiredToolChanged = false;
-        this.ipCommonCriteriaDomain.allAttachmentBarSettings = [];
+        this.ipCommonCriteriaDomain.allAttachmentBarComponents = [];
 
         this.getIpSetup();
         this.validateUnAuthorizedAccess("IPfrmIpCommCrit121");
@@ -213,7 +214,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
     }
 
     cancelRecordChanges () {
-       TipAttachmentBarComponent.cancelAttachmentBars(this.ipCommonCriteriaDomain.allAttachmentBarSettings).then(() => {
+       TipAttachmentBarComponent.cancelAttachmentBars(this.ipCommonCriteriaDomain.allAttachmentBarComponents).then(() => {
             this.ipCommonCriteriaDomain.modifiedCritRecord = {};
             this.ipCommonCriteriaDomain.saveDataDisable = true;
             this.ipCommonCriteriaDomain.createNewDisable = false;
@@ -255,7 +256,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
     }
 
     saveRecord () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.ipCommonCriteriaDomain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.ipCommonCriteriaDomain.allAttachmentBarComponents).then(() => {
             this.ipCommonCriteriaDomain.dispatchEvent( 'UPDATE_DOMAIN_OBJ' );
             if ( this.ipCommonCriteriaDomain.modifiedCritRecord ) {
                 this.ipCommonCriteriaDomain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.ipCommonCriteriaDomain.modifiedCritRecord.instText );
@@ -441,6 +442,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
                     this.handleValidationErrors( data.message );
                 }
             } else {
+                this.updateDmWhereUsedList();
                 isSuccess = true;
                 if ( params.isUpdating ) {
                     let index = this.ipCommonCriteriaDomain.criteriaGridData.indexOf( this.ipCommonCriteriaDomain.selectedListRow );
@@ -648,5 +650,14 @@ export class IpCommonCriteriaController extends BaseComponentController {
         });
     }
 
-
+    updateDmWhereUsedList(): void {
+        if (lodash.size(this.ipCommonCriteriaDomain.allAttachmentBarComponents)) {
+            this.ipCommonCriteriaDomain.allAttachmentBarComponents.forEach(att => {
+                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            });
+            this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrp;
+            this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrpTemplate;
+            TipAttachmentBarComponent.updateDmWhereUsedList(this.ipCommonCriteriaDomain.allAttachmentBarComponents);
+        }
+    }
 }

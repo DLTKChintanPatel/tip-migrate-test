@@ -25,7 +25,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" style="height:24px;">
-                            <tip-attachment-bar #inspectorRemarksAttachments
+                            <tip-attachment-bar #inspectorsRemarksAttachment
                                 [vari]="vari"
                                 (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:1')"
                                 [(settings)]="inspectorsRemarksSettings"
@@ -293,10 +293,11 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-12" style="height:24px;">
-                                    <tip-attachment-bar #faiScopeAttachments
+                                    <tip-attachment-bar #faiScopeAttachment
                                         [vari]="vari"
                                         (focus)="helpModalListener(vari[0].SCOPE_FAI, 'SCOPE_FAI', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:11')"
-                                        [(settings)]="faiScopeSettings">
+                                        [(settings)]="faiScopeSettings"
+                                        (saveAttachmentGrp)="faiScopeAttachSaveEvent($event)">
                                     </tip-attachment-bar>
                                 </div>
                             </div>

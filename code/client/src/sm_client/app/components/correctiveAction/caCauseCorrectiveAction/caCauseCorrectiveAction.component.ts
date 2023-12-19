@@ -124,6 +124,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		super('caCauseCorrectiveAction', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.caData = this.domain.getCaData();
+        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
@@ -415,6 +416,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	/** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
 	bindDataToScreen(): void {
 		this.caData = this.domain.getCaData();
+        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		this.caLineItem = this.getCALine(this.caData.calineCaCo, 'A');
 		this.firstPassYieldOptions = [{
 			"displayKey": 'U',
@@ -592,10 +594,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.loadCustomElementsData(this.caLineItem.caLetter);
         this.formatDate();
         this.populateCodes();
-        this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
-        this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
-        this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+        this.getAllAttachments();
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         if (this.caLineItem.detailTaskPlanReq == 'T') {
@@ -1996,6 +1995,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						} else {
+                            this.updateDmWhereUsedList();
 							this.domain.setIsCaCreating(false);
 							this.domain.setIsCaUpdating(false);
 							this.caData.calineCaCo = data.calineCaCoList;
@@ -2010,6 +2010,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 								this.deleteAllTaskPlanData();
 								this.deleteTaskplanData = false;
 							}
+                            this.caDataCopy = lodash.cloneDeep(this.caData);
 							// this.formatDate();
 							// this.domain.setCAList(this.caListGridData);
 						}
@@ -2718,5 +2719,73 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
     shouldHideAddDataSegmentButton() {
         return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
+    }
+    
+	getAllAttachments() {
+        this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
+        this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
+        this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
+		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+	}
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        let causeAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "causeDescription");
+        if (causeAttachment) {
+            dmAttachmentBarComponents.push(causeAttachment);
+			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
+        }
+        let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
+        if (correctiveAttachment) {
+            dmAttachmentBarComponents.push(correctiveAttachment);
+			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
+        }
+        let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
+        if (preventiveAttachment) {
+            dmAttachmentBarComponents.push(preventiveAttachment);
+			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
+        }
+        let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
+        if (containmentAttachment) {
+            dmAttachmentBarComponents.push(containmentAttachment);
+			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
+        }
+        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
+        for (let savedLine of this.caData.calineCaCo) {
+            let prevLine = this.caDataCopy.calineCaCo?.find(row => row.calineCaCoPk == savedLine.calineCaCoPk);
+            if (causeAttachment && (!prevLine || savedLine.attachGrpCause != prevLine.attachGrpCause)) {
+                causeAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
+                    attachmentGrp: savedLine.attachGrpCause ?? 0,
+                    moduleType:    causeAttachment.settings.moduleType,
+                    businessUnit:  causeAttachment.settings.businessUnit,
+                });
+            }
+            if (correctiveAttachment && (!prevLine || savedLine.attachGrpCa != prevLine.attachGrpCa)) {
+                correctiveAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCa : 0,
+                    attachmentGrp: savedLine.attachGrpCa ?? 0,
+                    moduleType:    correctiveAttachment.settings.moduleType,
+                    businessUnit:  correctiveAttachment.settings.businessUnit,
+                });
+            }
+            if (preventiveAttachment && (!prevLine || savedLine.attachGrpPa != prevLine.attachGrpPa)) {
+                preventiveAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.attachGrpPa : 0,
+                    attachmentGrp: savedLine.attachGrpPa ?? 0,
+                    moduleType:    preventiveAttachment.settings.moduleType,
+                    businessUnit:  preventiveAttachment.settings.businessUnit,
+                });
+            }
+            if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
+                containmentAttachment.settings.dmWhereUsedDTOList.push({
+                    prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
+                    attachmentGrp: savedLine.containAttachmentGrp ?? 0,
+                    moduleType:    containmentAttachment.settings.moduleType,
+                    businessUnit:  containmentAttachment.settings.businessUnit,
+                });
+            }
+        };
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

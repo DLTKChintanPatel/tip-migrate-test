@@ -229,6 +229,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                 this.domain.currentSelectedRecordOriginalData = data.chType;
                 this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                 this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                this.updateDmWhereUsedList();
                 this.domain.updateChTypeGridData();
                 this.domain.clearFlags();
                 this.domain.setCustomerTypeDetails();
@@ -466,6 +467,14 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.domain.dispatchEvent('CH_SHOW_HISTORY_CHANGED');
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
     checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {

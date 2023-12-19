@@ -2782,10 +2782,20 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_VALIDATION_REPORT_GRID_CONTAINER = "massValidationReportGridContainer",
 
   // MD > Location to Factory Code
-  LOCATION_CODE_LIST_GRID_CONTAINER = "locationCodeListGridContainer",
-  LOCATION_CODE_LIST_GRID_GENERIC_NAME = "ocationCodeListGridGenericName",
+  LOCATION_TO_FACTORY_LIST_GRID_CONTAINER = "locationToFactoryListGridContainer",
+  LOCATION_TO_FACTORY_LIST_GRID_GENERIC_NAME = "locationToFactoryListGridGenericName",
   LOCATION_TO_FACTORY_RELATION_GRID_CONTAINER = "locationToFactoryRelationGridContainer",
   LOCATION_TO_FACTORY_RELATION_GRID_GENERIC_NAME = "locationToFactoryRelationGridGenericName",
+
+  // MD > Location to Work Center
+  LOCATION_TO_WORK_CENTER_LIST_GRID_CONTAINER = "locationToWorkCenterListGridContainer",
+  LOCATION_TO_WORK_CENTER_LIST_GRID_GENERIC_NAME = "locationToWorkCenterListGridGenericName",
+  LOCATION_TO_WORK_CENTER_RELATION_GRID_CONTAINER = "locationToWorkCenterRelationGridContainer",
+  LOCATION_TO_WORK_CENTER_RELATION_GRID_GENERIC_NAME = "locationToWorkCenterRelationGridGenericName",
+
+  // DM Where USed
+  DM_WHERE_USED_GRID_CONTAINER = "dmWhereUsedGridContainer",
+  DM_WHERE_USED_GRID_GENERIC_NAME = "dmWhereUsedGridGenericName",
     
   //Supplier Find Form
   SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",

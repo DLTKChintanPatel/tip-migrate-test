@@ -72,7 +72,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     }
 
     cancelEdit() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.resetFlags();
             this.domain.localizationService.cancelChanges();
             this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
@@ -145,7 +145,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     }
 
     saveDataToDb() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
                 let params: UpdateSnSetupRequestDTO = {
                     "snSetupRecord":   this.domain.selectedListRow,
@@ -164,6 +164,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         });
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.updateDmWhereUsedList();
                         if (data.snSetupRecord) {
                             this.resetFlags();
                             this.domain.selectedListRow.isActive = "F";
@@ -227,5 +228,13 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     
     openDownloadModuleTypeSettingsModal(): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SN", this.domain.selectedListRow.businessUnit);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

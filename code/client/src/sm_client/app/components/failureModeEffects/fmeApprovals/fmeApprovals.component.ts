@@ -316,6 +316,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                     this.unlockFme(this.fmeRecord.fmesn);
                     this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModal');
+                    this.updateDmWhereUsedList();
                 });
             }
         });
@@ -613,5 +614,11 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
+        this.updateCommentAttachment.settings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
     }
 }

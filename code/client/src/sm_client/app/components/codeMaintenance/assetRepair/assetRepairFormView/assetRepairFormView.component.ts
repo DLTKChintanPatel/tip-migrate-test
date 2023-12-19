@@ -328,6 +328,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                 } else if (!this.objectIsNullOrEmpty(data.failsList)) {
                     this.validateAssetRepairServerSide(data.failsList);
                 } else {
+                    this.updateDmWhereUsedList();
                     if (this.domain.newRecord == true) {
                         this.domain.originalGridData.push(data.gtrepair);
                         this.domain.currentGridResults.push(data.gtrepair);
@@ -553,6 +554,12 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     commentsAttachmentSaveEvent( event ) {
         this.record.attachmentGrp = event;
         this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }
 

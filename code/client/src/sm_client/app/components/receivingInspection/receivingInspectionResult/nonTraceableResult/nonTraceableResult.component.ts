@@ -42,6 +42,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
+import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -95,6 +96,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
         this.operationFindForm.componentSetter(element);
+    }
+    @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
+        this.memoTextFindForm.componentSetter(e);
     }
     sortableOptionsRIDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;

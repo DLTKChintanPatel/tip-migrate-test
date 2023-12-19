@@ -290,6 +290,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         this.handleValidationErrors( data.message );
                     }
                 } else {
+                    this.updateDmWhereUsedList();
                     this.domain.currentSelectedRecord = data.critRecord;
                     this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
@@ -497,5 +498,15 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         this.domain.record.stepOrderSub = prevRecord.stepOrderSub;
         this.domain.record.partRevision = prevRecord.partRevision;
         this.domain.record.customerNumber = prevRecord.customerNumber;
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

@@ -85,6 +85,10 @@ export class NonconformanceService {
         return this.angularDataService.getNcRecord(request, hideLoadPanel).pipe(map(result => result.body));
     }
 
+    getNcRecordList(request: NonconformanceGetRequestDTO) {
+        return this.angularDataService.getNcRecordList(request).pipe(map(result => result.body));
+    }
+
     getNcKeyData(params: NcKeyDataGetRequestDTO) {
         return this.angularDataService.getNcKeyData(params).pipe(map(result => result.body));
     }

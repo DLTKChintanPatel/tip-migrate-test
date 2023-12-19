@@ -435,6 +435,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.domain.setCaData(data1);
+                                this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
                                 this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
                                 let state =  this.uiRouter.globals.current.name;
                                 if (state != null) {

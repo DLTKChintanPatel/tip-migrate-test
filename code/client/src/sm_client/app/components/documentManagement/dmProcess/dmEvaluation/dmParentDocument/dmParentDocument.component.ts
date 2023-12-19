@@ -805,6 +805,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                             if (data.message && data.message != "AUTO_PROCESS") {
                                 this.handleValidationErrors(data.message);
                             } else if (data.dmDocument) {
+                                this.updateDmWhereUsedList();
                                 if (!this.domain.dmData.dmRecord.dmsn) {
                                     this.domain.dmResults.push(data.dmDocument);
                                     this.domain.getCurrentGridResults().push(data.dmDocument);
@@ -3283,5 +3284,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     allowObsVdDocPrint(): boolean {
         return !(this.domain.dmData.dmRecord.dmStatus === "OBS" || this.domain.dmData.dmRecord.dmStatus === "VD")
             || this.domain.getPwadmin().alwObsoleteDocPrint == "T";
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+        this.commentAttachmentSetting.attachmentGrp = this.domain.dmData.dmRecord.attachGrpEval;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

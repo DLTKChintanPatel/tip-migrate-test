@@ -235,6 +235,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].END_USE_PART_MODEL);
                 this.showWarningMessage(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.endUsePartModel) {
+                this.updateDmWhereUsedList();
                 let clonedRecord = lodash.cloneDeep(data.endUsePartModel);
                 if (!params.isNew) {
                     let endUsePartModel = lodash.cloneDeep(data.endUsePartModel);
@@ -292,5 +293,11 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             "revisedBy":    '',
             "dateRevised":  ''
         };
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }

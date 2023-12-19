@@ -8,6 +8,8 @@ import { CaTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/datas
 import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
 import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanCaCodeTemplateSaveRequestDTO.model';
 import { SaveCaTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveCaTaskPlanTemplateUpperDTO.model';
+import { Observable } from 'rxjs';
+import { CaTaskPlanTemplateNameResponseDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -31,7 +33,7 @@ export class CaTaskPlanTemplateFormViewService {
         );
     }
 
-    saveCaTaskPlanCaCodeTemplate(params: CaTaskPlanCaCodeTemplateSaveRequestDTO) {
+    saveCaTaskPlanCaCodeTemplate(params: CaTaskPlanCaCodeTemplateSaveRequestDTO): Observable<CaTaskPlanTemplateNameResponseDTO> {
         return this.angularDataService.saveCaTaskPlanCaCodeTemplate(params).pipe(
             map(response => response.body)
         );

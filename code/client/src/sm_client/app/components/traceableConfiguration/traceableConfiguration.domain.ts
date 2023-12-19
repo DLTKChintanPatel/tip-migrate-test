@@ -106,6 +106,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     currentLowerIndex: number;
     lowerGridResults: LowerLevelResponseDTOExtended[];
     tcLowerLevelList: LowerLevelResponseDTOExtended[];
+    tcLowerLevelListCopy: LowerLevelResponseDTOExtended[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     massEntryLowerLevelList: any[];
