@@ -1648,13 +1648,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         e.editorOptions.disabled = false;
                     }
                     if ( e.dataField == 'ismaster' ) {
-                        e.editorOptions.onValueChanged = function ( args ) {
-                            e.setValue(args.value);
-                            this.caLinkedDocumentModified = true;
-							this.caLinkedDocToBeSaved = true;
-                            this.caLinkedDocumentModifiedRow = e.row.data;
-                            self.dataModified();
-                        };
+                        e.editorOptions.disable = true;
                     }
                 }
             }
@@ -4588,7 +4582,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "modLinkFrom":  null,
                 "modLinkSn":    0,
                 "modLinkNum":   null,
-                "ismaster":     this.caLinkedDocumentGridData.length == 0 ? 'T' : 'F',
+                "ismaster":     'F',
                 "businessUnit": this.userData.businessUnit
             };
             this.caLinkedDocumentGridData.push(caLinkedDocument);

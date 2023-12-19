@@ -215,6 +215,7 @@ export class CaIdentificationService {
                 "dataField": 'ismaster',
                 "dataType":  'boolean',
                 "caption":   lang["IS_MASTER"],
+                "allowEditing": false,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.ismaster == "T" || data.ismaster == true) ? true : false;
                     return cellvalue;
