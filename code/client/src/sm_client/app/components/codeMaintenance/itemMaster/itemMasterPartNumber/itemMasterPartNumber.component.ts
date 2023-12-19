@@ -1140,7 +1140,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
-        this.setElementState("matHandlingLifeMinutes", "F", "O", "F");
+        this.setElementState("matHandlingLifeMinutes", "T", "O", "F");
         this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
         this.setElementState("shelfLifeCalcDateType", "F", "O", "F");
 
