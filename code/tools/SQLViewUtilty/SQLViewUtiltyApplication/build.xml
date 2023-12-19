@@ -16,12 +16,12 @@
             includes="**/*.sql"/>
 
     <echo>Zip Extensibility package </echo>
-    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V15.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V15" update="true"/>
-    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V15.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V15" update="true"/>
-    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V15.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V15" update="true"/>
-    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V15"/>
-    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V15"/>
-    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V15"/>
-    <zip destfile="target/TIPQAcpupdatesV15.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV15/" update="true"/>
+    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V16.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V16" update="true"/>
+    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V16.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V16" update="true"/>
+    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V16.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V16" update="true"/>
+    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V16"/>
+    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V16"/>
+    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V16"/>
+    <zip destfile="target/TIPQAcpupdatesV16.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV16/" update="true"/>
 
 </project>

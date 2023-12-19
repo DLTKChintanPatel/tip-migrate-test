@@ -69,6 +69,7 @@ import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
@@ -227,6 +228,9 @@ public class TestInspectService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     final static Logger logger = LogManager.getLogger(TestInspectService.class);
 
@@ -990,6 +994,9 @@ public class TestInspectService {
         if(request.isIsDeleting() && "SN_ASSIGNMENTS".equals(request.getFromScreen())) {
             gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecordByPk(requestData.getGSerialAssignPk());
             gSerialAssignDAO.deleteGSerialAssign(gSerialAssignRec);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(gSerialAssignRec.getCustSnAttachmentGrp(), "G",
+                    gSerialAssignRec.getBusinessUnit(), null, true);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         } else if(request.isIsCreating() && "SN_ASSIGNMENTS".equals(request.getFromScreen())) {
             gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecord(requestData.getSerialnum(), requestData.getPartNumber(), requestData.getBusinessUnit());
             if(!isNull(gSerialAssignRec)) {

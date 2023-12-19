@@ -2068,8 +2068,8 @@ public class ImportExportBuSettingsService {
 
 
             fileName = getReadableSetupFileName("Security Group ", menuItemAccessList.get(0).getSecurityGroup(),
-                    menuItemAccessMigrationDTO.getSecurityGroupDescription() + ", ",
-                    "Module " + menuItemAccessList.get(0).getModuleType() + ", ",
+                    menuItemAccessMigrationDTO.getSecurityGroupDescription() + ",",
+                    "Module " + menuItemAccessList.get(0).getModuleType() + ",",
                     "BU " + menuItemAccessList.get(0).getBusinessUnit());
             fileLocation = getFileLocationForReadableSetups(tracker, fileName);
             writeReadableSetupsToFile(workbook, fileLocation);
