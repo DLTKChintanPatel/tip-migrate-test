@@ -4855,11 +4855,11 @@ export class AngularDataService {
         if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
-                return Promise.resolve(lodash.clone(this.gridLayoutConfigCache[key]));
+                return Promise.resolve(lodash.cloneDeep(this.gridLayoutConfigCache[key]));
             } else {
                 return firstValueFrom(this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(map(response => response.body))).then(result => {
                     this.gridLayoutConfigCache[key] = result.gridConfigs;
-                    return lodash.clone(result.gridConfigs);
+                    return lodash.cloneDeep(result.gridConfigs);
                 });
             }
         } else {
