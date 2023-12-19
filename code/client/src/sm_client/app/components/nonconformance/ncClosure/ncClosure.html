@@ -26,7 +26,7 @@
                         <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeClsPopup)"
                             [ngClass]="{'required-button': ncType?.frcCmpltClsPop == 'T'}"
                             [hidden]="ncType.typeClsPopup == 0"
-                            [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].POP_UP_DETAILS}}</button>
+                            [disabled]="isFromNcUIConfig || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || ncRecord?.ncStatus == 'CLS'">{{vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>

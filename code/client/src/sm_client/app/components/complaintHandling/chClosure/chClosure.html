@@ -31,7 +31,7 @@
                         <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeClsPopup)"
                         [ngClass]="{'required-button': chTypeObject?.frcCmpltClsPop == 'T'}"
                         [hidden]="chTypeObject?.typeClsPopup === 0"
-                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
+                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || chRecord?.chStatus == 'CLS' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
