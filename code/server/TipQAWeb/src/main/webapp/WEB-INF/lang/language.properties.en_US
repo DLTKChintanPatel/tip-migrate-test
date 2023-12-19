@@ -11806,3 +11806,7 @@ ROOT_CAUSE = Root Cause
 THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES=The associated Popup is not complete with all required data entries
 NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED = One or more Nonconformance records are associate to this step so it cannot be deleted
 NC_RECORDS_ASSOCIATED_SO_ROUTE_CODE_CANNOT_BE_CHANGED = One or more Nonconformance records are associate to this Work Order so Route Template Used cannot be changed
+STAGING_LIFE_MINUTES=Staging Life Minutes
+STAGING_LIFE_WARNING_MINUTES=Staging Life Warning Minutes
+MECHANICAL_LIFE_MINUTES=Mechanical Life Minutes
+MECHANICAL_LIFE_WARNING_MINUTES=Mechanical Life Warning Minutes
