@@ -2065,7 +2065,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
-                "bindValue": "HandlingLifeMinutes",
+                "bindValue": "handlingLifeWarningMinutes",
                 "ngChangeEvent": this.dataChanged.bind(this),
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
