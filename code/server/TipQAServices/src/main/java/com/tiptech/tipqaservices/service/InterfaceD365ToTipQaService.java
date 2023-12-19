@@ -1248,6 +1248,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'companyID' is empty");
+                return false;
+            }
+
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR", interfaceTimeZoneId);
@@ -1255,7 +1261,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            String vendorUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.VENDOR, "", lastRan, agentInfo);
+            String vendorUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.VENDOR, agentOptions.companyID, lastRan, agentInfo);
             try {
                 ArrayNode hostVendors = getHostRecords(restService, vendorUrl, logDTO);
                 List<Pair<JsonNode, StgVendor>> hostVendorList = new ArrayList<>();
