@@ -224,19 +224,14 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgBomLower.setLlEffectStartDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidFromDate")));
             stgBomLower.setLlEffectEndDate(getDateObjectFromHostRecord(bomLowerObject.get("ValidToDate")));
             stgBomLower.setStepOrder(bomLowerObject.get("RouteOperationNumber").asLong());
-        } else if(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2.equals(agentName)){
-            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TrackingDimensionGroupName").asText());
-            stgBomLower.setTraceByLotCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
-            stgBomLower.setTraceByDateCode(bomLowerObject.get("TrackingDimensionGroupName").asText());
-            stgBomLower.setItemType(bomLowerObject.get("ProductType").asText());
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS.equals(agentName)) {
-            // TODO: these properties are already being fetched by ReleasedProductsV2 api, and same value
-            stgBomLower.setTraceBySerialNumber(bomLowerObject.get("GroupName").asText());
-            stgBomLower.setTraceByLotCode(bomLowerObject.get("GroupName").asText());
+            stgBomLower.setTraceBySerialNumber("Yes".equals(bomLowerObject.get("IsSerialNumberActive").asText())? "T" : "F");
+            stgBomLower.setTraceByLotCode("Yes".equals(bomLowerObject.get("IsBatchNumberActive").asText())? "T" : "F");
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
-            stgBomLower.setTraceByDateCode(bomLowerObject.get("InclExpectedDate").asText());
+            stgBomLower.setTraceByDateCode("Yes".equals(bomLowerObject.get("InclExpectedDate").asText())? "T" : "F");
         } else if(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS.equals(agentName)){
-            stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SourceBOMId").asText());
+            // stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SourceBOMId").asText()); // TODO: TraceByWorkOrder is T/F, SourceBOMId is string similar to BomId
+            stgBomLower.setTraceByWorkOrder("F");
         }
 
         return stgBomLower;

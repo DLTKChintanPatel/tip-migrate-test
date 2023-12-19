@@ -1321,22 +1321,27 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         int totalBomUpperRecCount = 0;
         int totalBomLowerRecCount = 0;
         try {
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'companyID' is empty");
+                return false;
+            }
+
             agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
-            Date currentDate = null;
+            Date lastHostRecordDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
 
             try {
                 // handle BOM upper records
-                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(lastRan, interfaceAgentLogDTO, agentInfo);
+                Map<String, StgBomUpper> hostBomUpperList = getHostBomUpperList(interfaceAgentLogDTO, agentInfo, lastRan, agentOptions.companyID);
                 List<StgBomUpper> sortedHostBomUpperList = hostBomUpperList.entrySet().stream()
                                 .sorted((entry1, entry2) -> utilService.nullComparison(
                                         entry1.getValue().getHostLastModifiedDate(),
                                         entry2.getValue().getHostLastModifiedDate()
-                                ))
-                                .map(item->item.getValue()).collect(Collectors.toList());
+                                )).map(Map.Entry::getValue).toList();
 
                 for(StgBomUpper stgBomUpper: sortedHostBomUpperList) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -1345,34 +1350,33 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                     stgBomUpper.setHostLastImportDate(hostLastImportDate);
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber());
-                    response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, interfaceAgentLogDTO.getLogs()); // TODO: check
+                    response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
                     totalBomUpperRecCount++;
 
                     Date hostRecordDate = stgBomUpper.getHostLastModifiedDate();
                     if (hostRecordDate != null) {
-                        currentDate = hostRecordDate;
+                        lastHostRecordDate = hostRecordDate;
                     }
                 }
 
                 // handle BOM lower records
-                Map<String, StgBomLower> hostBomLowerList = getHostBomLowerList(hostBomUpperList, lastRan, interfaceAgentLogDTO, agentInfo);
+                Map<String, StgBomLower> hostBomLowerList = getHostBomLowerList(hostBomUpperList, lastRan, agentOptions.companyID, interfaceAgentLogDTO, agentInfo);
                 List<StgBomLower> sortedHostBomLowerList = hostBomLowerList.entrySet().stream()
                         .sorted((entry1, entry2) -> utilService.nullComparison(
                                 entry1.getValue().getLlHostLastModifiedDate(),
                                 entry2.getValue().getLlHostLastModifiedDate()
-                        ))
-                        .map(item->item.getValue()).collect(Collectors.toList());
+                        )).map(Map.Entry::getValue).toList();
                 for(StgBomLower stgBomLower: sortedHostBomLowerList){
                     if(AgentUtil.shouldForceStopAgent(agentInfo)){
                         break;
                     }
-                    stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                    stgBomLower.setHostLastImportDate(hostLastImportDate);
                     response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
                     totalBomLowerRecCount++;
                 }
 
             } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                interfaceDAO.setAgentHostTableDate(hostDateObj, lastHostRecordDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processAgentBom", interfaceAgentLogDTO);
@@ -1385,13 +1389,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-    private Map<String, StgBomUpper> getHostBomUpperList(Date lastRan, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
+    private Map<String, StgBomUpper> getHostBomUpperList(InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo, Date lastRan, String companyId) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
-        String bomUpperV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMUPPERSVERSIONV3, "", lastRan, agentInfo);
+        String bomUpperV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMUPPERSVERSIONV3, companyId, lastRan, agentInfo);
         ArrayNode hostBomUppers = getHostRecords(restService, bomUpperV3Url, interfaceAgentLogDTO);
         Map<String, StgBomUpper> hostBomUpperList = new HashMap<>();
 
-        for (JsonNode bomUpperObject : hostBomUppers) {
+        for (JsonNode bomUpperObject: hostBomUppers) {
             String bomId = bomUpperObject.get("BOMId").asText();
             if (!hostBomUpperList.containsKey(bomId)) {
                 StgBomUpper stgBomUpper = new StgBomUpper();
@@ -1404,22 +1408,23 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return hostBomUpperList;
     }
 
-    private Map<String, StgBomLower> getHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
+    private Map<String, StgBomLower> getHostBomLowerList(Map<String, StgBomUpper> hostBomUpperList, Date lastRan, String companyId, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
         Map<String, StgBomLower> hostBomLowerList = new HashMap<>();
 
-        String bomLowerV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3, "", lastRan, agentInfo);
+        // fetch and process BOM Lower records from BOMLOWERLINESV3 API
+        String bomLowerV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3, companyId, lastRan, agentInfo);
         ArrayNode bomLowerV3Records = getHostRecords(restService, bomLowerV3Url, interfaceAgentLogDTO);
         Map<String, String> itemNumberBomIdRelation = new HashMap<>(); // <ItemNumber, BomId>
-        for (JsonNode bomLowerObject : bomLowerV3Records) {
-            String bomLowerId = bomLowerObject.get("BOMId").asText();
-            if (!hostBomUpperList.containsKey(bomLowerId)) {
-                // if BOM upper do not have this ID, there is no point saving this BOM lower
+        for (JsonNode bomLowerObject: bomLowerV3Records) {
+            String bomId = bomLowerObject.get("BOMId").asText();
+            if (!hostBomUpperList.containsKey(bomId)) {
+                // if BOM upper do not have any record with this ID, there is no point saving this BOM lower
                 continue;
             }
             StgBomLower stgBomLower = new StgBomLower();
             stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, stgBomLower, EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3);
-            stgBomLower.setBomUpperId(hostBomUpperList.get(bomLowerId).getBomUpperId()); // TODO: check
+            stgBomLower.setBomUpperId(hostBomUpperList.get(bomId).getBomUpperId());
             // set default values
             stgBomLower.generateDefaultValues(agentInfo);
             stgBomLower.setTraceByReceiverNumber("F");
@@ -1431,15 +1436,16 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgBomLower.setItemType("F");
             stgBomLower.setSoftwareType("N");
             stgBomLower.setAttachmentGrp(0);
-            hostBomLowerList.put(bomLowerId, stgBomLower);
+            hostBomLowerList.put(bomId, stgBomLower);
             if(StringUtils.isNotEmpty(bomLowerObject.get("ItemNumber").asText())){
-                itemNumberBomIdRelation.put(bomLowerObject.get("ItemNumber").asText(), bomLowerId);
+                itemNumberBomIdRelation.put(bomLowerObject.get("ItemNumber").asText(), bomId);
             }
         }
 
-        String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS, "", lastRan, agentInfo);
+        // fetch and process BOM Lower records from PRODUCTIONORDERS API
+        String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS, companyId, lastRan, agentInfo);
         ArrayNode productionOrdersRecords = getHostRecords(restService, productionOrdersUrl, interfaceAgentLogDTO);
-        for (JsonNode bomLowerObject : productionOrdersRecords) {
+        for (JsonNode bomLowerObject: productionOrdersRecords) {
             String bomLowerId = bomLowerObject.get("SourceBOMId").asText();
             if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
                 StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS);
@@ -1447,19 +1453,19 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String releasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2, "", lastRan, agentInfo);
+        // fetch and process BOM Lower records from RELEASEDPRODUCTSV2 API
+        String releasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2, companyId, lastRan, agentInfo);
         ArrayNode releasedProductsRecords = getHostRecords(restService, releasedProductsV2Url, interfaceAgentLogDTO);
         Map<String, String> trackingDimensionGroupNameBomIdRelation = new HashMap<>(); // <TrackingDimensionGroupName, BomId>
         Map<String, String> batchNumberGroupCodeBomIdRelation = new HashMap<>(); // <BatchNumberGroupCode, BomId>
-        for (JsonNode bomLowerObject : releasedProductsRecords) {
+        for (JsonNode bomLowerObject: releasedProductsRecords) {
             String itemNumber = bomLowerObject.get("ItemNumber").asText();
             if(StringUtils.isEmpty(itemNumber)){
                 continue;
             }
             String bomLowerId = itemNumberBomIdRelation.get(itemNumber);
             if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
-                StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2);
-                hostBomLowerList.put(bomLowerId, stgBomLower);
+                // we are not using any fields from this API to populate BOM Lower
                 if(StringUtils.isNotEmpty(bomLowerObject.get("TrackingDimensionGroupName").asText())){
                     trackingDimensionGroupNameBomIdRelation.put(bomLowerObject.get("TrackingDimensionGroupName").asText(), bomLowerId);
                 }
@@ -1469,9 +1475,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String trackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS, "", lastRan, agentInfo);
+        // fetch and process BOM Lower records from TRACKINGDIMENSIONGROUPS API
+        String trackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS, companyId, lastRan, agentInfo);
         ArrayNode trackingDimensionGroupsRecords = getHostRecords(restService, trackingDimensionGroupsUrl, interfaceAgentLogDTO);
-        for (JsonNode bomLowerObject : trackingDimensionGroupsRecords) {
+        for (JsonNode bomLowerObject: trackingDimensionGroupsRecords) {
             String groupName = bomLowerObject.get("GroupName").asText();
             if(StringUtils.isEmpty(groupName)){
                 continue;
@@ -1483,9 +1490,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String trackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY, "", lastRan, agentInfo);
+        // fetch and process BOM Lower records from TRACKINGNUMBERGROUPENTITY API
+        String trackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY, companyId, lastRan, agentInfo);
         ArrayNode trackingNumberGroupEntityRecords = getHostRecords(restService, trackingNumberGroupEntityUrl, interfaceAgentLogDTO);
-        for (JsonNode bomLowerObject : trackingNumberGroupEntityRecords) {
+        for (JsonNode bomLowerObject: trackingNumberGroupEntityRecords) {
             String numGroupId = bomLowerObject.get("NumGroupId").asText();
             if(StringUtils.isEmpty(numGroupId)){
                 continue;
