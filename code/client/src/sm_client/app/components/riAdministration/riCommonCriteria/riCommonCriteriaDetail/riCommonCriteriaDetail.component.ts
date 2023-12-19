@@ -158,7 +158,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     @ViewChild("memoTextContainer") memoTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("instructionsMemoContainer") instructionsMemoHtmlEditorComponent: DxHtmlEditorComponent;
 
-    @ViewChild("instructionAttachment") insturctionAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
@@ -295,8 +295,10 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.domain.allAttachmentBarComponents = [
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
-            this.insturctionAttachmentBar,
+            this.instructionAttachmentBar,
         ];
+        this.domain.instructionAttachmentBar = this.instructionAttachmentBar;
+        this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }
 
     precisionDataChanged(): void {
@@ -1635,8 +1637,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             return val;
         }
     }
-
-
 	
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );

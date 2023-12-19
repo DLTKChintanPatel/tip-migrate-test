@@ -486,6 +486,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             this.instructionsAttachmentComponent,
             this.auditTextAttachmentComponent
         ];
+        this.domain.instructionsAttachmentComponent = this.instructionsAttachmentComponent;
+        this.domain.dmTemplateAttachmentComponent = this.dmTemplateAttachmentComponent;
     }
 
     loadDataOnScreen (): void {

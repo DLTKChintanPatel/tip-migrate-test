@@ -62,7 +62,9 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
 	accessType: string;
 	headerDisable: boolean;
 	includeChildBu: boolean;
-    businessUnit: string
+    businessUnit: string;
+    instructionAttachmentBar: TipAttachmentBarComponent;
+    dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
 
     constructor () {

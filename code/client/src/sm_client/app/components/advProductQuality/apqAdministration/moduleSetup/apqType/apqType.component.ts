@@ -43,7 +43,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         super.onInit();
         this.activate();
         this.useHistory = null;
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBarComponents = [];
         this.hasSavedAttachmentBars = false;
         this.setScreenReadOnly();
     }
@@ -185,7 +185,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     saveChanges() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentSelectedRecord.nextRunDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.nextRunDate, false);
             this.domain.currentSelectedRecord = this.populateNotNullableData(this.domain.currentSelectedRecord);
             let params = {
@@ -216,6 +216,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
                         this.domain.currentSelectedRecordOriginalData = data.apqType;
                         this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                        this.updateDmWhereUsedList();
                         this.updateApqTypeGridData();
                         this.domain.clearFlags();
                         this.setScreenReadOnly();
@@ -264,7 +265,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
@@ -442,5 +443,12 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         return record;
     }
 
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
 }
 

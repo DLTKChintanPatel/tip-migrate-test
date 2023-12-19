@@ -70,8 +70,9 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
                 ...this.domain.currentSelectedRecord,
                 rstatus: 'A'
             },
-            businessUnit: this.userData.businessUnit,
-            isNew:        false
+            businessUnit:   this.userData.businessUnit,
+            isNew:          false,
+            isReactivating: isReactivating,
         };
 
         if(!isReactivating) {

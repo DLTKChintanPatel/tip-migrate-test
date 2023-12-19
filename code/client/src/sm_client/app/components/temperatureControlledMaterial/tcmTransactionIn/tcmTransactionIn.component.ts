@@ -577,6 +577,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                                                 this.showWarningMessage(data.message, null);
                                             }
                                         } else {
+                                            this.updateDmWhereUsedList();
                                             if (this.tcmSetup.autoGenLabel == 'T') {
                                                 if (data.transactionPkList || data.transactionOutSnList) {
                                                     this.printSheet(data.transactionPkList, data.transactionOutSnList, this.currentRecord.transactionType);
@@ -1355,5 +1356,14 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    saveResultAttachments(attachmentGrp: number): void {
+        this.resultsAttachSettings.attachmentGrp = attachmentGrp;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.resultsAttachmentBarComponent.settings.prevAttachGrp = 0;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachmentBarComponent]);
     }
 }

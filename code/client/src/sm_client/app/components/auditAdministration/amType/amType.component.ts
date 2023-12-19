@@ -102,7 +102,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         if (!this.validateAmTypeRecordUpdate()) {
             return;
         }
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             const params: AmTypeUpdateSaveRequestDTO = {
                 "amType":         this.domain.currentSelectedRecord,
                 "isDeleting":     false,
@@ -144,6 +144,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                             this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                         }
                         this.domain.currentSelectedRecord = data.amType;
+                        this.updateDmWhereUsedList();
                         this.setScreenAccess();
                         this.domain.dispatchEvent("SAVE_CONFIGURATION");
                         this.domain.clearFlags();
@@ -214,7 +215,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings)
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents)
         .then(() => {
             this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
@@ -356,5 +357,13 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     disableNextRecord() {
         return this.domain.currentRecordIndex == this.domain.amTypeGridResults.length - 1 || this.domain.amTypeGridResults.length == 0;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

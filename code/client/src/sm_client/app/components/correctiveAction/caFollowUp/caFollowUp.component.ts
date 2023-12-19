@@ -78,6 +78,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	standardTextModalValue: string;
 	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
+	prevFollowUpAttachGrp: number;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -106,6 +107,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
+        this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
 		this.caTypeDomain = caTypeDomain;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -205,6 +207,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.initAttachmentBars();
         this.lookUp = {};
         this.caRecord = {};
+        this.prevFollowUpAttachGrp = 0;
         this.caData = this.domain.getCaData();
         this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
         this.caPwadmin = this.domain.getCaPwadmin();
@@ -213,6 +216,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	/** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
 	bindDataToScreen(): void {
 		this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
+        this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
 		this.loadUILayoutCaFollowUp();
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
@@ -1146,9 +1150,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                                     }
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
+									this.updateDmWhereUsedList();
                                     this.domain.setIsCaCreating( false );
                                     this.domain.setIsCaUpdating( false );
                                     this.caRecord = this.caData.caResults = lodash.clone( data.caRecord );
+                                    this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
                                     this.domain.setCaRecord( this.caRecord );
                                     if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                         this.unlockCa(this.domain.getCaRecord().casn);
@@ -1336,6 +1342,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     saveFollowupAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.caRecord.attachGrpFlw = attachmentGrp;
+        this.followupAttachSettings.attachmentGrp = attachmentGrp;
         this.caRecord.isFollowupAttachmentRevised = 'T';
         this.dataModified();
     }
@@ -1782,4 +1789,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
     }
 
+    updateDmWhereUsedList(): void {
+        let followupAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "followupText");
+        if (followupAttachment) {
+            followupAttachment.settings.prevAttachGrp = this.prevFollowUpAttachGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
+        }
+    }
 }

@@ -75,7 +75,7 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
             "viewingDoc":          false
         };
         this.setupAttachBars(this.apqTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachment ];
+        this.domain.allAttachmentBarComponents = [ this.apqTypeAttachment ];
     }
 
     saveApqTypeAttachment(attachmentGrp) {

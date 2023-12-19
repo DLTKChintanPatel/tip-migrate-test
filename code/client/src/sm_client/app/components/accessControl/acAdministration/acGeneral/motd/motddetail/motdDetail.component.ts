@@ -401,6 +401,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 }
 
                 this.domain.selectedRow = motd;
+                this.updateDmWhereUsedList();
                 this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
@@ -538,6 +539,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         if(event.event) {
             this.recordIsEdited();
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.motdDetailAttachments.settings.prevAttachGrp = this.motdDetailAttachments.settings.attachmentGrp;
+        this.motdDetailAttachments.settings.attachmentGrp = this.domain.selectedRow.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
     }
 }
 

@@ -439,6 +439,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.previousComments = this.ncData.descriptionText;
                     this.previousMemoAttachement = this.ncRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModel');
+                    this.updateDmWhereUsedList();
                 });
         });
     }
@@ -680,9 +681,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
         } else if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            super.navigateToPage('ncclosure');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T' && this.ncRecord.ncStatus == 'CLS' && this.ncType.typeClsPopup == 84) : false;
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         } else if (this.ncRecord.ncStatus == 'WCA') {
-            super.navigateToPage('nccausecorrectiveaction');
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyCaPop == 'T' && this.ncType.typeCaPopup == 84) : false;
+            super.navigateToPage( 'nccausecorrectiveaction' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
         if (this.domain.isShopFloorNc) {
             this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
@@ -1353,5 +1356,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     clickSplittedWarningYes(): void {
         this.splittedWarningMsgs.splice(0, 1);
         this.showNextSplittedWarningMessage();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.ncRecord.attachGrpAppr;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 }

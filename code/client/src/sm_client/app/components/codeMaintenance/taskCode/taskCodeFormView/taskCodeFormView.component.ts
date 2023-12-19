@@ -281,6 +281,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                         } else {
 							this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});                        }
                     } else {
+                        this.updateDmWhereUsedList();
                         this.record = data.taskRecord;
                         this.domain.currentSelectedRecord = data.taskRecord;
                         this.addOrUpdateToGridList();
@@ -338,7 +339,10 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         return true;
     }
 
-   
-
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachGrpTaskPlan;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+    }
 }
 

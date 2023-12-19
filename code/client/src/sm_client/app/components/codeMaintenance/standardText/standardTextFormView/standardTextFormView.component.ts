@@ -200,6 +200,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                     this.convertDataForUI(this.record);
+                    this.updateDmWhereUsedList();
                     this.setMemoAndAttachment();
                     this.domain.clearFlags();
                 }
@@ -236,5 +237,11 @@ export class StandardTextFormView extends StandardTextCommonController implement
         this.record = record;
         this.readOnly = this.userData.businessUnit != record.businessUnit || this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
         this.setMemoAndAttachment();
+    }
+
+    updateDmWhereUsedList(): void {
+        this.attachmentBar.settings.prevAttachGrp = this.attachmentBar.settings.attachmentGrp;
+        this.attachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBar]);
     }
 }

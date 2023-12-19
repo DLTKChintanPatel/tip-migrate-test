@@ -19,6 +19,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     saveFunc: any;
     validData: boolean;
     lookupObj: any;
+    dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
     constructor(domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, defaultCalibrationService: DefaultCalibrationService) {
         super("defaultCalibration", domain, tipSharedService, defaultCalibrationService);
@@ -211,6 +212,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
                     this.handleValidationErrors( data.message );
                 }
             } else {
+                this.updateDmWhereUsedList();
                 if ( !params.isNew ) {
                     let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                     if ( index != -1 ) {
@@ -309,5 +311,11 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
         if ( !fieldValue || fieldValue.trim() == "" ) {
             return true;
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.dmTemplateAttachmentBar.settings.prevAttachGrp = this.dmTemplateAttachmentBar.settings.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateAttachmentBar]);
     }
 }

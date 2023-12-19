@@ -17,4 +17,5 @@ export interface AttachmentResponseDTO extends BaseDTO{
     docViewed?: string;
     index: number;
     page?: number;
+    rStatus?: string;
 }

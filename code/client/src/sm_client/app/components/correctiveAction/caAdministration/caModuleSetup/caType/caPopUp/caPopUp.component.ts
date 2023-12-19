@@ -16,6 +16,9 @@ import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree
 import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 
 
 @Component({
@@ -32,16 +35,21 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
 	caSupplierRecoveryGenericName: string;
 	caSupplierRecoveryGridConfig: TipGridConfig<any>;
     ca6mPopUpGridConfig: TipTreeListConfig<any>
+    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     identPopUps: popUpType[];
     dispPopUps: popUpType[];
     caCoPopUps: popUpType[];
     flwPopUps: popUpType[];
     vari: any;
     remarksAttachmentSettings: TipAttachmentSettings;
+    fiveWhyPopUpTitle: string;
 
     @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("standardTextHtmlEditor") summaryRemarksMemo: DxHtmlEditorComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.popup5WhyComponent.componentSetter(element);
+    }
 
     constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -68,7 +76,11 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             {
                 "value": 78,
                 "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            }
+            },
+            {
+                "value": 82,
+                "label": this.vari[0].FIVE_WHY_POPUP
+            },
         ];
         this.caCoPopUps = [
             {
@@ -82,7 +94,11 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             {
                 "value": 78,
                 "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
-            }
+            },
+            {
+                "value": 82,
+                "label": this.vari[0].FIVE_WHY_POPUP
+            },
         ];
         this.flwPopUps = [
             {
@@ -139,7 +155,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         };
 	}
 
-    clickPreviewPopUp(typePopup) {
+    clickPreviewPopUp(typePopup, isRequired?) {
         if (typePopup != null && typePopup > 0) {
             if (typePopup == 81) {
                 setTimeout(() => {
@@ -150,6 +166,16 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                 setTimeout(() => {
                     showModal('#caSupplierRecoveryPopUpForm');
                 }, 0);
+            } else  if (typePopup === 82) {
+                this.popup5WhyComponent.loadComponent().then((element) => {
+                    let params = {
+                        screenIsViewOnly: true,
+                        isPreview:  true,
+                        isRequired: (isRequired === 'T') ? true : false,
+                    }
+                    this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
+                    element.openPopup5Why(params);
+                 });
             }
         }
     }
@@ -320,6 +346,22 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             }
         ];
         return columns;
+    }
+
+    popupModified() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeDisPopup == 0) {
+            this.domain.currentSelectedRecord.frcCmpltDisPop = "F";
+            this.domain.currentSelectedRecord.frcDsplyDisPop = "F";
+        }
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeCaPopup == 0) {
+            this.domain.currentSelectedRecord.frcCmpltCaPop = "F";
+            this.domain.currentSelectedRecord.frcDsplyCaPop = "F";
+        }
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.typeFlwPopup == 0) {
+            this.domain.currentSelectedRecord.frcCmpltFlwPop = "F";
+            this.domain.currentSelectedRecord.frcDsplyFlwPop = "F";
+        }
+        this.dataModified();
     }
 
 }

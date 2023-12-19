@@ -106,6 +106,12 @@
                     {{vari[0].RELEASED_DOCUMENT }}
                 </a>
             </li>
+            <li id="dmWhereUsed" role="presentation" uiSrefActive="active" *ngIf="userData.menuAccessMap.DMtsWhereUsed659">
+                <a id="tab_6" [attr.title]="vari[0].WHERE_USED" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmwhereused"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vari[0].WHERE_USED}}
+                </a>
+            </li>
             <li id="dmActionHistory" role="presentation" uiSrefActive="active">
                 <a id="tab_8" [attr.title]="vari[0].ACTION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmactionhistory"
                     aria-controls="tab_disposition" role="tab">

@@ -206,6 +206,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                         this.handleValidationErrors( data.message );
                     }
                 } else {
+                    this.updateDmWhereUsedList();
                     this.record = lodash.cloneDeep(data.auditCommonCriteria);
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
@@ -584,6 +585,16 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                 this.setMemoAndAttachment(); 
             }
         })
+    }
+
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }
 

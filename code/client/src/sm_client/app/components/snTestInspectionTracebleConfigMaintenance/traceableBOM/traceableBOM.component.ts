@@ -601,6 +601,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
+                        this.updateDmWhereUsedList();
                         this.domain.currentSelectedRecord = data.upperLevel;
                         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         if (this.domain.newRecord) {
@@ -663,7 +664,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             "upper":            this.domain.currentSelectedRecord,
             "isNew":            this.domain.newRecord,
             "modKeyData":       this.domain.modKeyData,
-            "lowerList":        this.domain.unfilteredLowerRecords || [],
+            "lowerList":        this.domain.unfilteredLowerRecords || this.domain.traceableBOMLowerRelGridData || [],
             "ulMemoText":       this.domain.memoText,
             "ulMemoTextEdited": this.domain.memoTextEdited,
             "businessUnit":     this.userData.businessUnit,
@@ -736,6 +737,26 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         return this.domain.recordEdited || !this.domain.traceableBOMUpperGridResults.length || this.domain.currentRecordIndex === this.domain.traceableBOMUpperGridResults.length - 1 || this.domain.lowerRelDataEdited || !this.domain.lowerRelSaveDeleteEnabled;
     }
 
-
-
+    updateDmWhereUsedList(): void {
+        let dmAttachmentBarComponents = [this.ulAttachmentBar];
+        this.ulAttachmentBar.settings.prevAttachGrp = this.ulAttachmentBar.settings.attachmentGrp;
+        this.ulAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        if (this.domain.lowerRelAttachmentBarComponent) {
+            dmAttachmentBarComponents.push(this.domain.lowerRelAttachmentBarComponent);
+            this.domain.lowerRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.lowerRelAttachmentBarComponent.settings.attachmentGrp;
+            this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList = [];
+            for (let savedBOMLower of this.domain.traceableBOMLowerRelGridData) {
+                let prevBOMLower = this.domain.traceableBOMLowerRelOriginalGridData?.find(lowerBom => lowerBom.snBomLowerPk == savedBOMLower.snBomLowerPk);
+                if (!prevBOMLower || savedBOMLower.attachmentGrp != prevBOMLower.attachmentGrp) {
+                    this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0,
+                        attachmentGrp: savedBOMLower.attachmentGrp,
+                        moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
+                        businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
+                    });
+                }
+            }
+        }
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
 }

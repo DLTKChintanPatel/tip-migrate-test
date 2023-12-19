@@ -86,6 +86,7 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
                 message = message.replace('%1%', this.domain.currentSelectedRecord.chStatus);
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.updateDmWhereUsedList();
                 this.removeCurrentRecord();
                 if (this.domain.currentRecordIndex > -1) {
                     this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
@@ -162,5 +163,11 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
     updateDatesForDisplay() : void {
         this.chDateAware = dateToFrmtDateYyyyMmDd(this.record.chDateAware);
         this.dateOfIncident = dateToFrmtDateYyyyMmDd(this.record.dateOfIncident);
+    }
+
+    updateDmWhereUsedList(): void {
+        this.attachmentBarComponent.settings.prevAttachGrp = this.attachmentBarComponent.settings.attachmentGrp;
+        this.attachmentBarComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBarComponent]);
     }
 }

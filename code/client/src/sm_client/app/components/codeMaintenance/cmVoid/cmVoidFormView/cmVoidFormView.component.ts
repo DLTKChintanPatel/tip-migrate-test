@@ -341,6 +341,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
                 this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( data.success ) {
+                    this.updateDmWhereUsedList();
                     self.removeCurrentRecord();
                     if (self.domain.currentRecordIndex > -1) {
                         this.navigateToPage("cmvoidlist", null, true);
@@ -371,6 +372,12 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         } else {
             this.uiRouter.stateService.go(pagePath, params);
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.query.voidAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }
 

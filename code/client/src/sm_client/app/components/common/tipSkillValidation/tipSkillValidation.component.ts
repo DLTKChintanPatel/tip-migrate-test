@@ -87,12 +87,12 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     initAttachmentBars() {
         this.skillvalidationAttachSettings = {
             "isViewOnly": true,
-            "moduleType": "G",
+            "moduleType": lodash.get(this, "lookupParams.module", "G"),
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
-            "businessUnit": "",
+            "businessUnit": this.userData?.businessUnit,
             "attachmentGrp": 0,
             "viewingDoc": false
         };

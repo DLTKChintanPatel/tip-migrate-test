@@ -230,6 +230,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
 						this.showOkWarningMessage(warningMessage);
 					}
                 } else {
+                    this.updateDmWhereUsedList();
                     this.fixDecimalPrecision(data.critRecord);
                     let index = this.domain.criteriaGridData.findIndex(row => row.critCode == this.domain.selectedListRow.critCode 
 											&& row.businessUnit == this.domain.selectedListRow.businessUnit);
@@ -282,5 +283,16 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
         this.domain.customDataEdited = false;
         this.checkCustomTolerance(false);
         this.domain.dispatchEvent( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
+
+    updateDmWhereUsedList(): void {
+        if (lodash.size(this.domain.allAttachmentBarComponents)) {
+            this.domain.allAttachmentBarComponents.forEach(att => {
+                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            });
+            this.domain.instructionAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+            this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
+            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        }
     }
 }

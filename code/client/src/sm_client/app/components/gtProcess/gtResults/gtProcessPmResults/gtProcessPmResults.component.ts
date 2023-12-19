@@ -92,6 +92,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     gridKey: any;
     selectedRelationIndex: number;
     isContentLoaded: boolean;
+    prevAttachGrp: number;
     
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindFormComponent.componentSetter(element);
@@ -227,6 +228,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     showModal("#gtPrevMaintResultsWarningModal");
                 } else {
                     this.currentPrevMaintRec = data;
+                    this.prevAttachGrp = this.currentPrevMaintRec.attachmentGrp;
                     this.currentPrevMaintRec.siteCodeList = [];
                     this.currentPrevMaintRec.passOrFailDropdownList = ['', 'P', 'F'];
                     this.orignalPrevMaintRec = lodash.cloneDeep(data);
@@ -254,6 +256,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         } else {
             this.currentPrevMaintRec = {};
             this.orignalPrevMaintRec = {};
+            this.prevAttachGrp = 0;
             this.loadUILayouts();
         }
     }
@@ -350,6 +353,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     inspectorsRemarksSaveEvent(attachmentGrp: number): void {
         this.currentPrevMaintRec.attachmentGrp = attachmentGrp;
+        this.inspectorsRemarksSettings.attachmentGrp = this.currentPrevMaintRec.attachmentGrp;
         this.screenDataModified();
     }
 
@@ -726,6 +730,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 } else if (data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
                     this.handleFailedToolValidation(data.message);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.userAcceptedAllWarnings = false;
                     this.skipPassFailValidation = false;
                     this.toolValidWarningAccepted = false;
@@ -1345,5 +1350,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     warningClickOk(): void {
         // TODO: placeholder function used only in html
+    }
+
+    updateDmWhereUsedList(): void {
+        this.inspectorsRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachmentBarComponent]);
     }
 }

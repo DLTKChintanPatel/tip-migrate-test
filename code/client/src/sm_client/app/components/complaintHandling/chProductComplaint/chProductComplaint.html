@@ -15,7 +15,7 @@
                 <button id='chProductComplaintButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd(true)" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='chProductComplaintButton6' class="btn btn-default" [disabled]="!canDeleteLetter()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
@@ -33,6 +33,10 @@
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
                         <button id='chProductComplaintButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="domain.isFromChUIConfig">{{vari[0].VIEW_LETTER_LIST}}</button>
+                        <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeCompPopup)"
+                        [ngClass]="{'required-button': chTypeObject?.frcCmpltCompPop == 'T'}"
+                        [hidden]="chTypeObject?.typeCompPopup === 0"
+                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
@@ -436,3 +440,4 @@
 <!-- <tipstandardtextfindform lang="vari[0]" pagescope="vm" *ngIf='domain.findFormLoaded.tipstandardtextfindform'></tipstandardtextfindform> -->
 <!-- <tiploginidfindform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tiploginidfindform'></tiploginidfindform> -->
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+

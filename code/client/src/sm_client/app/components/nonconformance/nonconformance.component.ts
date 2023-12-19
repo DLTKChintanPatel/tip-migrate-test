@@ -64,6 +64,7 @@ import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecuti
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
 import { map } from 'rxjs/operators';
+import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -229,6 +230,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild(NcSubscriptionComponent) set ncSubscriptionComponentInit(element: NcSubscriptionComponent) {
         this.ncSubscriptionComponent.componentSetter(element);
     }
+    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
+        this.domain.popup5WhyComponent.componentSetter(element);
+    }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain) {
@@ -277,7 +281,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.domain.isShopFloorNc) {
             this.updateNcTabUrls(true);
         }
-
+        this.moduleName = "NC";
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -319,6 +323,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
             this.dataModified();
         });
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
     }
     
     ngAfterViewInit() {
@@ -1079,6 +1084,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 .subscribe(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
+                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                         this.domain.ncTypeObject = data.ncTypeObject;
                         this.setHeaderInfo(data.ncRecord);
                         this.clearSelectedLetterAndLine();
@@ -1264,6 +1270,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             } else {
                                 this.clearSelectedLetterAndLine();
                                 this.domain.setNcData(record);
+                                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                 let ncData = this.domain.getNcData();
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
@@ -1847,6 +1854,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.setNcData(data.nonconformanceDTO);
+                this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                 this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
                 this.clearSelectedLetterAndLine();
                 this.domain.dispatchEvent('NC_RECORD_CHANGED');
@@ -1883,6 +1891,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.setNcData(data.nonconformanceDTO);
+                        this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                         this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
                         this.clearSelectedLetterAndLine();
                         this.domain.dispatchEvent('NC_RECORD_CHANGED');
@@ -2042,6 +2051,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             .subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.domain.selectedListRow = data;
@@ -2150,6 +2160,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             .subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data);
+                    this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.setHeaderInfo( this.domain.getNcData().ncRecord);

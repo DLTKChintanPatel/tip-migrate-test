@@ -279,6 +279,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                             });
                     }
                 } else {
+                    this.updateDmWhereUsedList();
                     if ( params.isUpdating ) {
                         this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.ipTypeRecord;
 
@@ -511,5 +512,13 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     allowNext() {
         return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpTypeParamsRecordIndex < this.domain.currentGridResults.length - 1;
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBars.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+        });
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
     }
 }

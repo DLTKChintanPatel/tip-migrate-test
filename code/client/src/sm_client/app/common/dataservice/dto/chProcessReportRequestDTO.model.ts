@@ -6,4 +6,5 @@ export interface ChProcessReportRequestDTO {
     reportType?: string;
     printAttach?: boolean;
     headerImage?: boolean;
+    includePopUpInformation?: boolean;
 }

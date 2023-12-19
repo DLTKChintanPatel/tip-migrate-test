@@ -202,6 +202,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
                     warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_CLOSURE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.updateDmWhereUsedList();
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.closureRecord, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(data.closureRecord);
                     this.domain.clearFlags();
@@ -268,5 +269,13 @@ export class StandardClosureFormView extends BaseComponentController implements 
     recordChanged(record: GStandardClosure) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.toolbarAttachmentBar.settings.prevAttachGrp = this.toolbarAttachmentBar.settings.attachmentGrp;
+        this.toolbarAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
     }
 }

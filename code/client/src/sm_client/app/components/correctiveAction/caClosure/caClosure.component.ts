@@ -825,7 +825,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveClosureAttachments(attachmentGrp) {
 		this.caLineItem.attachmentGrp = attachmentGrp;
 		this.caLineItem.isAttachmentRevised = 'T';
-		this.closureAttachSettings.attachmentGrp = attachmentGrp;
 		this.dataModified();
 	}
 
@@ -1376,7 +1375,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveEffectivenessAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ): void {
         this.caRecord.effectAttachmentGrp = attachmentGrp;
         this.caRecord.isEffectAttachmentRevised = 'T';
-		this.effectivenessAttachSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
 
@@ -1443,6 +1441,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 }
             });
         }
+    }
+
+    updateDmWhereUsedList(): void {
+        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
+		this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
+		this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {

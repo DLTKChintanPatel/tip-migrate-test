@@ -408,6 +408,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 "parentBu":     this.userData.masterBusinessUnit
             };
             this.ipDefaultCriteriaService.updateIpDefaultCriteriaRecord(params).subscribe(data => {
+                this.updateDmWhereUsedList();
                 $log.info("saveDataToDb result: ", data);
                 console.log(data);
                 if (data.message) {
@@ -895,6 +896,15 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         })
     }
 
+    updateDmWhereUsedList(): void {
+        this.ipDefaultCriteriaDomain.allAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+        this.visibleAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+        TipAttachmentBarComponent.updateDmWhereUsedList(this.ipDefaultCriteriaDomain.allAttachmentBarComponents);
+    }
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
