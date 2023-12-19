@@ -386,7 +386,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0 && this.selectedCriteria && (e.selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != e.selectedRowsData[0].critType)) {
-                if (this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+                if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
                     this.showWarningIfTargetNull();
                     return;
                 }
@@ -1104,7 +1104,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
     }
     saveData() {
-        if (this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+        if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
             this.showWarningIfTargetNull();
             return;
         } else {
