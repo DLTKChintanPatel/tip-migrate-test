@@ -9495,4 +9495,12 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public String getInspReqFieldValue(String itemRelation, String orderType, String documentType, String itemCode) {
+        int cnt = 0;
+        cnt +=  !isNullorEmpty(itemRelation) ? 1 : 0;
+        cnt +=  !isNullorEmpty(orderType) ? 1 : 0;
+        cnt +=  !isNullorEmpty(documentType) ? 1 : 0;
+        cnt +=  !isNullorEmpty(itemCode) ? 1 : 0;
+        return (cnt >= 3) ? "T" : "F";
+    }
 }
