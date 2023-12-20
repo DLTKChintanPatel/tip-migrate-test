@@ -1652,7 +1652,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     public Boolean processRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
 
@@ -1668,39 +1667,32 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            //String repairOrderUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REPAIR_ORDER, agentOptions.companyID, lastRan, agentInfo);
             String tTPurchaseReturnOrderHeadersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS, agentOptions.companyID, lastRan, agentInfo);
             String tTPurchaseReturnOrderLinesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES, agentOptions.companyID, lastRan, agentInfo);
 
-
-            try{
-
-                ArrayNode hostTTPurchaseReturnOrderHeaders= getHostRecords(restService, tTPurchaseReturnOrderHeadersUrl, interfaceAgentLogDTO);
-                ArrayNode hostTTPurchaseReturnOrderLines= getHostRecords(restService, tTPurchaseReturnOrderLinesUrl, interfaceAgentLogDTO);
-
+            try {
+                ArrayNode hostTTPurchaseReturnOrderHeaders = getHostRecords(restService, tTPurchaseReturnOrderHeadersUrl, interfaceAgentLogDTO);
+                ArrayNode hostTTPurchaseReturnOrderLines = getHostRecords(restService, tTPurchaseReturnOrderLinesUrl, interfaceAgentLogDTO);
                 Map<String, StgRepairOrder> hostRepairOrderList = new HashMap<>();
-
-
-                for(JsonNode hostRecord : hostTTPurchaseReturnOrderHeaders){
+                for (JsonNode hostRecord : hostTTPurchaseReturnOrderHeaders) {
                     String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
-                    if(!hostRepairOrderList.containsKey(purchaseOrderNumber)){
+                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
                         StgRepairOrder stgRepairOrder = new StgRepairOrder();
                         hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
                     }
                     StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
-                            hostRepairOrderList.get(purchaseOrderNumber),EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS );
+                            hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS);
                     hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
                 }
 
-                for(JsonNode hostRecord : hostTTPurchaseReturnOrderLines){
+                for (JsonNode hostRecord : hostTTPurchaseReturnOrderLines) {
                     String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
-                    if(!hostRepairOrderList.containsKey(purchaseOrderNumber)){
+                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
                         continue;
                     }
                     StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
-                            hostRepairOrderList.get(purchaseOrderNumber),EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES);
+                            hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES);
                     hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
                 }
 
@@ -1708,29 +1700,26 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                         .sorted(Map.Entry.comparingByValue(compareFunctionForRepairOrder()))
                         .map(item -> item.getValue()).collect(Collectors.toList());
 
-                for(StgRepairOrder stgRepairOrder : sortedHostRepairOrderList){
-                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                for (StgRepairOrder stgRepairOrder : sortedHostRepairOrderList) {
+                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-
-                    if(isNull(stgRepairOrder.getPartNumber())){
+                    if (isNull(stgRepairOrder.getPartNumber())) {
                         continue;
                     }
-
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Repair Order record: " + stgRepairOrder.getRepairNumber());
                     stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgRepairOrder.setHostMrpType(agentInfo.getMrpType());
                     stgRepairOrder.setTransType("A");
                     stgRepairOrder.setrStatus("A");
                     response = stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
-
                     Date hostRecordDate = stgRepairOrder.getHostLastModifiedDate();
-                    if (hostRecordDate!= null) {
+                    if (hostRecordDate != null) {
                         currentDate = hostRecordDate;
                     }
                 }
 
-            }finally {
+            } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
@@ -1738,7 +1727,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         } finally {
             completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
         }
-
         return response;
     }
 
