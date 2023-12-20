@@ -548,6 +548,7 @@ public final class EnumTypes {
         OPERATION_OUT_WO_CLOSE ("OperationOutWoClose"),
         DEPARTMENT ("Department"),
         OPERATION ("Operation"),
+        QUALITYASSOCIATIONENTITY("TTQualityAssociationEntity"),
         WORK_CENTER ("WorkCenter"),
         SR_MONTHLY_RESULT("SRMNTHRSLT"),
         ESCALATION("ESCALATION"),

@@ -110,6 +110,9 @@ public class D365AgentServiceName {
     @JsonProperty("operationIn")
     public String operationIn = "Operations";
 
+    @JsonProperty("qualityAssociationEntity")
+    public String qualityAssociationEntity = "QualityAssociations";
+
     @JsonProperty("materialTransaction")
     public String materialTransaction = "etmaterialtransactSet";
 
