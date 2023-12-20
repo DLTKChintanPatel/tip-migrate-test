@@ -114,4 +114,6 @@ export interface GetItemMasterQueryRequestDTO extends BaseRequestDTO {
     availableForMtbfReporting?: string;
     matHandlingLifeMinutes?: number;
     segmentName?: string;
+    handlingLifeMinutes?: number;
+    storageLifeDays?: number;
 }
