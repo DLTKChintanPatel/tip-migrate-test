@@ -3222,6 +3222,14 @@ public class ItemDAO extends BaseDAO {
             }
         }
 
+        if(!isNull(request.getHandlingLifeMinutes())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES = :handlingLifeMinutes)\n");
+        }
+
+        if(!isNull(request.getStorageLifeDays())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS = :storageLifeDays)\n");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3534,6 +3542,14 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getSegmentName())){
             query.setParameter( "segmentName", request.getSegmentName());
+        }
+
+        if(!isNull(request.getHandlingLifeMinutes())) {
+            query.setParameter( "handlingLifeMinutes",  request.getHandlingLifeMinutes());
+        }
+
+        if(!isNull(request.getStorageLifeDays())) {
+            query.setParameter( "storageLifeDays",  request.getStorageLifeDays());
         }
 
 //        query.setParameter("rStatus", request.getrStatus());
