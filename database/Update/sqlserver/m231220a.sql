@@ -2,7 +2,7 @@
     Quality Database Modification SQL Script
     Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-    date: 12/08/2023
+    date: 12/20/2023
     versions: 10.18
     issue: TFS-1980117
     desc: Add new columns FLOW_OVER_SUPPLIER, FLOW_OVER_PART_NUMBER, FLOW_OVER_CONTRACT, FLOW_OVER_PROJECT, FLOW_OVER_PO_NUMBER, 
@@ -16,7 +16,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231208xx'
+select @filename = 'm231220a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

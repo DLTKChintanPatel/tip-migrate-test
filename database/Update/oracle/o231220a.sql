@@ -2,7 +2,7 @@
     Quality Database Modification SQL Script
     Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-    date: 12/08/2023
+    date: 12/20/2023
     versions: 10.18
     issue: TFS-1980117
     desc: Add new columns FLOW_OVER_SUPPLIER, FLOW_OVER_PART_NUMBER, FLOW_OVER_CONTRACT, FLOW_OVER_PROJECT, FLOW_OVER_PO_NUMBER, 
@@ -19,7 +19,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o231208xx';
+  filename := 'o231220a';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
