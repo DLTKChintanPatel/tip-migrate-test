@@ -110,7 +110,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
 
         if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState()) 
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection') 
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('ncidentification')) {
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
