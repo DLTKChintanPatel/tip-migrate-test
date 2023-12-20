@@ -153,6 +153,7 @@ public class NcPwadmin  extends DomainBase implements Pwadmin {
         this.allowMarkDispInspectComp = allowMarkDispInspectComp;
         this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
         this.limitHoldOperations = "F";
+        this.allowModifyNcWorkflow = "T";
     }
 
     public long getNcPwadminPk() {
