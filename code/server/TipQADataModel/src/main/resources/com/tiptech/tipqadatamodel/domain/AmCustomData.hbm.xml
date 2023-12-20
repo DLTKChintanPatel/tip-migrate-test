@@ -69,7 +69,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "AM_CUSTOM_DATA001" ON "AM_CUSTOM_DATA" ("BUSINESS_UNIT", "AMSN", "ELEMENT_ID", "SCREEN_NAME", "REVISION")
+            CREATE INDEX "AM_CUSTOM_DATA001" ON "AM_CUSTOM_DATA" ("BUSINESS_UNIT", "AMSN", "ELEMENT_ID", "SCREEN_NAME", "REVISION")
         </create>
         <drop></drop>
     </database-object>

@@ -54,7 +54,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "AC_ID_ASSOCIATION002" ON "AC_ID_ASSOCIATION" ("LOGINID")
+      CREATE  INDEX "AC_ID_ASSOCIATION002" ON "AC_ID_ASSOCIATION" ("LOGINID")
     </create>
     <drop></drop>
   </database-object>

@@ -98,7 +98,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "CA_SUPREC_POP_HEADER_AUDIT1" ON "CA_SUPREC_POP_HEADER" ("CASN", "CA_LETTER", "REVISION", "BUSINESS_UNIT")
+      CREATE UNIQUE INDEX "CA_SUPREC_POP_HEADER1" ON "CA_SUPREC_POP_HEADER" ("CASN", "CA_LETTER", "REVISION", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
