@@ -418,6 +418,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.domain.isHistoryModalOpen = this.domain.isHistoryModalOpen ? this.domain.isHistoryModalOpen : this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen;
         if (this.stateParams.parentncsn != null) {
             this.domain.parentncsn = this.stateParams.parentncsn;
         }
