@@ -2045,6 +2045,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			return;
 		}
 		this.getNextDateInRange().then(date => {
+			this.domain.addedNewLine = false;
 			this.saveData(false, true).then((flag) => {
 				if (flag) {
 					this.currentLetterScope.currentNumber = this.currentLetterScope.currentNumber != -1 ? this.getNumberFromLetter(this.currentLetterScope.letterHighest) + 1 : 0;
@@ -2766,17 +2767,17 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eraText");
         if (eraAttachment) {
             dmAttachmentBarComponents.push(eraAttachment);
-			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+			eraAttachment.settings.prevAttachGrp = eraAttachment.settings.attachmentGrp;
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
-			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
         }
         let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentText");
         if (riskAssessmentAttachment) {
             dmAttachmentBarComponents.push(riskAssessmentAttachment);
-			eraAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
+			riskAssessmentAttachment.settings.prevAttachGrp = riskAssessmentAttachment.settings.attachmentGrp;
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineD) {
