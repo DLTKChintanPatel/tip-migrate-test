@@ -161,6 +161,12 @@ public class D365AgentServiceName {
     @JsonProperty("purchaseOrderHeadersV2")
     public String purchaseOrderHeadersV2  = "PurchaseOrderHeadersV2";
 
+    @JsonProperty("tTPurchaseReturnOrderHeaders")
+    public String tTPurchaseReturnOrderHeaders = "TTPurchaseReturnOrderHeaders";
+
+    @JsonProperty("tTPurchaseReturnOrderLines")
+    public String tTPurchaseReturnOrderLines  = "TTPurchaseReturnOrderLines";
+
     @JsonProperty("productReceiptTransactions")
     public String productReceiptTransactions  = "ProductReceiptTransactions";
 

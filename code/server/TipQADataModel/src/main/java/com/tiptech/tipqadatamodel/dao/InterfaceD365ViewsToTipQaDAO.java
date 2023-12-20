@@ -406,6 +406,22 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return date;
     }
 
+    public StgRepairOrder populateRepairOrderFromJSON(JsonNode repairOrderObject, StgRepairOrder stgRepairOrder, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS.equals(agentName)) {
+            stgRepairOrder.setRepairOrderId(repairOrderObject.get("PurchaseOrderNumber").asLong());
+            stgRepairOrder.setRepairNumber(repairOrderObject.get("ReturnItemNum").asText());
+            stgRepairOrder.setDateCreated(getDateObjectFromHostRecord(repairOrderObject.get("CreateDateTime")));
+            stgRepairOrder.setHostLastImportDate(getDateObjectFromHostRecord(repairOrderObject.get("CreateDateTime")));
+            stgRepairOrder.setHostOrganization(repairOrderObject.get("dataAreaId").asText());
+            stgRepairOrder.setHostLastModifiedDate(getDateObjectFromHostRecord(repairOrderObject.get("ModifyDateTime")));
+        }else if(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES.equals(agentName)){
+            stgRepairOrder.setPartNumber(repairOrderObject.get("ItemNumber").asText());
+            stgRepairOrder.setQuantity(BigDecimal.valueOf(repairOrderObject.get("OrderedPurchaseQuantity").asDouble()));
+            stgRepairOrder.setUnitOfMeasure(repairOrderObject.get("PurchaseUnitSymbol").asText());
+        }
+        return stgRepairOrder;
+    }
+
     public StgReceiverStock populateReceiverStockFromJSON(JsonNode receiverStockObject, StgReceiverStock stgReceiverStock) throws Exception {
         stgReceiverStock.setReceiverNum(receiverStockObject.get("PackingSlipId").asText());
         stgReceiverStock.setQtyStocked(receiverStockObject.get("Qty").decimalValue());
