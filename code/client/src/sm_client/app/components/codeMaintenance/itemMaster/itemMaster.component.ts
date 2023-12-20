@@ -573,6 +573,8 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 }, 0);
             });
             error = true;
+        } else if(record.temperatureControlledItem == "T" &&   this.checkValidatioinIfTempControlledItemTrue(record)) {
+            error = true;
         } else if (!record.partFamily && record.serialNumberUniqueness == "F") {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_PART_FAMILY"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.domain.dispatchEvent('ERROR_ON_SAVE', "ENTER_PART_FAMILY");
@@ -620,7 +622,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.domain.dispatchEvent('ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER");
             });
-        }
+        } 
 
         return error;
     }
@@ -901,4 +903,33 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.itemHoldAttachment.settings.attachmentGrp = this.currentHoldRecord.attachGrpReason;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.itemHoldAttachment]);
     }
+
+    checkValidatioinIfTempControlledItemTrue(record): boolean {
+        let error = false;
+        let roomLifeMinutes = parseInt(record.roomLifeMinutes);
+        let handlingLifeMinutes = parseInt(record.handlingLifeMinutes);
+
+        if((Number.isNaN(roomLifeMinutes) || roomLifeMinutes < 0 )) {
+            error = true;
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_MECHANICAL_LIFE_MINUTES_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus("roomLifeMinutes");
+             }); 
+        }  else if(Number.isNaN(handlingLifeMinutes) || handlingLifeMinutes < 0 ) {
+            error = true;
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_HANDLING_LIFE_MINUTES_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus("handlingLifeMinutes");
+             }); 
+        } else if( handlingLifeMinutes > roomLifeMinutes) {
+            error = true;
+            let warningMessage = this.getVariMessage("HANDLING_LIFE_VALUE_CANNOT_BE_GREATER_THAN_MECHANICAL_LIFE_VALUE");
+            warningMessage = warningMessage.replace("%1%", handlingLifeMinutes.toString());
+            warningMessage = warningMessage.replace("%2%", roomLifeMinutes.toString());
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus("handlingLifeMinutes");
+             }); 
+        }
+       return error;
+    }
+
+
 }

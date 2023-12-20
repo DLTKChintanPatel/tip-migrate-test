@@ -1967,11 +1967,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "elementType": "number",
                 "displayLabelID": "MECHANICAL_LIFE_MINUTES",
                 "isVisible": true,
-                "drawRedBorder": false,
+                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T",
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "roomLifeMinutes",
-                "ngChangeEvent": this.dataChanged.bind(this),
+                "ngChangeEvent": this.calculateStagingLifeMinutes.bind(this),
                 "numMinValue": -9999999999,
                 "numMaxValue": 9999999999,
                 "isLockIconVisible": true,
@@ -2043,11 +2043,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "elementType": "number",
                 "displayLabelID": "HANDLING_LIFE_MINUTES",
                 "isVisible": true,
-                "drawRedBorder": false,
+                "drawRedBorder": this.itemMasterRecord.temperatureControlledItem == "T",
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "handlingLifeMinutes",
-                "ngChangeEvent": this.dataChanged.bind(this),
+                "ngChangeEvent": this.calculateStagingLifeMinutes.bind(this),
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
                 "isLockIconVisible": false,
@@ -2932,6 +2932,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     temperatureControlledItemDataChange(): void {
         if (this.itemMasterRecord.temperatureControlledItem == "F") {
             this.itemMasterRecord.treatInventoryAsSingleItem = "F";
+            this.lookUpUIElementById.get("roomLifeMinutes").drawRedBorder = false;
+            this.lookUpUIElementById.get("handlingLifeMinutes").drawRedBorder = false;
+        } else {
+            this.lookUpUIElementById.get("roomLifeMinutes").drawRedBorder = true;
+            this.lookUpUIElementById.get("handlingLifeMinutes").drawRedBorder = true;
         }
         this.dataChanged();
     }
@@ -3498,6 +3503,17 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "displayKey": 'S'
             }
         ];
+    }
+
+    calculateStagingLifeMinutes() {
+        let roomLifeMinutes = parseInt(this.itemMasterRecord.roomLifeMinutes as any);
+        let handlingLifeMinutes = parseInt(this.itemMasterRecord.handlingLifeMinutes as any);
+        if(!Number.isNaN(roomLifeMinutes) && !Number.isNaN(handlingLifeMinutes)) {
+            this.itemMasterRecord.matHandlingLifeMinutes = roomLifeMinutes - handlingLifeMinutes;
+        } else {
+            this.itemMasterRecord.matHandlingLifeMinutes = null;
+        }
+        this.dataChanged();
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
