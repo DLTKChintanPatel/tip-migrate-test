@@ -93,7 +93,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
         || this.popup5WhyData.fiveWhyText3Revised
         || this.popup5WhyData.fiveWhyText4Revised
         || this.popup5WhyData.fiveWhyText5Revised
-        || this.popup5WhyData.rootCauseText
+        || this.popup5WhyData.rootCauseTextRevised
 
     }
 

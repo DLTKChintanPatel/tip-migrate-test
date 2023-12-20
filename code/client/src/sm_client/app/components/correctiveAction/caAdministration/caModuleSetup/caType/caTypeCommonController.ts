@@ -148,9 +148,6 @@ class CaTypeCommonController extends BaseComponentController {
         item.useDateResponseReceived = item.useDateResponseReceivedValue == true ? 'T' : 'F';
         item.appliesToPs = item.appliesToPsValue == true ? 'T' : 'F';
         item.allowPortalViewWoCause = item.allowPortalViewWoCauseValue == true ? 'T' : 'F';
-        item.frcCmpltDisPop = item.frcCmpltDisPopValue == true ? 'T' : 'F';
-        item.frcCmpltCaPop = item.frcCmpltCaPopValue == true ? 'T' : 'F';
-        item.frcCmpltFlwPop = item.frcCmpltFlwPopValue == true ? 'T' : 'F';
         item.caShowCcDesc = item.caShowCcDescValue == true ? 'T' : 'F';
         item.caShowCaDesc = item.caShowCaDescValue == true ? 'T' : 'F';
         item.useCaToCc = item.useCaToCcValue == true ? 'T' : 'F';
