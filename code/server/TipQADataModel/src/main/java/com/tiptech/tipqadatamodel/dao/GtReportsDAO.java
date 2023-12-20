@@ -1313,7 +1313,7 @@ public class GtReportsDAO {
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
                 date = new SimpleDateFormat("dd/MMM/yyyy").format(currentDbDate);
             }
-            sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
+            sql.append(" AND (GT_MASTER.CAL_DUE_DATE < '" + date + "') \n");
         }
         if(!isNullorEmpty(req.getSupplier())) {
             if(req.getSupplier().contains("%")){
