@@ -1471,7 +1471,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.canSplitByLetter = false;
         let nc = this.domain.getNcData();
         if (nc && nc.nclines && (nc.nclines.length > 1 || (nc.nclinesD && nc.nclinesD.length > 1))
-            && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+            && (!nc.serialMaster || nc.serialMaster.length == 0) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
             this.canSplitByLetter = true;
         }
         if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
