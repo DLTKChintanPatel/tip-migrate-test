@@ -1467,7 +1467,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             {
                 "id": "roomLifeMinutes",
                 "elementType": "number",
-                "displayLabelID": "ROOM_LIFE_MINUTES",
+                "displayLabelID": "MECHANICAL_LIFE_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -1481,7 +1481,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ROOM_LIFE_MINUTES"
+                "helpdoc_key": "MECHANICAL_LIFE_MINUTES"
             },
             {
                 "id": "coolerLifeMinutes",
@@ -1503,9 +1503,28 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "helpdoc_key": "COOLER_LIFE_MINUTES"
             },
             {
+                "id": "handlingLifeMinutes",
+                "elementType": "number",
+                "displayLabelID": "HANDLING_LIFE_MINUTES",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "handlingLifeMinutes",
+                "numMinValue": 0,
+                "numMaxValue": 999999999,
+                "ngEnterEvent": this.handleEnterKey.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "HANDLING_LIFE_MINUTES"
+            },
+            {
                 "id": "matHandlingLifeMinutes",
                 "elementType": "number",
-                "displayLabelID": "MATERIAL_HANDLING_LIFE_MINUTES",
+                "displayLabelID": "STAGING_LIFE_MINUTES",
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
@@ -1519,7 +1538,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MATERIAL_HANDLING_LIFE_MINUTES"
+                "helpdoc_key": "STAGING_LIFE_MINUTES"
             },
             {
                 "id": "requalificationLimit",
@@ -1539,6 +1558,25 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "REQUALIFICATION_LIMIT"
+            },
+            {
+                "id": "storagelifeDays",
+                "elementType": "number",
+                "displayLabelID": "STORAGE_LIFE_DAYS",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.queryData,
+                "bindValue": "storageLifeDays",
+                "numMinValue": 0,
+                "numMaxValue": 999999999,
+                "ngEnterEvent": this.handleEnterKey.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STORAGE_LIFE_DAYS"
             },
             {
                 "id": "cureType",
