@@ -430,14 +430,18 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgOperation.setOperationDesc(extractText(operationObject, "OperationName", null));
             stgOperation.setHostLastModifiedDate(getDateObjectFromHostRecord(operationObject.get("TTModifiedDateTime_RouteOprTable")));
         } else{
-            if(!StringHelper.isNullorEmpty(operationObject.get("AccountRelation").asText())
-                    && !StringHelper.isNullorEmpty(operationObject.get("AccountCode").asText())
-                    && !StringHelper.isNullorEmpty(operationObject.get("OrderType").asText())){
-                stgOperation.setOpControlInspection("T");
-            }
-            // hbm has default value set. so, if the condition fails, the property will still get populated.
+            stgOperation.setOpControlInspection(findInspectionRequired(operationObject));
         }
         return stgOperation;
+    }
+
+    private String findInspectionRequired(JsonNode jsonNode){
+        if((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
+                && !StringHelper.isNullorEmpty(jsonNode.get("DocumentType").asText())
+                && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText())){
+            return "T";
+        }
+        return "F";
     }
 
     private static String extractText(JsonNode jsonNode, String filedName, String defaultValue) {
