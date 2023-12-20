@@ -404,8 +404,10 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.queryData.temperatureControlledItem = undefined;
         this.domain.queryData.roomLifeMinutes = null;
         this.domain.queryData.coolerLifeMinutes = null;
+        this.domain.queryData.handlingLifeMinutes = null;
         this.domain.queryData.matHandlingLifeMinutes = null;
         this.domain.queryData.requalificationLimit = null;
+        this.domain.queryData.storageLifeDays = null;
         this.domain.queryData.cureType = null;
         this.domain.queryData.unitOfMeasure = null;
         this.domain.queryData.partStdCost = null;
