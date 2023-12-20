@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -422,23 +423,20 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkCenter;
     }
 
-    public StgOperation populateOperationFromJSON(JsonNode operationObject, JsonNode ttQualityAssociationEntityJson, AgentInfoDTO agentInfo) throws Exception {
-        StgOperation stgOperation = new StgOperation();
-        stgOperation.setrStatus("A");
-        stgOperation.setTransType("A");
-        stgOperation.setHostMrpType(agentInfo.getMrpType());
-        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-        // stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); // TODO: This mapping does not make sense. The json has string.
-        stgOperation.setHostOrganization((operationObject.get("dataAreaId") != null) ? operationObject.get("dataAreaId").asText() : "");
-        stgOperation.setOperationCode((operationObject.get("OperationId") != null) ? operationObject.get("OperationId").asText() : "");
-        stgOperation.setOperationDesc(operationObject.get("OperationName").asText());
-        // stgOperation.setStandardOperationId(operationObject.get("OperationId").asLong()); // TODO: This mapping does not make sense. The json has string.
-        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("TTModifiedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
-        stgOperation.setHostLastImportDate(new Date(operationObject.get("TTCreatedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
-        // TODO: set using ttQualityAssociationEntityJson
-        // stgOperation.setOpControlInspection();
-        // stgOperation.setOpControlManufacturing();
-        // stgOperation.setOpControlOsp();
+    public StgOperation populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgOperation stgOperation, JsonNode operationObject) throws Exception {
+        if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
+            stgOperation.setHostOrganization(extractText(operationObject, "dataAreaId", ""));
+            stgOperation.setOperationCode(extractText(operationObject, "OperationId", ""));
+            stgOperation.setOperationDesc(extractText(operationObject, "OperationName", null));
+            stgOperation.setHostLastModifiedDate(getDateObjectFromHostRecord(operationObject.get("TTModifiedDateTime_RouteOprTable")));
+        } else{
+            if(!StringHelper.isNullorEmpty(operationObject.get("AccountRelation").asText())
+                    && !StringHelper.isNullorEmpty(operationObject.get("AccountCode").asText())
+                    && !StringHelper.isNullorEmpty(operationObject.get("OrderType").asText())){
+                stgOperation.setOpControlInspection("T");
+            }
+            // hbm has default value set. so, if the condition fails, the property will still get populated.
+        }
         return stgOperation;
     }
 
