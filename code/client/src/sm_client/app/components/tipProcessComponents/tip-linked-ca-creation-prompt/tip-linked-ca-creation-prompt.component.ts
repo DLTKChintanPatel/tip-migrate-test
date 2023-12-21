@@ -581,50 +581,6 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		return record;
 	}
 
-	getLinkedCaRecordFromParentMapping(): ExtendedCaRecord {
-		return {
-			"caPn":                 this.params.parentRecord[this.params.propertyMap.get("caPn")] ? this.params.parentRecord[this.params.propertyMap.get("caPn")] : '',
-			"caPnRev":              this.params.parentRecord[this.params.propertyMap.get("caPnRev")] ? this.params.parentRecord[this.params.propertyMap.get("caPnRev")] : '',
-			"partDescription":      this.params.parentRecord[this.params.propertyMap.get("partDescription")] ? this.params.parentRecord[this.params.propertyMap.get("partDescription")] : '',
-			"caSupplier":           this.params.parentRecord[this.params.propertyMap.get("caSupplier")] ? this.params.parentRecord[this.params.propertyMap.get("caSupplier")] : '',
-			"siteCode":             this.params.parentRecord[this.params.propertyMap.get("siteCode")] ? this.params.parentRecord[this.params.propertyMap.get("siteCode")] : '',
-			"workOrder":            this.params.parentRecord[this.params.propertyMap.get("workOrder")] ? this.params.parentRecord[this.params.propertyMap.get("workOrder")] : '',
-			"caCommodity":          this.params.parentRecord[this.params.propertyMap.get("caCommodity")] ? this.params.parentRecord[this.params.propertyMap.get("caCommodity")] : '',
-			"caContract":           this.params.parentRecord[this.params.propertyMap.get("caContract")] ? this.params.parentRecord[this.params.propertyMap.get("caContract")] : '',
-			"caModelNumber":        this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] ? this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] : '',
-			"caProject":            this.params.parentRecord[this.params.propertyMap.get("caProject")] ? this.params.parentRecord[this.params.propertyMap.get("caProject")] : '',
-			"caPo":                 this.params.parentRecord[this.params.propertyMap.get("caPo")] ? this.params.parentRecord[this.params.propertyMap.get("caPo")] : '',
-			"caQtyNc":              this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] : 0,
-			"caLotQty":             this.params.parentRecord[this.params.propertyMap.get("caLotQty")] ? this.params.parentRecord[this.params.propertyMap.get("caLotQty")] : 0,
-			"caQtyInsp":            this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] : 0,
-			"caLn":                 this.params.parentRecord[this.params.propertyMap.get("caLn")] ? this.params.parentRecord[this.params.propertyMap.get("caLn")] : 0, //PO Line Number
-			"releaseNum":           this.params.parentRecord[this.params.propertyMap.get("releaseNum")] ? this.params.parentRecord[this.params.propertyMap.get("releaseNum")] : 0,
-			"mslLevel":             this.params.parentRecord[this.params.propertyMap.get("mslLevel")] ? this.params.parentRecord[this.params.propertyMap.get("mslLevel")] : '',
-			"caPartCriticality":    this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] ? this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] : '',
-			"caPriority":           this.params.parentRecord[this.params.propertyMap.get("caPriority")] ? this.params.parentRecord[this.params.propertyMap.get("caPriority")] : '',
-			"modLinkSn":            this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] ? this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] : 0,
-			"caLocation":           this.params.parentRecord[this.params.propertyMap.get("caLocation")] ? this.params.parentRecord[this.params.propertyMap.get("caLocation")] : '',
-			"caFactoryCode":        this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] ? this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] : '',
-			"fracasIdentifier":     this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] ? this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] : '',
-			"caProgramcode":        this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] ? this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] : '',
-			"caSummary":            this.params.parentRecord[this.params.propertyMap.get("caSummary")] ? this.params.parentRecord[this.params.propertyMap.get("caSummary")] : '',
-			"caBuyer":              this.params.parentRecord[this.params.propertyMap.get("caBuyer")] ? this.params.parentRecord[this.params.propertyMap.get("caBuyer")] : '',
-			"caSupPn":              this.params.parentRecord[this.params.propertyMap.get("caSupPn")] ? this.params.parentRecord[this.params.propertyMap.get("caSupPn")] : '',
-			"mfgPartNumber":        this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] ? this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] : '',
-			"caDrawNum":            this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] : '',
-			"caDrawRev":            this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] : '',
-			"workCenter":           this.params.parentRecord[this.params.propertyMap.get("workCenter")] ? this.params.parentRecord[this.params.propertyMap.get("workCenter")] : '',
-			"planner":              this.params.parentRecord[this.params.propertyMap.get("planner")] ? this.params.parentRecord[this.params.propertyMap.get("planner")] : '',
-			"lotNumber":            this.params.parentRecord[this.params.propertyMap.get("lotNumber")] ? this.params.parentRecord[this.params.propertyMap.get("lotNumber")] : '',
-			"productGroup":         this.params.parentRecord[this.params.propertyMap.get("productGroup")] ? this.params.parentRecord[this.params.propertyMap.get("productGroup")] : '',
-			"productSubgroup":      this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] ? this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] : '',
-			"customerNumber":       this.params.parentRecord[this.params.propertyMap.get("customerNumber")] ? this.params.parentRecord[this.params.propertyMap.get("customerNumber")] : '',
-			"salesOrderNumber":     this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] ? this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] : '',
-			"salesOrderLineNumber": this.params.parentRecord[this.params.propertyMap.get("salesOrderLineNumber")] ? this.params.parentRecord[this.params.propertyMap.get("salesOrderLineNumber")] : '',
-			"workSupervisor":       this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] ? this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] : '',
-		};
-	}
-
 	setAttachmentDataFromOtherModule(lineData: LinkedCaCreationLineLetterType, moduleType: string): Promise<void> {
 		let currentLine = { ...lineData, "moduleType": moduleType };
 		this.setStandardTextAttachSettings(currentLine);
@@ -829,6 +785,50 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			}
 		];
 		return columns;
+	}
+
+	getLinkedCaRecordFromParentMapping(): ExtendedCaRecord {
+		return {
+			"caPn":                 this.params.parentRecord[this.params.propertyMap.get("caPn")] ? this.params.parentRecord[this.params.propertyMap.get("caPn")] : '',
+			"caPnRev":              this.params.parentRecord[this.params.propertyMap.get("caPnRev")] ? this.params.parentRecord[this.params.propertyMap.get("caPnRev")] : '',
+			"partDescription":      this.params.parentRecord[this.params.propertyMap.get("partDescription")] ? this.params.parentRecord[this.params.propertyMap.get("partDescription")] : '',
+			"caSupplier":           this.params.parentRecord[this.params.propertyMap.get("caSupplier")] ? this.params.parentRecord[this.params.propertyMap.get("caSupplier")] : '',
+			"siteCode":             this.params.parentRecord[this.params.propertyMap.get("siteCode")] ? this.params.parentRecord[this.params.propertyMap.get("siteCode")] : '',
+			"workOrder":            this.params.parentRecord[this.params.propertyMap.get("workOrder")] ? this.params.parentRecord[this.params.propertyMap.get("workOrder")] : '',
+			"caCommodity":          this.params.parentRecord[this.params.propertyMap.get("caCommodity")] ? this.params.parentRecord[this.params.propertyMap.get("caCommodity")] : '',
+			"caContract":           this.params.parentRecord[this.params.propertyMap.get("caContract")] ? this.params.parentRecord[this.params.propertyMap.get("caContract")] : '',
+			"caModelNumber":        this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] ? this.params.parentRecord[this.params.propertyMap.get("caModelNumber")] : '',
+			"caProject":            this.params.parentRecord[this.params.propertyMap.get("caProject")] ? this.params.parentRecord[this.params.propertyMap.get("caProject")] : '',
+			"caPo":                 this.params.parentRecord[this.params.propertyMap.get("caPo")] ? this.params.parentRecord[this.params.propertyMap.get("caPo")] : '',
+			"caQtyNc":              this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyNc")] : 0,
+			"caLotQty":             this.params.parentRecord[this.params.propertyMap.get("caLotQty")] ? this.params.parentRecord[this.params.propertyMap.get("caLotQty")] : 0,
+			"caQtyInsp":            this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] ? this.params.parentRecord[this.params.propertyMap.get("caQtyInsp")] : 0,
+			"caLn":                 this.params.parentRecord[this.params.propertyMap.get("caLn")] ? this.params.parentRecord[this.params.propertyMap.get("caLn")] : 0, //PO Line Number
+			"releaseNum":           this.params.parentRecord[this.params.propertyMap.get("releaseNum")] ? this.params.parentRecord[this.params.propertyMap.get("releaseNum")] : 0,
+			"mslLevel":             this.params.parentRecord[this.params.propertyMap.get("mslLevel")] ? this.params.parentRecord[this.params.propertyMap.get("mslLevel")] : '',
+			"caPartCriticality":    this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] ? this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] : '',
+			"caPriority":           this.params.parentRecord[this.params.propertyMap.get("caPriority")] ? this.params.parentRecord[this.params.propertyMap.get("caPriority")] : '',
+			"modLinkSn":            this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] ? this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] : 0,
+			"caLocation":           this.params.parentRecord[this.params.propertyMap.get("caLocation")] ? this.params.parentRecord[this.params.propertyMap.get("caLocation")] : '',
+			"caFactoryCode":        this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] ? this.params.parentRecord[this.params.propertyMap.get("caFactoryCode")] : '',
+			"fracasIdentifier":     this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] ? this.params.parentRecord[this.params.propertyMap.get("fracasIdentifier")] : '',
+			"caProgramcode":        this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] ? this.params.parentRecord[this.params.propertyMap.get("caProgramCode")] : '',
+			"caSummary":            this.params.parentRecord[this.params.propertyMap.get("caSummary")] ? this.params.parentRecord[this.params.propertyMap.get("caSummary")] : '',
+			"caBuyer":              this.params.parentRecord[this.params.propertyMap.get("caBuyer")] ? this.params.parentRecord[this.params.propertyMap.get("caBuyer")] : '',
+			"caSupPn":              this.params.parentRecord[this.params.propertyMap.get("caSupPn")] ? this.params.parentRecord[this.params.propertyMap.get("caSupPn")] : '',
+			"mfgPartNumber":        this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] ? this.params.parentRecord[this.params.propertyMap.get("mfgPartNumber")] : '',
+			"caDrawNum":            this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawNum")] : '',
+			"caDrawRev":            this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] ? this.params.parentRecord[this.params.propertyMap.get("caDrawRev")] : '',
+			"workCenter":           this.params.parentRecord[this.params.propertyMap.get("workCenter")] ? this.params.parentRecord[this.params.propertyMap.get("workCenter")] : '',
+			"planner":              this.params.parentRecord[this.params.propertyMap.get("planner")] ? this.params.parentRecord[this.params.propertyMap.get("planner")] : '',
+			"lotNumber":            this.params.parentRecord[this.params.propertyMap.get("lotNumber")] ? this.params.parentRecord[this.params.propertyMap.get("lotNumber")] : '',
+			"productGroup":         this.params.parentRecord[this.params.propertyMap.get("productGroup")] ? this.params.parentRecord[this.params.propertyMap.get("productGroup")] : '',
+			"productSubgroup":      this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] ? this.params.parentRecord[this.params.propertyMap.get("productSubgroup")] : '',
+			"customerNumber":       this.params.parentRecord[this.params.propertyMap.get("customerNumber")] ? this.params.parentRecord[this.params.propertyMap.get("customerNumber")] : '',
+			"salesOrderNumber":     this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] ? this.params.parentRecord[this.params.propertyMap.get("salesOrderNumber")] : '',
+			"salesOrderLineNumber": this.params.parentRecord[this.params.propertyMap.get("salesOrderLineNumber")] ? this.params.parentRecord[this.params.propertyMap.get("salesOrderLineNumber")] : '',
+			"workSupervisor":       this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] ? this.params.parentRecord[this.params.propertyMap.get("workSupervisor")] : '',
+		};
 	}
 
 	cancelBeforeCreate(): void {

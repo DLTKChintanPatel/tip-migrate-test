@@ -1619,7 +1619,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             });
         };
 
-		let self = this;
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
@@ -1649,6 +1648,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     }
                     if ( e.dataField == 'ismaster' ) {
                         e.editorOptions.disable = true;
+						// e.editorOptions.onValueChanged = function ( args ) {
+                        //     e.setValue(args.value);
+                        //     this.caLinkedDocumentModified = true;
+						// 	this.caLinkedDocToBeSaved = true;
+                        //     this.caLinkedDocumentModifiedRow = e.row.data;
+                        //     this.dataModified();
+                        // };
                     }
                 }
             }
@@ -3180,7 +3186,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 	}
 
-	lookupPartNumber(customElementsOnly: boolean = false) {
+	lookupPartNumber(ignoreClearPnRelatedValues: boolean = false) {
 		if (this.caRecord && this.caRecord.caPn) {
 			let params = {
 				"partNumber": this.caRecord.caPn,
@@ -3193,7 +3199,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 				this.dataModified();
 			});
-		} else if(!customElementsOnly) {
+		} else if (!ignoreClearPnRelatedValues) {
 			this.partInfoFromItemMaster({});
 		}
 	}
