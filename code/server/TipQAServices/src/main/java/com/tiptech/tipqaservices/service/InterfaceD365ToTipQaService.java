@@ -794,110 +794,143 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
+    private List<StgRouting> getSortedHostRoutingList(AgentInfoDTO agentInfo, InterfaceAgentLogDTO interfaceAgentLogDTO, Date lastRan) throws Exception {
+        D365RestService restService = getD365RestService(agentInfo);
+        String companyId = agentInfo.getInterfaceOptions().d365ToQAOptions.companyID;
+        Map<String, Map<String, StgRouting>> hostRoutingList = new HashMap<>(); // <RouteId, <OperationId, StgRouting>> -> since we are getting multiple operationId for same routeId
+
+        String routeOperationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION, companyId, lastRan, agentInfo);
+        ArrayNode routeOperationList = getHostRecords(restService, routeOperationUrl, interfaceAgentLogDTO);
+        for(JsonNode routeOperation: routeOperationList) {
+            String routeId = routeOperation.get("RouteId").asText();
+            String operationId = routeOperation.get("OperationId").asText();
+            if(StringHelper.isNullorEmpty(routeId) || StringHelper.isNullorEmpty(operationId)){
+                continue;
+            }
+            if(!hostRoutingList.containsKey(routeId)){
+                hostRoutingList.put(routeId, new HashMap<>());
+            }
+            if(!hostRoutingList.get(routeId).containsKey(operationId)){
+                StgRouting stgRouting = new StgRouting();
+                stgRouting.generateDefaultValues(agentInfo);
+                stgRouting.setRoutingSequenceId(1L);
+                stgRouting.setSupersedePrev("F");
+                stgRouting.setLaunchExternalType("N");
+                stgRouting.setAltOperation("N");
+                stgRouting.setRouteType("S");
+                stgRouting.setRouteReleased("F");
+                hostRoutingList.get(routeId).put(operationId, stgRouting);
+            }
+            StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION, hostRoutingList.get(routeId).get(operationId), routeOperation);
+            hostRoutingList.get(routeId).put(operationId, stgRouting);
+        }
+
+        String routeVersionV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION, companyId, lastRan, agentInfo);
+        ArrayNode routeVersionV2List = getHostRecords(restService, routeVersionV2Url, interfaceAgentLogDTO);
+        for (JsonNode routeNode: routeVersionV2List) {
+            String routeId = routeNode.get("RouteId").asText();
+            if(!hostRoutingList.containsKey(routeId)){
+                continue;
+            }
+            for(String operationId: hostRoutingList.get(routeId).keySet()){
+                StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION, hostRoutingList.get(routeId).get(operationId), routeNode);
+                hostRoutingList.get(routeId).put(operationId, stgRouting);
+            }
+        }
+
+
+
+        String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, companyId, lastRan, agentInfo);
+        ArrayNode operationList = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
+        Map<String, String> opNameIdMapping = new HashMap<>(); // <OperationName, OperationId>
+        for(JsonNode operation: operationList) {
+            String operationId = operation.get("OperationId").asText();
+            if(StringHelper.isNullorEmpty(operationId)){
+                continue;
+            }
+            for(String routeId: hostRoutingList.keySet()){
+                if(hostRoutingList.get(routeId).containsKey(operationId)){
+                    StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostRoutingList.get(routeId).get(operationId), operation);
+                    if(!StringHelper.isNullorEmpty(stgRouting.getOperationDesc())){
+                        opNameIdMapping.put(stgRouting.getOperationDesc(), operationId);
+                    }
+                    hostRoutingList.get(routeId).put(operationId, stgRouting);
+                }
+            }
+        }
+
+//        The mapping described this API to set WorkOrder.
+//        but the field used to set the property is the same as the field used to create relation with RouteOperationV2 API
+//        so we can use the value from RouteOperationV2 API directly, instead of making another API request.
+//        String productionOrderUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, companyId, lastRan, agentInfo);
+//        ArrayNode productionOrderList = getHostRecords(restService, productionOrderUrl, interfaceAgentLogDTO);
+
+//        don't see any necessity for this API if we are going to use OPERATIONS API for mapping anyway
+//        String routeOperationPropertiesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY, companyId, lastRan, agentInfo);
+//        ArrayNode routeOperationPropertiesList = getHostRecords(restService, routeOperationPropertiesUrl, interfaceAgentLogDTO);
+
+        String resourceEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_RESOURCE_ENTITY, companyId, lastRan, agentInfo);
+        ArrayNode resourceEntityList = getHostRecords(restService, resourceEntityUrl, interfaceAgentLogDTO);
+        for(JsonNode resourceEntity: resourceEntityList) {
+            String resourceEntityName = resourceEntity.get("Name").asText();
+            if(StringHelper.isNullorEmpty(resourceEntityName)){
+                continue;
+            }
+            String operationId = opNameIdMapping.get(resourceEntityName);
+            if(StringHelper.isNullorEmpty(operationId)){
+                continue;
+            }
+            for(String routeId: hostRoutingList.keySet()){
+                if(hostRoutingList.get(routeId).containsKey(operationId)){
+                    StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE.TT_RESOURCE_ENTITY, hostRoutingList.get(routeId).get(operationId), resourceEntity);
+                    hostRoutingList.get(routeId).put(operationId, stgRouting);
+                }
+            }
+        }
+
+        List<StgRouting> stgRoutingList = new ArrayList<>();
+        for(String routeId: hostRoutingList.keySet()){
+            stgRoutingList.addAll(hostRoutingList.get(routeId).values());
+        }
+        stgRoutingList.sort((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate()));
+
+        return stgRoutingList;
+    }
+
     @Override
     public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
-        long logId = interfaceAgentLogDTO.getLogId();
-        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
+
         try {
+            AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'companyID' is empty");
+                return false;
+            }
+
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
-            Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
-            D365RestService restService = getD365RestService(agentInfo);
-            String routeVersionUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION, "", lastRan, agentInfo);
-            String routeOperationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION, "", lastRan, agentInfo);
-            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, "", lastRan, agentInfo);
-            String productionOrderUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, "", lastRan, agentInfo);
-            String routeOperationPropertiesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY, "", lastRan, agentInfo);
-            String resourceEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_RESOURCE_ENTITY, "", lastRan, agentInfo);
+            Date latestHostLastModifiedDate = null;
+            Date currentUTCDate = dateUtils.getCurrentUTCDate();
 
             try {
-                ArrayNode routeOperationList = getHostRecords(restService, routeOperationUrl, interfaceAgentLogDTO);
-                Map<String, JsonNode> routeOperationByRouteId =
-                        StreamSupport.stream(routeOperationList.spliterator(), false)
-                                     .filter(routeOperation -> routeOperation.get("RouteId") != null)
-                                     .collect(Collectors.toMap(
-                                             routeOperation -> routeOperation.get("RouteId").asText(),
-                                             Function.identity(),
-                                             (e1, e2) -> e2
-                                     ));
-                ArrayNode operationList = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
-                Map<String, JsonNode> operationByOperationId =
-                        StreamSupport.stream(operationList.spliterator(), false)
-                                     .filter(operation -> operation.get("OperationId") != null)
-                                     .collect(Collectors.toMap(
-                                             operation -> operation.get("OperationId").asText(),
-                                             Function.identity(),
-                                             (e1, e2) -> e2
-                                     ));
-                // Not used to build data for now. May be needed after feedback.
-                // ArrayNode productionOrderList = getHostRecords(restService, productionOrderUrl, interfaceAgentLogDTO);
-                // Map<String, JsonNode> productionOrderBySourceRouteId =
-                //        StreamSupport.stream(productionOrderList.spliterator(), false)
-                //                     .filter(productionOrder -> productionOrder.get("SourceRouteId") != null)
-                //                     .collect(Collectors.toMap(
-                //                             productionOrder -> productionOrder.get("SourceRouteId").asText(),
-                //                             Function.identity(),
-                //                             (e1, e2) -> e2
-                //                     ));
-                ArrayNode routeOperationPropertiesList = getHostRecords(restService, routeOperationPropertiesUrl, interfaceAgentLogDTO);
-                Map<String, JsonNode> routeOperationPropertiesByRouteId =
-                        StreamSupport.stream(routeOperationPropertiesList.spliterator(), false)
-                                     .filter(routeOperationProperties -> routeOperationProperties.get("RouteId") != null)
-                                     .collect(Collectors.toMap(
-                                             routeOperationProperties -> routeOperationProperties.get("RouteId").asText(),
-                                             Function.identity(),
-                                             (e1, e2) -> e2
-                                     ));
-                // Not used to build data for now. May be needed after feedback.
-                // ArrayNode resourceEntityList = getHostRecords(restService, resourceEntityUrl, interfaceAgentLogDTO);
-                // Map<String, JsonNode> resourceEntityByWrkCtrId =
-                //         StreamSupport.stream(resourceEntityList.spliterator(), false)
-                //                      .filter(resourceEntity -> resourceEntity.get("WrkCtrId") != null)
-                //                      .collect(Collectors.toMap(
-                //                              resourceEntity -> resourceEntity.get("WrkCtrId").asText(),
-                //                              Function.identity(),
-                //                              (e1, e2) -> e2
-                //                      ));
-
-                ArrayNode routeVersions = getHostRecords(restService, routeVersionUrl, interfaceAgentLogDTO);
-                List<StgRouting> stgRoutingList = new ArrayList<>(routeVersions.size());
-                for (JsonNode routeVersion : routeVersions) {
-                    String routeId = routeVersion.get("RouteId").asText();
-                    JsonNode routeOperation = routeOperationByRouteId.get(routeId);
-                    if (routeOperation == null) continue;
-                    String operationId = routeOperation.get("OperationId").asText();
-                    JsonNode operation = operationByOperationId.get(operationId);
-                    // Not used to build data for now. May be needed after feedback.
-                    // JsonNode productionOrder = productionOrderBySourceRouteId.get(operationId);
-                    JsonNode routeOperationProperties = routeOperationPropertiesByRouteId.get(routeId);
-                    // Not used to build data for now. May be needed after feedback.
-                    // String requiredOperationsResourceId = routeOperationProperties.get("RequiredOperationsResourceId").asText();
-                    // JsonNode resourceEntity = resourceEntityByWrkCtrId.get(requiredOperationsResourceId);
-                    StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(
-                            agentInfo, routeVersion, routeOperation, null /* productionOrder */, operation,
-                            routeOperationProperties, null /* resourceEntity */
-                    );
-                    stgRoutingList.add(stgRouting);
-                }
-
-                stgRoutingList.sort(this::compareStgRoutingByHostLastModifiedDate);
-
-                for (StgRouting stgRouting : stgRoutingList) {
+                List<StgRouting> sortedHostRoutingList = getSortedHostRoutingList(agentInfo, interfaceAgentLogDTO, lastRan);
+                for (StgRouting stgRouting: sortedHostRoutingList) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+                    stgRouting.setHostLastImportDate(currentUTCDate);
+                    response = stgRoutingDAO.saveRouting(stgRouting, true, interfaceAgentLogDTO.getLogId(), agentInfo, interfaceAgentLogDTO.getLogs());
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getRouteCode());
                     if (stgRouting.getHostLastModifiedDate() != null) {
-                        currentDate = stgRouting.getHostLastModifiedDate();
+                        latestHostLastModifiedDate = stgRouting.getHostLastModifiedDate();
                     }
                 }
             } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                interfaceDAO.setAgentHostTableDate(hostDateObj, latestHostLastModifiedDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceSAPToTipQaService.processAgentRouting", interfaceAgentLogDTO);
@@ -2098,10 +2131,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     }
 
     private int compareStgPersonnelByHostLastModifiedDate(StgPersonnel a, StgPersonnel b) {
-        return utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate());
-    }
-
-    private int compareStgRoutingByHostLastModifiedDate(StgRouting a, StgRouting b) {
         return utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate());
     }
 

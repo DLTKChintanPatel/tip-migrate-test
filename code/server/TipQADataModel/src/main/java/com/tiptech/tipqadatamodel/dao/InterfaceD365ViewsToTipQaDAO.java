@@ -243,41 +243,26 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgBomLower;
     }
 
-    public StgRouting populateRoutingFromJSON(
-            AgentInfoDTO agentInfo, JsonNode routeVersion, JsonNode routeOperation, JsonNode productionOrder,
-            JsonNode operation, JsonNode routeOperationProperties, JsonNode resourceEntity
-    ) {
-        StgRouting stgRouting = new StgRouting();
-
-        stgRouting.generateDefaultValues(agentInfo);
-        stgRouting.setRoutingSequenceId(1L);
-        stgRouting.setSupersedePrev("F");
-        stgRouting.setLaunchExternalType("N");
-        stgRouting.setAltOperation("N");
-        stgRouting.setRouteType("S");
-        stgRouting.setRouteReleased("F");
-
-        stgRouting.setRouteCode(extractText(routeVersion, "RouteId", null));
-        stgRouting.setOperationCode(extractText(routeOperation, "OperationId", null));
-        // This relation, productionOrder(SourceRouteId) <----> routeOperation(OperationId),
-        // routeOperation(OperationId) == productionOrder(SourceRouteId)
-        // so taking routeOperation(OperationId) instead of productionOrder(SourceRouteId) for now.
-        // TODO: confirm this
-        // stgRouting.setWorkOrder(productionOrder.get("SourceRouteId").asText());
-        stgRouting.setWorkOrder(extractText(routeOperation, "OperationId", null));
-        stgRouting.setRouteDesc(extractText(routeVersion, "VersionName", null));
-        stgRouting.setStepOrder(extractLong(routeOperation, "OperationNumber", 0L));
-        stgRouting.setOperationDesc(extractText(operation, "OperationName", null));
-        stgRouting.setWorkCenter(extractText(routeOperationProperties, "RequiredOperationsResourceId", null)); // TODO: Multiple Field given
-        stgRouting.setWhoModified(extractText(routeVersion, "ModifiBy", null));
-        stgRouting.setDateModified(extractDate(routeVersion, "ModifiDateTime", null));
-        stgRouting.setStepOrderDesc(extractText(operation, "OperationName", null));
-        stgRouting.setHostLastModifiedDate(extractDate(routeVersion, "ModifiDateTime", null));
-        stgRouting.setHostLastImportDate(extractDate(routeVersion, "CreatDateTime", null));
-        stgRouting.setHostOrganization(extractText(routeVersion, "dataAreaId", null));
-        stgRouting.setRoutingSequenceId(extractLong(routeOperation, "NextRouteOperationNumber", 0L));
-        stgRouting.setRouteNumber(extractLong(routeVersion, "RouteId", 0L));
-
+    public StgRouting populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgRouting stgRouting, JsonNode node) throws Exception {
+        if(tableName.equals(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION)){
+            stgRouting.setOperationCode(extractText(node, "OperationId", null));
+            stgRouting.setWorkOrder(extractText(node, "RouteId", null));
+            stgRouting.setStepOrder(extractLong(node, "OperationNumber", 0L));
+            stgRouting.setRoutingSequenceId(extractLong(node, "NextRouteOperationNumber", 0L));
+        } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION)){
+            stgRouting.setRouteCode(extractText(node, "RouteId", null));
+            stgRouting.setRouteDesc(extractText(node, "VersionName", null));
+            stgRouting.setWhoModified(extractText(node, "ModifiBy", null));
+            stgRouting.setDateModified(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
+            stgRouting.setHostLastModifiedDate(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
+            stgRouting.setHostOrganization(extractText(node, "dataAreaId", null));
+            stgRouting.setRouteNumber(extractLong(node, "RouteId", 1L)); // TODO: API sends string here. pending response from CF. setting default value given in HBM
+        } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
+            stgRouting.setOperationDesc(extractText(node, "OperationName", null));
+            stgRouting.setStepOrderDesc(extractText(node, "OperationName", null));
+        } else{
+            stgRouting.setWorkCenter(extractText(node, "WrkCtrId", null));
+        }
         return stgRouting;
     }
 
