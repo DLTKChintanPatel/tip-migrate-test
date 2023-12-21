@@ -11813,3 +11813,6 @@ MECHANICAL_LIFE_WARNING_MINUTES=Mechanical Life Warning Minutes
 STORAGE_LIFE_DAYS=Storage Life Days
 HANDLING_LIFE_MINUTES=Handling Life Minutes
 HANDLING_LIFE_WARNING_MINUTES=Handling Life Warning Minutes
+ENTER_MECHANICAL_LIFE_MINUTES_GREATER_THAN_ZERO=Please enter a Mechanical Life Minutes value greater than 0
+ENTER_HANDLING_LIFE_MINUTES_GREATER_THAN_ZERO=Please enter a Handling Life Minutes value greater than 0
+HANDLING_LIFE_VALUE_CANNOT_BE_GREATER_THAN_MECHANICAL_LIFE_VALUE=The Handling Life value %1% entered cannot be greater than the Mechanical Life Minutes value %2%. Please review.
