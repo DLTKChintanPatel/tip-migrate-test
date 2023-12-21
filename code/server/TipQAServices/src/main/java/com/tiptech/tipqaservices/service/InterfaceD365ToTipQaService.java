@@ -5,57 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
-import com.tiptech.tipqadatamodel.dao.StgBomDAO;
-import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
-import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
-import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
-import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
-import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
-import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
-import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
-import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
-import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.TtQualityAssociationEntityDTO;
-import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -158,6 +109,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     @Autowired
     StgReceiverStockDAO stgReceiverStockDAO;
+
+    @Autowired
+    StgRepairOrderDAO stgRepairOrderDAO;
     
     @Autowired
     StgItemMasterDAO stgItemMasterDAO;
@@ -1656,6 +1610,18 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return comparator;
     }
 
+    private Comparator<StgRepairOrder> compareFunctionForRepairOrder(){
+        Comparator<StgRepairOrder> comparator = new Comparator<StgRepairOrder>() {
+            @Override
+            public int compare(StgRepairOrder appr1, StgRepairOrder appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate(), appr2.getHostLastModifiedDate());
+                return comparison;
+            }
+        };
+
+        return comparator;
+    }
+
     private Comparator<StgWorkOrder> compareFunctionForWorkOrder() {
         Comparator<StgWorkOrder> comparator = new Comparator<StgWorkOrder>() {
             @Override
@@ -1693,7 +1659,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     public Boolean processRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
 
@@ -1705,23 +1670,70 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 return false;
             }
 
-            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_REPAIR_ORDER_V";
-            String viewName = "";
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            D365RestService restService = getD365RestService(agentInfo);
+            String tTPurchaseReturnOrderHeadersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS, agentOptions.companyID, lastRan, agentInfo);
+            String tTPurchaseReturnOrderLinesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES, agentOptions.companyID, lastRan, agentInfo);
 
-            if (!isNull(sessionFactoryDel)) {
-                try {
-
-                } finally {
-
+            try {
+                ArrayNode hostTTPurchaseReturnOrderHeaders = getHostRecords(restService, tTPurchaseReturnOrderHeadersUrl, interfaceAgentLogDTO);
+                ArrayNode hostTTPurchaseReturnOrderLines = getHostRecords(restService, tTPurchaseReturnOrderLinesUrl, interfaceAgentLogDTO);
+                Map<String, StgRepairOrder> hostRepairOrderList = new HashMap<>();
+                for (JsonNode hostRecord : hostTTPurchaseReturnOrderHeaders) {
+                    String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
+                        StgRepairOrder stgRepairOrder = new StgRepairOrder();
+                        hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
+                    }
+                    StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
+                            hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS);
+                    hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
                 }
+
+                for (JsonNode hostRecord : hostTTPurchaseReturnOrderLines) {
+                    String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
+                        continue;
+                    }
+                    StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
+                            hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES);
+                    hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
+                }
+
+                List<StgRepairOrder> sortedHostRepairOrderList = hostRepairOrderList.entrySet().stream()
+                        .sorted(Map.Entry.comparingByValue(compareFunctionForRepairOrder()))
+                        .map(item -> item.getValue()).collect(Collectors.toList());
+
+                for (StgRepairOrder stgRepairOrder : sortedHostRepairOrderList) {
+                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    if (isNull(stgRepairOrder.getPartNumber())) {
+                        continue;
+                    }
+                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Repair Order record: " + stgRepairOrder.getRepairNumber());
+                    stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgRepairOrder.setHostMrpType(agentInfo.getMrpType());
+                    stgRepairOrder.setTransType("A");
+                    stgRepairOrder.setrStatus("A");
+                    response = stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+                    Date hostRecordDate = stgRepairOrder.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
         }
-
         return response;
     }
 
