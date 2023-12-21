@@ -296,7 +296,7 @@ public class CaTypeService {
         caTypeDAO.updateSaveCaTypeRecord(newCaTypeRecord, request.isIsNew());
         caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
         response.setCaTypeRecord(caTypeRecord);
-        if (request.getUseHistory()) {
+        if (!isNull(request.getUseHistory())) {
             DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(caTypeRecord.getAttachmentGrp(), "CA",
                     caTypeRecord.getBusinessUnit(), "A", false);
             dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
