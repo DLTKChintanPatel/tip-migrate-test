@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 12/20/2023
+       date: 12/21/2023
    versions: 10.18
       issue: 2026445
        desc: Insert NC 5 Why Popup data in G_DLL_FORMS table
@@ -10,7 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm231220b'
+select @filename = 'm231221a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
