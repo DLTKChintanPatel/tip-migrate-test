@@ -2387,7 +2387,12 @@ public class TCMInventoryMasterService {
                     existingMemoText = existingMemoText.concat(req.getMassComments());
                     long mtsn = memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn());
                     inventory.setCommentMtsn(mtsn);
-                    inventory.setReasonForAdjustment(req.getMassComments());
+                    
+                    if (isNull(req.getRemainingContainerQtyUpdate()) || !BigDecimal.ZERO.equals(req.getRemainingContainerQtyUpdate())) {
+                        String htmlRemovedStringString = req.getMassComments().replaceAll("<br>", " ").replaceAll("<[^>]+>", "");
+                        String truncatedString = htmlRemovedStringString.substring(0, min(200, htmlRemovedStringString.length()));
+                        inventory.setReasonForAdjustment(truncatedString);
+                    }
                 }
 
                 if(!isNull(req.getAttachmentGroup()) && req.getAttachmentGroup() > 0 ){
