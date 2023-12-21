@@ -518,79 +518,129 @@
             <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WP"  default="'F'" not-null="true"/>
         </property>
         <property name="flowOverSupplier" type="string">
-            <column length="1" name="FLOW_OVER_SUPPLIER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_SUPPLIER" default="'T'" not-null="true">
+                <comment>Flag to check if Supplier field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPartNumber" type="string">
-            <column length="1" name="FLOW_OVER_PART_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PART_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if Part Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverContract" type="string">
-            <column length="1" name="FLOW_OVER_CONTRACT" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_CONTRACT" default="'T'" not-null="true">
+                <comment>Flag to check if Contract field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverProject" type="string">
-            <column length="1" name="FLOW_OVER_PROJECT" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PROJECT" default="'T'" not-null="true">
+                <comment>Flag to check if Project field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPoNumber" type="string">
-            <column length="1" name="FLOW_OVER_PO_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PO_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if PO Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverProductGroup" type="string">
-            <column length="1" name="FLOW_OVER_PRODUCT_GROUP" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PRODUCT_GROUP" default="'T'" not-null="true">
+                <comment>Flag to check if Product Group field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverProgramCode" type="string">
-            <column length="1" name="FLOW_OVER_PROGRAM_CODE" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PROGRAM_CODE" default="'T'" not-null="true">
+                <comment>Flag to check if Program Code field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPlanner" type="string">
-            <column length="1" name="FLOW_OVER_PLANNER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PLANNER" default="'T'" not-null="true">
+                <comment>Flag to check if Planner field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverCustomer" type="string">
-            <column length="1" name="FLOW_OVER_CUSTOMER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_CUSTOMER" default="'T'" not-null="true">
+                <comment>Flag to check if Customer field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverProductSubGroup" type="string">
-            <column length="1" name="FLOW_OVER_PRODUCT_SUB_GROUP" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PRODUCT_SUB_GROUP" default="'T'" not-null="true">
+                <comment>Flag to check if Product Sub Group field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverManufacturerPartNumber" type="string">
-            <column length="1" name="FLOW_OVER_MANUFACTURER_PART_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_MANUFACTURER_PART_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if Manufacturer Part Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPartCriticality" type="string">
-            <column length="1" name="FLOW_OVER_PART_CRITICALITY" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PART_CRITICALITY" default="'T'" not-null="true">
+                <comment>Flag to check if Part Criticality field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverSalesOrderNumber" type="string">
-            <column length="1" name="FLOW_OVER_SALES_ORDER_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_SALES_ORDER_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if Sales Order Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverSalesOrderLineNumber" type="string">
-            <column length="1" name="FLOW_OVER_SALES_ORDER_LINE_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_SALES_ORDER_LINE_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if Sales Order Line Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverSiteCode" type="string">
-            <column length="1" name="FLOW_OVER_SITE_CODE" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_SITE_CODE" default="'T'" not-null="true">
+                <comment>Flag to check if Site Code field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverBuyer" type="string">
-            <column length="1" name="FLOW_OVER_BUYER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_BUYER" default="'T'" not-null="true">
+                <comment>Flag to check if Buyer field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPriority" type="string">
-            <column length="1" name="FLOW_OVER_PRIORITY" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PRIORITY" default="'T'" not-null="true">
+                <comment>Flag to check if Priority field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverReleaseNumber" type="string">
-            <column length="1" name="FLOW_OVER_RELEASE_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_RELEASE_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if Release Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPartRevision" type="string">
-            <column length="1" name="FLOW_OVER_PART_REVISION" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PART_REVISION" default="'T'" not-null="true">
+                <comment>Flag to check if Part Revision field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverCommodityCode" type="string">
-            <column length="1" name="FLOW_OVER_COMMODITY_CODE" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_COMMODITY_CODE" default="'T'" not-null="true">
+                <comment>Flag to check if Commodity Code field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverSummary" type="string">
-            <column length="1" name="FLOW_OVER_SUMMARY" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_SUMMARY" default="'T'" not-null="true">
+                <comment>Flag to check if Summary field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverEndUsePartModelNumber" type="string">
-            <column length="1" name="FLOW_OVER_END_USE_PART_MODEL_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_END_USE_PART_MODEL_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if End Use Part Model Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPartDescription" type="string">
-            <column length="1" name="FLOW_OVER_PART_DESCRIPTION" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PART_DESCRIPTION" default="'T'" not-null="true">
+                <comment>Flag to check if Part Description field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverPoLineNumber" type="string">
-            <column length="1" name="FLOW_OVER_PO_LINE_NUMBER" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_PO_LINE_NUMBER" default="'T'" not-null="true">
+                <comment>Flag to check if PO Line Number field value should be flowed over</comment>
+            </column>
         </property>
         <property name="flowOverChangeDescription" type="string">
-            <column length="1" name="FLOW_OVER_CHANGE_DESCRIPTION" default="'F'" not-null="true"/>
+            <column length="1" name="FLOW_OVER_CHANGE_DESCRIPTION" default="'T'" not-null="true">
+                <comment>Flag to check if Change Description field value should be flowed over</comment>
+            </column>
         </property>
 
     </class>
