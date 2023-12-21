@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -237,41 +238,26 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgBomLower;
     }
 
-    public StgRouting populateRoutingFromJSON(
-            AgentInfoDTO agentInfo, JsonNode routeVersion, JsonNode routeOperation, JsonNode productionOrder,
-            JsonNode operation, JsonNode routeOperationProperties, JsonNode resourceEntity
-    ) {
-        StgRouting stgRouting = new StgRouting();
-
-        stgRouting.generateDefaultValues(agentInfo);
-        stgRouting.setRoutingSequenceId(1L);
-        stgRouting.setSupersedePrev("F");
-        stgRouting.setLaunchExternalType("N");
-        stgRouting.setAltOperation("N");
-        stgRouting.setRouteType("S");
-        stgRouting.setRouteReleased("F");
-
-        stgRouting.setRouteCode(extractText(routeVersion, "RouteId", null));
-        stgRouting.setOperationCode(extractText(routeOperation, "OperationId", null));
-        // This relation, productionOrder(SourceRouteId) <----> routeOperation(OperationId),
-        // routeOperation(OperationId) == productionOrder(SourceRouteId)
-        // so taking routeOperation(OperationId) instead of productionOrder(SourceRouteId) for now.
-        // TODO: confirm this
-        // stgRouting.setWorkOrder(productionOrder.get("SourceRouteId").asText());
-        stgRouting.setWorkOrder(extractText(routeOperation, "OperationId", null));
-        stgRouting.setRouteDesc(extractText(routeVersion, "VersionName", null));
-        stgRouting.setStepOrder(extractLong(routeOperation, "OperationNumber", 0L));
-        stgRouting.setOperationDesc(extractText(operation, "OperationName", null));
-        stgRouting.setWorkCenter(extractText(routeOperationProperties, "RequiredOperationsResourceId", null)); // TODO: Multiple Field given
-        stgRouting.setWhoModified(extractText(routeVersion, "ModifiBy", null));
-        stgRouting.setDateModified(extractDate(routeVersion, "ModifiDateTime", null));
-        stgRouting.setStepOrderDesc(extractText(operation, "OperationName", null));
-        stgRouting.setHostLastModifiedDate(extractDate(routeVersion, "ModifiDateTime", null));
-        stgRouting.setHostLastImportDate(extractDate(routeVersion, "CreatDateTime", null));
-        stgRouting.setHostOrganization(extractText(routeVersion, "dataAreaId", null));
-        stgRouting.setRoutingSequenceId(extractLong(routeOperation, "NextRouteOperationNumber", 0L));
-        stgRouting.setRouteNumber(extractLong(routeVersion, "RouteId", 0L));
-
+    public StgRouting populateRoutingFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgRouting stgRouting, JsonNode node) throws Exception {
+        if(tableName.equals(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION)){
+            stgRouting.setOperationCode(extractText(node, "OperationId", null));
+            stgRouting.setWorkOrder(extractText(node, "RouteId", null));
+            stgRouting.setStepOrder(extractLong(node, "OperationNumber", 0L));
+            stgRouting.setRoutingSequenceId(extractLong(node, "NextRouteOperationNumber", 0L));
+        } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION)){
+            stgRouting.setRouteCode(extractText(node, "RouteId", null));
+            stgRouting.setRouteDesc(extractText(node, "VersionName", null));
+            stgRouting.setWhoModified(extractText(node, "ModifiBy", null));
+            stgRouting.setDateModified(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
+            stgRouting.setHostLastModifiedDate(getDateObjectFromHostRecord(node.get("ModifiDateTime")));
+            stgRouting.setHostOrganization(extractText(node, "dataAreaId", null));
+            stgRouting.setRouteNumber(extractLong(node, "RouteId", 1L)); // TODO: API sends string here. pending response from CF. setting default value given in HBM
+        } else if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
+            stgRouting.setOperationDesc(extractText(node, "OperationName", null));
+            stgRouting.setStepOrderDesc(extractText(node, "OperationName", null));
+        } else{
+            stgRouting.setWorkCenter(extractText(node, "WrkCtrId", null));
+        }
         return stgRouting;
     }
 
@@ -401,6 +387,22 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return date;
     }
 
+    public StgRepairOrder populateRepairOrderFromJSON(JsonNode repairOrderObject, StgRepairOrder stgRepairOrder, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS.equals(agentName)) {
+            stgRepairOrder.setRepairOrderId(repairOrderObject.get("PurchaseOrderNumber").asLong());
+            stgRepairOrder.setRepairNumber(repairOrderObject.get("ReturnItemNum").asText());
+            stgRepairOrder.setDateCreated(getDateObjectFromHostRecord(repairOrderObject.get("CreateDateTime")));
+            stgRepairOrder.setHostLastImportDate(getDateObjectFromHostRecord(repairOrderObject.get("CreateDateTime")));
+            stgRepairOrder.setHostOrganization(repairOrderObject.get("dataAreaId").asText());
+            stgRepairOrder.setHostLastModifiedDate(getDateObjectFromHostRecord(repairOrderObject.get("ModifyDateTime")));
+        }else if(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES.equals(agentName)){
+            stgRepairOrder.setPartNumber(repairOrderObject.get("ItemNumber").asText());
+            stgRepairOrder.setQuantity(BigDecimal.valueOf(repairOrderObject.get("OrderedPurchaseQuantity").asDouble()));
+            stgRepairOrder.setUnitOfMeasure(repairOrderObject.get("PurchaseUnitSymbol").asText());
+        }
+        return stgRepairOrder;
+    }
+
     public StgReceiverStock populateReceiverStockFromJSON(JsonNode receiverStockObject, StgReceiverStock stgReceiverStock) throws Exception {
         stgReceiverStock.setReceiverNum(receiverStockObject.get("PackingSlipId").asText());
         stgReceiverStock.setQtyStocked(receiverStockObject.get("Qty").decimalValue());
@@ -417,24 +419,25 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkCenter;
     }
 
-    public StgOperation populateOperationFromJSON(JsonNode operationObject, JsonNode ttQualityAssociationEntityJson, AgentInfoDTO agentInfo) throws Exception {
-        StgOperation stgOperation = new StgOperation();
-        stgOperation.setrStatus("A");
-        stgOperation.setTransType("A");
-        stgOperation.setHostMrpType(agentInfo.getMrpType());
-        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-        // stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); // TODO: This mapping does not make sense. The json has string.
-        stgOperation.setHostOrganization((operationObject.get("dataAreaId") != null) ? operationObject.get("dataAreaId").asText() : "");
-        stgOperation.setOperationCode((operationObject.get("OperationId") != null) ? operationObject.get("OperationId").asText() : "");
-        stgOperation.setOperationDesc(operationObject.get("OperationName").asText());
-        // stgOperation.setStandardOperationId(operationObject.get("OperationId").asLong()); // TODO: This mapping does not make sense. The json has string.
-        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("TTModifiedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
-        stgOperation.setHostLastImportDate(new Date(operationObject.get("TTCreatedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
-        // TODO: set using ttQualityAssociationEntityJson
-        // stgOperation.setOpControlInspection();
-        // stgOperation.setOpControlManufacturing();
-        // stgOperation.setOpControlOsp();
+    public StgOperation populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgOperation stgOperation, JsonNode operationObject) throws Exception {
+        if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
+            stgOperation.setHostOrganization(extractText(operationObject, "dataAreaId", ""));
+            stgOperation.setOperationCode(extractText(operationObject, "OperationId", ""));
+            stgOperation.setOperationDesc(extractText(operationObject, "OperationName", null));
+            stgOperation.setHostLastModifiedDate(getDateObjectFromHostRecord(operationObject.get("TTModifiedDateTime_RouteOprTable")));
+        } else{
+            stgOperation.setOpControlInspection(findInspectionRequired(operationObject));
+        }
         return stgOperation;
+    }
+
+    private String findInspectionRequired(JsonNode jsonNode){
+        if((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
+                && !StringHelper.isNullorEmpty(jsonNode.get("DocumentType").asText())
+                && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText())){
+            return "T";
+        }
+        return "F";
     }
 
     private static String extractText(JsonNode jsonNode, String filedName, String defaultValue) {

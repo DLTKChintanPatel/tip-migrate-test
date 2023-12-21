@@ -548,6 +548,7 @@ public final class EnumTypes {
         OPERATION_OUT_WO_CLOSE ("OperationOutWoClose"),
         DEPARTMENT ("Department"),
         OPERATION ("Operation"),
+        QUALITYASSOCIATIONENTITY("TTQualityAssociationEntity"),
         WORK_CENTER ("WorkCenter"),
         SR_MONTHLY_RESULT("SRMNTHRSLT"),
         ESCALATION("ESCALATION"),
@@ -597,7 +598,9 @@ public final class EnumTypes {
         REC_VEND_RECEIPT("TTVendPackingSlipJours"),
         PURCHASE_ORDER_HEADER_V2("PurchaseOrderHeaderV2"),
         PURCHASE_ORDER_LINE_V2("PurchaseOrderLineV2"),
-        TT_QUALITY_ASSOCIATION_ENTITY("TTQualityAssociationEntity");
+        TT_QUALITY_ASSOCIATION_ENTITY("TTQualityAssociationEntity"),
+        TT_PURCHASE_RETURN_ORDER_HEADERS("TTPurchaseReturnOrderHeaders"),
+        TT_PURCHASE_RETURN_ORDER_LINES("TTPurchaseReturnOrderLines");
         
         private final String value;
         
