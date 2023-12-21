@@ -5,54 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
-import com.tiptech.tipqadatamodel.dao.StgBomDAO;
-import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
-import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
-import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
-import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
-import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
-import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.StgReceiverStockDAO;
-import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialAssignDAO;
-import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
-import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
-import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
-import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
-import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
-import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.TtQualityAssociationEntityDTO;
-import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -79,7 +33,6 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -149,10 +102,16 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     private StgWoPickListDAO stgWoPickListDAO;
 
     @Autowired
+    private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
+
+    @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
 
     @Autowired
     StgReceiverStockDAO stgReceiverStockDAO;
+
+    @Autowired
+    StgRepairOrderDAO stgRepairOrderDAO;
     
     @Autowired
     StgItemMasterDAO stgItemMasterDAO;
@@ -165,6 +124,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    private StgWorkOrderRouteHeaderDAO stgWorkOrderRouteHeaderDAO;
     
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceD365ViewsToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.D365);
@@ -172,6 +134,40 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     }
 
     private ArrayNode getHostRecords(D365RestService restService, String url, InterfaceAgentLogDTO logDTO) throws Exception {
+        ArrayNode records = JsonNodeFactory.instance.arrayNode();
+        boolean isThereUrl = true;
+        JsonNode hostResponse;
+
+        long skipLimit = 0;
+        String baseUrl = url;
+        while(isThereUrl){
+            hostResponse = getHostResponse(restService, url, logDTO);
+            if(hostResponse.has("value")){
+                records.addAll((ArrayNode) hostResponse.get("value"));
+            }
+            if(hostResponse.has("@odata.nextLink")){
+                url = addDataLimitToTheUrl(baseUrl,skipLimit);
+                skipLimit++;
+            } else {
+                isThereUrl = false;
+            }
+        }
+
+        return records;
+    }
+
+    private String addDataLimitToTheUrl(String url, long skipLimit) {
+        String modifiedUrl = url;
+        if(skipLimit == 0) {
+            modifiedUrl += "&$top=10000";
+        } else {
+            modifiedUrl += ("&$skip="+(skipLimit*10000)+"&$top=10000");
+        }
+
+        return modifiedUrl;
+    }
+
+    private JsonNode getHostResponse(D365RestService restService, String url, InterfaceAgentLogDTO logDTO) throws Exception {
         ResponseEntity<String> restResponse = restService.get(url);
         HttpStatus responseStatus = restResponse.getStatusCode();
         if (responseStatus != HttpStatus.OK) {
@@ -180,8 +176,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             return new ArrayNode(JsonNodeFactory.instance);
         }
         ObjectMapper objectMapper = new ObjectMapper();
-        JsonNode response = objectMapper.readTree(restResponse.getBody());
-        return (ArrayNode) response.get("value");
+        return objectMapper.readTree(restResponse.getBody());
     }
 
     @Override
@@ -210,13 +205,18 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             D365RestService restService = getD365RestService(agentInfo);
-            String itemMasterReleasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2, lastRan, agentInfo);
-            String itemMasterProductDefaultOrderSettingsV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3, lastRan, agentInfo);
-            String itemMasterTrackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS, lastRan, agentInfo);
-            String itemMasterTrackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY, lastRan, agentInfo);
-            String itemMasterProductCategoryEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_CATEGORY_ENTITY, lastRan, agentInfo);
-            String itemMasterProductSafetyDataSheetEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY, lastRan, agentInfo);
-            String itemMasterQualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY, lastRan, agentInfo);
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(isNull(agentOptions.companyID) || agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
+                return false;
+            }
+            String itemMasterReleasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_RELEASED_PRODUCTS_V2, agentOptions.companyID, lastRan, agentInfo);
+            String itemMasterProductDefaultOrderSettingsV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_DEFAULT_ORDER_SETTINGS_V3, agentOptions.companyID, lastRan, agentInfo);
+            String itemMasterTrackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS, agentOptions.companyID, lastRan, agentInfo);
+            String itemMasterTrackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_NUMBER_GROUP_ENTITY, agentOptions.companyID, lastRan, agentInfo);
+            String itemMasterProductCategoryEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_CATEGORY_ENTITY, agentOptions.companyID, lastRan, agentInfo);
+            String itemMasterProductSafetyDataSheetEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY, agentOptions.companyID, lastRan, agentInfo);
+            String itemMasterQualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_QUALITY_ASSOCIATION_ENTITY, agentOptions.companyID, lastRan, agentInfo);
 
             itemMasterProductDefaultOrderSettingsV3Url = addWareHouseFilter(agentInfo.getInterfaceOptions().d365ToQAOptions, itemMasterProductDefaultOrderSettingsV3Url, "ProcurementWarehouseId");
 
@@ -620,18 +620,22 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-    public boolean processSubAgentWoRouting(InterfaceAgentLogDTO interfaceAgentLogDTO, Map<String, StgWorkOrder> hostWorkOrderList) throws Exception {
-        boolean response = false;
+    public boolean processSubAgentWoRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         long logId = interfaceAgentLogDTO.getLogId();
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-
         try {
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
-            Date lastRan = null;
-            Date hostRecordDate = null;
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            String tableName = "WO_ROUTING";
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            D365RestService restService = getD365RestService(agentInfo);
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            String prodOrdRouteOperationsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ROUTE_OPERATIONS, agentOptions.companyID, lastRan, agentInfo);
+            String qualityAssocUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, agentOptions.companyID, lastRan, agentInfo);
             int numberOfRoutingRecInsertedIntoStgTbl = 0;
             int numberOfRoutingOpRecInsertedIntoStgTbl = 0;
             try {
@@ -721,113 +725,69 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-        D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-        int totalProcessedBomUpper = 0;
-
+        int totalBomUpperRecCount = 0;
+        int totalBomLowerRecCount = 0;
         try {
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM Upper", logs);
-            String tableName = "WORK_ORDER_BOM";
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER_BOM", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
-            if (agentOptions.companyID == null || agentOptions.companyID.isEmpty()) {
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Work Order BOM filter 'Company ID' is empty", logs);
-                return false;
-            }
             Date currentDate = null;
-            SessionFactory sessionFactoryD365 = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_WOBOM_UPPER_V";
-            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryD365));
-            String lowerViewStr = "TIPQA_WOBOM_LOWER_V";
-            String lowerViewName = getFullyQualifiedViewName(lowerViewStr, getSchemaName(sessionFactoryD365));
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
 
-            if (!isNull(sessionFactoryD365)) {
-                try {
-//                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
-//                    Boolean lowerViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, lowerViewStr, agentInfo);
-//                    if (!isMainViewPresent) {
-//                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-//                                "Work Order BOM Upper View: " + mainViewName + " is missing");
-//                        return false;
-//                    }
-//                    if(!lowerViewPresent) {
-//                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,  //ERROR RETURN ? OR WARNING AND  PROCESS ONLY UPPER
-//                                "Work Order BOM Lower View: " + lowerViewName + " is missing");
-//                        return false;
-//                    }
-//
-//                    // To check view version
-//                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
-//                    String warPath = context.getRealPath("");
-//                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-//                    if (versionInfoResponse.getCostpointViewVersion() != null) {
-//                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-//                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryDeltek, agentOptions, mainViewName,
-//                                lastRan, agentInfo, manifestViewVersion);
-//                        if (!viewVersionMatch) {
-//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM Upper View: " + mainViewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
-//                            return false;
-//                        }
-//                    }
-                    List<Object[]> hostWoBomUpperList = null; // = interfaceDeltekToTipQaDAO.getHostWoBomUppers(sessionFactoryDeltek,agentOptions, mainViewName, lastRan, agentInfo);
+            try {
+                // handle BOM upper records
+                Map<String, StgBomUpper> hostBomUpperList = getHostWorkOrderBomUpperList(lastRan, interfaceAgentLogDTO, agentInfo);
+                List<StgBomUpper> sortedHostBomUpperList = hostBomUpperList.entrySet().stream()
+                        .sorted((entry1, entry2) -> utilService.nullComparison(
+                                entry1.getValue().getHostLastModifiedDate(),
+                                entry2.getValue().getHostLastModifiedDate()
+                        ))
+                        .map(item->item.getValue()).collect(Collectors.toList());
 
-                    currentDate = lastRan;
-                    Date hostRecordDate = null;
-                    for (Object[] upperQueryResult : hostWoBomUpperList) {
-                        if (AgentUtil.shouldForceStopAgent(agentInfo)) {
-                            break;
-                        }
-                        ObjectMapper objectMapper = new ObjectMapper();
-                        JsonNode bomUpperJson = objectMapper.createObjectNode(); // TODO: populate through API
-                        // the following method's definition has been modified
-                        // commented the line to avoid error for now
-                        // update this method call after coding for BOM Agent processing method is completed
-                        // StgBomUpper bomUpper = interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpperJson, agentInfo);
-
-
-//                        boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
-//                        if(shouldProcessRecord) {
-//                            String workOrder = bomUpper.getWorkOrder();
-//                            boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
-//                            if (!isWorkOrderExist) {
-//                                currentDate = null;
-//                                continue;
-//                            }
-//                            StgWorkOrder workOrderObjectInSystem = getWorkOrderInSystem(workOrder, agentInfo.getBusinessUnit());
-//                            if (isNull(workOrderObjectInSystem)) {
-//                                continue;
-//                            }
-//                            bomUpper.generateDefaultValues(agentInfo);
-//                            bomUpper.setHostLastImportDate(dateUtils.getCurrentUTCDate());
-//                            hostRecordDate = bomUpper.getHostLastModifiedDate();
-//                            if (stgBomDAO.saveBomUpper(bomUpper, true, logId, agentInfo, logs)) {
-//                                totalProcessedBomUpper++;
-//                            }
-//                            processWorkOrderBomLower(agentInfo, logId, agentOptions, logs, workOrderObjectInSystem, lowerViewName, bomUpper.getBomUpperId(), interfaceAgentLogDTO);
-//                            if (!isNull(hostRecordDate) && !isNull(currentDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
-//                                currentDate = hostRecordDate;
-//                            }
-//                        }
+                for(StgBomUpper stgBomUpper: sortedHostBomUpperList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
                     }
-                    response = true;
-                } finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+
+                    stgBomUpper.setHostLastImportDate(hostLastImportDate);
+                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber());
+                    response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, interfaceAgentLogDTO.getLogs()); // TODO: check
+                    totalBomUpperRecCount++;
+
+                    Date hostRecordDate = stgBomUpper.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
                 }
+
+                // handle BOM lower records
+                Map<String, StgBomLower> hostBomLowerList = getHostWorkOrderBomLowerList(hostBomUpperList, lastRan, interfaceAgentLogDTO, agentInfo);
+                List<StgBomLower> sortedHostBomLowerList = hostBomLowerList.entrySet().stream()
+                        .sorted((entry1, entry2) -> utilService.nullComparison(
+                                entry1.getValue().getLlHostLastModifiedDate(),
+                                entry2.getValue().getLlHostLastModifiedDate()
+                        ))
+                        .map(item->item.getValue()).collect(Collectors.toList());
+                for(StgBomLower stgBomLower: sortedHostBomLowerList){
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)){
+                        break;
+                    }
+                    stgBomLower.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                    response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+                    totalBomLowerRecCount++;
+                }
+
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
-        } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceD365ToTipQAService.processWorkOrderBomUpper Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceD365ToTipQAService.processWorkOrderBomUpper Exception: ", e);
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processAgentBom", interfaceAgentLogDTO);
 
         } finally {
-            if (totalProcessedBomUpper > 0) {
-                utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_UPPER.getValue(), totalProcessedBomUpper);
-            }
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Work Order Bom Upper", logs);
+            completeAgentLogForAgent("Bom", interfaceAgentLogDTO);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_UPPER.getValue(), totalBomUpperRecCount);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_LOWER.getValue(), totalBomLowerRecCount);
         }
         return response;
     }
@@ -883,12 +843,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            String routeVersionUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION, lastRan, agentInfo);
-            String routeOperationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION, lastRan, agentInfo);
-            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, lastRan, agentInfo);
-            String productionOrderUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, lastRan, agentInfo);
-            String routeOperationPropertiesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY, lastRan, agentInfo);
-            String resourceEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_RESOURCE_ENTITY, lastRan, agentInfo);
+            String routeVersionUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_VERSION, "", lastRan, agentInfo);
+            String routeOperationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.ROUTE_OPERATION, "", lastRan, agentInfo);
+            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, "", lastRan, agentInfo);
+            String productionOrderUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, "", lastRan, agentInfo);
+            String routeOperationPropertiesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_ROUTE_OPERATION_PROPERTIES_RESOURCE_REQUIREMENT_ENTITY, "", lastRan, agentInfo);
+            String resourceEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_RESOURCE_ENTITY, "", lastRan, agentInfo);
 
             try {
                 ArrayNode routeOperationList = getHostRecords(restService, routeOperationUrl, interfaceAgentLogDTO);
@@ -1003,9 +963,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             D365RestService restService = getD365RestService(agentInfo);
-            String purchaseOrderHeaderV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2, lastRan, agentInfo);
-            String purchaseOrderlineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, lastRan, agentInfo);
-            String tTQualityAssociationEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY, lastRan, agentInfo);
+            String purchaseOrderHeaderV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2, "", lastRan, agentInfo);
+            String purchaseOrderlineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, "", lastRan, agentInfo);
+            String tTQualityAssociationEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY, "", lastRan, agentInfo);
     
             purchaseOrderHeaderV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderHeaderV2Url, "DefaultReceivingWarehouseId");
             purchaseOrderlineV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderlineV2Url, "ReceivingWarehouseId");
@@ -1279,6 +1239,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'companyID' is empty");
+                return false;
+            }
+
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR", interfaceTimeZoneId);
@@ -1286,7 +1252,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            String vendorUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.VENDOR, lastRan, agentInfo);
+            String vendorUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.VENDOR, agentOptions.companyID, lastRan, agentInfo);
             try {
                 ArrayNode hostVendors = getHostRecords(restService, vendorUrl, logDTO);
                 List<Pair<JsonNode, StgVendor>> hostVendorList = new ArrayList<>();
@@ -1418,7 +1384,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     private Map<String, StgBomUpper> getHostBomUpperList(Date lastRan, InterfaceAgentLogDTO interfaceAgentLogDTO, AgentInfoDTO agentInfo) throws Exception {
         D365RestService restService = getD365RestService(agentInfo);
-        String bomUpperV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMUPPERSVERSIONV3, lastRan, agentInfo);
+        String bomUpperV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMUPPERSVERSIONV3, "", lastRan, agentInfo);
         ArrayNode hostBomUppers = getHostRecords(restService, bomUpperV3Url, interfaceAgentLogDTO);
         Map<String, StgBomUpper> hostBomUpperList = new HashMap<>();
 
@@ -1428,7 +1394,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 StgBomUpper stgBomUpper = new StgBomUpper();
                 hostBomUpperList.put(bomId, stgBomUpper);
             }
-            StgBomUpper stgBomUpper = interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpperObject, hostBomUpperList.get(bomId), agentInfo);
+            StgBomUpper stgBomUpper = interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpperObject, hostBomUpperList.get(bomId), agentInfo, false);
             hostBomUpperList.put(bomId, stgBomUpper);
         }
 
@@ -1439,7 +1405,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         D365RestService restService = getD365RestService(agentInfo);
         Map<String, StgBomLower> hostBomLowerList = new HashMap<>();
 
-        String bomLowerV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3, lastRan, agentInfo);
+        String bomLowerV3Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.BOMLOWERLINESV3, "", lastRan, agentInfo);
         ArrayNode bomLowerV3Records = getHostRecords(restService, bomLowerV3Url, interfaceAgentLogDTO);
         Map<String, String> itemNumberBomIdRelation = new HashMap<>(); // <ItemNumber, BomId>
         for (JsonNode bomLowerObject : bomLowerV3Records) {
@@ -1468,7 +1434,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS, lastRan, agentInfo);
+        String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS, "", lastRan, agentInfo);
         ArrayNode productionOrdersRecords = getHostRecords(restService, productionOrdersUrl, interfaceAgentLogDTO);
         for (JsonNode bomLowerObject : productionOrdersRecords) {
             String bomLowerId = bomLowerObject.get("SourceBOMId").asText();
@@ -1478,7 +1444,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String releasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2, lastRan, agentInfo);
+        String releasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2, "", lastRan, agentInfo);
         ArrayNode releasedProductsRecords = getHostRecords(restService, releasedProductsV2Url, interfaceAgentLogDTO);
         Map<String, String> trackingDimensionGroupNameBomIdRelation = new HashMap<>(); // <TrackingDimensionGroupName, BomId>
         Map<String, String> batchNumberGroupCodeBomIdRelation = new HashMap<>(); // <BatchNumberGroupCode, BomId>
@@ -1500,7 +1466,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String trackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS, lastRan, agentInfo);
+        String trackingDimensionGroupsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGDIMENSIONGROUPS, "", lastRan, agentInfo);
         ArrayNode trackingDimensionGroupsRecords = getHostRecords(restService, trackingDimensionGroupsUrl, interfaceAgentLogDTO);
         for (JsonNode bomLowerObject : trackingDimensionGroupsRecords) {
             String groupName = bomLowerObject.get("GroupName").asText();
@@ -1514,7 +1480,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String trackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY, lastRan, agentInfo);
+        String trackingNumberGroupEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY, "", lastRan, agentInfo);
         ArrayNode trackingNumberGroupEntityRecords = getHostRecords(restService, trackingNumberGroupEntityUrl, interfaceAgentLogDTO);
         for (JsonNode bomLowerObject : trackingNumberGroupEntityRecords) {
             String numGroupId = bomLowerObject.get("NumGroupId").asText();
@@ -1545,8 +1511,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            String projectUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT, lastRan, agentInfo);
-            String projectManagementUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT_MANAGEMENT, lastRan, agentInfo);
+            String projectUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT, "", lastRan, agentInfo);
+            String projectManagementUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT_MANAGEMENT, "", lastRan, agentInfo);
 
             try {
                 ArrayNode hostProjects = getHostRecords(restService, projectUrl, logDTO);
@@ -1680,10 +1646,34 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return comparator;
     }
 
+    private Comparator<StgRepairOrder> compareFunctionForRepairOrder(){
+        Comparator<StgRepairOrder> comparator = new Comparator<StgRepairOrder>() {
+            @Override
+            public int compare(StgRepairOrder appr1, StgRepairOrder appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate(), appr2.getHostLastModifiedDate());
+                return comparison;
+            }
+        };
+
+        return comparator;
+    }
+
     private Comparator<StgWorkOrder> compareFunctionForWorkOrder() {
         Comparator<StgWorkOrder> comparator = new Comparator<StgWorkOrder>() {
             @Override
             public int compare(StgWorkOrder appr1, StgWorkOrder appr2) {
+                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate(), appr2.getHostLastModifiedDate());
+                return comparison;
+            }
+        };
+
+        return comparator;
+    }
+
+    private Comparator<StgWorkOrderRouteHeader> compareFunctionForWoRouteHeader() {
+        Comparator<StgWorkOrderRouteHeader> comparator = new Comparator<StgWorkOrderRouteHeader>() {
+            @Override
+            public int compare(StgWorkOrderRouteHeader appr1, StgWorkOrderRouteHeader appr2) {
                 int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate(), appr2.getHostLastModifiedDate());
                 return comparison;
             }
@@ -1705,7 +1695,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     public Boolean processRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
 
@@ -1717,23 +1706,70 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 return false;
             }
 
-            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_REPAIR_ORDER_V";
-            String viewName = "";
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            D365RestService restService = getD365RestService(agentInfo);
+            String tTPurchaseReturnOrderHeadersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS, agentOptions.companyID, lastRan, agentInfo);
+            String tTPurchaseReturnOrderLinesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES, agentOptions.companyID, lastRan, agentInfo);
 
-            if (!isNull(sessionFactoryDel)) {
-                try {
-
-                } finally {
-
+            try {
+                ArrayNode hostTTPurchaseReturnOrderHeaders = getHostRecords(restService, tTPurchaseReturnOrderHeadersUrl, interfaceAgentLogDTO);
+                ArrayNode hostTTPurchaseReturnOrderLines = getHostRecords(restService, tTPurchaseReturnOrderLinesUrl, interfaceAgentLogDTO);
+                Map<String, StgRepairOrder> hostRepairOrderList = new HashMap<>();
+                for (JsonNode hostRecord : hostTTPurchaseReturnOrderHeaders) {
+                    String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
+                        StgRepairOrder stgRepairOrder = new StgRepairOrder();
+                        hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
+                    }
+                    StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
+                            hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS);
+                    hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
                 }
+
+                for (JsonNode hostRecord : hostTTPurchaseReturnOrderLines) {
+                    String purchaseOrderNumber = hostRecord.get("PurchaseOrderNumber").asText();
+                    if (!hostRepairOrderList.containsKey(purchaseOrderNumber)) {
+                        continue;
+                    }
+                    StgRepairOrder stgRepairOrder = interfaceD365ViewsToTipQaDAO.populateRepairOrderFromJSON(hostRecord,
+                            hostRepairOrderList.get(purchaseOrderNumber), EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES);
+                    hostRepairOrderList.put(purchaseOrderNumber, stgRepairOrder);
+                }
+
+                List<StgRepairOrder> sortedHostRepairOrderList = hostRepairOrderList.entrySet().stream()
+                        .sorted(Map.Entry.comparingByValue(compareFunctionForRepairOrder()))
+                        .map(item -> item.getValue()).collect(Collectors.toList());
+
+                for (StgRepairOrder stgRepairOrder : sortedHostRepairOrderList) {
+                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    if (isNull(stgRepairOrder.getPartNumber())) {
+                        continue;
+                    }
+                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Repair Order record: " + stgRepairOrder.getRepairNumber());
+                    stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgRepairOrder.setHostMrpType(agentInfo.getMrpType());
+                    stgRepairOrder.setTransType("A");
+                    stgRepairOrder.setrStatus("A");
+                    response = stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
+                    Date hostRecordDate = stgRepairOrder.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
         }
-
         return response;
     }
 
@@ -1762,10 +1798,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Date currentDate = null;
         Date hostLastImportDate = dateUtils.getCurrentUTCDate();
         D365RestService restService = getD365RestService(agentInfo);
-        String workerUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORKER, lastRan, agentInfo);
-        String userToPersonUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_TO_PERSON, lastRan, agentInfo);
-        String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, lastRan, agentInfo);
-        String employmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.EMPLOYMENT, lastRan, agentInfo);
+        String workerUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORKER, "", lastRan, agentInfo);
+        String userToPersonUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_TO_PERSON, "", lastRan, agentInfo);
+        String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, "", lastRan, agentInfo);
+        String employmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.EMPLOYMENT, "", lastRan, agentInfo);
 
         try {
             ArrayNode userToPersonList = getHostRecords(restService, userToPersonUrl, interfaceAgentLogDTO);
@@ -1857,13 +1893,19 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return response;
     }
 
-    //@Override
+    @Override
     public Boolean processAgentReceiverStock(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Stock filter 'companyID' is empty");
+                return false;
+            }
+
             agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverStock");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_STOCK", interfaceTimeZoneId);
@@ -1871,7 +1913,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            String receiverStockUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_STOCK, lastRan, agentInfo);
+            String receiverStockUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RECEIVER_STOCK, agentOptions.companyID, lastRan, agentInfo);
 
             try {
                 ArrayNode hostReceiverStocks = getHostRecords(restService, receiverStockUrl, interfaceAgentLogDTO);
@@ -1931,6 +1973,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
+                return false;
+            }
+
             agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_CENTER", interfaceTimeZoneId);
@@ -1938,18 +1986,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            String workCenterUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORK_CENTER, lastRan, agentInfo);
-//            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-//            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
-//                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
-//                return false;
-//            }
+            String workCenterUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORK_CENTER, agentOptions.companyID, lastRan, agentInfo);
 
             try {
                 ArrayNode hostWorkCenters = getHostRecords(restService, workCenterUrl, interfaceAgentLogDTO);
                 Map<String, StgWorkCenter> hostWorkCenterList = new HashMap<>();
 
-                for (JsonNode workCenterObject : hostWorkCenters) {
+                for (JsonNode workCenterObject: hostWorkCenters) {
                     String workCenterId = workCenterObject.get("WrkCtrId").asText();
                     if (!hostWorkCenterList.containsKey(workCenterId)) {
                         StgWorkCenter stgWorkCenter = new StgWorkCenter();
@@ -1960,23 +2003,22 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 }
 
                 List<StgWorkCenter> sortedHostWorkCenterList = hostWorkCenterList.entrySet().stream()
-                                                                                 .sorted(Map.Entry.comparingByValue(compareFunctionForWorkCenterAgent()))
-                                                                                 .map(item -> item.getValue()).collect(Collectors.toList());
+                        .sorted(Map.Entry.comparingByValue((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate())))
+                        .map(Map.Entry::getValue)
+                        .toList();
 
-                for (StgWorkCenter stgWorkCenter : sortedHostWorkCenterList) {
+                for (StgWorkCenter stgWorkCenter: sortedHostWorkCenterList) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
 
-                    // stgWorkCenter.setUseProjMrbAppr("F");
                     stgWorkCenter.setHostLastImportDate(hostLastImportDate);
 
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Center record: " + stgWorkCenter.getWorkCenter());
                     response = stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
 
-                    Date hostRecordDate = stgWorkCenter.getHostLastModifiedDate();
-                    if (hostRecordDate != null) {
-                        currentDate = hostRecordDate;
+                    if (stgWorkCenter.getHostLastModifiedDate() != null) {
+                        currentDate = stgWorkCenter.getHostLastModifiedDate();
                     }
                 }
 
@@ -1989,18 +2031,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             completeAgentLogForAgent("Work Center", interfaceAgentLogDTO);
         }
         return response;
-    }
-
-    private Comparator<StgWorkCenter> compareFunctionForWorkCenterAgent() {
-        Comparator<StgWorkCenter> comparator = new Comparator<StgWorkCenter>() {
-            @Override
-            public int compare(StgWorkCenter appr1, StgWorkCenter appr2) {
-                int comparison = utilService.nullComparison(appr1.getHostLastModifiedDate(), appr2.getHostLastModifiedDate());
-                return comparison;
-            }
-        };
-
-        return comparator;
     }
 
     private Comparator<Pair<JsonNode, StgVendor>> compareFunctionForVendor() {
@@ -2028,71 +2058,79 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
     @Override
     public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         try {
-            response = processOperation(interfaceAgentLogDTO);
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation filter 'companyID' is empty");
+                return false;
+            }
+
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date latestLastModifiedDate = null;
+            Date currentUTCDate = dateUtils.getCurrentUTCDate();
+
+            try {
+                D365RestService restService = getD365RestService(agentInfo);
+                Map<String, StgOperation> hostOperationList = new HashMap<>();
+
+                // get data from Operations API
+                String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, agentOptions.companyID, lastRan, agentInfo);
+                ArrayNode hostOperations = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
+                for(JsonNode operationJson: hostOperations) {
+                    String operationId = operationJson.get("OperationId").asText();
+                    if(!hostOperationList.containsKey(operationId)) {
+                        StgOperation stgOperation = new StgOperation();
+                        stgOperation.generateDefaultValues(agentInfo);
+                        hostOperationList.put(operationId, stgOperation);
+                    }
+                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(operationId), operationJson);
+                    hostOperationList.put(operationId, stgOperation);
+                }
+
+                // get data from TTQualityAssociationEntity API
+                String qualityAssociationEntityUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.QUALITYASSOCIATIONENTITY, agentOptions.companyID, lastRan, agentInfo);
+                ArrayNode hostQualityAssociationEntities = getHostRecords(restService, qualityAssociationEntityUrl, interfaceAgentLogDTO);
+                for(JsonNode qualityAssociationEntityJson: hostQualityAssociationEntities) {
+                    String accountRelation = qualityAssociationEntityJson.get("AccountRelation").asText();
+                    if(StringHelper.isNullorEmpty(accountRelation) || !hostOperationList.containsKey(accountRelation)) {
+                        continue;
+                    }
+                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(accountRelation), qualityAssociationEntityJson);
+                    hostOperationList.put(accountRelation, stgOperation);
+                }
+
+                List<StgOperation> sortedHostWorkCenterList = hostOperationList.entrySet().stream()
+                        .sorted(Map.Entry.comparingByValue((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate())))
+                        .map(Map.Entry::getValue)
+                        .toList();
+
+                for(StgOperation stgOperation: sortedHostWorkCenterList) {
+                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    stgOperation.setHostLastImportDate(currentUTCDate);
+
+                    agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationCode());
+                    response = stgOperationDAO.saveOperation(stgOperation, true, interfaceAgentLogDTO.getLogId(), agentInfo, interfaceAgentLogDTO.getLogs());
+                    if (stgOperation.getHostLastModifiedDate() != null) {
+                        latestLastModifiedDate = stgOperation.getHostLastModifiedDate();
+                    }
+                }
+            } catch (Exception e) {
+                logExceptionForAgent(e, "InterfaceD365ToTipQaService.processOperation", interfaceAgentLogDTO);
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, latestLastModifiedDate, lastRan, interfaceTimeZoneId);
+            }
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentOperation", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Operation", interfaceAgentLogDTO);
         }
         return response;
-    }
-
-    public Boolean processOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-        Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
-        long logId = interfaceAgentLogDTO.getLogId();
-        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
-
-        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION", interfaceTimeZoneId);
-        Date lastRan = hostDateObj.getDateModified();
-        Date currentDate = null;
-        Date hostLastImportDate = dateUtils.getCurrentUTCDate();
-        D365RestService restService = getD365RestService(agentInfo);
-        String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, lastRan, agentInfo);
-
-        try {
-            ArrayNode hostOperations = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
-            List<StgOperation> stgOperations = new ArrayList<>(hostOperations.size());
-            for (JsonNode operationJson : hostOperations) {
-                StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(
-                        operationJson,
-                        null,
-                        agentInfo
-                );
-                stgOperations.add(stgOperation);
-            }
-
-            stgOperations.sort(this::compareStgOperationByHostLastModifiedDate);
-
-            for (StgOperation stgOperation : stgOperations) {
-                if (AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
-                stgOperation.generateDefaultValues(agentInfo);
-                stgOperation.setHostLastImportDate(hostLastImportDate);
-
-                agentLog.addNextAgentLog(
-                        interfaceAgentLogDTO,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Operation record: " + stgOperation.getOperationCode()
-                );
-                response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
-                if (stgOperation.getHostLastModifiedDate() != null) {
-                    currentDate = stgOperation.getHostLastModifiedDate();
-                }
-            }
-        } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processOperation", interfaceAgentLogDTO);
-        } finally {
-            interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
-        }
-        return response;
-    }
-
-    private int compareStgOperationByHostLastModifiedDate(StgOperation a, StgOperation b) {
-        return utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate());
     }
 
     private int compareStgPersonnelByHostLastModifiedDate(StgPersonnel a, StgPersonnel b) {
@@ -2201,7 +2239,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
     private void populateInitialDataForViewToStgDTO(D365RestService restService, AgentInfoDTO agentInfo, InterfaceAgentLogDTO interfaceAgentLogDTO,
                                                     ReceiverD365ViewToStgDTO viewToStgDTO) throws Exception {
-        String urlOfVendorReceipt = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfVendorReceipt = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT, "", viewToStgDTO.getLastRan(), agentInfo);
         ArrayNode vendorReceipts = getHostRecords(restService, urlOfVendorReceipt, interfaceAgentLogDTO);
         List<JsonNode> vendorReceiptsList = sortJSONByDate(vendorReceipts, "ModifiedDateTime_VendPackingSlipJour");
         for(JsonNode vendorReceipt: vendorReceiptsList) {
@@ -2216,7 +2254,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfVendorReceiptLine = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT_LINES, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfVendorReceiptLine = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_VEND_RECEIPT_LINES, "", viewToStgDTO.getLastRan(), agentInfo);
         ArrayNode vendorReceiptLines = getHostRecords(restService, urlOfVendorReceiptLine, interfaceAgentLogDTO);
         List<JsonNode> vendorReceiptLineList = sortJSONByDate(vendorReceiptLines, "ModifiDateTime");
         for(JsonNode vendorReceiptLine: vendorReceiptLineList) {
@@ -2230,7 +2268,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfPurchaseOrderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_LINE_V2, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfPurchaseOrderLineV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_LINE_V2, "", viewToStgDTO.getLastRan(), agentInfo);
         ArrayNode purchaseOrderLinesV2 = getHostRecords(restService, urlOfPurchaseOrderLineV2, interfaceAgentLogDTO);
         List<JsonNode> purchaseOrderLinesV2List = sortJSONByDate(purchaseOrderLinesV2, "TTModifiedDateTime_PurchLine");
         for(JsonNode purchaseOrderLineV2: purchaseOrderLinesV2List) {
@@ -2243,7 +2281,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfPurchaseHeaderV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_HEADER_V2, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfPurchaseHeaderV2 = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_PUR_HEADER_V2, "", viewToStgDTO.getLastRan(), agentInfo);
         ArrayNode purchaseOrderHeadersV2 = getHostRecords(restService, urlOfPurchaseHeaderV2, interfaceAgentLogDTO);
         List<JsonNode> purchaseOrderHeadersV2List = sortJSONByDate(purchaseOrderHeadersV2, "TTModifiedDateTime_PurchTable");
         for(JsonNode purchaseOrderHeaderV2: purchaseOrderHeadersV2List) {
@@ -2257,7 +2295,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfTraceabilityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_TRANSACTION_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfTraceabilityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_TRANSACTION_ENTITY, "", viewToStgDTO.getLastRan(), agentInfo);
         ArrayNode traceabilityInfo = getHostRecords(restService, urlOfTraceabilityInfo, interfaceAgentLogDTO);
         List<JsonNode> traceabilityInfoList = sortJSONByDate(traceabilityInfo, "TT_ModifiedDateTime");
         for(JsonNode traceability: traceabilityInfoList) {
@@ -2273,7 +2311,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
         }
 
-        String urlOfQualityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, viewToStgDTO.getLastRan(), agentInfo);
+        String urlOfQualityInfo = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, "", viewToStgDTO.getLastRan(), agentInfo);
         ArrayNode qualityInfo = getHostRecords(restService, urlOfQualityInfo, interfaceAgentLogDTO);
         List<JsonNode> qualityAssociationList = sortJSONByDate(qualityInfo, "ModifiDateTime");
         for(JsonNode qualityAssociation: qualityAssociationList) {
@@ -2387,6 +2425,10 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(isNull(agentOptions.companyID) || agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
+                return false;
+            }
             String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ORDERS, agentOptions.companyID, lastRan, agentInfo);
             String releaseProductsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASE_PRODUCTS, agentOptions.companyID, lastRan, agentInfo);
             String tTProductionOrderAttachmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_ORDER_ATTACHMENT, agentOptions.companyID, lastRan, agentInfo);
@@ -2562,14 +2604,14 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         }
 
 //        // WO Routing // this is WOOperation Subagent
-//        if (d365ToQAOptions.activateWORouting != null && d365ToQAOptions.activateWORouting && isNull(subAgentWorkOrder)) {
-//            processSubAgentWoRouting(interfaceAgentLogDTO);
-//        }
+        if (d365ToQAOptions.activateWORouting != null && d365ToQAOptions.activateWORouting) {
+            processSubAgentWoRouting(interfaceAgentLogDTO);
+        }
 //
-//        /*Work Order BOM*/
-//        if (d365ToQAOptions.activateWOBOM != null && d365ToQAOptions.activateWOBOM && isNull(subAgentWorkOrder)) {
-//            processAgentWorkOrderBom(interfaceAgentLogDTO);
-//        }
+        /*Work Order BOM*/
+        if (d365ToQAOptions.activateWOBOM != null && d365ToQAOptions.activateWOBOM) {
+            processAgentWorkOrderBom(interfaceAgentLogDTO);
+        }
     }
 
     public Boolean processSubAgentWoSNAssign(InterfaceAgentLogDTO interfaceAgentLogDTO, Map<String, StgWorkOrder> hostWorkOrderList) throws Exception {
@@ -2680,8 +2722,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         return stgWorkOrderRouteHeader;
     }
 
-        StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
     private StgWorkOrderOperationSteps populateOperationStepsFromJSON(JsonNode hostWoOperations, AgentInfoDTO agentInfo) {
+        StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
         stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
         stgWorkOrderOperationSteps.setStepOrder(hostWoOperations.get("OperationNumber").asLong());
         //stgWorkOrderOperationSteps.setStepOrderDesc(hostWoOperations.get("OperationName").asText());
@@ -2694,6 +2736,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         stgWorkOrderOperationSteps.setAltOperation("N");
         stgWorkOrderOperationSteps.setOpControlOsp("F");
         stgWorkOrderOperationSteps.setOpControlManufacturing("T");
+        stgWorkOrderOperationSteps.setOpControlInspection("T");
         stgWorkOrderOperationSteps.setStepOrderSub(1L);
         return stgWorkOrderOperationSteps;
     }

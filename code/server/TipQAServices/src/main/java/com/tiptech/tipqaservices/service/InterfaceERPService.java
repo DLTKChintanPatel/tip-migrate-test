@@ -599,6 +599,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case LABOR_DATA_SYNC:
                     response = processAgentLaborDataSync(agentInfo, logId);
                     break;
+                case RECEIVER_STOCK:
+                    response = processAgentReceiverStock(interfaceAgentLogDTO);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -796,6 +799,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentLaborDataSync(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentReceiverStock(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 

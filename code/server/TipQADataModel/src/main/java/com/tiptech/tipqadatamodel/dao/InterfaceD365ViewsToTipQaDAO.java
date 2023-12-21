@@ -25,10 +25,10 @@ import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverD365ViewToStgDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -195,30 +195,24 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWoPickList;
     }
 
-    public StgWorkOrderRouteHeader populateWoRouteHeaderFromJSON(JsonNode woRoutingHeaderObject, AgentInfoDTO agentInfo) {
-        StgWorkOrderRouteHeader stgWorkOrderRouteHeader = new StgWorkOrderRouteHeader();
-
-        // TODO: need to revised beacuse routing header mapping key didn't present in the document
-        stgWorkOrderRouteHeader.setHostLastModifiedDate(new Date(woRoutingHeaderObject.get("Created_DateTime").asLong()));
-        stgWorkOrderRouteHeader.setHostOrganization(woRoutingHeaderObject.get("BOMID").asText());
-        stgWorkOrderRouteHeader.setWorkOrder(woRoutingHeaderObject.get("BOMID").asText());
-        stgWorkOrderRouteHeader.setMrpRouteRev(woRoutingHeaderObject.get("BOMID").asText());
-        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(woRoutingHeaderObject.get("JOURNALID").asLong());
-        stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
-
-        return stgWorkOrderRouteHeader;
-    }
-
-    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) throws ParseException {
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo, boolean isWorkOrderSub) throws ParseException {
         stgBomUpper.generateDefaultValues(agentInfo);
-         stgBomUpper.setAttachmentGrp(0);
-        stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
-        stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
-        stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
-        stgBomUpper.setHostLastImportDate(getDateObjectFromHostRecord(bomUpperObject.get("TTCreatedDateTime_BOMVersion")));
-        stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_BOMVersion")));
-        stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
-
+        if (isWorkOrderSub) {
+            stgBomUpper.setAttachmentGrp(0);
+            stgBomUpper.setUlPartNumber(bomUpperObject.get("ItemNumber").asText());
+            stgBomUpper.setAlternate(bomUpperObject.get("SourceBOMId").asText());
+            stgBomUpper.setBomConfigId(bomUpperObject.get("SourceBOMId").asText());
+            stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_ProdBOM")));
+            stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
+        } else {
+            stgBomUpper.setAttachmentGrp(0);
+            stgBomUpper.setUlPartNumber(bomUpperObject.get("ManufacturedItemNumber").asText());
+            stgBomUpper.setAlternate(bomUpperObject.get("BOMId").asText());
+            stgBomUpper.setBomConfigId(bomUpperObject.get("BOMId").asText());
+            stgBomUpper.setHostLastImportDate(getDateObjectFromHostRecord(bomUpperObject.get("TTCreatedDateTime_BOMVersion")));
+            stgBomUpper.setHostLastModifiedDate(getDateObjectFromHostRecord(bomUpperObject.get("TTModifiedDateTime_BOMVersion")));
+            stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
+        }
         return stgBomUpper;
     }
 
@@ -413,11 +407,26 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return date;
     }
 
+    public StgRepairOrder populateRepairOrderFromJSON(JsonNode repairOrderObject, StgRepairOrder stgRepairOrder, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS.equals(agentName)) {
+            stgRepairOrder.setRepairOrderId(repairOrderObject.get("PurchaseOrderNumber").asLong());
+            stgRepairOrder.setRepairNumber(repairOrderObject.get("ReturnItemNum").asText());
+            stgRepairOrder.setDateCreated(getDateObjectFromHostRecord(repairOrderObject.get("CreateDateTime")));
+            stgRepairOrder.setHostLastImportDate(getDateObjectFromHostRecord(repairOrderObject.get("CreateDateTime")));
+            stgRepairOrder.setHostOrganization(repairOrderObject.get("dataAreaId").asText());
+            stgRepairOrder.setHostLastModifiedDate(getDateObjectFromHostRecord(repairOrderObject.get("ModifyDateTime")));
+        }else if(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES.equals(agentName)){
+            stgRepairOrder.setPartNumber(repairOrderObject.get("ItemNumber").asText());
+            stgRepairOrder.setQuantity(BigDecimal.valueOf(repairOrderObject.get("OrderedPurchaseQuantity").asDouble()));
+            stgRepairOrder.setUnitOfMeasure(repairOrderObject.get("PurchaseUnitSymbol").asText());
+        }
+        return stgRepairOrder;
+    }
+
     public StgReceiverStock populateReceiverStockFromJSON(JsonNode receiverStockObject, StgReceiverStock stgReceiverStock) throws Exception {
         stgReceiverStock.setReceiverNum(receiverStockObject.get("PackingSlipId").asText());
         stgReceiverStock.setQtyStocked(receiverStockObject.get("Qty").decimalValue());
         stgReceiverStock.setHostLastModifiedDate(getDateObjectFromHostRecord(receiverStockObject.get("ModifiDateTime")));
-        // stgReceiverStock.setHostLastImportDate(getDateObjectFromHostRecord(receiverStockObject.get("CreatDateTime")));
         stgReceiverStock.setHostOrganization(receiverStockObject.get("dataAreaId").asText());
         return stgReceiverStock;
     }
@@ -427,29 +436,28 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgWorkCenter.setWcDesc(workCenterObject.get("Name").asText());
         stgWorkCenter.setHostOrganization(workCenterObject.get("LegalEntity").asText());
         stgWorkCenter.setHostLastModifiedDate(getDateObjectFromHostRecord(workCenterObject.get("ModifiDateTime")));
-//        stgWorkCenter.setHostLastImportDate(getDateObjectFromHostRecord(workCenterObject.get("CreatDateTime"))); // we are setting the current date in this field later
-
         return stgWorkCenter;
     }
 
-    public StgOperation populateOperationFromJSON(JsonNode operationObject, JsonNode ttQualityAssociationEntityJson, AgentInfoDTO agentInfo) throws Exception {
-        StgOperation stgOperation = new StgOperation();
-        stgOperation.setrStatus("A");
-        stgOperation.setTransType("A");
-        stgOperation.setHostMrpType(agentInfo.getMrpType());
-        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-        // stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); // TODO: This mapping does not make sense. The json has string.
-        stgOperation.setHostOrganization((operationObject.get("dataAreaId") != null) ? operationObject.get("dataAreaId").asText() : "");
-        stgOperation.setOperationCode((operationObject.get("OperationId") != null) ? operationObject.get("OperationId").asText() : "");
-        stgOperation.setOperationDesc(operationObject.get("OperationName").asText());
-        // stgOperation.setStandardOperationId(operationObject.get("OperationId").asLong()); // TODO: This mapping does not make sense. The json has string.
-        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("TTModifiedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
-        stgOperation.setHostLastImportDate(new Date(operationObject.get("TTCreatedDateTime_RouteOprTable").asLong())); // TODO: Confirm mapping
-        // TODO: set using ttQualityAssociationEntityJson
-        // stgOperation.setOpControlInspection();
-        // stgOperation.setOpControlManufacturing();
-        // stgOperation.setOpControlOsp();
+    public StgOperation populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgOperation stgOperation, JsonNode operationObject) throws Exception {
+        if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
+            stgOperation.setHostOrganization(extractText(operationObject, "dataAreaId", ""));
+            stgOperation.setOperationCode(extractText(operationObject, "OperationId", ""));
+            stgOperation.setOperationDesc(extractText(operationObject, "OperationName", null));
+            stgOperation.setHostLastModifiedDate(getDateObjectFromHostRecord(operationObject.get("TTModifiedDateTime_RouteOprTable")));
+        } else{
+            stgOperation.setOpControlInspection(findInspectionRequired(operationObject));
+        }
         return stgOperation;
+    }
+
+    private String findInspectionRequired(JsonNode jsonNode){
+        if((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
+                && !StringHelper.isNullorEmpty(jsonNode.get("DocumentType").asText())
+                && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText())){
+            return "T";
+        }
+        return "F";
     }
 
     private static String extractText(JsonNode jsonNode, String filedName, String defaultValue) {
@@ -546,6 +554,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnelBum.setLoginid(extractText(userInformation, "Alias", null));
         stgPersonnelBum.setPersonnelTitle(extractText(worker, "PersonalTitle", null));
         stgPersonnelBum.setPersonnelId(extractText(worker, "PersonnelNumber", null));
+        stgPersonnelBum.setHostLastImportDate(extractDate(worker, "TTCreatedDateTime_HcmWorker", null));
         return stgPersonnelBum;
     }
 
