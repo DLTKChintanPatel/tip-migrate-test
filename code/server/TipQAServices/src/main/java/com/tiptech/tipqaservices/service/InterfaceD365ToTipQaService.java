@@ -1425,6 +1425,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgBomLower.setTraceByUid("F");
             stgBomLower.setTraceByHeatCode("F");
             stgBomLower.setTraceByShelfLife("F");
+            stgBomLower.setTraceByWorkOrder("F");
+            stgBomLower.setTraceByDateCode("F"); // this value will be modified by API response, if the response has value
             stgBomLower.setTimeControlledItem("F");
             stgBomLower.setSoftwareRequired("F");
             stgBomLower.setItemType("F");
@@ -1437,17 +1439,21 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         }
 
         // fetch and process BOM Lower records from PRODUCTIONORDERS API
-        String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS, companyId, lastRan, agentInfo);
-        ArrayNode productionOrdersRecords = getHostRecords(restService, productionOrdersUrl, interfaceAgentLogDTO);
-        for (JsonNode bomLowerObject: productionOrdersRecords) {
-            String bomLowerId = bomLowerObject.get("SourceBOMId").asText();
-            if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
-                StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS);
-                hostBomLowerList.put(bomLowerId, stgBomLower);
-            }
-        }
+        // This API is used only for setting TraceByWorkOrder.
+        // but we are setting default value for this field
+        // see TFS: 2039426 to know why
+//        String productionOrdersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS, companyId, lastRan, agentInfo);
+//        ArrayNode productionOrdersRecords = getHostRecords(restService, productionOrdersUrl, interfaceAgentLogDTO);
+//        for (JsonNode bomLowerObject: productionOrdersRecords) {
+//            String bomLowerId = bomLowerObject.get("SourceBOMId").asText();
+//            if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
+//                StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerObject, hostBomLowerList.get(bomLowerId), EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS);
+//                hostBomLowerList.put(bomLowerId, stgBomLower);
+//            }
+//        }
 
         // fetch and process BOM Lower records from RELEASEDPRODUCTSV2 API
+        // we are not using any fields from this API to populate BOM Lower. only creating relation to other APIs
         String releasedProductsV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.RELEASEDPRODUCTSV2, companyId, lastRan, agentInfo);
         ArrayNode releasedProductsRecords = getHostRecords(restService, releasedProductsV2Url, interfaceAgentLogDTO);
         Map<String, String> trackingDimensionGroupNameBomIdRelation = new HashMap<>(); // <TrackingDimensionGroupName, BomId>
@@ -1459,7 +1465,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
             String bomLowerId = itemNumberBomIdRelation.get(itemNumber);
             if (StringUtils.isNotEmpty(bomLowerId) && hostBomLowerList.containsKey(bomLowerId) && hostBomUpperList.containsKey(bomLowerId)) {
-                // we are not using any fields from this API to populate BOM Lower
                 if(StringUtils.isNotEmpty(bomLowerObject.get("TrackingDimensionGroupName").asText())){
                     trackingDimensionGroupNameBomIdRelation.put(bomLowerObject.get("TrackingDimensionGroupName").asText(), bomLowerId);
                 }

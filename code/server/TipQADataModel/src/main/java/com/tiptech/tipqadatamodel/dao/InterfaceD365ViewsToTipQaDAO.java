@@ -230,11 +230,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgBomLower.setTraceByLotCode("Yes".equals(bomLowerObject.get("IsBatchNumberActive").asText())? "T" : "F");
         } else if(EnumTypes.D365_AGENT_TABLE.TRACKINGNUMBERGROUPENTITY.equals(agentName)){
             stgBomLower.setTraceByDateCode("Yes".equals(bomLowerObject.get("InclExpectedDate").asText())? "T" : "F");
-        } else if(EnumTypes.D365_AGENT_TABLE.PRODUCTIONORDERS.equals(agentName)){
-            // stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SourceBOMId").asText()); // TODO: TraceByWorkOrder is T/F, SourceBOMId is string similar to BomId
-            stgBomLower.setTraceByWorkOrder("F");
         }
-
         return stgBomLower;
     }
 
