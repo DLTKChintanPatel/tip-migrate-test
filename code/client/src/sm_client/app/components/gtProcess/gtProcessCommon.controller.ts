@@ -87,7 +87,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.procedureCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GENERIC_NAME;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
-        if (this.stateParams && this.stateParams.accessType && this.stateParams.accessType == "E") {
+        if ((this.stateParams && this.stateParams.accessType && this.stateParams.accessType == "E") || (this.stateParams && this.stateParams.ncNumber)) {
             this.domain.viewOnlyUser = false;
         } else {
             this.domain.viewOnlyUser = true;

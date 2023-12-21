@@ -6,6 +6,9 @@ import { TipGridColumn } from "./grid.types";
 import { getGridInstance, GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Workbook } from 'exceljs';
+import { saveAs } from 'file-saver';
+import { exportDataGrid } from 'devextreme/excel_exporter';
 
 export class GridHelper extends TipDxListHelper{
     constructor(angularDataService: AngularDataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
@@ -208,5 +211,32 @@ export class GridHelper extends TipDxListHelper{
         if (dataGrid) {
             dataGrid.focus(dataGrid.getCellElement(rowIndex, dataField));
         }
+    }
+
+    static handleExporting(e: any, isExportingCallback: (value: boolean) => void): void {
+        isExportingCallback(true);
+        console.info( 'onExporting super' );
+        let fileName: any = e.component.option('export.fileName');
+        if(!fileName) {
+            fileName = "DataFile";
+        }
+        const workbook = new Workbook();
+        const worksheet = workbook.addWorksheet(fileName);
+        exportDataGrid({
+            component: e.component,
+            worksheet,
+            autoFilterEnabled: true,
+        }).then(
+            () => {
+                workbook.xlsx.writeBuffer().then((buffer) => {
+                    saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
+                    isExportingCallback(false);
+                });
+            },
+            (err) => {
+                isExportingCallback(false);
+            }
+        );
+        e.cancel = true;
     }
 }

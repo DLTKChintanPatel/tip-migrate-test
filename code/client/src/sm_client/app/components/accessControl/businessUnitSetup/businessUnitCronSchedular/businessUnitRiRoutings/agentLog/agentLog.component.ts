@@ -39,6 +39,7 @@ export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController im
     customStore: CustomStore;
     agentLogGridHelper: GridHelper;
     gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
+    isExporting: boolean = false;
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
@@ -94,7 +95,7 @@ export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController im
                         "totalCount": 0
                     });
                 }
-                if (loadOptions.requireTotalCount) { // force load
+                if (loadOptions.requireTotalCount || this.isExporting) { // force load
                     params.requireTotalCount = true;
                     params = {
                         ...params,
@@ -154,6 +155,7 @@ export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController im
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
             "showInfo":             true
         }; 
+        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');

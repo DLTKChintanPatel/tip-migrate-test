@@ -402,7 +402,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
             
             if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
-                && this.tipSharedService.stateInfoService.getPreviousState().includes("ncidentification") 
+                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
                 && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
                 this.openIpNcHist();
             }  
