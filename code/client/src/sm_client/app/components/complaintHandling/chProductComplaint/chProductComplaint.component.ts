@@ -2560,7 +2560,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
-            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chRecord.chStatus == 'CLS' && this.chTypeObject.typeClsPopup == 83) : false;
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83) : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
     }

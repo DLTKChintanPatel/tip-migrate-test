@@ -418,6 +418,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.domain.isHistoryModalOpen = this.domain.isHistoryModalOpen ? this.domain.isHistoryModalOpen : this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen;
         if (this.stateParams.parentncsn != null) {
             this.domain.parentncsn = this.stateParams.parentncsn;
         }
@@ -6724,22 +6725,26 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.woQtyMax = workOrder.orderQty;
             this.isAssocWoDeleting = false;
             this.ncQtyToAddOrRemove = null;
-          
-            showModal('#assocWoQty'); 
+            
+            if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {
+                showModal('#assocWoQty'); 
+            } else {
+                this.assocWoQtyAccept();
+            }
         }
     }
 
     assocWoQtyAccept(): void {
-        if(this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null) {
+        if ((this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) && (this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null)) {
             this.warningMessage = this.vari[0].NCQT_GREATER_THAN_ZERO;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if(this.isAssocWoDeleting) {
+        if (this.isAssocWoDeleting) {
             this.deleteAssocWO();
             this.isAssocWoDeleting = false;
         } else {
-            if (this.ncRecord.ncSerials == "F") {     
+            if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {     
                 this.appendAssocWO(this.assocWo);
                 this.updateAssociatedWO(null, null);
             } else {
@@ -6800,8 +6805,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
         this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
 
-        showModal('#assocWoQty');
-        document.getElementById('ncIdentification23').focus();
+        if (this.ncRecord.ncSerials == "F" || (this.ncRecord.ncSerials == "T" && this.isAssocWorkOrderNonSerialized())) {
+            showModal('#assocWoQty');
+            document.getElementById('ncIdentification23').focus();
+        } else {
+            this.assocWoQtyAccept();
+        }
+    }
+
+    isAssocWorkOrderNonSerialized(): boolean {
+        return (this.assocWo.woSerialCount == undefined || this.assocWo.woSerialCount == null || this.assocWo.woSerialCount == 0);
     }
 
     deleteAssocWO(): void {

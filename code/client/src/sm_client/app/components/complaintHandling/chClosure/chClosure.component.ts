@@ -848,7 +848,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     changeState () {
         if ( this.chRecord.chStatus == 'CLS' ) {
-            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chRecord.chStatus == 'CLS' && this.chTypeObject.typeClsPopup == 83) : false;
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T'  && this.chTypeObject.typeClsPopup == 83) : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
                 this.uiRouter.stateService.go( 'app.sourceinspection.sourceresults' );
