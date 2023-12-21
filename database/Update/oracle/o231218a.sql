@@ -32,49 +32,70 @@ BEGIN
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
-		
-		  Execute Immediate
-	        'alter table STG_WORK_ORDER_OPERATION_STEPS rename column OPERATION_REMARKS to oldOperation_REMARKS';
-	  
-          BEGIN
-            Execute Immediate
-            'alter table STG_WORK_ORDER_OPERATION_STEPS add OPERATION_REMARKS clob';
-          EXCEPTION
-          WHEN column_exists THEN
-            NULL;
-          END;
-
-          Execute Immediate
-          'update STG_WORK_ORDER_OPERATION_STEPS set OPERATION_REMARKS = oldOPERATION_REMARKS';
-
-          BEGIN
-              Execute Immediate 'alter table STG_WORK_ORDER_OPERATION_STEPS drop column oldOPERATION_REMARKS';
-            EXCEPTION
-              WHEN column_not_exists THEN
-                NULL;
+            BEGIN
+              Execute Immediate
+                'alter table STG_WORK_ORDER_OPERATION_STEPS rename column OPERATION_REMARKS to oldOperation_REMARKS';
+              EXCEPTION
+                  WHEN column_not_exists THEN
+                    NULL;
             END;
 
 
-        Execute Immediate
-            'alter table STG_ROUTE_CODE rename column OPERATION_REMARKS to oldOperation_REMARKS';
+            BEGIN
+              Execute Immediate
+              'alter table STG_WORK_ORDER_OPERATION_STEPS add OPERATION_REMARKS clob';
+            EXCEPTION
+            WHEN column_exists THEN
+              NULL;
+            END;
 
-        BEGIN
-        Execute Immediate
-            'alter table STG_ROUTE_CODE add OPERATION_REMARKS clob';
-        EXCEPTION
-                  WHEN column_exists THEN
+            BEGIN
+              Execute Immediate
+                'update STG_WORK_ORDER_OPERATION_STEPS set OPERATION_REMARKS = oldOPERATION_REMARKS';
+              EXCEPTION
+                  WHEN column_not_exists THEN
                     NULL;
-        END;
+            END;
 
-        Execute Immediate
-            'update STG_ROUTE_CODE set OPERATION_REMARKS = oldOPERATION_REMARKS';
+            BEGIN
+                Execute Immediate 'alter table STG_WORK_ORDER_OPERATION_STEPS drop column oldOPERATION_REMARKS';
+              EXCEPTION
+                WHEN column_not_exists THEN
+                  NULL;
+            END;
 
-        BEGIN
-        Execute Immediate 'alter table STG_ROUTE_CODE drop column oldOPERATION_REMARKS';
-        EXCEPTION
-                      WHEN column_not_exists THEN
-                        NULL;
-        END;
+
+            BEGIN
+                Execute Immediate
+                'alter table STG_ROUTE_CODE rename column OPERATION_REMARKS to oldOperation_REMARKS';
+            EXCEPTION
+                WHEN column_not_exists THEN
+                  NULL;
+            END;
+
+
+            BEGIN
+            Execute Immediate
+                'alter table STG_ROUTE_CODE add OPERATION_REMARKS clob';
+            EXCEPTION
+                WHEN column_exists THEN
+                  NULL;
+            END;
+
+            BEGIN 
+              Execute Immediate
+                'update STG_ROUTE_CODE set OPERATION_REMARKS = oldOPERATION_REMARKS';
+              EXCEPTION
+                WHEN column_not_exists THEN
+                  NULL;
+            END;
+
+            BEGIN
+            Execute Immediate 'alter table STG_ROUTE_CODE drop column oldOPERATION_REMARKS';
+            EXCEPTION
+                WHEN column_not_exists THEN
+                  NULL;
+            END;
 
 
 		-- ----------------------------------------------------------------------
