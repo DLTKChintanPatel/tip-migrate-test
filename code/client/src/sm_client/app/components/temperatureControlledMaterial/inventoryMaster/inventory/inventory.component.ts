@@ -1620,7 +1620,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     adjustmentModalClickOk() {
         console.log("closeModal");
         if (isNullOrEmptyZeroAsNotNull(this.reasonForAdjustmentText)) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_RASON_FOR_ADJUSTMENT'), 
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_REASON_FOR_ADJUSTMENT'), 
                 this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("reasonForAdjustmentTextId");
                 });
