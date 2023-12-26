@@ -44,9 +44,6 @@ Contributor(s):
     <composite-id name="gVendorSubtiersId" class="com.tiptech.tipqadatamodel.domain.GVendorSubtiersId">
         <key-property name="GVendorSitesPk" type="long">
             <column name="G_VENDOR_SITES_PK" precision="10" scale="0" />
-            <generator class="foreign">
-                <param name="property">gtType</param>
-            </generator>
         </key-property>
         <key-property name="GVendorPk" type="long">
             <column name="G_VENDOR_PK" precision="10" scale="0" />
