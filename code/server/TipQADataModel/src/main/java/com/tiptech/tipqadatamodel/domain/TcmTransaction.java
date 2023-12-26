@@ -61,6 +61,7 @@ public class TcmTransaction extends DomainBase {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
+    private Long remainingHandlingLifeMinutes;
 
     public TcmTransaction() {
     }
@@ -359,5 +360,13 @@ public class TcmTransaction extends DomainBase {
 
     public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
         this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 }
