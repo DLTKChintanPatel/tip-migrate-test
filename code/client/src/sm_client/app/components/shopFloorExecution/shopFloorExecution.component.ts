@@ -14,9 +14,9 @@ import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller"
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
-import { GROUP_MANAGEMENT_VALIDATION, MachineRetrievalMethods, QEBase, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
+import { GROUP_MANAGEMENT_VALIDATION, QEBase, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, ValidateToolNumberPromiseType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, SfeTcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended } from './shopFloorExecution.types';
+import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, SfeTcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended } from './shopFloorExecution.types';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent, WorkOrderFindFormListEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -59,7 +59,6 @@ import { DataSegmentSupOverride } from '../../common/dataservice/domain/dataSegm
 import { MaterialExpirSupOverride } from '../../common/dataservice/domain/materialExpirSupOverride.model';
 import DataSource from 'devextreme/data/data_source';
 import { DeletePieceDataRequestDTO } from '../../common/dataservice/dto/deletePieceDataRequestDTO.model';
-import { GetGSerialAssignRecordsRequestDTO } from '../../common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model';
 import { SnCustomElementDataDTO } from '../../common/dataservice/dto/snCustomElementDataDTO.model';
 import { CustomElementSaveResponseDTO } from '../../common/dataservice/dto/customElementSaveResponseDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from '../../utils/dateUtils';
@@ -92,8 +91,7 @@ import { OpCodeSpecificSerializedGroupCreateInfoDTO } from '../../common/dataser
 import { GWorkOrderOperationSteps } from '../../common/dataservice/domain/gWorkOrderOperationSteps.model';
 import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
 import { GOperation } from '../../common/dataservice/domain/gOperation.model';
-import dxDataGrid, { Column, DataType } from 'devextreme/ui/data_grid';
-import { WoOperationStepCompletionQtyUpdateRequestDTO } from '../../common/dataservice/dto/woOperationStepCompletionQtyUpdateRequestDTO.model';
+import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
 import { WoBOMRequestDTO } from '../../common/dataservice/dto/woBOMRequestDTO.model';
 import { SnBomLower } from '../../common/dataservice/domain/snBomLower.model';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
@@ -117,7 +115,6 @@ import { MaterialAllocationDTO } from '../../common/dataservice/dto/materialAllo
 import { ValidateInventoryForSingleUseItemNumberRequestDTO } from '../../common/dataservice/dto/validateInventoryForSingleUseItemNumberRequestDTO.model';
 import { DuplicateInventoryForSingleUseItemNumberResultDTO } from '../../common/dataservice/dto/duplicateInventoryForSingleUseItemNumberResultDTO.model';
 import { TraceableConfigurationLotCodeRequestDTO } from '../../common/dataservice/dto/traceableConfigurationLotCodeRequestDTO.model';
-import { GSerialAssign } from '../../common/dataservice/domain/gSerialAssign.model';
 import { TcListRequestDTO } from '../../common/dataservice/dto/tcListRequestDTO.model';
 import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
 import { SfeWorkOrderDTO } from '../../common/dataservice/dto/sfeWorkOrderDTO.model';
@@ -126,7 +123,6 @@ import { TipRiTraceSelectComponent } from '../common/tipRiTraceSelect/tipRiTrace
 import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
 import { LoadLayoutRequestDTO } from '../../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { WorkOrderCompleteRequest } from '../../common/dataservice/dto/workOrderCompleteRequest.model';
 import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
 import { TcBOMUpperResponseDTO } from '../../common/dataservice/dto/tcBOMUpperResponseDTO.model';
@@ -147,14 +143,11 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 import { SpcNumResultRegisterRequestDTO } from '../../common/dataservice/dto/spcNumResultRegisterRequestDTO.model';
-import { TipSfeIncompleteOperationComponent } from '../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from '../../common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model';
 import { LoginIdQueryRequestDTO } from '../../common/dataservice/dto/loginIdQueryRequestDTO.model';
-import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
 import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/specInstComponent.component';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSfeMultiOpClockComponent } from '../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
-import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../common/findFormAngular/projectFindForm/projectFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import {
@@ -5336,6 +5329,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             upperLevel.allocationStatus = this.lowerLevelTransactionType;
             if( this.currentSelectedTransactionModalRecord){
                 upperLevel.gLotLocatorId = this.currentSelectedTransactionModalRecord.locatorId;
+                upperLevel.gLotTransactionsPk = this.currentSelectedTransactionModalRecord.gLotTransactionsPk;
+                upperLevel.gSnTransactionsPk = this.currentSelectedTransactionModalRecord.gSnTransactionsPk;
             }
             
             if ( this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType == "N") {
@@ -7120,10 +7115,33 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (!this.transactMaterialModalTransactionQuantity || this.transactMaterialModalTransactionQuantity == 0) {
                 this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_TRANSACTION_QUANTITY'), MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.applyTraceability(this.currentSelectedTransactionModalRecord);
-                this.transactMaterialModalClickTransactMain();
+                this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+                    return row.allocStatus === this.lowerLevelTransactionType;
+                });
+                if (this.currentLowerLevelTransactionType.transactionType === "P" 
+                    && ((this.totalQtyRequired - this.totalQuantityIssued) < this.transactMaterialModalTransactionQuantity)) {
+                        this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
+                            MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                            if (response == MESSAGE_DIALOG_BOX.YES) {
+                                this.continueTransactMaterialModalClickTransact();
+                            } else {
+                                this.focusId = "transactMaterialModalTransactionQuantity";
+                                setTimeout(() => {
+                                    $('#' + this.focusId).trigger("focus");
+                                }, 200);
+                            }
+                        });
+                        
+                } else {
+                    this.continueTransactMaterialModalClickTransact();
+                }
             }
         }
+    }
+
+    continueTransactMaterialModalClickTransact(): void {
+        this.applyTraceability(this.currentSelectedTransactionModalRecord);
+        this.transactMaterialModalClickTransactMain();
     }
 
     checkAllocationPrompt() {
@@ -12896,5 +12914,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.lowerLevelAttachmentComponent]);
+    }
+
+    makeValidFloatingPointData(): void {
+        this.transactMaterialModalTransactionQuantity = isNullOrEmpty(this.transactMaterialModalTransactionQuantity)
+        ? this.transactMaterialModalTransactionQuantity
+        : super.makeValidFloatingPointData(this.transactMaterialModalTransactionQuantity, 10, 4);
     }
 }
