@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
@@ -36,6 +37,10 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO implements Seri
     private Long remainingRoomMinutesUpdate;
     private String newInvnStatus;
     private Long attachmentGroup;
+    @Getter
+    private BigDecimal newRemainingContainerQty;
+    @Getter
+    private BigDecimal remainingContainerQtyUpdate;
     
     public Date getNewShelfLifeWipExpirationDate() {
         return newShelfLifeWipExpirationDate;
@@ -91,5 +96,13 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO implements Seri
 
     public void setAttachmentGroup(Long attachmentGroup) {
         this.attachmentGroup = attachmentGroup;
+    }
+
+    public void setNewRemainingContainerQty(BigDecimal newRemainingContainerQty) {
+        this.newRemainingContainerQty = newRemainingContainerQty;
+    }
+
+    public void setRemainingContainerQtyUpdate(BigDecimal remainingContainerQtyUpdate) {
+        this.remainingContainerQtyUpdate = remainingContainerQtyUpdate;
     }
 }

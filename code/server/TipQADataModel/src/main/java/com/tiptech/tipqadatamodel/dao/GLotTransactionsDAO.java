@@ -399,8 +399,16 @@ public class GLotTransactionsDAO extends BaseDAO {
             return gLotTransactionsList.get(0);
         }
     }
-
-
+    
+    public GLotTransactions getGLotTransactionFromPk(long gLotTransactionsPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        
+        conditions.add(new QueryCondition(ConditionType.EQ, "gLotTransactionsPk", gLotTransactionsPk));
+        
+        GLotTransactions gLotTransactions = querySingle(session, GLotTransactions.class, conditions);
+        return  gLotTransactions;
+    }
 }
 
 
