@@ -97,8 +97,12 @@ public class TcmInventory extends DomainBase {
     private BigDecimal initialContainerQty;
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date storageLifeExpirationDate;
+    private Long remainingHandlingLifeMinutes;
 
-//    non db fields
+    //    non db fields
     private String partDesc;
     private String supplierName;
     private String locationCode;
@@ -643,5 +647,21 @@ public class TcmInventory extends DomainBase {
 
     public void setInventoryStatusInactive(String inventoryStatusInactive) {
         this.inventoryStatusInactive = inventoryStatusInactive;
+    }
+
+    public Date getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(Date storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 }
