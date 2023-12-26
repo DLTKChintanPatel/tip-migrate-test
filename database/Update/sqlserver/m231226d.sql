@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 12/18/2023
+       date: 12/26/2023
    versions: 10.18
       issue: 1914392
        desc: increases OPERATION_REMARKS field size to nvarchar(MAX)/clob in STG_ROUTE_CODE STG_WORK_ORDER_OPERATION_STEPS table
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10);
 DECLARE @res int;
 
-SELECT @filename = 'm231218a';
+SELECT @filename = 'm231226d';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 IF @res = 1
 BEGIN
