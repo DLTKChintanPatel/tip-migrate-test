@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 12/21/2023
+       date: 12/26/2023
    versions: 10.18
       issue: 2016681
        desc: Add new columns in IM_MATERIAL_ALLOCATION table and add new query builder fields for View Allocation screen.
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231221c'
+select @filename = 'm231226b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: TIP
-       date: 12/21/2023
+       date: 12/26/2023
    versions: 10.18
       issue: 2016681
        desc: Add REMAINING_CONTAINER_QTY and REASON_FOR_ADJUSTMENT_MTSN in TCM Inventory, TCM Inventory Hist and TCM_TRANSACTION table.
@@ -12,7 +12,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 DECLARE @ConstraintName nvarchar(200)
-select @filename = 'm231221b'
+select @filename = 'm231226a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
