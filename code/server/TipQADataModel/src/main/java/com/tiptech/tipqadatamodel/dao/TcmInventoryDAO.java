@@ -1036,6 +1036,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("        TCM_TRANSACTION.STATUS_TYPE, ");
         sql.append("        TCM_TRANSACTION.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.REMAINING_HANDLING_LIFE_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
+        sql.append("        TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
