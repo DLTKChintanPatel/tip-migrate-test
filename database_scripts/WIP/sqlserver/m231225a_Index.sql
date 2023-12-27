@@ -11,9 +11,9 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231011e'
+select @filename = 'm231301e'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.17.1';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
@@ -41,7 +41,7 @@ Begin
 	begin
 	    DROP INDEX AM_COMM_TO_CRIT_HIST001 ON AM_COMM_TO_CRIT_HIST;
 	end;
-	CREATE UNIQUE INDEX AM_COMM_TO_CRIT_HIST001 ON AM_COMM_TO_CRIT_HIST ( BUSINESS_UNIT, COMM_REF_NUM, CRIT_CODE );
+	CREATE INDEX AM_COMM_TO_CRIT_HIST001 ON AM_COMM_TO_CRIT_HIST ( BUSINESS_UNIT, COMM_REF_NUM, CRIT_CODE );
 	
 	--AM_OBJ_COMMENTS
 	set @ex = dbo.indexExists('AM_OBJ_COMMENTS', 'AM_OBJ_COMMENTS002');
@@ -49,28 +49,14 @@ Begin
 	begin
 	    DROP INDEX AM_OBJ_COMMENTS002 ON AM_OBJ_COMMENTS;
 	end;
-	CREATE UNIQUE INDEX AM_OBJ_COMMENTS002 ON AM_OBJ_COMMENTS ( BUSINESS_UNIT, R_STATUS );
-	
-	--AM_TYPE_EXT
-	set @ex = dbo.indexExists('AM_TYPE_EXT', 'AM_TYPE_PK_PRIMARY');
-	if @ex >= 1
-	begin
-	    DROP INDEX AM_TYPE_PK_PRIMARY ON AM_TYPE_EXT;
-	end;
-	set @ex = dbo.indexExists('AM_TYPE_EXT', 'AM_TYPE_EXT_PK');
-	if @ex >= 1
-	begin
-	    DROP INDEX AM_TYPE_EXT_PK ON AM_TYPE_EXT;
-	end;
-	CREATE UNIQUE INDEX AM_TYPE_EXT_PK ON AM_TYPE_EXT ( AM_TYPE_PK );
+	CREATE INDEX AM_OBJ_COMMENTS002 ON AM_OBJ_COMMENTS ( BUSINESS_UNIT, R_STATUS );
 	
 	--CA_SUPREC_POP_HEADER
-	set @ex = dbo.indexExists('CA_SUPREC_POP_HEADER', 'CA_SUPREC_POP_HEADER1');
+	set @ex = dbo.indexExists('CA_SUPREC_POP_HEADER', 'CA_SUPREC_POP_HEADER_AUDIT1');
 	if @ex >= 1
 	begin
-	    DROP INDEX CA_SUPREC_POP_HEADER1 ON CA_SUPREC_POP_HEADER;
+	    DROP INDEX CA_SUPREC_POP_HEADER_AUDIT1 ON CA_SUPREC_POP_HEADER;
 	end;
-	CREATE UNIQUE INDEX CA_SUPREC_POP_HEADER1 ON CA_SUPREC_POP_HEADER ( CASN, CA_LETTER, REVISION, BUSINESS_UNIT );
 	
 	--CONDITIONAL_FORMAT
 	set @ex = dbo.indexExists('CONDITIONAL_FORMAT', 'CONDITIONAL_FORMAT_ID_01');

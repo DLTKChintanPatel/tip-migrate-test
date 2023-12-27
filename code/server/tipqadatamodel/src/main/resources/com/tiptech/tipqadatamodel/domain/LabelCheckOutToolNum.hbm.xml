@@ -40,7 +40,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "LABEL_CHECK_OUT_TOOL_NUM_PK" ON "LABEL_CHECK_OUT_TOOL_NUM" ("LABEL_CHECK_OUT_TOOL_NUM_ID")
+            CREATE UNIQUE INDEX "LABEL_CHECK_OUT_TOOL_NUM_ID" ON "LABEL_CHECK_OUT_TOOL_NUM" ("LABEL_CHECK_OUT_TOOL_NUM_ID")
         </create>
         <drop></drop>
     </database-object>

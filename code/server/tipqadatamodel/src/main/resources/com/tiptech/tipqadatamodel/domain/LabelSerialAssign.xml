@@ -66,7 +66,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "LABEL_SERIAL_ASSIGN_PK" ON "LABEL_SERIAL_ASSIGN" ("LABEL_SERIAL_ASSIGN_ID")
+            CREATE UNIQUE INDEX "LABEL_SERIAL_ASSIGN_ID" ON "LABEL_SERIAL_ASSIGN" ("LABEL_SERIAL_ASSIGN_ID")
         </create>
         <drop></drop>
     </database-object>
