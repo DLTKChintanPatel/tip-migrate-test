@@ -2,7 +2,7 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 12/27/2023
+       date: 12/26/2023
    versions: 10.18
       issue: 2060889
        desc: TCM>View Transactions Query : Add new elements and update field's display name in Query Builder
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm231227c'
+select @filename = 'm231226c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

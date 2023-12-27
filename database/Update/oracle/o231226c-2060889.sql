@@ -2,7 +2,7 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 12/27/2023
+       date: 12/26/2023
    versions: 10.18
       issue: 2060889
        desc: TCM>View Transactions Query : Add new elements and update field's display name in Query Builder
@@ -12,7 +12,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o231227c';
+  filename := 'o231226c';
   res := update_BEGIN_step(filename, '10.18');
   IF res = 1 then
     BEGIN
