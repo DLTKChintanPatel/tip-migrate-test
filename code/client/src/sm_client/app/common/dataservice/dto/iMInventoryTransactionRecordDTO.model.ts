@@ -50,4 +50,5 @@ export interface IMInventoryTransactionRecordDTO {
     coolerLifeMinutes?: number;
     tcmTransaction?: TcmTransaction;
     shelfLifeWipExpDate?: string;
+    remainingHandlingLifeMinutes?: number;
 }
