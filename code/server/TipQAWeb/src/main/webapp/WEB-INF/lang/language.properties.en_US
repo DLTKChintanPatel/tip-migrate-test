@@ -11822,3 +11822,5 @@ STORAGE_LIFE_EXPIRATION_DATE=Storage Life Expiration Date
 REMAINING_HANDLING_LIFE_MINUTES=Remaining Handling Life Minutes
 REMAINING_MECHANICAL_LIFE_MINUTES=Remaining Mechanical Life Minutes
 STORAGE_LIFE_EXPIRATION_DATE_IN_PAST=Storage Life Expiration Date is in the past. Do you wish to continue?
+HANDLING_LIFE_EXPIRATION_DATE=Handling Life Expiration Date
+MECHANICAL_LIFE_EXPIRATION_DATE=Mechanical Life Expiration Date
