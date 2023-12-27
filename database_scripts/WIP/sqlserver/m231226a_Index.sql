@@ -118,20 +118,28 @@ Begin
 	
 	--NC_TYPE_EXT
 	set @ex = dbo.indexExists('NC_TYPE_EXT', 'NC_TYPE_EXT001');
-	if @ex >= 1
+	if @ex > 0
 	begin
 	    DROP INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT;
 	end;
-	CREATE UNIQUE INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT ( BUSINESS_UNIT, TYPE_CODE );
+	set @ex = dbo.indexExists('NC_TYPE_EXT', 'NC_TYPE_EXT001');
+    if @ex < 1
+    begin
+		CREATE UNIQUE INDEX NC_TYPE_EXT001 ON NC_TYPE_EXT ( BUSINESS_UNIT, TYPE_CODE );
+    end;
 
 	
 	--OP_CRIT_REQ_TOOLS
 	set @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_PK');
-	if @ex >= 1
+	if @ex > 0
 	begin
 	    DROP INDEX OP_CRIT_REQ_TOOLS_PK ON OP_CRIT_REQ_TOOLS;
 	end;
-	CREATE  INDEX OP_CRIT_REQ_TOOLS_PK ON OP_CRIT_REQ_TOOLS ( OP_CRIT_REQ_TOOLS_PK );
+	set @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_PK');
+    if @ex < 1
+    begin
+		CREATE  INDEX OP_CRIT_REQ_TOOLS_PK ON OP_CRIT_REQ_TOOLS ( OP_CRIT_REQ_TOOLS_PK );
+    end;
 	
 	
 	
