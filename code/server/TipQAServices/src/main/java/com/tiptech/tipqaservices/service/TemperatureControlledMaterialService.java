@@ -33,6 +33,8 @@ import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
@@ -337,7 +339,7 @@ public class TemperatureControlledMaterialService {
                 } else {
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
                             null, null, inventoryRecord.getRemainingRoomMinutes(), inventoryRecord.getRoomLifeWarningMinutes(),
-                            record, "THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN"));
+                            record, "THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN"));
                     valid = false;
                 }
             }
@@ -413,6 +415,30 @@ public class TemperatureControlledMaterialService {
                         "ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE"));
                 continue;
             }
+            if(!isNullorEmpty(inventoryRecord.getPartNumber())){
+                TCMInventoryPartDataDTO tcmInventoryPartDataDTO = new TCMInventoryPartDataDTO();
+                tcmInventoryPartDataDTO.setPartNumber(inventoryRecord.getPartNumber());
+                tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
+                TCMInventoryPartResponseDTO additionalPartData = tcmInventoryMasterService.getAdditionalPartData(tcmInventoryPartDataDTO);
+                if (inventoryRecord.getRemainingHandlingLifeMinutes() != null && inventoryRecord.getRemainingHandlingLifeMinutes() < additionalPartData.getHandlingLifeWarningMinutes()) {
+                    if(!valid) {
+                        modifyPreviousWarnings(invalidInventoryList, true);
+                    }
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
+                            null, null, null, null, record,
+                            "THE_REMAINING_HANDLING_LIFE_MINUTES_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES"));
+                    continue;
+                }
+            }
+            if (!"WorkOrder".equals(req.getTransactionType()) && inventoryRecord.getStorageLifeExpirationDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getStorageLifeExpirationDate())) {
+                if(!valid) {
+                    modifyPreviousWarnings(invalidInventoryList, true);
+                }
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
+                        null, null, null, null, record,
+                        "THE_STORAGE_LIFE_EXPIRATION_DATE_HAS_EXPIRED"));
+                continue;
+            }
             if (valid) {
                 validInventoryList.add(record);
             }
@@ -447,6 +473,11 @@ public class TemperatureControlledMaterialService {
                     ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L));
             List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderTransactionSn(null, (isNullorEmpty(record.getWorkOrder())) ? record.getParentWorkOrder() : record.getWorkOrder(), record.getTransactionSn(), req.getBusinessUnit());
             TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(transactionSnPreviousValue, buList);
+
+            Calendar handlingLifeExpirationDate = Calendar.getInstance();
+            handlingLifeExpirationDate.setTime(dateUtils.getCurrentUTCDate());
+            handlingLifeExpirationDate.add(Calendar.MINUTE, record.getRemainingHandlingLifeMinutes().intValue());
+            long handlingLifeMinutes = 0L;
 
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), inventoryStatusBuList);
@@ -517,6 +548,15 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     transactionRecord.setToolNum("");
                     transactionRecord.setStockRoomLocation("");
+                    transactionRecord.setRemainingHandlingLifeMinutes(record.getRemainingHandlingLifeMinutes());
+                    if(!isNullorEmpty(inventoryRecord.getPartNumber())){
+                        TCMInventoryPartDataDTO tcmInventoryPartDataDTO = new TCMInventoryPartDataDTO();
+                        tcmInventoryPartDataDTO.setPartNumber(inventoryRecord.getPartNumber());
+                        tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
+                        handlingLifeMinutes = tcmInventoryMasterService.getAdditionalPartData(tcmInventoryPartDataDTO).getHandlingLifeMinutes();
+                    }
+                    transactionRecord.setHandlingLifeMinutes(handlingLifeMinutes);
+                    transactionRecord.setHandlingLifeExpirationDate(handlingLifeExpirationDate.getTime());
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     inventoryRecord.setToolNum("");
                     inventoryRecord.setStockRoomLocation("");
@@ -577,6 +617,17 @@ public class TemperatureControlledMaterialService {
                     }
                     long diff = TimeUnit.MINUTES.convert(diffInMillies, TimeUnit.MILLISECONDS);
                     materialAllocation.setRemainingCoolerMinutes(materialAllocation.getRemainingCoolerMinutes() - diff);
+                }
+                if("WorkOrder".equals(req.getTransactionType())){
+                    materialAllocation.setRemainingHandlingLifeMinutes(record.getRemainingHandlingLifeMinutes());
+                    if(inventoryRecord != null && !isNullorEmpty(inventoryRecord.getPartNumber())){
+                        TCMInventoryPartDataDTO tcmInventoryPartDataDTO = new TCMInventoryPartDataDTO();
+                        tcmInventoryPartDataDTO.setPartNumber(inventoryRecord.getPartNumber());
+                        tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
+                        handlingLifeMinutes = tcmInventoryMasterService.getAdditionalPartData(tcmInventoryPartDataDTO).getHandlingLifeMinutes();
+                    }
+                    materialAllocation.setHandlingLifeMinutes(handlingLifeMinutes);
+                    materialAllocation.setHandlingLifeExpirationDate(handlingLifeExpirationDate.getTime());
                 }
             }
             tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
@@ -1348,6 +1399,14 @@ public class TemperatureControlledMaterialService {
         }else{
             label.setRequalificationPerformed("0");
         }
+
+        label.setHandlingLifeMinutes(bondingMaterialInfo.getHandlingLifeMinutes().longValue());
+        String handlingLifeExpirationDate = "-";
+        if(bondingMaterialInfo.getDateOfManufacture() != null) {
+            handlingLifeExpirationDate = df.format(bondingMaterialInfo.getHandlingLifeExpirationDate());
+        }
+        label.setHandlingLifeExpirationDate(handlingLifeExpirationDate);
+        label.setRemainingQuantity(bondingMaterialInfo.getRemainingQuantity().longValue());
 
         labelContents.add(label);
         JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);

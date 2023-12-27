@@ -486,7 +486,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{shelfLifeExpirationDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{handlingLifeExpirationDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="456" width="172" height="20" uuid="3bf73c13-e5c5-46d5-a212-de829f343d53"/>
@@ -512,7 +512,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{roomTemperatureExpirationDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{remainingQuantity}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="172" y="496" width="218" height="20" uuid="0b2c85d8-423a-47ab-8ab6-f974eee60db5"/>
@@ -836,7 +836,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{accumulatedTime}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{handlingLifeMinutes}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="390" y="316" width="170" height="20" backcolor="#A7A8A3" uuid="dd953264-68d4-4fdf-ab45-0477766d428b"/>
