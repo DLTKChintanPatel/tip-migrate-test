@@ -428,7 +428,8 @@ public class TemperatureControlledMaterialService {
                                     .replace("%2%", String.valueOf(additionalPartData.getHandlingLifeWarningMinutes()))));
                 }
             }
-            if (!"WorkOrder".equals(req.getTransactionType()) && inventoryRecord.getStorageLifeExpirationDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getStorageLifeExpirationDate())) {
+            if (!"WorkOrder".equals(req.getTransactionType()) && !isNull(inventoryRecord.getStorageLifeExpirationDate())
+                    && dateUtils.getTruncateDBDate().after(inventoryRecord.getStorageLifeExpirationDate())) {
                 DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
                         null, null, null, null, record,
@@ -616,7 +617,7 @@ public class TemperatureControlledMaterialService {
                 }
                 if("WorkOrder".equals(req.getTransactionType())){
                     materialAllocation.setRemainingHandlingLifeMinutes(record.getRemainingHandlingLifeMinutes());
-                    if(inventoryRecord != null && !isNullorEmpty(inventoryRecord.getPartNumber())){
+                    if(!isNull(inventoryRecord) && !isNullorEmpty(inventoryRecord.getPartNumber())){
                         TCMInventoryPartDataDTO tcmInventoryPartDataDTO = new TCMInventoryPartDataDTO();
                         tcmInventoryPartDataDTO.setPartNumber(inventoryRecord.getPartNumber());
                         tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
@@ -1396,19 +1397,19 @@ public class TemperatureControlledMaterialService {
             label.setRequalificationPerformed("0");
         }
 
-        if(bondingMaterialInfo.getHandlingLifeMinutes() != null){
+        if(!isNull(bondingMaterialInfo.getHandlingLifeMinutes())){
             label.setHandlingLifeMinutes(String.valueOf(bondingMaterialInfo.getHandlingLifeMinutes().longValue()));
         } else{
             label.setHandlingLifeMinutes("-");
         }
 
-        if(bondingMaterialInfo.getDateOfManufacture() != null) {
+        if(!isNull(bondingMaterialInfo.getDateOfManufacture())) {
             label.setHandlingLifeExpirationDate(df.format(bondingMaterialInfo.getHandlingLifeExpirationDate()));
         } else{
             label.setHandlingLifeExpirationDate("-");
         }
 
-        if(bondingMaterialInfo.getRemainingQuantity() != null){
+        if(!isNull(bondingMaterialInfo.getRemainingQuantity())){
             label.setRemainingQuantity(String.valueOf(bondingMaterialInfo.getRemainingQuantity().longValue()));
         } else{
             label.setRemainingQuantity("-");

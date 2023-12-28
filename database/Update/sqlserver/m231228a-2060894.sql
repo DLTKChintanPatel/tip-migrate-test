@@ -41,19 +41,13 @@ Begin
 	)
 	BEGIN
 		ALTER TABLE IM_MATERIAL_ALLOCATION ADD
-			REMAINING_HANDLING_LIFE_MINUTES NUMERIC(10,0),
+			REMAINING_HANDLING_LIFE_MINUTES NUMERIC(10,0) DEFAULT 0 WITH VALUES,
 			HANDLING_LIFE_MINUTES NUMERIC(10,0),
 			HANDLING_LIFE_EXPIRATION_DATE datetime;
 	END;
-
-	IF NOT EXISTS (SELECT 1 from INFORMATION_SCHEMA.COLUMNS where table_name = 'IM_MATERIAL_ALLOCATION' and column_name = 'REMAINING_HANDLING_LIFE_MINUTES' and column_default is not null)
-	BEGIN
-		ALTER TABLE IM_MATERIAL_ALLOCATION ADD DEFAULT (0) FOR REMAINING_HANDLING_LIFE_MINUTES;
-	END;
-
--- ----------------------------------------------------------------------
+	-- -------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-	--execute update_end_step @p_update_filename = @filename;
+	execute update_end_step @p_update_filename = @filename;
 End
---GO
+GO
