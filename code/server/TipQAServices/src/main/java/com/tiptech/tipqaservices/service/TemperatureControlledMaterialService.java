@@ -421,23 +421,19 @@ public class TemperatureControlledMaterialService {
                 tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
                 TCMInventoryPartResponseDTO additionalPartData = tcmInventoryMasterService.getAdditionalPartData(tcmInventoryPartDataDTO);
                 if (inventoryRecord.getRemainingHandlingLifeMinutes() != null && inventoryRecord.getRemainingHandlingLifeMinutes() < additionalPartData.getHandlingLifeWarningMinutes()) {
-                    if(!valid) {
-                        modifyPreviousWarnings(invalidInventoryList, true);
-                    }
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
                             null, null, null, null, record,
-                            "THE_REMAINING_HANDLING_LIFE_MINUTES_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES"));
-                    continue;
+                            PropertyUtil.getString("THE_REMAINING_HANDLING_LIFE_MINUTES_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
+                                    .replace("%1%", String.valueOf(inventoryRecord.getRemainingHandlingLifeMinutes()))
+                                    .replace("%2%", String.valueOf(additionalPartData.getHandlingLifeWarningMinutes()))));
                 }
             }
             if (!"WorkOrder".equals(req.getTransactionType()) && inventoryRecord.getStorageLifeExpirationDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getStorageLifeExpirationDate())) {
-                if(!valid) {
-                    modifyPreviousWarnings(invalidInventoryList, true);
-                }
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
+                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
                         null, null, null, null, record,
-                        "THE_STORAGE_LIFE_EXPIRATION_DATE_HAS_EXPIRED"));
-                continue;
+                        PropertyUtil.getString("THE_STORAGE_LIFE_EXPIRATION_DATE_HAS_EXPIRED")
+                                .replace("%1%", df.format(inventoryRecord.getStorageLifeExpirationDate()))));
             }
             if (valid) {
                 validInventoryList.add(record);
@@ -1400,13 +1396,23 @@ public class TemperatureControlledMaterialService {
             label.setRequalificationPerformed("0");
         }
 
-        label.setHandlingLifeMinutes(bondingMaterialInfo.getHandlingLifeMinutes().longValue());
-        String handlingLifeExpirationDate = "-";
-        if(bondingMaterialInfo.getDateOfManufacture() != null) {
-            handlingLifeExpirationDate = df.format(bondingMaterialInfo.getHandlingLifeExpirationDate());
+        if(bondingMaterialInfo.getHandlingLifeMinutes() != null){
+            label.setHandlingLifeMinutes(String.valueOf(bondingMaterialInfo.getHandlingLifeMinutes().longValue()));
+        } else{
+            label.setHandlingLifeMinutes("-");
         }
-        label.setHandlingLifeExpirationDate(handlingLifeExpirationDate);
-        label.setRemainingQuantity(bondingMaterialInfo.getRemainingQuantity().longValue());
+
+        if(bondingMaterialInfo.getDateOfManufacture() != null) {
+            label.setHandlingLifeExpirationDate(df.format(bondingMaterialInfo.getHandlingLifeExpirationDate()));
+        } else{
+            label.setHandlingLifeExpirationDate("-");
+        }
+
+        if(bondingMaterialInfo.getRemainingQuantity() != null){
+            label.setRemainingQuantity(String.valueOf(bondingMaterialInfo.getRemainingQuantity().longValue()));
+        } else{
+            label.setRemainingQuantity("-");
+        }
 
         labelContents.add(label);
         JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);

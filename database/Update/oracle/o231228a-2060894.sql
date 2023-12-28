@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 05/16/2019
+       date: 12/28/2023
    versions: 10.18
-      issue: 2060852
+      issue: 2060894
        desc: Adding new columns in TCM_TRANSACTIONS and IM_MATERIAL_ALLOCATION tables
 */
 
@@ -19,7 +19,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
-	filename := 'o2301226a';
+	filename := 'o231228a-2060894';
 	res := update_begin_step(filename, '10.18');
 	if res = 1 then
 		BEGIN
@@ -63,11 +63,11 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
-			-- update_end_step(filename);
+			update_end_step(filename);
 			commit;
 		END;
 	END If;
 END;
---/
---
---Exit;
+/
+
+Exit;

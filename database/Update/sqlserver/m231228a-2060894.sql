@@ -2,16 +2,16 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 05/16/2019
+       date: 12/28/2023
    versions: 10.18
-      issue: 2060852
+      issue: 2060894
        desc: Adding new columns in TCM_TRANSACTIONS and IM_MATERIAL_ALLOCATION tables
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm231226a'
+select @filename = 'm231228a-2060894'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1

@@ -44,6 +44,9 @@
 	<field name="requalificationPerformed" class="java.lang.String"/>
 	<field name="inventoryStatus" class="java.lang.String"/>
 	<field name="allocationStatus" class="java.lang.String"/>
+	<field name="remainingQuantity" class="java.lang.String"/>
+	<field name="handlingLifeExpirationDate" class="java.lang.String"/>
+	<field name="handlingLifeMinutes" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
