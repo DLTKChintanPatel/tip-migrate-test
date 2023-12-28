@@ -972,9 +972,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             D365RestService restService = getD365RestService(agentInfo);
             String purchaseOrderHeaderV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2, "", lastRan, agentInfo);
             String purchaseOrderlineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, "", lastRan, agentInfo);
-            String tTQualityAssociationEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PRODUCTION_COST_ENTITY, "", lastRan, agentInfo);
+            String tTQualityAssociationEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_QUALITY_ASSOCIATION_ENTITY, "", lastRan, agentInfo);
     
-            purchaseOrderHeaderV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderHeaderV2Url, "DefaultReceivingWarehouseId");
             purchaseOrderlineV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderlineV2Url, "ReceivingWarehouseId");
             try {
                 ArrayNode hostpurchaseOrderHeaders = getHostRecords(restService, purchaseOrderHeaderV2Url, logDTO);
