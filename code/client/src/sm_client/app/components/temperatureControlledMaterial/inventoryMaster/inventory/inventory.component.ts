@@ -757,7 +757,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
 
         self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
-        self.domain.currentSelectedIM.storageLifeExpirationDate = record.storageLifeExpirationDate;
         self.domain.currentSelectedIM.shelfLifeWipExpirationDate = record.shelfLifeWipExpirationDate;
         self.domain.currentSelectedIM.lifeLimitExpDate = record.lifeLimitExpDate;
     }
