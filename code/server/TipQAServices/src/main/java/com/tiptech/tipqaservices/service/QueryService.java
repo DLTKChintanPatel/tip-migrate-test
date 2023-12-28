@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
@@ -1572,4 +1573,11 @@ public class QueryService {
         jtext = jtext.replace(" GER", " GER" + varCnt);
         return jtext;
     }
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && values != null
+                && values.size() > 0 && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text")) {
+            template = template.replaceAll("col", "UPPER(col)");
+            for (int index = 0; index < values.size(); index++) {
+                values.set(index, values.get(index).toString().toUpperCase());
+            }
+        }
 }
