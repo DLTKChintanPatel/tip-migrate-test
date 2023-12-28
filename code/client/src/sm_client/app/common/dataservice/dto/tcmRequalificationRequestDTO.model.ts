@@ -10,4 +10,6 @@ export interface TcmRequalificationRequestDTO extends BaseRequestDTO {
     remainingRoomMinutesUpdate?: number;
     newInvnStatus?: string;
     attachmentGroup?: number;
+    newRemainingContainerQty?: number;
+    remainingContainerQtyUpdate?: number;
 }
