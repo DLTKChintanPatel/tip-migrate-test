@@ -90,7 +90,7 @@
       </column>
     </property>
     <property name="alwOverrideCaReq" type="string">
-      <column length="1" name="ALW_OVERRIDE_CA_REQ" not-null="true" default="'F'">
+      <column length="1" name="ALW_OVERRIDE_CA_REQ" not-null="true" default="'T'">
         <comment>Allow User to Override FME Type CA Requirement setting for Task Plans</comment>
       </column>
     </property>
