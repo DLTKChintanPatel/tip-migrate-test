@@ -753,7 +753,7 @@ public class QueryService {
         }
 
         // build criteria string
-        if(dates == null) {
+        if(opGroup.equals("date") && dates == null) {
             dates = new HashMap<>();
             dto.setDates(dates);
         }
