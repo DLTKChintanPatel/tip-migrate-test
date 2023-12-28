@@ -196,6 +196,11 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
+                return false;
+            }
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ItemMaster", interfaceTimeZoneId);
@@ -903,13 +908,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
         try {
             AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(agentOptions.companyID.isEmpty()) {
+            if (agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'companyID' is empty");
                 return false;
             }
 
-            agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -952,6 +957,11 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
 
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "PO Line filter 'companyID' is empty");
+                return false;
+            }
     
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER", interfaceTimeZoneId);
@@ -1236,13 +1246,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(agentOptions.companyID.isEmpty()) {
+            if (agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'companyID' is empty");
                 return false;
             }
-
-            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -1315,13 +1325,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         int totalBomUpperRecCount = 0;
         int totalBomLowerRecCount = 0;
         try {
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-            if(agentOptions.companyID.isEmpty()) {
+            if (agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'companyID' is empty");
                 return false;
             }
-
-            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -1515,6 +1524,11 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Project filter 'companyID' is empty");
+                return false;
+            }
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -1800,20 +1814,26 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
-        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
 
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PERSONNEL", interfaceTimeZoneId);
         Date lastRan = hostDateObj.getDateModified();
         Date currentDate = null;
         Date hostLastImportDate = dateUtils.getCurrentUTCDate();
-        D365RestService restService = getD365RestService(agentInfo);
-        String workerUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORKER, "", lastRan, agentInfo);
-        String userToPersonUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_TO_PERSON, "", lastRan, agentInfo);
-        String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, "", lastRan, agentInfo);
-        String employmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.EMPLOYMENT, "", lastRan, agentInfo);
-
         try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
+                return false;
+            }
+            
+            D365RestService restService = getD365RestService(agentInfo);
+            String workerUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORKER, "", lastRan, agentInfo);
+            String userToPersonUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_TO_PERSON, "", lastRan, agentInfo);
+            String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, "", lastRan, agentInfo);
+            String employmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.EMPLOYMENT, "", lastRan, agentInfo);
+            
             ArrayNode userToPersonList = getHostRecords(restService, userToPersonUrl, interfaceAgentLogDTO);
             Map<String, JsonNode> userToPersonByNameAlias =
                     StreamSupport.stream(userToPersonList.spliterator(), false)
@@ -1910,13 +1930,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverStock");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Stock filter 'companyID' is empty");
                 return false;
             }
 
-            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverStock");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_STOCK", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -1983,13 +2003,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
 
         try {
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
                 return false;
             }
 
-            agentLog.pushNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_CENTER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -2070,13 +2090,13 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         try {
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation filter 'companyID' is empty");
                 return false;
             }
 
-            agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -2155,8 +2175,12 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         ReceiverD365ViewToStgDTO viewToStgDTO = new ReceiverD365ViewToStgDTO();
         long logId = interfaceAgentLogDTO.getLogId();
         try {
-            D365ToQAOptions d365Options = agentInfo.getInterfaceOptions().d365ToQAOptions;
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
+            D365ToQAOptions d365Options = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if (d365Options.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'companyID' is empty");
+                return false;
+            }
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             D365RestService restService = getD365RestService(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER", interfaceTimeZoneId);
@@ -2422,7 +2446,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         long logId = interfaceAgentLogDTO.getLogId();
         int totalProcessedSn = 0;
         try {
-            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
 //            if(isNullorEmpty(d365ToQAOptions.workOrderAllowablePlants)) {
 //                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
 //                        "Work Order Error: 'Plant Code' is empty");
@@ -2435,6 +2458,11 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 //            }
 //            String[] plantCodes = d365ToQAOptions.workOrderAllowablePlants.split(";");
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
+            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if (d365ToQAOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
+                return false;
+            }
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
@@ -2680,7 +2708,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
         try {
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
 
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "SNAssign", interfaceTimeZoneId);
@@ -2737,9 +2765,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             }
 
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceD365ToTipQAService.processSubagentWoPickList", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQAService.processSubAgentWoSNAssign", interfaceAgentLogDTO);
         } finally {
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         }
         return response;
     }

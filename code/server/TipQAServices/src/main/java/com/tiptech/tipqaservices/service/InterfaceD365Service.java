@@ -56,16 +56,16 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.ttResourceEntity + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case WORKER:
-                agentUrl = "data/" + d365AgentServiceName.worker + "?cross-company=true&$filter=TTModifiedDateTime_HcmWorker gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.worker + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_HcmWorker gt %lastRanDate%Z";
                 break;
             case USER_TO_PERSON:
-                agentUrl = "data/" + d365AgentServiceName.userToPerson + "?cross-company=true";
+                agentUrl = "data/" + d365AgentServiceName.userToPerson + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";
                 break;
             case USER_INFORMATION:
-                agentUrl = "data/" + d365AgentServiceName.userInformation + "?cross-company=true";
+                agentUrl = "data/" + d365AgentServiceName.userInformation + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";
                 break;
             case EMPLOYMENT:
-                agentUrl = "data/" + d365AgentServiceName.employment + "?cross-company=true";
+                agentUrl = "data/" + d365AgentServiceName.employment + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";
                 break;
             case ITEM_MASTER:
                 agentUrl = d365AgentServiceName.itemMaster + "?sap-client=%SAP_CLIENT_ID%&$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
@@ -107,7 +107,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.project + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
             case PROJECT_MANAGEMENT:
-                agentUrl = "data/" + d365AgentServiceName.projectManagement + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.projectManagement + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case ROUTING:
                 agentUrl = d365AgentServiceName.routing + "?sap-client=%SAP_CLIENT_ID%&$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
@@ -175,58 +175,58 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.productionOrderHeaders + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_ProdTable gt %lastRanDate%Z";
                 break;
             case PRODUCTION_BILL_OF_MAT_LINES:
-                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=TTModifiedDateTime_ProdBOM gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.productionOrderBillOfMaterialLines + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_ProdBOM gt %lastRanDate%Z";
                 break;
             case PRODUCTION_ROUTE_OPERATIONS:
-                agentUrl = "data/" + d365AgentServiceName.productionOrderRouteOperations + "?cross-company=true&$filter=TTModifiedDateTime_ProdRoute gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.productionOrderRouteOperations + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_ProdRoute gt %lastRanDate%Z";
                 break;
             case TT_PRODUCTION_ORDER_ATTACHMENT:
-                agentUrl = "data/" + d365AgentServiceName.prodOrderAttachments + "?cross-company=true";
+                agentUrl = "data/" + d365AgentServiceName.prodOrderAttachments + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";
                 break;
             case TT_PRODUCTION_COST_ENTITY:
-                agentUrl = "data/" + d365AgentServiceName.productionCost + "?cross-company=true";
+                agentUrl = "data/" + d365AgentServiceName.productionCost + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";
                 break;
             case RELEASE_PRODUCTS:
-                agentUrl = "data/" + d365AgentServiceName.releasedProducts + "?cross-company=true&$filter=TTModifiedDateTime_InventTable gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.releasedProducts + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_InventTable gt %lastRanDate%Z";
                 break;
             case RECEIVER_STOCK:
                 agentUrl = "data/" + d365AgentServiceName.receiverStock + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case TT_PICKING_LIST_INVENTORY_TRANSACTIONS:
-                agentUrl = "data/" + d365AgentServiceName.tTPickingListInventoryTransactions + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTPickingListInventoryTransactions + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case TT_PRODUCTION_ORDER_PICKING_LIST_ENTITY:
-                agentUrl = "data/" + d365AgentServiceName.tTProductionOrderPickingListEntity + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTProductionOrderPickingListEntity + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
             case TT_REPORT_AS_FINISHED_INVENTORY_TRANS:
-                agentUrl = "data/" + d365AgentServiceName.tTReportAsFinishedInventoryTrans + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTReportAsFinishedInventoryTrans + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
             case REC_PUR_LINE_V2:
-                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
                 break;
             case REC_PUR_HEADER_V2:
-                agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
                 break;
             case REC_TRANSACTION_ENTITY:
-                agentUrl = "data/" + d365AgentServiceName.productReceiptTransactions + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.productReceiptTransactions + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
             case REC_QUALITY_ASSO_ENTITY:
-                agentUrl = "data/" + d365AgentServiceName.qualityAssociations + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.qualityAssociations + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case REC_VEND_RECEIPT_LINES:
-                agentUrl = "data/" + d365AgentServiceName.tTVendPackingSlipLine + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTVendPackingSlipLine + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case REC_VEND_RECEIPT:
-                agentUrl = "data/" + d365AgentServiceName.tTVendPackingSlipJours + "?cross-company=true&$filter=ModifiedDateTime_VendPackingSlipJour gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTVendPackingSlipJours + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiedDateTime_VendPackingSlipJour gt %lastRanDate%Z";
                 break;
             case PURCHASE_ORDER_HEADER_V2:
-                agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderHeadersV2 + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
                 break;
             case PURCHASE_ORDER_LINE_V2:
-                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.purchaseOrderLinesV2 + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
                 break;
             case TT_QUALITY_ASSOCIATION_ENTITY:
-                agentUrl = "data/" + d365AgentServiceName.tTQualityAssociationEntity + "?cross-company=true&$filter=TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.tTQualityAssociationEntity + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
                 break;
             case TT_PURCHASE_RETURN_ORDER_HEADERS:
                 agentUrl = "data/" + d365AgentServiceName.tTPurchaseReturnOrderHeaders + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_PurchTable gt %lastRanDate%Z";
