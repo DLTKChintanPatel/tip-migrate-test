@@ -11826,3 +11826,5 @@ THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_M
 THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN=The Remaining Mechanical Life Minutes %1% is less than the Mechanical Life Warning Minutes %2%. Do you wish to continue?
 THE_REMAINING_HANDLING_LIFE_MINUTES_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES=The Remaining Handling Life Minutes (%1%) is less than the Handling-Life Warning Minutes (%2%).
 THE_STORAGE_LIFE_EXPIRATION_DATE_HAS_EXPIRED=The Storage Life Expiration Date (%1%) has expired.
+THE_HANDLING_LIFE_EXPIRATION_DATE_IS_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES=The Handling Life Expiration Date (%1%) is less than the Handling-Life Warning Minutes (%2%).
+STAGING_LIFE_EXPIRATION_DATE=Staging Life Expiration Date
