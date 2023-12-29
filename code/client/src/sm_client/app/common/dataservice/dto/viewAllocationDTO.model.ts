@@ -58,4 +58,6 @@ export interface ViewAllocationDTO {
     issuedQuantity?: number;
     location?: string;
     initialContainerQty?: number;
+    handlingLifeExpirationDate?: Date;
+    remainingHandlingLifeMinutes?: number;
 }
