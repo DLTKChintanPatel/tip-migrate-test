@@ -441,7 +441,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgOperation;
     }
 
-    public String findInspectionRequired(JsonNode jsonNode){
+    private String findInspectionRequired(JsonNode jsonNode) {
         if((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
                 && !StringHelper.isNullorEmpty(jsonNode.get("DocumentType").asText())
                 && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText())){
