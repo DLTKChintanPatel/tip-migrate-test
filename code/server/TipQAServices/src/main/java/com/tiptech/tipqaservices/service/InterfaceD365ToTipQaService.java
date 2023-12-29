@@ -1736,6 +1736,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             D365RestService restService = getD365RestService(agentInfo);
             String tTPurchaseReturnOrderHeadersUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_HEADERS, agentOptions.companyID, lastRan, agentInfo);
             String tTPurchaseReturnOrderLinesUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_RETURN_ORDER_LINES, agentOptions.companyID, lastRan, agentInfo);
+            tTPurchaseReturnOrderLinesUrl = addWareHouseFilter(agentOptions, tTPurchaseReturnOrderLinesUrl, "ReceivingWarehouseId");
 
             try {
                 ArrayNode hostTTPurchaseReturnOrderHeaders = getHostRecords(restService, tTPurchaseReturnOrderHeadersUrl, interfaceAgentLogDTO);
