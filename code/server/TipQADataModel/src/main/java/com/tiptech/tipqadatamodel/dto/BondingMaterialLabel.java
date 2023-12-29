@@ -44,6 +44,9 @@ public class BondingMaterialLabel {
     private String inventoryStatus;
 
     private String allocationStatus;
+    private String handlingLifeMinutes;
+    private String handlingLifeExpirationDate;
+    private String remainingQuantity;
 
     public BondingMaterialLabel() {
     }
@@ -373,5 +376,29 @@ public class BondingMaterialLabel {
 
     public void setAllocationStatus(String allocationStatus) {
         this.allocationStatus = allocationStatus;
+    }
+
+    public String getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(String handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public String getHandlingLifeExpirationDate() {
+        return handlingLifeExpirationDate;
+    }
+
+    public void setHandlingLifeExpirationDate(String handlingLifeExpirationDate) {
+        this.handlingLifeExpirationDate = handlingLifeExpirationDate;
+    }
+
+    public String getRemainingQuantity() {
+        return remainingQuantity;
+    }
+
+    public void setRemainingQuantity(String remainingQuantity) {
+        this.remainingQuantity = remainingQuantity;
     }
 }
