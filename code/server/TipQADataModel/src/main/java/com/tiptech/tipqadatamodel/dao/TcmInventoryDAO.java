@@ -1181,7 +1181,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.COMMENTS_MTSN, ");
         sql.append("        IM_MATERIAL_ALLOCATION.ISSUED_QUANTITY, ");
         sql.append("        IM_MATERIAL_ALLOCATION.LOCATION, ");
-        sql.append("        TCM_INVENTORY.INITIAL_CONTAINER_QTY ");
+        sql.append("        TCM_INVENTORY.INITIAL_CONTAINER_QTY, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_HANDLING_LIFE_MINUTES, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_EXPIRATION_DATE ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
