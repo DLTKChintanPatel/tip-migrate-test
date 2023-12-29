@@ -1697,7 +1697,7 @@ public class TemperatureControlledMaterialService {
 
     public String getActualMessage(GetInventoryRecordForTransactionOutResponseDTO data) {
         String message = data.getMessage();
-        if ("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
+        if ("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
             message = message.replace("1", "(" + data.getRemainingRoomMinutes() + ")");
             message = message.replace("2", "(" + data.getRoomLifeWarningMinutes() + ")");
         } else if ("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
