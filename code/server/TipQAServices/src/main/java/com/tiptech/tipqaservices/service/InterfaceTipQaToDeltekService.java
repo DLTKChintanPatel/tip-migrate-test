@@ -142,7 +142,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+vendorApprovalList.size()+" records.", logs);
 
-            boolean isSuccess = true;
+            boolean isConnectionSuccess = true;
 
             for(GHostVendorStatus vendorApproval: vendorApprovalList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -152,9 +152,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing vendor approval record: (VNumber= " + vendorApproval.getVNumber() +
                                 ", VStatus= " + vendorApproval.getVStatus() + ")", logs);
-                isSuccess = processSingleVendorApprovalRecord(vendorApproval, interfaceAgentLogDTO);
+                isConnectionSuccess = processSingleVendorApprovalRecord(vendorApproval, interfaceAgentLogDTO);
 
-                if(!isSuccess) {
+                if(!isConnectionSuccess) {
                     break;
                 }
             }
@@ -189,7 +189,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + tipQaASLRecords.size() + " records.", logs);
 
-            boolean isSuccess = true;
+            boolean isConnectionSuccess = true;
 
             for (TipQaAslOut tipQaAslOut : tipQaASLRecords) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -200,8 +200,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         "Processing TipQA ASL record: (TransId= " + tipQaAslOut.getTransId() +
                                 ", PartNumber= " + tipQaAslOut.getPartNumber() + ", supplierNumber= " + tipQaAslOut.getSupplierNumber() +
                                 ", TransType= " + tipQaAslOut.getTransType() + ")", logs);
-                isSuccess = processSingleTipQaAslRecord(tipQaAslOut, interfaceAgentLogDTO);
-                if(!isSuccess) {
+                isConnectionSuccess = processSingleTipQaAslRecord(tipQaAslOut, interfaceAgentLogDTO);
+                if(!isConnectionSuccess) {
                     break;
                 }
             }
@@ -285,9 +285,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             deltekRequestComplete = true;
         } catch (Exception ex) {
-            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+            if (isConnectionException(ex)) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(),
                         logs);
                 return false;
             } else {
@@ -337,9 +337,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
             }
         } catch (Exception e) {
-            if (e instanceof ConnectException || (e.getCause() != null && e.getCause() instanceof ConnectException)) {
+            if (isConnectionException(e)) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(),
                         logs);
                 return false;
             } else {
@@ -388,9 +388,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             deltekRequestComplete = true;
         } catch (Exception ex) {
-            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+            if (isConnectionException(ex)) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(),
                         logs);
                 return false;
             } else {
@@ -437,7 +437,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             List<GHostTrans> manufacturingRecordsList = gHostTransDAO.getGHostTransListForManufacturingOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID, Arrays.asList(new String[]{"SFE"}));
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + manufacturingRecordsList.size() + " records.", logs);
 
-            boolean isSuccess = true;
+            boolean isConnectionSuccess = true;
 
             for (GHostTrans manufacturingRecord : manufacturingRecordsList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -446,33 +446,33 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing Manufacturing Record: (Operation Code = " + manufacturingRecord.getOperationCode()
                                 + ", Operation Status= " + manufacturingRecord.getOperationStatus() + ")", logs);
-                isSuccess = processSingleManufacturingRecord(manufacturingRecord, interfaceAgentLogDTO);
+                isConnectionSuccess = processSingleManufacturingRecord(manufacturingRecord, interfaceAgentLogDTO);
 
-                if(!isSuccess) {
+                if(!isConnectionSuccess) {
                     break;
                 }
             }
 
+            if(isConnectionSuccess) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Operation Records.", logs);
 
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Operation Records.", logs);
+                List<GHostTrans> operationInspectionList = gHostTransDAO.getGHostTransListForOperationOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Found " + operationInspectionList.size() + " records.", logs);
 
-            List<GHostTrans> operationInspectionList = gHostTransDAO.getGHostTransListForOperationOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Found " + operationInspectionList.size() + " records.", logs);
+                for (GHostTrans operationInspection : operationInspectionList) {
+                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Processing Operation record: (QA Order Number = " + operationInspection.getQaOrderNumber() +
+                                    ", Operation Code = " + operationInspection.getOperationCode() + ")", logs);
 
-            isSuccess = true;
-            for(GHostTrans operationInspection : operationInspectionList) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Processing Operation record: (QA Order Number = " + operationInspection.getQaOrderNumber() +
-                                ", Operation Code = " + operationInspection.getOperationCode() + ")", logs);
+                    isConnectionSuccess = processSingleOperationRecord(operationInspection, interfaceAgentLogDTO);
 
-                isSuccess = processSingleOperationRecord(operationInspection, interfaceAgentLogDTO);
-
-                if(!isSuccess) {
-                    break;
+                    if (!isConnectionSuccess) {
+                        break;
+                    }
                 }
             }
 
@@ -514,9 +514,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             deltekRequestComplete = true;
         } catch (Exception ex) {
-            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+            if (isConnectionException(ex)) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(),
                         logs);
                 return false;
             } else {
@@ -563,7 +563,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + hostSerialAssignmentsList.size() + " records.", logs);
 
-            boolean isSuccess = true;
+            boolean isConnectionSuccess = true;
 
             for( int index = 0; index < hostSerialAssignmentsList.size(); index++){
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -571,10 +571,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
                 hostSnAssignmentsQueue.add(hostSerialAssignmentsList.get(index));
                 if(shouldSendSnAssignmentRecords(index, hostSerialAssignmentsList)){
-                    isSuccess = processSerialAssignRecords(hostSnAssignmentsQueue, interfaceAgentLogDTO);
+                    isConnectionSuccess = processSerialAssignRecords(hostSnAssignmentsQueue, interfaceAgentLogDTO);
                     hostSnAssignmentsQueue.clear();
                 }
-                if(!isSuccess) {
+                if(!isConnectionSuccess) {
                     break;
                 }
             }
@@ -626,9 +626,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             deltekRequestComplete = true;
 
         } catch (Exception ex) {
-            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+            if (isConnectionException(ex)) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(),
                         logs);
                 return false;
             } else {
@@ -707,17 +707,17 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             boolean isTipInternalLotSerialAllowed = "Accept".equals(businessUnit.getSerialLotAssignmentAt());
 
-            Boolean isSuccess = true;
+            Boolean isConnectionSuccess = true;
 
             for(GHostTrans hostTrans: hostTransList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
                try {
-                   if(isSuccess) {
-                       isSuccess = processSingleReceiverOutHostTrans(interfaceAgentLogDTO, hostTrans, isTipInternalLotSerialAllowed);
+                   if(isConnectionSuccess) {
+                       isConnectionSuccess = processSingleReceiverOutHostTrans(interfaceAgentLogDTO, hostTrans, isTipInternalLotSerialAllowed);
                    }
-                   if(!isSuccess){
+                   if(!isConnectionSuccess){
                        hostTrans.setTranstat("R"); // Processing
                        gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
                    }
@@ -741,7 +741,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return deltekDateFormatter.format(date);
     }
 
-    private Boolean processSingleReceiverOutHostTrans(InterfaceAgentLogDTO interfaceAgentLogDTO, GHostTrans hostTrans, boolean isTipInternalLotSerialAllowed) throws Exception {
+    private boolean processSingleReceiverOutHostTrans(InterfaceAgentLogDTO interfaceAgentLogDTO, GHostTrans hostTrans, boolean isTipInternalLotSerialAllowed) throws Exception {
         String scopeNameOfTheSourceExceptionOccured = "processSingleReceiverOutHostTrans";
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -884,9 +884,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception ex) {
-            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+            if (isConnectionException(ex)) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                                "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                                EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(),
                                         logs);
                 return false;
             } else {
@@ -1569,7 +1569,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecordsForDeltekOutboundTcm(Arrays.asList("TCM"),
                     "R", agentInfo.getBusinessUnit(), deltekOptions.companyID);
 
-            boolean isSuccess = true;
+            boolean isConnectionSuccess = true;
 
             for(GHostTrans materialTransactionRecord : gHostTransList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -1585,8 +1585,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                                     + materialTransactionRecord.getQtyAccepted(),logs);
                     continue;
                 }
-                isSuccess = processMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO);
-                if(!isSuccess) {
+                isConnectionSuccess = processMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO);
+                if(!isConnectionSuccess) {
                     break;
                 }
                 gHostTransDAO.saveOrUpdateGHostTrans(materialTransactionRecord, false);
@@ -1651,9 +1651,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
             }
         } catch (Exception ex) {
-            if (ex instanceof ConnectException || (ex.getCause() != null && ex.getCause() instanceof ConnectException)) {
+            if (isConnectionException(ex)) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.",
+                        EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(),
                         logs);
                 return false;
             } else {
@@ -1677,5 +1677,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         }
 
         return true;
+    }
+
+    private boolean isConnectionException(Exception e) {
+        return e instanceof ConnectException || (e.getCause() != null && e.getCause() instanceof ConnectException);
     }
 }
