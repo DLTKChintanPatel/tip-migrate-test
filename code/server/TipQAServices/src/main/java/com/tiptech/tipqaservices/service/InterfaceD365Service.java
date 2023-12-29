@@ -234,6 +234,9 @@ public class InterfaceD365Service extends InterfaceERPService {
             case TT_PURCHASE_RETURN_ORDER_LINES:
                 agentUrl = "data/" + d365AgentServiceName.tTPurchaseReturnOrderLines + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TTModifiedDateTime_PurchLine gt %lastRanDate%Z";
                 break;
+            case TT_PURCHASE_ORDER_LINE_NOTES:
+                agentUrl = "data/" + d365AgentServiceName.tTPurchaseOrderLineNotes + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
+                break;
             default:
                 break;
         }

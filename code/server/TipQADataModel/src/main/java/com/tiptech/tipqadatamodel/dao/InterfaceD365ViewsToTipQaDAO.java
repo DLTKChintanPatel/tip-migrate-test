@@ -256,42 +256,56 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return stgRouting;
     }
-
-    public StgPoLineItem populatePoLineFromJSON(JsonNode poLineObject, AgentInfoDTO agentInfo) {
-        StgPoLineItem stgPoLineItem = new StgPoLineItem();
-
-        stgPoLineItem.setPoNumber(poLineObject.get("PURCHASEORDERNUMBER").asText());
-        stgPoLineItem.setPoLine(poLineObject.get("LINENUMBER").asLong());
-        stgPoLineItem.setShipmentQty(poLineObject.get("ORDEREDPURCHASEQUANTITY").asLong());
-        stgPoLineItem.setScheduleDate(new Date(poLineObject.get("DELIVERYDATE").asLong()));
-        stgPoLineItem.setDateOrgPromised(new Date(poLineObject.get("CONFIRMEDDELIVERYDATE").asLong()));
-        stgPoLineItem.setPartNumber(poLineObject.get("ITEMNUMBER").asText());
-        stgPoLineItem.setSupplier(poLineObject.get("ORDERVENDORACCOUNTNUMBER").asText());
-        stgPoLineItem.setSupplierPartNumber(poLineObject.get("EXTERNALITEMNUMBER").asText());
-        stgPoLineItem.setPoLineStatus(poLineObject.get("PURCHASEORDERLINESTATUS").asText()); /// TODO: Multiple Field given
-        stgPoLineItem.setInspRequired(poLineObject.get("ITEMRELATION").asText());
-        stgPoLineItem.setHostOrganization(poLineObject.get("dataAreaId").asText());
-        stgPoLineItem.setHostLastImportDate(new Date(poLineObject.get("TTCREATEDDATETIME_PURCHTABLE").asLong()));
-        stgPoLineItem.setHostLastModifiedDate(new Date(poLineObject.get("TTMODIFIEDDATETIME_PURCHTABLE").asLong()));
-
+    
+    public StgPoLineItem populatePoLineFromJSON(JsonNode poLineItemObject, StgPoLineItem stgPoLineItem, EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2.equals(agentName)) {
+            stgPoLineItem.setSupplier(poLineItemObject.get("OrderVendorAccountNumber").asText());
+            stgPoLineItem.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
+            stgPoLineItem.setHostLastImportDate(new Date(poLineItemObject.get("TTCreatedDateTime_PurchTable").asLong()));
+            stgPoLineItem.setHostLastModifiedDate(new Date(poLineItemObject.get("TTModifiedDateTime_PurchTable").asLong()));
+        } else if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2.equals(agentName)) {
+            stgPoLineItem.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
+            stgPoLineItem.setPoLine(poLineItemObject.get("LineNumber").asLong());
+            stgPoLineItem.setShipmentQty(getJsonNodeAsBigDecimal(poLineItemObject.get("OrderedPurchaseQuantity")));
+            stgPoLineItem.setScheduleDate(getDateObjectFromHostRecord(poLineItemObject.get("DeliveryDate")));
+            stgPoLineItem.setDateOrgPromised(getDateObjectFromHostRecord(poLineItemObject.get("ConfirmedDeliveryDate")));
+            stgPoLineItem.setPartNumber(poLineItemObject.get("ItemNumber").asText());
+            stgPoLineItem.setSupplierPartNumber(poLineItemObject.get("ExternalItemNumber").asText());
+            stgPoLineItem.setPoLineStatus(poLineItemObject.get("PurchaseOrderLineStatus").asText());
+        } else {
+            stgPoLineItem.setInspRequired(findInspectionRequired(poLineItemObject));
+        }
+        
         return stgPoLineItem;
     }
-
-    public StgPoLineItemClause populatePoLineItemClauseFromJSON(JsonNode poLineItemClauseObject, AgentInfoDTO agentInfo) {
-        StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
-
-        stgPoLineItemClause.setTransType("A");
-        stgPoLineItemClause.setrStatus("A");
-
-        stgPoLineItemClause.setPoNumber(poLineItemClauseObject.get("PURCHASEORDERNUMBER").asText());
-        stgPoLineItemClause.setPoLine(poLineItemClauseObject.get("LINENUMBER").asLong());
-        stgPoLineItemClause.setClauseCode(poLineItemClauseObject.get("NAME").asText()); // TODO: Field Name Given : NAME & TYPEID
-        stgPoLineItemClause.setClauseDesc(poLineItemClauseObject.get("NOTES").asText()); // TODO: Field Name Given : NOTES & TYPEID
-        stgPoLineItemClause.setHostOrganization(poLineItemClauseObject.get("DataEntity").asText());
-        stgPoLineItemClause.setHostLastImportDate(new Date(poLineItemClauseObject.get("CREATEDDATETIME1").asLong()));
-        stgPoLineItemClause.setHostLastModifiedDate(new Date(poLineItemClauseObject.get("Modified_Date").asLong()));
-
+    
+    public StgPoLineItemClause populatePoLineItemClauseFromJSON(JsonNode poLineItemObject, StgPoLineItemClause stgPoLineItemClause,
+                                                                EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
+        if (EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_ORDER_LINE_NOTES.equals(agentName)) {
+            stgPoLineItemClause.setClauseCode(concatenateTwoStringsFromJson(poLineItemObject, "Name", "TypeId"));
+            stgPoLineItemClause.setClauseDesc(concatenateTwoStringsFromJson(poLineItemObject, "Notes", "TypeId"));
+            stgPoLineItemClause.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
+            stgPoLineItemClause.setHostLastImportDate(new Date(poLineItemObject.get("CreatDateTime").asLong()));
+            stgPoLineItemClause.setHostLastModifiedDate(new Date(poLineItemObject.get("ModifiDateTime").asLong()));
+        } else {
+            stgPoLineItemClause.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
+            stgPoLineItemClause.setPoLine(poLineItemObject.get("LineNumber").asLong());
+        }
+        
         return stgPoLineItemClause;
+    }
+    
+    private String concatenateTwoStringsFromJson(JsonNode jsonNodeObject, String field1, String field2) {
+        String result = "";
+        String field1Value = jsonNodeObject.get(field1).asText();
+        String field2Value = jsonNodeObject.get(field2).asText();
+        if (!isNullorEmpty(field1Value)) {
+            result = result.concat(field1Value);
+        }
+        if (!isNullorEmpty(field2Value)) {
+            result = result.concat(field2Value);
+        }
+        return result;
     }
 
     public StgVendor populateVendorFromJSON(JsonNode vendorObject, AgentInfoDTO agentInfo) {
@@ -427,7 +441,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgOperation;
     }
 
-    private String findInspectionRequired(JsonNode jsonNode){
+    public String findInspectionRequired(JsonNode jsonNode){
         if((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
                 && !StringHelper.isNullorEmpty(jsonNode.get("DocumentType").asText())
                 && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText())){

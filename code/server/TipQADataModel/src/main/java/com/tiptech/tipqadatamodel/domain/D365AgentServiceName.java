@@ -184,4 +184,7 @@ public class D365AgentServiceName {
 
     @JsonProperty("tTQualityAssociationEntity")
     public String tTQualityAssociationEntity = "QualityAssociations";
+    
+    @JsonProperty("tTPurchaseOrderLineNotes")
+    public String tTPurchaseOrderLineNotes = "TT_Lines_Notes";
 }
