@@ -152,10 +152,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER, \n");
         sql.append("    RI_RECORD.LOT_QTY, \n");
         sql.append("    TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE, \n");
-        sql.append("    G_ITEM_MASTER_EXT.STORAGE_LIFE_DAYS, \n");
+        sql.append("    TCM_INVENTORY.STORAGE_LIFE_DAYS, \n");
         sql.append("    TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, \n");
-        sql.append("    G_ITEM_MASTER_EXT.HANDLING_LIFE_MINUTES, \n");
-        sql.append("    G_ITEM_MASTER_EXT.HANDLING_LIFE_WARNING_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.HANDLING_LIFE_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.HANDLING_LIFE_WARNING_MINUTES, \n");
         sql.append("    TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES \n");
 
         for(SelectDTO s : selects) {

@@ -11829,3 +11829,4 @@ THE_STORAGE_LIFE_EXPIRATION_DATE_HAS_EXPIRED=The Storage Life Expiration Date (%
 NEW_HANDLING_LIFE_EXPIRATION_DATE=New Handling Life Expiration Date
 NEW_REMAINING_HANDLING_LIFE_MINUTES=New Remaining Handling Life Minutes
 STAGING_LIFE_EXPIRATION_DATE=Staging Life Expiration Date
+RECORDING_OF_THIS_ASSET_IN_SFE_INITIATES_STAGING_LIFE_EXPIRATION=Recording of this Asset in SFE Initiates Staging Life Expiration
