@@ -86,6 +86,11 @@ public class TcmInventoryHist extends DomainBase {
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
 
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date storageLifeExpirationDate;
+    private Long remainingHandlingLifeMinutes;
+
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
     }
@@ -532,5 +537,21 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public Date getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(Date storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 }
