@@ -110,8 +110,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
     private Long storageLifeDays;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date storageLifeExpirationDate;
     private Long handlingLifeMinutes;
     private Long handlingLifeWarningMinutes;
