@@ -35,6 +35,7 @@
 	<field name="requalificationPerformed" class="java.lang.String"/>
 	<field name="inventoryStatus" class="java.lang.String"/>
 	<field name="allocationStatus" class="java.lang.String"/>
+	<field name="storageLifeExpirationDate" class="java.util.Date"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -302,7 +303,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="20" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{expirationDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{storageLifeExpirationDate}]]></textFieldExpression>
 			</textField>
 			<rectangle>
 				<reportElement mode="Opaque" x="0" y="369" width="560" height="20" forecolor="#000000" backcolor="#A7A8A3" uuid="5a183984-d9f1-4e74-b42b-30c83ad7c04c"/>
@@ -331,7 +332,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Material Expiration Date]]></text>
+				<text><![CDATA[Storage Life Expiration Date]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="280" y="369" width="280" height="20" uuid="06b6babd-b454-4ff4-8697-874fb0811b1f"/>
@@ -344,7 +345,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Remaining Room Minutes]]></text>
+				<text><![CDATA[Shelf Life Expiration Date]]></text>
 			</staticText>
 			<image>
 				<reportElement x="0" y="55" width="218" height="90" uuid="27196498-771e-41ee-a565-84720c604a2c"/>
