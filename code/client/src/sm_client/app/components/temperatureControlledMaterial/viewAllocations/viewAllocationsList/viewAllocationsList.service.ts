@@ -441,7 +441,19 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
             "dataType":  'datetime',
             "caption":   lang["MATERIAL_HANDLING_LIFE_EXPIRATION_DATE"]
         },
-
+        {
+            "id":	'viewAllocationsListGrid55',
+            "alignment": 'center',
+            "dataField": 'handlingLifeExpirationDate',
+            "dataType":  'datetime',
+            "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
+        },
+        {
+            "id":	'viewAllocationsListGrid56',
+            "alignment": 'center',
+            "dataField": 'remainingHandlingLifeMinutes',
+            "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
+        },
     ];
     return columns;
 }
