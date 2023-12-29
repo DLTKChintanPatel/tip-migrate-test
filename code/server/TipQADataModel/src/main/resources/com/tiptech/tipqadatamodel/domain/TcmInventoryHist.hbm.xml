@@ -195,6 +195,15 @@
         <property name="remainingHandlingLifeMinutes" type="java.lang.Long">
             <column name="REMAINING_HANDLING_LIFE_MINUTES" precision="10" scale="0" default='0'/>
         </property>
+        <property name="storageLifeDays"  type="java.lang.Long">
+            <column name="STORAGE_LIFE_DAYS"  precision="10" scale="0" default="0"/>
+        </property>
+        <property name="handlingLifeMinutes"  type="java.lang.Long">
+            <column name="HANDLING_LIFE_MINUTES"  precision="10" scale="0" default='0'/>
+        </property>
+        <property name="handlingLifeWarningMinutes"  type="java.lang.Long">
+            <column name="HANDLING_LIFE_WARNING_MINUTES"  precision="10" scale="0" default='0'/>
+        </property>
     </class>
 
   <database-object>

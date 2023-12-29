@@ -12,7 +12,6 @@ import java.util.Date;
 @Getter
 @Setter
 public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
-
     private String inventoryItemNumber;
     private String partNumber;
     private String partDesc;
@@ -22,36 +21,28 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private String lotCode;
     private String container;
     private String receiverDisposition;
-
-
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date dateReceiverCompleted; // Date Inscpection Completed
     private String inspectedBy;
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date dateOfInventory;
-
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date inDate;
-
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date outDate;
     private String certificateNumber;
-
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date shelfLifeExpirationDate;
-
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
     private String preReleaseNumber;
     private BigDecimal remainingRoomMinutes;
-
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date currentDate; // print on
     private String concatenatedSupplierSiteCode;
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date expirationTime;
     private String workOrder;
-    
     private String poNumber;
     private String receiverNumber;
     @JsonDeserialize(using = UnixDateDeserializer.class)
@@ -63,18 +54,16 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private BigDecimal transactionSN;
     private BigDecimal commentMtsn;
     private String locationCode;
-
     private BigDecimal requalificationLimit;
-
     private BigDecimal requalificationPerformed;
-
-
     private String inventoryStatus;
     private String allocationStatus;
-
     private String allocDescription;
-
     private String invStatDescription;
+    private BigDecimal remainingQuantity;
+    private BigDecimal handlingLifeMinutes;
+    @JsonDeserialize(using = UnixDateDeserializer.class)
+    private Date handlingLifeExpirationDate;
 
     public TcmBondingMaterialLabelDTO() {
     }
@@ -117,5 +106,8 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.allocationStatus = (String) element[i++];
         this.invStatDescription = (String) element[i++];
         this.allocDescription = (String) element[i++];
+        this.remainingQuantity = (BigDecimal) element[i++];
+        this.handlingLifeMinutes = (BigDecimal) element[i++];
+        this.handlingLifeExpirationDate = (Date) element[i++];
     }
 }
