@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="viewAllocationsLabel" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="NoPages" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -48,9 +48,8 @@
 	<parameter name="earliestNonCuredDate" class="java.util.Date"/>
 	<parameter name="cured" class="java.lang.Boolean"/>
 	<parameter name="childAssociationExists" class="java.lang.Boolean"/>
-	<background>
-		<band height="45" splitType="Stretch"/>
-	</background>
+	<parameter name="earliestHandlingExpireDate" class="java.util.Date"/>
+	<parameter name="earliestShelfExpireDate" class="java.lang.String"/>
 	<pageHeader>
 		<band height="101">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -66,7 +65,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial Black" size="20"/>
 				</textElement>
-				<text><![CDATA[Material Allocation - Yellow Sheet]]></text>
+				<text><![CDATA[Material Allocation]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="140" y="60" width="50" height="30" uuid="c311b250-c460-459d-a180-92cd1ce52683"/>
@@ -144,32 +143,83 @@
 				<subreportExpression><![CDATA["ChildData.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="90">
-			<textField isBlankWhenNull="true">
-				<reportElement x="100" y="17" width="190" height="33" isRemoveLineWhenBlank="true" uuid="76123383-380f-4353-9fb1-057a840d433a">
-					<printWhenExpression><![CDATA[$P{earliestNonCuredDate} != null]]></printWhenExpression>
+		<band height="75">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="145" y="15" width="120" height="20" isRemoveLineWhenBlank="true" uuid="76123383-380f-4353-9fb1-057a840d433a">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Helvetica" size="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Helvetica" size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{earliestNonCuredDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{earliestHandlingExpireDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="17" width="100" height="33" uuid="de87aef6-5085-4809-8da8-e2d1ddda9c8a"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Helvetica" size="14"/>
+				<reportElement x="0" y="15" width="135" height="20" uuid="de87aef6-5085-4809-8da8-e2d1ddda9c8a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Helvetica" size="12"/>
 				</textElement>
-				<text><![CDATA[Expire Date:]]></text>
+				<text><![CDATA[Handling Life Expiration:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="100" y="50" width="159" height="30" uuid="d1fb2742-939f-422f-9336-dd0413f269d9">
+				<reportElement x="420" y="35" width="110" height="20" uuid="d1fb2742-939f-422f-9336-dd0413f269d9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$P{cured} == true]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Helvetica" size="14"/>
+					<font fontName="Helvetica" size="12"/>
 				</textElement>
 				<text><![CDATA[Cured]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="265" y="15" width="150" height="20" uuid="028def82-7f71-4de9-a370-9517cbe685e0">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Helvetica" size="12"/>
+				</textElement>
+				<text><![CDATA[Mechanical Life Expiration:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="530" y="15" width="115" height="20" uuid="9dbcc321-cdd2-4745-84a6-c277f93c1f04">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Helvetica" size="12"/>
+				</textElement>
+				<text><![CDATA[Shelf Life Expiration:]]></text>
+			</staticText>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="650" y="15" width="100" height="20" isRemoveLineWhenBlank="true" uuid="eff981cf-4f8f-42eb-993d-6183eb40cb65">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Helvetica" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{earliestShelfExpireDate}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="420" y="15" width="110" height="20" isRemoveLineWhenBlank="true" uuid="61522335-b771-49ff-96f6-0e1975f86f47">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$P{earliestNonCuredDate} != null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Helvetica" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{earliestNonCuredDate}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
