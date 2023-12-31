@@ -146,7 +146,7 @@
 		<band height="75">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="145" y="15" width="120" height="20" isRemoveLineWhenBlank="true" uuid="76123383-380f-4353-9fb1-057a840d433a">
+				<reportElement x="140" y="15" width="125" height="20" isRemoveLineWhenBlank="true" uuid="76123383-380f-4353-9fb1-057a840d433a">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
