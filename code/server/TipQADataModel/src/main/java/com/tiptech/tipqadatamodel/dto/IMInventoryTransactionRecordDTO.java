@@ -89,6 +89,7 @@ public class IMInventoryTransactionRecordDTO {
     private String locationCode;
     private String parentInventoryItemNumber;
     private Long remainingCoolerMinutes;
+    private Long remainingHandlingLifeMinutes;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -156,6 +157,8 @@ public class IMInventoryTransactionRecordDTO {
         this.coolerLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
         i++;
         this.lifeLimitExpDate = (Date)element[i++];
+        this.remainingHandlingLifeMinutes = (element[i] == null)? 0L : ((BigDecimal) element[i]).longValue();
+        i++;
         if(forWorkOrder){
           this.workOrder = (String) element[i++];
           this.allocationStatus = (String) element[i++];
@@ -615,5 +618,13 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
         this.remainingCoolerMinutes = remainingCoolerMinutes;
+    }
+
+    public Long getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 }
