@@ -105,6 +105,11 @@ public class ViewAllocationDTO {
     private BigDecimal issuedQuantity;
     private String location;
     private Long initialContainerQty;
+    private String invAbbrev;
+    private String customerCode;
+    private String transactionType;
+    private String warehouse;
+    private String reasonCode;
 
     public ViewAllocationDTO() {
 
@@ -191,5 +196,10 @@ public class ViewAllocationDTO {
         this.location = (String)element[i++];
         this.initialContainerQty =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
+        this.invAbbrev = (String)element[i++];
+        this.warehouse = (String)element[i++];
+        this.customerCode = (String)element[i++];
+        this.transactionType = (String)element[i++];
+        this.reasonCode = (String)element[i++];
     }
 }

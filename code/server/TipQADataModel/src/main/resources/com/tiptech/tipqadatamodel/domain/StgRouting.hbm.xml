@@ -43,8 +43,8 @@
         <property name="operationDesc" type="string">
             <column name="OPERATION_DESC" length="60"/>
         </property>
-        <property name="operationRemarks" type="string">
-            <column name="OPERATION_REMARKS" length="255"/>
+        <property name="operationRemarks" type="clob">
+            <column name="OPERATION_REMARKS"/>
         </property>
         <property name="workCenter" type="string">
             <column name="WORK_CENTER" length="30"/>
