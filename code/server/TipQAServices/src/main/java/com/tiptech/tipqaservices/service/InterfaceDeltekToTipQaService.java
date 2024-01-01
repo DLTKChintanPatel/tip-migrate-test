@@ -3382,11 +3382,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     hostRecordDate = (Date) queryResult[0];
 
                     StgPersonnel stgPersonnel = interfaceDeltekToTipQaDAO.getStgPersonnelObject(queryResult, agentInfo);
-                    stgPersonnel.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     response = stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logId, agentInfo, logs);
 
                     StgPersonnelBum stgPersonnelBum = interfaceDeltekToTipQaDAO.getStgPersonnelBumObject(queryResult, agentInfo);
-                    stgPersonnelBum.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     response = stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logId, agentInfo, logs);
 
                     if(canUpdateCurrentDate(hostRecordDate, currentDate)) {
