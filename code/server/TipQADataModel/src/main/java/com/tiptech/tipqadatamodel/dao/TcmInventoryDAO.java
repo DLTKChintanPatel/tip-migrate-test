@@ -152,6 +152,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER, \n");
         sql.append("    RI_RECORD.LOT_QTY, \n");
         sql.append("    TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE, \n");
+        sql.append("    TCM_INVENTORY.REMAINING_CONTAINER_QTY, \n");
         sql.append("    TCM_INVENTORY.STORAGE_LIFE_DAYS, \n");
         sql.append("    TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, \n");
         sql.append("    TCM_INVENTORY.HANDLING_LIFE_MINUTES, \n");
@@ -347,11 +348,12 @@ public class TcmInventoryDAO extends BaseDAO{
             }
             inventory.setReceiverQuantity((BigDecimal) item[67]);
             inventory.setShelfLifeCalcDateType((String) item[68]);
-            inventory.setStorageLifeDays(item[69] != null ? ((BigDecimal) item[69]).longValue() : 0L);
-            inventory.setStorageLifeExpirationDate((item[70] != null) ? (Date)item[70] : null);
-            inventory.setHandlingLifeMinutes(item[71] != null ? ((BigDecimal) item[71]).longValue() : 0L);
-            inventory.setHandlingLifeWarningMinutes(item[72] != null ? ((BigDecimal) item[72]).longValue() : 0L);
-            inventory.setRemainingHandlingLifeMinutes(item[73] != null ? ((BigDecimal) item[73]).longValue() : 0L);
+            inventory.setRemainingContainerQty(((BigDecimal) item[69]));
+            inventory.setStorageLifeDays(item[70] != null ? ((BigDecimal) item[70]).longValue() : 0L);
+            inventory.setStorageLifeExpirationDate((item[71] != null) ? (Date)item[71] : null);
+            inventory.setHandlingLifeMinutes(item[72] != null ? ((BigDecimal) item[72]).longValue() : 0L);
+            inventory.setHandlingLifeWarningMinutes(item[73] != null ? ((BigDecimal) item[73]).longValue() : 0L);
+            inventory.setRemainingHandlingLifeMinutes(item[74] != null ? ((BigDecimal) item[74]).longValue() : 0L);
             results.add(inventory);
         }
 
@@ -1182,6 +1184,11 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.ISSUED_QUANTITY, ");
         sql.append("        IM_MATERIAL_ALLOCATION.LOCATION, ");
         sql.append("        TCM_INVENTORY.INITIAL_CONTAINER_QTY, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.INV_ABBREV,  ");
+        sql.append("        IM_MATERIAL_ALLOCATION.WAREHOUSE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.CUSTOMER_CODE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_TYPE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REASON_CODE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_HANDLING_LIFE_MINUTES, ");
         sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_EXPIRATION_DATE ");
 
@@ -1257,7 +1264,7 @@ public class TcmInventoryDAO extends BaseDAO{
         }
 
         List<Object[]> queryResponse = query.list();
-        List<ViewAllocationDTO> response = new ArrayList();
+            List<ViewAllocationDTO> response = new ArrayList();
 
         for(Object[] element : queryResponse) {
             ViewAllocationDTO viewTransactionDTO = new ViewAllocationDTO(element);
@@ -1594,7 +1601,8 @@ public class TcmInventoryDAO extends BaseDAO{
             if(!isNullOrEmpty(item[12])) {
                 row.setRemainingRoomMinutes(((Number) item[12]).longValue());
             }
-            row.setStatus((String) item[13]);
+            row.setRemainingContainerQty(((BigDecimal) item[13]));
+            row.setStatus((String) item[14]);
             response.add(row);
         }
         return response;
@@ -1738,7 +1746,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" TCM_INVENTORY.PART_NUMBER, ");
         sql.append(" TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append(" TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
-        sql.append(" TCM_INVENTORY.REMAINING_ROOM_MINUTES \n");
+        sql.append(" TCM_INVENTORY.REMAINING_ROOM_MINUTES,  ");
+        sql.append(" TCM_INVENTORY.REMAINING_CONTAINER_QTY  \n");
     }
 
     @Transactional
