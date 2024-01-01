@@ -34,4 +34,5 @@ export interface TcmTransaction extends DomainBase {
     storageType?: string;
     lifeLimitExpDate?: Date;
     stockRoomLocation?: string;
+    remainingContainerQty?: number;
 }

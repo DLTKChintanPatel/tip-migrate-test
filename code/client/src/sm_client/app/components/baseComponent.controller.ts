@@ -30,6 +30,7 @@ import { ValueChangedEvent } from 'devextreme/ui/check_box';
 import { Enums } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import { isValueInList } from '../utils/listUtils';
 
 
 export type StateTransitionInfo = {
@@ -1912,6 +1913,11 @@ class BaseComponentController {
             return false;
         }
         return true;
+    }
+
+    canIgnoreLowerLevel(componentType: string): boolean {
+        let filteredComponentTypes = ['S', 'B'];
+        return isValueInList(componentType, filteredComponentTypes) && this.doesBuHaveCostpointInterfaceProfile();
     }
 
     doesBuHaveCostpointInterfaceProfile(): boolean {

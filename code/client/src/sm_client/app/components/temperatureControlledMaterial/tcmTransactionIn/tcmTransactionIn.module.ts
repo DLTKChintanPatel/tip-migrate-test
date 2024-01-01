@@ -12,6 +12,7 @@ import { InventoryItemNumberFindFormModule } from "../../common/findFormAngular/
 import { TransactionInAndOutWarningModule } from "../../common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -27,7 +28,8 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
         InventoryItemNumberFindFormModule,
         TransactionInAndOutWarningModule,
         TipInfoDrilldownModule,
-        TipDownloadFileModule
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [TcmTransactionInComponent]
 })

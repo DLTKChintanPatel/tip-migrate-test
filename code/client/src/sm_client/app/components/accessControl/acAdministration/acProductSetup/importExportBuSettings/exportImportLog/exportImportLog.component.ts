@@ -15,6 +15,7 @@ import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { ImportExportBuSettingsDomain } from "../importExportBuSettings.domain";
 import { ImportExportBuSettingsService } from "../importExportbuSettings.service";
 import { ExportImportLogService } from "./exportImportLog.service";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 
 const ModalId = "exportImportLogModal";
 @Component({
@@ -34,6 +35,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
     userData: any;
     vari: any;
     messageDialogBoxService: MessageDialogBoxService;
+    isExporting : boolean = false;
 
     constructor(public exportImportLogService: ExportImportLogService, public importExportBuSettingsService: ImportExportBuSettingsService,
         public domain: ImportExportBuSettingsDomain, public tipSharedService: TipSharedService) {
@@ -70,7 +72,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
                         "totalCount": 0
                     });
                 }
-                if (loadOptions.requireTotalCount) { // force load
+                if (loadOptions.requireTotalCount || this.isExporting) { // force load
                     params.requireTotalCount = true;
                     params = {
                         ...params,
@@ -141,6 +143,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
             "showInfo":             true
         };
+        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);

@@ -2711,6 +2711,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
     shouldDisablePopUpDetailsButton() {
         return this.caData?.caTypes?.typeCaPopup == null || (this.caData?.caTypes?.typeCaPopup != null && this.caData?.caTypes?.typeCaPopup == 0)
+        || this.caLineItem?.caLetter == null;
     }
 
     shouldHidePopUpDetailsButton() {
