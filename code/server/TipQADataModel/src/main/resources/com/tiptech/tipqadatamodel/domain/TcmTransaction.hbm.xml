@@ -127,7 +127,9 @@
             </column>
         </property>
         <property name="remainingHandlingLifeMinutes" type="java.lang.Long">
-            <column name="REMAINING_HANDLING_LIFE_MINUTES" precision="10" scale="0" default='0'/>
+            <column name="REMAINING_HANDLING_LIFE_MINUTES" precision="10" scale="0" default='0'>
+                <comment>Remaining Handling Life Minutes on the Transaction from the associated Inventory Master record</comment>
+            </column>
         </property>
         <property name="handlingLifeMinutes" type="java.lang.Long">
             <column name="HANDLING_LIFE_MINUTES" precision="10" scale="0"/>
