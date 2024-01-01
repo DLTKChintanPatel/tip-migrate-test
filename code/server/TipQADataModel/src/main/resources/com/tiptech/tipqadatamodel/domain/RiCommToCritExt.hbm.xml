@@ -28,7 +28,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "RI_COMM_TO_CRIT_PK" ON "RI_COMM_TO_CRIT_EXT" ("RI_COMM_TO_CRIT_PK")
+            CREATE UNIQUE INDEX "RI_COMM_TO_CRIT_EXT_PK" ON "RI_COMM_TO_CRIT_EXT" ("RI_COMM_TO_CRIT_PK")
         </create>
         <drop></drop>
     </database-object>
