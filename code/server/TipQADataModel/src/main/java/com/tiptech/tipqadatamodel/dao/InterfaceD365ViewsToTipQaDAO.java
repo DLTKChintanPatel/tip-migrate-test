@@ -420,8 +420,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgReceiverStock.setHostOrganization(receiverStockObject.get("dataAreaId").asText());
         return stgReceiverStock;
     }
-    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter, AgentInfoDTO agentInfo) throws Exception {
-        stgWorkCenter.generateDefaultValues(agentInfo);
+    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter) throws Exception {
         stgWorkCenter.setWorkCenter(workCenterObject.get("WrkCtrId").asText());
         stgWorkCenter.setWcDesc(workCenterObject.get("Name").asText());
         stgWorkCenter.setHostOrganization(workCenterObject.get("LegalEntity").asText());
