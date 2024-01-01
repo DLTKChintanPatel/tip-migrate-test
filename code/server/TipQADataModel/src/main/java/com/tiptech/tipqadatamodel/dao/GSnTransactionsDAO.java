@@ -1,6 +1,7 @@
 // LINT_TAG 73BCCA9AE086290D09AA20B8AB9BDFC4F4E5F63F65DF7913ABFA33ED76152EE8
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
@@ -139,6 +140,16 @@ public class GSnTransactionsDAO extends BaseDAO{
             session.close();
         }
         return response;
+    }
+    
+    public GSnTransactions getGSnTransactionFromPk(long gSnTransactionsPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        
+        conditions.add(new QueryCondition(ConditionType.EQ, "gSnTransactionsPk", gSnTransactionsPk));
+        
+        GSnTransactions gSnTransactions = querySingle(session, GSnTransactions.class, conditions);
+        return  gSnTransactions;
     }
 
 }

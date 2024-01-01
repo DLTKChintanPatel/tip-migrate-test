@@ -85,6 +85,8 @@ public class TcmInventoryHist extends DomainBase {
     private BigDecimal initialContainerQty;
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
+    private BigDecimal remainingContainerQty;
+    private String reasonForAdjustment;
 
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -540,6 +542,22 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getReasonForAdjustment() {
+        return reasonForAdjustment;
+    }
+
+    public void setReasonForAdjustment(String reasonForAdjustment) {
+        this.reasonForAdjustment = reasonForAdjustment;
     }
 
     public Date getStorageLifeExpirationDate() {
