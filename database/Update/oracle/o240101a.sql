@@ -35,7 +35,17 @@ BEGIN
 
     BEGIN
       Execute Immediate
-        'update Q_OPERATION set TEMPLATE = ''(col is not null and col != '''''''')'' where Q_OP_GROUP_NAME = ''text'' and DISPLAY_KEY = ''WHICH_IS_NOT_BLANK''';
+        'update Q_OPERATION set TEMPLATE = ''(trim(col) is not null)'' where Q_OP_GROUP_NAME = ''text'' and DISPLAY_KEY = ''WHICH_IS_NOT_BLANK''';
+      EXCEPTION
+        WHEN table_not_exists THEN
+          NULL;
+        WHEN column_not_exists THEN
+          NULL;
+    END;
+
+    BEGIN
+      Execute Immediate
+        'update Q_OPERATION set TEMPLATE = ''(trim(col) is null)'' where Q_OP_GROUP_NAME = ''text'' and DISPLAY_KEY = ''WHICH_IS_BLANK''';
       EXCEPTION
         WHEN table_not_exists THEN
           NULL;

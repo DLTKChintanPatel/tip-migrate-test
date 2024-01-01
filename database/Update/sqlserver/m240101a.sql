@@ -26,8 +26,7 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    IF (EXISTS( select * from sysobjects where name = 'Q_OPERATION') AND COL_LENGTH('Q_OPERATION','Q_OP_GROUP_NAME') IS NOT NULL AND COL_LENGTH('Q_OPERATION','DISPLAY_KEY') IS NOT NULL AND COL_LENGTH('Q_OPERATION','TEMPLATE') IS NOT NULL)
-        update Q_OPERATION set TEMPLATE = '(col is not null and col != '''')' where Q_OP_GROUP_NAME = 'text' and DISPLAY_KEY = 'WHICH_IS_NOT_BLANK';
+    -- In SQL no changes are needed.
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
