@@ -1904,7 +1904,9 @@ public class TCMInventoryMasterService {
                 .add("TCM_INVENTORY.REQUALIFICATION_LIMIT, ")
                 .add("TCM_INVENTORY.REQUALIFICATION_PERFORMED, ")
                 .add("TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES, ")
-                .add("TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE");
+                .add("TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, ")
+                .add("TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ")
+                .add("TCM_INVENTORY.HANDLING_LIFE_MINUTES");
 
 
         sql.add("FROM TCM_TRANSACTION");
@@ -2620,6 +2622,21 @@ public class TCMInventoryMasterService {
         else {
             label.setExpirationDate("-");
         }
+
+        label.setRemainingHandlingLifeMinutes(materialLabelInfo.getRemainingHandlingLifeMinutes() == null ? "-" : materialLabelInfo.getRemainingHandlingLifeMinutes().toString() + " minutes");
+        label.setRemainingContainerQty(materialLabelInfo.getRemainingContainerQty() == null? "-" : materialLabelInfo.getRemainingContainerQty().toString() );
+        label.setHandlingLifeMinutes(materialLabelInfo.getHandlingLifeMinutes() == null? "-" : materialLabelInfo.getHandlingLifeMinutes().toString() + " minutes");
+
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        if(materialLabelInfo.getStorageLifeExpirationDate() != null){
+            Date date = new Date(materialLabelInfo.getStorageLifeExpirationDate().getTime()+ 86340000);
+            String storageLifeExpirationDate = df.format(getTimeZoneConvertedDate(date));
+            label.setStorageLifeExpirationDate(storageLifeExpirationDate);
+        }else{
+            label.setStorageLifeExpirationDate("-");
+        }
+
+
 
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getInAt() != null) {
