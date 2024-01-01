@@ -461,6 +461,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
         this.dataModified();
         this.initializeAppliesTo();
+        this.segmentNameMaxLength = 40;
     }
 
     filterSegmentTypeList() {
@@ -2093,7 +2094,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.updatePreviewElement();
         }
         if(this.selectedElementType.id == 'spcDataEntry' && this.segmentNameMaxLength == 40) {
-            this.segmentRecord.label = this.segmentRecord.label.slice(0,20);
+            if(this.segmentRecord.label && this.segmentRecord.label.length > 20 ) {
+                this.segmentRecord.label = this.segmentRecord.label.slice(0,20);
+            }
             this.segmentNameMaxLength = 20;
         } else if(this.segmentNameMaxLength == 20) {
             this.segmentNameMaxLength = 40;

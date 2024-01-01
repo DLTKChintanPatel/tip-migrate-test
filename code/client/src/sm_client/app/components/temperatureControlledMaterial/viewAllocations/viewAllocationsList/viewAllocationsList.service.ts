@@ -339,6 +339,31 @@ export class ViewAllocationsListService {
               "dataType":  'number',
               "caption":   lang["INITIAL_CONTAINER_QTY"]
           },
+          {
+            "alignment": 'center',
+            "dataField": 'invAbbr',
+            "caption":   lang["INV_ABBREV"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'warehouse',
+            "caption":   lang["WAREHOUSE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'customerCode',
+            "caption":   lang["CUSTOMER_CODE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'transactionType',
+            "caption":   lang["TRANSACTION_TYPE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'reasonCode',
+            "caption":   lang["REASON_CODE"]
+          },
       ];
       return columns;
   }

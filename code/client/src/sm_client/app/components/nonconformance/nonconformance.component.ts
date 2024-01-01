@@ -1471,7 +1471,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.canSplitByLetter = false;
         let nc = this.domain.getNcData();
         if (nc && nc.nclines && (nc.nclines.length > 1 || (nc.nclinesD && nc.nclinesD.length > 1))
-            && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+            && (!nc.serialMaster || nc.serialMaster.length == 0) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
             this.canSplitByLetter = true;
         }
         if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
@@ -2117,14 +2117,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC") {
-            let isHistoryModalOpen = this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen;
-            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus, "isHistoryModalOpen": isHistoryModalOpen };
+            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus, "isHistoryModalOpen": this.domain.isHistoryModalOpen };
             let stateToGo = this.domain.stateToReturn;
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
             this.domain.previousStateToReturn = null;
             this.domain.previousState = null;
             this.domain.siState = null;
+            this.domain.isHistoryModalOpen = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 if (this.isEditingRecord()) {

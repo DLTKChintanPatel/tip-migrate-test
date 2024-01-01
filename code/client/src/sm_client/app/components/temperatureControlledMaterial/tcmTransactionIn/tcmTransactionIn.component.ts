@@ -41,6 +41,8 @@ import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataserv
 import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 
 export interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordForTransactionOutResponseDTO {
     inventoryItemNumber?: string;
@@ -112,6 +114,13 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     gtLocationList: GtLocationResponseDTO[];
     currentRecordIndex: number;
     transactionInGridHelper: GridHelper;
+    newRemainingContainerQty: number;
+    gridListTotal: number;
+    splitRecordListGenerated: boolean;
+    splitRecordListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    splitRecordListGridConfig: TipGridConfig<IMInventoryTransactionRecord>;
+    splitRecordListData: IMInventoryTransactionRecord[];
+    invListAfterSplit: IMInventoryTransactionRecord[];
 
     @ViewChild(GridComponent) tcmTransactionInGridComponent: GridComponent;
     @ViewChild('resultsAttachment') resultsAttachmentBarComponent: TipAttachmentBarComponent;
@@ -150,6 +159,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     ngOnInit(): void {
+        super.onInit();
         this.visibleItems = [];
         this.tcmSetup = {};
         if (!this.vari) {
@@ -161,6 +171,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         this.transactionGridData = [];
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_IN_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_IN_GRID_GENERIC_NAME;
+        this.splitRecordListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TCM_SPLIT_RECORD_LIST_GRID_CONTAINER;
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
         this.getInventoryOutStatusByStatusType();
@@ -179,6 +190,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     ngAfterViewInit(): void {
         this.transactionInGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.tcmTransactionInGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfig();
+        this.splitRecordListGridConfig = this.getSplitRecordListGridConfig();
         this.initAttachmentBars();
 
         $(document).ready(() => {
@@ -977,10 +989,18 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     splitItem() {
         this.splitQuantity = 0;
+        this.gridListTotal = 0;
+        this.newRemainingContainerQty = this.currentSelectedRecord.remainingContainerQty;
+        this.splitRecordListGenerated = false;
+        this.splitRecordListData = [];
         showModal('#splitModal');
     }
 
-    splitItemOk() {
+    isSplitGenerateDisabled(): boolean {
+        return this.splitQuantity <= 0 || this.splitRecordListGenerated;
+    }
+
+    generateSplitInventory(): void {
         if (this.splitQuantity > 0) {
             let params: SplitInventoryItemTransactionInRequestDTO = {
                 "inventory":    this.currentSelectedRecord,
@@ -991,17 +1011,90 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                 if (data.message) {
                     this.showWarningMessage(data.message, null);
                 } else {
-                    this.deleteRecord();
-                    this.appendGridData(data.inventoryList);
-                    hideModal('#splitModal');
+                    this.invListAfterSplit = data.inventoryList;
+                    this.splitRecordListData = this.invListAfterSplit.filter(inv => inv.container != this.currentSelectedRecord.container);
+                    this.splitRecordListGenerated = true;
                 }
             });
         }
     }
 
-    canSplit() {
+    canSplit(): boolean {
         return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) 
-            && this.transactionGridData.length;
+            && this.transactionGridData.length > 0;
+    }
+
+    getSplitRecordListGridConfig(): TipGridConfig<IMInventoryTransactionRecord> {
+        let gridConfig: TipGridConfig<IMInventoryTransactionRecord> = GridComponent.getGridDefaultConfig(this.splitRecordListGridContainer);
+        gridConfig.columns = this.tcmTransactionInService.getSplitRecordListGridColumns(this.vari[0]);
+        gridConfig.height = "40vh";
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.columnChooser = {
+            "enabled": false
+        },
+        gridConfig.onEditorPreparing = (e: EditorPreparingEvent<IMInventoryTransactionRecord, IMInventoryTransactionRecord>) => {
+            if (e.parentType == 'dataRow' && e.dataField == 'initialContainerQty') {
+                e.editorOptions.onValueChanged = (args) => {
+                    let newValue: number = args.value ? this.convertToProperDecimalValueForQty(args.value) : 0;
+                    if (!this.isValidInitialContainerQuantity(newValue)) {
+                        e.cancel = true;
+                    } else {
+                        this.updateSplitModalCalculation(args.previousValue, newValue);
+                        e.row.data.initialContainerQty = newValue;
+                    }
+                };
+            }
+        };
+        return gridConfig;
+    }
+
+    convertToProperDecimalValueForQty(value: number): number {
+        return this.convertToProperDecimalValue(value, 4);
+    }
+
+    isValidInitialContainerQuantity(value: number): boolean {
+        let warningMessage: string;
+        let min = 0;
+        let max = 10000000000;
+        if ( value <= min ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MIN").replace('%1%', min.toString());
+        } else if ( value >= max ) {
+            warningMessage = this.getVariMessage("INITIAL_CONTAINER_QUANTITY_MAX").replace('%1%', max.toString());
+        }
+        if (warningMessage) {
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    updateSplitModalCalculation(previousValue: number, newValue: number): void {
+        this.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.gridListTotal) + 
+            this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
+        this.newRemainingContainerQty = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.currentSelectedRecord.remainingContainerQty) - 
+            this.convertToProperDecimalValueForQty(this.gridListTotal));
+    }
+
+    isSplitModalOkEnabled(): boolean {
+        return this.newRemainingContainerQty > 0 && lodash.size(this.splitRecordListData) && 
+            this.splitRecordListData.every(row => row.initialContainerQty && row.initialContainerQty > 0);
+    }
+
+    splitModalClickOk(): void {
+        this.invListAfterSplit.forEach(inv => inv.remainingContainerQty = inv.initialContainerQty);
+        let parentInventory: IMInventoryTransactionRecord = this.invListAfterSplit.find(inv => inv.container == this.currentSelectedRecord.container);
+        if (parentInventory) {
+            parentInventory.remainingContainerQty = this.newRemainingContainerQty;
+        }
+        this.invListAfterSplit.forEach(inv => inv.tcmTransaction.remainingContainerQty = inv.remainingContainerQty);
+        this.deleteRecord();
+        this.appendGridData(this.invListAfterSplit);
     }
 
     printSheet(transactionPkList: number[], transactionSnListOut: number[], transactionType: string) {

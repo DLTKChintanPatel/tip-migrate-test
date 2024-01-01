@@ -625,6 +625,28 @@
                         [(ngModel)]="record.parentInventoryItemNumber" style="width:80%">
             </div>
         </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vari[0].REMAINING_CONTAINER_QTY}}</label>
+            </div>
+            <div class="row">
+                <div class="col-xs-8 pull-left" style="padding:0px; margin:0px;">
+                    <input id="remainingContainerQty" 
+                        [disabled]="true"
+                        (ngModelChange)="dataChanged()"
+                        onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                        class="form-control" type="number"
+                        [(ngModel)]="record.remainingContainerQty" validate-number 
+                        style="width:80%" name="none" autocomplete="off">
+                </div>
+                <div class="col-xs-4" style="margin-left:-10%;">
+                    <button id='adjustBtn' [disabled]="disableEditRecord()" class="btn btn-md bg-primary" type="button"
+                                (click)="openAdjustmentModal()">
+                    {{vari[0].ADJUST}}
+                </button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <div class="container">
@@ -710,6 +732,72 @@
                             <button id='inventoryButton2' type="button" class="btn btn-default" data-dismiss="modal" (click)="initContainerClickCancel()" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
                             <button id='inventoryButton3' type="button" class="btn btn-primary" (click)="initContainerClickOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK }}</button>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Adjustment Modal -->
+<div class="modal" id="adjustmentModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="pull-left">
+                    <h3>
+                        <strong>{{vari[0].REMAINING_CONTAINER_QUANTITY_ADJUST}}</strong>
+                    </h3>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-md-6">
+                        <label class="formText">{{vari[0].CURRENT_REMAINING_CONTAINER_QUANTITY}}</label>
+                        <input id='currentRemainingContainerQty' type="number" [disabled]="true"
+                               [(ngModel)]="record.remainingContainerQty" class="form-control"
+                               style="width:80%" name="none" autocomplete="off">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
+                        <input id='newRemainingContainerQty' type="number"
+                               [(ngModel)]="newRemainingContainerQty" class="form-control"
+                               style="width:80%" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="formText">{{vari[0].ADJUSTMENT_QUANTITY_PLUS_MINUS}}</label>
+                        <input id='adjustmentQty' type="number"
+                               [(ngModel)]="adjustmentQty" class="form-control col-md-9"
+                               style="width:80%" name="none" autocomplete="off">
+                        <div class="col-md-2 pull-right" style="margin-top:1%">
+                            <button id='adjustmentModalRefresh' class="btn btn-sm btn-default pull-right" 
+                            [disabled]="isNullOrUndefined(adjustmentQty)"
+                            (click)="refreshAdjustmentQty()" attr.title="{{vari[0].REFRESH}}">
+                            <i class="fa fa-refresh"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].REASON_FOR_ADJUSTMENT}}" >{{vari[0].REASON_FOR_ADJUSTMENT}}</label>
+                        <textarea id="reasonForAdjustmentTextId" [ngClass]="'required-field'" maxlength="200"
+                            [(ngModel)]="reasonForAdjustmentText" class="form-control textarea-smaller" rows="5">
+                        </textarea>
+                    </div>
+                </div>
+                <div class="row" >
+                    <div class="col-md-12">
+                        <h4>
+                            <strong>
+                                {{vari[0].PLEASE_ENTER_EITHER_A_POSITIVE_OR_NEGATIVE_ADJUSTMENT_QUANTITY}}
+                            </strong>
+                        </h4>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="pull-right">
+                        <button id='adjustmentModalCancel' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                        <button id='adjustmentModalOk' type="button" class="btn btn-primary" [disabled]="isNullOrUndefined(newRemainingContainerQty)" (click)="adjustmentModalClickOk()" attr.title="{{vari[0].OK}}">{{vari[0].OK }}</button>
                     </div>
                 </div>
             </div>
