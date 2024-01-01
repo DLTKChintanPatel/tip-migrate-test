@@ -429,7 +429,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkCenter;
     }
 
-    public StgOperation populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgOperation stgOperation, JsonNode operationObject) throws Exception {
+    public void populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgOperation stgOperation, JsonNode operationObject) throws Exception {
         if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
             stgOperation.setHostOrganization(extractText(operationObject, "dataAreaId", ""));
             stgOperation.setOperationCode(extractText(operationObject, "OperationId", ""));
@@ -438,7 +438,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         } else{
             stgOperation.setOpControlInspection(findInspectionRequired(operationObject));
         }
-        return stgOperation;
     }
 
     private String findInspectionRequired(JsonNode jsonNode) {

@@ -2049,8 +2049,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                         stgOperation.generateDefaultValues(agentInfo);
                         hostOperationList.put(operationId, stgOperation);
                     }
-                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(operationId), operationJson);
-                    hostOperationList.put(operationId, stgOperation);
+                    interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(operationId), operationJson);
                 }
 
                 // get data from TTQualityAssociationEntity API
@@ -2061,21 +2060,19 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     if(StringHelper.isNullorEmpty(accountRelation) || !hostOperationList.containsKey(accountRelation)) {
                         continue;
                     }
-                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(accountRelation), qualityAssociationEntityJson);
-                    hostOperationList.put(accountRelation, stgOperation);
+                    interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(accountRelation), qualityAssociationEntityJson);
                 }
 
-                List<StgOperation> sortedHostWorkCenterList = hostOperationList.entrySet().stream()
+                List<StgOperation> sortedHostOperationList = hostOperationList.entrySet().stream()
                         .sorted(Map.Entry.comparingByValue((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate())))
                         .map(Map.Entry::getValue)
                         .toList();
 
-                for(StgOperation stgOperation: sortedHostWorkCenterList) {
+                for(StgOperation stgOperation: sortedHostOperationList) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
                     stgOperation.setHostLastImportDate(currentUTCDate);
-
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationCode());
                     response = stgOperationDAO.saveOperation(stgOperation, true, interfaceAgentLogDTO.getLogId(), agentInfo, interfaceAgentLogDTO.getLogs());
                     if (stgOperation.getHostLastModifiedDate() != null) {
