@@ -107,13 +107,19 @@
             <column name="SHELF_LIFE_CALC_DATE_TYPE" not-null="true" length="1" default="'I'"/>
         </property>
         <property name="storageLifeDays"  type="java.lang.Long">
-            <column name="STORAGE_LIFE_DAYS"  precision="10" scale="0" default="0"/>
+            <column name="STORAGE_LIFE_DAYS"  precision="10" scale="0" default="0">
+                <comment>New field added</comment>
+            </column>
         </property>
         <property name="handlingLifeMinutes"  type="java.lang.Long">
-            <column name="HANDLING_LIFE_MINUTES"  precision="10" scale="0" />
+            <column name="HANDLING_LIFE_MINUTES"  precision="10" scale="0" >
+                <comment>New field added</comment>
+            </column>
         </property>
         <property name="handlingLifeWarningMinutes"  type="java.lang.Long">
-            <column name="HANDLING_LIFE_WARNING_MINUTES"  precision="10" scale="0"/>
+            <column name="HANDLING_LIFE_WARNING_MINUTES"  precision="10" scale="0">
+                <comment>New field added</comment>
+            </column>
         </property>
     </class>
 
