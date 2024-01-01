@@ -49,6 +49,7 @@ import java.util.stream.Collectors;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
+import static java.util.Objects.requireNonNull;
 
 @Service(value = "NonconformanceListService")
 @Scope("singleton")
@@ -886,7 +887,7 @@ public class NonconformanceListService {
                     break;
                 case "SHAND_NC_MEMO":
                     sql.append("(");
-                    sql.append("NC_MEMO_TEXT.MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
+                    queryService.buildCriteriaString("NC_MEMO_TEXT.MEMO_TEXT", curr.getOp(), curr.getValues(), curr.getOp().getTemplate(), sql);
 //                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
 //                        sql.append("CATSEARCH(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
 //                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
