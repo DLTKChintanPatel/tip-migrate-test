@@ -2046,6 +2046,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
                     vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
                     vendorSites.setTransType("A");
+                    vendorSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor Site Record: vNumber :" + vNumber + " Site Code : " + siteCode, logs);
 

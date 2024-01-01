@@ -2726,6 +2726,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         vendorSites.setTransType("D");
                     }
                     vendorSites.setrStatus("A");
+                    vendorSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     response = stgVendorDAO.saveVendorSites(vendorSites, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
