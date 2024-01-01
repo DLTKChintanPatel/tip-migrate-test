@@ -142,12 +142,6 @@
         <property name="handlingLifeExpirationDate" type="timestamp">
             <column name="HANDLING_LIFE_EXPIRATION_DATE" length="8"/>
         </property>
-        <property name="handlingLifeMinutes" type="java.lang.Long">
-            <column name="HANDLING_LIFE_MINUTES" precision="10" scale="0" default='0'/>
-        </property>
-        <property name="handlingLifeExpirationDate" type="timestamp">
-            <column name="HANDLING_LIFE_EXPIRATION_DATE" length="8"/>
-        </property>
     </class>
 
   <database-object>
