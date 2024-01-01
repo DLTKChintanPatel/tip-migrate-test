@@ -9,7 +9,7 @@
 */
 
 DECLARE 
-  filename varchar(10);
+  filename varchar(15);
   res NUMBER;
   indexCount NUMBER;
   object_exists EXCEPTION;
@@ -19,7 +19,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
-  filename := 'o231301h';
+  filename := 'oidx-hab-1';
   res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
@@ -78,6 +78,15 @@ BEGIN
 
 		BEGIN
             Execute IMMEDIATE 'CREATE INDEX AM_CUSTOM_DATA001 ON AM_CUSTOM_DATA (BUSINESS_UNIT, AMSN, ELEMENT_ID, SCREEN_NAME, REVISION)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --CA_6M_POPUP
+        BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX CA_6M_POPUP_PK ON CA_6M_POPUP (CA_6M_POPUP_PK)';
         EXCEPTION
         WHEN object_exists THEN
             NULL;
@@ -143,6 +152,76 @@ BEGIN
             NULL;
         END;
 
+        
+        --G_AUTO_LEVEL_EXT
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_AUTO_LEVEL_EXT001 ON G_AUTO_LEVEL_EXT (G_AUTO_LEVEL_PK)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --G_MANUFACTURING_CHANGE_RECORD
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX G_MANUFACTURING_CHANGE_REC';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_MANUFACTURING_CHANGE_REC001 ON G_MANUFACTURING_CHANGE_RECORD (PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --G_OPERATION
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX GOPERATION001 ON G_OPERATION (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --G_OPERATION_EXT
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_OPERATION_EXT_PK ON G_OPERATION_EXT (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --G_OPERATION_HIST
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_OPERATION_HIST001 ON G_OPERATION_HIST (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+        
+        
+        --G_OPERATION_TO_SKILL
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+        
+
+        --G_OPERATION_TO_SN_DEFECT
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
 	
 		--IP_SKIP_LOT
 		BEGIN
@@ -175,9 +254,151 @@ BEGIN
             NULL;
         END;
 		
+        
+        --MATERIAL_EXPIR_SUP_OVERRIDE
+        BEGIN
+            Execute IMMEDIATE 'CREATE INDEX MATERIAL_EXPIR_SUP_OVERRIDE_01 ON MATERIAL_EXPIR_SUP_OVERRIDE (MOD_LINK_FROM, MOD_LINK_PK, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+        
+        
+        
+        --Q_SAVED_QUERY_AC_ID_REL
+        BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX Q_SAVED_QUERY_AC_ID_REL_PK ON Q_SAVED_QUERY_AC_ID_REL (Q_SAVED_QUERY_AC_ID_REL_PK)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+		
+        
+        --Q_SAVED_QUERY_SEC_GRP_REL
+        BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX Q_SAVED_QUERY_SEC_GRP_REL_PK ON Q_SAVED_QUERY_SEC_GRP_REL (Q_SAVED_QUERY_SEC_GRP_REL_PK)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+		
+        
+        --RI_CLAUSE_TO_CRIT_EXT
+        BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX RI_CLAUSE_TO_CRIT_EXT_PK ON RI_CLAUSE_TO_CRIT_EXT (RI_CLAUSE_TO_CRIT_PK)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
 		
 		
+		--SR_P_CODES
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX SR_P_CODES002';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+            Execute IMMEDIATE 'CREATE INDEX SR_P_CODES002 ON SR_P_CODES (PROCESS_CODE, SUPPLIER_NUMBER, SITE_CODE, BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --SR_P_CODES_HIST
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX SR_P_CODES_HIST001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+            Execute IMMEDIATE 'CREATE INDEX SR_P_CODES_HIST001 ON SR_P_CODES_HIST (SUPPLIER_NUMBER, SITE_CODE, BUSINESS_UNIT, SR_P_CODES_PK, SUPPLIER_REVISION)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+        BEGIN
+		    Execute IMMEDIATE 'DROP INDEX SR_P_CODES_HIST002';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+            Execute IMMEDIATE 'CREATE INDEX SR_P_CODES_HIST002 ON SR_P_CODES_HIST (BUSINESS_UNIT, PROCESS_CODE, SUPPLIER_NUMBER, SITE_CODE)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --STG_GT_CAL_RESULT
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_GT_CAL_RESULT_PK ON STG_GT_CAL_RESULT (STG_GT_CAL_RESULT_ID)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --STG_GT_CAL_STD_USED
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_GT_CAL_STD_USED_PK ON STG_GT_CAL_STD_USED (STG_GT_CAL_STD_USED_ID)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --STG_PERSONNEL_BUM_JOB
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_PERSONNEL_BUM_JOB_PK ON STG_PERSONNEL_BUM_JOB (PERSONNEL_BUM_JOB_ID)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        --STG_WORK_CENTER
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX STG_WORK_CENTER001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+            Execute IMMEDIATE 'CREATE INDEX STG_WORK_CENTER001 ON STG_WORK_CENTER (BUSINESS_UNIT, TRANS_TYPE, R_STATUS)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
+
+        
+        --TCM_INVENTORY
+		BEGIN
+		    Execute IMMEDIATE 'DROP INDEX TCM_INVENTORY0001';
+		EXCEPTION
+		WHEN object_not_exists THEN
+			NULL;
+		END;
+
+		BEGIN
+            Execute IMMEDIATE 'CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER ,BUSINESS_UNIT)';
+        EXCEPTION
+        WHEN object_exists THEN
+            NULL;
+        END;
+
 		
+
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

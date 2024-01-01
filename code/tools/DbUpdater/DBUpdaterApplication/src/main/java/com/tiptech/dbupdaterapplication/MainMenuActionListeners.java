@@ -344,6 +344,7 @@ public class MainMenuActionListeners implements ActionListener {
                 List<String> hbmIndexList = new ArrayList<>();
                 Map<String, Set<String> > hbmIndexInfo = new HashMap<>();
                 Map<String, Boolean> hbmIndexUnique = new HashMap<>();
+                Set<String> columnsInCompositeId = new HashSet<>();
                 int columnCount = 1;
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
@@ -363,11 +364,13 @@ public class MainMenuActionListeners implements ActionListener {
                         if(keyProperty != null) {
                             keyProperty.setIdColumn(true);
                             columnsList.add(keyProperty);
+                            columnsInCompositeId.add(keyProperty.getColumnName());
                         } else {
                             keyProperty = getPropertiesFromElement(keyPropertyElement);
                             if(keyProperty != null) {
                                 keyProperty.setIdColumn(true);
                                 columnsList.add(keyProperty);
+                                columnsInCompositeId.add(keyProperty.getColumnName());
                             }
                         }
                     }
@@ -384,6 +387,7 @@ public class MainMenuActionListeners implements ActionListener {
                             keyProperty.setForeignKey(true);
                             keyProperty.setIdColumn(true);
                             columnsList.add(keyProperty);
+                            columnsInCompositeId.add(keyProperty.getColumnName());
                         }
                         else{
                             keyProperty = getPropertiesFromElement(element, true);
@@ -391,6 +395,7 @@ public class MainMenuActionListeners implements ActionListener {
                                 keyProperty.setForeignKey(true);
                                 keyProperty.setIdColumn(true);
                                 columnsList.add(keyProperty);
+                                columnsInCompositeId.add(keyProperty.getColumnName());
                             }
                         }
                     }
@@ -458,9 +463,9 @@ public class MainMenuActionListeners implements ActionListener {
                             columnCount++;
                         }
                         else {
-                            if(properties.isIdColumn() && !sourceProperty.isIdColumn()) {
+                            if (!columnsInCompositeId.contains(properties.getColumnName()) && properties.isIdColumn() && !sourceProperty.isIdColumn()) {
                                 primaryKeyOnlyInHbm.add(properties.getColumnName());
-                            } else if(sourceProperty.isIdColumn() && !properties.isIdColumn()) {
+                            } else if (!columnsInCompositeId.contains(properties.getColumnName()) && sourceProperty.isIdColumn() && !properties.isIdColumn()) {
                                 primaryKeyOnlyInDb.add(properties.getColumnName());
                             }
                             if(properties.isForeignKey()){
