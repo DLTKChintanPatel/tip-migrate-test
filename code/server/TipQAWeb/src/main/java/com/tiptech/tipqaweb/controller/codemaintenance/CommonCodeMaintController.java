@@ -65,6 +65,8 @@ import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
@@ -108,6 +110,7 @@ import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
@@ -6059,5 +6062,66 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/get5WhyPopupData", method = RequestMethod.PUT)
+    public Common5WhyPopupResponseListDTO get5WhyPopupDataForAuditTrail(@RequestBody Get5WhyPopupRequestDTO request) {
+        Common5WhyPopupResponseListDTO response = new Common5WhyPopupResponseListDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {};
+        try{
+            if ("CH".equals(request.getModuleName())) {
+                String[] menuAccessMapValuesOfCh = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsClosure503"};
+                menuAccessMapValues = menuAccessMapValuesOfCh;
+            } else if ("NC".equals(request.getModuleName())) {
+                String[] menuAccessMapValuesOfNc = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
+                menuAccessMapValues = menuAccessMapValuesOfNc;
+            }else if ("CA".equals(request.getModuleName())) {
+                String[] menuAccessMapValuesOfCa = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "CAtsCauseCorrect336"};
+                menuAccessMapValues = menuAccessMapValuesOfCa;
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = commonCodeMaintService.get5WhyPopupData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/save5WhyPopupData", method = RequestMethod.PUT)
+    public BaseDTO save5WhyPopupData(@RequestBody Common5WhyPopupResponseDTO request) {
+        BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {};
+        try{
+            if ("CH".equals(request.getModuleType())) {
+                String[] menuAccessMapValuesOfCh = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsClosure503"};
+                menuAccessMapValues = menuAccessMapValuesOfCh;
+            } else if ("NC".equals(request.getModuleType())) {
+                String[] menuAccessMapValuesOfNc = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
+                menuAccessMapValues = menuAccessMapValuesOfNc;
+            }else if ("CA".equals(request.getModuleType())) {
+                String[] menuAccessMapValuesOfCa = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "CAtsCauseCorrect336"};
+                menuAccessMapValues = menuAccessMapValuesOfCa;
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = commonCodeMaintService.save5WhyPopupData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
 }

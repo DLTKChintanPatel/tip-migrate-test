@@ -21,6 +21,7 @@ import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 import static java.util.Objects.isNull;
 
@@ -334,7 +335,11 @@ public class InterfacePurgeRecordService {
         Date purgeRecordDate = getPurgeRecordDate(agentInfo, true);
         StringBuilder sql = new StringBuilder(1024);
         sql.append("DELETE FROM ").append(tableName).append(" WHERE ");
-        sql.append(" R_STATUS = 'D' OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate) ");
+        if(!Objects.isNull(purgeRecordDate)) {
+            sql.append(" R_STATUS = 'D' OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate) ");
+        } else {
+            sql.append(" R_STATUS = 'D' ");
+        }
         //TWJ-6158 - Temporary solution until dates are added to child tables.
 //        sql.append(joinColumnsOn).append(" NOT IN ( ");
 //        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");

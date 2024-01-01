@@ -352,4 +352,10 @@ public class RiFirstArticleDAO extends BaseDAO {
             return results.get(0);
         }
     }
+
+    public RiFirstArticle getRiFirstArticle(long riFirstArticlePk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riFirstArticlePk", riFirstArticlePk));
+        return querySingle(RiFirstArticle.class, conditions);
+    }
 }

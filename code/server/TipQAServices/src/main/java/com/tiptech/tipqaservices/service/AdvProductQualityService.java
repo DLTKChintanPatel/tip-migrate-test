@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqEscalationDAO;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
@@ -53,6 +55,8 @@ import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
@@ -85,6 +89,7 @@ import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -228,6 +233,12 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -1083,6 +1094,9 @@ public class AdvProductQualityService extends BaseDAO {
                                                            String assignedTo, String ccLoginId, String comments,
                                                            boolean sendEmail, boolean isProcessing, List<ApqAppr> apqApprList) {
         apqRecord.setApqWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, apqRecord.getBusinessUnit());
+        apqRecord.setApqDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
+
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
             setEscalationFields(typeHist, apqRecord);
@@ -1313,6 +1327,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         if (!isNull(apqTaskPlansFromDB)) {
             List<ApqTaskPlan> taskPlansToDelete = new ArrayList<>();
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             for (int i = 0; i < apqTaskPlansFromDB.size(); ++i) {
                 boolean isFound = false;
                 for (int j = 0; j < apqTaskPlans.size() && !isFound && apqTaskPlans.get(j).getTpsn() != 0; ++j) {
@@ -1323,11 +1338,17 @@ public class AdvProductQualityService extends BaseDAO {
                     }
                 }
                 if (isFound == false) {
-                    taskPlansToDelete.add(apqTaskPlansFromDB.get(i));
+                    ApqTaskPlan taskToDelete = apqTaskPlansFromDB.get(i);
+                    taskPlansToDelete.add(taskToDelete);
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpTaskPlan(), "APQ",
+                            taskToDelete.getBusinessUnit(), null, true));
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(taskToDelete.getAttachGrpResult(), "APQ",
+                            taskToDelete.getBusinessUnit(), null, true));
                 }
             }
             if (!taskPlansToDelete.isEmpty()) {
                 apqTaskPlanDAO.deleteObjects(taskPlansToDelete);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
             }
         }
 

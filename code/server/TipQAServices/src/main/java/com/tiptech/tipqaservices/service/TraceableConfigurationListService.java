@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GSnTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -125,6 +126,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
@@ -139,6 +141,7 @@ import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMaterialAllocationDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
@@ -431,6 +434,15 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private AgentLog agentLog;
+    
+    @Autowired
+    private GSnTransactionsDAO gSnTransactionDao;
+    
+    @Autowired
+    private InterfaceService interfaceService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1309,6 +1321,11 @@ public class TraceableConfigurationListService {
             if(oracleInterfaceProfileList != null && !oracleInterfaceProfileList.isEmpty()) {
                 isOracleInterfaceConfiguredForBU = true;
             }
+    
+            SaveMaterialAllocationDTO saveMaterialAllocationDTO =
+                    new SaveMaterialAllocationDTO(requestDTO.getgLotTransactionsPk(), requestDTO.getgSnTransactionsPk());
+            boolean updateInventoryOnce = true;
+            
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                 lowerConfigurationDTO.setUlRev(UlRev);
@@ -1397,8 +1414,10 @@ public class TraceableConfigurationListService {
                         BigDecimal issuedQuantity = chooseIssuedQuantityForMaterialAllocation(newSnLowerLevel, null, requestDTO.getIssuedQuantity());
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
-                                requestDTO.getBusinessUnit(), now, businessUnits, true, null, agentInfo, logId, logs,
-                                requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), issuedQuantity, null, true);
+                                requestDTO.getBusinessUnit(), now, businessUnits, true, null,
+                                agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(),
+                                issuedQuantity, null, true, updateInventoryOnce, saveMaterialAllocationDTO);
+                        updateInventoryOnce = false;
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1459,7 +1478,8 @@ public class TraceableConfigurationListService {
                                 requestDTO.getBusinessUnit(), now, businessUnits, false,
                                 (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
                                 agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), issuedQuantity,
-                                imMaterialAllocation, materialAllocationInfoChanged(newSnLowerLevel, oldSnLowerLevel));
+                                imMaterialAllocation, materialAllocationInfoChanged(newSnLowerLevel, oldSnLowerLevel), updateInventoryOnce, saveMaterialAllocationDTO);
+                        updateInventoryOnce = false;
                     }
 
                 }
@@ -1554,14 +1574,15 @@ public class TraceableConfigurationListService {
                                                      long logId, List<AgentLogDTO> logs, String reasonCode) throws Exception {
         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                 workOrder, allocStatus, businessUnit, now, businessUnitList, insertedLower, oldTransactionSn, agentInfo,
-                logId, logs, reasonCode, null, null, null, true);
+                logId, logs, reasonCode, null, null, null, true, false, null);
     }
 
     public void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
-                                                     String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList,
+                                                    String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList,
                                                     boolean insertedLower, Long oldTransactionSn, AgentInfoDTO agentInfo,
-                                                     long logId, List<AgentLogDTO> logs, String reasonCode, String locatorId, BigDecimal issuedQuantity,
-                                                    ImMaterialAllocation oldMaterialAllocation, Boolean updateSpecificMatAllocationInfoWithNewOne) throws Exception {
+                                                    long logId, List<AgentLogDTO> logs, String reasonCode, String locatorId, BigDecimal issuedQuantity,
+                                                    ImMaterialAllocation oldMaterialAllocation, Boolean updateSpecificMatAllocationInfoWithNewOne,
+                                                    boolean updateInventoryOnce, SaveMaterialAllocationDTO saveMaterialAllocationDTO) throws Exception {
         ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
         imMaterialAllocation.setWorkOrder(workOrder);
         imMaterialAllocation.setInventoryItemNumber(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
@@ -1604,6 +1625,24 @@ public class TraceableConfigurationListService {
             setSpecificMaterialAllocationFields(imMaterialAllocation, oldMaterialAllocation.getAllocationStatus(),
                     oldMaterialAllocation.getBusinessUnit(), oldMaterialAllocation.getDateModified() ,oldMaterialAllocation.getWhoModified());
         }
+        
+        if (!isNull(saveMaterialAllocationDTO) && saveMaterialAllocationDTO.getgLotTransactionsPk() > 0) {
+            GLotTransactions gLotTransactions =
+                    gLotTransactionDao.getGLotTransactionFromPk(saveMaterialAllocationDTO.getgLotTransactionsPk());
+            imMaterialAllocation.setInvAbbr(gLotTransactions.getInvAbbr());
+            imMaterialAllocation.setWarehouse(gLotTransactions.getWarehouse());
+        }
+        
+        if (!isNull(saveMaterialAllocationDTO) && saveMaterialAllocationDTO.getgSnTransactionsPk() > 0) {
+            GSnTransactions gSnTransactions =
+                    gSnTransactionDao.getGSnTransactionFromPk(saveMaterialAllocationDTO.getgSnTransactionsPk());
+            imMaterialAllocation.setInvAbbr(gSnTransactions.getInvAbbr());
+            imMaterialAllocation.setWarehouse(gSnTransactions.getWarehouse());
+        }
+        
+        TCMAllocationStatus tcmAllocationStatus = tCMAllocationStatusDAO.getAllocationStatus(allocStatus, Arrays.asList(businessUnit));
+        imMaterialAllocation.setTransactionType(tcmAllocationStatus.getTransactionType());
+        imMaterialAllocation.setCustomerCode(newSnLowerLevel.getLlCustCode());
 
         logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
                 + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
@@ -1611,6 +1650,21 @@ public class TraceableConfigurationListService {
 
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
+        
+        // After Successful Transaction updating Inventory remaining qty once if Interface Profile is CostPoint
+        if (updateInventoryOnce) {
+            updateInventoryAfterSuccessfulTransaction(businessUnit, inventory, tcmAllocationStatus, issuedQuantity);
+        }
+    }
+    
+    private void updateInventoryAfterSuccessfulTransaction(String businessUnit, TcmInventory inventory,
+                                                           TCMAllocationStatus tcmAllocationStatus,
+                                                           BigDecimal issuedQuantity) throws Exception {
+        boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(null, businessUnit, EnumTypes.MRP_TYPE.DELTEK);
+        if (isUsingDeltekInterface && "F".equals(tcmAllocationStatus.getSuppressHostDeAllocation())) {
+            inventory.setRemainingContainerQty(inventory.getRemainingContainerQty().subtract(issuedQuantity));
+            tcmInventoryDAO.saveOrUpdate(inventory);
+        }
     }
 
     public void updateMaterialAllocation(Long oldSnLowerLevelPk, SnLowerLevel snLowerLevel) {
@@ -2995,6 +3049,14 @@ public class TraceableConfigurationListService {
                 req.getUpper().setRStatus("A");
             }
             itemDAO.updateTraceableBom(null, null, req.getUpper());
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(req.getUpper().getAttachmentGrp(), "SN",
+                    req.getUpper().getBusinessUnit(), req.getUpper().getRStatus(), false));
+            for (SnBomLower lowerLevel: req.getLowerList()) {
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerLevel.getAttachmentGrp(), "SN",
+                        lowerLevel.getBusinessUnit(), req.getUpper().getRStatus(), false));
+            }
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         } else {
 
             boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
@@ -3353,6 +3415,18 @@ public class TraceableConfigurationListService {
 
         success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
         if(success) {
+            if (requestDTO.isReactivating()) {
+                List<LowerLevelResponseDTO> lowerLevels = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
+                        snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), buList, null);
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
+                        snUpperLevel.getBusinessUnit(), "A", false));
+                for (LowerLevelResponseDTO lowerLevel: lowerLevels) {
+                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerLevel.getAttachmentGrp(), "SN",
+                            lowerLevel.getBusinessUnit(), "A", false));
+                }
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+            }
             //Create SnLowerLevel if BOMLower exist -- unless reactivating, if reactivating we are setting upper to active without touching lower level
             // which should already be in place.
             if(bomLowerList.size() > 0 && requestDTO.isReactivating() == false) {
@@ -3747,6 +3821,18 @@ public class TraceableConfigurationListService {
         boolean isSuccess = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
         if(!isSuccess) {
             response.setMessage("RECORD_DELETION_FAILED");
+        } else {
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
+                    snUpperLevel.getBusinessUnit(), "I", false));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
+            List<LowerLevelResponseDTO> lowerLevels = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
+                    snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnits, null);
+            for (LowerLevelResponseDTO lowerLevel: lowerLevels) {
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(lowerLevel.getAttachmentGrp(), "SN",
+                        lowerLevel.getBusinessUnit(), "I", false));
+            }
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         }
         return response;
     }

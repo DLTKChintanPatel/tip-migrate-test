@@ -2215,9 +2215,9 @@ public class NotificationTemplateService {
                 sanitizeString(dmRecord.getDocumentIdentifier()));
 
         if (isNullorEmpty(comments)) {
-            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "Reassignment Comment: " + "");
         } else {
-            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "Reassignment Comment: " + comments);
         }
         String evalComment = "",  relComment = "";
         if(dmRecord.getEvalMtsn() != null) {
@@ -2360,7 +2360,9 @@ public class NotificationTemplateService {
         }
         if(toId != null) {
             List<TmPersonnel> personnels = trainingManagementDAO.getTmPersonnelByPersonnelId(toId);
-            personnel = personnels.get(0);
+            if (personnels != null && !personnels.isEmpty()) {
+                personnel = personnels.get(0);
+            }
         }
         if (response) {
             emailResponse.setSentSuccess(response);

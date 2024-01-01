@@ -281,10 +281,7 @@ public class SupplierMasterDAO extends BaseDAO{
 
         sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n"); //70
         sql.append(", gvrs.LETTER_GROUP \n"); //71
-
-        if(StringHelper.stringListHasSubstring(qOptions.getJoins(), "INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
-            sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n"); //72
-        }
+        sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n"); //72
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -332,12 +329,22 @@ public class SupplierMasterDAO extends BaseDAO{
         }
         sql.append(" AND ss2.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ))  \n");
 
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT")) {
+            sql.append("LEFT JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
+        }
+
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
                 if(join.contains("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
                     continue;
                 }
-                sql.append(join);
+                if(join.contains("INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
+                    sql.append("LEFT JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE");
+                } else if (join.contains("INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT")) {
+                    sql.append("LEFT JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT");
+                } else {
+                    sql.append(join);
+                }
                 sql.append("\n");
             }
         }
@@ -471,10 +478,8 @@ public class SupplierMasterDAO extends BaseDAO{
             supplier.setPrintGroup((String) item[startIndexForAdditionalFields]);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
 
-            if(StringHelper.stringListHasSubstring(qOptions.getJoins(), "INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
-                supplier.setCommodityCode((String) item[startIndexForAdditionalFields]);
-                startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
-            }
+            supplier.setCommodityCode((String) item[startIndexForAdditionalFields]);
+            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();

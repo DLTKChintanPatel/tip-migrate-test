@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -34,8 +35,10 @@ import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChProductDTO;
 import com.tiptech.tipqadatamodel.dto.ChToCAResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChToNcResultDTO;
+import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
+import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
@@ -43,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -154,6 +158,9 @@ public class ComplaintHandlingReportService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
 
     public ReportResponseDTO getLetterReport(ChLetterReportRequestDTO req) throws Exception {
         String webAppContextPath = context.getRealPath("");
@@ -944,6 +951,24 @@ public class ComplaintHandlingReportService {
 
         // product/complaint data
         List<ChProductComplaintDTO> prodCompList = chData.getChProductComplaint();
+        List<WhyPopUpDTO> ch5WhyPopUpData = new ArrayList<>();
+        JRBeanCollectionDataSource ch5WhyPopUpDataSource = null;
+        if(req.isIncludePopUpInformation()) {
+            for (ChProductComplaintDTO chProductComplaintDTO : prodCompList) {
+                ChProductDTO productDTO = chProductComplaintDTO.getProduct();
+                    Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(productDTO.getChLetter(), productDTO.getChsn(), "CH", productDTO.getBusinessUnit(), false);
+                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
+                    if(whyPopUPList.size() > 0) {
+                        Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
+                        WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO);
+                        whyPopUpDTO.setLetter(productDTO.getChLetter());
+                        ch5WhyPopUpData.add(whyPopUpDTO);
+                    }
+            }
+
+            ch5WhyPopUpDataSource = new JRBeanCollectionDataSource(ch5WhyPopUpData);
+        }
+
         List<ChSerialProduct> serialProducts = chData.getSerialProduct();
 
         LayoutObjectDTO productLayout = null;
@@ -1385,6 +1410,8 @@ public class ComplaintHandlingReportService {
         parameters.put("chEvalDataSource", chEvalDataSource);
 
         parameters.put("chCcaDataSource", chCcaDataSource);
+
+        parameters.put("ch5WhyPopUpDataSource", ch5WhyPopUpDataSource);
 
         parameters.put("chApprovalDataSource", chApprovalDataSource);
         if (approvalData != null && approvalData.getSectContent1() != null) {

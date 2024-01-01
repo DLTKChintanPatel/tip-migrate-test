@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -3215,5 +3216,32 @@ public class DMDocumentDAO extends BaseDAO {
         List<DmAppr> response = session.createQuery(criteria).getResultList();
 
         return response;
+    }
+
+    public List<DmWhereUsed> getDmWhereUsedList(String businessUnit, long dmsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(DmWhereUsed.class, conditions);
+    }
+
+    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmWhereUsedList(atSn, attachmentGrp, moduleType, businessUnit, session);
+    }
+
+    public List<DmWhereUsed> getDmWhereUsedList(long atSn, long attachmentGrp, String moduleType, String businessUnit,
+                                                Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (atSn > 0) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "atSn", atSn));
+        }
+        if (attachmentGrp > 0) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "attachmentGrp", attachmentGrp));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleType", moduleType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(DmWhereUsed.class, conditions, session);
     }
 }

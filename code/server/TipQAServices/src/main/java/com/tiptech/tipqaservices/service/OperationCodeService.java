@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
@@ -120,6 +121,9 @@ public class OperationCodeService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -258,6 +262,15 @@ public class OperationCodeService {
                                     changeEvent.setDateModified(dateModified);
                                 }
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
+                                boolean rStatusChanged = !isNull(fetchedOperationRecord) &&
+                                        !request.getOperationRecord().getRStatus().equals(fetchedOperationRecord.getRStatus());
+                                if (rStatusChanged) {
+                                    DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(
+                                            request.getOperationRecord().getAttachmentGrpTemplate(), "G",
+                                            request.getOperationRecord().getBusinessUnit(),
+                                            request.getOperationRecord().getRStatus(), false);
+                                    dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+                                }
                                 if(!"N".equals(request.getOperationRecord().getLaunchExternalType())) {
                                     GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
                                             request.getOperationRecord().getRevision(), "SN");
@@ -870,12 +883,15 @@ public class OperationCodeService {
                                                                                         String businessUnit,
                                                                                         boolean addOperationRecord) {
         List<Object> associatedRecords = new ArrayList<>();
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
         for (String operationCode : operationCodeList) {
             GOperation operation = operationDAO.getGOperationByPlanNumber(null, operationCode, planNumber, planRevision, businessUnit);
             if (addOperationRecord
                     && operation != null) { // operation might be null if common operation
                 operation.setRStatus("I"); // It is a logical delete and not a hard delete from database
                 associatedRecords.add(operation);
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(operation.getAttachmentGrpTemplate(), "G",
+                        operation.getBusinessUnit(), "I", false));
             }
             // Since while cloning we are not cloning the relations if operation already under plan
             // and here we are just inactivating the operation,
@@ -889,14 +905,18 @@ public class OperationCodeService {
             for (SnSpecInstructions instruction : instructions) {
                 instruction.setRStatus("I"); // inactivating the record
                 associatedRecords.add(instruction);
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(instruction.getAttachmentGrp(), "SN",
+                        instruction.getBusinessUnit(), "I", false));
             }
         }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         return associatedRecords;
     }
 
     public List<SnSpecInstructions> getInstructionsAssociatedToTheRouteStepInactivated(List<GRouteOperationSteps> routeSteps, List<String> buList, GManufacturingPlan plan) {
         List<SnSpecInstructions> instructionsInactivated = new ArrayList<>();
         SnSetupDTO snSetup = snSetupDAO.getSnSetup(plan.getBusinessUnit());
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
         for(GRouteOperationSteps routeStep: routeSteps) {
             List<SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(routeStep.getOperationCode(), routeStep.getStepOrder(),
                     routeStep.getStepOrderSub(), routeStep.getPlanNumber(),
@@ -906,8 +926,11 @@ public class OperationCodeService {
                 BeanUtils.copyProperties(instruction, instructionInactivated);
                 instructionInactivated.setRStatus("I"); // inactivating the record
                 instructionsInactivated.add(instructionInactivated);
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(instruction.getAttachmentGrp(), "SN",
+                        instruction.getBusinessUnit(), "I", false));
             }
         }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         return instructionsInactivated;
     }
 

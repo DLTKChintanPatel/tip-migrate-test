@@ -63,8 +63,10 @@ import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
+import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
@@ -136,6 +138,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
+import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 
 import static java.util.Objects.isNull;
 
@@ -201,6 +204,9 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
 
     @Transactional
     public ReportResponseDTO generateCorrectiveActionReport(
@@ -530,6 +536,28 @@ public class CorrectiveActionReportService {
             caDiscrepancyDataSource = new JRBeanCollectionDataSource(caDiscData);
         }
 
+        JRBeanCollectionDataSource ca5WhyPopUpDataSource = null;
+        if (request.isIncludePopUpInformation()) {
+            List<WhyPopUpDTO> ca5WhyPopUpData = new ArrayList<>();
+            List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
+            calineList = timeZoneConvertService.convertTimeZoneForCaLine(calineList);
+
+            for (CalineD caLetter : calineList) {
+                    Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(caLetter.getCaLetter(), caLetter.getCasn(), "CA", caLetter.getBusinessUnit(), false);
+                    List<Common5WhyPopupResponseDTO> whyPopUPList = commonCodeMaintService.get5WhyPopupData(params).getWhyPopUPList();
+                if(whyPopUPList.size() > 0) {
+                    Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = whyPopUPList.get(0);
+                    WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO);
+                    whyPopUpDTO.setLetter(caLetter.getCaLetter());
+                    ca5WhyPopUpData.add(whyPopUpDTO);
+                }
+            }
+            ca5WhyPopUpDataSource = new JRBeanCollectionDataSource(ca5WhyPopUpData);
+        }
+
+
+
+
         //CA cause/corrective action Data
         ArrayList<ProcessReportDTO> caCauseCorrectiveData = new ArrayList<>();
         List<UiElemRecDTO> causeTemp = reportService.getCustomElementsWithoutDrawerElements("caCauseCorrectiveAction","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
@@ -698,6 +726,7 @@ public class CorrectiveActionReportService {
         if ("T".equals(reportType.getShowCauseCa())) {
             parameters.put("caCauseCorrectiveDataSource", caCauseCorrectiveDataSource);
         }
+        parameters.put("ca5WhyPopUpDataSource", ca5WhyPopUpDataSource);
         //Multiple ncApprovalData
         if ("T".equals(reportType.getShowApprovals())) {
             parameters.put("caApprovalsDataSource", caApprovalDataSource);
@@ -951,7 +980,12 @@ public class CorrectiveActionReportService {
                         request.isPrintRelatedAttachments());
                 sect.setAttachmentNames(list);
             }
-
+//            if(request.isIncludePopUpInformation()) {
+//                Get5WhyPopupRequestDTO params = new Get5WhyPopupRequestDTO(caLetter.getCaLetter(), caLetter.getCasn(), "CA", caLetter.getBusinessUnit(), false);
+//                Common5WhyPopupResponseDTO common5WhyPopupResponseDTO = commonCodeMaintService.get5WhyPopupDataForAuditTrail(params).getWhyPopUPList().get(0);
+//                WhyPopUpDTO whyPopUpDTO = commonCodeMaintService.fill5WhyPopupData(common5WhyPopupResponseDTO, "CA 5WhyPopup");
+//                letter.setWhyPopUpDTO(whyPopUpDTO);
+//            }
             response.add(letter);
         }
     }

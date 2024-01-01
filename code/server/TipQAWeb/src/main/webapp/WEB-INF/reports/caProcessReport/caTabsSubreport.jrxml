@@ -21,6 +21,7 @@
 	<parameter name="printEmergencyResponse" class="java.lang.Boolean"/>
 	<parameter name="parentReport" class="java.lang.String"/>
 	<parameter name="printEffectiveness" class="java.lang.Boolean"/>
+	<parameter name="whyPopUpTitle" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>

@@ -206,13 +206,19 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("SELECT att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, \n");
         sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, \n");
         sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(", \n");
-        sql.append("att.PAGE \n");
+        sql.append("att.PAGE, \n");
+        sql.append("rel.R_STATUS \n");
         sql.append("FROM ").append(grpTableName).append(" rel \n");
         sql.append("INNER JOIN ").append(critTableName).append(" att ");
         sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
         sql.append("WHERE (rel.ATTACHMENT_GRP = :ATTACHMENT_GRP) \n");
-        sql.append("  AND (rel.R_STATUS = :R_STATUS) \n");
+        if (!isNullorEmpty(aRequest.getrStatus())) {
+            sql.append("  AND (rel.R_STATUS = :R_STATUS) \n");
+        }
         sql.append("  AND (rel.BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        if (aRequest.isDmOnly()) {
+            sql.append("  AND (att.DMSN > 0) \n");
+        }
         
         logger.debug(sql.toString());
 
@@ -220,7 +226,9 @@ public class AttachmentsDAO extends BaseDAO {
         logger.error("TWJ-8760: SqlQuery " + sql);
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
-        query.setParameter("R_STATUS", aRequest.getrStatus());
+        if (!isNullorEmpty(aRequest.getrStatus())) {
+            query.setParameter("R_STATUS", aRequest.getrStatus());
+        }
 
         List<Object[]> resultList = query.list();
         List<AttachmentResponseDTO> responseList = new ArrayList(resultList.size());
@@ -240,6 +248,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocViewed((String) attachment[10]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[11]);
             responseDTO.setPage(!isNull(attachment[12]) ? ((Number)attachment[12]).longValue() : null);
+            responseDTO.setrStatus((String) attachment[13]);
             GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
             if(shouldFetchAttachmentFromFileStorage(gSetup, responseDTO) && !aRequest.isDefinitionOnly()) {
                 boolean isSuccess = loadAttachmentFromFile(gSetup.getFileStoragePath(), getCritToAttachTableNameForModule(aRequest.getModuleType()), responseDTO);

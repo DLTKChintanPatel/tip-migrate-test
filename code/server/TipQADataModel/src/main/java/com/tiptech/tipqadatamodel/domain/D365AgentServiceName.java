@@ -110,6 +110,9 @@ public class D365AgentServiceName {
     @JsonProperty("operationIn")
     public String operationIn = "Operations";
 
+    @JsonProperty("qualityAssociationEntity")
+    public String qualityAssociationEntity = "QualityAssociations";
+
     @JsonProperty("materialTransaction")
     public String materialTransaction = "etmaterialtransactSet";
 
@@ -161,6 +164,12 @@ public class D365AgentServiceName {
     @JsonProperty("purchaseOrderHeadersV2")
     public String purchaseOrderHeadersV2  = "PurchaseOrderHeadersV2";
 
+    @JsonProperty("tTPurchaseReturnOrderHeaders")
+    public String tTPurchaseReturnOrderHeaders = "TTPurchaseReturnOrderHeaders";
+
+    @JsonProperty("tTPurchaseReturnOrderLines")
+    public String tTPurchaseReturnOrderLines  = "TTPurchaseReturnOrderLines";
+
     @JsonProperty("productReceiptTransactions")
     public String productReceiptTransactions  = "ProductReceiptTransactions";
 
@@ -174,5 +183,8 @@ public class D365AgentServiceName {
     public String tTVendPackingSlipJours  = "TTVendPackingSlipJours";
 
     @JsonProperty("tTQualityAssociationEntity")
-    public String tTQualityAssociationEntity = "TTQualityAssociationEntity";
+    public String tTQualityAssociationEntity = "QualityAssociations";
+    
+    @JsonProperty("tTPurchaseOrderLineNotes")
+    public String tTPurchaseOrderLineNotes = "TT_Lines_Notes";
 }

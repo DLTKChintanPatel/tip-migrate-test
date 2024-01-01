@@ -100,7 +100,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         index++;
         String queryString = null;
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            queryString = TipUtils.clobToString(queryResult[index++]);
+            queryString = TipUtils.clobToStringWithNewLine(queryResult[index++]);
         } else {
             queryString = (String)queryResult[index++];
         }
