@@ -19,9 +19,6 @@ import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfo
 import dxDataGrid from "devextreme/ui/data_grid";
 import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { Workbook } from 'exceljs';
-import { exportDataGrid } from 'devextreme/excel_exporter';
-import { saveAs } from 'file-saver';
 
 @Component({
     selector: 'maintainence',
@@ -291,28 +288,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 e.component.selectRows([e.data], false);
             }
         };
-
-        gridConfig.onExporting = (e) => {
-            this.isExporting = true;
-            let fileName: any = e.component.option('export.fileName');
-            if(!fileName) {
-                fileName = "DataFile";
-            }
-            const workbook = new Workbook();
-            const worksheet = workbook.addWorksheet(fileName);
-            exportDataGrid({
-                component: e.component,
-                worksheet,
-                autoFilterEnabled: true,
-            }).then(() => {
-                workbook.xlsx.writeBuffer().then((buffer) => {
-                    saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
-                    this.isExporting = false;
-                });
-            });
-            e.cancel = true;
-        }
-
+        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -1345,12 +1321,6 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                             "totalCount": this.totalCountList[this.agentParentGrids[i].grid]
                         });
                     }
-                    if (this.isExporting) {
-                        return Promise.resolve({
-                            "data":       this.agentMaintenanceGrid[this.agentParentGrids[i].grid],
-                            "totalCount": this.totalCountList[this.agentParentGrids[i].grid]
-                        });
-                    }
                     let params: any = {};
                     if (loadOptions.skip == 0 || loadOptions.skip) {
                         params.skipRows = loadOptions.skip;
@@ -1374,7 +1344,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                         params.filterOptions = filterOptions;
                     }
                     params.parentTable = this.agentParentGrids[i].grid;
-                    if (loadOptions.requireTotalCount) {  // force load
+                    if (loadOptions.requireTotalCount || this.isExporting) {  // force load
                         params.requireTotalCount = true;
                         return this.getPaginatedAgentMaintenanceGridData(params);
                     } else {

@@ -8,7 +8,7 @@ import { InventoryMasterDomain } from "../inventoryMaster.domain";
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, dateToFrmtLocalDateTime, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -44,6 +44,7 @@ import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TCMTransactionUpdateLocationCodeDTO } from 'src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -71,6 +72,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     locationCodeEdited: boolean;
     previousLocation: string;
     shelfLifeCalcDateType: string;
+    reasonForAdjustmentText: string;
+    adjustmentQty: number;
+    newRemainingContainerQty: number;
+    updateRemainingQty: boolean = false;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -228,6 +233,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.stockRoomLocation = this.domain.imSetup.stockRoomLocation;
             this.gtLocationList = lodash.cloneDeep(this.domain.gtLocationList);
             this.record.initialContainerQty = this.initContainerQtyFromModal;
+            this.record.remainingContainerQty = this.record.initialContainerQty;
             this.updateShelfLifeCalcDateType();
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
@@ -264,11 +270,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         return this.domain.imSetup && (this.domain.imSetup.reqToolNum === 'T' || this.domain.imSetup.toolNumValidate == 'V');
     }
 
-    allowShelfLifeExpirationDate() {
+    allowShelfAndStorageLifeExpirationDate() {
         return this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
     }
 
-    allowEditRemainingRoomMins() {
+    allowEditRemainingRoomMinsFields() {
         return this.domain.pwAdmin.allowEntryRemRoomMins == 'T';
     }
 
@@ -322,8 +328,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.record.partDesc = data.partDesc;
                 this.record.supplierName = data.supplierName;
                 this.record.shelfLife = data.shelfLife;
+                this.record.storageLifeDays = data.storageLifeDays;
                 this.record.msdsNumber = data.msdsNumber;
                 this.record.roomLifeMinutes = data.roomLifeMinutes;
+                this.record.handlingLifeMinutes = data.handlingLifeMinutes;
+                this.record.handlingLifeWarningMinutes = data.handlingLifeWarningMinutes;
                 this.record.lifeLimitDays = data.lifeLimitDays;
                 this.record.requalificationLimit = data.requalificationLimit;
                 this.record.shelfLifeWarningDays = data.shelfLifeWarningDays;
@@ -340,10 +349,21 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 } else {
                     this.record.shelfLifeExpirationDate = null;
                 }
+                if (this.record.storageLifeDays > 0) {
+                    this.record.storageLifeExpirationDate = new Date();
+                    this.record.storageLifeExpirationDate.setDate(this.record.storageLifeExpirationDate.getDate() + this.record.storageLifeDays);
+                } else {
+                    this.record.storageLifeExpirationDate = null;
+                }
                 if (this.record.roomLifeMinutes) {
                     this.record.remainingRoomMinutes = this.record.roomLifeMinutes;
                 } else {
                     this.record.remainingRoomMinutes = null;
+                }
+                if (this.record.handlingLifeMinutes) {
+                    this.record.remainingHandlingLifeMinutes = this.record.handlingLifeMinutes;
+                } else {
+                    this.record.remainingHandlingLifeMinutes = 0;
                 }
                 if (this.record.lifeLimitDays) {
                     this.record.lifeLimitExpDate = new Date();
@@ -378,8 +398,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.partBuyer = null;
             this.record.partPlanner = null;
             this.record.shelfLife = null;
+            this.record.storageLifeDays = 0;
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
+            this.record.handlingLifeMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -398,8 +421,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.partBuyer = null;
             this.record.partPlanner = null;
             this.record.shelfLife = null;
+            this.record.storageLifeDays = 0;
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
+            this.record.handlingLifeMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.purchasingUom = null;
@@ -424,8 +450,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.partBuyer = null;
             this.record.partPlanner = null;
             this.record.shelfLife = null;
+            this.record.storageLifeDays = 0;
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
+            this.record.handlingLifeMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -449,8 +478,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.partPlanner = null;
             this.record.partBuyer = null;
             this.record.shelfLife = null;
+            this.record.storageLifeDays = 0;
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
+            this.record.handlingLifeMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -527,7 +559,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.tipSharedService.angularDataService.addMRUEntry('storageLocMRU', this.record.toolNum);
         }
 
-        let params = {
+        let params: TCMInventorySaveOrUpdateRequestDTO = {
             "inventory": {
                 ...this.record,
                 "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
@@ -539,7 +571,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "shelfLifeExpirationDate": dateToFrmtDate(this.record.shelfLifeExpirationDate),
                 "poReleaseNum": this.record.poReleaseNum as number,
                 "lifeLimitExpDate": dateToFrmtDate(this.record.lifeLimitExpDate),
-                "manufactureDate": dateToFrmtDate(this.record.manufactureDate)
+                "manufactureDate": dateToFrmtDate(this.record.manufactureDate),
+                "storageLifeExpirationDate": dateToFrmtDate(this.record.storageLifeExpirationDate),
             },
             "businessUnit":            this.userData.businessUnit,
             "commentUpdated":          this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
@@ -548,8 +581,14 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "validationSuppress":      validationSuppress ? true : false,
             "acceptedWarn":            acceptedWarn ? true : false,
             "numberOfCopies":          this.domain.numberOfCopies,
-            "copyInventoryRecordList": this.domain.copyRecordGenerateList
+            "copyInventoryRecordList": this.domain.copyRecordGenerateList,
+            "reasonForAdjustmentText": this.reasonForAdjustmentText,
         };
+
+        if (this.updateRemainingQty) {
+            params.inventory.remainingContainerQty = this.newRemainingContainerQty;
+            this.updateRemainingQty = false;
+        }
 
         this.queryCurrentReceiverNumber(receiverData => {
             if (this.domain.newRecord && receiverData && receiverData.inspStatus.toUpperCase() == "C") {
@@ -706,6 +745,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             record.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(record.shelfLifeExpirationDate);
         }
 
+        if (typeof record.storageLifeExpirationDate) {
+            record.storageLifeExpirationDate = dateToFrmtDateYyyyMmDd(record.storageLifeExpirationDate);
+        }
+
         if (typeof record.lifeLimitExpDate) {
             record.lifeLimitExpDate = dateToFrmtDateYyyyMmDd(record.lifeLimitExpDate);
         }
@@ -809,6 +852,14 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                             return this.continueValidateBeforeSave(inventory, resolve, reject);
                         } else {
                             resolve({ "data": false, "focusElement": '#shelfLifeExpirationDate' });
+                        }
+                    });
+                } else if (inventory.storageLifeExpirationDate && inventory.storageLifeExpirationDate < date) {
+                    return this.tipSharedService.messageDialogBoxService.show("STORAGE_LIFE_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            return this.continueValidateBeforeSave(inventory, resolve, reject);
+                        } else {
+                            resolve({ "data": false, "focusElement": '#storageLifeExpirationDate' });
                         }
                     });
                 } else if (!inventory.inventoryStatus) {
@@ -1015,15 +1066,20 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.partDesc = null;
             this.record.supplierName = null;
             this.record.shelfLife = null;
+            this.record.storageLifeDays = 0;
             this.record.msdsNumber = null;
             this.record.roomLifeMinutes = null;
+            this.record.handlingLifeMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;
             this.record.requalificationLimit = null;
             this.record.shelfLifeWarningDays = null;
             // mslLevel default value is 1(From Database)
             this.record.mslLevel = "1";
             this.record.shelfLifeWarningHours = null;
             this.record.shelfLifeExpirationDate = null;
+            this.record.storageLifeExpirationDate = null;
             this.record.remainingRoomMinutes = null;
+            this.record.remainingHandlingLifeMinutes = 0;
             this.record.shelfLifeWipExpirationDate = null;
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeWarningMinutes = null;
@@ -1076,6 +1132,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.memoEdited = false;
         this.record = {} ;
         this.record = lodash.cloneDeep(this.domain.currentSelectedIM);
+        this.record.remainingContainerQty = this.record.initialContainerQty;
         this.record.inventoryItemNumber = "";
         this.record.container = "";
         this.record.requalificationPerformed = 0;
@@ -1453,6 +1510,17 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         } else {
             this.record.lifeLimitExpDate = null;
         }
+        if (this.record.storageLifeDays != 0 && this.record.storageLifeDays) {
+            if (this.record.manufactureDate) {
+                let d = new Date(dateToFrmtDate(this.record.manufactureDate));
+                d.setDate((d.getDate() + this.record.storageLifeDays));
+                this.record.storageLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
+            } else {
+                let d = new Date(dateToFrmtDate(this.record.dateOfInventory));
+                d.setDate((d.getDate() + this.record.storageLifeDays));
+                this.record.storageLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
+            }
+        }
         if (this.record.lifeLimitDays) {
             if (this.record.manufactureDate) {
                 let d = new Date(dateToFrmtDate(this.record.manufactureDate));
@@ -1595,5 +1663,35 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             }
             TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMasterAttachmentComponent]);
         }
+    }
+
+    openAdjustmentModal() {
+        this.adjustmentQty = null;
+        this.newRemainingContainerQty = null;
+        this.reasonForAdjustmentText = null;
+        showModal("#adjustmentModal");
+    }
+
+    adjustmentModalClickOk() {
+        console.log("closeModal");
+        if (isNullOrEmptyZeroAsNotNull(this.reasonForAdjustmentText)) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_REASON_FOR_ADJUSTMENT'), 
+                this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus("reasonForAdjustmentTextId");
+                });
+        } else {
+            hideModal("#adjustmentModal");
+            this.updateRemainingQty = true;
+            this.saveData();
+        }
+    }
+
+    refreshAdjustmentQty() {
+        console.log("refresh");
+        this.newRemainingContainerQty = this.record.remainingContainerQty + this.adjustmentQty;
+    }
+
+    isNullOrUndefined(field: any): boolean {
+        return isNullOrUndefined(field);
     }
 }

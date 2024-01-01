@@ -80,6 +80,7 @@ import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItem
 import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 
 type keyValueType = {
@@ -1950,6 +1951,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "elementType": "checkbox",
                 "displayLabelID": "TEMPERATURE_CONTROLLED_ITEM",
                 "isVisible": true,
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownInfoPop.bind(this),
                 "drawRedBorder": false,
                 "isReadOnly": false,
                 "dataSource": this.itemMasterRecord,
@@ -3514,6 +3517,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.itemMasterRecord.matHandlingLifeMinutes = null;
         }
         this.dataChanged();
+    }
+
+    drilldownInfoPop() {
+        showModal("#infoPopUpModal");
     }
 
     cleanup(eventType, transitionInfo?) : boolean {

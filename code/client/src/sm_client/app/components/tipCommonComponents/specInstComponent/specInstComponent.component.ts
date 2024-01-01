@@ -10,7 +10,7 @@ let specInstComponentScope: any;
 
 @Component({
     selector: "spec-inst-component",
-    templateUrl: "/specInstComponent.html"
+    templateUrl: "./specInstComponent.html"
 })
 export class SpecInstComponent implements OnInit {
 

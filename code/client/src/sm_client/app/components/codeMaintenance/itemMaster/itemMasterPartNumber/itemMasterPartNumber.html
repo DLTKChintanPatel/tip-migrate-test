@@ -139,6 +139,22 @@
 </div>
 
 
+<!-- --ignore-html-conversion -->
+<div #infoPopUpModal id="infoPopUpModal" class="modal"  tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-md" role="document"  style="width: 70%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <img src="images/info_popup.png" alt="InfoPopUp" style="height: auto; width: 100%;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 <tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded"
                              (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
