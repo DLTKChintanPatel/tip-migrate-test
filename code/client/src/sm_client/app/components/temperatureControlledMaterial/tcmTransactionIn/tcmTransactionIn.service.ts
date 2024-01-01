@@ -10,6 +10,8 @@ import { SaveTcmTransactionInRecordRequestDTO } from "src/sm_client/app/common/d
 import { SplitInventoryItemTransactionInRequestDTO } from "src/sm_client/app/common/dataservice/dto/splitInventoryItemTransactionInRequestDTO.model";
 import { StockRoomValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/stockRoomValidationRequestDTO.model";
 import { TcmInventoryBaseReqDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model";
+import { GetInventoryRecordForTransactionOutResponseDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn: 'root'
@@ -47,7 +49,7 @@ export class TcmTransactionInService {
         );
     }
 
-    splitInventoryItemTransactionIn(params: SplitInventoryItemTransactionInRequestDTO) {
+    splitInventoryItemTransactionIn(params: SplitInventoryItemTransactionInRequestDTO): Observable<GetInventoryRecordForTransactionOutResponseDTO> {
         return this.angularDataService.splitInventoryItemTransactionIn(params).pipe(
             map(res => res.body)
         );
@@ -166,7 +168,37 @@ export class TcmTransactionInService {
                 "allowEditing": false,
                 "caption":      lang.STOCK_ROOM_LOCATION
             },
+            {
+                "alignment":    'center',
+                "dataField":    'initialContainerQty',
+                "allowEditing": false,
+                "caption":      lang["INITIAL_CONTAINER_QTY"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'remainingContainerQty',
+                "allowEditing": false,
+                "caption":      lang["REMAINING_CONTAINER_QTY"]
+            },
         ];
         return columns;
+    }
+
+    getSplitRecordListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment":    'center',
+                "dataField":    'inventoryItemNumber',
+                "allowEditing": false,
+                "caption":      lang["INVENTORY_ITEM_NUMBER"]
+            },
+            {
+                "alignment":     'center',
+                "dataField":     'initialContainerQty',
+                "dataType":      'number',
+                "allowEditing":  true,
+                "caption":       lang["INITIAL_RECORD_QUANTITY"]
+            }
+        ];
     }
 }

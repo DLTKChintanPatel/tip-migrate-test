@@ -43,7 +43,7 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: "sfe-instructions",
-    templateUrl: "/sfeInstructions.html"
+    templateUrl: "./sfeInstructions.html"
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
