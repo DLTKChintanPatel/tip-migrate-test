@@ -564,7 +564,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "id":                "iptype",
                 "elementType":       "dropdownOper",
-                "displayLabelID":    "INSPECTION_TYPE",
+                "displayLabelID":    "DEFAULT_INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        true,
