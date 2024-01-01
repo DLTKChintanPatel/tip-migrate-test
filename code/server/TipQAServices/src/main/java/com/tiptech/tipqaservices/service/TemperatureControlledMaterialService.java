@@ -1629,6 +1629,8 @@ public class TemperatureControlledMaterialService {
         parameters.put("workOrder", label.getWorkOrder());
         parameters.put("utc", label.getUtc());
         parameters.put("earliestNonCuredDate", label.getEarliestNonCuredDate());
+        parameters.put("earliestHandlingExpireDate", label.getEarliestHandlingExpireDate());
+        parameters.put("earliestShelfExpireDate", label.getEarliestShelfExpireDate());
         parameters.put("cured", label.isCured());
         parameters.put("childAssociationExists", childAssociationExists);
 
