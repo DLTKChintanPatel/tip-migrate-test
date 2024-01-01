@@ -108,7 +108,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 let popup5WhyData = data.gDllFormsList ? (data.gDllFormsList.filter((rec) => rec.dllFormSn === 84)) : [];
                 this.popupListforWPD = this.popupListforWPD.concat(popup5WhyData);
                 this.popupListforWPD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
-                this.popupListforCA = this.popupListforCA.concat(data.gDllFormsList);
+                this.popupListforCA = this.popupListforCA.concat(data.gDllFormsList ? data.gDllFormsList : []);
                 this.popupListforCA.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
                 this.popupListforWD = this.popupListforWD.concat(popup5WhyData);
                 this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
