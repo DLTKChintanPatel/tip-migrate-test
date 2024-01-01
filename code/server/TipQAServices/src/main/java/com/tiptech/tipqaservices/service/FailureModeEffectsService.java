@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -54,6 +56,8 @@ import com.tiptech.tipqadatamodel.dto.FmeVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveFmeEscalationDataRequestDTO;
@@ -226,6 +230,9 @@ public class FailureModeEffectsService extends BaseDAO {
 
     @Autowired
     private UiLayoutService uiLayoutService;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
@@ -1156,6 +1163,9 @@ public class FailureModeEffectsService extends BaseDAO {
                                                            String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<FmeAppr> fmeApprList) {
         fmeRecord.setFmeWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, fmeRecord.getBusinessUnit());
+        fmeRecord.setFmeDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
+
         Set<String> emailSentToLogins = new HashSet<>();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
             setEscalationFields(typeHist, fmeRecord);

@@ -638,8 +638,12 @@ public class SpcDAO extends BaseDAO {
                 sb.append("      AND S.MACHINE = :machine\n");
             }
         }
+        Date maxDate = new Date("12/31/9999");
         if (!isNull(request.getSessionDate())) {
-            sb.append("      AND S.SESSION_DATE = :sessionDate\n");
+            sb.append("      AND S.SESSION_DATE >= :sessionDateFrom\n");
+            if (maxDate.compareTo(request.getSessionDate()) > 0) {
+                sb.append("      AND S.SESSION_DATE < :sessionDateTo\n");
+            }
         }
         if (!isNullorEmpty(request.getEmployee())) {
             if (request.getEmployee().contains("%") || request.getEmployee().contains("_")) {
@@ -689,7 +693,10 @@ public class SpcDAO extends BaseDAO {
             query.setParameter("machine", request.getMachine());
         }
         if (!isNull(request.getSessionDate())) {
-            query.setParameter("sessionDate", request.getSessionDate());
+            query.setParameter("sessionDateFrom", request.getSessionDate());
+            if (maxDate.compareTo(request.getSessionDate()) > 0) {
+                query.setParameter("sessionDateTo", dateUtils.addDay(request.getSessionDate(), 1));
+            }
         }
         if (!isNullorEmpty(request.getEmployee())) {
             query.setParameter("employee", request.getEmployee());
