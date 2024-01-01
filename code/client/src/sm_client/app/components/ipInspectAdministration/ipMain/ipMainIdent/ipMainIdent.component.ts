@@ -1893,7 +1893,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             item.isVisible = this.myType.commCodeValidate == 'D' ? true : false;
 
             // Inspection Type
-            if (this.myType.dfltNewInspType) {
+            if (!lodash.size(this.domain.inspectDetails.ipRec.iptype) && this.myType.dfltNewInspType) {
                 this.domain.inspectDetails.ipRec.iptype = this.myType.dfltNewInspType;
             }
         }
