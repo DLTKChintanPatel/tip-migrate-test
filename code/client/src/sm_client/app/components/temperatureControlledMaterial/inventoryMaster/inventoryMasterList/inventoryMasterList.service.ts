@@ -275,6 +275,17 @@ export class InventoryMasterListService {
                 "dataField": 'parentInventoryItemNumber',
                 "caption":   lang.PARENT_INVENTORY_ITEM_NUMBER
             },
+            {
+                "alignment": 'center',
+                "dataField": 'storageLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.STORAGE_LIFE_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingHandlingLifeMinutes',
+                "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES
+            }
         ];
     }
 

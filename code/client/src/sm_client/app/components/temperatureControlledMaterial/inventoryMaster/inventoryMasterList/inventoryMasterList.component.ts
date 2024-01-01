@@ -570,6 +570,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         let getterMap: Map<string, Function> = new Map();
         getterMap.set(conditionalFormatMap.get("partNumber").columnValue, (data) => data.partNumber);
         getterMap.set(conditionalFormatMap.get("shelfLifeExpirationDate").columnValue, (data) => frmtDateToDate(data.shelfLifeExpirationDate));
+        getterMap.set(conditionalFormatMap.get("storageLifeExpirationDate").columnValue, (data) => data.storageLifeExpirationDate);
+        getterMap.set(conditionalFormatMap.get("remainingHandlingLifeMinutes").columnValue, (data) => data.remainingHandlingLifeMinutes);
 
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER);
     }
