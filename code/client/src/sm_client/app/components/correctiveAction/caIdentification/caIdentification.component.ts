@@ -442,13 +442,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
 			this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
 			this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+
 			if (this.stateParams.isCreateFromOtherMod) {
 				this.assignDatafromOtherModToCa();
 			}
+			
 			this.domain.setHeaderInfo(this.caRecord);
+
 			if (this.caData && this.caData.caResults && this.caData.caResults.canumber.includes("NEW")) {
 				this.caData.message = null;
 			}
+
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
 			this.showCaLinkedDocuments();
@@ -706,12 +710,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.lookUpUIElementById.get('owner').isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
 				}
 				if (this.isViewOnlyUIConfig()) {
-					uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-					uiLayoutUtils.disableValidationIcons(this.criticalView);
-					uiLayoutUtils.disableValidationIcons(this.quantityView);
-					uiLayoutUtils.disableValidationIcons(this.partView);
-					uiLayoutUtils.disableValidationIcons(this.standardView);
-					uiLayoutUtils.disableValidationIcons(this.popupView);
+					this.disableUiConfigValidationIcons();
 				}
 
 				if (this.caRecord && this.caRecord.casn > 0) {
@@ -747,8 +746,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.setScreenViewOnly();
 				}
 				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+				
+				if (this.stateParams.flowOverItemMasterDataSegments) {
+					this.lookupPartNumber(true);
+				}
 			});
 		});
+	}
+
+	disableUiConfigValidationIcons() {
+		uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+		uiLayoutUtils.disableValidationIcons(this.criticalView);
+		uiLayoutUtils.disableValidationIcons(this.quantityView);
+		uiLayoutUtils.disableValidationIcons(this.partView);
+		uiLayoutUtils.disableValidationIcons(this.standardView);
+		uiLayoutUtils.disableValidationIcons(this.popupView);
 	}
 
 	updateViews() {
@@ -759,12 +771,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecordOrig = lodash.cloneDeep(this.caRecord);
 		}
 		this.loadCustomElementsData();
-		setTimeout(() => {
-			this.assignViewDataSources();
-			let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
-            uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
-			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-		}, 500);
+		this.updateIdentificationUiView();
 	}
 
 	enableDisableFields() {
@@ -1179,7 +1186,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
 					this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
 					this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
-					let coRecordParams: CaCreateOrUpdateRequestDTO = lodash.clone(this.caRecord);
+					let coRecordParams: CaCreateOrUpdateRequestDTO = {};
 					coRecordParams.correct = lodash.clone(this.caRecord);
 
 					var siteCodeList = lodash.clone(this.caRecord.siteCodeList);
@@ -1640,13 +1647,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         e.editorOptions.disabled = false;
                     }
                     if ( e.dataField == 'ismaster' ) {
-                        e.editorOptions.onValueChanged = function ( args ) {
-                            e.setValue(args.value);
-                            this.caLinkedDocumentModified = true;
-							this.caLinkedDocToBeSaved = true;
-                            this.caLinkedDocumentModifiedRow = e.row.data;
-                            this.dataModified();
-                        };
+                        e.editorOptions.disable = true;
+						// e.editorOptions.onValueChanged = function ( args ) {
+                        //     e.setValue(args.value);
+                        //     this.caLinkedDocumentModified = true;
+						// 	this.caLinkedDocToBeSaved = true;
+                        //     this.caLinkedDocumentModifiedRow = e.row.data;
+                        //     this.dataModified();
+                        // };
                     }
                 }
             }
@@ -3178,7 +3186,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 	}
 
-	lookupPartNumber() {
+	lookupPartNumber(ignoreClearPnRelatedValues: boolean = false) {
 		if (this.caRecord && this.caRecord.caPn) {
 			let params = {
 				"partNumber": this.caRecord.caPn,
@@ -3191,7 +3199,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 				this.dataModified();
 			});
-		} else {
+		} else if (!ignoreClearPnRelatedValues) {
 			this.partInfoFromItemMaster({});
 		}
 	}
@@ -3433,31 +3441,31 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	correctiveActionFindFormclickOK(rows: CorrectiveActionFindFormEvent): void {
 		if (rows) {
-            this.updateModLinkNumForFindForm(rows[0].canumber);
+            this.updateModLinkNumForFindForm(rows[0].canumber, rows[0].casn);
         }
 	}
 
 	nonconformanceFindFormGridClickOK(row: NonconformanceFindFormEvent): void {
         if (row) {
-            this.updateModLinkNumForFindForm(row[0].ncnumber);
+            this.updateModLinkNumForFindForm(row[0].ncnumber, row[0].ncsn);
         }
     }
 
 	complaintFindFormGridClickOK(row): void {
         if (row) {
-            this.updateModLinkNumForFindForm(row[0].chnumber);
+            this.updateModLinkNumForFindForm(row[0].chnumber, row[0].chsn);
         }
     }
 
 	auditFindFormGridClickOK(rows): void {
 		if (rows && rows.length > 0) {
-			this.updateModLinkNumForFindForm(rows[0].amsn.toString());
+			this.updateModLinkNumForFindForm(rows[0].amsn.toString(), rows[0].amsn.toString());
 		}
 	}
 
 	changeManagementFindFormGridClickOK(row): void {
 		if (row) {
-			this.updateModLinkNumForFindForm(row[0].cmnumber);
+			this.updateModLinkNumForFindForm(row[0].cmnumber, row[0].cmsn);
 		}
 	}
 
@@ -3477,7 +3485,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		return ((isNullOrUndefined(value1) && isNullOrUndefined(value2)) || ((!isNullOrUndefined(value1) && !isNullOrUndefined(value2)) && lodash.isEqual(dateToFrmtDateDetailed(value1), dateToFrmtDateDetailed(value2))));
 	}
 
-	updateModLinkNumForFindForm(modLinkNum): void {
+	updateModLinkNumForFindForm(modLinkNum, modLinkSn): void {
 		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
 		dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
 			if (!this.caLinkedDocumentModifiedRow) {
@@ -3490,7 +3498,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			}
 			data.modLinkNum = modLinkNum;
 			if (data.modLinkFrom == "AM" || data.modLinkFrom == "FME" || data.modLinkFrom == "RSK" || data.modLinkFrom == "CM") {
-				data.modLinkSn = modLinkNum;
+				data.modLinkSn = modLinkSn;
 			}
 		});
 		this.dataModified();
@@ -4580,7 +4588,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "modLinkFrom":  null,
                 "modLinkSn":    0,
                 "modLinkNum":   null,
-                "ismaster":     this.caLinkedDocumentGridData.length == 0 ? 'T' : 'F',
+                "ismaster":     'F',
                 "businessUnit": this.userData.businessUnit
             };
             this.caLinkedDocumentGridData.push(caLinkedDocument);
@@ -5163,5 +5171,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 break;
         }
         return true;
+    }
+
+	updateIdentificationUiView() {
+        setTimeout(() => {
+			this.assignViewDataSources();
+			let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
+            uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+		}, 500);
     }
 }

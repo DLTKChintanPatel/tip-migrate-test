@@ -50,4 +50,17 @@ export interface IMInventoryTransactionRecordDTO {
     coolerLifeMinutes?: number;
     tcmTransaction?: TcmTransaction;
     shelfLifeWipExpDate?: string;
+    manufactureDate?: string;
+    transactionIn?: boolean;
+    stockRoomLocation?: string;
+    locationCode?: string;
+    parentInventoryItemNumber?: string;
+    remainingCoolerMinutes?: number;
+    initialContainerQty?: number;
+    remainingContainerQty?: number;
+    remainingHandlingLifeMinutes?: number;
+    storageLifeExpirationDate?: Date;
+    storageLifeDays?: number;
+    handlingLifeMinutes?: number;
+    handlingLifeWarningMinutes?: number;
 }

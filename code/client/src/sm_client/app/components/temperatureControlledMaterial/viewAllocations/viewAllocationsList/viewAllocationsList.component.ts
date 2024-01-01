@@ -67,6 +67,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     newShelfLifeWipExpirationDate: Date;
     newRemainingRoomMinutes: number;
     newRemainingCoolerMinutes: number;
+    newRemainingHandlingLifeMinutes: number;
+    newHandlingLifeExpirationDate: Date;
     massAttachmentGrp: number;
     changeCommentsText: string;
     massCommentsText: string;
@@ -449,6 +451,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.newShelfLifeWipExpirationDate = null;
         this.newRemainingRoomMinutes = null;
         this.newRemainingCoolerMinutes = null;
+        this.newRemainingHandlingLifeMinutes = null;
+        this.newHandlingLifeExpirationDate = null;
         this.massAttachmentGrp = 0;
         this.massCommentsText = "";
         this.initMassUpdateAttachmentBar();
@@ -474,20 +478,21 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     massUpdateClickOk(): void {
         let params: TCMViewAllocationMassUpdateRequestDTO = {
-            "newShelfLifeExpirationDate":    dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeExpirationDate),
-            "newRoomTempExpirationDate":     dateToFrmtDateDetailedWithoutAmPm(this.newRoomTempExpirationDate),
-            "newCoolerExpirationDate":       dateToFrmtDateDetailedWithoutAmPm(this.newCoolerExpirationDate),
-            "newMatHandLifeExpirationDate":  dateToFrmtDateDetailedWithoutAmPm(this.newMatHandLifeExpirationDate),
-            "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
-            "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
-            "newRemainingCoolerMinutes":     this.newRemainingCoolerMinutes,
-            "businessUnit":                  this.userData.businessUnit,
-            "imMaterialAllocationPkList":    this.selectedRowsDataForMassUpdate.map(row=> row.imMaterialAllocationPk),
-            "massComments":                  this.massCommentsText ? removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
-            "attachmentGroup":               this.massAttachmentGrp
+            "newShelfLifeExpirationDate":       dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeExpirationDate),
+            "newRoomTempExpirationDate":        dateToFrmtDateDetailedWithoutAmPm(this.newRoomTempExpirationDate),
+            "newCoolerExpirationDate":          dateToFrmtDateDetailedWithoutAmPm(this.newCoolerExpirationDate),
+            "newMatHandLifeExpirationDate":     dateToFrmtDateDetailedWithoutAmPm(this.newMatHandLifeExpirationDate),
+            "newShelfLifeWipExpirationDate":    dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
+            "newRemainingRoomMinutes":          this.newRemainingRoomMinutes,
+            "newRemainingCoolerMinutes":        this.newRemainingCoolerMinutes,
+            "businessUnit":                     this.userData.businessUnit,
+            "imMaterialAllocationPkList":       this.selectedRowsDataForMassUpdate.map(row=> row.imMaterialAllocationPk),
+            "massComments":                     this.massCommentsText ? removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+            "attachmentGroup":                  this.massAttachmentGrp,
+            "newHandlingLifeExpirationDate":    dateToFrmtDateDetailedWithoutAmPm(this.newHandlingLifeExpirationDate),
+            "newRemainingHandlingLifeMinutes":  this.newRemainingHandlingLifeMinutes
         };
-        if (this.newShelfLifeExpirationDate || this.newRoomTempExpirationDate || this.newCoolerExpirationDate || this.newMatHandLifeExpirationDate
-            || this.newShelfLifeWipExpirationDate || this.newRemainingRoomMinutes || this.newRemainingCoolerMinutes) {
+        if (this.isAnyMassUpdateModalHeaderPopulated()) {
             this.viewAllocationsListService.massUpdateViewAllocationList(params).subscribe( data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -504,6 +509,12 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         }
     }
 
+    isAnyMassUpdateModalHeaderPopulated(): boolean {
+        return !!(this.newShelfLifeExpirationDate || this.newRoomTempExpirationDate || this.newCoolerExpirationDate || this.newMatHandLifeExpirationDate
+            || this.newShelfLifeWipExpirationDate || this.newRemainingRoomMinutes || this.newRemainingCoolerMinutes 
+            || this.newHandlingLifeExpirationDate || this.newRemainingHandlingLifeMinutes);
+    }
+
     updateGridData(updatedInfo) {
         if (this.domain.currentGridResults && updatedInfo) {
             updatedInfo.forEach((element) => {
@@ -518,6 +529,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                     this.domain.currentGridResults[index].remainingCoolerMinutes = element.remainingCoolerMinutes;
                     this.domain.currentGridResults[index].commentMtsn = element.commentMtsn;
                     this.domain.currentGridResults[index].attachmentGrp = element.attachmentGrp;
+                    this.domain.currentGridResults[index].handlingLifeExpirationDate = element.handlingLifeExpirationDate;
+                    this.domain.currentGridResults[index].remainingHandlingLifeMinutes = element.remainingHandlingLifeMinutes;
                 }
             });
         }
