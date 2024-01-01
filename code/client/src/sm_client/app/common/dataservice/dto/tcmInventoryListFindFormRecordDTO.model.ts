@@ -14,4 +14,5 @@ export interface TCMInventoryListFindFormRecordDTO extends BaseDTO {
     shelfLifeExpirationDate?: string;
     shelfLifeWipExpirationDate?: string;
     remainingRoomMinutes?: string;
+    remainingContainerQty?: number;
 }

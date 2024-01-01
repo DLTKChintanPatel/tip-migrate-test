@@ -1232,7 +1232,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 });
         }
-        if(this.showPartSerialCombModal) {
+        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+            this.showPartSerialCombModal = true;
             this.isDuplicateSerialExistInOtherNC();
         }
     }
@@ -1291,8 +1292,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         // this.domain.setNcType({});
                         super.ncDataWasSaved();
                         if (!this.stateParams.isCreateFromOtherMod && !this.showPartSerialCombModal) {
-                                                        let isautoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
-                            this.tipSharedService.uiRouter.stateService.go('ncdiscrepancy', {'autoDisplayPopup84': isautoDisplayPopup84});
+                             let isautoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
+                             super.navigateToPage('ncdiscrepancy', {'autoDisplayPopup84': isautoDisplayPopup84});
                         }
                     }
                     if (this.userData.restrictSupplier) {

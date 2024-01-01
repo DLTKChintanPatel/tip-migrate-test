@@ -225,22 +225,68 @@
 </div>
 
 <div class="modal" id="splitModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog modal-sm" role="document">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING}}
+                <h3 class="modal-title tip-font-bold">{{vari[0].RECORD_SPLIT}}</h3>
+                <h5>{{vari[0].SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row">
-                    <div class="col-md-12 form-inline">
-                        <label>{{vari[0].NUMBER_OF_SPLIT_RECORDS_TO_CREATE}}</label>
-                        <input id='tcmTransactionIn3' type="text" validate-number min="0" max="9999" maxlength="4" class="form-control" [(ngModel)]="splitQuantity"/>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <label class="formText">{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                        <input id="tcmTransactionIn3" type="text" class="form-control" [ngModel]="currentSelectedRecord.inventoryItemNumber" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="formText">{{vari[0].CURRENT_REMAINING_CONTAINER_QUANTITY}}</label>
+                        <input id="tcmTransactionIn4" type="text" class="form-control" [(ngModel)]="currentSelectedRecord.remainingContainerQty" readonly>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <label class="formText">{{vari[0].NUMBER_OF_SPLIT_RECORDS_TO_CREATE}}</label>
+                        <input id="tcmTransactionIn5" type="text" class="form-control" [(ngModel)]="splitQuantity" validate-number min="0" max="9999"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
+                        <input id="tcmTransactionIn6" type="text" class="form-control" [(ngModel)]="newRemainingContainerQty" readonly>
+                    </div>
+                </div>
+                <br>
+                <div *ngIf="newRemainingContainerQty < 0">
+                    <h4 class="bold-red">{{vari[0].SUM_OF_RECORDS_IS_GREATER_THAN_REMAINING_QTY}}</h4>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2" style="margin-right:20px">
+                        <button id="tcmTransactionInButton20" type="button" class="btn btn-primary" 
+                            [disabled]="isSplitGenerateDisabled()" (click)="generateSplitInventory()">
+                            {{vari[0].GENERATE}}
+                        </button>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="row margin-btn-rows">
+                            <tip-grid
+                                [gridContainer]="splitRecordListGridContainer"
+                                [gridConfig]="splitRecordListGridConfig"
+                                [results]="splitRecordListData"
+                                [lang]="vari[0]">
+                            </tip-grid>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 label-pull-right">
+                                <label class="formText">{{vari[0].GRID_LIST_TOTAL}}</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input id="tcmTransactionIn7" type="text" class="form-control" [(ngModel)]="gridListTotal" readonly>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='tcmTransactionInButton16' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='tcmTransactionInButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="splitItemOk()">{{vari[0].YES}}</button>
+                <button id='tcmTransactionInButton16' type="button" class="btn btn-primary" data-dismiss="modal" 
+                    [disabled]="!isSplitModalOkEnabled()" (click)="splitModalClickOk()">{{vari[0].OK}}</button>
+                <button id='tcmTransactionInButton17' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
