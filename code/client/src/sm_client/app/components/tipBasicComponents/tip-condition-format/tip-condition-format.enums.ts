@@ -170,10 +170,22 @@ const caStatus = {
     "columnValue": 'caStatus'
 }
 
+const storageLifeExpirationDate = {
+    "operation":   'tcmDate',
+    "columnValue": 'storageLifeExpirationDate'
+}
+
+const remainingHandlingLifeMinutes = {
+    "operation":   'numeric',
+    "columnValue": 'remainingHandlingLifeMinutes'
+}
+
 export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFormatColumn>> = new Map([
     ["TCM_INVENTORY_MASTER", new Map([
         ["partNumber", partNumberColumn],
-        ["shelfLifeExpirationDate", shelfLifeExpirationDate]
+        ["shelfLifeExpirationDate", shelfLifeExpirationDate],
+        ["storageLifeExpirationDate", storageLifeExpirationDate],
+        ["remainingHandlingLifeMinutes", remainingHandlingLifeMinutes]
         ])
     ],
     ["TCM_VIEW_TRANSACTION", new Map([
