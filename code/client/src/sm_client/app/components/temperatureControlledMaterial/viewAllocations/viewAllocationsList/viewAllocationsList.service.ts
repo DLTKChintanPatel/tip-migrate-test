@@ -341,20 +341,20 @@ export class ViewAllocationsListService {
           },
           {
             "alignment": 'center',
-            "dataField": 'initialContainerQty', // to do
+            "dataField": 'remainingHandlingLifeMinutes', 
             "dataType":  'number',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
           },
           {
             "alignment": 'center',
-            "dataField": 'initialContainerQty', // to do
+            "dataField": 'handlingLifeExpirationDate', 
             "dataType":  'datetime',
             "format":    "MM/dd/yyyy hh:mm:ss a",
             "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
           },
           {
             "alignment": 'center',
-            "dataField": 'handlingLifeMinutes', // to do
+            "dataField": 'handlingLifeMinutes', 
             "dataType":  'number',
             "caption":   lang["HANDLING_LIFE_MINUTES"]
           },
