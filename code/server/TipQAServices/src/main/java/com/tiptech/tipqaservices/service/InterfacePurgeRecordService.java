@@ -153,6 +153,9 @@ public class InterfacePurgeRecordService {
             case SN_ASSIGN:
                 tableList.add("STG_SERIAL_ASSIGN");
                 break;
+            case PO_CLAUSE:
+                tableList.add("STG_CLAUSE_CODE");
+                break;
             default:
                 break;
         }
@@ -350,7 +353,8 @@ public class InterfacePurgeRecordService {
                  !relatedTables.isEmpty(), purgeRecordDate);
          if(recordsPurged > 0) {
              agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                     "Purging Records From " + tableName , logs);
+                     "Purging Successfully Processed Records From " + tableName
+                             +(!isNull(purgeRecordDate)  ? " which are older than "+ purgeRecordDate : " ") , logs);
          }
         for(String table : relatedTables) {
             purgeChildRecords(session ,table, agentInfo, logId, logs);
