@@ -2522,6 +2522,8 @@ public class TCMInventoryMasterService {
         respObj.setShelfLifeWipExpirationDate(imMaterialAllocation.getShelfLifeWipExpirationDate());
         respObj.setAttachmentGrp(imMaterialAllocation.getAttachmentGrp());
         respObj.setCommentMtsn(imMaterialAllocation.getCommentMtsn());
+        respObj.setHandlingLifeExpirationDate(imMaterialAllocation.getHandlingLifeExpirationDate());
+        respObj.setRemainingHandlingLifeMinutes(imMaterialAllocation.getRemainingHandlingLifeMinutes());
     }
 
     public boolean populateImMateAllocOfMassUpdateByNewValue(ImMaterialAllocation imMaterialAllocation, TCMViewAllocationMassUpdateRequestDTO req){
@@ -2549,6 +2551,17 @@ public class TCMInventoryMasterService {
             imMaterialAllocation.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
             isUpdated = true;
         }
+
+        if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            imMaterialAllocation.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+            isUpdated = true;
+        }
+
+        if(!isNull(req.getNewHandlingLifeExpirationDate())) {
+            imMaterialAllocation.setHandlingLifeExpirationDate(req.getNewHandlingLifeExpirationDate());
+            isUpdated = true;
+        }
+
         if(isUpdated) {
             imMaterialAllocation.setWhoModified(userInfo.getLoginId());
             imMaterialAllocation.setDateModified(dateUtils.getCurrentUTCDate());
