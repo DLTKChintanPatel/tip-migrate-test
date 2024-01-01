@@ -451,7 +451,6 @@ public class TCMWORelationsService {
         }
         result.setCured(isCured);
         result.setEarliestNonCuredAt(results.stream()
-                .filter(k -> !StringHelper.isNullorEmpty(k.getAuthor()))
                 .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
                 .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
                 .map(k -> k.getRoomExpiresAt().getTime())
