@@ -59,4 +59,8 @@ export interface IMInventoryTransactionRecordDTO {
     initialContainerQty?: number;
     remainingContainerQty?: number;
     remainingHandlingLifeMinutes?: number;
+    storageLifeExpirationDate?: Date;
+    storageLifeDays?: number;
+    handlingLifeMinutes?: number;
+    handlingLifeWarningMinutes?: number;
 }
