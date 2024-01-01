@@ -5684,8 +5684,8 @@ public class InterfaceToTipQaDataService {
                     riPoLineShipment.setReleaseNum(stgPoLineItem.getReleaseNum());
                     riPoLineShipment.setShipmentNum(stgPoLineItem.getShipmentNum());
                     riPoLineShipment.setPoLine(stgPoLineItem.getPoLine());
-                    riPoLineShipment.setShipmentQty(stgPoLineItem.getShipmentQty() == null ? null : new BigDecimal(
-                            stgPoLineItem.getShipmentQty()));
+                    riPoLineShipment.setShipmentQty(stgPoLineItem.getShipmentQty() == null ? null :
+                            stgPoLineItem.getShipmentQty());
                     riPoLineShipment.setScheduleDate(stgPoLineItem.getScheduleDate() == null ? null : new Date(
                             stgPoLineItem.getScheduleDate().getTime())); ///Date date=new Date(ts.getTime());
                     riPoLineShipment.setDateMrpNeeded(stgPoLineItem.getDateMrpNeeded() == null ? null : new Date(
