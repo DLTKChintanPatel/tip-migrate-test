@@ -453,26 +453,27 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
             }
 
-            if(isConnectionSuccess) {
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Operation Records.", logs);
+            if(!isConnectionSuccess) {
+                return true;
+            }
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Operation Records.", logs);
 
-                List<GHostTrans> operationInspectionList = gHostTransDAO.getGHostTransListForOperationOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Found " + operationInspectionList.size() + " records.", logs);
+            List<GHostTrans> operationInspectionList = gHostTransDAO.getGHostTransListForOperationOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Found " + operationInspectionList.size() + " records.", logs);
 
-                for (GHostTrans operationInspection : operationInspectionList) {
-                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
-                        break;
-                    }
-                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Processing Operation record: (QA Order Number = " + operationInspection.getQaOrderNumber() +
-                                    ", Operation Code = " + operationInspection.getOperationCode() + ")", logs);
+            for (GHostTrans operationInspection : operationInspectionList) {
+                if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Processing Operation record: (QA Order Number = " + operationInspection.getQaOrderNumber() +
+                                ", Operation Code = " + operationInspection.getOperationCode() + ")", logs);
 
-                    isConnectionSuccess = processSingleOperationRecord(operationInspection, interfaceAgentLogDTO);
+                isConnectionSuccess = processSingleOperationRecord(operationInspection, interfaceAgentLogDTO);
 
-                    if (!isConnectionSuccess) {
-                        break;
-                    }
+                if (!isConnectionSuccess) {
+                    break;
                 }
             }
 
@@ -718,7 +719,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                        isConnectionSuccess = processSingleReceiverOutHostTrans(interfaceAgentLogDTO, hostTrans, isTipInternalLotSerialAllowed);
                    }
                    if(!isConnectionSuccess){
-                       hostTrans.setTranstat("R"); // Processing
+                       hostTrans.setTranstat("R"); // Undo Processing
                        gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
                    }
                } catch (Exception processSingleException) {
