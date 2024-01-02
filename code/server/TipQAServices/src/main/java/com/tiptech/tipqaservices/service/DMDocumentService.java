@@ -420,7 +420,7 @@ public class DMDocumentService {
             List<DmDocumentResultDTO> voidDocuments = filterVoidDocuments(dmRecordsWithPartNumbers);
 
             if(voidDocuments != null && voidDocuments.size() > 0) {
-                dmRecordsWithPartNumbers.removeIf(resultDoc -> voidDocuments.stream().anyMatch(voidDoc -> voidDoc.getDmsn() == resultDoc.getDmsn()));
+                dmRecordsWithPartNumbers.removeIf(resultDoc -> voidDocuments.stream().anyMatch(voidDoc -> (voidDoc.getDmsn() == resultDoc.getDmsn() && voidDoc.getBusinessUnit().equals(resultDoc.getBusinessUnit()))));
             }
         }
         List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
