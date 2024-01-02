@@ -7212,7 +7212,7 @@ public class ShopFloorService {
         setMaterialAllocCuredFields(matAllocRecToUpdate, now, whoModified, materialAllocationDetailList);
         Date matHandlingLifeExpDate = matAllocRecToUpdate.getMatHandlingExpLifeDate();
         if(matHandlingLifeExpDate != null) {
-            matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
+            matAllocRecToUpdate.setRemStagingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matHandlingLifeExpDate));
         }
         return true;
     }

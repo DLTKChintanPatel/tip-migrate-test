@@ -74,6 +74,8 @@ public class ViewAllocationDTO {
 
     private Long handlingLifeMinutes;
 
+    private Long remStagingLifeMinCure;
+
     //RI_PO_LINE_ITEM
     private String supplier;
     private String siteCode;
@@ -212,5 +214,7 @@ public class ViewAllocationDTO {
         this.handlingLifeExpirationDate = (Date)element[i];
         i++;
         this.handlingLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.remStagingLifeMinCure = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
     }
 }

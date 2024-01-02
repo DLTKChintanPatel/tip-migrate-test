@@ -64,6 +64,8 @@ public class ImMaterialAllocation {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date handlingLifeExpirationDate;
 
+    private Long remStagingLifeMinCure;
+
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
     }
@@ -344,6 +346,14 @@ public class ImMaterialAllocation {
 
     public void setHandlingLifeExpirationDate(Date handlingLifeExpirationDate) {
         this.handlingLifeExpirationDate = handlingLifeExpirationDate;
+    }
+
+    public Long getRemStagingLifeMinCure() {
+        return remStagingLifeMinCure;
+    }
+
+    public void setRemStagingLifeMinCure(Long remStagingLifeMinCure) {
+        this.remStagingLifeMinCure = remStagingLifeMinCure;
     }
 
     @Override

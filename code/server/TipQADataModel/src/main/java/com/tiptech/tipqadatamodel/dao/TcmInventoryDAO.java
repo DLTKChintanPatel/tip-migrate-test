@@ -1191,7 +1191,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.REASON_CODE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_HANDLING_LIFE_MINUTES, ");
         sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_EXPIRATION_DATE, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_MINUTES ");
+        sql.append("        IM_MATERIAL_ALLOCATION.HANDLING_LIFE_MINUTES, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.STAGING_LIFE_MIN_CURE ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
