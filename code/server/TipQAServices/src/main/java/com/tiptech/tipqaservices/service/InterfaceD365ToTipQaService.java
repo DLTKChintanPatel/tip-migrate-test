@@ -1631,7 +1631,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             response = processRepairOrder(interfaceAgentLogDTO);
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processRepairOrder", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -1710,7 +1710,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processRepairOrder", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
         }
@@ -1723,7 +1723,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             response = processPersonnel(interfaceAgentLogDTO);
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentPersonnel", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentPersonnel", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Personnel", interfaceAgentLogDTO);
         }
