@@ -4200,6 +4200,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceTipQaToOracleDAO.processAgentOperation", uniqueIdentifier, interfaceAgentLogDTO);
+            if (isHostConnectionFailed(e)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
+                return false;
+            }
         } finally {
             completeAgentLogForAgent(agentRecordProcessCount, interfaceAgentLogDTO);
 
