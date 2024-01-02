@@ -1060,7 +1060,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.chCauseCorrectiveActionService.processToNextChStatus( params )
             .subscribe( data => {
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.messageDialogBoxService.show(this.getVariMessage("COULD_NOT_MOVE_TO_NEXT_CH_STATUS"), MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.messageDialogBoxService.show(this.getVariMessage("IP_MOD_LINK_CAN_NOT_BE_COMPLETED"), MESSAGE_DIALOG_BOX.OK);
