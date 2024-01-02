@@ -374,7 +374,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
-                logger.log(Level.DEBUG, "UNABLE TO OPEN HOST CONNECTION. Returnin");
+                logger.log(Level.DEBUG, "UNABLE TO OPEN HOST CONNECTION. Returning");
                 agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg());
                 return false;
