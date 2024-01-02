@@ -103,7 +103,7 @@
                     <div class="col-md-6">
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows" style="padding-left:1.2em">
-                                <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
+                                <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
                                 <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
                                     [(ngModel)]="newRemainingRoomMinutes" (keypress)="onKeyPress($event)" style="width:80%">
                             </div>
@@ -111,7 +111,7 @@
                                 <fieldset class="scheduler-border" style="width:80%">
                                     <div class ="row margin-btn-rows">
                                         <div class = "col-md-6">
-                                            <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
+                                            <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
                                             <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
                                                     [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
                                         </div>
@@ -149,7 +149,7 @@
                     <div class="col-md-6">
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows" style="padding-left:1.2em">
-                                <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
+                                <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
                                 <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
                                         [(ngModel)]="newRemainingRoomMinutes" (keypress)="onKeyPress($event)" style="width:80%">
                             </div>
@@ -157,7 +157,7 @@
                                 <fieldset class="scheduler-border" style="width:80%">
                                     <div class ="row margin-btn-rows">
                                         <div class="col-md-6">
-                                            <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
+                                            <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
                                             <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
                                                     [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
                                         </div>
