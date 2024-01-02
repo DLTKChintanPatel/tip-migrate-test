@@ -54,6 +54,10 @@ public class ImMaterialAllocation {
     private BigDecimal issuedQuantity;
     private String location;
     private String reasonCode;
+    private String invAbbr;
+    private String warehouse;
+    private String customerCode;
+    private String transactionType;
     private Long remainingHandlingLifeMinutes;
     private Long handlingLifeMinutes;
     @JsonSerialize(using=UTCDateSerializer.class)
@@ -284,6 +288,38 @@ public class ImMaterialAllocation {
 
     public void setReasonCode(String reasonCode) {
         this.reasonCode = reasonCode;
+    }
+
+    public String getInvAbbr() {
+        return invAbbr;
+    }
+
+    public void setInvAbbr(String invAbbr) {
+        this.invAbbr = invAbbr;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getCustomerCode() {
+        return customerCode;
+    }
+
+    public void setCustomerCode(String customerCode) {
+        this.customerCode = customerCode;
+    }
+
+    public String getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
 
     public Long getRemainingHandlingLifeMinutes() {

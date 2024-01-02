@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 import java.util.Set;
@@ -141,7 +142,7 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
+    
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;

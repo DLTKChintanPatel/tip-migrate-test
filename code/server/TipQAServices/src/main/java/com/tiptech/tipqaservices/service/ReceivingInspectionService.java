@@ -344,6 +344,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -5450,6 +5451,20 @@ public class ReceivingInspectionService {
                 }
             } else if (req.isSerialOnly()) {
                 createOrUpdateRiSerialFromRiTransact(session, rt);
+            }
+            
+            if (!isNull(rt.getInventoryItemNumber())) {
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventory(Arrays.asList(rt.getBusinessUnit()), rt.getInventoryItemNumber());
+                if (!inventory.getInitialContainerQty().equals(rt.getQtySn())) {
+                    inventory.setInitialContainerQty(rt.getQtySn());
+                    inventory.setRemainingContainerQty(rt.getQtySn());
+                    inventory.setReasonForAdjustment("Receiving Inspection Traceability update");
+                    String currentLoggedInUser = utilService.getCurrentLoginId();
+                    inventory.setRevisedBy(currentLoggedInUser);
+                    inventory.setRevision(inventory.getRevision() + 1);
+                    inventory.setDateRevised(utilDAO.getCurrentUTCDate());
+                    tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+                }
             }
         }
 

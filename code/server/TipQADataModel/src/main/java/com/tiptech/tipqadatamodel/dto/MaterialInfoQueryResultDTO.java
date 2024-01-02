@@ -37,6 +37,7 @@ public class MaterialInfoQueryResultDTO extends Child {
             setAuthor((String) rawQueryResult[10]);
             setOven((String) rawQueryResult[11]);
             setMaterialHandlingExpirationDate((Date) rawQueryResult[12]);
+            setHandlingLifeExpiresAt((Date) rawQueryResult[14]);
         } else {
             setParentWorkOrder((String) rawQueryResult[0]);
             setParentPartNumber((String) rawQueryResult[1]);
