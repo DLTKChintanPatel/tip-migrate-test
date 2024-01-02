@@ -458,6 +458,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         } catch (Exception e) {
                             e.printStackTrace();
                             logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[307] ", e);
+                            //Adding this before rollback because transaction can not roll back when host connection is failed.
                             if (isHostConnectionFailed(e)) {
                                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                                 return false;
@@ -885,6 +886,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             status.setTranstat("C");
                             tx.commit();
                         } catch (Exception e) {
+                            //Adding this before rollback because transaction can not roll back when host connection is failed.
                             if (isHostConnectionFailed(e)) {
                                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                                 return false;
@@ -1176,6 +1178,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             tx.commit();
 
                         } catch (Exception e) {
+                            //Adding this before rollback because transaction can not roll back when host connection is failed.
                             if (isHostConnectionFailed(e)) {
                                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                                 return false;
@@ -1900,6 +1903,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterfaceForDeliveryEnable Exception[1543] ", e);
+            //Adding this before rollback because transaction can not roll back when host connection is failed.
             if (isHostConnectionFailed(e)) {
                 throw e;
             }
@@ -2891,6 +2895,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 tx.commit();
             } catch (Exception e) {
                 logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterface Exception[1655] ", e);
+                //Adding this before rollback because transaction can not roll back when host connection is failed.
                 if(isHostConnectionFailed(e)) {
                     throw e;
                 }
@@ -4116,6 +4121,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     + " for Work Order " + record.getQaOrderNumber()+ " Step Order " + record.getStepOrder(), logs);
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoWipMoveTransInterface Exception[2694] ", e);
+            //Adding this before rollback because transaction can not roll back when host connection is failed.
             if (isHostConnectionFailed(e)) {
                 throw e;
             }
