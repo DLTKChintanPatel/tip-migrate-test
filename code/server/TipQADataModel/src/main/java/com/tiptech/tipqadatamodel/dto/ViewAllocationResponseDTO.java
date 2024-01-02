@@ -24,6 +24,10 @@ public class ViewAllocationResponseDTO{
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date earliestNonCuredDate;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date earliestHandlingExpireDate;
+    private String earliestShelfExpireDate;
     
     public ViewAllocationResponseDTO() {}
     
@@ -87,5 +91,21 @@ public class ViewAllocationResponseDTO{
 
     public void setEarliestNonCuredDate(Date earliestNonCuredDate) {
         this.earliestNonCuredDate = earliestNonCuredDate;
+    }
+
+    public Date getEarliestHandlingExpireDate() {
+        return earliestHandlingExpireDate;
+    }
+
+    public void setEarliestHandlingExpireDate(Date earliestHandlingExpireDate) {
+        this.earliestHandlingExpireDate = earliestHandlingExpireDate;
+    }
+
+    public String getEarliestShelfExpireDate() {
+        return earliestShelfExpireDate;
+    }
+
+    public void setEarliestShelfExpireDate(String earliestShelfExpireDate) {
+        this.earliestShelfExpireDate = earliestShelfExpireDate;
     }
 }

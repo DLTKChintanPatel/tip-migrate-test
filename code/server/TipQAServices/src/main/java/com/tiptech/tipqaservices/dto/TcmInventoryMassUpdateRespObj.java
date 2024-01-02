@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -39,6 +40,7 @@ public class TcmInventoryMassUpdateRespObj {
     private Long remainingRoomMinutes;
     private Long requalificationPerformed;
     private String preReleaseNumber;
+    private BigDecimal remainingContainerQty;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date storageLifeExpirationDate;
@@ -148,7 +150,15 @@ public class TcmInventoryMassUpdateRespObj {
         this.preReleaseNumber = preReleaseNumber;
     }
 
-    public Date getStorageLifeExpirationDate() {
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+public Date getStorageLifeExpirationDate() {
         return storageLifeExpirationDate;
     }
 

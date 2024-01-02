@@ -897,6 +897,8 @@ public class TemperatureControlledMaterialService {
                     if(inventoryRecord == null) {
                         inventoryRecord = new TcmInventory();
                         BeanUtils.copyProperties(record, inventoryRecord);;
+                    } else if (!isNull(record.getRemainingContainerQty())) {
+                        inventoryRecord.setRemainingContainerQty(record.getRemainingContainerQty());
                     }
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
@@ -930,10 +932,12 @@ public class TemperatureControlledMaterialService {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
+                    transactionOutRecord.setHandlingLifeExpirationDate(null);
 
                     TcmTransaction transactionRecord = new TcmTransaction();
                     BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn", "workOrder");
                     transactionRecord.setRoomTemperatureExpirationDate(null);
+                    transactionRecord.setHandlingLifeExpirationDate(null);
                     transactionRecord.setStatusType(invStatus.getStatus());
                     transactionRecord.setTcmTransactionPk(0L);
                     transactionRecord.setAllocationStatus(req.getAllocationStatus()); // Default null for inventory
@@ -976,6 +980,32 @@ public class TemperatureControlledMaterialService {
                         }
                         inventoryRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                         transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
+                    }
+//                    If "remaining handling life minutes" passed from API then override, use system calculated value otherwise
+                    if (canOverride && !isNull(record.getRemainingHandlingLifeMinutes())) {
+                        inventoryRecord.setRemainingHandlingLifeMinutes(record.getRemainingHandlingLifeMinutes());
+                        transactionRecord.setRemainingHandlingLifeMinutes(record.getRemainingHandlingLifeMinutes());
+                    } else {
+                        long outTime = 0;
+                        if (!isNull(transactionOutRecord.getOutDate()) && !isNull(transactionRecord.getInDate())) {
+                            outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() -
+                                    transactionOutRecord.getOutDate().getTime());
+                        }
+                        Long remainingHandlingLifeMinutes;
+                        if (transactionTypeToUpdateMaterialAllocation.equals(req.getTransactionType())) {
+                            remainingHandlingLifeMinutes = record.getRemainingHandlingLifeMinutes();
+                        } else {
+                            remainingHandlingLifeMinutes = inventoryRecord.getRemainingHandlingLifeMinutes();
+                        }
+                        if (isNull(remainingHandlingLifeMinutes)) {
+                            remainingHandlingLifeMinutes = 0L;
+                        }
+                        remainingHandlingLifeMinutes = remainingHandlingLifeMinutes - outTime;
+                        if (remainingHandlingLifeMinutes < 0L) {
+                            remainingHandlingLifeMinutes = 0L;
+                        }
+                        inventoryRecord.setRemainingHandlingLifeMinutes(remainingHandlingLifeMinutes);
+                        transactionRecord.setRemainingHandlingLifeMinutes(remainingHandlingLifeMinutes);
                     }
                     if (record.getTransactionIn() != null && record.getTransactionIn() == false) {
                         transactionOutRecord.setToolNum("");
@@ -1156,7 +1186,7 @@ public class TemperatureControlledMaterialService {
             for (long i = 1; i <= req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
-                BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);
+                BeanUtils.copyProperties(inventoryRecord, newInventoryRecord, "initialContainerQty");
                 newInventoryRecord.setTcmInventoryPk(0L);
                 newInventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());
@@ -1599,6 +1629,8 @@ public class TemperatureControlledMaterialService {
         parameters.put("workOrder", label.getWorkOrder());
         parameters.put("utc", label.getUtc());
         parameters.put("earliestNonCuredDate", label.getEarliestNonCuredDate());
+        parameters.put("earliestHandlingExpireDate", label.getEarliestHandlingExpireDate());
+        parameters.put("earliestShelfExpireDate", label.getEarliestShelfExpireDate());
         parameters.put("cured", label.isCured());
         parameters.put("childAssociationExists", childAssociationExists);
 

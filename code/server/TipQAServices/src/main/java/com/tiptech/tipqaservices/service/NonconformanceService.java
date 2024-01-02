@@ -4904,7 +4904,7 @@ public class NonconformanceService {
         }
     }
 
-    private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList, boolean isFromInterface) throws Exception{
+    public void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList, boolean isFromInterface) throws Exception{
         //Close ip if ModLink is ip
         NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRec.getNcType(), ncRec.getNcTypeRev(), ncRec.getBusinessUnit());
         // Bug 1980050: (.17REL) Suppress NC Disposition Updates Back to Mod Linked Module does not work - If suppress is set to true then we should not update mod link record.
