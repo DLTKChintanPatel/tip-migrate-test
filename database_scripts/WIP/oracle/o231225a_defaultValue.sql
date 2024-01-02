@@ -30,6 +30,192 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	
+
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE AM_TYPE_EXT MODIFY NOTI_TEMPLT_WARN_USER DEFAULT ''DEFAULT AM NOTIFICATION TEMPLATE''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE AM_TYPE_EXT MODIFY NOTI_TEMPLT_ASSIGNED DEFAULT ''DEFAULT AM NOTIFICATION TEMPLATE''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE AM_TYPE_EXT MODIFY NOTI_TEMPLT_TO_BE_AUDITED DEFAULT ''DEFAULT AM NOTIFICATION TEMPLATE''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE AM_TYPE_EXT MODIFY NOTI_TEMPLT_ESCALATION DEFAULT ''DEFAULT AM NOTIFICATION TEMPLATE''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE AM_TYPE_EXT MODIFY USE_AM_TYPE_PASS_FAIL_CODE_REL DEFAULT ''F''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE G_DASHBOARD_CONFIG_WEB MODIFY IS_DEFINED DEFAULT ''T''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE G_PLANNING_APPROVAL_TYPE MODIFY REQUIRE_COMPLETE_CM DEFAULT ''T''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE G_SETUP MODIFY NON_PROD_MEGA_COLOR DEFAULT ''#364150''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE RI_PWADMIN MODIFY ALW_APPROVE_INSP DEFAULT ''F''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_ALT_ITEM MODIFY R_STATUS DEFAULT ''A''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_ALT_ITEM MODIFY TRANS_TYPE DEFAULT ''A''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_ALT_ITEM MODIFY PREFERRED_PART DEFAULT ''T''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_ALT_ITEM MODIFY HOST_MRP_TYPE DEFAULT ''TIPQA''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY RELEASE_NUM DEFAULT '0'';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY SHIPMENT_NUM DEFAULT '1'';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY PO_LINE_STATUS DEFAULT ''O''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY PURCHASE_TYPE DEFAULT ''O''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY R_STATUS DEFAULT ''A''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY TRANS_TYPE DEFAULT ''A''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+    BEGIN
+			Execute IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM MODIFY HOST_MRP_TYPE DEFAULT ''TIPQA''';
+    EXCEPTION
+      WHEN table_not_exists THEN
+        NULL;
+      WHEN column_not_exists THEN
+        NULL;
+    END;
+
+
+
+
+
 		-- RI_PWADMIN
 		BEGIN
 			Execute IMMEDIATE 'ALTER TABLE RI_PWADMIN MODIFY ALW_APPROVE_INSP DEFAULT ''F''';

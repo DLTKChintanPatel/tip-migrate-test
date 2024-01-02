@@ -28,6 +28,221 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
+
+	-- AM_TYPE_EXT default value is currently set to null should remove 'column_default is not null'?
+	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_WARN_USER');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_WARN_USER' and column_default is not null)
+		begin
+			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_WARN_USER;
+		end;
+	end;
+
+
+	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_ASSIGNED');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_ASSIGNED' and column_default is not null)
+		begin
+			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_ASSIGNED;
+		end;
+	end;
+	
+	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_TO_BE_AUDITED');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_TO_BE_AUDITED' and column_default is not null)
+		begin
+			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_TO_BE_AUDITED;
+		end;
+	end;
+
+
+	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_ESCALATION');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'NOTI_TEMPLT_ESCALATION' and column_default is not null)
+		begin
+			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('DEFAULT AM NOTIFICATION TEMPLATE') FOR NOTI_TEMPLT_ESCALATION;
+		end;
+	end;
+	
+	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'USE_AM_TYPE_PASS_FAIL_CODE_REL');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'AM_TYPE_EXT' and column_name = 'USE_AM_TYPE_PASS_FAIL_CODE_REL' and column_default is not null)
+		begin
+			ALTER TABLE AM_TYPE_EXT ADD DEFAULT ('F') FOR USE_AM_TYPE_PASS_FAIL_CODE_REL;
+		end;
+	end;
+
+	-- TODO: default value is 'F' for hbm file is in older commit. hbm is in 1 week older commit. script has 'T'. DB has 'T' as default value.
+	set @cnt = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'IS_DEFINED');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'G_DASHBOARD_CONFIG_WEB' and column_name = 'IS_DEFINED' and column_default is not null)
+		begin
+			ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD DEFAULT ('T') FOR IS_DEFINED;
+		end;
+	end;
+
+	-- TODO: default value is 'F' for script is in older commit. script is in more than 2 month older commit. hbm has 'T'. DB has 'F' as default value.
+	set @cnt = dbo.columnExists('G_PLANNING_APPROVAL_TYPE', 'REQUIRE_COMPLETE_CM');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'G_PLANNING_APPROVAL_TYPE' and column_name = 'REQUIRE_COMPLETE_CM' and column_default is not null)
+		begin
+			ALTER TABLE G_PLANNING_APPROVAL_TYPE ADD DEFAULT ('T') FOR REQUIRE_COMPLETE_CM;
+		end;
+	end;
+
+	-- TODO: default value is '330099' for hbm is in older commit. hbm is in 2 weeks older commit. script hase '364150'. DB has '364150' as default value.
+	set @cnt = dbo.columnExists('G_SETUP', 'NON_PROD_MEGA_COLOR');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'G_SETUP' and column_name = 'NON_PROD_MEGA_COLOR' and column_default is not null)
+		begin
+			ALTER TABLE G_SETUP ADD DEFAULT ('#364150') FOR NON_PROD_MEGA_COLOR;
+		end;
+	end;
+
+	-- default value is 'F' for hbm is in older commit. hbm is in 2 weeks older commit. script hase none. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('RI_PWADMIN', 'ALW_APPROVE_INSP');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'RI_PWADMIN' and column_name = 'ALW_APPROVE_INSP' and column_default is not null)
+		begin
+			ALTER TABLE RI_PWADMIN ADD DEFAULT ('F') FOR ALW_APPROVE_INSP;
+		end;
+	end;
+
+	-- default value is 'A' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'R_STATUS');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'R_STATUS' and column_default is not null)
+		begin
+			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('A') FOR R_STATUS;
+		end;
+	end;
+
+	-- default value is 'A' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'TRANS_TYPE');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'TRANS_TYPE' and column_default is not null)
+		begin
+			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('A') FOR TRANS_TYPE;
+		end;
+	end;
+
+	-- default value is 'T' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'PREFERRED_PART');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'PREFERRED_PART' and column_default is not null)
+		begin
+			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('T') FOR PREFERRED_PART;
+		end;
+	end;
+
+	-- default value is 'T' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'HOST_MRP_TYPE');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_ALT_ITEM' and column_name = 'HOST_MRP_TYPE' and column_default is not null)
+		begin
+			ALTER TABLE STG_ALT_ITEM ADD DEFAULT ('TIPQA') FOR HOST_MRP_TYPE;
+		end;
+	end;
+
+	-- default value is 0 for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'RELEASE_NUM');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'RELEASE_NUM' and column_default is not null)
+		begin
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT (0) FOR RELEASE_NUM;
+		end;
+	end;
+
+	-- default value is 1 for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'SHIPMENT_NUM');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'SHIPMENT_NUM' and column_default is not null)
+		begin
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT (1) FOR SHIPMENT_NUM;
+		end;
+	end;
+
+	-- default value is 'O' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'PO_LINE_STATUS');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'PO_LINE_STATUS' and column_default is not null)
+		begin
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PO_LINE_STATUS;
+		end;
+	end;
+
+	-- default value is 'O' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'PURCHASE_TYPE');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'PURCHASE_TYPE' and column_default is not null)
+		begin
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PURCHASE_TYPE;
+		end;
+	end;
+
+	-- default value is 'A' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'R_STATUS');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'R_STATUS' and column_default is not null)
+		begin
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('A') FOR R_STATUS;
+		end;
+	end;
+
+	-- default value is 'A' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'TRANS_TYPE');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'TRANS_TYPE' and column_default is not null)
+		begin
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('A') FOR TRANS_TYPE;
+		end;
+	end;
+
+	-- default value is 'TIPQA' for hbm and script. DB has no default value.
+	-- column_default is not null thakbe?
+	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'HOST_MRP_TYPE');
+	if @cnt > 0
+	begin
+       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'HOST_MRP_TYPE' and column_default is not null)
+		begin
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('TIPQA') FOR HOST_MRP_TYPE;
+		end;
+	end;
+
+
+
+
+
 	--RI_PWADMIN
 	set @cnt = dbo.columnExists('RI_PWADMIN', 'ALW_APPROVE_INSP');
     if @cnt > 0
