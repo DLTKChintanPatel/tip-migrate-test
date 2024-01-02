@@ -31,7 +31,7 @@
                 <div class="has-feedback">
                     <label>{{vari[0].DM_TYPE}}</label>
                     <select id='documentViewerQueryDropdown1' *ngIf="!userData" [(ngModel)]="domain.queryData.dmType" name="dmType" class="form-control current-query">
-                        <option *ngFor="let temp of domain.dmTypes" [value]="temp.id">
+                        <option *ngFor="let temp of domain.dmTypes" [value]="temp.id.code">
                             {{temp.name}}
                         </option>
                     </select>
