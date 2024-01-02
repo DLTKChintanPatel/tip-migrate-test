@@ -2591,7 +2591,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             }
 
             if (this.caData.caTypes.typeDisPopup == 82) {
-				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltCaPop === 'T') ? true : false, this.caLineItem.caLetter);
 			}
         }
     }
