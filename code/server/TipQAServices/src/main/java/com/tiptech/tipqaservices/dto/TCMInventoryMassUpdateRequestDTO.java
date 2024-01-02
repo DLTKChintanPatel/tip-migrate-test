@@ -43,6 +43,11 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
+    private Date newStorageLifeExpirationDate;
+    private Long newRemainingHandlingLifeMinutes;
+    private Long remainingHandlingLifeMinutesUpdate;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -162,5 +167,29 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setManufactureDate(Date manufactureDate) {
         this.manufactureDate = manufactureDate;
+    }
+
+    public Date getNewStorageLifeExpirationDate() {
+        return newStorageLifeExpirationDate;
+    }
+
+    public void setNewStorageLifeExpirationDate(Date newStorageLifeExpirationDate) {
+        this.newStorageLifeExpirationDate = newStorageLifeExpirationDate;
+    }
+
+    public Long getNewRemainingHandlingLifeMinutes() {
+        return newRemainingHandlingLifeMinutes;
+    }
+
+    public void setNewRemainingHandlingLifeMinutes(Long newRemainingHandlingLifeMinutes) {
+        this.newRemainingHandlingLifeMinutes = newRemainingHandlingLifeMinutes;
+    }
+
+    public Long getRemainingHandlingLifeMinutesUpdate() {
+        return remainingHandlingLifeMinutesUpdate;
+    }
+
+    public void setRemainingHandlingLifeMinutesUpdate(Long remainingHandlingLifeMinutesUpdate) {
+        this.remainingHandlingLifeMinutesUpdate = remainingHandlingLifeMinutesUpdate;
     }
 }

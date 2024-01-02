@@ -39,6 +39,9 @@ public class TcmInventoryMassUpdateRespObj {
     private Long remainingRoomMinutes;
     private Long requalificationPerformed;
     private String preReleaseNumber;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date storageLifeExpirationDate;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -142,5 +145,13 @@ public class TcmInventoryMassUpdateRespObj {
 
     public void setPreReleaseNumber(String preReleaseNumber) {
         this.preReleaseNumber = preReleaseNumber;
+    }
+
+    public Date getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(Date storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
     }
 }
