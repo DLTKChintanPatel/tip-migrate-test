@@ -25,20 +25,9 @@ export class Popup5WhyService {
             map(response => response.body));
     }
     
-    // getPopup5WhyGridColumns(lang: Map<string, string>): TipTreeListColumn[] {
-    //     let columns: TipTreeListColumn[] = [
-    //         {
-    //             alignment: 'left',
-    //             dataField: 'codeId',
-    //             caption:   lang['CA_6M_POPUP_CODE']
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'codeDesc',
-    //             caption:   lang['DESCRIPTION']
-    //         }
-    //     ];
-    //     return columns;
-    // }
+    delete5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.angularDataService.delete5WhyPopupData(params).pipe(
+            map(response => response.body));
+    }
 }
 

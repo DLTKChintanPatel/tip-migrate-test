@@ -13444,4 +13444,8 @@ saveOrUpdateAccessControlModule(params) {
     updateDmWhereUsedList(params: DmWhereUsedRequestDTO) {
         return this.doPut<BaseDTO>('dm/updateDmWhereUsedList', params);
     }
+
+    delete5WhyPopupData(params: Get5WhyPopupRequestDTO) {
+        return this.doPut<BaseDTO>('delete5WhyPopupData', params);
+    }
 }
