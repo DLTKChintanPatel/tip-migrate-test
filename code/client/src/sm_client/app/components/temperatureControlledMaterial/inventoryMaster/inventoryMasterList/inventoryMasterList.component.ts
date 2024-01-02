@@ -48,6 +48,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     requalificationEnabled: boolean;
     increaseRemRoomMins: boolean;
     decreaseRemRoomMins: boolean;
+    increaseRemHandlingLifeMins: boolean;
+    decreaseRemHandlingLifeMins: boolean;
     selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[];
     newInvnStatus: string;
     massCommentsText: string;
@@ -55,10 +57,13 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     massUpdateType: string;
     allowShelfLifeExpEdit: boolean;
     newShelfLifeExpirationDate: string;
+    newStorageLifeExpirationDate: string;
     newShelfLifeWipExpirationDate: string;
     allowShelfLifeWipExpEdit: boolean;
     newRemainingRoomMinutes: number;
+    newRemainingHandlingLifeMinutes: number;
     remainingRoomMinutesUpdate: number;
+    remainingHandlingLifeMinutesUpdate: number;
     allowEditRemainingRoomMinutes: boolean;
     showWarningMsgForRequalification: boolean;
     enabledSelectedRowsForMassReqalification: TCMInventoryRecordDTOExtenedType[];
@@ -345,6 +350,11 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.decreaseRemRoomMins = !this.decreaseRemRoomMins;
     }
 
+    triggerHandlingLifeMinIncDec() {
+        this.increaseRemHandlingLifeMins =!this.increaseRemHandlingLifeMins;
+        this.decreaseRemHandlingLifeMins =!this.decreaseRemHandlingLifeMins;
+    }
+
     resetMassUpdateData() {
         this.selectedRowsDataForMassUpdate = [];
         this.massAttachmentGrp = 0;
@@ -356,14 +366,19 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.massUpdateType = "update";
         this.allowShelfLifeExpEdit = this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
         this.newShelfLifeExpirationDate = null;
+        this.newStorageLifeExpirationDate = null;
         this.newShelfLifeWipExpirationDate = null;
         this.allowShelfLifeWipExpEdit = this.allowShelfLifeExpEdit;
         this.newRemainingRoomMinutes = null;
+        this.newRemainingHandlingLifeMinutes = null;
         this.remainingRoomMinutesUpdate = null;
+        this.remainingHandlingLifeMinutesUpdate = null;
         this.allowEditRemainingRoomMinutes = this.domain.pwAdmin.allowEntryRemRoomMins == 'T';
         this.showWarningMsgForRequalification = false;
         this.increaseRemRoomMins = false;
         this.decreaseRemRoomMins = true;
+        this.increaseRemHandlingLifeMins = false;
+        this.decreaseRemHandlingLifeMins = true;
         this.preReleaseNumberUpdate = null;
         this.clearPreReleaseNumber = "F";
         this.shelfLifeCalcDateTypeOptions = this.getShelfLifeCalcDateTypeOptions();
@@ -479,11 +494,16 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "businessUnit":                  this.userData.businessUnit,
                     "attachmentGroup":               this.massAttachmentGrp,
                     "newShelfLifeExpirationDate":    dateToFrmtDate(this.newShelfLifeExpirationDate),
+                    "newStorageLifeExpirationDate":  dateToFrmtDate(this.newStorageLifeExpirationDate),
                     "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
                     "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
+                    "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes,
                     "remainingRoomMinutesUpdate":    this.remainingRoomMinutesUpdate ?
                         (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate : (-1 * this.remainingRoomMinutesUpdate))
                         : this.remainingRoomMinutesUpdate,
+                    "remainingHandlingLifeMinutesUpdate":    this.remainingHandlingLifeMinutesUpdate ?
+                        (this.increaseRemHandlingLifeMins ? this.remainingHandlingLifeMinutesUpdate : (-1 * this.remainingHandlingLifeMinutesUpdate))
+                        : this.remainingHandlingLifeMinutesUpdate,
                     "massUpdateType": this.massUpdateType,
                     "commentUpdated": true,
                     "preReleaseNumber":      this.preReleaseNumberUpdate,
@@ -522,6 +542,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     this.domain.currentInventoryMasterListGridResults[index].revisedBy = element.revisedBy;
                     this.domain.currentInventoryMasterListGridResults[index].revision = element.revision;
                     this.domain.currentInventoryMasterListGridResults[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+                    this.domain.currentInventoryMasterListGridResults[index].storageLifeExpirationDate = element.storageLifeExpirationDate;
                     this.domain.currentInventoryMasterListGridResults[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
                     this.domain.currentInventoryMasterListGridResults[index].remainingRoomMinutes = element.remainingRoomMinutes;
                     this.domain.currentInventoryMasterListGridResults[index].requalificationPerformed = element.requalificationPerformed;
@@ -540,6 +561,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                         this.domain.currentSelectedIM = this.domain.inventoryMasterListGridData[index];
                     }
                     this.domain.inventoryMasterListGridData[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+                    this.domain.inventoryMasterListGridData[index].storageLifeExpirationDate = element.storageLifeExpirationDate;
                     this.domain.inventoryMasterListGridData[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
                     this.domain.inventoryMasterListGridData[index].remainingRoomMinutes = element.remainingRoomMinutes;
                     this.domain.inventoryMasterListGridData[index].requalificationPerformed = element.requalificationPerformed;

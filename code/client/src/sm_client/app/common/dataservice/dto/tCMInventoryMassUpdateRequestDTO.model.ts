@@ -6,9 +6,12 @@ export interface TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO {
     inverntoryList?: string[];
     inverntoryPkList?: number[];
     newShelfLifeExpirationDate?: string;
+    newStorageLifeExpirationDate?: string;
     newRemainingRoomMinutes?: number;
+    newRemainingHandlingLifeMinutes: number;
     newShelfLifeWipExpirationDate?: string;
     remainingRoomMinutesUpdate?: number;
+    remainingHandlingLifeMinutesUpdate?: number;
     massUpdateType?: string;
     commentUpdated?: boolean;
     preReleaseNumber?: string;

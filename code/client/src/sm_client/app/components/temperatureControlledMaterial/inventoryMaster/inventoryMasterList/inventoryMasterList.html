@@ -72,9 +72,22 @@
                                     style="width:80%">
                     </div>
                     <div class = "col-md-6">
-                        <label class="formText">{{vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
+                        <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
                         <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
                             [(ngModel)]="newRemainingRoomMinutes" (keypress)="onKeyPress($event)" style="width:80%">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class = "col-md-3 col-md-offset-3">
+                        <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
+                        <input id="newShelfLife" type="date" max="9999-12-31" class="form-control" [disabled]="!allowShelfLifeExpEdit || statusUpdateOnly"
+                                    [(ngModel)]="newStorageLifeExpirationDate"
+                                    style="width:80%">
+                    </div>
+                    <div class = "col-md-6">
+                        <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
+                        <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingHandlingLifeMinutesUpdate || statusUpdateOnly" 
+                            [(ngModel)]="newRemainingHandlingLifeMinutes" (keypress)="onKeyPress($event)" style="width:80%">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -105,7 +118,7 @@
                         <fieldset class="scheduler-border">
                             <div class ="row">
                                 <div class = "col-md-6">
-                                    <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
+                                    <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
                                     <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
                                             [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
                                 </div>
@@ -125,6 +138,35 @@
                                 </div>
                             </div> 
                         </fieldset>    
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="row">
+                        <div class = "col-md-6 col-md-offset-6">
+                            <fieldset class="scheduler-border">
+                                <div class ="row">
+                                    <div class = "col-md-6">
+                                        <label class="formText">{{vari[0].REMAINING_Handling_LIFE_MINUTES_UPDATE}}</label>
+                                        <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingHandlingLifeMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly" class="form-control" style="width:80%">
+                                    </div>
+                                    <div class ="col-md-6">
+                                        <label>{{vari[0].INCREASE}}</label>
+                                        <label class="switch">
+                                            <input id="increaseRemHandlingLifeMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly"
+                                                (click)="triggerHandlingLifeMinIncDec()" [checked]="increaseRemHandlingLifeMins" />
+                                            <span class="slider round"></span>
+                                        </label> <br>
+                                        <label>{{vari[0].DECREASE}}</label>
+                                        <label class="switch">
+                                            <input id="decreaseRemHandlingLifeMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly" 
+                                                (click)="triggerHandlingLifeMinIncDec()" [checked]="decreaseRemHandlingLifeMins"/>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div> 
+                            </fieldset>    
+                        </div>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
