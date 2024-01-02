@@ -2298,6 +2298,7 @@ public class TCMInventoryMasterService {
         respObj.setStorageLifeExpirationDate(inventory.getStorageLifeExpirationDate());
         respObj.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
         respObj.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+        respObj.setRemainingHandlingLifeMinutes(inventory.getRemainingHandlingLifeMinutes());
         respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
         respObj.setPreReleaseNumber(inventory.getPreReleaseNumber());
     }
