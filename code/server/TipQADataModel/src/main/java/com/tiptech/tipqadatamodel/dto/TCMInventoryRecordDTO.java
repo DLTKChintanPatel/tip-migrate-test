@@ -109,9 +109,10 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private BigDecimal workOrderQty;
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
+    private BigDecimal remainingContainerQty;
     private Long storageLifeDays;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date storageLifeExpirationDate;
     private Long handlingLifeMinutes;
     private Long handlingLifeWarningMinutes;
@@ -724,6 +725,14 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
     }
 
     public Long getStorageLifeDays() {

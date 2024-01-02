@@ -67,6 +67,10 @@ public class ViewAllocationDTO {
     private String parentInventoryItemNumber;
     private Long commentMtsn;
     private Long attachmentGrp;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date handlingLifeExpirationDate;
+    private Long remainingHandlingLifeMinutes;
 
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -105,6 +109,11 @@ public class ViewAllocationDTO {
     private BigDecimal issuedQuantity;
     private String location;
     private Long initialContainerQty;
+    private String invAbbrev;
+    private String customerCode;
+    private String transactionType;
+    private String warehouse;
+    private String reasonCode;
 
     public ViewAllocationDTO() {
 
@@ -191,5 +200,13 @@ public class ViewAllocationDTO {
         this.location = (String)element[i++];
         this.initialContainerQty =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
+        this.invAbbrev = (String)element[i++];
+        this.warehouse = (String)element[i++];
+        this.customerCode = (String)element[i++];
+        this.transactionType = (String)element[i++];
+        this.reasonCode = (String)element[i++];
+        this.remainingHandlingLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.handlingLifeExpirationDate = (Date)element[i];
     }
 }

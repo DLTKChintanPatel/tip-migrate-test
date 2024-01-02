@@ -97,10 +97,15 @@ public class TcmInventory extends DomainBase {
     private BigDecimal initialContainerQty;
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private BigDecimal remainingContainerQty;
+    private String reasonForAdjustment;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date storageLifeExpirationDate;
     private Long remainingHandlingLifeMinutes;
+    private Long storageLifeDays;
+    private Long handlingLifeMinutes;
+    private Long handlingLifeWarningMinutes;
 
     //    non db fields
     private String partDesc;
@@ -648,6 +653,21 @@ public class TcmInventory extends DomainBase {
     public void setInventoryStatusInactive(String inventoryStatusInactive) {
         this.inventoryStatusInactive = inventoryStatusInactive;
     }
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getReasonForAdjustment() {
+        return reasonForAdjustment;
+    }
+
+    public void setReasonForAdjustment(String reasonForAdjustment) {
+        this.reasonForAdjustment = reasonForAdjustment;
+    }
 
     public Date getStorageLifeExpirationDate() {
         return storageLifeExpirationDate;
@@ -663,5 +683,29 @@ public class TcmInventory extends DomainBase {
 
     public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
         this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public Long getStorageLifeDays() {
+        return storageLifeDays;
+    }
+
+    public void setStorageLifeDays(Long storageLifeDays) {
+        this.storageLifeDays = storageLifeDays;
+    }
+
+    public Long getHandlingLifeMinutes() {
+        return handlingLifeMinutes;
+    }
+
+    public void setHandlingLifeMinutes(Long handlingLifeMinutes) {
+        this.handlingLifeMinutes = handlingLifeMinutes;
+    }
+
+    public Long getHandlingLifeWarningMinutes() {
+        return handlingLifeWarningMinutes;
+    }
+
+    public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
+        this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
     }
 }
