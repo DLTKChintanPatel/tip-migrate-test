@@ -140,6 +140,11 @@
         <property name="handlingLifeExpirationDate" type="timestamp">
             <column name="HANDLING_LIFE_EXPIRATION_DATE" length="8"/>
         </property>
+        <property name="remStagingLifeMinCure" type="java.lang.Long">
+            <column name="REM_STAGING_LIFE_MIN_CURE" precision="10" scale="0">
+                <comment>Remaining Staging Life Minutes at Cure</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
