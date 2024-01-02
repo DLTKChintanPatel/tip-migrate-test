@@ -328,6 +328,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
                             "Work Order Picklist record: " + stgWoPickList.getWorkOrder(), logs);
                     hostRecordDate = stgWoPickList.getHostLastModifiedDate();
                     stgWoPickList.setHostOrganization(agentOptions.companyID);
+                    stgWoPickList.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
 
                 }
