@@ -341,6 +341,31 @@ export class ViewAllocationsListService {
           },
           {
             "alignment": 'center',
+            "dataField": 'invAbbr',
+            "caption":   lang["INV_ABBREV"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'warehouse',
+            "caption":   lang["WAREHOUSE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'customerCode',
+            "caption":   lang["CUSTOMER_CODE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'transactionType',
+            "caption":   lang["TRANSACTION_TYPE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'reasonCode',
+            "caption":   lang["REASON_CODE"]
+          },
+  {
+            "alignment": 'center',
             "dataField": 'remainingHandlingLifeMinutes', 
             "dataType":  'number',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
@@ -364,7 +389,6 @@ export class ViewAllocationsListService {
             "dataType":  'number',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
           },
-
 
       ];
       return columns;

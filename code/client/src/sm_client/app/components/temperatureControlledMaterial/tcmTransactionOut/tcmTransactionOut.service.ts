@@ -313,6 +313,20 @@ export class TcmTransactionOutService {
                 "caption":      lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
             },
             {
+				"id":	        'tcmTransactionOutGrid31',
+                "alignment":    'center',
+                "dataField":    'initialContainerQty',
+                "allowEditing": false,
+                "caption":      lang["INITIAL_CONTAINER_QTY"]
+            },
+            {
+				"id":	        'tcmTransactionOutGrid32',
+                "alignment":    'center',
+                "dataField":    'remainingContainerQty',
+                "allowEditing": false,
+                "caption":      lang["REMAINING_CONTAINER_QTY"]
+            },
+            {
 				"id":	'tcmTransactionOutGrid31',
                 "alignment": 'center',
                 "dataField": 'remainingHandlingLifeMinutes',

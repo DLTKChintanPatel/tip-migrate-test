@@ -172,6 +172,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     gridSettings: any;
     parentStateToReturn: string;
     modLinkNc: string;
+    isHistoryModalOpen: boolean;
 
 
     constructor () {
@@ -241,6 +242,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.allSelectedListRows = [];
         this.dispositionNeedsToBeSaved = false;
         this.ncDispositionHidden = false;
+        this.isHistoryModalOpen = false;
         this.clearMemoText();
     }
 
