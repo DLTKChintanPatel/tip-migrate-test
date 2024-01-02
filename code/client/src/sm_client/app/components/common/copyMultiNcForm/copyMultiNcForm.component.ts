@@ -1579,6 +1579,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         if (this.newNc.ncSupplier != row.supplierNumber) {
             this.newNc.ncSupplier = row.supplierNumber;
             this.newNc.siteCode = row.siteCode;
+            this.updateSiteCode();
             this.setChanged();
         }
         this.copyEntry.nativeElement.click();
