@@ -297,7 +297,7 @@ export class ViewAllocationsListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'remHandlingLifeMinCure',
+              "dataField": 'remStagingLifeMinCure',
               "caption":   lang["REMAINING_STAGING_LIFE_MINUTES_AT_CURE"]
           },
           {
@@ -385,7 +385,7 @@ export class ViewAllocationsListService {
           },
           {
             "alignment": 'center',
-            "dataField": 'handlingLifeMinutes', // to do
+            "dataField": 'remHandlingLifeMinCure', 
             "dataType":  'number',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
           },

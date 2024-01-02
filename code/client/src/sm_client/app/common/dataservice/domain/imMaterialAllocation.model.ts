@@ -32,4 +32,5 @@ export interface ImMaterialAllocation {
     warehouse?: string;
     customerCode?: string;
     transactionType?: string;
+    remStagingLifeMinCure?: number;
 }
