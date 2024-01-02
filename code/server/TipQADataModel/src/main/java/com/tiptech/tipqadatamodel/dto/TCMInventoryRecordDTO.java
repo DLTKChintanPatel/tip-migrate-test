@@ -109,6 +109,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private BigDecimal workOrderQty;
     private String parentInventoryItemNumber;
     private String shelfLifeCalcDateType;
+    private BigDecimal remainingContainerQty;
 
     public TCMInventoryRecordDTO() {
     }
@@ -717,5 +718,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
         this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+    
+    public BigDecimal getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+    
+    public void setRemainingContainerQty(BigDecimal remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
     }
 }
