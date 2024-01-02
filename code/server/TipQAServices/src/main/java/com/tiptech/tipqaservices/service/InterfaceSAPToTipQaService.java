@@ -1031,7 +1031,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
         stgPoLineItem.setInspRequired("X".equalsIgnoreCase(poLineObject.get("Insmk").asText()) ? "T" : "F");
         stgPoLineItem.setHostOrganization(poLineObject.get("Werks").asText());
-        stgPoLineItem.setShipmentQty(poLineObject.get("Menge").asLong());
+        stgPoLineItem.setShipmentQty(getJsonNodeAsBigDecimal(poLineObject.get("Menge")));
         stgPoLineItem.setDateMrpNeeded(parseDateFromJSON(poLineObject.get("Slfdt").asText()));
         stgPoLineItem.setDateOrgPromised(parseDateFromJSON(poLineObject.get("Eindt").asText()));
         stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText()));

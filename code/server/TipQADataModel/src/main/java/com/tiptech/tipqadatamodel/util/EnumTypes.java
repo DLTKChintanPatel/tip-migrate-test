@@ -600,7 +600,8 @@ public final class EnumTypes {
         PURCHASE_ORDER_LINE_V2("PurchaseOrderLineV2"),
         TT_QUALITY_ASSOCIATION_ENTITY("TTQualityAssociationEntity"),
         TT_PURCHASE_RETURN_ORDER_HEADERS("TTPurchaseReturnOrderHeaders"),
-        TT_PURCHASE_RETURN_ORDER_LINES("TTPurchaseReturnOrderLines");
+        TT_PURCHASE_RETURN_ORDER_LINES("TTPurchaseReturnOrderLines"),
+        TT_PURCHASE_ORDER_LINE_NOTES("TT_Lines_Notes");
         
         private final String value;
         

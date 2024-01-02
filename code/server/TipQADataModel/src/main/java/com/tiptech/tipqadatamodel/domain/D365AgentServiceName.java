@@ -183,5 +183,8 @@ public class D365AgentServiceName {
     public String tTVendPackingSlipJours  = "TTVendPackingSlipJours";
 
     @JsonProperty("tTQualityAssociationEntity")
-    public String tTQualityAssociationEntity = "TTQualityAssociationEntity";
+    public String tTQualityAssociationEntity = "QualityAssociations";
+    
+    @JsonProperty("tTPurchaseOrderLineNotes")
+    public String tTPurchaseOrderLineNotes = "TT_Lines_Notes";
 }
