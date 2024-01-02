@@ -938,7 +938,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, latestHostLastModifiedDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceSAPToTipQaService.processAgentRouting", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentRouting", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Routing", interfaceAgentLogDTO);
         }
