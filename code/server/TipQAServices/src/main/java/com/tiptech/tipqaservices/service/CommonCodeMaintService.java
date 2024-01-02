@@ -555,6 +555,7 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -9495,4 +9496,43 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public BaseDTO delete5WhyPopupData(Get5WhyPopupRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        String snFieldName = "";
+        String letterFieldName = "";
+        Class className = Correct.class;
+        if ("CH".equals(request.getModuleName())) {
+            className = CH5WhyPopup.class;
+            snFieldName = "chsn";
+            letterFieldName = "chLetter";
+
+        } else if ("CA".equals(request.getModuleName())) {
+            className = CA5WhyPopup.class;
+            snFieldName = "casn";
+            letterFieldName = "caLetter";
+        } else if ("NC".equals(request.getModuleName())) {
+            className = NC5WhyPopup.class;
+            snFieldName = "ncsn";
+            letterFieldName = "ncLetter";
+        }
+        request.setrStatus("A");
+        List<Object> popupDataList = codeMaintenanceUtilDAO.get5WhyPopupDataForAuditTrail(request, className, snFieldName, letterFieldName);
+        if (!ListUtils.isListNullOrEmpty(popupDataList)) {
+            Object popupData = popupDataList.get(0);
+            if ("CH".equals(request.getModuleName())) {
+                CH5WhyPopup ch5WhyPopup = (CH5WhyPopup) popupData;
+                ch5WhyPopup.setRStatus("I");
+                codeMaintenanceUtilDAO.saveOrUpdate(ch5WhyPopup);
+            } else if ("CA".equals(request.getModuleName())) {
+                CA5WhyPopup ca5WhyPopup = (CA5WhyPopup) popupData;
+                ca5WhyPopup.setRStatus("I");
+                codeMaintenanceUtilDAO.saveOrUpdate(ca5WhyPopup);
+            } else if ("NC".equals(request.getModuleName())) {
+                NC5WhyPopup nc5WhyPopup = (NC5WhyPopup) popupData;
+                nc5WhyPopup.setRStatus("I");
+                codeMaintenanceUtilDAO.saveOrUpdate(nc5WhyPopup);
+            }
+        }
+        return response;
+    }
 }
