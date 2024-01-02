@@ -282,8 +282,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     public StgPoLineItemClause populatePoLineItemClauseFromJSON(JsonNode poLineItemObject, StgPoLineItemClause stgPoLineItemClause,
                                                                 EnumTypes.D365_AGENT_TABLE agentName) throws ParseException {
         if (EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_ORDER_LINE_NOTES.equals(agentName)) {
-            stgPoLineItemClause.setClauseCode(concatenateTwoStringsFromJson(poLineItemObject, "Name", "TypeId"));
-            stgPoLineItemClause.setClauseDesc(concatenateTwoStringsFromJson(poLineItemObject, "Notes", "TypeId"));
+            stgPoLineItemClause.setClauseCode(poLineItemObject.get("TypeId").asText());
+            stgPoLineItemClause.setClauseDesc(poLineItemObject.get("Name").asText());
             stgPoLineItemClause.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
             stgPoLineItemClause.setHostLastImportDate(new Date(poLineItemObject.get("CreatDateTime").asLong()));
             stgPoLineItemClause.setHostLastModifiedDate(new Date(poLineItemObject.get("ModifiDateTime").asLong()));
@@ -293,19 +293,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         
         return stgPoLineItemClause;
-    }
-    
-    private String concatenateTwoStringsFromJson(JsonNode jsonNodeObject, String field1, String field2) {
-        String result = "";
-        String field1Value = jsonNodeObject.get(field1).asText();
-        String field2Value = jsonNodeObject.get(field2).asText();
-        if (!isNullorEmpty(field1Value)) {
-            result = result.concat(field1Value);
-        }
-        if (!isNullorEmpty(field2Value)) {
-            result = result.concat(field2Value);
-        }
-        return result;
     }
 
     public StgVendor populateVendorFromJSON(JsonNode vendorObject, AgentInfoDTO agentInfo) {
