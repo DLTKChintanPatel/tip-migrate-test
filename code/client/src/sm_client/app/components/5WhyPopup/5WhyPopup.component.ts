@@ -105,7 +105,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             letter: this.letter,
             modulesn: this.moduleSn,
             letterOrd: this.letterOrd,
-            rstatus: 'A',
+            rstatus: "A",
             rootCauseMtsn: this.popup5WhyData.rootCauseMtsn ? this.popup5WhyData.rootCauseMtsn : 0,
             why1Mtsn: this.popup5WhyData.why1Mtsn ? this.popup5WhyData.why1Mtsn : 0,
             why2Mtsn: this.popup5WhyData.why2Mtsn ? this.popup5WhyData.why2Mtsn : 0,
@@ -138,7 +138,8 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             "businessUnit": this.record.businessUnit, 
             "letter": this.letter,
             "moduleName": this.moduleType,
-            "fromAuditTrail": false
+            "fromAuditTrail": false, 
+            "rStatus": "A"
         };
 
         this.popup5WhyService.get5WhyPopupData(params).subscribe(data => {
@@ -284,6 +285,21 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
         };
         this.auditTrailModal.loadComponent().then((element) => {
             element.showAuditTrail(params);
+        });
+    }
+
+    deletePopupData(moduleSn: number, businessUnit: string, letter: string, moduleName: string) {
+        let params: Get5WhyPopupRequestDTO = {
+            "modulesn":         moduleSn,
+            "businessUnit": businessUnit, 
+            "letter": letter,
+            "moduleName": moduleName,
+            "fromAuditTrail": false
+        };
+        this.popup5WhyService.delete5WhyPopupData(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            }
         });
     }
 }

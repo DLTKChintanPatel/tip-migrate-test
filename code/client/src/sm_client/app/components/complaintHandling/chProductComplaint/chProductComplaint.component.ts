@@ -2786,6 +2786,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             }
         }
         if ( this.currentNumber > -1 ) {
+            let deletedLetter = this.chProductComplaint.product.chLetter;
             this.chData.chProductComplaint.splice( this.currentNumber, 1 );
             if ( this.currentNumber > 0 ) {
                 this.currentNumber--;
@@ -2795,7 +2796,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.letterHighest = (this.getHighestChProductComplaint().product && this.getHighestChProductComplaint().product.chLetter) ? this.getHighestChProductComplaint().product.chLetter : '';
             // this.checkModifyChProductComplaint();    //TODO - Need to implement
             this.updateViews();
-            this.saveData();
+            this.saveData().then(() => {
+                this.delete5WhyPopUpData(this.chRecord.chsn, this.chRecord.businessUnit,
+                    deletedLetter, "CH");
+            });
             this.getAllocatedBasedOnLetterForProduct();
             this.enableDisableFields();
         }
