@@ -140,7 +140,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-md-offset-6">
                                 <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
-                                <input id="newShelfLife" type="date" max="9999-12-31" class="form-control" [disabled]="!allowShelfLifeExpEdit || statusUpdateOnly"
+                                <input id="newStorageLife" type="date" max="9999-12-31" class="form-control" [disabled]="!allowShelfLifeExpEdit || statusUpdateOnly"
                                             [(ngModel)]="newStorageLifeExpirationDate"
                                         style="width:80%">
                             </div>
@@ -150,28 +150,28 @@
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows" style="padding-left:1.2em">
                                 <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
-                                <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
-                                        [(ngModel)]="newRemainingRoomMinutes" (keypress)="onKeyPress($event)" style="width:80%">
+                                <input id="newHandlingLifeMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingHandlingLifeMinutesUpdate || statusUpdateOnly" 
+                                        [(ngModel)]="newRemainingHandlingLifeMinutes" (keypress)="onKeyPress($event)" style="width:80%">
                             </div>
                             <div class="row margin-btn-rows">
                                 <fieldset class="scheduler-border" style="width:80%">
                                     <div class ="row margin-btn-rows">
                                         <div class="col-md-6">
                                             <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
-                                            <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
-                                                    [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
+                                            <input id='inventoryMasterList11' type="text" validate-number [(ngModel)]="remainingHandlingLifeMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                    [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly" class="form-control" style="width:80%">
                                         </div>
                                         <div class ="col-md-6">
                                             <label>{{vari[0].INCREASE}}</label>
                                             <label class="switch">
-                                                <input id="increaseRemRoomMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly"
-                                                    (click)="triggerRoomMinIncDec()" [checked]="increaseRemRoomMins" />
+                                                <input id="increaseRemHandlingLifeMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly"
+                                                    (click)="triggerHandlingLifeMinIncDec()" [checked]="increaseRemHandlingLifeMins" />
                                                 <span class="slider round"></span>
                                             </label> <br>
                                             <label>{{vari[0].DECREASE}}</label>
                                             <label class="switch">
-                                                <input id="decreaseRemRoomMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" 
-                                                    (click)="triggerRoomMinIncDec()" [checked]="decreaseRemRoomMins"/>
+                                                <input id="decreaseRemHandlingLifeMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly" 
+                                                    (click)="triggerHandlingLifeMinIncDec()" [checked]="decreaseRemHandlingLifeMins"/>
                                                 <span class="slider round"></span>
                                             </label>
                                         </div>
