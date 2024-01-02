@@ -1116,7 +1116,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         } else if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
         } else if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T' && this.ncRecord.ncStatus == 'CLS' && this.ncType.typeClsPopup == 84) : false;
+            let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T'  && this.ncType.typeClsPopup == 84) : false;
             super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
     }

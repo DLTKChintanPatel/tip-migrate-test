@@ -53,6 +53,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     allSelected: boolean;
     gridHelperList: GridHelper[];
     editedNow: boolean;
+    isExporting: boolean = false;
 
     @ViewChildren(GridComponent) gridComponents: QueryList<GridComponent>;
 
@@ -233,7 +234,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 e.component.selectRows([e.data], false);
             }
         };
-
+        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -541,7 +542,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                         params.filterOptions = filterOptions;
                     }
                     params.parentTable = this.agentParentGrids[i].grid;
-                    if (loadOptions.requireTotalCount) {  // force load
+                    if (loadOptions.requireTotalCount || this.isExporting) {  // force load
                         params.requireTotalCount = true;
                         return this.getPaginatedAgentMaintenanceGridData(params);
                     } else {

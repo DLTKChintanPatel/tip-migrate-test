@@ -61,6 +61,11 @@ export interface TcmInventory extends DomainBase {
     itemMasterUom?: string;
     purchasingUom?: string;
     risn?: number;
+    remainingContainerQty?: number;
+    reasonForAdjustment?: string;
     storageLifeExpirationDate?: string;
     remainingHandlingLifeMinutes?: number;
+    storageLifeDays?: number;
+    handlingLifeMinutes?: number;
+    handlingLifeWarningMinutes?: number;
 }

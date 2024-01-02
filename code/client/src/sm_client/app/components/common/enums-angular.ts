@@ -2796,6 +2796,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // DM Where USed
   DM_WHERE_USED_GRID_CONTAINER = "dmWhereUsedGridContainer",
   DM_WHERE_USED_GRID_GENERIC_NAME = "dmWhereUsedGridGenericName",
+
+  //TCM -> Transaction IN -> Split Record
+  TCM_SPLIT_RECORD_LIST_GRID_CONTAINER = 'tcmSplitRecordListGridContainer',
     
   //Supplier Find Form
   SUPPLIER_FIND_FORM_GRID_CONTAINER = "supplierFindFormGridContainer",
