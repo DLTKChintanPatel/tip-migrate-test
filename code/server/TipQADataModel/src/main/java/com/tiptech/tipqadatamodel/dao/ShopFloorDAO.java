@@ -1736,7 +1736,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION, \n");
         sb.append( " G_WORK_ORDERS.PLAN_NUMBER, \n");
         sb.append( " G_WORK_ORDERS.PLAN_REVISION, \n");
-        sb.append( " G_WORK_ORDERS.ROUTE_NUMBER \n");
+        sb.append( " G_WORK_ORDERS.ROUTE_NUMBER, \n");
+        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
+        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
+        sb.append( ") WO_SERIAL_COUNT  \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1847,6 +1852,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanNumber(item[44] == null ? 0L : ((BigDecimal) item[44]).longValue());
             dto.setPlanRevision(item[45] == null ? 0L : ((BigDecimal) item[45]).longValue());
             dto.setRouteNumber(item[46] == null ? 0L : ((BigDecimal) item[46]).longValue());
+            dto.setWoSerialCount(item[47] == null ? 0L : ((Integer) item[47]).longValue());
             response.add( dto );
         }
 

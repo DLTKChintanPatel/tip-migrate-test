@@ -21,6 +21,7 @@ import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 import static java.util.Objects.isNull;
 
@@ -151,6 +152,9 @@ public class InterfacePurgeRecordService {
                 break;
             case SN_ASSIGN:
                 tableList.add("STG_SERIAL_ASSIGN");
+                break;
+            case PO_CLAUSE:
+                tableList.add("STG_CLAUSE_CODE");
                 break;
             default:
                 break;
@@ -334,7 +338,11 @@ public class InterfacePurgeRecordService {
         Date purgeRecordDate = getPurgeRecordDate(agentInfo, true);
         StringBuilder sql = new StringBuilder(1024);
         sql.append("DELETE FROM ").append(tableName).append(" WHERE ");
-        sql.append(" R_STATUS = 'D' OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate) ");
+        if(!Objects.isNull(purgeRecordDate)) {
+            sql.append(" R_STATUS = 'D' OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate) ");
+        } else {
+            sql.append(" R_STATUS = 'D' ");
+        }
         //TWJ-6158 - Temporary solution until dates are added to child tables.
 //        sql.append(joinColumnsOn).append(" NOT IN ( ");
 //        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
@@ -345,7 +353,8 @@ public class InterfacePurgeRecordService {
                  !relatedTables.isEmpty(), purgeRecordDate);
          if(recordsPurged > 0) {
              agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                     "Purging Records From " + tableName , logs);
+                     "Purging Successfully Processed Records From " + tableName
+                             +(!isNull(purgeRecordDate)  ? " which are older than "+ purgeRecordDate : " ") , logs);
          }
         for(String table : relatedTables) {
             purgeChildRecords(session ,table, agentInfo, logId, logs);

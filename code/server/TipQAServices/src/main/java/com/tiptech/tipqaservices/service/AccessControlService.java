@@ -130,6 +130,7 @@ import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdProjectAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessResponseDTO;
@@ -311,6 +312,9 @@ public class AccessControlService {
 
     @Autowired
     private RiskManagementService riskManagementService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
 
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
@@ -887,6 +891,9 @@ public class AccessControlService {
             acIdsToDelete.setWhoModified(userInfo.getLoginId());
             acIdsToDelete.setDateModified(dateUtils.getCurrentUTCDate());
             accessControlDAO.saveOrUpdateLoginId(acIdsToDelete, false);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(acIdsToDelete.getAttachmentGrpSignature(), "AC",
+                    userInfo.getBusinessUnit(), acIdsToDelete.getRStatus(), false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             AcIdsDTO acIdsDTO = new AcIdsDTO();
             PropertyHelper.copyProperties(acIdsToDelete, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToDelete));
             response.setAcIds(acIdsDTO);
@@ -1539,6 +1546,11 @@ public class AccessControlService {
                 motd.setMotdMtsn(memoService.saveMemo("G", userInfo.getBusinessUnit(), motd.getMotdCommentText(), motd.getMotdMtsn()));
             }
             motd = accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete);
+            if (isDelete) {
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(motd.getAttachmentGrp(), "G",
+                        motd.getBusinessUnit(), null, true);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
+            }
             motd = accessControlDAO.getMotd(motd.getMotdSn(), motd.getBusinessUnit());
             //response.setSuccess(accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete));
             response.setMotd(motd);

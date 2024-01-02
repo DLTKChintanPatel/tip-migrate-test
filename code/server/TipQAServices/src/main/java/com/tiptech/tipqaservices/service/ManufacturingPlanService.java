@@ -99,6 +99,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanApprListRequestDTO;
 import com.tiptech.tipqaservices.dto.GPlanApprListResponseDTO;
@@ -311,6 +312,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -1778,6 +1782,12 @@ public class ManufacturingPlanService {
                 manufacturinPlan.setDateModified(dateUtils.getCurrentUTCDate());
 
                 manufacturingPlanDAO.saveOrUpdateManufacturingPlan(manufacturinPlan, additionalObjectsToSave);
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(manufacturinPlan.getChangeCommentsAttachmentGrp(), "G",
+                        manufacturinPlan.getBusinessUnit(), manufacturinPlan.getrStatus(), false));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(manufacturinPlan.getPlanCommentsAttachmentGrp(), "G",
+                        manufacturinPlan.getBusinessUnit(), manufacturinPlan.getrStatus(), false));
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
                 response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturinPlan.getPlanNumber(), manufacturinPlan.getBusinessUnit(), businessUnitList));
             } else {
                 response.setMessage(errorMessage);

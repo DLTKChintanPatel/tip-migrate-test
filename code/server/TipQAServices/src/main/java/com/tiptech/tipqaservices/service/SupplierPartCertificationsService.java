@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertParamsResponseDTO;
@@ -82,6 +83,9 @@ public class SupplierPartCertificationsService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
     
     public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aRequest) {
         List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest.getSupplier(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), aRequest.getActivateSupplierBySiteCode());       
@@ -151,6 +155,9 @@ public class SupplierPartCertificationsService {
                 SrPnCert srPnCerts = new SrPnCert();
                 BeanUtils.copyProperties(pnCertificationFromDb.get(j), srPnCerts);
                 partCertificationsDAO.deletePnCert(srPnCerts, latestSupplierRevision, currentUser, currentDate);
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(srPnCerts.getPnCertAttachmentGrp(), "SR",
+                        srPnCerts.getBusinessUnit(), null, true);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
             }
         }
         

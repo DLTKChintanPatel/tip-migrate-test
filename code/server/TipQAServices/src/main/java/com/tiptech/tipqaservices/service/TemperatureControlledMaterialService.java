@@ -849,6 +849,8 @@ public class TemperatureControlledMaterialService {
                     if(inventoryRecord == null) {
                         inventoryRecord = new TcmInventory();
                         BeanUtils.copyProperties(record, inventoryRecord);;
+                    } else if (!isNull(record.getRemainingContainerQty())) {
+                        inventoryRecord.setRemainingContainerQty(record.getRemainingContainerQty());
                     }
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
@@ -1108,7 +1110,7 @@ public class TemperatureControlledMaterialService {
             for (long i = 1; i <= req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
-                BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);
+                BeanUtils.copyProperties(inventoryRecord, newInventoryRecord, "initialContainerQty");
                 newInventoryRecord.setTcmInventoryPk(0L);
                 newInventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());

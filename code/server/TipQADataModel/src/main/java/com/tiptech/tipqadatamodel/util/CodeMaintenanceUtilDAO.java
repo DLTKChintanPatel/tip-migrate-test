@@ -2,6 +2,10 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
+import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.dto.Common5WhyPopupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -67,5 +71,69 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         
         List<T> result = queryList(domain, conditions);
         return result;
+    }
+
+    public <T> T get5WhyPopupData(Get5WhyPopupRequestDTO request, Class<T> domain, String snFieldName, String letterFieldName) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, request.getModulesn()));
+        if(request.getLetter() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, letterFieldName, request.getLetter()));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, letterFieldName, null));
+        }
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<T> popUpList = queryList(domain, conditions, orderConditions);
+        T response = null;
+        if(popUpList != null && !popUpList.isEmpty()) {
+            response = popUpList.get(0);
+        }
+        return response;
+    }
+
+    public <T> List<T> get5WhyPopupData(long moduleSn, Class<T> domain, String businessUnit, String snFieldName) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, moduleSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<T> popUpList = queryList(domain, conditions, orderConditions);
+        return popUpList;
+    }
+
+ public List<CH5WhyPopup> get5WhyPopupDataForAuditTrail(Get5WhyPopupRequestDTO request) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", request.getModulesn()));
+        if(request.getLetter() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "chLetter", request.getLetter()));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "chLetter", null));
+        }
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<CH5WhyPopup> popUpList = queryList(CH5WhyPopup.class, conditions, orderConditions);
+        List<CH5WhyPopup> response = popUpList;
+        return response;
+    }
+
+
+ public <T> List<T> get5WhyPopupDataForAuditTrail(Get5WhyPopupRequestDTO request, Class<T> domain, String snFieldName, String letterFieldName) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, snFieldName, request.getModulesn()));
+        if(request.getLetter() != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, letterFieldName, request.getLetter()));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, letterFieldName, null));
+        }
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+        List<T> popUpList = queryList(domain, conditions, orderConditions);
+        List<T> response = popUpList;
+
+        return response;
     }
 }

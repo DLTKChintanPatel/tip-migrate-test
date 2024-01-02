@@ -213,6 +213,7 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
@@ -343,6 +344,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -601,6 +603,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ToolUsageService toolUsageService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -2803,7 +2808,11 @@ public class ReceivingInspectionService {
                     riRecord.setReinspect(req.getReinspect());
                 }
             }
-            riRecord.setInspStatus("S"); //Started
+
+            if(req.isInitialize() && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) != 0) {
+                riRecord.setInspStatus("S");
+            }
+
             riRecord.setDateInsp(now);
             riRecord.setStartedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             riRecord.setInspBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
@@ -5443,6 +5452,20 @@ public class ReceivingInspectionService {
             } else if (req.isSerialOnly()) {
                 createOrUpdateRiSerialFromRiTransact(session, rt);
             }
+            
+            if (!isNull(rt.getInventoryItemNumber())) {
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventory(Arrays.asList(rt.getBusinessUnit()), rt.getInventoryItemNumber());
+                if (!inventory.getInitialContainerQty().equals(rt.getQtySn())) {
+                    inventory.setInitialContainerQty(rt.getQtySn());
+                    inventory.setRemainingContainerQty(rt.getQtySn());
+                    inventory.setReasonForAdjustment("Receiving Inspection Traceability update");
+                    String currentLoggedInUser = utilService.getCurrentLoginId();
+                    inventory.setRevisedBy(currentLoggedInUser);
+                    inventory.setRevision(inventory.getRevision() + 1);
+                    inventory.setDateRevised(utilDAO.getCurrentUTCDate());
+                    tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+                }
+            }
         }
 
         session.flush();
@@ -5924,6 +5947,12 @@ public class ReceivingInspectionService {
                     }
                 }
                 riResultDAO.deleteRiResult(session, receiverResult, userInfo.getLoginId(), req.getInspOrigin());
+                List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(receiverResult.getInstAttachmentGrp(), "RI",
+                        receiverResult.getBusinessUnit(), null, true));
+                dmWhereUsedDTOList.add(new DmWhereUsedDTO(receiverResult.getResultAttachmentGrp(), "RI",
+                        receiverResult.getBusinessUnit(), null, true));
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList, session);
                 tx.commit();
                 response.setSuccess(true);
             } catch (Throwable e) {
