@@ -374,7 +374,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
-                logger.log(Level.DEBUG, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.");
+                logger.log(Level.DEBUG, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg());
                 return false;
             }
 

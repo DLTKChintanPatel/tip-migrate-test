@@ -458,9 +458,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         } catch (Exception e) {
                             e.printStackTrace();
                             logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[307] ", e);
-                            if (e instanceof JDBCConnectionException || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
-                                    || e.getMessage().equals("Session/EntityManager is closed")) {
-                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                            if (isHostConnectionFailed(e)) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                                 return false;
                             }
                             if(tx != null) {
@@ -886,9 +885,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             status.setTranstat("C");
                             tx.commit();
                         } catch (Exception e) {
-                            if (e instanceof JDBCConnectionException || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
-                                    || e.getMessage().equals("Session/EntityManager is closed")) {
-                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                            if (isHostConnectionFailed(e)) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                                 return false;
                             }
                             if(tx != null) {
@@ -1178,9 +1176,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             tx.commit();
 
                         } catch (Exception e) {
-                            if (e instanceof JDBCConnectionException || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
-                                    || e.getMessage().equals("Session/EntityManager is closed")) {
-                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                            if (isHostConnectionFailed(e)) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                                 return false;
                             }
                             if(tx != null) {
@@ -1900,9 +1897,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterfaceForDeliveryEnable Exception[1543] ", e);
-            if (e instanceof JDBCConnectionException || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
-                    || e.getMessage().equals("Session/EntityManager is closed")) {
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+            if (isHostConnectionFailed(e)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                 return 0L;
             }
             record.setTranstat("E");
@@ -2924,9 +2920,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoRcvTransInterface Exception[1682] ", e);
-            if (e instanceof JDBCConnectionException || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
-                    || e.getMessage().equals("Session/EntityManager is closed")) {
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+            if (isHostConnectionFailed(e)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                 return false;
             }
             record.setTranstat("E");
@@ -3376,9 +3371,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 } catch (Exception e) {
                     logger.error("InterfaceTipQaToOracleDAO.processLotSnTraceableDeliveryEnabled Exception[2019] ", e);
-                    if (e instanceof JDBCConnectionException || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
-                            || e.getMessage().equals("Session/EntityManager is closed")) {
-                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "No Host System connectivity detected, skipping record processing. Please have your admin check connectivity before the next run.", logs);
+                    if (isHostConnectionFailed(e)) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, EnumTypes.ERROR_CODE.HOST_CONNECTION_FAILED.getErrorMsg(), logs);
                         return new ArrayList<>();
                     }
                     gHostTransDisp.setTranstat("E");
@@ -4470,5 +4464,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentNotificationDTO.setRecordIdentifier(identifier);
             agentNotifications.add(agentNotificationDTO);
         }
+    }
+
+    private boolean isHostConnectionFailed(Exception e) {
+        return ( (e instanceof JDBCConnectionException) || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
+                 || e.getMessage().equals("Session/EntityManager is closed") );
     }
 }
