@@ -407,8 +407,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgReceiverStock.setHostOrganization(receiverStockObject.get("dataAreaId").asText());
         return stgReceiverStock;
     }
-    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter, AgentInfoDTO agentInfo) throws Exception {
-        stgWorkCenter.generateDefaultValues(agentInfo);
+    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, StgWorkCenter stgWorkCenter) throws Exception {
         stgWorkCenter.setWorkCenter(workCenterObject.get("WrkCtrId").asText());
         stgWorkCenter.setWcDesc(workCenterObject.get("Name").asText());
         stgWorkCenter.setHostOrganization(workCenterObject.get("LegalEntity").asText());
@@ -416,7 +415,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         return stgWorkCenter;
     }
 
-    public StgOperation populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgOperation stgOperation, JsonNode operationObject) throws Exception {
+    public void populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE tableName, StgOperation stgOperation, JsonNode operationObject) throws Exception {
         if(tableName.equals(EnumTypes.D365_AGENT_TABLE.OPERATION)){
             stgOperation.setHostOrganization(extractText(operationObject, "dataAreaId", ""));
             stgOperation.setOperationCode(extractText(operationObject, "OperationId", ""));
@@ -425,7 +424,6 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         } else{
             stgOperation.setOpControlInspection(findInspectionRequired(operationObject));
         }
-        return stgOperation;
     }
 
     private String findInspectionRequired(JsonNode jsonNode) {
