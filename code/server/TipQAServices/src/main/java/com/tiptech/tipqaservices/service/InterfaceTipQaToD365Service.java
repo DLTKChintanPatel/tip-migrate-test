@@ -365,7 +365,12 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
                 }
             }
         } catch (HttpStatusCodeException ex) {
-            errorMessage = objectMapper.readTree(ex.getResponseBodyAsString()).get("error").get("message").get("value").asText();
+            errorMessage = Optional.ofNullable(objectMapper.readTree(ex.getResponseBodyAsString()))
+                    .map(node -> node.get("error"))
+                    .map(errorNode -> errorNode.get("message"))
+                    .map(messageNode -> messageNode.get("value"))
+                    .map(JsonNode::asText)
+                    .orElse(null);
             responseStatus = "E";
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : "
                     + errorMessage, logDTO);
@@ -378,7 +383,7 @@ public class InterfaceTipQaToD365Service extends InterfaceD365Service {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : ", logDTO);
         }
         if(!isNullorEmpty(errorMessage)) {
-            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error :" + errorMessage);
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error : " + errorMessage);
         }
         response.setResponseStatus(responseStatus);
         response.setErrorMessage(errorMessage);
