@@ -972,9 +972,9 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             Date currentDate = null;
             D365RestService restService = getD365RestService(agentInfo);
-            String purchaseOrderHeaderV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2, "", lastRan, agentInfo);
-            String purchaseOrderlineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, "", lastRan, agentInfo);
-            String qualityAssociationEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_QUALITY_ASSOCIATION_ENTITY, "", lastRan, agentInfo);
+            String purchaseOrderHeaderV2Url = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2, d365ToQAOptions.companyID, lastRan, agentInfo);
+            String purchaseOrderlineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, d365ToQAOptions.companyID, lastRan, agentInfo);
+            String qualityAssociationEntityUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_QUALITY_ASSOCIATION_ENTITY, d365ToQAOptions.companyID, lastRan, agentInfo);
     
             purchaseOrderlineV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderlineV2Url, "ReceivingWarehouseId");
             try {
@@ -1083,8 +1083,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             D365RestService restService = getD365RestService(agentInfo);
-            String purchaseOrderLineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, "", lastRan, agentInfo);
-            String purchaseOrderLineNotesUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_ORDER_LINE_NOTES, "", lastRan, agentInfo);
+            String purchaseOrderLineV2Url  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2, d365ToQAOptions.companyID, lastRan, agentInfo);
+            String purchaseOrderLineNotesUrl  = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.TT_PURCHASE_ORDER_LINE_NOTES, d365ToQAOptions.companyID, lastRan, agentInfo);
     
             purchaseOrderLineV2Url = addWareHouseFilter(d365ToQAOptions, purchaseOrderLineV2Url, "ReceivingWarehouseId");
             try {
@@ -1454,8 +1454,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             D365RestService restService = getD365RestService(agentInfo);
-            String projectUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT, "", lastRan, agentInfo);
-            String projectManagementUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT_MANAGEMENT, "", lastRan, agentInfo);
+            String projectUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT, agentOptions.companyID, lastRan, agentInfo);
+            String projectManagementUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PROJECT_MANAGEMENT, agentOptions.companyID, lastRan, agentInfo);
 
             try {
                 ArrayNode hostProjects = getHostRecords(restService, projectUrl, logDTO);

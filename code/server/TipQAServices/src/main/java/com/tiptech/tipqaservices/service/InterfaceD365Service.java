@@ -104,7 +104,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = d365AgentServiceName.POLine + "?sap-client=%SAP_CLIENT_ID%&$filter= Werks eq '%plantCode%' %companyCode% %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
                 break;
             case PROJECT:
-                agentUrl = "data/" + d365AgentServiceName.project + "?cross-company=true&$filter=TT_ModifiedDateTime gt %lastRanDate%Z";
+                agentUrl = "data/" + d365AgentServiceName.project + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and TT_ModifiedDateTime gt %lastRanDate%Z";
                 break;
             case PROJECT_MANAGEMENT:
                 agentUrl = "data/" + d365AgentServiceName.projectManagement + "?cross-company=true&$filter=dataAreaId eq '%companyId%' and ModifiDateTime gt %lastRanDate%Z";
