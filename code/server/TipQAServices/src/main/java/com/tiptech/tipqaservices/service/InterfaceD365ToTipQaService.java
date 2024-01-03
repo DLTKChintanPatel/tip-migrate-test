@@ -604,7 +604,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                     agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Wo Pick List record Id: " + stgWoPickList.getWoPickListId());
-
+                    stgWoPickList.setHostLastImportDate(hostLastImportDate);
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
 
                     Date hostRecordDate = stgWoPickList.getHostLastModifiedDate();
@@ -736,7 +736,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentWorkOrderROuting", logDTO);
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processSubAgentWorkOrderROuting", logDTO);
         } finally {
             completeAgentLogForAgent("Work Order Routing", logDTO);
         }
@@ -2538,6 +2538,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
                     stgWorkOrder.generateDefaultValues(agentInfo);
                     stgWorkOrder.setWorkOrderType("P");
+                    stgWorkOrder.setHostLastImportDate(hostLastImportDate);
                     response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logDTO.getLogs());
 
                     agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2682,7 +2683,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     }
 
                     stgSerialAssign.generateDefaultValues(agentInfo);
-
+                    stgSerialAssign.setHostLastImportDate(hostLastImportDate);
                     response = stgSerialAssignDAO.saveOrUpdateStgSerialAssign(stgSerialAssign, logId, agentInfo, logs);
 
                     Date hostRecordDate = stgSerialAssign.getHostLastModifiedDate();
