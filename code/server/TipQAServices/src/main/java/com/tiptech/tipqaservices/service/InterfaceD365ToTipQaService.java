@@ -1993,38 +1993,27 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
 
             try {
                 ArrayNode hostWorkCenters = getHostRecords(restService, workCenterUrl, interfaceAgentLogDTO);
-                Map<String, StgWorkCenter> hostWorkCenterList = new HashMap<>();
+                List<StgWorkCenter> hostWorkCenterList = new ArrayList<>();
 
                 for (JsonNode workCenterObject: hostWorkCenters) {
-                    String workCenterId = workCenterObject.get("WrkCtrId").asText();
-                    if (!hostWorkCenterList.containsKey(workCenterId)) {
-                        StgWorkCenter stgWorkCenter = new StgWorkCenter();
-                        hostWorkCenterList.put(workCenterId, stgWorkCenter);
-                    }
-                    StgWorkCenter stgWorkCenter = interfaceD365ViewsToTipQaDAO.populateWorkCenterFromJSON(workCenterObject, hostWorkCenterList.get(workCenterId), agentInfo);
-                    hostWorkCenterList.put(workCenterId, stgWorkCenter);
+                    StgWorkCenter stgWorkCenter = new StgWorkCenter();
+                    stgWorkCenter.generateDefaultValues(agentInfo);
+                    stgWorkCenter = interfaceD365ViewsToTipQaDAO.populateWorkCenterFromJSON(workCenterObject, stgWorkCenter);
+                    hostWorkCenterList.add(stgWorkCenter);
                 }
+                hostWorkCenterList.sort(((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate())));
 
-                List<StgWorkCenter> sortedHostWorkCenterList = hostWorkCenterList.entrySet().stream()
-                        .sorted(Map.Entry.comparingByValue((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate())))
-                        .map(Map.Entry::getValue)
-                        .toList();
-
-                for (StgWorkCenter stgWorkCenter: sortedHostWorkCenterList) {
+                for (StgWorkCenter stgWorkCenter: hostWorkCenterList) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-
                     stgWorkCenter.setHostLastImportDate(hostLastImportDate);
-
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Center record: " + stgWorkCenter.getWorkCenter());
                     response = stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, true, logId, agentInfo, interfaceAgentLogDTO.getLogs());
-
                     if (stgWorkCenter.getHostLastModifiedDate() != null) {
                         currentDate = stgWorkCenter.getHostLastModifiedDate();
                     }
                 }
-
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
             }
@@ -2102,8 +2091,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                         stgOperation.generateDefaultValues(agentInfo);
                         hostOperationList.put(operationId, stgOperation);
                     }
-                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(operationId), operationJson);
-                    hostOperationList.put(operationId, stgOperation);
+                    interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(operationId), operationJson);
                 }
 
                 // get data from TTQualityAssociationEntity API
@@ -2114,21 +2102,19 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     if(StringHelper.isNullorEmpty(accountRelation) || !hostOperationList.containsKey(accountRelation)) {
                         continue;
                     }
-                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(accountRelation), qualityAssociationEntityJson);
-                    hostOperationList.put(accountRelation, stgOperation);
+                    interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(EnumTypes.D365_AGENT_TABLE.OPERATION, hostOperationList.get(accountRelation), qualityAssociationEntityJson);
                 }
 
-                List<StgOperation> sortedHostWorkCenterList = hostOperationList.entrySet().stream()
+                List<StgOperation> sortedHostOperationList = hostOperationList.entrySet().stream()
                         .sorted(Map.Entry.comparingByValue((a, b) -> utilService.nullComparison(a.getHostLastModifiedDate(), b.getHostLastModifiedDate())))
                         .map(Map.Entry::getValue)
                         .toList();
 
-                for(StgOperation stgOperation: sortedHostWorkCenterList) {
+                for(StgOperation stgOperation: sortedHostOperationList) {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
                     stgOperation.setHostLastImportDate(currentUTCDate);
-
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationCode());
                     response = stgOperationDAO.saveOperation(stgOperation, true, interfaceAgentLogDTO.getLogId(), agentInfo, interfaceAgentLogDTO.getLogs());
                     if (stgOperation.getHostLastModifiedDate() != null) {
