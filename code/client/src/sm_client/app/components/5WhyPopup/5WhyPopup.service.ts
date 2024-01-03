@@ -24,10 +24,5 @@ export class Popup5WhyService {
         return this.angularDataService.save5WhyPopupData(params).pipe(
             map(response => response.body));
     }
-    
-    delete5WhyPopupData(params: Get5WhyPopupRequestDTO) {
-        return this.angularDataService.delete5WhyPopupData(params).pipe(
-            map(response => response.body));
-    }
 }
 

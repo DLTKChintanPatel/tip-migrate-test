@@ -287,19 +287,4 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             element.showAuditTrail(params);
         });
     }
-
-    deletePopupData(moduleSn: number, businessUnit: string, letter: string, moduleName: string) {
-        let params: Get5WhyPopupRequestDTO = {
-            "modulesn":         moduleSn,
-            "businessUnit": businessUnit, 
-            "letter": letter,
-            "moduleName": moduleName,
-            "fromAuditTrail": false
-        };
-        this.popup5WhyService.delete5WhyPopupData(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            }
-        });
-    }
 }
