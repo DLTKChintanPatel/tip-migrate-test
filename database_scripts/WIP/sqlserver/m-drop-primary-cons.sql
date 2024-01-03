@@ -75,6 +75,51 @@ Begin
 	------------------------------ END
 
 
+
+    -- G_AUTO_LEVEL_EXT: DELETE THE CONSTRAINT FIRST  -BEGINS
+    DECLARE constraint_cur CURSOR
+        FOR select o.name constraint_name
+        from sys.sysconstraints c 
+        join sys.objects o ON o.object_id = c.constid
+        where c.id = object_id('G_AUTO_LEVEL_EXT')
+            
+    OPEN constraint_cur;
+    
+    FETCH NEXT FROM constraint_cur INTO @cname;
+    
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC('ALTER TABLE G_AUTO_LEVEL_EXT DROP CONSTRAINT ' + @cname);
+    
+        FETCH NEXT FROM constraint_cur INTO @cname;
+    END;
+    
+    CLOSE constraint_cur;
+    DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
+
+    
+    set @ex = dbo.indexExists('G_AUTO_LEVEL_EXT', 'G_AUTO_LEVEL_EXT001');
+    if @ex > 0
+    begin
+        DROP INDEX G_AUTO_LEVEL_EXT.G_AUTO_LEVEL_EXT001;
+    end;
+
+    set @ex = dbo.indexExists('G_AUTO_LEVEL_EXT', 'G_AUTO_LEVEL_PK');
+    if @ex > 0
+    begin
+        DROP INDEX G_AUTO_LEVEL_EXT.G_AUTO_LEVEL_PK;
+    end;
+
+    Alter table G_AUTO_LEVEL_EXT ADD CONSTRAINT G_AUTO_LEVEL_EXT_PK PRIMARY KEY NONCLUSTERED (G_AUTO_LEVEL_PK);
+
+    -- add foreign key constraints
+    IF NOT EXISTS (SELECT * FROM information_schema.table_constraints WHERE constraint_type = 'FOREIGN KEY' AND table_name = 'G_AUTO_LEVEL_EXT')
+		ALTER TABLE G_AUTO_LEVEL_EXT ADD CONSTRAINT FK_G_AUTO_LEVEL_EXT FOREIGN KEY (G_AUTO_LEVEL_PK) REFERENCES G_AUTO_LEVEL(G_AUTO_LEVEL_PK);
+	----------------------------------------- END
+
+
+
 	-- G_AGENT_LOG: DELETE THE CONSTRAINT FIRST  -BEGINS
     DECLARE constraint_cur CURSOR
         FOR select o.name constraint_name

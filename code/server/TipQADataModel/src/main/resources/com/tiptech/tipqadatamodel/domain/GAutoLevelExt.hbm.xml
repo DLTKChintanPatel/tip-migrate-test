@@ -25,7 +25,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "G_AUTO_LEVEL_EXT001" ON "G_AUTO_LEVEL_EXT" ("G_AUTO_LEVEL_PK")
+            CREATE UNIQUE INDEX "G_AUTO_LEVEL_EXT_PK" ON "G_AUTO_LEVEL_EXT" ("G_AUTO_LEVEL_PK")
         </create>
         <drop></drop>
     </database-object>
