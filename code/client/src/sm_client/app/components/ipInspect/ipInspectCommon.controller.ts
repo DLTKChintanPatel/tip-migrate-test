@@ -1995,7 +1995,7 @@ export class IpInspectCommonController extends BaseComponentController {
             {
                 "id":                "iptype",
                 "elementType":       "dropdownOper",
-                "displayLabelID":    "INSPECTION_TYPE",
+                "displayLabelID":    "DEFAULT_INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        true,

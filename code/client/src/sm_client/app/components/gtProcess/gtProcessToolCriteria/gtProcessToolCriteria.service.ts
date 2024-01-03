@@ -121,6 +121,7 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["TARGET"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
+                "dataType": 'number',
                 "cellTemplate": ( container, options ) => {
                     container = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {

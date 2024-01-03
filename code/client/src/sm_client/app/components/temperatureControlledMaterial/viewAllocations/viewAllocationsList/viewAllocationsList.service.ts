@@ -293,12 +293,12 @@ export class ViewAllocationsListService {
               "dataField": 'matHandlingExpLifeDate',
               "dataType":  'datetime',
               "format":    "MM/dd/yyyy hh:mm:ss a",
-              "caption":   lang["MATERIAL_HANDLING_LIFE_EXPIRATION_DATE"]
+              "caption":   lang["STAGING_LIFE_EXPIRATION_DATE"]
           },
           {
               "alignment": 'center',
-              "dataField": 'remHandlingLifeMinCure',
-              "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
+              "dataField": 'remStagingLifeMinCure',
+              "caption":   lang["REMAINING_STAGING_LIFE_MINUTES_AT_CURE"]
           },
           {
               "alignment": 'center',
@@ -364,6 +364,32 @@ export class ViewAllocationsListService {
             "dataField": 'reasonCode',
             "caption":   lang["REASON_CODE"]
           },
+  {
+            "alignment": 'center',
+            "dataField": 'remainingHandlingLifeMinutes', 
+            "dataType":  'number',
+            "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'handlingLifeExpirationDate', 
+            "dataType":  'datetime',
+            "format":    "MM/dd/yyyy hh:mm:ss a",
+            "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'handlingLifeMinutes', 
+            "dataType":  'number',
+            "caption":   lang["HANDLING_LIFE_MINUTES"]
+          },
+          {
+            "alignment": 'center',
+            "dataField": 'remHandlingLifeMinCure', 
+            "dataType":  'number',
+            "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
+          },
+
       ];
       return columns;
   }
@@ -420,13 +446,13 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
             "alignment": 'center',
             "dataField": 'roomTemperatureExpirationDate',
             "dataType":  'datetime',
-            "caption":   lang["ROOM_TEMP_EXPIRATION"]
+            "caption":   lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
         },
         {
 				"id":	'viewAllocationsListGrid48',
             "alignment": 'center',
             "dataField": 'remainingRoomMinutes',
-            "caption":   lang["REMAINING_ROOM_MINUTES"]
+            "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
         },
         {
 				"id":	'viewAllocationsListGrid49',
