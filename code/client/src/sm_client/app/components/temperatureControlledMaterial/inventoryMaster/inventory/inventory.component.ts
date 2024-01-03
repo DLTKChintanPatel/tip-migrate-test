@@ -854,14 +854,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                             resolve({ "data": false, "focusElement": '#shelfLifeExpirationDate' });
                         }
                     });
-                } else if (inventory.storageLifeExpirationDate && inventory.storageLifeExpirationDate < date) {
-                    return this.tipSharedService.messageDialogBoxService.show("STORAGE_LIFE_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            return this.continueValidateBeforeSave(inventory, resolve, reject);
-                        } else {
-                            resolve({ "data": false, "focusElement": '#storageLifeExpirationDate' });
-                        }
-                    });
                 } else if (!inventory.inventoryStatus) {
                     resolve({ "warningMessage": "ENTER_VALID_INVENTORY_STATUS", "data": false, "focusElement": '#inventoryStatusSelect' });
                 } else {
