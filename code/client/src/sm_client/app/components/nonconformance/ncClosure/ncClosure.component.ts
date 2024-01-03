@@ -879,7 +879,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             // this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncclosure', {}, { reload: true });
             this.clearSelectedLetterAndLine();
             let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyClsPop == 'T'  && this.ncType.typeClsPopup == 84) : false;
-            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
+            super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": isAutoDisplayPopup84 }, true);
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
                 this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
