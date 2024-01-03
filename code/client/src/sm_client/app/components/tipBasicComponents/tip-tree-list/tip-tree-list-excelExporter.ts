@@ -250,8 +250,8 @@ class TreeListHelpers {
         if (!isNullOrEmptyString(backgroundColor) && !isNullOrEmptyString(textColor)) {
           row.fill = {
             type: 'pattern',
-            pattern:'darkVertical',
-            bgColor: { argb: backgroundColor },
+            pattern:'solid',
+            fgColor: { argb: backgroundColor },
           }
           row.eachCell( (cell, colNumber) => {
             if(cell.value) {
@@ -261,13 +261,22 @@ class TreeListHelpers {
         } else if (!isNullOrEmptyString(backgroundColor)) {
           row.fill = {
             type: 'pattern',
-            pattern:'darkVertical',
-            bgColor: { argb: backgroundColor },
+            pattern:'solid',
+            fgColor: { argb: backgroundColor },
           }
         } else if (!isNullOrEmptyString(textColor)) {
-          row.fill = {
-            type: 'pattern',
-            pattern:'darkVertical',
+          if (rowNumber % 2) {
+            row.fill = {
+              type: 'pattern',
+              pattern:'solid',
+              fgColor: { argb: 'ddebf7' },
+            }
+          } else {
+            row.fill = {
+              type: 'pattern',
+              pattern:'solid',
+              fgColor: { argb: 'bdd7ee' },
+            }
           }
           row.eachCell( (cell, colNumber) => {
             if(cell.value) {
@@ -277,14 +286,14 @@ class TreeListHelpers {
         } else if (rowNumber % 2) {
           row.fill = {
             type: 'pattern',
-            pattern:'darkVertical',
-            bgColor: { argb: 'ddebf7' },
+            pattern:'solid',
+            fgColor: { argb: 'ddebf7' },
           }
         } else {
           row.fill = {
             type: 'pattern',
-            pattern:'darkVertical',
-            bgColor: { argb: 'bdd7ee' },
+            pattern:'solid',
+            fgColor: { argb: 'bdd7ee' },
           }
         }
       }
@@ -300,8 +309,8 @@ class TreeListHelpers {
           if (!isNullOrUndefined(cellElement)) {
             cellElement.fill = {
               type: 'pattern',
-              pattern:'darkTrellis',
-              bgColor:{argb:value}
+              pattern:'solid',
+              fgColor:{argb:value}
             };
           }
         }

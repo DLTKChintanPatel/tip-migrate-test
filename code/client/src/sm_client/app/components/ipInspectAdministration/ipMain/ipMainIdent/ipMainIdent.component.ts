@@ -992,7 +992,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             {
                 "id":                "iptype",
                 "elementType":       "dropdown",
-                "displayLabelID":    "IP_TYPE",
+                "displayLabelID":    "DEFAULT_INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        true,
@@ -1006,7 +1006,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             {
                 "id":                "typeCode",
                 "elementType":       this.domain.createIP ? "dropdownOper" : "input",
-                "displayLabelID":    "INSPECTION_TYPE",
+                "displayLabelID":    "IP_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        this.domain.createIP ? false : true,
                 "isRequired":        true,
@@ -1893,7 +1893,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             item.isVisible = this.myType.commCodeValidate == 'D' ? true : false;
 
             // Inspection Type
-            if (this.myType.dfltNewInspType) {
+            if (!lodash.size(this.domain.inspectDetails.ipRec.iptype) && this.myType.dfltNewInspType) {
                 this.domain.inspectDetails.ipRec.iptype = this.myType.dfltNewInspType;
             }
         }
