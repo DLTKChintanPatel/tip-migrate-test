@@ -2046,6 +2046,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
                     vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
                     vendorSites.setTransType("A");
+                    vendorSites.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor Site Record: vNumber :" + vNumber + " Site Code : " + siteCode, logs);
 
@@ -2370,7 +2371,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItem.setReleaseNum(releaseNum);
         stgPoLineItem.setPoLine(poLine);
         stgPoLineItem.setShipmentNum(shipmentNum);
-        stgPoLineItem.setShipmentQty(isNull(queryResult[7]) ? null : ((Number) queryResult[7]).longValue());
+        stgPoLineItem.setShipmentQty(isNull(queryResult[7]) ? null : ((BigDecimal) queryResult[7]));
         stgPoLineItem.setScheduleDate((Date) queryResult[8]);
         stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
         stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
