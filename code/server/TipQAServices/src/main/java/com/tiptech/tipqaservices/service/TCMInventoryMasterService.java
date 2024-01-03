@@ -1597,6 +1597,20 @@ public class TCMInventoryMasterService {
         if (!isNull(req.getNewRemainingContainerQty())) {
             inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
         }
+
+        if(!isNull(req.getNewStorageLifeExpirationDate())) {
+            inventory.setStorageLifeExpirationDate(req.getNewStorageLifeExpirationDate());
+        }
+
+        if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+        }
+
+        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+            long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
+            newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
+            inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
+        }
     }
 
     public void  tcmUpdateTransactionRecordForOutStatus(TcmTransaction transactionOutRecord,  TcmInventory inventory){
@@ -2231,6 +2245,10 @@ public class TCMInventoryMasterService {
             inventory.setShelfLifeExpirationDate(req.getNewShelfLifeExpirationDate());
         }
 
+        if(!isNull(req.getNewStorageLifeExpirationDate())) {
+            inventory.setStorageLifeExpirationDate(req.getNewStorageLifeExpirationDate());
+        }
+
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
             TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
@@ -2268,6 +2286,16 @@ public class TCMInventoryMasterService {
 
         if (!isNull(req.getNewRemainingContainerQty())) {
             inventory.setRemainingContainerQty(req.getNewRemainingContainerQty());
+        }
+
+ 	    if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
+            inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+        }
+
+        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+            long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
+            newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
+            inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
         }
     }
 
@@ -2322,6 +2350,9 @@ public class TCMInventoryMasterService {
         }
         requestDTO.setNewRemainingContainerQty(req.getNewRemainingContainerQty());
         requestDTO.setRemainingContainerQtyUpdate(req.getRemainingContainerQtyUpdate());
+        requestDTO.setNewStorageLifeExpirationDate(req.getNewStorageLifeExpirationDate());
+        requestDTO.setNewRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
+        requestDTO.setRemainingHandlingLifeMinutesUpdate(req.getRemainingHandlingLifeMinutesUpdate());
         return  requestDTO;
     }
 
@@ -2335,8 +2366,10 @@ public class TCMInventoryMasterService {
         respObj.setRevision(inventory.getRevision());
         respObj.setTcmInventoryPk(inventory.getTcmInventoryPk());
         respObj.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+        respObj.setStorageLifeExpirationDate(inventory.getStorageLifeExpirationDate());
         respObj.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
         respObj.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+        respObj.setRemainingHandlingLifeMinutes(inventory.getRemainingHandlingLifeMinutes());
         respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
         respObj.setPreReleaseNumber(inventory.getPreReleaseNumber());
         respObj.setRemainingContainerQty(inventory.getRemainingContainerQty());
