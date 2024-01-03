@@ -1058,6 +1058,23 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
+            case "handlingLifeExpirationDate":
+                if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            if (data.matchedSfeMaterialAllocationList == null) {
+                                data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
+                            }
+                            let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
+                                return this.dayRemainProcess(item.handlingLifeExpirationDate, val);
+                            });
+                            data.matchedSfeMaterialAllocationList = matchedItems;
+                            return data.matchedSfeMaterialAllocationList.length > 0;
+                        }
+                    }
+                }
+                return false;
             default:
                 return false;
         }
