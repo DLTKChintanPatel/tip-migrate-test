@@ -62,7 +62,7 @@ public class InterfaceD365Service extends InterfaceERPService {
                 agentUrl = "data/" + d365AgentServiceName.userToPerson + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";
                 break;
             case USER_INFORMATION:
-                agentUrl = "data/" + d365AgentServiceName.userInformation + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";
+                agentUrl = "data/" + d365AgentServiceName.userInformation + "?cross-company=true&$filter=Company eq '%companyId%'";
                 break;
             case EMPLOYMENT:
                 agentUrl = "data/" + d365AgentServiceName.employment + "?cross-company=true&$filter=dataAreaId eq '%companyId%'";

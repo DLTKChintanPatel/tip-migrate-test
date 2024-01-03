@@ -1748,7 +1748,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             D365RestService restService = getD365RestService(agentInfo);
             String workerUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.WORKER, "", lastRan, agentInfo);
             String userToPersonUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_TO_PERSON, "", lastRan, agentInfo);
-            String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, "", lastRan, agentInfo);
+            String userInformationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.USER_INFORMATION, agentOptions.companyID, lastRan, agentInfo);
             String employmentUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.EMPLOYMENT, "", lastRan, agentInfo);
             
             ArrayNode userToPersonList = getHostRecords(restService, userToPersonUrl, interfaceAgentLogDTO);
