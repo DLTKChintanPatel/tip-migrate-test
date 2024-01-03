@@ -1523,10 +1523,4 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             element.openPopup5Why(params);
          });
     }
-
-    delete5WhyPopUpData(moduleSn: number, businessUnit: string, letter: string, moduleName: string) {
-        this.domain.popup5WhyComponent.loadComponent().then((element) => {
-            element.deletePopupData(moduleSn, businessUnit, letter, moduleName);
-         });
-    }
 }

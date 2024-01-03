@@ -2124,16 +2124,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             return;
         }
         const index = this.getCALineIndex( this.getHighestCALine().caLetter );
-		let deletedLetter = this.getHighestCALine().caLetter;
         this.caDiscrepancyData.calineD.splice( index, 1 );
         this.currentLetterScope.currentNumber--;
         this.caLineItem = this.getCALine( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
         this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
         this.updateViews();
-        this.saveData(false, true).then(()=> {
-			this.delete5WhyPopUpData(this.caRecord.casn, this.caRecord.businessUnit,
-				deletedLetter, "CA");
-		});
+        this.saveData(false, true);
     }
 
     clickCancel () {

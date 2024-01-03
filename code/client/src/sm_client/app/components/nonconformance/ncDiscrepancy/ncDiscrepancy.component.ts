@@ -2695,7 +2695,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         }
         if (this.currentLetterScope.currentNumber > -1) {
-            let deletedLetter = this.ncLineItem.ncLetter;
             this.ncData.nclines.splice(this.currentLetterScope.currentNumber, 1);
             if (this.currentLetterScope.currentNumber > 0) {
                 this.currentLetterScope.currentNumber--;
@@ -2707,10 +2706,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.currentLetterScope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
             this.checkModifyNcline();
             this.updateViews();
-            this.saveData(false, false).then(() => {
-                this.delete5WhyPopUpData(this.ncRecord.ncsn, this.ncRecord.businessUnit,
-                    deletedLetter, "NC");
-            });
+            this.saveData(false, false);
             this.serialAssignGridData = [];
             this.getAllocatedBasedOnLetter();
             this.enableDisableFields();
