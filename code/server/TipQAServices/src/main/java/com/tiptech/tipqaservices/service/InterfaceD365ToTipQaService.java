@@ -1791,6 +1791,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                 if (userToPerson != null) {
                     String userId = userToPerson.get("UserId").asText();
                     userInformation = userInformationByUserId.get(userId);
+                }else{
+                    continue;
                 }
                 String personnelNumber = worker.get("PersonnelNumber").asText();
                 JsonNode employment = employmentByPersonnelNumber.get(personnelNumber);
