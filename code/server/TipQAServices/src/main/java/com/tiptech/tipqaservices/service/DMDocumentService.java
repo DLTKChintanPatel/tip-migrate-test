@@ -405,18 +405,28 @@ public class DMDocumentService {
         String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
         List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql, userInfo.isActivateSupplierBySiteCode());
 
+        if(dmRecordsWithPartNumbers != null && dmRecordsWithPartNumbers.size() > 0 && req.getFromDmViewer() ) {
+
+            List<DmDocumentResultDTO> voidDocuments = filterVoidDocuments(dmRecordsWithPartNumbers);
+
+            if(voidDocuments != null && voidDocuments.size() > 0) {
+                dmRecordsWithPartNumbers.removeIf(resultDoc -> voidDocuments.stream().anyMatch(voidDoc -> (voidDoc.getDmsn() == resultDoc.getDmsn() && voidDoc.getBusinessUnit().equals(resultDoc.getBusinessUnit()))));
+            }
+        }
         List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
         Map<Pair<Long,String>, Integer> dmsnCnt = new HashMap<>();
 
 
         // preparing expItems and counting records for each (dmsn, bu) pair
-        for(DmDocumentResultDTO dmRecord : dmRecordsWithPartNumbers) {
-            Pair<Long,String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
-            expItems.add(new ExportItemDTO<>(dmRecord.getPartNumber(), dmRecord.getProprietary(), dmRecord.getCountryCode(), dmRecord));
-            if (dmsnCnt.containsKey(dmsnBu)) {
-                dmsnCnt.compute(dmsnBu, (k, v) -> v+1); //increasing count of (dmsn, bu) pair
-            } else {
-                dmsnCnt.put(dmsnBu, 1);
+        if(dmRecordsWithPartNumbers != null && dmRecordsWithPartNumbers.size() > 0) {
+            for (DmDocumentResultDTO dmRecord : dmRecordsWithPartNumbers) {
+                Pair<Long, String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
+                expItems.add(new ExportItemDTO<>(dmRecord.getPartNumber(), dmRecord.getProprietary(), dmRecord.getCountryCode(), dmRecord));
+                if (dmsnCnt.containsKey(dmsnBu)) {
+                    dmsnCnt.compute(dmsnBu, (k, v) -> v + 1); //increasing count of (dmsn, bu) pair
+                } else {
+                    dmsnCnt.put(dmsnBu, 1);
+                }
             }
         }
 
@@ -437,6 +447,7 @@ public class DMDocumentService {
                 } else{
                     filterDuplicateWithSaveRev.put(KeyUsingDmsnDocRevBu,dmRecord);
                 }
+
             }
             for(DmDocumentResultDTO dmRecord : filterDuplicateWithSaveRev.values()) {
                 responseList.add(dmRecord);
@@ -3895,5 +3906,17 @@ public class DMDocumentService {
         response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(req.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
 
         return response;
+    }
+
+    public List<DmDocumentResultDTO> filterVoidDocuments(List<DmDocumentResultDTO> dmRecordsWithPartNumbers){
+        List<DmDocumentResultDTO> voidDocumentList =  new ArrayList<>();
+        for (DmDocumentResultDTO dmRecordsWithPartNumber : dmRecordsWithPartNumbers) {
+            DmDocumentResultDTO dmDocument = dmDocumentDAO.getDmDocument(dmRecordsWithPartNumber.getDmsn(), dmRecordsWithPartNumber.getBusinessUnit());
+
+            if (dmDocument != null && dmDocument.getDmStatus() != null && dmDocument.getDmStatus().equals("VD")) {
+                voidDocumentList.add(dmDocument);
+            }
+        }
+        return voidDocumentList;
     }
 }
