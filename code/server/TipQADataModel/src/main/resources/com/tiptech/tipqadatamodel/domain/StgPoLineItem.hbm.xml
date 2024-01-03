@@ -25,7 +25,7 @@
         <property name="shipmentNum" type="long">
             <column name="SHIPMENT_NUM" precision="10" scale="0" not-null="true" default="1"/>
         </property>
-        <property name="shipmentQty" type="java.lang.Long">
+        <property name="shipmentQty" type="big_decimal">
             <column name="SHIPMENT_QTY" precision="14" scale="4"/>
         </property>
         <property name="scheduleDate" type="timestamp">

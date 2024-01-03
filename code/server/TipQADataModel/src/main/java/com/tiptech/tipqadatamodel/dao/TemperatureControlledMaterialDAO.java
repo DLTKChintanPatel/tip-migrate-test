@@ -644,7 +644,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc, ");
         sql.append(" 	TCM_TRANSACTION.REMAINING_CONTAINER_QTY, ");
         sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_MINUTES, ");
-        sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE ");
+        sql.append(" 	TCM_TRANSACTION.HANDLING_LIFE_EXPIRATION_DATE, ");
+        sql.append(" 	TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES,  ");
+        sql.append(" 	TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");

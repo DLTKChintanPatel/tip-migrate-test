@@ -47,6 +47,11 @@ public class BondingMaterialLabel {
     private String handlingLifeMinutes;
     private String handlingLifeExpirationDate;
     private String remainingQuantity;
+    private String storageLifeExpirationDate;
+    private String remainingHandlingLifeMinutes;
+
+    private String remainingContainerQty;
+
 
     public BondingMaterialLabel() {
     }
@@ -64,6 +69,30 @@ public class BondingMaterialLabel {
         this.qrCode = qrCode;
         this.minimumWarmUpMinutes = minimumWarmUpMinutes;
         this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
+    }
+
+    public String getRemainingContainerQty() {
+        return remainingContainerQty;
+    }
+
+    public void setRemainingContainerQty(String remainingContainerQty) {
+        this.remainingContainerQty = remainingContainerQty;
+    }
+
+    public String getStorageLifeExpirationDate() {
+        return storageLifeExpirationDate;
+    }
+
+    public void setStorageLifeExpirationDate(String storageLifeExpirationDate) {
+        this.storageLifeExpirationDate = storageLifeExpirationDate;
+    }
+
+    public String getRemainingHandlingLifeMinutes() {
+        return remainingHandlingLifeMinutes;
+    }
+
+    public void setRemainingHandlingLifeMinutes(String remainingHandlingLifeMinutes) {
+        this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
     }
 
     public String getInventoryItemNumber() {
