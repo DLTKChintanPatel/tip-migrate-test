@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.maven.shared.utils.StringUtils;
@@ -139,6 +140,9 @@ public class BusinessUnitService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     @Transactional
@@ -469,6 +473,9 @@ public class BusinessUnitService {
             buFromDb.setDateRevised(utilDAO.getCurrentUTCDate());
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
             session.saveOrUpdate(buFromDb);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(buFromDb.getAttachGrpComments(), "AC",
+                    buFromDb.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO), session);
         }
         else if(request.isIsUpdating()){
             Session session = sessionFactory.getCurrentSession();
@@ -939,10 +946,10 @@ public class BusinessUnitService {
                 businessUnitHelperDao.insertDefaultSapInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
                 businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             }
-//            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.D365.getValue().equals(mrpType)) {
-//                businessUnitHelperDao.insertDefaultD365InboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-//                businessUnitHelperDao.insertDefaultD365OutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-//            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.D365.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultD365InboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultD365OutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
             if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpType)) {
                 businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             }

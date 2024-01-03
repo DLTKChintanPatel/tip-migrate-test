@@ -150,9 +150,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
-                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()))
-                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue()))
-                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOD365.getValue()));
+                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()));
 
         if (noNeedToTestConnection) {
             return true;
@@ -195,6 +193,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             case "DELTEK":
                 response = checkRestConnectionForDeltek(agentInfo, interfaceProfile);
                 break;
+            case "D365":
+                response = checkRestConnectionForD365(agentInfo, interfaceProfile);
+                break;
             default:
                 break;
 
@@ -236,6 +237,21 @@ public class InterfaceERPService extends BaseBackgroundService {
             restConnectionRequestDTO.setTestUrl("/sap/bc/ping?sap-client=" + erpProperties.get("sapClientId").asLong());
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
+        if(!"Connection Success!".equals(response.getMessage())) {
+            agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
+            return false;
+        }
+        return true;
+    }
+    
+    private boolean checkRestConnectionForD365(AgentInfoDTO agentInfo, InterfaceProfileToBuDTO interfaceProfile) throws Exception {
+    
+        D365RestConnectionRequestDTO restConnectionRequestDTO = new D365RestConnectionRequestDTO();
+        restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
+        restConnectionRequestDTO.setErpProperties(interfaceProfile.getErpPropertiesString());
+        
+        BaseDTO response = interfaceService.testD365RestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {
             agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
@@ -605,6 +621,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case LABOR_DATA_SYNC:
                     response = processAgentLaborDataSync(agentInfo, logId);
                     break;
+                case RECEIVER_STOCK:
+                    response = processAgentReceiverStock(interfaceAgentLogDTO);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -802,6 +821,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentLaborDataSync(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentReceiverStock(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 

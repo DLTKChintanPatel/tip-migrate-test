@@ -126,6 +126,11 @@
                 <comment>Expiration date for shelf wip life</comment>
             </column>
         </property>
+        <property name="remainingContainerQty" type="big_decimal">
+            <column name="REMAINING_CONTAINER_QTY" precision="14" scale="4">
+                <comment>Remaining Container Quantity for transaction of an Inventory</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

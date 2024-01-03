@@ -85,6 +85,8 @@ import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
@@ -1553,6 +1555,42 @@ public class DMDocumentController {
             logger.error(e.getMessage(), e);
             response = new DmNotificationsListDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dm/getDmWhereUsedList", method = RequestMethod.PUT)
+    public DmWhereUsedResponseDTO getDmWhereUsedList(@RequestBody DmDocumentManagementRequestDTO req) {
+        DmWhereUsedResponseDTO response = new DmWhereUsedResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsWhereUsed659"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = dmDocumentService.getDmWhereUsedList(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new DmWhereUsedResponseDTO();
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dm/updateDmWhereUsedList", method = RequestMethod.PUT)
+    public BaseDTO updateDmWhereUsedList(@RequestBody DmWhereUsedRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (req != null) {
+                response = dmDocumentService.updateDmWhereUsedList(req);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new DmWhereUsedResponseDTO();
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

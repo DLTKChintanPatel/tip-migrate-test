@@ -175,6 +175,7 @@ import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
@@ -384,6 +385,9 @@ public class AuditService {
 
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
@@ -1349,6 +1353,12 @@ public class AuditService {
             hist.setRevisionDate(now);
             session.save(hist);
             session.delete(amres);
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amres.getInstAttachmentGrp(), "AM",
+                    amres.getBusinessUnit(), null, true));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amres.getResultAttachmentGrp(), "AM",
+                    amres.getBusinessUnit(), null, true));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList, session);
             response.setSuccess(true);
         } else {
             response.setSuccess(false);
@@ -1918,6 +1928,19 @@ public class AuditService {
             auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
             response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
         }
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        if (request.isIsDeleting()) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrp(), "AM",
+                    amCrit.getBusinessUnit(), "I", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrpTemplate(), "AM",
+                    amCrit.getBusinessUnit(), "I", false));
+        } else if ("Y".equals(request.getHistReactivate())) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrp(), "AM",
+                    amCrit.getBusinessUnit(), "A", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrpTemplate(), "AM",
+                    amCrit.getBusinessUnit(), "A", false));
+        }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         return response;
     }
 
@@ -2038,6 +2061,19 @@ public class AuditService {
                             request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
                             request.getAmCriteria().getAuditType(), businessUnitList, request.getAmCriteria().getProcessCode()));
         }
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        if (request.isIsDeleting()) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrp(), "AM",
+                    amCrit.getBusinessUnit(), "I", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrpTemplate(), "AM",
+                    amCrit.getBusinessUnit(), "I", false));
+        } else if ("Y".equals(request.getHistReactivate())) {
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrp(), "AM",
+                    amCrit.getBusinessUnit(), "A", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amCrit.getAttachmentGrpTemplate(), "AM",
+                    amCrit.getBusinessUnit(), "A", false));
+        }
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         return response;
     }
 
@@ -3053,7 +3089,16 @@ public class AuditService {
     }
 
     public AuditListResponseDTO deleteScheduledAudit(AmDeleteScheduledAuditRequestDTO request) throws Throwable {
-        auditDAO.deleteScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        if (!isNull(amRecord)) {
+            auditDAO.deleteScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amRecord.getAttachmentGrp(), "AM",
+                    amRecord.getBusinessUnit(), "I", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amRecord.getAttachmentGrp2(), "AM",
+                    amRecord.getBusinessUnit(), "I", false));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+        }
         QueryRequestDTO query = new QueryRequestDTO();
         query.setConditions(request.getConditions());
         query.setQueryType(request.getQueryType());
@@ -3067,7 +3112,16 @@ public class AuditService {
     }
 
     public AuditListResponseDTO reactivateScheduledAudit(AmReactivateScheduledAuditRequestDTO request) throws Throwable {
-        auditDAO.reactivateScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        if (!isNull(amRecord)) {
+            auditDAO.reactivateScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amRecord.getAttachmentGrp(), "AM",
+                    amRecord.getBusinessUnit(), "A", false));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(amRecord.getAttachmentGrp2(), "AM",
+                    amRecord.getBusinessUnit(), "A", false));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
+        }
         QueryRequestDTO query = new QueryRequestDTO();
         query.setConditions(request.getConditions());
         query.setQueryType(request.getQueryType());
@@ -3790,6 +3844,9 @@ public class AuditService {
                         amTypeExt.setAmType(saveType);
 
                         auditDAO.updateAmType(saveType, false, false, amType);
+                        DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(saveType.getAttachmentGrp(), "AM",
+                                saveType.getBusinessUnit(), "A", false);
+                        dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
                         response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
                         response.getAmType().setAmTypeExt(amTypeExt);
 
@@ -3834,6 +3891,9 @@ public class AuditService {
             saveType.setWhoModified(userInfo.getLoginId());
             saveType.setRevDate(dateUtils.getCurrentUTCDate());
             auditDAO.updateAmType(saveType, false, true, saveType);
+            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(saveType.getAttachmentGrp(), "AM",
+                    saveType.getBusinessUnit(), "I", false);
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         }
         else{
 

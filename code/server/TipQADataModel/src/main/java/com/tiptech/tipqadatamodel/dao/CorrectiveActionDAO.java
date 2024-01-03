@@ -2932,6 +2932,12 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
 
+    public CaTaskPlanTemplateLower getCaTaskPlanTemplateLowerByPk(long caTaskPlanTemplateLowPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caTaskPlanTemplateLowPk", caTaskPlanTemplateLowPk));
+        return querySingle(CaTaskPlanTemplateLower.class, conditions);
+    }
+
     public Boolean deleteCaCodeTemplateData(Long caTaskPlanTemplateLowPk) {
         Session session = sessionFactory.getCurrentSession();
 

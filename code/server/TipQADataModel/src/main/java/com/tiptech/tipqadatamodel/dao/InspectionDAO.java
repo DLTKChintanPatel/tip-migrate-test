@@ -247,6 +247,11 @@ public class InspectionDAO extends BaseDAO {
         session.save( ipResultAudit );
     }
 
+    public IpFirstReceipt getIpFirstReceipt(long ipFirstReceiptPk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getIpFirstReceipt(session, ipFirstReceiptPk);
+    }
+
     public IpFirstReceipt getIpFirstReceipt(Session session, long ipFirstReceiptPk ) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "ipFirstReceiptPk", ipFirstReceiptPk));

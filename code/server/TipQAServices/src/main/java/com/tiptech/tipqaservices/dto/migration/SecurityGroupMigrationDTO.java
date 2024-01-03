@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToFmeType;
 import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.GSecToRskType;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelDTO;
 
 import java.util.List;
 
@@ -29,7 +30,7 @@ public class SecurityGroupMigrationDTO extends BaseUiLayoutMigrationDTO {
     private List<GSecToDmType> gSecToDmTypeList;
     private List<GSecToChType> gSecToChTypeList;
     private List<AcGtAccess> acGtAccessList;
-    private List<GSecToDisCdRel> gSecToDisCdRelList;
+    private List<SecGrpToDispCdRelDTO> gSecToDisCdRelList;
     private List<AcItemMasterUiConfig> acItemMasterUiConfigList;
     private List<GSecToApqType> gSecToApqTypeList;
     private List<GSecToFmeType> gSecToFmeTypeList;
@@ -100,11 +101,11 @@ public class SecurityGroupMigrationDTO extends BaseUiLayoutMigrationDTO {
         this.acGtAccessList = acGtAccessList;
     }
 
-    public List<GSecToDisCdRel> getgSecToDisCdRelList() {
+    public List<SecGrpToDispCdRelDTO> getgSecToDisCdRelList() {
         return gSecToDisCdRelList;
     }
 
-    public void setgSecToDisCdRelList(List<GSecToDisCdRel> gSecToDisCdRelList) {
+    public void setgSecToDisCdRelList(List<SecGrpToDispCdRelDTO> gSecToDisCdRelList) {
         this.gSecToDisCdRelList = gSecToDisCdRelList;
     }
 

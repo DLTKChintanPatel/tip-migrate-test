@@ -164,6 +164,7 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
@@ -507,6 +508,9 @@ public class InspectionService {
 
     @Autowired
     private WorkOrderService workOrderService;
+
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -4451,6 +4455,12 @@ public class InspectionService {
             IpResult ipResult = inspectionDAO.getIpResult( dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritSn(), dto.getCritType() );
             List<IpResultAudit> ipResultAuditList = inspectionDAO.getIpResultAudit( dto.getBusinessUnit(), dto.getIpsn(), dto.getCritCode(), dto.getCritRev(), dto.getCritSn(), dto.getCritType() );
             inspectionDAO.deleteIpResult( ipResult, ipResultAuditList );
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(ipResult.getInstAttachmentGrp(), "IP",
+                    ipResult.getBusinessUnit(), null, true));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(ipResult.getResultAttachmentGrp(), "IP",
+                    ipResult.getBusinessUnit(), null, true));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
 
             List<IpNumResult> ipNumResultList = inspectionDAO.getIpNumResultByCrit( dto.getIpsn(), dto.getBusinessUnit(), dto.getCritCode(), dto.getCritSn(), dto.getCritType() );
             for ( IpNumResult ipr : ipNumResultList ) {
@@ -5281,10 +5291,13 @@ public class InspectionService {
             response = new FaiDTO();
             response.setMessage( "No primary key included. Unable to delete.");
         } else {
-
+            IpFirstReceipt ipFirstReceipt = inspectionDAO.getIpFirstReceipt(req.getIpFirstReceiptPk());
             boolean success = inspectionDAO.deleteIpFirstReceipt( ipFirstReceiptPk );
 
             if ( success ) {
+                DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(ipFirstReceipt.getFaiScopeAttachGrp(), "IP",
+                        ipFirstReceipt.getBusinessUnit(), null, true);
+                dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
                 response = req;
             } else {
                 response = new FaiDTO();
@@ -5944,6 +5957,12 @@ public class InspectionService {
     public void deleteIpCriteria(IpCriteriaBaseRequestDTO request) throws Exception{
         IpCriteria iprecord = inspectionDAO.getIpCriteriaByCritSn(request.getCritSn(), request.getBusinessUnit());
         inspectionDAO.deleteIpCriteria(iprecord);
+        List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+        dmWhereUsedDTOList.add(new DmWhereUsedDTO(iprecord.getAttachmentGrp(), "IP",
+                iprecord.getBusinessUnit(), null, true));
+        dmWhereUsedDTOList.add(new DmWhereUsedDTO(iprecord.getAttachmentGrpTemplate(), "IP",
+                iprecord.getBusinessUnit(), null, true));
+        dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
     }
 
     public BaseDTO deleteIpCommonCriteria(IpCommonCriteriaBaseRequestDTO request) throws Exception{
@@ -5953,6 +5972,12 @@ public class InspectionService {
             IpCommCrit iprecord = inspectionDAO.getIpCommonCriteriaByCritCode(request.getCritCode(), request.getBusinessUnit());
             List<IpCritRequiredTools> ipCritRequiredTools = inspectionDAO.getIpCriteriaReqToolList(iprecord.getCritCode(), iprecord.getCritRev(), 0L, iprecord.getBusinessUnit());
             inspectionDAO.deleteIpCommonCriteria(iprecord, ipCritRequiredTools);
+            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(iprecord.getAttachmentGrp(), "IP",
+                    iprecord.getBusinessUnit(), null, true));
+            dmWhereUsedDTOList.add(new DmWhereUsedDTO(iprecord.getAttachmentGrpTemplate(), "IP",
+                    iprecord.getBusinessUnit(), null, true));
+            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         } else {
             response.setMessage("ACTIVE_RELATION_CRITERIA_DELETE_WARNING");
         }
@@ -6033,13 +6058,6 @@ public class InspectionService {
             ipRecord.setDateInsp(dateUtils.getCurrentUTCDate());
             ipRecord.setDateCompleted(null);
             inspectionDAO.saveIpRecord(ipRecord);
-            GWorkOrderOperationSteps gWorkOrderOperationStep = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(),
-                    ipRecord.getOperationCode(), ipRecord.getStepOrder().toString(), ipRecord.getStepOrderSub().toString(), ipRecord.getBusinessUnit(), null);
-            if ( !isNull(gWorkOrderOperationStep) && !isNullorEmpty(gWorkOrderOperationStep.getOperationStatus()) && "C".equals(gWorkOrderOperationStep.getOperationStatus()) ) {
-                gWorkOrderOperationStep.setOperationStatus("S");
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationStep, false);
-            }
-
         }
         else if(request.getIpRecordNewStatus().equals("W")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());

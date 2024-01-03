@@ -26,6 +26,11 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     private String siteCode;
     private String supplierNumber;
     private List<String> securityGroups;
+    private boolean shouldFetchWorkCenterDescription;
+    private String workOrder;
+    private String operationCode;
+    private Long stepOrder;
+    private Long stepOrderSub;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -107,6 +112,45 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
         this.supplierNumber = supplierNumber;
     }
 
+    public boolean isShouldFetchWorkCenterDescription() {
+        return shouldFetchWorkCenterDescription;
+    }
+
+    public void setShouldFetchWorkCenterDescription(boolean shouldFetchWorkCenterDescription) {
+        this.shouldFetchWorkCenterDescription = shouldFetchWorkCenterDescription;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }   
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

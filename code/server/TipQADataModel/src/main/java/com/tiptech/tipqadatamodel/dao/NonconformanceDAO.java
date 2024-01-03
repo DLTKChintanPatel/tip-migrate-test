@@ -121,6 +121,7 @@ import java.util.*;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static org.apache.commons.beanutils.BeanUtils.copyProperties;
 
@@ -306,6 +307,22 @@ public class NonconformanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncnumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(Nonconform.class, conditions);
+    }
+
+    public List<Nonconform> getNonconformanceList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        if(!isNullorEmpty(operationCode)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        }
+        if(!isNull(stepOrder)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        }
+        if(!isNull(stepOrderSub)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(Nonconform.class, conditions);
     }
 
     
@@ -6505,13 +6522,15 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("NONCONFORM.NC_PN, \n");
         sql.append("NONCONFORM.NC_STATUS, \n");
         sql.append("NC_SERIAL_MASTER.SN, \n");
-        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT, \n");
+        sql.append("NONCONFORM.NCSN \n");
         sql.append("FROM NONCONFORM \n");
         sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
         sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
 
         sql.append("WHERE NONCONFORM.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        sql.append("AND (NONCONFORM.NC_STATUS <> 'VD') \n");
         sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
 
 
@@ -6529,7 +6548,7 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setNcStatus((String) item[2]);
             dto.setSn((String) item[3]);
             dto.setNcDateCreat((Date) item[4]);
-
+            dto.setNcsn(Long.parseLong(item[5].toString()));
             response.add(dto);
         }
         return response;
