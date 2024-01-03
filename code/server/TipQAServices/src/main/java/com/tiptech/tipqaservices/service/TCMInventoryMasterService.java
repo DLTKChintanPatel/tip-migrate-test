@@ -3013,6 +3013,12 @@ public class TCMInventoryMasterService {
             }
             inventoryList.add(inventory);
             tcmInventoryListDTO.setInventoryList(inventoryList);
+
+            // get latest transaction for this inventory to get HandlingLifeExpirationDate
+            TcmTransaction latestTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventory.getTransactionSn(), buList);
+            if(!isNull(latestTransaction)){
+                tcmInventoryListDTO.setHandlingLifeExpirationDate(latestTransaction.getHandlingLifeExpirationDate());
+            }
         }
 
         return tcmInventoryListDTO;
