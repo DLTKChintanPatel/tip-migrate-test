@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 05/16/2019
+       date: 01/03/2024
    versions: 10.18
       issue: 2060855
        desc: Updating CONDITIONAL_FIELD table to add a new row, and update 2 existing rows
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-SELECT @filename = 'ongoing'
+SELECT @filename = 'm240103c'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 IF @res = 1
@@ -52,6 +52,6 @@ BEGIN
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-	--execute update_end_step @p_update_filename = @filename;
+	execute update_end_step @p_update_filename = @filename;
 END
---GO
+GO

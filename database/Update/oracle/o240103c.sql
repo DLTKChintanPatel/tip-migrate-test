@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 05/16/2019
+       date: 01/03/2024
    versions: 10.18
       issue: 2060855
        desc: Updating CONDITIONAL_FIELD table to add a new row, and update 2 existing rows
@@ -17,7 +17,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 
 BEGIN
-	filename := 'ongoing';
+	filename := 'o240103c';
 	res := update_begin_step(filename, '10.18');
 	IF res = 1 THEN
 		BEGIN
@@ -51,11 +51,11 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
-			--update_end_step(filename);
-			--commit;
+			update_end_step(filename);
+			commit;
 		END;
 	END If;
 END;
---/
+/
 
---Exit;
+Exit;
