@@ -9487,10 +9487,12 @@ public class CommonCodeMaintService {
                 }
             }
         } else {
-            Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
-            temp.setLetter(request.getLetter());
-            temp.setModuleType(request.getModuleName());
-            responseList.add(temp);
+            if (!request.getFromAuditTrail()) {
+                Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+                temp.setLetter(request.getLetter());
+                temp.setModuleType(request.getModuleName());
+                responseList.add(temp);
+            }
         }
         response.setWhyPopUPList(responseList);
         return response;
