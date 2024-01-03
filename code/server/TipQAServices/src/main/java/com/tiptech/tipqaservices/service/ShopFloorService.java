@@ -7192,6 +7192,13 @@ public class ShopFloorService {
                 //if the material is already cured, then do nothing
                 continue;
             }
+
+            GItemMasterExt gItemMasterExt = null;
+
+            if(initiateMaterialHandlingLifeFunc || initiateMarkAsCuredFunc) {
+                gItemMasterExt = getItemMasterExtAssociatedWithInventory(session, matAllocRecord, inventoryAndBuToGItemMasterExtMap);
+            }
+
             boolean needToUpdate = false;
             if(initiateMaterialHandlingLifeFunc) {
                 needToUpdate = performMatHandlingLifeFunc(session, matAllocRecord, now, inventoryAndBuToGItemMasterExtMap);
@@ -7199,6 +7206,10 @@ public class ShopFloorService {
             if(initiateMarkAsCuredFunc) {
                 needToUpdate = performMarkAsCuredFuncBasedOnAssetDataUponOpComp(matAllocRecord, now, whoModified, materialAllocationDetailList);
             }
+
+            needToUpdate = calculateRemHandlingLifeMinutesCure(session, matAllocRecord,now, initiateMaterialHandlingLifeFunc, initiateMarkAsCuredFunc,
+                    gItemMasterExt) || needToUpdate;
+            
             if(needToUpdate) {
                 matAllocRecord.setDateModified(now);
                 matAllocRecord.setWhoModified(whoModified);
@@ -7236,7 +7247,7 @@ public class ShopFloorService {
         String keyForItemMasterExtAgainstBuAndInv = getKeyCombiningBuListAndInvItemNum(businessUnitList, matAllocRecToUpdate.getInventoryItemNumber());
         if(inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv) != null) {
             itemMasterExtRecord = inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv);
-        } else {        
+        } else {
             itemMasterExtRecord = session != null ?
                     shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
                     : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
@@ -7244,9 +7255,52 @@ public class ShopFloorService {
         }
         if(itemMasterExtRecord != null && itemMasterExtRecord.getMatHandlingLifeMinutes() != null) {
             matAllocRecToUpdate.setMatHandlingExpLifeDate(dateUtils.addOrSubtractMinutes(now, itemMasterExtRecord.getMatHandlingLifeMinutes().intValue()));
+
             return true;
         }
         return false;
+    }
+
+    public GItemMasterExt getItemMasterExtAssociatedWithInventory(Session session, ImMaterialAllocation matAllocRecToUpdate, Map<String, GItemMasterExt> inventoryAndBuToGItemMasterExtMap) {
+        List<String> businessUnitList = session != null ?
+                businessUnitService.getBusinessUnitList(session, matAllocRecToUpdate.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(matAllocRecToUpdate.getBusinessUnit());
+        GItemMasterExt itemMasterExtRecord = null;
+        String keyForItemMasterExtAgainstBuAndInv = getKeyCombiningBuListAndInvItemNum(businessUnitList, matAllocRecToUpdate.getInventoryItemNumber());
+        if(inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv) != null) {
+            itemMasterExtRecord = inventoryAndBuToGItemMasterExtMap.get(keyForItemMasterExtAgainstBuAndInv);
+        } else {
+            itemMasterExtRecord = session != null ?
+                    shopFloorDAO.getItemMasterExtAssociatedWithInventory(session, matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList)
+                    : shopFloorDAO.getItemMasterExtAssociatedWithInventory(matAllocRecToUpdate.getInventoryItemNumber(), businessUnitList);
+            inventoryAndBuToGItemMasterExtMap.put(keyForItemMasterExtAgainstBuAndInv, itemMasterExtRecord);
+        }
+        return itemMasterExtRecord;
+    }
+
+    public boolean calculateRemHandlingLifeMinutesCure(Session session,ImMaterialAllocation matAllocRecToUpdate, Date now,
+                                                       boolean initiateMaterialHandlingLifeFunc, boolean initiateMarkAsCuredFunc, GItemMasterExt itemMasterExt) {
+
+        boolean needToUpdate = false;
+
+        if(initiateMaterialHandlingLifeFunc) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() > 0) {
+                matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matAllocRecToUpdate.getHandlingLifeExpirationDate()));
+                matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
+                needToUpdate = true;
+            }
+        }
+        if(initiateMarkAsCuredFunc) {
+            if(itemMasterExt != null && itemMasterExt.getMatHandlingLifeMinutes() != null && itemMasterExt.getMatHandlingLifeMinutes() == 0) {
+                matAllocRecToUpdate.setRemHandlingLifeMinCure(dateUtils.getDifferenceBetweenDatesInMinutes(now, matAllocRecToUpdate.getHandlingLifeExpirationDate()));
+                matAllocRecToUpdate.setHandlingLifeExpirationDate(null);
+                needToUpdate = true;
+            }
+        }
+
+
+        return needToUpdate;
+
     }
 
     public Map<String, Boolean> decideOnMatAllocUpdateBasedOnAssetDataOnOpCompletion(Session session, List<SnAssetCustomData> assetCustomDataList, String businessUnit, List<SnCustomData> undefinedAssetCustomDataList) {
