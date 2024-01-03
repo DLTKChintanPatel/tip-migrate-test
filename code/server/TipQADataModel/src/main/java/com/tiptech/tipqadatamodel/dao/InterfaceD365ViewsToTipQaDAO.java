@@ -261,8 +261,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_HEADER_V2.equals(agentName)) {
             stgPoLineItem.setSupplier(poLineItemObject.get("OrderVendorAccountNumber").asText());
             stgPoLineItem.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
-            stgPoLineItem.setHostLastImportDate(new Date(poLineItemObject.get("TTCreatedDateTime_PurchTable").asLong()));
-            stgPoLineItem.setHostLastModifiedDate(new Date(poLineItemObject.get("TTModifiedDateTime_PurchTable").asLong()));
+            stgPoLineItem.setHostLastImportDate(getDateObjectFromHostRecord(poLineItemObject.get("TTCreatedDateTime_PurchTable")));
+            stgPoLineItem.setHostLastModifiedDate(getDateObjectFromHostRecord(poLineItemObject.get("TTModifiedDateTime_PurchTable")));
         } else if (EnumTypes.D365_AGENT_TABLE.PURCHASE_ORDER_LINE_V2.equals(agentName)) {
             stgPoLineItem.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
             stgPoLineItem.setPoLine(poLineItemObject.get("LineNumber").asLong());
@@ -285,8 +285,8 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             stgPoLineItemClause.setClauseCode(poLineItemObject.get("TypeId").asText());
             stgPoLineItemClause.setClauseDesc(poLineItemObject.get("Name").asText());
             stgPoLineItemClause.setHostOrganization(poLineItemObject.get("dataAreaId").asText());
-            stgPoLineItemClause.setHostLastImportDate(new Date(poLineItemObject.get("CreatDateTime").asLong()));
-            stgPoLineItemClause.setHostLastModifiedDate(new Date(poLineItemObject.get("ModifiDateTime").asLong()));
+            stgPoLineItemClause.setHostLastImportDate(getDateObjectFromHostRecord(poLineItemObject.get("CreatDateTime")));
+            stgPoLineItemClause.setHostLastModifiedDate(getDateObjectFromHostRecord(poLineItemObject.get("ModifiDateTime")));
         } else {
             stgPoLineItemClause.setPoNumber(poLineItemObject.get("PurchaseOrderNumber").asText());
             stgPoLineItemClause.setPoLine(poLineItemObject.get("LineNumber").asLong());
@@ -426,7 +426,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    private String findInspectionRequired(JsonNode jsonNode) {
+    public String findInspectionRequired(JsonNode jsonNode) {
         if((!StringHelper.isNullorEmpty(jsonNode.get("ItemRelation").asText()) || !StringHelper.isNullorEmpty(jsonNode.get("ItemCode").asText()))
                 && !StringHelper.isNullorEmpty(jsonNode.get("DocumentType").asText())
                 && !StringHelper.isNullorEmpty(jsonNode.get("OrderType").asText())){
