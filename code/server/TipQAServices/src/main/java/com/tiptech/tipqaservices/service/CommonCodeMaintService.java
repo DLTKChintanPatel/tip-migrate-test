@@ -555,6 +555,7 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -9426,13 +9427,14 @@ public class CommonCodeMaintService {
                 }
             }
         } else {
-            Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
-            temp.setLetter(request.getLetter());
-            temp.setModuleType(request.getModuleName());
-            responseList.add(temp);
+            if (!request.getFromAuditTrail()) {
+                Common5WhyPopupResponseDTO temp = new Common5WhyPopupResponseDTO();
+                temp.setLetter(request.getLetter());
+                temp.setModuleType(request.getModuleName());
+                responseList.add(temp);
+            }
         }
         response.setWhyPopUPList(responseList);
         return response;
     }
-
 }
