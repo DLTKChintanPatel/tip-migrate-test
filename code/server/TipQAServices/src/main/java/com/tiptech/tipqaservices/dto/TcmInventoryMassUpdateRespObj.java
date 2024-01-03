@@ -158,7 +158,7 @@ public class TcmInventoryMassUpdateRespObj {
         this.remainingContainerQty = remainingContainerQty;
     }
 
-public Date getStorageLifeExpirationDate() {
+    public Date getStorageLifeExpirationDate() {
         return storageLifeExpirationDate;
     }
 
