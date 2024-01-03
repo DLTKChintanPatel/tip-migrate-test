@@ -38,31 +38,36 @@ public class InterfaceD365Service extends InterfaceERPService {
         return getUrlForD365Agent(agentName, lastRanDate, agentInfo, false);
     }
 
-    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo, boolean useOrgIdFilter) {
+    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo, boolean useOrgIdFilter){
+        return getUrlForD365Agent(agentName, lastRanDate, agentInfo, useOrgIdFilter, "dataAreaId");
+    }
+
+    public String getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE agentName, Date lastRanDate, AgentInfoDTO agentInfo, boolean useOrgIdFilter, String companyIdFieldName) {
         String url = getUrlForD365Agent(agentName, agentInfo);
         url = url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
         if(useOrgIdFilter) {
-            url = addOrganizationIDFilter(agentInfo.getInterfaceOptions().d365ToQAOptions, url);
+            url = addOrganizationIDFilter(agentInfo.getInterfaceOptions().d365ToQAOptions, url, companyIdFieldName);
         }
         return url;
     }
 
-    private String addOrganizationIDFilter(D365ToQAOptions d365ToQAOptions, String url) {
-        boolean andAdded = false;
+    private String addOrganizationIDFilter(D365ToQAOptions d365ToQAOptions, String url, String companyIdFieldName) {
+        boolean isFirst = true;
         String[] organizationIDs = d365ToQAOptions.companyID.split(";");
         for (String organizationID: organizationIDs) {
-            if (!andAdded) {
+            if (isFirst) {
                 if(!url.contains("filter")){
-                    url = url + "&$filter=";
+                    url = url + "&$filter=(";
                 } else {
-                    url = url + " and ";
-                    andAdded = true;
+                    url = url + " and (";
                 }
+                isFirst = false;
             } else {
                 url = url + " or ";
             }
-            url = url + "dataAreaId eq '" + organizationID + "'";
+            url = url + companyIdFieldName + " eq '" + organizationID + "'";
         }
+        url = url + ")";
         return url;
     }
 
