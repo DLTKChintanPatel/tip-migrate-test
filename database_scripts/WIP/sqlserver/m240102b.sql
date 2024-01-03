@@ -2,8 +2,8 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 01/02/2023
-   versions: 10.17.1
+       date: 01/03/2023
+   versions: 10.18
       issue: 2059645
     desc: Create a Non-clustered Primary Key for Q_JOIN table
 */
@@ -11,9 +11,9 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm240102b'
+select @filename = 'm240103b'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.17.1';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 

@@ -2,8 +2,8 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 01/02/2023
-   versions: 10.17.1
+       date: 01/03/2023
+   versions: 10.18
       issue: 2059645
       desc: Create a Non-clustered Primary Key for Q_JOIN table
 */
@@ -20,8 +20,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(nonexistent_constraint, -2443);
   PRAGMA EXCEPTION_INIT(primary_key_exist, -2260);
 BEGIN
-  filename := 'o240102b';
-  res := update_begin_step(filename, '10.17.1');
+  filename := 'o240103b';
+  res := update_begin_step(filename, '10.18');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
