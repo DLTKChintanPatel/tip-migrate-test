@@ -24,21 +24,5 @@ export class Popup5WhyService {
         return this.angularDataService.save5WhyPopupData(params).pipe(
             map(response => response.body));
     }
-    
-    // getPopup5WhyGridColumns(lang: Map<string, string>): TipTreeListColumn[] {
-    //     let columns: TipTreeListColumn[] = [
-    //         {
-    //             alignment: 'left',
-    //             dataField: 'codeId',
-    //             caption:   lang['CA_6M_POPUP_CODE']
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'codeDesc',
-    //             caption:   lang['DESCRIPTION']
-    //         }
-    //     ];
-    //     return columns;
-    // }
 }
 

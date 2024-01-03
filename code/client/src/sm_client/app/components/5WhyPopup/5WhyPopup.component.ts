@@ -105,7 +105,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             letter: this.letter,
             modulesn: this.moduleSn,
             letterOrd: this.letterOrd,
-            rstatus: 'A',
+            rstatus: "A",
             rootCauseMtsn: this.popup5WhyData.rootCauseMtsn ? this.popup5WhyData.rootCauseMtsn : 0,
             why1Mtsn: this.popup5WhyData.why1Mtsn ? this.popup5WhyData.why1Mtsn : 0,
             why2Mtsn: this.popup5WhyData.why2Mtsn ? this.popup5WhyData.why2Mtsn : 0,
@@ -138,7 +138,8 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             "businessUnit": this.record.businessUnit, 
             "letter": this.letter,
             "moduleName": this.moduleType,
-            "fromAuditTrail": false
+            "fromAuditTrail": false, 
+            "rStatus": "A"
         };
 
         this.popup5WhyService.get5WhyPopupData(params).subscribe(data => {

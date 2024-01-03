@@ -1688,5 +1688,4 @@ export class CorrectiveActionCommonController extends BaseComponentController {
              });
         });
     }
-
 }
