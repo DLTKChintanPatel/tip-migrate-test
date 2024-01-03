@@ -2089,7 +2089,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "dataSource": this.itemMasterRecord,
                 "bindValue": "matHandlingLifeMinutes",
                 "ngChangeEvent": this.dataChanged.bind(this),
-                "numMinValue": 0,
+                "numMinValue": -9999999999,
                 "numMaxValue": 999999999,
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
