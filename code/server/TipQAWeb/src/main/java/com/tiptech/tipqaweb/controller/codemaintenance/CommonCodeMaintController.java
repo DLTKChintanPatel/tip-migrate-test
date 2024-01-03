@@ -6123,35 +6123,4 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
-    @RequestMapping(value = "/delete5WhyPopupData", method = RequestMethod.PUT)
-    public BaseDTO delete5WhyPopupData(@RequestBody Get5WhyPopupRequestDTO request) {
-        BaseDTO response = new BaseDTO();
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {};
-        try{
-            if ("CH".equals(request.getModuleName())) {
-                String[] menuAccessMapValuesOfCh = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsCause503", "CHtsClosure503"};
-                menuAccessMapValues = menuAccessMapValuesOfCh;
-            } else if ("NC".equals(request.getModuleName())) {
-                String[] menuAccessMapValuesOfNc = {"NCtsCauseCorrect349", "NCtsDisposition349", "NCfrmNcProcess65", "NCtsClosure349"};
-                menuAccessMapValues = menuAccessMapValuesOfNc;
-            }else if ("CA".equals(request.getModuleName())) {
-                String[] menuAccessMapValuesOfCa = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "CAtsCauseCorrect336"};
-                menuAccessMapValues = menuAccessMapValuesOfCa;
-            } else {
-                throw new IllegalStateException("Module not supported");
-            }
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                response = commonCodeMaintService.delete5WhyPopupData(request);
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-        } catch(Exception ex) {
-            logger.error(ex.getMessage(), ex);
-            response.setMessage(ex.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 }
