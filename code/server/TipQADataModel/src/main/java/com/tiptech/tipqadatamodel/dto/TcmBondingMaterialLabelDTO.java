@@ -64,6 +64,8 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private BigDecimal handlingLifeMinutes;
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date handlingLifeExpirationDate;
+    private Date storageLifeExpirationDate;
+    private BigDecimal  remainingHandlingLifeMinutes;
 
     public TcmBondingMaterialLabelDTO() {
     }
@@ -109,5 +111,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.remainingQuantity = (BigDecimal) element[i++];
         this.handlingLifeMinutes = (BigDecimal) element[i++];
         this.handlingLifeExpirationDate = (Date) element[i++];
+        this.remainingHandlingLifeMinutes = (BigDecimal) element[i++];
+        this.storageLifeExpirationDate = (Date) element[i++];
     }
 }
