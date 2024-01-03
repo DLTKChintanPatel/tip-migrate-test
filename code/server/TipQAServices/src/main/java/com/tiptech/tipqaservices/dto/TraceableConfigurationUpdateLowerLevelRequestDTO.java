@@ -18,6 +18,8 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseReques
     private String gLotLocatorId;
     private BigDecimal issuedQuantity;
     private String reasonCode;
+    private long gLotTransactionsPk;
+    private long gSnTransactionsPk;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -89,5 +91,21 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseReques
 
     public void setReasonCode(String reasonCode) {
         this.reasonCode = reasonCode;
+    }
+    
+    public long getgLotTransactionsPk() {
+        return gLotTransactionsPk;
+    }
+    
+    public void setgLotTransactionsPk(long gLotTransactionsPk) {
+        this.gLotTransactionsPk = gLotTransactionsPk;
+    }
+    
+    public long getgSnTransactionsPk() {
+        return gSnTransactionsPk;
+    }
+    
+    public void setgSnTransactionsPk(long gSnTransactionsPk) {
+        this.gSnTransactionsPk = gSnTransactionsPk;
     }
 }
