@@ -821,9 +821,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 }
             }
         }
-        // elementToView.dataSourceName = 'customElementData';
         // elementToView.ngChangeEventName = "dataModified";
         // elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSourceName = 'customElementData';
         elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.tipUiDataModified.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
