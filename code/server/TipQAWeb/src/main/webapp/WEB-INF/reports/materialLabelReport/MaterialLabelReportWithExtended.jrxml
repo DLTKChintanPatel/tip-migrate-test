@@ -730,7 +730,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" isPrintRepeatedValues="false" x="0" y="711" width="560" height="40" uuid="c120823d-e8a4-444b-ae72-bd4d8bbf7b3d">
+				<reportElement positionType="Float" isPrintRepeatedValues="false" x="0" y="711" width="560" height="41" uuid="c120823d-e8a4-444b-ae72-bd4d8bbf7b3d">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<printWhenExpression><![CDATA[$F{comments}.equals("-")]]></printWhenExpression>
 				</reportElement>
