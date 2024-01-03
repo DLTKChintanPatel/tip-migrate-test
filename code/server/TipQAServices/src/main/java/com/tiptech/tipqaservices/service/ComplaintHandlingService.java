@@ -212,7 +212,6 @@ import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
@@ -421,9 +420,6 @@ public class ComplaintHandlingService {
 
     @Autowired
     private HttpSession httpSession;
-
-    @Autowired
-    private DMDocumentService dmDocumentService;
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -1212,7 +1208,6 @@ public class ComplaintHandlingService {
         List<ChComplaint> chComplaintListFromDb = complaintHandlingDAO.getChComplaints(req.getChsn(), req.getBusinessUnit());//NOPMD
         List<ChComplaintStd> chComplaintStdListFromDb = complaintHandlingDAO.getChComplaintsStd(req.getChsn(), req.getBusinessUnit());        
         if(!isNull(chProductListFromDb)){
-            List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
             chProductListFromDb.forEach((chProductsFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < chProductComplaintList.size() && !found; i++) {
@@ -1221,8 +1216,6 @@ public class ComplaintHandlingService {
                 if (!found) {
                     deleteChProductSerials(chProductsFromDb);
                     complaintHandlingDAO.deleteObject(chProductsFromDb);
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(chProductsFromDb.getAttachmentGrp(), "CH",
-                            chProductsFromDb.getBusinessUnit(), null, true));
                 }
             });
             chProductStdListFromDb.forEach((chProductsFromDb) -> {
@@ -1241,8 +1234,6 @@ public class ComplaintHandlingService {
                 }
                 if (!found) {
                     complaintHandlingDAO.deleteObject(chComplaintsFromDb);
-                    dmWhereUsedDTOList.add(new DmWhereUsedDTO(chComplaintsFromDb.getAttachmentGrp(), "CH",
-                            chComplaintsFromDb.getBusinessUnit(), null, true));
                 }
             });
             chComplaintStdListFromDb.forEach((chComplaintsFromDb) -> {
@@ -1254,7 +1245,6 @@ public class ComplaintHandlingService {
                     complaintHandlingDAO.deleteObject(chComplaintsFromDb);
                 }
             });
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(dmWhereUsedDTOList);
         }
         this.saveUpdateChProducts(chProductComplaintList, chProductListFromDb, chProductStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
         this.saveUpdateChComplaints(chProductComplaintList, chComplaintListFromDb, chComplaintStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
@@ -4187,11 +4177,6 @@ public class ComplaintHandlingService {
         ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "A");
         updatedChType.getChTypeExt().setChType(null);
         response.setChType(updatedChType);
-        if (request.isHistReactivate()) {
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(updatedChType.getAttachmentGrp(), "CH",
-                    updatedChType.getBusinessUnit(), "A", false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
-        }
         return response;
     }
 
@@ -4220,9 +4205,6 @@ public class ComplaintHandlingService {
             chType.setDateRevised(dateUtils.getCurrentUTCDate());
             chType.setRStatus("I");
             complaintHandlingDAO.saveOrUpdate(chType);
-            DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(chType.getAttachmentGrp(), "CH",
-                    chType.getBusinessUnit(), "I", false);
-            dmDocumentService.deleteOrReactivateDmWhereUsedList(List.of(dmWhereUsedDTO));
         } else {
             response.setMessage("RECORD_NOT_FOUND");
         }
