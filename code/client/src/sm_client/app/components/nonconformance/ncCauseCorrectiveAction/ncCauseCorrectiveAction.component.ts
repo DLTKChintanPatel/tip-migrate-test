@@ -1041,7 +1041,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         };
         this.ncCaCoService.processToNextNcStatus(params)
             .subscribe(data => {
-                if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
+                if ( data.message && data.message == "THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES" ) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
