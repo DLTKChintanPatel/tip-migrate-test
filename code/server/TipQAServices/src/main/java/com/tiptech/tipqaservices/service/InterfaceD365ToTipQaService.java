@@ -1691,9 +1691,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
-                    if (isNull(stgRepairOrder.getPartNumber())) {
-                        continue;
-                    }
                     agentLog.addNextAgentLog(interfaceAgentLogDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Repair Order record: " + stgRepairOrder.getRepairNumber());
                     stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgRepairOrder.setHostMrpType(agentInfo.getMrpType());
