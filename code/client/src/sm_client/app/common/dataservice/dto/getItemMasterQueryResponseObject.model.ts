@@ -126,4 +126,5 @@ export interface GetItemMasterQueryResponseObject extends BaseInterface {
     shelfLifeCalcDateType?: string;
     handlingLifeMinutes?: number;
     storageLifeDays?: number;
+    handlingLifeWarningMinutes?: number;
 }
