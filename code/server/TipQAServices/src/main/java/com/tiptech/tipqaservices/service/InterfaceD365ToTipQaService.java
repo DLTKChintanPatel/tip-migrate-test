@@ -210,7 +210,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             D365RestService restService = getD365RestService(agentInfo);
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             if(isNull(agentOptions.companyID) || agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master filter 'companyID' is empty");
                 return false;
@@ -491,6 +490,8 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             stgItemMaster.setTraceByDateCode("Yes".equals(itemMasterObject.get("InclExpectedDate").asText())? "T" : "F");
         } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_TRACKING_DIMENSION_GROUPS.equals(agentName)) {
             stgItemMaster.setTraceBySerialNumber("Yes".equals(itemMasterObject.get("IsSerialNumberActive").asText())? "T" : "F");
+        } else if (EnumTypes.D365_AGENT_TABLE.ITEM_MASTER_PRODUCT_SAFETY_DATA_SHEET_ENTITY.equals(agentName)) {
+            stgItemMaster.setMsdsNumber((itemMasterObject.get("DocumentId").asText()));
         }
         return stgItemMaster;
     }
@@ -641,11 +642,18 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
             D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             String prodOrdRouteOperationsUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.PRODUCTION_ROUTE_OPERATIONS, agentOptions.companyID, lastRan, agentInfo);
             String qualityAssocUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.REC_QUALITY_ASSO_ENTITY, agentOptions.companyID, lastRan, agentInfo);
+            String operationUrl = getUrlForD365Agent(EnumTypes.D365_AGENT_TABLE.OPERATION, agentOptions.companyID, lastRan, agentInfo);
             int numberOfRoutingRecInsertedIntoStgTbl = 0;
             int numberOfRoutingOpRecInsertedIntoStgTbl = 0;
             try {
                 ArrayNode prodOrdRouteOperations = getHostRecords(restService, prodOrdRouteOperationsUrl, logDTO);
                 ArrayNode qualityAssociations = getHostRecords(restService, qualityAssocUrl, logDTO);
+                ArrayNode hostOperations = getHostRecords(restService, operationUrl, interfaceAgentLogDTO);
+                Map<String, String> opIdOpNameMap = new HashMap<>();
+                for(JsonNode operationJson: hostOperations) {
+                    String operationId = operationJson.get("OperationId").asText();
+                    opIdOpNameMap.put(operationId, operationJson.get("OperationName").asText());
+                }
                 Map<String, JsonNode> opIdAccRelMap = new HashMap<>();
 
                 for (JsonNode qualityAsoc : qualityAssociations) {
@@ -662,6 +670,15 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
                     String operationId = prodOrdRouteOperation.get("OperationId").asText();
                     StgWorkOrderRouteHeader stgWorkOrderRouteHeader = populateRouteHeaderFromJSON(prodOrdRouteOperation, agentInfo);
                     StgWorkOrderOperationSteps stgWorkOrderOperationSteps = populateOperationStepsFromJSON(prodOrdRouteOperation, logDTO.getAgentInfo());
+                    String operationName = opIdOpNameMap.get(operationId);
+                    if (isNullorEmpty(operationName)) {
+                        GOperation gOperation = stgOperationDAO.getGOperation(operationId, agentInfo.getBusinessUnit());
+                        if (!isNull(gOperation)) {
+                            operationName = gOperation.getOperationDesc();
+                        }
+                    }
+                    stgWorkOrderOperationSteps.setOperationDesc(operationName);
+                    stgWorkOrderOperationSteps.setStepOrderDesc(operationName);
                     hostWoRouteHeaderList.put(prodId, stgWorkOrderRouteHeader);
                     if (!isNullorEmpty(operationId) && !isNull(opIdAccRelMap.get(operationId))) {
                         String accountCode = opIdAccRelMap.get(operationId).get("AccountCode").asText();
@@ -2416,7 +2433,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         try {
             D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
-            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             if (d365ToQAOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
                 return false;
@@ -2702,11 +2718,6 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
         stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
         stgWorkOrderOperationSteps.setStepOrder(hostWoOperations.get("OperationNumber").asLong());
-        //stgWorkOrderOperationSteps.setStepOrderDesc(hostWoOperations.get("OperationName").asText());
-        //stgWorkOrderOperationSteps.setOperationCode(hostWoOperations.get("Ktsch").asText());
-        //stgWorkOrderOperationSteps.setWorkCenter(hostWoOperations.get("Arbid").asText());
-        //stgWorkOrderOperationSteps.setOperationDesc(hostWoOperations.get("OperationName").asText());
-        //stgWorkOrderOperationSteps.setOperationStatus(hostWoOperations.get("Operstatus").asText());
         stgWorkOrderOperationSteps.setOperationRemarks(stgWorkOrderOperationSteps.getOperationDesc());
         stgWorkOrderOperationSteps.setLaunchExternalType("N");
         stgWorkOrderOperationSteps.setAltOperation("N");
