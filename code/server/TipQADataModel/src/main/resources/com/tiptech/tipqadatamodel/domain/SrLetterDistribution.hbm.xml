@@ -170,7 +170,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "SR_LETTER_DISTRIBUTION_PK" ON "SR_LETTER_DISTRIBUTION" ("SR_LETTER_DISTRIBUTION_PK")
+            CREATE UNIQUE INDEX "SR_LETTER_DISTRIBUTION_PK" ON "SR_LETTER_DISTRIBUTION" ("SR_LETTER_DISTRIBUTION_PK")
         </create>
         <drop></drop>
     </database-object>

@@ -113,7 +113,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "STG_PO_LINE_ITEME_PK" ON "STG_PO_LINE_ITEM" ("PO_LINE_ITEM_ID")
+      CREATE UNIQUE INDEX "STG_PO_LINE_ITEM_PK" ON "STG_PO_LINE_ITEM" ("PO_LINE_ITEM_ID")
     </create>
     <drop></drop>
   </database-object>

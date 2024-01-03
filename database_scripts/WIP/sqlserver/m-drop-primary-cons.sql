@@ -113,6 +113,47 @@ Begin
     Alter table G_AGENT_LOG ADD CONSTRAINT G_AGENT_LOG_ID_PK PRIMARY KEY NONCLUSTERED (LOG_ID);
 	----------------------------------------- END
 
+
+
+
+    -- OP_CRIT_REQ_TOOLS: DELETE THE CONSTRAINT FIRST  -BEGINS
+    DECLARE constraint_cur CURSOR
+        FOR select o.name constraint_name
+        from sys.sysconstraints c 
+        join sys.objects o ON o.object_id = c.constid
+        where c.id = object_id('OP_CRIT_REQ_TOOLS')
+            
+    OPEN constraint_cur;
+    
+    FETCH NEXT FROM constraint_cur INTO @cname;
+    
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC('ALTER TABLE OP_CRIT_REQ_TOOLS DROP CONSTRAINT ' + @cname);
+    
+        FETCH NEXT FROM constraint_cur INTO @cname;
+    END;
+    
+    CLOSE constraint_cur;
+    DEALLOCATE constraint_cur;
+    -- DELETE THE CONSTRAINT FIRST  -ENDS
+
+    
+    set @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_PK');
+    if @ex > 0
+    begin
+        DROP INDEX OP_CRIT_REQ_TOOLS.OP_CRIT_REQ_TOOLS_PK;
+    end;
+
+    set @ex = dbo.columnExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_Pk');
+	if @ex > 0
+	begin
+		EXEC sp_rename 'OP_CRIT_REQ_TOOLS.OP_CRIT_REQ_TOOLS_Pk', 'OP_CRIT_REQ_TOOLS_PK', 'COLUMN';
+	end;
+    
+    Alter table OP_CRIT_REQ_TOOLS ADD CONSTRAINT OP_CRIT_REQ_TOOLS_PK PRIMARY KEY NONCLUSTERED (OP_CRIT_REQ_TOOLS_PK);
+	----------------------------------------- END
+
 	
 
 	-- STG_ALT_ITEM: DELETE THE CONSTRAINT FIRST  -BEGINS

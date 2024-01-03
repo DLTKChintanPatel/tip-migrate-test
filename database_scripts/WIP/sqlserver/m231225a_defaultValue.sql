@@ -29,7 +29,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 
-	-- AM_TYPE_EXT default value is currently set to null should remove 'column_default is not null'?
+	-- AM_TYPE_EXT
 	set @cnt = dbo.columnExists('AM_TYPE_EXT', 'NOTI_TEMPLT_WARN_USER');
 	if @cnt > 0
 	begin
@@ -77,49 +77,8 @@ Begin
 		end;
 	end;
 
-	-- TODO: default value is 'F' for hbm file is in older commit. hbm is in 1 week older commit. script has 'T'. DB has 'T' as default value.
-	set @cnt = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'IS_DEFINED');
-	if @cnt > 0
-	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'G_DASHBOARD_CONFIG_WEB' and column_name = 'IS_DEFINED' and column_default is not null)
-		begin
-			ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD DEFAULT ('T') FOR IS_DEFINED;
-		end;
-	end;
 
-	-- TODO: default value is 'F' for script is in older commit. script is in more than 2 month older commit. hbm has 'T'. DB has 'F' as default value.
-	set @cnt = dbo.columnExists('G_PLANNING_APPROVAL_TYPE', 'REQUIRE_COMPLETE_CM');
-	if @cnt > 0
-	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'G_PLANNING_APPROVAL_TYPE' and column_name = 'REQUIRE_COMPLETE_CM' and column_default is not null)
-		begin
-			ALTER TABLE G_PLANNING_APPROVAL_TYPE ADD DEFAULT ('T') FOR REQUIRE_COMPLETE_CM;
-		end;
-	end;
-
-	-- TODO: default value is '330099' for hbm is in older commit. hbm is in 2 weeks older commit. script hase '364150'. DB has '364150' as default value.
-	set @cnt = dbo.columnExists('G_SETUP', 'NON_PROD_MEGA_COLOR');
-	if @cnt > 0
-	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'G_SETUP' and column_name = 'NON_PROD_MEGA_COLOR' and column_default is not null)
-		begin
-			ALTER TABLE G_SETUP ADD DEFAULT ('#364150') FOR NON_PROD_MEGA_COLOR;
-		end;
-	end;
-
-	-- default value is 'F' for hbm is in older commit. hbm is in 2 weeks older commit. script hase none. DB has no default value.
-	-- column_default is not null thakbe?
-	set @cnt = dbo.columnExists('RI_PWADMIN', 'ALW_APPROVE_INSP');
-	if @cnt > 0
-	begin
-       	if not exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'RI_PWADMIN' and column_name = 'ALW_APPROVE_INSP' and column_default is not null)
-		begin
-			ALTER TABLE RI_PWADMIN ADD DEFAULT ('F') FOR ALW_APPROVE_INSP;
-		end;
-	end;
-
-	-- default value is 'A' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
+	-- STG_ALT_ITEM
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'R_STATUS');
 	if @cnt > 0
 	begin
@@ -129,8 +88,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'A' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'TRANS_TYPE');
 	if @cnt > 0
 	begin
@@ -140,8 +97,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'T' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'PREFERRED_PART');
 	if @cnt > 0
 	begin
@@ -151,8 +106,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'T' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_ALT_ITEM', 'HOST_MRP_TYPE');
 	if @cnt > 0
 	begin
@@ -162,8 +115,9 @@ Begin
 		end;
 	end;
 
-	-- default value is 0 for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
+
+
+	-- STG_PO_LINE_ITEM
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'RELEASE_NUM');
 	if @cnt > 0
 	begin
@@ -173,8 +127,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 1 for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'SHIPMENT_NUM');
 	if @cnt > 0
 	begin
@@ -184,8 +136,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'O' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'PO_LINE_STATUS');
 	if @cnt > 0
 	begin
@@ -195,8 +145,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'O' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'PURCHASE_TYPE');
 	if @cnt > 0
 	begin
@@ -206,8 +154,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'A' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'R_STATUS');
 	if @cnt > 0
 	begin
@@ -217,8 +163,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'A' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'TRANS_TYPE');
 	if @cnt > 0
 	begin
@@ -228,8 +172,6 @@ Begin
 		end;
 	end;
 
-	-- default value is 'TIPQA' for hbm and script. DB has no default value.
-	-- column_default is not null thakbe?
 	set @cnt = dbo.columnExists('STG_PO_LINE_ITEM', 'HOST_MRP_TYPE');
 	if @cnt > 0
 	begin
@@ -238,8 +180,6 @@ Begin
 			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('TIPQA') FOR HOST_MRP_TYPE;
 		end;
 	end;
-
-
 
 
 
@@ -257,8 +197,8 @@ Begin
 			EXEC('ALTER TABLE RI_PWADMIN DROP CONSTRAINT ' + @ConstraintName);
 
 		ALTER TABLE RI_PWADMIN ADD  DEFAULT ('F') FOR ALW_APPROVE_INSP;
-
     end;
+
 	
 	--RSK_PWADMIN
 	set @cnt = dbo.columnExists('RSK_PWADMIN', 'ALW_OVERRIDE_CA_REQ');
@@ -274,8 +214,8 @@ Begin
 			EXEC('ALTER TABLE RSK_PWADMIN DROP CONSTRAINT ' + @ConstraintName);
 
 		ALTER TABLE RSK_PWADMIN ADD  DEFAULT ('T') FOR ALW_OVERRIDE_CA_REQ;
-
     end;
+
 	
 	--SPC_WECO_SETUP
 	set @cnt = dbo.columnExists('SPC_WECO_SETUP', 'WECO_9_SUCC_IN_ZONE_C');
@@ -291,12 +231,62 @@ Begin
 			EXEC('ALTER TABLE SPC_WECO_SETUP DROP CONSTRAINT ' + @ConstraintName);
 
 		ALTER TABLE SPC_WECO_SETUP ADD  DEFAULT ('F') FOR WECO_9_SUCC_IN_ZONE_C;
+    end;
 
+
+	--G_DASHBOARD_CONFIG_WEB
+	set @cnt = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'IS_DEFINED');
+    if @cnt > 0
+	begin
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('G_DASHBOARD_CONFIG_WEB')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'IS_DEFINED'
+								AND object_id = OBJECT_ID(N'G_DASHBOARD_CONFIG_WEB'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE G_DASHBOARD_CONFIG_WEB DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD DEFAULT ('T') FOR IS_DEFINED;
+    end;
+
+
+
+	--G_PLANNING_APPROVAL_TYPE
+	set @cnt = dbo.columnExists('G_PLANNING_APPROVAL_TYPE', 'REQUIRE_COMPLETE_CM');
+    if @cnt > 0
+	begin
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('G_PLANNING_APPROVAL_TYPE')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'REQUIRE_COMPLETE_CM'
+								AND object_id = OBJECT_ID(N'G_PLANNING_APPROVAL_TYPE'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE G_PLANNING_APPROVAL_TYPE DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE G_PLANNING_APPROVAL_TYPE ADD DEFAULT ('F') FOR REQUIRE_COMPLETE_CM;
     end;
 	
-	
-	
-	
+
+
+	--G_SETUP
+	set @cnt = dbo.columnExists('G_SETUP', 'NON_PROD_MEGA_COLOR');
+    if @cnt > 0
+	begin
+	   SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS
+		WHERE PARENT_OBJECT_ID = OBJECT_ID('G_SETUP')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+								WHERE NAME = N'NON_PROD_MEGA_COLOR'
+								AND object_id = OBJECT_ID(N'G_SETUP'));
+
+		IF @ConstraintName IS NOT NULL
+			EXEC('ALTER TABLE G_SETUP DROP CONSTRAINT ' + @ConstraintName);
+
+		ALTER TABLE G_SETUP ADD DEFAULT ('#364150') FOR NON_PROD_MEGA_COLOR;
+    end;
+
+
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

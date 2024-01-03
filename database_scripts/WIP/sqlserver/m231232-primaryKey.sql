@@ -125,19 +125,6 @@ Begin
         END
     END
 
-    -- create primary key constraint for OP_CRIT_REQ_TOOLS_PK column of OP_CRIT_REQ_TOOLS table
-    BEGIN
-        IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'PRIMARY KEY' AND TABLE_NAME = 'OP_CRIT_REQ_TOOLS')
-        BEGIN
-            SET @ex = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS_PK');
-            IF @ex > 0
-            BEGIN
-                DROP INDEX OP_CRIT_REQ_TOOLS.OP_CRIT_REQ_TOOLS_PK;
-            END;
-
-            ALTER TABLE OP_CRIT_REQ_TOOLS ADD CONSTRAINT OP_CRIT_REQ_TOOLS_PK PRIMARY KEY (OP_CRIT_REQ_TOOLS_PK);
-        END
-    END
 
     -- create primary key constraint for SN_SPEC_INSTRUCTIONS_PK column of SN_SPEC_INSTRUCTIONS_EXT table
 --     BEGIN

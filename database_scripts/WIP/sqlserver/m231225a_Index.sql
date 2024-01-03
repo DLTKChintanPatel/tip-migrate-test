@@ -8,10 +8,10 @@
    desc:  Add AM_COMM_TO_CRIT002 as an non-clustered unique index  in AM_COMM_TO_CRIT table.
 */
 
-DECLARE @filename varchar(10)
+DECLARE @filename varchar(15)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm231301e'
+select @filename = 'marm-idx-1'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 if @res = 1
@@ -327,16 +327,9 @@ Begin
 	    CREATE UNIQUE INDEX SN_LOG_EVENT_SUMMARY_HIST001 ON SN_LOG_EVENT_SUMMARY_HIST ( PART_NUMBER, SERIAL_NUMBER, BUSINESS_UNIT, REVISION );
 	end;
 	
-	
-	
 
 	
 	--SN_SPEC_INST_REVIEW_HIST
-	set @ex = dbo.indexExists('SN_SPEC_INST_REVIEW_HIST', 'SN_SPEC_INST_REVIEW_HIST_PK');
-	if @ex >= 1
-	begin
-	    DROP INDEX SN_SPEC_INST_REVIEW_HIST_PK ON SN_SPEC_INST_REVIEW_HIST;
-	end;
 	set @ex = dbo.indexExists('SN_SPEC_INST_REVIEW_HIST', 'SN_SPEC_INST_REVIEW_HIST_PK');
 	if @ex < 1
 	begin
@@ -344,8 +337,6 @@ Begin
 	end;
 	
 	
-	
-   
 	
 	--SR_ATTACHMENTS
 	set @ex = dbo.indexExists('SR_ATTACHMENTS', 'SR_ATTACHMENTS002');
@@ -363,11 +354,6 @@ Begin
 	
 	
 	--SR_LETTER_DISTRIBUTION
-	set @ex = dbo.indexExists('SR_LETTER_DISTRIBUTION', 'SR_LETTER_DISTRIBUTION_PK');
-	if @ex >= 1
-	begin
-	    DROP INDEX SR_LETTER_DISTRIBUTION_PK ON SR_LETTER_DISTRIBUTION;
-	end;
 	set @ex = dbo.indexExists('SR_LETTER_DISTRIBUTION', 'SR_LETTER_DISTRIBUTION_PK');
 	if @ex < 1
 	begin
