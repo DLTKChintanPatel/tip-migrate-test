@@ -426,38 +426,6 @@ BEGIN
 			NULL;
         END;
 
-		--STG_ALT_ITEM
-		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX STG_ALT_ITEM_ID';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
-		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_ALT_ITEM_PK ON STG_ALT_ITEM ( STG_ALT_ITEM_ID )';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-		WHEN column_list_indexed THEN
-			NULL;
-        END;
-
-		--STG_PO_LINE_ITEM
-		BEGIN
-		    Execute IMMEDIATE 'DROP INDEX STG_PO_LINE_ITEME_PK';
-		EXCEPTION
-		WHEN object_not_exists THEN
-			NULL;
-		END;
-		BEGIN
-            Execute IMMEDIATE 'CREATE UNIQUE INDEX STG_PO_LINE_ITEM_PK ON STG_PO_LINE_ITEM ( PO_LINE_ITEM_ID )';
-        EXCEPTION
-        WHEN object_exists THEN
-            NULL;
-		WHEN column_list_indexed THEN
-			NULL;
-        END;
-
 		--TM_PERSONNEL
 		BEGIN
 		    Execute IMMEDIATE 'DROP INDEX TM_PERSONNEL002';
