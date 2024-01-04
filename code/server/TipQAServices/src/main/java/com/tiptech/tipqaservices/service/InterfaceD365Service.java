@@ -272,6 +272,18 @@ public class InterfaceD365Service extends InterfaceERPService {
             case TT_PURCHASE_ORDER_LINE_NOTES:
                 agentUrl = "data/" + d365AgentServiceName.tTPurchaseOrderLineNotes + "?cross-company=true&$filter=ModifiDateTime gt %lastRanDate%Z";
                 break;
+            case OPERATION_OUT_CREATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutCreate;
+                break;
+            case OPERATION_OUT_UPDATE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutUpdate;
+                break;
+            case OPERATION_OUT_ROUTE_CLOSE_STEP:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutRouteCloseStep;
+                break;
+            case OPERATION_OUT_WO_CLOSE:
+                agentUrl = OUT_BOUND_STRING_PREFIX + d365AgentServiceName.operationOutWoClose;
+                break;
             default:
                 break;
         }

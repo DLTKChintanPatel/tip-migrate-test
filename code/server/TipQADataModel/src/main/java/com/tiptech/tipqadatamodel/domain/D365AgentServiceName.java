@@ -104,8 +104,17 @@ public class D365AgentServiceName {
 
     @JsonProperty("receiverOutUpdate")
     public String receiverOutUpdate = "/TTCreateQualityOrderServiceGroup/TTCreateQualityOrderService/create";
-    @JsonProperty("operationOut")
-    public String operationOut = "etoperationconfirmationSet";
+    @JsonProperty("operationOutCreate")
+    public String operationOutCreate = "/TTProductionOrderQualityOrderServiceGroup/TTProductionOrderQualityOrderService/create";
+    
+    @JsonProperty("operationOutUpdate")
+    public String operationOutUpdate = "/TTPoductionUpdateQualityOrderServiceGroup/TTProductionUpdateQualityOrderService/update";
+    
+    @JsonProperty("operationOutRouteCloseStep")
+    public String operationOutRouteCloseStep = "/TTProductionOrderOprNumServiceGroup/TTProductionOrderOprNumService/create";
+    
+    @JsonProperty("operationOutWoClose")
+    public String operationOutWoClose = "/TTProductionOrderServiceGroup/TTProductionOrderService/create";
 
     @JsonProperty("operationIn")
     public String operationIn = "Operations";
